@@ -1,0 +1,215 @@
+{
+  "resources": [
+    {
+      "name": "excluded_fibers_m101_150",
+      "type": "table",
+      "path": "census/excluded_fibers_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m"
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n (coprime to m, m - n odd)"
+          },
+          {
+            "name": "torsion",
+            "type": "integer",
+            "description": "order of the rational torsion of E3"
+          },
+          {
+            "name": "rank_lower",
+            "type": "integer",
+            "description": "PARI ellrank lower bound"
+          },
+          {
+            "name": "rank_upper",
+            "type": "integer",
+            "description": "PARI ellrank upper bound"
+          },
+          {
+            "name": "conductor",
+            "type": "integer",
+            "description": "conductor of E3"
+          }
+        ]
+      },
+      "description": "Fibers (m, n) with 101 <= m <= 150 for which E3 has rank 0 by 2-descent and torsion of order 4."
+    },
+    {
+      "name": "e3_lvalues_ambiguous_m2_150",
+      "type": "table",
+      "path": "lvalues/e3_lvalues_ambiguous_m2_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m"
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n"
+          },
+          {
+            "name": "conductor",
+            "type": "integer",
+            "description": "conductor of E3"
+          },
+          {
+            "name": "root_number",
+            "type": "integer",
+            "description": "root number of E3"
+          },
+          {
+            "name": "torsion",
+            "type": "integer",
+            "description": "order of the rational torsion of E3"
+          },
+          {
+            "name": "L1",
+            "type": "string",
+            "description": "L(E3,1) computed by PARI ellL1 to 38 significant digits (not interval-certified), kept as text"
+          },
+          {
+            "name": "L1_zero",
+            "type": "boolean",
+            "description": "true if |L(E3,1)| < 1e-20, i.e. numerically zero"
+          },
+          {
+            "name": "sha_an",
+            "type": "integer",
+            "description": "analytic order of Sha, L(E3,1)/(Omega*Tamagawa/torsion^2); empty when L1_zero"
+          }
+        ]
+      },
+      "description": "L(E3,1) for fibers with m <= 150 where 2-descent left the rank undecided."
+    },
+    {
+      "name": "e3_lvalues_rank0_by_descent_m2_150",
+      "type": "table",
+      "path": "lvalues/e3_lvalues_rank0_by_descent_m2_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m"
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n"
+          },
+          {
+            "name": "conductor",
+            "type": "integer",
+            "description": "conductor of E3"
+          },
+          {
+            "name": "root_number",
+            "type": "integer",
+            "description": "root number of E3"
+          },
+          {
+            "name": "torsion",
+            "type": "integer",
+            "description": "order of the rational torsion of E3"
+          },
+          {
+            "name": "L1",
+            "type": "string",
+            "description": "L(E3,1) computed by PARI ellL1 to 38 significant digits (not interval-certified), kept as text"
+          },
+          {
+            "name": "L1_zero",
+            "type": "boolean",
+            "description": "true if |L(E3,1)| < 1e-20, i.e. numerically zero"
+          },
+          {
+            "name": "sha_an",
+            "type": "integer",
+            "description": "analytic order of Sha, L(E3,1)/(Omega*Tamagawa/torsion^2); empty when L1_zero"
+          }
+        ]
+      },
+      "description": "L(E3,1) for every fiber with m <= 150 that 2-descent showed to have rank 0 (independent check)."
+    },
+    {
+      "name": "euler_bricks_primitive_oddedge_lt_1e6",
+      "type": "table",
+      "path": "bricks/euler_bricks_primitive_oddedge_lt_1e6.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "odd_edge",
+            "type": "integer",
+            "description": "the odd edge"
+          },
+          {
+            "name": "even_edge_1",
+            "type": "integer",
+            "description": "first even edge"
+          },
+          {
+            "name": "even_edge_2",
+            "type": "integer",
+            "description": "second even edge"
+          },
+          {
+            "name": "d_ab",
+            "type": "integer",
+            "description": "face diagonal of odd_edge and even_edge_1"
+          },
+          {
+            "name": "d_ac",
+            "type": "integer",
+            "description": "face diagonal of odd_edge and even_edge_2"
+          },
+          {
+            "name": "d_bc",
+            "type": "integer",
+            "description": "face diagonal of the two even edges"
+          },
+          {
+            "name": "space_sum_is_square",
+            "type": "boolean",
+            "description": "whether the sum of the three squared edges is a perfect square"
+          }
+        ]
+      },
+      "description": "The 416 primitive Euler bricks with odd edge below 1,000,000."
+    }
+  ],
+  "name": "perfect-cuboid-data",
+  "title": "Data for the perfect cuboid project",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Creative Commons Attribution 4.0"
+    }
+  ],
+  "description": "Per-fiber census and L-value data, and the list of small primitive Euler bricks. The JSON census files data/census/fiber_census_m2_100.json and data/census/fiber_census_m101_150.json map 'm,n' to [torsion order, rank lower bound, rank upper bound, conductor] for E3."
+}

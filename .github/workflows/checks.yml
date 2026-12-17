@@ -1,0 +1,43 @@
+name: checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  repository:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install jsonschema frictionless ruff
+      - name: layout
+        run: python3 tools/check_layout.py
+      - name: results ledger
+        run: python3 tools/check_ledger.py
+      - name: results page is up to date
+        run: |
+          python3 tools/build_results_page.py
+          git diff --exit-code site/results.md
+      - name: data package
+        run: frictionless validate data/datapackage.json
+      - name: code style
+        run: ruff check src tools
+  commits:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: wagoid/commitlint-github-action@v6
+        with:
+          configFile: .github/commitlint.config.mjs
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --no-progress --include-fragments '**/*.md'

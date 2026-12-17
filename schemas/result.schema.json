@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atmaninfinity.github.io/PerfectCuboid/schemas/result.schema.json",
+  "title": "PerfectCuboid result record",
+  "description": "One entry in results/ledger.json: a single claim, its status, and the evidence for it.",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "statement",
+    "plain",
+    "status",
+    "evidence",
+    "produced_by",
+    "first_cycle",
+    "updated"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "description": "Stable identifier, never reused. R- plus a three-digit number.",
+      "type": "string",
+      "pattern": "^R-[0-9]{3}$"
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "statement": {
+      "description": "Precise mathematical statement.",
+      "type": "string"
+    },
+    "plain": {
+      "description": "One or two sentences anyone can read.",
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "PROVED-LEAN",
+        "PROVED-PEER",
+        "PROVED-PREPRINT",
+        "COMPUTATIONAL",
+        "CONDITIONAL",
+        "CLAIMED-UNVERIFIED",
+        "CLAIMED-DISPUTED",
+        "GAP-FOUND"
+      ]
+    },
+    "novelty": {
+      "description": "known = in the literature; reproduction = independent check of a published result; extension = goes beyond the range of published work found in the literature searched (does not claim priority); new = a new statement or method.",
+      "type": "string",
+      "enum": [
+        "known",
+        "reproduction",
+        "extension",
+        "new"
+      ]
+    },
+    "sources": {
+      "description": "Literature the statement comes from or depends on.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "depends_on": {
+      "description": "Other results or outside claims this one relies on, each with its status.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ref",
+          "status"
+        ],
+        "properties": {
+          "ref": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "evidence": {
+      "description": "Files that establish the result.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "path"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "lean",
+              "script",
+              "data",
+              "report"
+            ]
+          },
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "first_cycle": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "first_release": {
+      "description": "Release tag where the result first appeared, e.g. v0.1.",
+      "type": "string"
+    },
+    "published_in": {
+      "description": "Posts, merged pull requests or published papers that report this result.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "updated": {
+      "type": "string",
+      "format": "date"
+    },
+    "produced_by": {
+      "description": "Agents (or people) that produced the result, e.g. 'Claude (Anthropic)'.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "checked_by": {
+      "description": "Independent checks: who or what checked the result, and how.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "by",
+          "method",
+          "outcome"
+        ],
+        "properties": {
+          "by": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "outcome": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "submitted_in": {
+      "description": "Outside venues where the result has been submitted but not yet accepted (open pull requests, papers under review).",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "scope_note": {
+      "description": "What the novelty claim does and does not cover, and the literature searched.",
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "title": "PerfectCuboid: an open research program on the perfect cuboid problem",
+  "upload_type": "software",
+  "creators": [{ "name": "PerfectCuboid program" }],
+  "description": "Machine-checked necessary conditions, computations and data on the perfect cuboid problem. Produced by AI agents; proofs are checked by Lean 4.",
+  "keywords": ["perfect cuboid", "Euler brick", "number theory", "Lean 4", "elliptic curves"],
+  "license": "Apache-2.0"
+}

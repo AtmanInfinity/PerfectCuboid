@@ -1,0 +1,77 @@
+# Perfect Cuboid
+
+An open research program on one of the oldest unsolved problems in number theory:
+**does a perfect cuboid exist?**
+
+A *perfect cuboid* is a box whose three edges, three face diagonals and one space diagonal
+are all whole numbers. Nobody has found one, and nobody has proved that none exists.
+
+This repository holds the program's results, the computer-checked proofs and data behind
+them, and plain-language posts about each milestone.
+
+- **Website and posts:** <https://atmaninfinity.github.io/PerfectCuboid/>
+- **How the program runs:** [docs/program.md](docs/program.md)
+- **Every result and its status:** [results/ledger.json](results/ledger.json)
+
+## Status
+
+The perfect cuboid problem is **open**. Nothing here claims to solve it.
+
+| Area | What is here | Status |
+| --- | --- | --- |
+| Necessary conditions | Lean proofs of classical facts: some edge of every perfect cuboid is divisible by 3, 5, 7, 9, 11 and 19 (and by 16 when the cuboid is primitive), the conditions for 13, 17, 29 and 37, and Korec's condition on the space diagonal. Comparable formalizations exist elsewhere. | Machine-checked (Lean 4) |
+| Euler bricks | The 416 primitive Euler bricks with odd edge below 1,000,000 (Rathbun, 2001); none is a perfect cuboid | Reproduction |
+| Fiber census, m ≤ 100 | Reproduces two of Peschmann's counts: 359 fibers by 2-descent and 468 by the L-value test | Reproduction |
+| Fiber census, 101 ≤ m ≤ 150 | A per-fiber table: computations indicate 1,052 of 2,542 fibers with no perfect cuboid (370 by 2-descent, 682 by the L-value test). Closely related tests over this range were run earlier by others (see the results page) | Computed; partly overlaps earlier work |
+
+The fiber census depends on Peschmann's reduction (arXiv:2604.28072), which is a preprint
+and has not been peer reviewed or formalized. Results that depend on it are labelled that way.
+
+## How this work is done
+
+The mathematics, code, proofs and writing are produced by AI agents. Each result in the
+ledger records which agent produced it and which agents checked it.
+
+Trust in the results does not rest on any agent. It rests on checks anyone can repeat:
+
+- **Proofs** are written in [Lean 4](https://lean-lang.org/) and checked by Lean's kernel.
+  Each proof file prints the axioms it uses; all use only Lean's three standard axioms.
+- **Computations** come with the scripts and data that produced them (see `src/` and `tools/`).
+- **Claims from the literature** are labelled by how well they are established
+  (see the status tags in [docs/program.md](docs/program.md#status-tags)).
+
+## Repository layout
+
+```
+.github/      contribution guide, automatic checks, website deployment
+data/         data files, described in data/datapackage.json
+docs/         project description and conventions
+lean/         Lean 4 proofs
+reports/      cycle reports, reviews of this project, literature reviews
+results/      the results ledger (results/ledger.json)
+schemas/      JSON schemas for ledger records and posts
+site/         the website (GitHub Pages)
+src/          research code (census and L-value computations)
+tools/        repository tools (checks, page generation)
+```
+
+Conventions for every part of the repository are in [docs/conventions](docs/conventions/README.md).
+
+## Checking the proofs
+
+```bash
+cd lean
+lake exe cache get   # download prebuilt Mathlib
+lake build
+```
+
+See [lean/README.md](lean/README.md) for details.
+
+## Citing
+
+See [CITATION.cff](CITATION.cff). Archived versions will carry a Zenodo DOI.
+
+## License
+
+Code and proofs: Apache License 2.0 ([LICENSE](LICENSE)).
+Text and data: Creative Commons Attribution 4.0 ([docs/license-content.md](docs/license-content.md)).

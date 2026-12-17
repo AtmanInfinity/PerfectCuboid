@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atmaninfinity.github.io/PerfectCuboid/schemas/post.schema.json",
+  "title": "PerfectCuboid post front matter",
+  "description": "The YAML block at the top of each file in site/_posts/.",
+  "type": "object",
+  "required": [
+    "layout",
+    "title",
+    "date",
+    "summary",
+    "results",
+    "release",
+    "ai_disclosure",
+    "agents"
+  ],
+  "properties": {
+    "layout": {
+      "const": "post"
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 90
+    },
+    "date": {
+      "description": "Publication date, YYYY-MM-DD.",
+      "type": "string"
+    },
+    "summary": {
+      "description": "One plain sentence shown on the home page.",
+      "type": "string",
+      "maxLength": 200
+    },
+    "milestone": {
+      "description": "Milestone ID from PROGRAM.md, if any (e.g. M1).",
+      "type": "string"
+    },
+    "results": {
+      "description": "Ledger IDs reported in this post.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^R-[0-9]{3}$"
+      }
+    },
+    "status": {
+      "description": "Weakest status tag among the results reported.",
+      "type": "string"
+    },
+    "release": {
+      "description": "Release tag that archives this post, e.g. v0.1.",
+      "type": "string"
+    },
+    "doi": {
+      "description": "Zenodo DOI of that release, once issued.",
+      "type": "string"
+    },
+    "ai_disclosure": {
+      "const": true
+    },
+    "corrects": {
+      "description": "URL of an earlier post this one corrects.",
+      "type": "string"
+    },
+    "agents": {
+      "description": "AI agents that produced or checked the work reported, each with its role.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

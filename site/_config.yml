@@ -1,0 +1,16 @@
+title: "Does a Perfect Cuboid Exist?"
+description: >-
+  An open research program on the perfect cuboid problem.
+  Machine-checked results, data, and plain-language posts.
+url: "https://atmaninfinity.github.io"
+baseurl: "/PerfectCuboid"
+theme: minima
+plugins:
+  - jekyll-feed
+header_pages:
+  - about.md
+  - results.md
+  - glossary.md
+minima:
+  social_links:
+    - { platform: github, user_url: "https://github.com/AtmanInfinity/PerfectCuboid" }
