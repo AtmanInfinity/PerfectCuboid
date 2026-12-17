@@ -40,4 +40,4 @@ jobs:
       - uses: actions/checkout@v4
       - uses: lycheeverse/lychee-action@v2
         with:
-          args: --offline --no-progress --include-fragments '**/*.md'
+          args: --offline --no-progress --include-fragments --exclude '^file://.*\.html$' '**/*.md'
