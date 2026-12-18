@@ -51,3 +51,61 @@
 @misc{simon2011,
   author = {Simon, Denis}, title = {ell.gp: rank computations for elliptic curves over number fields (GP scripts)},
   year = {2011}, note = {GPL; distributed in Sage and in the passagemath-pari wheel 10.8.17}}
+% --- Elliptic curves: L-values, rank and torsion (used by docs/math/certified-l-values.md, face-exclusion.md)
+@book{cremona1997,
+  author = {Cremona, J. E.}, title = {Algorithms for Modular Elliptic Curves}, edition = {2nd},
+  publisher = {Cambridge University Press}, address = {Cambridge}, year = {1997}}
+@article{grosszagier1986,
+  author = {Gross, Benedict H. and Zagier, Don B.}, title = {Heegner points and derivatives of {$L$}-series},
+  journal = {Invent. Math.}, volume = {84}, year = {1986}, pages = {225--320}, doi = {10.1007/BF01388809}}
+@article{kolyvagin1988,
+  author = {Kolyvagin, V. A.}, title = {Finiteness of {$E(\mathbf{Q})$} and {Sha$(E,\mathbf{Q})$} for a subclass of {W}eil curves},
+  journal = {Izv. Akad. Nauk SSSR Ser. Mat.}, volume = {52}, number = {3}, year = {1988}, pages = {522--540}}
+@article{bcdt2001,
+  author = {Breuil, Christophe and Conrad, Brian and Diamond, Fred and Taylor, Richard},
+  title = {On the modularity of elliptic curves over {$\mathbf{Q}$}: wild 3-adic exercises},
+  journal = {J. Amer. Math. Soc.}, volume = {14}, number = {4}, year = {2001}, pages = {843--939},
+  doi = {10.1090/S0894-0347-01-00370-8}}
+@article{mazur1977,
+  author = {Mazur, B.}, title = {Modular curves and the {E}isenstein ideal},
+  journal = {Publ. Math. IH{\'E}S}, volume = {47}, year = {1977}, pages = {33--186}}
+@book{higham2002,
+  author = {Higham, Nicholas J.}, title = {Accuracy and Stability of Numerical Algorithms}, edition = {2nd},
+  publisher = {SIAM}, address = {Philadelphia}, year = {2002}, doi = {10.1137/1.9780898718027}}
+% --- p-adic heights and quadratic Chabauty (used by src/local_heights.py, src/bielliptic_qc.py, the PARI note)
+@incollection{mazursteintate2006,
+  author = {Mazur, Barry and Stein, William and Tate, John}, title = {Computation of $p$-adic heights and log convergence},
+  booktitle = {Doc. Math., Extra Volume: John H. Coates' Sixtieth Birthday}, year = {2006}, pages = {577--614}}
+@article{harvey2008,
+  author = {Harvey, David}, title = {Efficient computation of $p$-adic heights},
+  journal = {LMS J. Comput. Math.}, volume = {11}, year = {2008}, pages = {40--59}, eprint = {0708.3404}, archivePrefix = {arXiv}}
+@article{steinwuthrich2013,
+  author = {Stein, William and Wuthrich, Christian}, title = {Algorithms for the arithmetic of elliptic curves using {I}wasawa theory},
+  journal = {Math. Comp.}, volume = {82}, year = {2013}, pages = {1757--1792}, doi = {10.1090/S0025-5718-2012-02649-4}}
+@article{bianchi2020,
+  author = {Bianchi, Francesca}, title = {Quadratic {C}habauty for (bi)elliptic curves and {K}im's conjecture},
+  journal = {Algebra Number Theory}, volume = {14}, number = {9}, year = {2020}, pages = {2369--2416},
+  doi = {10.2140/ant.2020.14.2369}, eprint = {1904.04622}, archivePrefix = {arXiv}}
+@misc{bianchipadurariu2022,
+  author = {Bianchi, Francesca and Padurariu, Oana}, title = {Rational points on rank 2 genus 2 bielliptic curves in the {LMFDB}},
+  year = {2022}, eprint = {2212.11635}, archivePrefix = {arXiv}}
+@misc{bdhs2024,
+  author = {Betts, L. Alexander and Duque-Rosero, Juanita and Hashimoto, Sachi and Spelier, Pim},
+  title = {Local heights on hyperelliptic curves and quadratic {C}habauty}, year = {2024}, eprint = {2401.05228}, archivePrefix = {arXiv}}
+@misc{sage34790,
+  author = {{The Sage Developers}}, title = {Issue 34790: $p$-adic heights assume a minimal model (fixed by pull request 35614)},
+  howpublished = {\url{https://github.com/sagemath/sage/issues/34790}}, urldate = {2026-12-17}}
+% --- Software (cite the version used; see docs/reproduce.md)
+@manual{pari2191,
+  organization = {{The PARI~Group}}, title = {{PARI/GP} version \texttt{2.19.1}}, address = {Univ. Bordeaux},
+  note = {available from \url{https://pari.math.u-bordeaux.fr/}}, urldate = {2026-12-18}}
+@misc{cypari2,
+  author = {{The SageMath developers}}, title = {cypari2 2.2.9: {P}ython interface to {PARI}},
+  howpublished = {\url{https://github.com/sagemath/cypari2}}, urldate = {2026-12-18}}
+@misc{lean4,
+  author = {{The Lean FRO}}, title = {Lean 4, version 4.37.0}, howpublished = {\url{https://github.com/leanprover/lean4}},
+  urldate = {2026-12-18}}
+@inproceedings{mathlib2020,
+  author = {{The mathlib Community}}, title = {The {L}ean mathematical library},
+  booktitle = {Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)},
+  year = {2020}, pages = {367--381}, doi = {10.1145/3372885.3373824}, note = {Used at commit 863b4fa}}

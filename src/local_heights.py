@@ -1,4 +1,4 @@
-"""Exact local heights at primes q != p, in the normalisation of Bianchi (arXiv:1904.04622, Sec. 2) and of PARI.
+"""Exact local heights at primes q != p, in the normalisation of Bianchi [bianchi2020, Sec. 2] and of PARI.
 
 A local height at q is returned as a rational number c with lambda_q(P) = c * log(q); "log" is the cyclotomic character
 (log_p) in the p-adic setting and the real log in the real setting. Conventions (Bianchi, Lemma 2.1 and eq. (4)):

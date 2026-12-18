@@ -1,5 +1,5 @@
 """Bielliptic quadratic Chabauty for X: y^2 = x^6 + a4 x^4 + a2 x^2 + a0 (a6 = 1), after Balakrishnan-Dogra and Bianchi
-(arXiv:1904.04622, Thm 6.1 with the Remark 6.2 fix). A known method; this is our own implementation in PARI.
+[bianchi2020, Thm 6.1 with the Remark 6.2 fix]. A known method; this is our own implementation in PARI.
 
 Quotients E1: y^2 = x^3 + a4 x^2 + a2 x + a0 (phi1(x, y) = (x^2, y)), E2: y^2 = x^3 + a2 x^2 + a4 a0 x + a0^2
 (phi2(x, y) = (a0/x^2, a0 y/x^3)); Q1 = (0, sqrt a0), Q2 = (0, a0). For i in {1, 2}, j = 3 - i:

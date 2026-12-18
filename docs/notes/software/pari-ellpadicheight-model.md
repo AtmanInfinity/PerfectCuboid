@@ -28,7 +28,7 @@ h(E,P) - h(F,Q)
 ```
 
 On the original model the value agrees, up to sign convention, with the published 5-adic height
-of 37a (Harvey, arXiv:0708.3404, Sage: 4·5 + 3·5² + 3·5³ + 4·5⁴ + O(5⁵)).
+of 37a (Harvey [harvey2008, §7], Sage: 4·5 + 3·5² + 3·5³ + 4·5⁴ + O(5⁵)).
 
 Both models in the example are minimal (u = 1), so this is not a question of minimal models.
 Other changes of model, same curve and point (PARI 2.19.1):
@@ -56,8 +56,8 @@ invariance under three changes of model). No ledger result used the p-adic heigh
 With x = x′ + r, the differentials satisfy ω′ = ω and η′ = x′ω = η − rω, so the class fω + gη has
 coordinates f′ = f + r·g, g′ = g in the new basis. The documented identity s₂ = b₂/12 − E₂/12
 (with E₂ depending only on (E, ω)) gives s₂′ = s₂ + r, which PARI reproduces. Then f′ − s₂′g′ =
-f − s₂g: the canonical height does not depend on the model (Mazur, Stein and Tate; Stein and
-Wuthrich, Math. Comp. 82 (2013)).
+f − s₂g: the canonical height does not depend on the model (Mazur, Stein and Tate [mazursteintate2006]; Stein and
+Wuthrich [steinwuthrich2013]).
 
 ## Search for prior reports (2026-12-17)
 
@@ -65,10 +65,12 @@ The PARI documentation (html-stable), the pari-users and pari-dev archives and t
 searched for reports of `ellpadicheight` or `ellpadics2` depending on the model; none was found.
 Related, fixed problems exist for other functions (for example `ellheight` on non-minimal models
 over number fields, pari-users, December 2023). A similar but different problem in SageMath's
-p-adic heights (non-minimal models) was reported as Sage issue #34790 and fixed. A literature
+p-adic heights (non-minimal models) was reported as Sage issue #34790 [sage34790] and fixed. A literature
 and changelog search (2026-12-17) found no report or fix for this one; the PARI bug list itself
 could not be read from here.
 
 ## Where to share
 
-The PARI bug tracker (https://pari.math.u-bordeaux.fr/Bugs/), with the minimal example above.
+This project has not filed the problem with the PARI bug tracker
+(https://pari.math.u-bordeaux.fr/Bugs/); this public note is the record of it. Anyone who
+wishes may report it there with the minimal example above.
