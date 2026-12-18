@@ -9,3 +9,9 @@
   Its metadata comes from `.zenodo.json`.
 - **Citation**: `CITATION.cff` follows [Citation File Format 1.2](https://citation-file-format.github.io/)
   and is updated with each release.
+- **Notes** for each release are kept in `docs/releases/vMAJOR.MINOR.PATCH.md` and copied into
+  the GitHub release; Zenodo archives the release and returns its DOI, which is then added to
+  `CITATION.cff` and the README.
+- **Side developments** (a reusable tool, a note on a bug found in other software) stay in this
+  repository: a tool gets its own folder under `src/` with tests and a short README, and is
+  listed in the release notes. No separate repositories.
