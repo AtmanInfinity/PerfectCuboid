@@ -1,4 +1,4 @@
-/- PerfectCuboid program — Cycle 1 divisibility lemma (core Lean 4, no Mathlib). -/
+/- Does a Perfect Cuboid Exist? — Cycle 1 divisibility lemma (core Lean 4, no Mathlib). -/
 set_option maxRecDepth 100000
 set_option synthInstance.maxHeartbeats 0
 set_option synthInstance.maxSize 100000

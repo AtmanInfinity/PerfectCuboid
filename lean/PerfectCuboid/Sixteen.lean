@@ -1,5 +1,5 @@
 /-
-PerfectCuboid program — Cycle 3, task F2 (core Lean 4, no Mathlib).
+Does a Perfect Cuboid Exist? — Cycle 3, task F2 (core Lean 4, no Mathlib).
 Theorem: in every PRIMITIVE Euler brick (gcd(a,b,c) = 1), some edge is divisible by 16.
 Hence the same holds for every primitive perfect cuboid.
 

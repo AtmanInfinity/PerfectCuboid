@@ -1,5 +1,5 @@
 /-
-PerfectCuboid program — Cycle 5 (Lean 4.37 + Mathlib, built in the cloud).
+Does a Perfect Cuboid Exist? — Cycle 5 (Lean 4.37 + Mathlib, built in the cloud).
 Korec (1992) / Roberts (2010): in a primitive perfect cuboid, no prime p ≡ 3 (mod 4)
 divides the space diagonal g.  Each body triangle (edge, opposite face diagonal, g) writes g²
 as a sum of two squares; a prime p ≡ 3 mod 4 dividing a sum of two squares divides both

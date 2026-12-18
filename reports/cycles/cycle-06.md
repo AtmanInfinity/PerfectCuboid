@@ -1,4 +1,4 @@
-# PerfectCuboid program — Cycle 6 Report
+# Cycle 6 Report
 
 Cycle 6 | 2026-12-17 | cloud | PARI/GP via cypari2 2.2.9 | agents: Claude (Anthropic); outside audit by ChatGPT (OpenAI)
 

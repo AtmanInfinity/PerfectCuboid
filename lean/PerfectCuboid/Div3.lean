@@ -1,4 +1,4 @@
-/- PerfectCuboid program — Cycle 1 divisibility lemma (core Lean 4, no Mathlib). -/
+/- Does a Perfect Cuboid Exist? — Cycle 1 divisibility lemma (core Lean 4, no Mathlib). -/
 set_option maxRecDepth 100000
 
 def IsPerfectCuboid (a b c d e f g : Nat) : Prop :=

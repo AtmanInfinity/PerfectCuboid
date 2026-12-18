@@ -22,5 +22,5 @@ checks. Each result records which agent produced it and which agents checked it.
 
 ## More
 
-How the program works, and its status tags, are described in
-[PROGRAM.md](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/program.md).
+How the project works, and its status tags, are described in
+[docs/program.md](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/program.md).

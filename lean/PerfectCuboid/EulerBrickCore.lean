@@ -1,4 +1,4 @@
-/- Perfect Cuboid Program — Euler-brick lemmas (core Lean 4, no Mathlib).
+/- Does a Perfect Cuboid Exist? — Euler-brick lemmas (core Lean 4, no Mathlib).
 These use only the three face equations; the space diagonal is not used. -/
 set_option maxRecDepth 100000
 set_option synthInstance.maxHeartbeats 0

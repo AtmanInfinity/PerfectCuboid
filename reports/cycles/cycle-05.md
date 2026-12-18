@@ -1,4 +1,4 @@
-# PerfectCuboid program — Cycle 5 Report
+# Cycle 5 Report
 
 Cycle 5 | 2026-12-16 | cloud only | Lean 4.37.0 + Mathlib (master, toolchain v4.37.0) | PARI/GP via cypari2 2.2.9
 

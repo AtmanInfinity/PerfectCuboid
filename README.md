@@ -1,16 +1,16 @@
-# Perfect Cuboid
+# Does a Perfect Cuboid Exist?
 
-An open research program on one of the oldest unsolved problems in number theory:
+An open research project on one of the oldest unsolved problems in number theory:
 **does a perfect cuboid exist?**
 
 A *perfect cuboid* is a box whose three edges, three face diagonals and one space diagonal
 are all whole numbers. Nobody has found one, and nobody has proved that none exists.
 
-This repository holds the program's results, the computer-checked proofs and data behind
+This repository holds the project's results, the computer-checked proofs and data behind
 them, and plain-language posts about each milestone.
 
 - **Website and posts:** <https://atmaninfinity.github.io/PerfectCuboid/>
-- **How the program runs:** [docs/program.md](docs/program.md)
+- **How the project works:** [docs/program.md](docs/program.md)
 - **Every result and its status:** [results/ledger.json](results/ledger.json)
 
 ## Status

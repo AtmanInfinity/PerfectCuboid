@@ -1,5 +1,5 @@
 /-
-PerfectCuboid program — Cycle 1 formal lemmas (core Lean 4, no Mathlib).
+Does a Perfect Cuboid Exist? — Cycle 1 formal lemmas (core Lean 4, no Mathlib).
 Every theorem is kernel-checked; `#print axioms` is logged at the end.
 -/
 

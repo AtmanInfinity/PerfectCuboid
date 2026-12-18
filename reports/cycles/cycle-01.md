@@ -1,4 +1,4 @@
-# PerfectCuboid program — Cycle 1 Report
+# Cycle 1 Report
 
 Cycle 1 | 2026-12-15 | Lean toolchain: UNAVAILABLE in this workspace (download blocked, HTTP 403)
 

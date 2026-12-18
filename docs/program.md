@@ -1,4 +1,4 @@
-# The PerfectCuboid program
+# Does a Perfect Cuboid Exist? How the project works
 
 ## Aim
 
@@ -40,7 +40,7 @@ Every result in [results/ledger.json](../results/ledger.json) has exactly one ta
 
 ## Work cycles
 
-The program runs in cycles. Each cycle takes the next open item below, does the work,
+The project runs in cycles. Each cycle takes the next open item below, does the work,
 verifies it, and ends with a report in [reports/cycles/](../reports/cycles/).
 
 ## Open work
