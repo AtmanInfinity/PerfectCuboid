@@ -488,6 +488,56 @@
           }
         ]
       }
+    },
+    {
+      "name": "lcert_m101_150",
+      "type": "table",
+      "path": "lvalues/lcert_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Certified sums for L(E,1) (src/lcert) on candidate pair curves (E_UV, E_UW, E_VW with torsion 4, root number +1, no point found) of fibers with 101 ≤ m ≤ 150 undecided by R-013 and R-015. S is the partial sum of the first `terms` terms; certified is True when |S| exceeds tail_bound + round_bound, i.e. L(E,1) ≠ 0.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer"
+          },
+          {
+            "name": "n",
+            "type": "integer"
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "conductor",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "S",
+            "type": "number"
+          },
+          {
+            "name": "tail_bound",
+            "type": "number"
+          },
+          {
+            "name": "round_bound",
+            "type": "number"
+          },
+          {
+            "name": "certified",
+            "type": "boolean"
+          }
+        ]
+      }
     }
   ],
   "name": "perfect-cuboid-data",

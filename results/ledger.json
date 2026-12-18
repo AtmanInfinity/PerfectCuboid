@@ -771,7 +771,7 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "a1495b818871ce3e542a2c73687ab88d4527714f42358ef4d59b6c41a1d8cbf6"
+          "sha256": "a8d0c0cf83b8ee7c6e78b6ded421d198e0ff1ccabdef5a1f592d8a9a0f2878fd"
         },
         {
           "kind": "script",
@@ -806,6 +806,100 @@
       "updated": "2026-12-17",
       "novelty_review": {
         "path": "reports/literature/2026-12-17-novelty-review-r015.md",
+        "date": "2026-12-17",
+        "verdict": "extension"
+      }
+    },
+    {
+      "id": "R-016",
+      "title": "125 further fibers with 101 ≤ m ≤ 150 excluded by certified L(E,1) ≠ 0 on pair curves",
+      "statement": "For the fibers with 101 ≤ m ≤ 150 left undecided by R-013 and R-015, the pair curves E_UW and E_UV with torsion of order 4, root number +1 and no point found by 2-descent were tested by a direct sum for L(E,1) with an explicit tail bound and rounding bound (docs/math/certified-l-values.md). L(E,1) ≠ 0 was certified for 123 E_UW and 10 E_UV curves, so these curves have rank 0 (modularity, Gross–Zagier, Kolyvagin) and 125 further fibers are excluded by the argument of R-013. Together with R-013 and R-015: 2,119 of 2,542 fibers excluded, 423 undecided by these tests. 77 E_UV curves (conductors up to about 10^16) were not yet tested.",
+      "plain": "For 125 more bins, a carefully bounded calculation shows a key number (the L-value) is not zero, which proves the curve has no extra points. 423 bins from 101 to 150 are still open.",
+      "status": "COMPUTATIONAL",
+      "novelty": "extension",
+      "scope_note": "Method known (Cipollini, arXiv:2609.14526, certifies central L-values for m <= 100; Peschmann, arXiv:2604.28072). No per-fiber published list for 101 <= m <= 150 found. a_p are taken from PARI (ellap) and not checked independently. See reports/literature/2026-12-17-novelty-review-r016.md.",
+      "sources": [
+        "M. Cipollini, arXiv:2609.14526",
+        "R. Peschmann, arXiv:2604.28072",
+        "J. E. Cremona, Algorithms for modular elliptic curves, 2nd ed., section 2.11"
+      ],
+      "depends_on": [
+        {
+          "ref": "R-013",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "R-015",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "docs/math/face-exclusion.md",
+          "status": "PROVED-PEER"
+        },
+        {
+          "ref": "docs/math/certified-l-values.md (Gross-Zagier, Kolyvagin; modularity)",
+          "status": "PROVED-PEER"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "data",
+          "path": "data/lvalues/lcert_m101_150.csv",
+          "sha256": "8ce6a1ebe18d24e5e5b2387eedddd36f36f058a599f29a52436c98d506089792"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert/lcert.c",
+          "sha256": "5054b218298eefec1833e30b0a6d38ebc37901a93c4b694d9eb714f7a8bf1074"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert/__init__.py",
+          "sha256": "747acc67844c1109057a04e889960a01d64060f4afd48da2d1fc868419e9ec3f"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert_census.py",
+          "sha256": "de25d0e8d19b1a1fb5da19a5fe7f5dde0155f023d02019f9f21423df116cdb76"
+        },
+        {
+          "kind": "script",
+          "path": "src/fiber_status.py",
+          "sha256": "a8d0c0cf83b8ee7c6e78b6ded421d198e0ff1ccabdef5a1f592d8a9a0f2878fd"
+        },
+        {
+          "kind": "report",
+          "path": "docs/math/certified-l-values.md",
+          "sha256": "e1449649df4d0357d4254a0abd0e5064af39eda66556f8dbc7db82627d6971a6"
+        }
+      ],
+      "produced_by": [
+        "Claude (Anthropic)"
+      ],
+      "checked_by": [
+        {
+          "by": "Claude (Anthropic)",
+          "method": "known-answer tests: published L(11a1,1); PARI ellL1 on 14a1, 15a1, 27a1, 36a1 and a cuboid pair curve; 389a1 (rank 2) not certified",
+          "outcome": "pass",
+          "evidence": "tests/test_lcert.py"
+        },
+        {
+          "by": "Claude (Anthropic)",
+          "method": "on the E_UW curves the certified sums agree with PARI's earlier numerical ellL1 values (e.g. (103,70): 2.5735114525 vs 2.573511452399)",
+          "outcome": "consistent",
+          "evidence": "data/lvalues/lcert_m101_150.csv"
+        },
+        {
+          "by": "Claude (Anthropic)",
+          "method": "no curve certified here has a 2-descent rank lower bound > 0 (all have lower bound 0 by construction of the candidate list)",
+          "outcome": "consistent",
+          "evidence": "data/census/pair_census_m101_150.csv"
+        }
+      ],
+      "first_cycle": 8,
+      "updated": "2026-12-17",
+      "novelty_review": {
+        "path": "reports/literature/2026-12-17-novelty-review-r016.md",
         "date": "2026-12-17",
         "verdict": "extension"
       }

@@ -38,6 +38,14 @@ Rank is the same on isogenous curves, so a 2-descent bound of 0 on any isogenous
 This takes about a second per curve. Applied to the 640 fibers left by R-013, it excludes 92 more
 (1,994 of 2,542; 548 undecided). Method known (Cipollini uses a stronger form for m ≤ 100).
 
+### 2c′. Certified L-values (R-016)
+
+A direct sum for L(E, 1) with explicit tail and rounding bounds (`src/lcert`,
+`docs/math/certified-l-values.md`) takes seconds on E_UW and one to ten minutes on E_UV.
+L(E, 1) ≠ 0 is certified for 123 E_UW and 10 E_UV curves: 125 further fibers excluded
+(2,119 of 2,542; 423 undecided). 77 E_UV curves are not yet tested; the E_VW curves tested
+(62) all have L(E, 1) numerically zero.
+
 ### 2d. A search for congruence families (G2)
 
 No residue class (m mod q, n mod q) with 3 ≤ q ≤ 32 and at least 20 fibers has a pair curve of

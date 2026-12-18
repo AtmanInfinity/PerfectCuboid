@@ -25,6 +25,7 @@ Status tags are explained in [docs/program.md](https://github.com/AtmanInfinity/
 | R-013 | 1,902 of 2,542 fibers with 101 ≤ m ≤ 150 excluded by five factor curves | `COMPUTATIONAL` | extension |
 | R-014 | E_2b has torsion Z/2 × Z/8 on every fiber; rank 0 excludes the fiber (known; checked here) | `COMPUTATIONAL` | known |
 | R-015 | 92 further fibers with 101 ≤ m ≤ 150 excluded by 2-descent on isogenous curves | `COMPUTATIONAL` | extension |
+| R-016 | 125 further fibers with 101 ≤ m ≤ 150 excluded by certified L(E,1) ≠ 0 on pair curves | `COMPUTATIONAL` | extension |
 
 ## R-001: The Halcke brick is an Euler brick but not a perfect cuboid
 
@@ -327,3 +328,27 @@ A quicker way to show a curve has no extra points: check its 'relatives' (curves
 **Scope:** Method known (Cipollini, arXiv:2609.14526, uses higher 2-isogeny descent for m <= 100, which he settles completely). No per-fiber published list for 101 <= m <= 150 found. See reports/literature/2026-12-17-novelty-review-r015.md.
   
 **Files:** [`data/census/isogeny_rank_m101_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/isogeny_rank_m101_150.csv), [`src/isogeny_rank.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/isogeny_rank.py), [`src/fiber_status.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_status.py), [`src/fiber_curves.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_curves.py)
+
+## R-016: 125 further fibers with 101 ≤ m ≤ 150 excluded by certified L(E,1) ≠ 0 on pair curves
+
+For 125 more bins, a carefully bounded calculation shows a key number (the L-value) is not zero, which proves the curve has no extra points. 423 bins from 101 to 150 are still open.
+
+**Statement.** For the fibers with 101 ≤ m ≤ 150 left undecided by R-013 and R-015, the pair curves E_UW and E_UV with torsion of order 4, root number +1 and no point found by 2-descent were tested by a direct sum for L(E,1) with an explicit tail bound and rounding bound (docs/math/certified-l-values.md). L(E,1) ≠ 0 was certified for 123 E_UW and 10 E_UV curves, so these curves have rank 0 (modularity, Gross–Zagier, Kolyvagin) and 125 further fibers are excluded by the argument of R-013. Together with R-013 and R-015: 2,119 of 2,542 fibers excluded, 423 undecided by these tests. 77 E_UV curves (conductors up to about 10^16) were not yet tested.
+
+**Status:** `COMPUTATIONAL`
+  
+**Depends on:** R-013 (COMPUTATIONAL); R-015 (COMPUTATIONAL); docs/math/face-exclusion.md (PROVED-PEER); docs/math/certified-l-values.md (Gross-Zagier, Kolyvagin; modularity) (PROVED-PEER)
+  
+**Sources:** M. Cipollini, arXiv:2609.14526; R. Peschmann, arXiv:2604.28072; J. E. Cremona, Algorithms for modular elliptic curves, 2nd ed., section 2.11
+  
+**Produced by:** Claude (Anthropic)
+  
+**Checked by:** Claude (Anthropic): known-answer tests: published L(11a1,1); PARI ellL1 on 14a1, 15a1, 27a1, 36a1 and a cuboid pair curve; 389a1 (rank 2) not certified. Outcome: pass.
+  
+**Checked by:** Claude (Anthropic): on the E_UW curves the certified sums agree with PARI's earlier numerical ellL1 values (e.g. (103,70): 2.5735114525 vs 2.573511452399). Outcome: consistent.
+  
+**Checked by:** Claude (Anthropic): no curve certified here has a 2-descent rank lower bound > 0 (all have lower bound 0 by construction of the candidate list). Outcome: consistent.
+  
+**Scope:** Method known (Cipollini, arXiv:2609.14526, certifies central L-values for m <= 100; Peschmann, arXiv:2604.28072). No per-fiber published list for 101 <= m <= 150 found. a_p are taken from PARI (ellap) and not checked independently. See reports/literature/2026-12-17-novelty-review-r016.md.
+  
+**Files:** [`data/lvalues/lcert_m101_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/lcert_m101_150.csv), [`src/lcert/lcert.c`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert/lcert.c), [`src/lcert/__init__.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert/__init__.py), [`src/lcert_census.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert_census.py), [`src/fiber_status.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_status.py), [`docs/math/certified-l-values.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/certified-l-values.md)

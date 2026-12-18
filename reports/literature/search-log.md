@@ -57,3 +57,11 @@ and the review or note that uses it. Sources go in `references.bib`.
   That rank is an isogeny invariant, and descent via isogenies, are textbook (e.g. arXiv:2611.08029, Sec. 2.1).
 - Verdict: the METHOD is known (Cipollini uses a stronger form for m <= 100). New here is only the per-fiber data for
   101 <= m <= 150. Label: extension.
+
+## 2026-12-17 — certified central L-values for large conductors
+- Source: the search above (same queries) and Cipollini 2026 (arXiv:2609.14526), which proves rank 0 for 23 E_UW curves
+  with m <= 100 by a "central L-value enclosure"; Peschmann 2026 (arXiv:2604.28072) uses exact L(E,1)/Omega by modular
+  symbols. The series L(E,1) = 2 sum a_n/n exp(-2 pi n/sqrt N) for root number +1 is in Cremona, Algorithms for modular
+  elliptic curves (2nd ed.), section 2.11.
+- Verdict: the METHOD is known. New here: a small, tested C implementation with explicit tail and rounding bounds that runs
+  on conductors near 1e14 in about a minute, and the per-fiber results for 101 <= m <= 150. Label: extension.
