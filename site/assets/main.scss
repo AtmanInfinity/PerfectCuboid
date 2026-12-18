@@ -1,0 +1,27 @@
+---
+# Site theme: colours and type from docs/conventions/site.md (minima 2.5 variables, then a few rules).
+---
+$text-color: #1d2433;
+$background-color: #fbfaf7;
+$brand-color: #1f5f8b;
+$grey-color: #6b6b6b;
+$grey-color-light: #d9dee3;
+$base-font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$base-font-size: 17px;
+$base-line-height: 1.6;
+$content-width: 820px;
+
+@import "minima";
+
+.site-header { border-top: 5px solid #c2711b; background: #ffffff; }
+.site-title, .site-title:visited { color: #1d2433; font-weight: 600; }
+h1, h2, h3 { color: #123c5a; font-weight: 600; }
+a { color: #1f5f8b; }
+a:visited { color: #123c5a; }
+figure { margin: 1.5em 0; }
+figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+figcaption { color: #4a5360; font-size: 0.9em; margin-top: 0.5em; }
+.status-open { color: #a25d14; font-weight: 600; }
+table { border-collapse: collapse; }
+table th { background: #eef3f7; }
+table td, table th { border: 1px solid #d9dee3; padding: 6px 10px; }
