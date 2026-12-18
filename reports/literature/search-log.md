@@ -1,0 +1,50 @@
+# Search log
+
+One line per literature search, newest first, so searches are not repeated. Each line: date, what was
+searched (the mathematical object in its standard forms, not only its cuboid use), where, outcome,
+and the review or note that uses it. Sources go in `references.bib`.
+
+| Date | Object searched | Where | Outcome | Used in |
+| --- | --- | --- | --- | --- |
+| 2026-12-17 | Rational points on genus-5 intersections of three diagonal quadrics (our fiber curve in standard form: X0²+U²X1²=X2², X0²+V²X1²=X3², X0²+W²X1²=X4²); two-cover descent; covering collections | arXiv search | Standard method found: `gonzalezjimenez2013` (covering + elliptic Chabauty over a quadratic field, needs rank < degree, implemented in Magma); `bruinstoll2009`; `hast2022`. Cipollini's 'classes' are the twists δ of such a covering collection | cycle notes |
+| 2026-12-17 | Cipollini's method (classes, Q(i) cover, C±, E±) | arXiv PDF of `cipollini2026` | Class splitting is per fiber and only partly derived in the paper | cycle notes (not yet a review) |
+| 2026-12-17 | R-012 to R-014: E3 rank-0 faces; five factor curves; y² = x(x + a⁴)(x + b⁴) torsion | arXiv, journals, GitHub, MathSciNet/zbMATH/OEIS/MathOverflow where reachable | R-014 known (`kubert1976`, `ono1996`, `degrey2024`, `yachi2026`); R-012/R-013 extensions | 2026-12-17-novelty-review-r012-r014.md |
+| 2026-12-17 | R-001 to R-011 (classical conditions, E3 census, L-values) | web research | reproductions or partly overlapping | 2026-12-17-novelty-review.md |
+| 2026-12-17 | "perfect cuboid" new preprints | arXiv | nothing new for per-fiber pair-curve L-values | cycle notes |
+
+## 2026-12-17 — lighter routes for elliptic Chabauty over large quadratic fields
+- Query: "elliptic Chabauty quadratic field large class number 2-descent without class group computation" (web).
+- Found: Mourao 2011 (arXiv:1111.5506; notes Bruin's method fails when current tools cannot handle the field), Fisher 2015
+  (arXiv:1509.03234, higher descents with a 2-torsion point), Balakrishnan et al. quadratic Chabauty over number fields.
+- No lighter route found for descent over fields with large class groups; the cost is a known practical limit.
+
+## 2026-12-17 — Mordell-Weil sieve on cuboid fibers
+- Query: "perfect cuboid Mordell-Weil sieve elliptic curve rank one fiber rational cuboid" (web).
+- Found: Cipollini 2026 (arXiv:2609.14526) already uses Mordell-Weil images modulo several good primes with CRT, and a
+  p-adic height sieve, on rank-one quotients; Peschmann 2026 (arXiv:2604.28072) names Mordell-Weil sieving as a natural
+  next step. Verdict: the TECHNIQUE is known for cuboid fibers; applying it to E_2b alone (rank 1, condition "X a nonzero
+  square") is a variant to be reviewed before any novelty claim. Default label: known.
+
+## 2026-12-17 — quadratic Chabauty recipe for bielliptic genus-2 curves
+- Source read: Balakrishnan, "Explicit quadratic Chabauty over number fields" (Israel J. Math.; NSF PAR 10283220), Section 5
+  and the algorithm in Section 6-7. Over Q this specialises the Balakrishnan-Dogra bielliptic genus-2 method.
+- Relevance: our genus-2 curve w^2=(t^2+U^2)(t^2+V^2)(t^2+W^2) is bielliptic of the form y^2 = x^6 + a4 x^4 + a2 x^2 + a0,
+  with quotients E_2a and E_2b. Cipollini's package already uses "bielliptic quadratic Chabauty" on 15 fibers (method 06).
+  Verdict: known method; our use would be an application, labelled known.
+
+## 2026-12-17 — avoiding avoidable mistakes in research code
+- Queries: "best practices avoiding errors in computational mathematics research code testing known-answer tests";
+  "Good enough practices in scientific computing defensive programming assertions"; "property-based testing scientific
+  software metamorphic testing oracle problem" (web).
+- Used: Wilson et al., Best Practices for Scientific Computing (PLoS Biol 2014; arXiv:1210.0530); Wilson et al., Good Enough
+  Practices (PLoS Comput Biol 2017); Kanewala and Chen, Metamorphic Testing for scientific software; Kanewala and Bieman,
+  Testing Scientific Software: a systematic review (arXiv:1804.01954). Adopted in docs/conventions/code.md "Testing and
+  mistake-proofing"; tests/ added.
+
+## 2026-12-17 — worked examples for bielliptic quadratic Chabauty over Q (known-answer test source)
+- Query: "Balakrishnan Dogra quadratic Chabauty bielliptic genus 2 example over Q worked example" (web).
+- Found: Bianchi, "Quadratic Chabauty for (bi)elliptic curves and Kim's conjecture" (arXiv:1904.04622), Sec. 6, which uses
+  p-adic sigma functions (available in PARI) instead of double Coleman integrals and removes the ordinarity assumption;
+  Bianchi-Padurariu, rational points on 411 rank-2 bielliptic genus-2 curves in the LMFDB (arXiv:2212.11635), example
+  X_w: y^2 = x^6 + x^2 + 1 (both quotients rank 1); Finnerty 2025 (arXiv:2507.03784). Plan: reproduce one published
+  example as a known-answer test before running on cuboid fibers.
