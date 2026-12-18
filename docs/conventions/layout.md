@@ -45,7 +45,7 @@ table and to `tools/check_layout.py` in the same change.
 - No spaces or special characters.
 - Ranges in names: `m2_100` means 2 ≤ m ≤ 100.
 - Dates as `YYYY-MM-DD` at the start of a name (`2026-12-16-chatgpt-novelty-audit`).
-- Exceptions: names that a tool requires (`README.md`, `LICENSE`, `CITATION.cff`), Lean
+- Exceptions: names that a tool requires (`README.md`, `LICENSE`, `CITATION.cff`, Python's `__init__.py`), Lean
   module names, which follow Lean's `UpperCamelCase` convention, and files inside a review in
   `reports/reviews/<review>/` and vendored third-party code in `src/vendor/<name>/`, which keep the
   names their authors gave them.

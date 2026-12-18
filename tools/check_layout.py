@@ -15,7 +15,7 @@ ROOT_FILES = {"README.md", "LICENSE", "CITATION.cff", ".zenodo.json", ".gitignor
 ROOT_DIRS = {".github", "data", "docs", "lean", "reports", "results", "schemas", "site", "src", "tests", "tools"}
 NAME_OK = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
 # Names required by tools or kept exactly as an outside contributor supplied them.
-NAME_EXEMPT = {"README.md", "LICENSE", "CITATION.cff", "CONTRIBUTING.md"}
+NAME_EXEMPT = {"README.md", "LICENSE", "CITATION.cff", "CONTRIBUTING.md", "__init__.py"}
 
 
 def name_ok(parts: list[str], part: str) -> bool:
