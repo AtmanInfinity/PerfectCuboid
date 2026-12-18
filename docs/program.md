@@ -50,6 +50,7 @@ Two directions, pursued with equal weight:
 1. **Every fiber in a range.** Settle each admissible fiber with 101 ≤ m ≤ 150, one by one,
    using several curves attached to the fiber and, for the hardest fibers, the methods of
    Cipollini (arXiv:2609.14526), a preprint that reports settling the range m ≤ 100.
+   Progress: 2,119 of the 2,542 fibers excluded, 423 open (R-013, R-015, R-016).
 2. **Infinitely many fibers at once.** Look for a theorem that rules out perfect cuboids on an
    infinite family of fibers, guided by patterns in the per-fiber data.
 
@@ -57,7 +58,7 @@ Both use established methods and, where the evidence supports it, new ones. Earl
 
 | ID | Item | Status |
 | --- | --- | --- |
-| M1 | The 1,355 fibers with m ≤ 150 left undecided by 2-descent (L-value test) | done: 1,150 indicated, 205 open |
+| M1 | The 1,355 fibers with m ≤ 150 left undecided by 2-descent (L-value test) | done: 1,150 indicated, 205 open; L-values now certified (see R-010, R-011) |
 | M3 | Independent checks of the fiber results | in progress |
 | M4 | Formalize the fiber method in Lean | not started |
 | F-A | Collect the Lean proofs into one library | in progress |

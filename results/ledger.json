@@ -439,6 +439,11 @@
           "kind": "script",
           "path": "src/fiber_curves.py",
           "sha256": "86e0997d547fc8a4967fa2c1df3da1eb6ae54d476e0b10452f34604490b4e746"
+        },
+        {
+          "kind": "data",
+          "path": "data/lvalues/e3_lcert_m2_150.csv",
+          "sha256": "1f01fd923c44311eeb4738372eaa9f16e8d1219068bdcdc06ea945b818437143"
         }
       ],
       "produced_by": [
@@ -453,6 +458,12 @@
           "method": "scripts refactored to share src/fiber_curves.py (DRY); the refactored scripts rerun on samples (E3 census 181 fibers, pair census 82, E_2 census 8) reproduce the recorded data exactly",
           "outcome": "identical output",
           "evidence": "src/fiber_curves.py"
+        },
+        {
+          "by": "Claude (Anthropic)",
+          "method": "certified sum for L(E3,1) with explicit tail and rounding bounds (src/lcert, docs/math/certified-l-values.md) on all 468 curves (m ≤ 100)",
+          "outcome": "L(E3,1) ≠ 0 certified on all 468; the sums agree with the earlier numerical values to within the stated bounds (largest difference 0.0044)",
+          "evidence": "data/lvalues/e3_lcert_m2_150.csv"
         }
       ]
     },
@@ -460,7 +471,7 @@
       "id": "R-011",
       "title": "Fiber census, 101 ≤ m ≤ 150: 682 more fibers ruled out by the L-value test",
       "statement": "Of the 831 fibers with 101 ≤ m ≤ 150 where 2-descent left the rank of E3 undecided, 682 have L(E3,1) ≠ 0, hence rank 0, so they contain no perfect cuboid. The other 149 have L(E3,1) = 0 numerically. With R-009, 1052 of the 2542 admissible fibers in this range are ruled out.",
-      "plain": "For bins labelled 101 to 150, the L-value test indicates 682 more bins with no perfect cuboid (1,052 in total). We list the L-value for every bin; we did not find such a list published elsewhere.",
+      "plain": "For bins labelled 101 to 150, the L-value test shows 682 more bins with no perfect cuboid (1,052 in total); each L-value is now certified with a guaranteed error bound. We list the L-value for every bin; we did not find such a list published elsewhere.",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
       "scope_note": "Partially overlapping with earlier work. E3 is 2-isogenous over Q to the face-cuboid curve y^2 = x(x+(2mn)^2)(x+(m^2+n^2)^2) (checked here on 200 random fibers), so its rank equals that curve's rank. A. de Grey, J. Gibbs, D. Helm, Geombinatorics 33(3) (2024) 107-131, arXiv:2401.06784 applied rank-zero exclusion of face ratios for p <= 1000 and report aggregate counts; carrotRakko/perfect-cuboid-playground (GitHub, 2026; unreviewed) ran 2-descent on this and related curves for all faces with p <= 200. What we did not find in the literature searched (arXiv; the papers of Peschmann, Cipollini and de Grey et al.; public GitHub repositories) is a per-fiber table of L(E3,1) values for 101 <= m <= 150.",
@@ -498,6 +509,11 @@
           "kind": "script",
           "path": "src/fiber_curves.py",
           "sha256": "86e0997d547fc8a4967fa2c1df3da1eb6ae54d476e0b10452f34604490b4e746"
+        },
+        {
+          "kind": "data",
+          "path": "data/lvalues/e3_lcert_m2_150.csv",
+          "sha256": "1f01fd923c44311eeb4738372eaa9f16e8d1219068bdcdc06ea945b818437143"
         }
       ],
       "produced_by": [
@@ -516,6 +532,12 @@
           "method": "scripts refactored to share src/fiber_curves.py (DRY); the refactored scripts rerun on samples (E3 census 181 fibers, pair census 82, E_2 census 8) reproduce the recorded data exactly",
           "outcome": "identical output",
           "evidence": "src/fiber_curves.py"
+        },
+        {
+          "by": "Claude (Anthropic)",
+          "method": "certified sum for L(E3,1) with explicit tail and rounding bounds (src/lcert, docs/math/certified-l-values.md) on all 682 curves (101 ≤ m ≤ 150)",
+          "outcome": "L(E3,1) ≠ 0 certified on all 682; the sums agree with the earlier numerical values to within the stated bounds (largest difference 0.0044)",
+          "evidence": "data/lvalues/e3_lcert_m2_150.csv"
         }
       ]
     },
@@ -575,7 +597,7 @@
           "evidence": "data/census/e3_rank0_m151_250_pari_check.csv"
         }
       ],
-      "first_cycle": 7,
+      "first_cycle": 8,
       "updated": "2026-12-17",
       "novelty_review": {
         "path": "reports/literature/2026-12-17-novelty-review-r012-r014.md",
@@ -587,7 +609,7 @@
       "id": "R-013",
       "title": "1,902 of 2,542 fibers with 101 ≤ m ≤ 150 excluded by five factor curves",
       "statement": "Among the 2,542 admissible fibers with 101 ≤ m ≤ 150, 1,902 are excluded: 1,052 by E3 (2-descent or L(E3,1) ≠ 0), a further 592 by 2-descent on the pair curves E_UV or E_UW (rank 0, torsion 4), and a further 258 by 2-descent on E_2b (rank 0, no torsion point with X a nonzero square). 640 fibers remain undecided by these tests.",
-      "plain": "About three in four bins from 101 to 150 are now shown to hold no perfect cuboid, using five related curves instead of one. 640 bins are still open.",
+      "plain": "About three in four bins from 101 to 150 are shown to hold no perfect cuboid, using five related curves instead of one. These tests left 640 bins open; later results (R-015, R-016) close more.",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
       "scope_note": "Same five factor curves as drew2apps/perfect-cuboid-census (m <= 100) and carrotRakko (aggregate, p <= 200); Cipollini settles m <= 100 completely. No complete or per-fiber published list for 101 <= m <= 150 found. See reports/literature/2026-12-17-novelty-review-r012-r014.md.",
@@ -677,7 +699,7 @@
       "id": "R-014",
       "title": "E_2b has torsion Z/2 × Z/8 on every fiber; rank 0 excludes the fiber (known; checked here)",
       "statement": "For every primitive Pythagorean triple (U, V, W) = (m²−n², 2mn, m²+n²), the curve E_2b: Y² = (X + V²W²)(X + U²W²)(X + U²V²) has rational torsion subgroup Z/2 × Z/8, generated by an explicit point of order 8 and a 2-torsion point; and if E_2b(Q) has rank 0 then no perfect cuboid has two edges in ratio U : V.",
-      "plain": "A known fact (Ono 1996, Kubert 1976; used for cuboids by de Grey, Gibbs and Helm): one of the five curves of every bin always has the same 16 special points, none of which can come from a perfect cuboid. This project re-checked it by computer and in Lean.",
+      "plain": "A known fact (Ono 1996, Kubert 1976; used for cuboids by de Grey, Gibbs and Helm): one of the five curves of every bin always has the same 16 special points, none of which can come from a perfect cuboid. This project re-checked it by computer, and its key identities in Lean.",
       "status": "COMPUTATIONAL",
       "novelty": "known",
       "scope_note": "Known: torsion by Ono (Acta Arith. 1996) and Kubert (1976), see also Halbeisen–Hungerbühler arXiv:2101.08163; exclusion criterion is de Grey–Gibbs–Helm EF2 (arXiv:2401.06784, Thm 1); formalized in yachi/lean-playground PR #27. See reports/literature/2026-12-17-novelty-review-r012-r014.md.",
@@ -727,7 +749,7 @@
           "evidence": "lean/PerfectCuboid/E2bTorsion.lean"
         }
       ],
-      "first_cycle": 9,
+      "first_cycle": 8,
       "updated": "2026-12-17",
       "novelty_review": {
         "path": "reports/literature/2026-12-17-novelty-review-r012-r014.md",
@@ -739,7 +761,7 @@
       "id": "R-015",
       "title": "92 further fibers with 101 ≤ m ≤ 150 excluded by 2-descent on isogenous curves",
       "statement": "Rank is the same on isogenous curves. For each of the 640 fibers with 101 ≤ m ≤ 150 left undecided by R-013, PARI's 2-descent (ellrank, setrand(1), 60 s limit) was run on every curve isogenous to the pair curves E_UV and E_UW with torsion of order 4, and to E_2b with no torsion point whose X is a nonzero square. On 92 fibers some isogenous curve has rank upper bound 0, so the factor curve has rank 0 and the fiber is excluded by the argument of R-013. Together with R-013: 1,994 of 2,542 fibers excluded, 548 undecided by these tests.",
-      "plain": "A quicker way to show a curve has no extra points: check its 'relatives' (curves linked to it by an isogeny), which share the answer and are often easier. It closes 92 more bins from 101 to 150, each in about a second. 548 bins are still open.",
+      "plain": "A quicker way to show a curve has no extra points: check its 'relatives' (curves linked to it by an isogeny), which share the answer and are often easier. It closes 92 more bins from 101 to 150, each in about a second, leaving 548 open at this step.",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
       "scope_note": "Method known (Cipollini, arXiv:2609.14526, uses higher 2-isogeny descent for m <= 100, which he settles completely). No per-fiber published list for 101 <= m <= 150 found. See reports/literature/2026-12-17-novelty-review-r015.md.",

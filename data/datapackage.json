@@ -538,6 +538,56 @@
           }
         ]
       }
+    },
+    {
+      "name": "e3_lcert_m2_150",
+      "type": "table",
+      "path": "lvalues/e3_lcert_m2_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Certified sums for L(E3,1) (src/lcert) on the 1,150 E3 curves with m ≤ 150 whose numerical L-value was nonzero (R-010, R-011). Columns as in lcert_m101_150; certified is True when |S| exceeds tail_bound + round_bound, i.e. L(E3,1) ≠ 0.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer"
+          },
+          {
+            "name": "n",
+            "type": "integer"
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "conductor",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "S",
+            "type": "number"
+          },
+          {
+            "name": "tail_bound",
+            "type": "number"
+          },
+          {
+            "name": "round_bound",
+            "type": "number"
+          },
+          {
+            "name": "certified",
+            "type": "boolean"
+          }
+        ]
+      }
     }
   ],
   "name": "perfect-cuboid-data",

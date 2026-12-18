@@ -215,13 +215,15 @@ For bins up to 100 that the first test could not decide, a second test proved 46
   
 **Checked by:** Claude (Anthropic): scripts refactored to share src/fiber_curves.py (DRY); the refactored scripts rerun on samples (E3 census 181 fibers, pair census 82, E_2 census 8) reproduce the recorded data exactly. Outcome: identical output.
   
+**Checked by:** Claude (Anthropic): certified sum for L(E3,1) with explicit tail and rounding bounds (src/lcert, docs/math/certified-l-values.md) on all 468 curves (m ≤ 100). Outcome: L(E3,1) ≠ 0 certified on all 468; the sums agree with the earlier numerical values to within the stated bounds (largest difference 0.0044).
+  
 **Scope:** Reproduces counts stated by Peschmann (arXiv:2604.28072); other public reproductions exist, e.g. drew2apps/perfect-cuboid-census (GitHub, 2026).
   
-**Files:** [`data/lvalues/e3_lvalues_ambiguous_m2_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/e3_lvalues_ambiguous_m2_150.csv), [`src/e3_lvalues.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/e3_lvalues.py), [`docs/math/face-exclusion.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/face-exclusion.md), [`src/fiber_curves.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_curves.py)
+**Files:** [`data/lvalues/e3_lvalues_ambiguous_m2_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/e3_lvalues_ambiguous_m2_150.csv), [`src/e3_lvalues.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/e3_lvalues.py), [`docs/math/face-exclusion.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/face-exclusion.md), [`src/fiber_curves.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_curves.py), [`data/lvalues/e3_lcert_m2_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/e3_lcert_m2_150.csv)
 
 ## R-011: Fiber census, 101 ≤ m ≤ 150: 682 more fibers ruled out by the L-value test
 
-For bins labelled 101 to 150, the L-value test indicates 682 more bins with no perfect cuboid (1,052 in total). We list the L-value for every bin; we did not find such a list published elsewhere.
+For bins labelled 101 to 150, the L-value test shows 682 more bins with no perfect cuboid (1,052 in total); each L-value is now certified with a guaranteed error bound. We list the L-value for every bin; we did not find such a list published elsewhere.
 
 **Statement.** Of the 831 fibers with 101 ≤ m ≤ 150 where 2-descent left the rank of E3 undecided, 682 have L(E3,1) ≠ 0, hence rank 0, so they contain no perfect cuboid. The other 149 have L(E3,1) = 0 numerically. With R-009, 1052 of the 2542 admissible fibers in this range are ruled out.
 
@@ -235,9 +237,11 @@ For bins labelled 101 to 150, the L-value test indicates 682 more bins with no p
   
 **Checked by:** Claude (Anthropic): scripts refactored to share src/fiber_curves.py (DRY); the refactored scripts rerun on samples (E3 census 181 fibers, pair census 82, E_2 census 8) reproduce the recorded data exactly. Outcome: identical output.
   
+**Checked by:** Claude (Anthropic): certified sum for L(E3,1) with explicit tail and rounding bounds (src/lcert, docs/math/certified-l-values.md) on all 682 curves (101 ≤ m ≤ 150). Outcome: L(E3,1) ≠ 0 certified on all 682; the sums agree with the earlier numerical values to within the stated bounds (largest difference 0.0044).
+  
 **Scope:** Partially overlapping with earlier work. E3 is 2-isogenous over Q to the face-cuboid curve y^2 = x(x+(2mn)^2)(x+(m^2+n^2)^2) (checked here on 200 random fibers), so its rank equals that curve's rank. A. de Grey, J. Gibbs, D. Helm, Geombinatorics 33(3) (2024) 107-131, arXiv:2401.06784 applied rank-zero exclusion of face ratios for p <= 1000 and report aggregate counts; carrotRakko/perfect-cuboid-playground (GitHub, 2026; unreviewed) ran 2-descent on this and related curves for all faces with p <= 200. What we did not find in the literature searched (arXiv; the papers of Peschmann, Cipollini and de Grey et al.; public GitHub repositories) is a per-fiber table of L(E3,1) values for 101 <= m <= 150.
   
-**Files:** [`data/lvalues/e3_lvalues_ambiguous_m2_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/e3_lvalues_ambiguous_m2_150.csv), [`src/e3_lvalues.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/e3_lvalues.py), [`docs/math/face-exclusion.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/face-exclusion.md), [`src/fiber_curves.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_curves.py)
+**Files:** [`data/lvalues/e3_lvalues_ambiguous_m2_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/e3_lvalues_ambiguous_m2_150.csv), [`src/e3_lvalues.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/e3_lvalues.py), [`docs/math/face-exclusion.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/face-exclusion.md), [`src/fiber_curves.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_curves.py), [`data/lvalues/e3_lcert_m2_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/e3_lcert_m2_150.csv)
 
 ## R-012: E3 rank zero on 127 fibers with 151 ≤ m ≤ 250 (exact certificates)
 
@@ -261,7 +265,7 @@ For 127 more bins, labelled 151 to 250, exact whole-number certificates show the
 
 ## R-013: 1,902 of 2,542 fibers with 101 ≤ m ≤ 150 excluded by five factor curves
 
-About three in four bins from 101 to 150 are now shown to hold no perfect cuboid, using five related curves instead of one. 640 bins are still open.
+About three in four bins from 101 to 150 are shown to hold no perfect cuboid, using five related curves instead of one. These tests left 640 bins open; later results (R-015, R-016) close more.
 
 **Statement.** Among the 2,542 admissible fibers with 101 ≤ m ≤ 150, 1,902 are excluded: 1,052 by E3 (2-descent or L(E3,1) ≠ 0), a further 592 by 2-descent on the pair curves E_UV or E_UW (rank 0, torsion 4), and a further 258 by 2-descent on E_2b (rank 0, no torsion point with X a nonzero square). 640 fibers remain undecided by these tests.
 
@@ -285,7 +289,7 @@ About three in four bins from 101 to 150 are now shown to hold no perfect cuboid
 
 ## R-014: E_2b has torsion Z/2 × Z/8 on every fiber; rank 0 excludes the fiber (known; checked here)
 
-A known fact (Ono 1996, Kubert 1976; used for cuboids by de Grey, Gibbs and Helm): one of the five curves of every bin always has the same 16 special points, none of which can come from a perfect cuboid. This project re-checked it by computer and in Lean.
+A known fact (Ono 1996, Kubert 1976; used for cuboids by de Grey, Gibbs and Helm): one of the five curves of every bin always has the same 16 special points, none of which can come from a perfect cuboid. This project re-checked it by computer, and its key identities in Lean.
 
 **Statement.** For every primitive Pythagorean triple (U, V, W) = (m²−n², 2mn, m²+n²), the curve E_2b: Y² = (X + V²W²)(X + U²W²)(X + U²V²) has rational torsion subgroup Z/2 × Z/8, generated by an explicit point of order 8 and a 2-torsion point; and if E_2b(Q) has rank 0 then no perfect cuboid has two edges in ratio U : V.
 
@@ -307,7 +311,7 @@ A known fact (Ono 1996, Kubert 1976; used for cuboids by de Grey, Gibbs and Helm
 
 ## R-015: 92 further fibers with 101 ≤ m ≤ 150 excluded by 2-descent on isogenous curves
 
-A quicker way to show a curve has no extra points: check its 'relatives' (curves linked to it by an isogeny), which share the answer and are often easier. It closes 92 more bins from 101 to 150, each in about a second. 548 bins are still open.
+A quicker way to show a curve has no extra points: check its 'relatives' (curves linked to it by an isogeny), which share the answer and are often easier. It closes 92 more bins from 101 to 150, each in about a second, leaving 548 open at this step.
 
 **Statement.** Rank is the same on isogenous curves. For each of the 640 fibers with 101 ≤ m ≤ 150 left undecided by R-013, PARI's 2-descent (ellrank, setrand(1), 60 s limit) was run on every curve isogenous to the pair curves E_UV and E_UW with torsion of order 4, and to E_2b with no torsion point whose X is a nonzero square. On 92 fibers some isogenous curve has rank upper bound 0, so the factor curve has rank 0 and the fiber is excluded by the argument of R-013. Together with R-013: 1,994 of 2,542 fibers excluded, 548 undecided by these tests.
 
