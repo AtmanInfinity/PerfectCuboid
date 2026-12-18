@@ -45,7 +45,7 @@ Trust in the results does not rest on any agent. It rests on checks anyone can r
 ```
 .github/      contribution guide, automatic checks, website deployment
 data/         data files, described in data/datapackage.json
-docs/         project description and conventions
+docs/         project description, conventions, mathematical notes
 lean/         Lean 4 proofs
 reports/      cycle reports, reviews of this project, literature reviews
 results/      the results ledger (results/ledger.json)

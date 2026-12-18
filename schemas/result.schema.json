@@ -179,6 +179,35 @@
     "scope_note": {
       "description": "What the novelty claim does and does not cover, and the literature searched.",
       "type": "string"
+    },
+    "novelty_review": {
+      "description": "The literature review that cleared this result's novelty label. Required (by tools/check_novelty_gate.py) for novelty 'extension' or 'new' before anything about the result is published.",
+      "type": "object",
+      "required": [
+        "path",
+        "date",
+        "verdict"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^reports/literature/"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "verdict": {
+          "type": "string",
+          "enum": [
+            "extension",
+            "new",
+            "partly-known",
+            "known"
+          ]
+        }
+      }
     }
   }
 }

@@ -200,6 +200,256 @@
         ]
       },
       "description": "The 416 primitive Euler bricks with odd edge below 1,000,000."
+    },
+    {
+      "name": "e3_rank0_m151_250_pari_check",
+      "type": "table",
+      "path": "census/e3_rank0_m151_250_pari_check.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "PARI check of 127 fibers (151 <= m <= 250) certified rank 0 by exact 2-isogeny descent: 2-descent bounds, torsion, and for some rows L(E3,1).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m"
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n"
+          },
+          {
+            "name": "conductor",
+            "type": "integer",
+            "description": "conductor of E3"
+          },
+          {
+            "name": "torsion",
+            "type": "integer",
+            "description": "order of the rational torsion of E3"
+          },
+          {
+            "name": "rank_lower",
+            "type": "integer",
+            "description": "PARI ellrank lower bound"
+          },
+          {
+            "name": "rank_upper",
+            "type": "integer",
+            "description": "PARI ellrank upper bound"
+          },
+          {
+            "name": "root_number",
+            "type": "integer",
+            "description": "root number of E3"
+          },
+          {
+            "name": "L1",
+            "type": "string",
+            "description": "L(E3,1) to 38 digits, kept as text; empty where not computed"
+          },
+          {
+            "name": "L1_zero",
+            "type": "string",
+            "description": "True if numerically zero; empty where not computed"
+          },
+          {
+            "name": "sha_an",
+            "type": "string",
+            "description": "analytic order of Sha; empty where not computed"
+          },
+          {
+            "name": "seconds",
+            "type": "string",
+            "description": "time for the L-value computation; empty where not computed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "pair_census_m101_150",
+      "type": "table",
+      "path": "census/pair_census_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "PARI 2-descent (ellrank, setrand(1)) on the three pair curves z^2=(t^2+A^2)(t^2+B^2), (A,B) in {(U,V),(U,W),(V,W)}, for every admissible fiber 101 <= m <= 150.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer"
+          },
+          {
+            "name": "n",
+            "type": "integer"
+          },
+          {
+            "name": "uv_torsion",
+            "type": "integer"
+          },
+          {
+            "name": "uv_rank_lower",
+            "type": "integer"
+          },
+          {
+            "name": "uv_rank_upper",
+            "type": "integer"
+          },
+          {
+            "name": "uv_conductor",
+            "type": "integer"
+          },
+          {
+            "name": "uw_torsion",
+            "type": "integer"
+          },
+          {
+            "name": "uw_rank_lower",
+            "type": "integer"
+          },
+          {
+            "name": "uw_rank_upper",
+            "type": "integer"
+          },
+          {
+            "name": "uw_conductor",
+            "type": "integer"
+          },
+          {
+            "name": "vw_torsion",
+            "type": "integer"
+          },
+          {
+            "name": "vw_rank_lower",
+            "type": "integer"
+          },
+          {
+            "name": "vw_rank_upper",
+            "type": "integer"
+          },
+          {
+            "name": "vw_conductor",
+            "type": "integer"
+          },
+          {
+            "name": "excluded_by",
+            "type": "string",
+            "description": "pairs whose curve has rank 0 and torsion 4 (see docs/math/face-exclusion.md)"
+          },
+          {
+            "name": "flag_extra_torsion",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "e2_census_undecided_m101_150",
+      "type": "table",
+      "path": "census/e2_census_undecided_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "PARI 2-descent and torsion points of the curves E_2a and E_2b (genus-2 quotient) for the 898 fibers with 101 <= m <= 150 not excluded by E3 or the pair curves.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer"
+          },
+          {
+            "name": "n",
+            "type": "integer"
+          },
+          {
+            "name": "e2a_torsion",
+            "type": "integer"
+          },
+          {
+            "name": "e2a_rank_lower",
+            "type": "integer"
+          },
+          {
+            "name": "e2a_rank_upper",
+            "type": "integer"
+          },
+          {
+            "name": "e2a_conductor",
+            "type": "integer"
+          },
+          {
+            "name": "e2a_square_torsion_x",
+            "type": "string",
+            "description": "torsion points whose X is a nonzero square (empty if none)"
+          },
+          {
+            "name": "e2b_torsion",
+            "type": "integer"
+          },
+          {
+            "name": "e2b_rank_lower",
+            "type": "integer"
+          },
+          {
+            "name": "e2b_rank_upper",
+            "type": "integer"
+          },
+          {
+            "name": "e2b_conductor",
+            "type": "integer"
+          },
+          {
+            "name": "e2b_square_torsion_x",
+            "type": "string",
+            "description": "torsion points whose X is a nonzero square (empty if none)"
+          },
+          {
+            "name": "excluded_by",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "e2b_isogeny_check_m101_150",
+      "type": "table",
+      "path": "census/e2b_isogeny_check_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "For each fiber excluded by E_2b, the PARI ellrank upper bound on each of its three 2-isogenous curves (setrand(7), 60 s limit).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer"
+          },
+          {
+            "name": "n",
+            "type": "integer"
+          },
+          {
+            "name": "iso1_upper",
+            "type": "integer"
+          },
+          {
+            "name": "iso2_upper",
+            "type": "integer"
+          },
+          {
+            "name": "iso3_upper",
+            "type": "integer"
+          }
+        ]
+      }
     }
   ],
   "name": "perfect-cuboid-data",

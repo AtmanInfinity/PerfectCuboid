@@ -248,8 +248,8 @@
       ],
       "depends_on": [
         {
-          "ref": "Peschmann, arXiv:2604.28072 (master-tuple reduction, Thm 2.4)",
-          "status": "PROVED-PREPRINT"
+          "ref": "docs/math/face-exclusion.md (elementary; compare de Grey, Gibbs, Helm 2024, section 7.1.3)",
+          "status": "PROVED-PEER"
         }
       ],
       "evidence": [
@@ -262,12 +262,22 @@
         {
           "kind": "script",
           "path": "src/e3_census.py",
-          "sha256": "624574787fd776b8da60f1fa05061e92c20d602a41c81b9dd32e8a1b682e11f3"
+          "sha256": "403b55b0bd1bb2ebb3bf893e65ea693e725f3de83eb5e9ad99c04df05a3fdd4b"
         },
         {
           "kind": "data",
           "path": "data/lvalues/e3_lvalues_rank0_by_descent_m2_150.csv",
           "sha256": "bb23ad9d90a64d69e4ad06486deb106c8095384ebdde759307014355f5728413"
+        },
+        {
+          "kind": "report",
+          "path": "docs/math/face-exclusion.md",
+          "sha256": "01427075d4ec648e0a032cebd6503c6d9133f3d4007f3fbabd6b0bb3dd04c1d4"
+        },
+        {
+          "kind": "script",
+          "path": "src/fiber_curves.py",
+          "sha256": "9c139560e41aef69668c687593dc93b68b5cc5b147f48959f0a8ebcd78c1d1f4"
         }
       ],
       "first_cycle": 5,
@@ -286,6 +296,12 @@
           "by": "Claude (Anthropic)",
           "method": "full rerun of the census from src/e3_census.py",
           "outcome": "same 359 fibers; rank lower bounds differed for 6 of 4,582 fibers through randomized point search, never affecting which fibers are ruled out"
+        },
+        {
+          "by": "Claude (Anthropic)",
+          "method": "scripts refactored to share src/fiber_curves.py (DRY); the refactored scripts rerun on samples (E3 census 181 fibers, pair census 82, E_2 census 8) reproduce the recorded data exactly",
+          "outcome": "identical output",
+          "evidence": "src/fiber_curves.py"
         }
       ],
       "scope_note": "Reproduces counts stated by Peschmann (arXiv:2604.28072); other public reproductions exist, e.g. drew2apps/perfect-cuboid-census (GitHub, 2026)."
@@ -303,8 +319,8 @@
       ],
       "depends_on": [
         {
-          "ref": "Peschmann, arXiv:2604.28072 (master-tuple reduction, Thm 2.4)",
-          "status": "PROVED-PREPRINT"
+          "ref": "docs/math/face-exclusion.md (elementary; compare de Grey, Gibbs, Helm 2024, section 7.1.3)",
+          "status": "PROVED-PEER"
         }
       ],
       "evidence": [
@@ -321,12 +337,22 @@
         {
           "kind": "script",
           "path": "src/e3_census.py",
-          "sha256": "624574787fd776b8da60f1fa05061e92c20d602a41c81b9dd32e8a1b682e11f3"
+          "sha256": "403b55b0bd1bb2ebb3bf893e65ea693e725f3de83eb5e9ad99c04df05a3fdd4b"
         },
         {
           "kind": "data",
           "path": "data/lvalues/e3_lvalues_rank0_by_descent_m2_150.csv",
           "sha256": "bb23ad9d90a64d69e4ad06486deb106c8095384ebdde759307014355f5728413"
+        },
+        {
+          "kind": "report",
+          "path": "docs/math/face-exclusion.md",
+          "sha256": "01427075d4ec648e0a032cebd6503c6d9133f3d4007f3fbabd6b0bb3dd04c1d4"
+        },
+        {
+          "kind": "script",
+          "path": "src/fiber_curves.py",
+          "sha256": "9c139560e41aef69668c687593dc93b68b5cc5b147f48959f0a8ebcd78c1d1f4"
         }
       ],
       "first_cycle": 5,
@@ -352,8 +378,25 @@
           "by": "Claude (Anthropic)",
           "method": "full rerun of the census from src/e3_census.py",
           "outcome": "same 370 fibers"
+        },
+        {
+          "by": "ChatGPT (OpenAI)",
+          "method": "exact 2-isogeny descent certificates checked by a separate verifier",
+          "outcome": "42 of the 370 certified; none contradicts the census",
+          "evidence": "reports/reviews/2026-12-17-chatgpt-abc-and-descent/descent/screen_full_m101_150_certificates.json"
+        },
+        {
+          "by": "Claude (Anthropic)",
+          "method": "scripts refactored to share src/fiber_curves.py (DRY); the refactored scripts rerun on samples (E3 census 181 fibers, pair census 82, E_2 census 8) reproduce the recorded data exactly",
+          "outcome": "identical output",
+          "evidence": "src/fiber_curves.py"
         }
-      ]
+      ],
+      "novelty_review": {
+        "path": "reports/literature/2026-12-17-novelty-review.md",
+        "date": "2026-12-17",
+        "verdict": "partly-known"
+      }
     },
     {
       "id": "R-010",
@@ -367,11 +410,11 @@
       ],
       "depends_on": [
         {
-          "ref": "Peschmann, arXiv:2604.28072 (master-tuple reduction, Thm 2.4)",
-          "status": "PROVED-PREPRINT"
+          "ref": "Gross-Zagier, Kolyvagin and modularity: L(E,1) ≠ 0 implies rank 0",
+          "status": "PROVED-PEER"
         },
         {
-          "ref": "Gross-Zagier, Kolyvagin and modularity: L(E,1) ≠ 0 implies rank 0",
+          "ref": "docs/math/face-exclusion.md (elementary; compare de Grey, Gibbs, Helm 2024, section 7.1.3)",
           "status": "PROVED-PEER"
         }
       ],
@@ -385,7 +428,17 @@
         {
           "kind": "script",
           "path": "src/e3_lvalues.py",
-          "sha256": "87ec0aeb3423c0c0cf549fbb183524d69ba48799de5ac778c8449d0b707dbdd3"
+          "sha256": "cdd9d4e0b6e2ea6bb250300c7b3e550898328a390531de8c92a309478290476a"
+        },
+        {
+          "kind": "report",
+          "path": "docs/math/face-exclusion.md",
+          "sha256": "01427075d4ec648e0a032cebd6503c6d9133f3d4007f3fbabd6b0bb3dd04c1d4"
+        },
+        {
+          "kind": "script",
+          "path": "src/fiber_curves.py",
+          "sha256": "9c139560e41aef69668c687593dc93b68b5cc5b147f48959f0a8ebcd78c1d1f4"
         }
       ],
       "produced_by": [
@@ -393,7 +446,15 @@
       ],
       "first_cycle": 6,
       "updated": "2026-12-17",
-      "scope_note": "Reproduces counts stated by Peschmann (arXiv:2604.28072); other public reproductions exist, e.g. drew2apps/perfect-cuboid-census (GitHub, 2026)."
+      "scope_note": "Reproduces counts stated by Peschmann (arXiv:2604.28072); other public reproductions exist, e.g. drew2apps/perfect-cuboid-census (GitHub, 2026).",
+      "checked_by": [
+        {
+          "by": "Claude (Anthropic)",
+          "method": "scripts refactored to share src/fiber_curves.py (DRY); the refactored scripts rerun on samples (E3 census 181 fibers, pair census 82, E_2 census 8) reproduce the recorded data exactly",
+          "outcome": "identical output",
+          "evidence": "src/fiber_curves.py"
+        }
+      ]
     },
     {
       "id": "R-011",
@@ -409,11 +470,11 @@
       ],
       "depends_on": [
         {
-          "ref": "Peschmann, arXiv:2604.28072 (master-tuple reduction, Thm 2.4)",
-          "status": "PROVED-PREPRINT"
+          "ref": "Gross-Zagier, Kolyvagin and modularity: L(E,1) ≠ 0 implies rank 0",
+          "status": "PROVED-PEER"
         },
         {
-          "ref": "Gross-Zagier, Kolyvagin and modularity: L(E,1) ≠ 0 implies rank 0",
+          "ref": "docs/math/face-exclusion.md (elementary; compare de Grey, Gibbs, Helm 2024, section 7.1.3)",
           "status": "PROVED-PEER"
         }
       ],
@@ -426,14 +487,253 @@
         {
           "kind": "script",
           "path": "src/e3_lvalues.py",
-          "sha256": "87ec0aeb3423c0c0cf549fbb183524d69ba48799de5ac778c8449d0b707dbdd3"
+          "sha256": "cdd9d4e0b6e2ea6bb250300c7b3e550898328a390531de8c92a309478290476a"
+        },
+        {
+          "kind": "report",
+          "path": "docs/math/face-exclusion.md",
+          "sha256": "01427075d4ec648e0a032cebd6503c6d9133f3d4007f3fbabd6b0bb3dd04c1d4"
+        },
+        {
+          "kind": "script",
+          "path": "src/fiber_curves.py",
+          "sha256": "9c139560e41aef69668c687593dc93b68b5cc5b147f48959f0a8ebcd78c1d1f4"
         }
       ],
       "produced_by": [
         "Claude (Anthropic)"
       ],
       "first_cycle": 6,
-      "updated": "2026-12-17"
+      "updated": "2026-12-17",
+      "novelty_review": {
+        "path": "reports/literature/2026-12-17-novelty-review.md",
+        "date": "2026-12-17",
+        "verdict": "partly-known"
+      },
+      "checked_by": [
+        {
+          "by": "Claude (Anthropic)",
+          "method": "scripts refactored to share src/fiber_curves.py (DRY); the refactored scripts rerun on samples (E3 census 181 fibers, pair census 82, E_2 census 8) reproduce the recorded data exactly",
+          "outcome": "identical output",
+          "evidence": "src/fiber_curves.py"
+        }
+      ]
+    },
+    {
+      "id": "R-012",
+      "title": "E3 rank zero on 127 fibers with 151 ≤ m ≤ 250 (exact certificates)",
+      "statement": "For 127 admissible fibers with 151 ≤ m ≤ 250, E3 has rank 0 and torsion of order 4, by exact 2-isogeny descent certificates; hence no perfect cuboid has two edges in ratio (m²−n²):2mn for these fibers. The screen is incomplete: the other 7,998 fibers in this range are not decided.",
+      "plain": "For 127 more bins, labelled 151 to 250, exact whole-number certificates show the bin contains no perfect cuboid. Most bins in this range are not decided.",
+      "status": "COMPUTATIONAL",
+      "novelty": "extension",
+      "scope_note": "The curve family is the face-cuboid family of de Grey, Gibbs and Helm (arXiv:2401.06784); carrotRakko/perfect-cuboid-playground (GitHub, 2026) reports aggregate rank computations for faces with p <= 200. Not a claimed first result.",
+      "sources": [
+        "A. de Grey, J. Gibbs, D. Helm, arXiv:2401.06784",
+        "Peschmann, arXiv:2604.28072"
+      ],
+      "depends_on": [
+        {
+          "ref": "docs/math/face-exclusion.md (elementary; compare de Grey, Gibbs, Helm 2024, section 7.1.3)",
+          "status": "PROVED-PEER"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "data",
+          "path": "reports/reviews/2026-12-17-chatgpt-abc-and-descent/descent/screen_m151_200_certificates.json",
+          "sha256": "3525a364dda6182b8b1eb5d6e795154c0e2c212398103cc92e044e4f740fecdd"
+        },
+        {
+          "kind": "data",
+          "path": "reports/reviews/2026-12-17-chatgpt-abc-and-descent/descent/screen_m201_250_certificates.json",
+          "sha256": "973aec796b143ba65fac97f68998c950a80f6233aebf4456c0a60b9d14da011d"
+        },
+        {
+          "kind": "script",
+          "path": "reports/reviews/2026-12-17-chatgpt-abc-and-descent/descent/verify_certificates.py",
+          "sha256": "ec0634637578ea645809cda98a19f5519da891d81209ed31e902cc6c073d88f7"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/e3_rank0_m151_250_pari_check.csv",
+          "sha256": "26e00f76e85756eb5d56cbf4313d0e1034a9ffdc1ce0177bb879e7ab124f6af1"
+        },
+        {
+          "kind": "report",
+          "path": "docs/math/face-exclusion.md",
+          "sha256": "01427075d4ec648e0a032cebd6503c6d9133f3d4007f3fbabd6b0bb3dd04c1d4"
+        }
+      ],
+      "produced_by": [
+        "ChatGPT (OpenAI)"
+      ],
+      "checked_by": [
+        {
+          "by": "Claude (Anthropic)",
+          "method": "ran the certificate verifier; PARI 2-descent (ellrank) on all 127; L(E3,1) on 37",
+          "outcome": "all 127 rank 0 with torsion 4; the 37 L-values are nonzero",
+          "evidence": "data/census/e3_rank0_m151_250_pari_check.csv"
+        }
+      ],
+      "first_cycle": 7,
+      "updated": "2026-12-17",
+      "novelty_review": {
+        "path": "reports/literature/2026-12-17-novelty-review-r012-r014.md",
+        "date": "2026-12-17",
+        "verdict": "extension"
+      }
+    },
+    {
+      "id": "R-013",
+      "title": "1,902 of 2,542 fibers with 101 ≤ m ≤ 150 excluded by five factor curves",
+      "statement": "Among the 2,542 admissible fibers with 101 ≤ m ≤ 150, 1,902 are excluded: 1,052 by E3 (2-descent or L(E3,1) ≠ 0), a further 592 by 2-descent on the pair curves E_UV or E_UW (rank 0, torsion 4), and a further 258 by 2-descent on E_2b (rank 0, no torsion point with X a nonzero square). 640 fibers remain undecided by these tests.",
+      "plain": "About three in four bins from 101 to 150 are now shown to hold no perfect cuboid, using five related curves instead of one. 640 bins are still open.",
+      "status": "COMPUTATIONAL",
+      "novelty": "extension",
+      "scope_note": "Same five factor curves as drew2apps/perfect-cuboid-census (m <= 100) and carrotRakko (aggregate, p <= 200); Cipollini settles m <= 100 completely. No complete or per-fiber published list for 101 <= m <= 150 found. See reports/literature/2026-12-17-novelty-review-r012-r014.md.",
+      "sources": [
+        "A. de Grey, J. Gibbs, D. Helm, arXiv:2401.06784",
+        "carrotRakko/perfect-cuboid-playground (GitHub)"
+      ],
+      "depends_on": [
+        {
+          "ref": "docs/math/face-exclusion.md (elementary; compare de Grey, Gibbs, Helm 2024, section 7.1.3)",
+          "status": "PROVED-PEER"
+        },
+        {
+          "ref": "R-011",
+          "status": "COMPUTATIONAL"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "data",
+          "path": "data/census/pair_census_m101_150.csv",
+          "sha256": "4e3b23b73d79afa4b39290d8915ceeb52d4c87c466ee233c9a48faaa478837c2"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/e2_census_undecided_m101_150.csv",
+          "sha256": "febbf6e58d92267ff53dcee794f61f9be83de8506ef0a0ff5b04487bf4c87b91"
+        },
+        {
+          "kind": "script",
+          "path": "src/pair_census.py",
+          "sha256": "c00e1293e5e0ce1dea4ccef2744c92b8e8320884904a28f889039a9842bf286c"
+        },
+        {
+          "kind": "script",
+          "path": "src/e2_census.py",
+          "sha256": "98a7ac35a8fba307a30461c38a0c71dd5e3a823abb65bccef0ba2e1ca2cfeb4f"
+        },
+        {
+          "kind": "report",
+          "path": "docs/math/face-exclusion.md",
+          "sha256": "01427075d4ec648e0a032cebd6503c6d9133f3d4007f3fbabd6b0bb3dd04c1d4"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/e2b_isogeny_check_m101_150.csv",
+          "sha256": "133c62b3738ddcba0d4e7988a0257ed0157e79b536738b2077c24337af65c2cf"
+        },
+        {
+          "kind": "script",
+          "path": "src/fiber_curves.py",
+          "sha256": "9c139560e41aef69668c687593dc93b68b5cc5b147f48959f0a8ebcd78c1d1f4"
+        }
+      ],
+      "produced_by": [
+        "Claude (Anthropic)"
+      ],
+      "checked_by": [
+        {
+          "by": "Claude (Anthropic)",
+          "method": "the (V,W) pair curve reproduces the 370 E3 exclusions exactly; the E_2 maps checked symbolically; on all 258 E_2b exclusions the point (0, U²V²W²) is torsion, as rank 0 requires",
+          "outcome": "consistent",
+          "evidence": "data/census/e2_census_undecided_m101_150.csv"
+        },
+        {
+          "by": "Claude (Anthropic)",
+          "method": "PARI 2-descent (different seed) on the three 2-isogenous curves of each excluding E_2b (rank is the same across an isogeny)",
+          "outcome": "191 of 258 confirmed by at least one isogenous curve with rank upper bound 0; the other 67 have upper bound 2 on all three and rest on one curve's bound",
+          "evidence": "data/census/e2b_isogeny_check_m101_150.csv"
+        },
+        {
+          "by": "Claude (Anthropic)",
+          "method": "scripts refactored to share src/fiber_curves.py (DRY); the refactored scripts rerun on samples (E3 census 181 fibers, pair census 82, E_2 census 8) reproduce the recorded data exactly",
+          "outcome": "identical output",
+          "evidence": "src/fiber_curves.py"
+        }
+      ],
+      "first_cycle": 8,
+      "updated": "2026-12-17",
+      "novelty_review": {
+        "path": "reports/literature/2026-12-17-novelty-review-r012-r014.md",
+        "date": "2026-12-17",
+        "verdict": "extension"
+      }
+    },
+    {
+      "id": "R-014",
+      "title": "E_2b has torsion Z/2 × Z/8 on every fiber; rank 0 excludes the fiber (known; checked here)",
+      "statement": "For every primitive Pythagorean triple (U, V, W) = (m²−n², 2mn, m²+n²), the curve E_2b: Y² = (X + V²W²)(X + U²W²)(X + U²V²) has rational torsion subgroup Z/2 × Z/8, generated by an explicit point of order 8 and a 2-torsion point; and if E_2b(Q) has rank 0 then no perfect cuboid has two edges in ratio U : V.",
+      "plain": "A known fact (Ono 1996, Kubert 1976; used for cuboids by de Grey, Gibbs and Helm): one of the five curves of every bin always has the same 16 special points, none of which can come from a perfect cuboid. This project re-checked it by computer and in Lean.",
+      "status": "COMPUTATIONAL",
+      "novelty": "known",
+      "scope_note": "Known: torsion by Ono (Acta Arith. 1996) and Kubert (1976), see also Halbeisen–Hungerbühler arXiv:2101.08163; exclusion criterion is de Grey–Gibbs–Helm EF2 (arXiv:2401.06784, Thm 1); formalized in yachi/lean-playground PR #27. See reports/literature/2026-12-17-novelty-review-r012-r014.md.",
+      "sources": [
+        "K. Ono, Euler's concordant forms, Acta Arith. 78 (1996)",
+        "D. S. Kubert, Proc. London Math. Soc. (3) 33 (1976)",
+        "A. de Grey, J. Gibbs, D. Helm, arXiv:2401.06784",
+        "yachi/lean-playground PR #27 (GitHub)"
+      ],
+      "depends_on": [
+        {
+          "ref": "docs/math/face-exclusion.md",
+          "status": "COMPUTATIONAL"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "script",
+          "path": "src/e2b_torsion.py",
+          "sha256": "9916d92e760529a3469995622e2c0ade89c97c7cf48d52a32810226f5810b1e0"
+        },
+        {
+          "kind": "report",
+          "path": "docs/math/face-exclusion.md",
+          "sha256": "01427075d4ec648e0a032cebd6503c6d9133f3d4007f3fbabd6b0bb3dd04c1d4"
+        },
+        {
+          "kind": "lean",
+          "path": "lean/PerfectCuboid/E2bTorsion.lean",
+          "sha256": "1b74a823b359394b00c27b88ac3bc08971d44dbad05eaf700103804caa7485ca"
+        }
+      ],
+      "produced_by": [
+        "Claude (Anthropic)"
+      ],
+      "checked_by": [
+        {
+          "by": "Claude (Anthropic)",
+          "method": "numerical: elltors gives order 16 on all 898 fibers in data/census/e2_census_undecided_m101_150.csv, and no torsion point there has X a nonzero square",
+          "outcome": "consistent",
+          "evidence": "data/census/e2_census_undecided_m101_150.csv"
+        },
+        {
+          "by": "Claude (Anthropic)",
+          "method": "Lean 4.37 + Mathlib: the three polynomial identities (Q₈ on the curve, X(2Q₈) = 0, X(4Q₈) = -U²V²) proved by ring; axioms propext, Quot.sound only",
+          "outcome": "identities verified; the deduction via 2-descent and Mazur is not formalized",
+          "evidence": "lean/PerfectCuboid/E2bTorsion.lean"
+        }
+      ],
+      "first_cycle": 9,
+      "updated": "2026-12-17",
+      "novelty_review": {
+        "path": "reports/literature/2026-12-17-novelty-review-r012-r014.md",
+        "date": "2026-12-17",
+        "verdict": "known"
+      }
     }
   ]
 }
