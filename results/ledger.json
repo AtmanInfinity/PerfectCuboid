@@ -277,7 +277,7 @@
         {
           "kind": "script",
           "path": "src/fiber_curves.py",
-          "sha256": "9c139560e41aef69668c687593dc93b68b5cc5b147f48959f0a8ebcd78c1d1f4"
+          "sha256": "86e0997d547fc8a4967fa2c1df3da1eb6ae54d476e0b10452f34604490b4e746"
         }
       ],
       "first_cycle": 5,
@@ -352,7 +352,7 @@
         {
           "kind": "script",
           "path": "src/fiber_curves.py",
-          "sha256": "9c139560e41aef69668c687593dc93b68b5cc5b147f48959f0a8ebcd78c1d1f4"
+          "sha256": "86e0997d547fc8a4967fa2c1df3da1eb6ae54d476e0b10452f34604490b4e746"
         }
       ],
       "first_cycle": 5,
@@ -438,7 +438,7 @@
         {
           "kind": "script",
           "path": "src/fiber_curves.py",
-          "sha256": "9c139560e41aef69668c687593dc93b68b5cc5b147f48959f0a8ebcd78c1d1f4"
+          "sha256": "86e0997d547fc8a4967fa2c1df3da1eb6ae54d476e0b10452f34604490b4e746"
         }
       ],
       "produced_by": [
@@ -497,7 +497,7 @@
         {
           "kind": "script",
           "path": "src/fiber_curves.py",
-          "sha256": "9c139560e41aef69668c687593dc93b68b5cc5b147f48959f0a8ebcd78c1d1f4"
+          "sha256": "86e0997d547fc8a4967fa2c1df3da1eb6ae54d476e0b10452f34604490b4e746"
         }
       ],
       "produced_by": [
@@ -639,7 +639,7 @@
         {
           "kind": "script",
           "path": "src/fiber_curves.py",
-          "sha256": "9c139560e41aef69668c687593dc93b68b5cc5b147f48959f0a8ebcd78c1d1f4"
+          "sha256": "86e0997d547fc8a4967fa2c1df3da1eb6ae54d476e0b10452f34604490b4e746"
         }
       ],
       "produced_by": [
@@ -733,6 +733,81 @@
         "path": "reports/literature/2026-12-17-novelty-review-r012-r014.md",
         "date": "2026-12-17",
         "verdict": "known"
+      }
+    },
+    {
+      "id": "R-015",
+      "title": "92 further fibers with 101 ≤ m ≤ 150 excluded by 2-descent on isogenous curves",
+      "statement": "Rank is the same on isogenous curves. For each of the 640 fibers with 101 ≤ m ≤ 150 left undecided by R-013, PARI's 2-descent (ellrank, setrand(1), 60 s limit) was run on every curve isogenous to the pair curves E_UV and E_UW with torsion of order 4, and to E_2b with no torsion point whose X is a nonzero square. On 92 fibers some isogenous curve has rank upper bound 0, so the factor curve has rank 0 and the fiber is excluded by the argument of R-013. Together with R-013: 1,994 of 2,542 fibers excluded, 548 undecided by these tests.",
+      "plain": "A quicker way to show a curve has no extra points: check its 'relatives' (curves linked to it by an isogeny), which share the answer and are often easier. It closes 92 more bins from 101 to 150, each in about a second. 548 bins are still open.",
+      "status": "COMPUTATIONAL",
+      "novelty": "extension",
+      "scope_note": "Method known (Cipollini, arXiv:2609.14526, uses higher 2-isogeny descent for m <= 100, which he settles completely). No per-fiber published list for 101 <= m <= 150 found. See reports/literature/2026-12-17-novelty-review-r015.md.",
+      "sources": [
+        "M. Cipollini, arXiv:2609.14526",
+        "R. Peschmann, arXiv:2604.28072"
+      ],
+      "depends_on": [
+        {
+          "ref": "R-013",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "docs/math/face-exclusion.md",
+          "status": "PROVED-PEER"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "data",
+          "path": "data/census/isogeny_rank_m101_150.csv",
+          "sha256": "74adb4adb7bb532e32a25ec30e4d0c6046a19412700c5d2d0d9453ebf44907d4"
+        },
+        {
+          "kind": "script",
+          "path": "src/isogeny_rank.py",
+          "sha256": "14d24d22d1e66ec14cc93950826e93f11bddde920dd94e8d11833f2b630906ac"
+        },
+        {
+          "kind": "script",
+          "path": "src/fiber_status.py",
+          "sha256": "a1495b818871ce3e542a2c73687ab88d4527714f42358ef4d59b6c41a1d8cbf6"
+        },
+        {
+          "kind": "script",
+          "path": "src/fiber_curves.py",
+          "sha256": "86e0997d547fc8a4967fa2c1df3da1eb6ae54d476e0b10452f34604490b4e746"
+        }
+      ],
+      "produced_by": [
+        "Claude (Anthropic)"
+      ],
+      "checked_by": [
+        {
+          "by": "Claude (Anthropic)",
+          "method": "known-answer tests on Cremona classes 11a, 14a, 15a, 37a, 389a (class sizes; rank-1 classes never give bound 0)",
+          "outcome": "pass",
+          "evidence": "tests/test_isogeny_rank.py"
+        },
+        {
+          "by": "Claude (Anthropic)",
+          "method": "no curve proved rank 0 here has 2-descent rank lower bound > 0; none has a numerically zero L(E,1); on the 8 curves with a nonzero L-value already computed, 6 are also proved rank 0 here, consistent",
+          "outcome": "consistent",
+          "evidence": "data/census/isogeny_rank_m101_150.csv"
+        },
+        {
+          "by": "Claude (Anthropic)",
+          "method": "src/fiber_status.py on the R-013 inputs alone reproduces 1,902 exactly before adding this file",
+          "outcome": "identical",
+          "evidence": "src/fiber_status.py"
+        }
+      ],
+      "first_cycle": 8,
+      "updated": "2026-12-17",
+      "novelty_review": {
+        "path": "reports/literature/2026-12-17-novelty-review-r015.md",
+        "date": "2026-12-17",
+        "verdict": "extension"
       }
     }
   ]

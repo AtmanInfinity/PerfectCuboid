@@ -25,13 +25,20 @@ Perfect cuboid problem: **OPEN**.
   of them also has rank upper bound 0. For the other 67 all three have upper bound 2, which does
   not contradict rank 0 but gives no second confirmation.
 
-### 2b. L-values on the pair curves (in progress)
+### 2b. L-values on the pair curves
 
-`src/pair_lvalues.py` is computing L(E, 1) for the pair curves of the fibers still undecided
-(2-descent lower bound 0, torsion 4, root number +1). The run is not finished, so no counts from it
-are recorded here or in the ledger.
+`src/pair_lvalues.py` computed L(E, 1) for the E_UW curves of the fibers still undecided. For E_UV
+(conductors near 10^14) single L-values did not finish within 10 minutes, so that route was set
+aside. The L-values are numerical and not certified; no counts from them are recorded here or in
+the ledger.
 
-### 2c. A search for congruence families (G2)
+### 2c. Rank zero through the isogeny class (R-015)
+
+Rank is the same on isogenous curves, so a 2-descent bound of 0 on any isogenous curve gives rank 0.
+This takes about a second per curve. Applied to the 640 fibers left by R-013, it excludes 92 more
+(1,994 of 2,542; 548 undecided). Method known (Cipollini uses a stronger form for m ≤ 100).
+
+### 2d. A search for congruence families (G2)
 
 No residue class (m mod q, n mod q) with 3 ≤ q ≤ 32 and at least 20 fibers has a pair curve of
 rank 0 in 95% or more of its fibers. No simple congruence family is visible in this range.

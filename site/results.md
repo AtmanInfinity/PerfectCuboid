@@ -24,6 +24,7 @@ Status tags are explained in [docs/program.md](https://github.com/AtmanInfinity/
 | R-012 | E3 rank zero on 127 fibers with 151 ≤ m ≤ 250 (exact certificates) | `COMPUTATIONAL` | extension |
 | R-013 | 1,902 of 2,542 fibers with 101 ≤ m ≤ 150 excluded by five factor curves | `COMPUTATIONAL` | extension |
 | R-014 | E_2b has torsion Z/2 × Z/8 on every fiber; rank 0 excludes the fiber (known; checked here) | `COMPUTATIONAL` | known |
+| R-015 | 92 further fibers with 101 ≤ m ≤ 150 excluded by 2-descent on isogenous curves | `COMPUTATIONAL` | extension |
 
 ## R-001: The Halcke brick is an Euler brick but not a perfect cuboid
 
@@ -302,3 +303,27 @@ A known fact (Ono 1996, Kubert 1976; used for cuboids by de Grey, Gibbs and Helm
 **Scope:** Known: torsion by Ono (Acta Arith. 1996) and Kubert (1976), see also Halbeisen–Hungerbühler arXiv:2101.08163; exclusion criterion is de Grey–Gibbs–Helm EF2 (arXiv:2401.06784, Thm 1); formalized in yachi/lean-playground PR #27. See reports/literature/2026-12-17-novelty-review-r012-r014.md.
   
 **Files:** [`src/e2b_torsion.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/e2b_torsion.py), [`docs/math/face-exclusion.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/face-exclusion.md), [`lean/PerfectCuboid/E2bTorsion.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/E2bTorsion.lean)
+
+## R-015: 92 further fibers with 101 ≤ m ≤ 150 excluded by 2-descent on isogenous curves
+
+A quicker way to show a curve has no extra points: check its 'relatives' (curves linked to it by an isogeny), which share the answer and are often easier. It closes 92 more bins from 101 to 150, each in about a second. 548 bins are still open.
+
+**Statement.** Rank is the same on isogenous curves. For each of the 640 fibers with 101 ≤ m ≤ 150 left undecided by R-013, PARI's 2-descent (ellrank, setrand(1), 60 s limit) was run on every curve isogenous to the pair curves E_UV and E_UW with torsion of order 4, and to E_2b with no torsion point whose X is a nonzero square. On 92 fibers some isogenous curve has rank upper bound 0, so the factor curve has rank 0 and the fiber is excluded by the argument of R-013. Together with R-013: 1,994 of 2,542 fibers excluded, 548 undecided by these tests.
+
+**Status:** `COMPUTATIONAL`
+  
+**Depends on:** R-013 (COMPUTATIONAL); docs/math/face-exclusion.md (PROVED-PEER)
+  
+**Sources:** M. Cipollini, arXiv:2609.14526; R. Peschmann, arXiv:2604.28072
+  
+**Produced by:** Claude (Anthropic)
+  
+**Checked by:** Claude (Anthropic): known-answer tests on Cremona classes 11a, 14a, 15a, 37a, 389a (class sizes; rank-1 classes never give bound 0). Outcome: pass.
+  
+**Checked by:** Claude (Anthropic): no curve proved rank 0 here has 2-descent rank lower bound > 0; none has a numerically zero L(E,1); on the 8 curves with a nonzero L-value already computed, 6 are also proved rank 0 here, consistent. Outcome: consistent.
+  
+**Checked by:** Claude (Anthropic): src/fiber_status.py on the R-013 inputs alone reproduces 1,902 exactly before adding this file. Outcome: identical.
+  
+**Scope:** Method known (Cipollini, arXiv:2609.14526, uses higher 2-isogeny descent for m <= 100, which he settles completely). No per-fiber published list for 101 <= m <= 150 found. See reports/literature/2026-12-17-novelty-review-r015.md.
+  
+**Files:** [`data/census/isogeny_rank_m101_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/isogeny_rank_m101_150.csv), [`src/isogeny_rank.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/isogeny_rank.py), [`src/fiber_status.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_status.py), [`src/fiber_curves.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_curves.py)

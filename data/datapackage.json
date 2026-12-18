@@ -450,6 +450,44 @@
           }
         ]
       }
+    },
+    {
+      "name": "isogeny_rank_m101_150",
+      "type": "table",
+      "path": "census/isogeny_rank_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "For each candidate factor curve (E_UV, E_UW with torsion 4; E_2b with no torsion point of square X) on the fibers with 101 ≤ m ≤ 150 undecided by R-013: the size of its rational isogeny class and the PARI ellrank upper bound on each curve of the class (setrand(1), 60 s limit; -1 = time-out). rank0 is True when some bound is 0.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer"
+          },
+          {
+            "name": "n",
+            "type": "integer"
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "class_size",
+            "type": "integer"
+          },
+          {
+            "name": "upper_bounds",
+            "type": "string"
+          },
+          {
+            "name": "rank0",
+            "type": "boolean"
+          }
+        ]
+      }
     }
   ],
   "name": "perfect-cuboid-data",

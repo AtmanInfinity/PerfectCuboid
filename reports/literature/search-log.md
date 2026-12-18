@@ -48,3 +48,12 @@ and the review or note that uses it. Sources go in `references.bib`.
   Bianchi-Padurariu, rational points on 411 rank-2 bielliptic genus-2 curves in the LMFDB (arXiv:2212.11635), example
   X_w: y^2 = x^6 + x^2 + 1 (both quotients rank 1); Finnerty 2025 (arXiv:2507.03784). Plan: reproduce one published
   example as a known-answer test before running on cuboid fibers.
+
+## 2026-12-17 — rank zero through the isogeny class (faster than L-values on E_UV)
+- Queries: "perfect cuboid fibers rank zero isogenous curves 2-descent parametrization"; "perfect cuboid elliptic curves
+  isogeny Selmer rank zero computation"; "perfect cuboid github ellrank isogeny class fiber census" (web).
+- Found: Cipollini 2026 (arXiv:2609.14526) proves rank 0 for 35 E_UV curves with m <= 100 by higher 2-isogeny descent
+  after moving to an isogenous full-2-torsion model; Peschmann 2026 (arXiv:2604.28072) uses ellrank and exact L-values.
+  That rank is an isogeny invariant, and descent via isogenies, are textbook (e.g. arXiv:2611.08029, Sec. 2.1).
+- Verdict: the METHOD is known (Cipollini uses a stronger form for m <= 100). New here is only the per-fiber data for
+  101 <= m <= 150. Label: extension.
