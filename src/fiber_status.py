@@ -11,11 +11,12 @@ Tests (arguments in docs/math/face-exclusion.md; curves in src/fiber_curves.py):
   pair_<p>_L   L(E_<p>, 1) != 0 (pair L-value files)
   pair_<p>_iso, e2b_iso   rank 0 by 2-descent on a curve isogenous to E_<p> or E_2b,
                with the torsion condition on the curve itself (isogeny-rank files, src/isogeny_rank.py)
+  pair_<p>_Lcert   L(E_<p>, 1) != 0 certified by an explicit error bound (lcert files, src/lcert_census.py)
 
 Inputs are passed as file paths; a missing file simply contributes nothing.
 
     PYTHONPATH=src python3 src/fiber_status.py M1 M2 OUT.csv --e3-census F --e3-lvalues F \\
-        --pair-census F --e2-census F --pair-lvalues F [F ...] --isogeny-rank F [F ...]
+        --pair-census F --e2-census F --pair-lvalues F [F ...] --isogeny-rank F [F ...] --lcert F [F ...]
 """
 import argparse
 import csv
@@ -33,7 +34,7 @@ def _rows(path):
 
 
 def collect(m1, m2, e3_census=None, e3_lvalues=None, pair_census=None, e2_census=None, pair_lvalues=(),
-            isogeny_rank=()):
+            isogeny_rank=(), lcert=()):
     """Map (m, n) -> sorted list of test names that settle the fiber."""
     tests = {mn: set() for mn in fibers(m1, m2)}
 
@@ -65,6 +66,10 @@ def collect(m1, m2, e3_census=None, e3_lvalues=None, pair_census=None, e2_census
             if r["rank0"] == "True":
                 name = "e2b_iso" if r["curve"] == "e2b" else f"pair_{r['curve']}_iso"
                 add(int(r["m"]), int(r["n"]), name)
+    for path in lcert:
+        for r in _rows(path):
+            if r["certified"] == "True":
+                add(int(r["m"]), int(r["n"]), f"pair_{r['curve']}_Lcert")
     return {mn: sorted(t) for mn, t in tests.items()}
 
 
@@ -84,9 +89,10 @@ def main():
     a.add_argument("--e2-census")
     a.add_argument("--pair-lvalues", nargs="*", default=[])
     a.add_argument("--isogeny-rank", nargs="*", default=[])
+    a.add_argument("--lcert", nargs="*", default=[])
     x = a.parse_args()
     status = collect(x.m1, x.m2, x.e3_census, x.e3_lvalues, x.pair_census, x.e2_census, x.pair_lvalues,
-                     x.isogeny_rank)
+                     x.isogeny_rank, x.lcert)
     with open(x.out, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["m", "n", "settled_by"])
