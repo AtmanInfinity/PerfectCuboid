@@ -17,7 +17,7 @@
         {
           "kind": "lean",
           "path": "lean/PerfectCuboid/HalckeBrick.lean",
-          "sha256": "96937177d8043230d098f6b34f805d06949fcf64200f89a4f90bf5cdaa4d8997"
+          "sha256": "b32b3d45238c9c66bf24918a186372857f4b41eae6a7141f5ae5905835b395ab"
         }
       ],
       "first_cycle": 1,
@@ -45,7 +45,7 @@
         {
           "kind": "lean",
           "path": "lean/PerfectCuboid/EulerBrickCore.lean",
-          "sha256": "0476d93c3c3d863e1484f5c1d67975ff99ebb0e7998ed430285913aac0e92db5"
+          "sha256": "c49e12fda454cef40871bdfc10743995e6da8b0b5a013d21ed4d71fcaed12a28"
         }
       ],
       "first_cycle": 4,
@@ -72,12 +72,12 @@
         {
           "kind": "lean",
           "path": "lean/PerfectCuboid/EulerBrickCore.lean",
-          "sha256": "0476d93c3c3d863e1484f5c1d67975ff99ebb0e7998ed430285913aac0e92db5"
+          "sha256": "c49e12fda454cef40871bdfc10743995e6da8b0b5a013d21ed4d71fcaed12a28"
         },
         {
           "kind": "lean",
           "path": "lean/PerfectCuboid/Nine.lean",
-          "sha256": "57ec24a10e781065f44d1d25826290e9ca6f2a30a819f96c46ac329dda2b2a07",
+          "sha256": "b91615fff80f823a148d1c66f698a716c1b4d964a51b6641ae5b25f04738d469",
           "note": "perfect-cuboid version"
         }
       ],
@@ -102,7 +102,7 @@
         {
           "kind": "lean",
           "path": "lean/PerfectCuboid/Sixteen.lean",
-          "sha256": "ef1939fa71d6f5e2719f367af3d90a533a619c505825577a6a49c13d363f9af3"
+          "sha256": "dd8b667d61942378931642c4ef3c6099da78313f1c451015d4edfbd0d820077a"
         }
       ],
       "first_cycle": 3,
@@ -126,47 +126,47 @@
         {
           "kind": "lean",
           "path": "lean/PerfectCuboid/Div3.lean",
-          "sha256": "7653dd0811268f81fdd05709c338fc71ae6425da86edab8c21d169a0b2f721a7"
+          "sha256": "b20d476731216370d8677391ea9abbf81c0439cdb5d21acc2de251d96c225124"
         },
         {
           "kind": "lean",
           "path": "lean/PerfectCuboid/Div5.lean",
-          "sha256": "d95a30a0166519193226b4b5ae45b03c6881348d070f4c24ae88177077b64483"
+          "sha256": "9675ab6bd240b464e7f1b72f651229838b7ea5940f33d0d474b22b0475489999"
         },
         {
           "kind": "lean",
           "path": "lean/PerfectCuboid/Div7.lean",
-          "sha256": "975fca915d86f6fca7799b10b21161cc626d6b6c50ad7e2589a897b7034827a3"
+          "sha256": "426c054520d8e5e48445a3939d450bf9eac4364d5f6ccfab840b97399e21ed70"
         },
         {
           "kind": "lean",
           "path": "lean/PerfectCuboid/Div11.lean",
-          "sha256": "10a72fb5a66cbeef62fcb608d58970139d5bf8141116d826da73479a080345e8"
+          "sha256": "57119a5d99b6da79a7ac324dbd0805860854cb577479cd949fb79e78f295bb31"
         },
         {
           "kind": "lean",
           "path": "lean/PerfectCuboid/Div13.lean",
-          "sha256": "473b1535ca524c561ade3f2b7f8bd904fedd79eee1894fa427170de4312d2e80"
+          "sha256": "4f43037ff994245af4cef2afd7d8c2816bece27600d71f293eda937f6e571c66"
         },
         {
           "kind": "lean",
           "path": "lean/PerfectCuboid/Div17.lean",
-          "sha256": "7597a75ebc9c799946ac8e0118c6bed37807cbc8e8e2a96cf9587e3ae09289e4"
+          "sha256": "2ef6959269be6eb592368f8fc52a7b47bebf3ca4e1e0fa07a0d4c0f94bd49f51"
         },
         {
           "kind": "lean",
           "path": "lean/PerfectCuboid/Div19.lean",
-          "sha256": "db61631c3952ad9cfa3fde616e13465d8e4e7c95681cce0dab86a7068590d29b"
+          "sha256": "eb98d3b0814785f02a9ae1011df274df79ed9a87bddba37c038a184640662d71"
         },
         {
           "kind": "lean",
           "path": "lean/PerfectCuboid/Div29.lean",
-          "sha256": "43fb7bf574472f0ea76fde51f6064ac8aa5224b735a5c95c0899e825984427c6"
+          "sha256": "7648801abf44934117c7eb10ee02d88dd9213066908a7a9d4202cd98fc48796c"
         },
         {
           "kind": "lean",
           "path": "lean/PerfectCuboid/Div37.lean",
-          "sha256": "195c87da084e406298042f4f03741567923cb7ef34198b5f0b9c27b96a005fd5"
+          "sha256": "d83a4d2fba73bed90b51ea998adc4702bde4d51caba98bdc33050fa66e04e1f6"
         }
       ],
       "first_cycle": 1,
@@ -194,7 +194,7 @@
         {
           "kind": "lean",
           "path": "lean/PerfectCuboid/Korec.lean",
-          "sha256": "44761bf31ba3a2101515c7ba729c425fd969e5952a218fe696459a0e653e3c58"
+          "sha256": "bcf126f83f427940795c34cfff5ce77600b66157dcbddb3147e0f6166d9e7f94"
         }
       ],
       "first_cycle": 5,
@@ -202,7 +202,7 @@
       "produced_by": [
         "Claude (Anthropic)"
       ],
-      "scope_note": "Classical results. Comparable Lean 4 formalizations already exist in yachi/lean-playground (GitHub, pull requests #3 and #5, October 2026); ours were written independently."
+      "scope_note": "Classical results. Comparable Lean 4 formalizations already exist in yachi/lean-playground (GitHub, pull requests #3, #5 and #18, October 2026); ours were written independently."
     },
     {
       "id": "R-007",
@@ -229,8 +229,8 @@
       ],
       "checked_by": [
         {
-          "by": "ChatGPT (OpenAI)",
-          "method": "independent enumeration in C and Python (program cycle 2)",
+          "by": "ChatGPT (OpenAI), model Luna 6, reasoning Extra High",
+          "method": "independent enumeration in C and Python (cycle 2)",
           "outcome": "identical list of 416 bricks"
         }
       ],
@@ -363,7 +363,7 @@
       "scope_note": "Partially overlapping with earlier work. E3 is 2-isogenous over Q to the face-cuboid curve y^2 = x(x+(2mn)^2)(x+(m^2+n^2)^2) (checked here on 200 random fibers), so its rank equals that curve's rank. A. de Grey, J. Gibbs, D. Helm, Geombinatorics 33(3) (2024) 107-131, arXiv:2401.06784 applied rank-zero exclusion of face ratios for p <= 1000 and report aggregate counts; carrotRakko/perfect-cuboid-playground (GitHub, 2026; unreviewed) ran 2-descent on this and related curves for all faces with p <= 200. What we did not find in the literature searched (arXiv; the papers of Peschmann, Cipollini and de Grey et al.; public GitHub repositories) is a per-fiber table of L(E3,1) values for 101 <= m <= 150.",
       "checked_by": [
         {
-          "by": "ChatGPT (OpenAI)",
+          "by": "ChatGPT (OpenAI), model Luna 6, reasoning Extra High",
           "method": "independent full 2-descent in pure Python with verified local certificates (reports/reviews/2026-12-16-chatgpt-novelty-audit)",
           "outcome": "certified 52 of the 370; for the other 318 plain 2-descent gives Selmer bounds 2 to 6, which neither confirms nor contradicts rank 0",
           "evidence": "reports/reviews/2026-12-16-chatgpt-novelty-audit/certified.csv"
@@ -380,7 +380,7 @@
           "outcome": "same 370 fibers"
         },
         {
-          "by": "ChatGPT (OpenAI)",
+          "by": "ChatGPT (OpenAI), model Luna 6, reasoning Extra High",
           "method": "exact 2-isogeny descent certificates checked by a separate verifier",
           "outcome": "42 of the 370 certified; none contradicts the census",
           "evidence": "reports/reviews/2026-12-17-chatgpt-abc-and-descent/descent/screen_full_m101_150_certificates.json"

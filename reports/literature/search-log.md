@@ -65,3 +65,14 @@ and the review or note that uses it. Sources go in `references.bib`.
   elliptic curves (2nd ed.), section 2.11.
 - Verdict: the METHOD is known. New here: a small, tested C implementation with explicit tail and rounding bounds that runs
   on conductors near 1e14 in about a minute, and the per-fiber results for 101 <= m <= 150. Label: extension.
+
+## 2026-12-17 — second novelty check (research agent, web) for R-012 to R-016 and the PARI note
+- Scope: arXiv, journals, GitHub, MathOverflow, PARI documentation, changelogs and mailing-list archives.
+- Found: no paper with per-fiber results beyond m <= 100 (Peschmann, Cipollini stop there); public code covering
+  this range in aggregate only (carrotRakko, faces with p <= 200); the methods of R-015 and R-016 are standard
+  (isogeny invariance of rank; Cremona's series for L(E,1); Cipollini's central-value enclosure); the Lean results
+  duplicate yachi/lean-playground (#3, #5, #18, #27); bielliptic quadratic Chabauty local sets: Bianchi-Padurariu,
+  and rigorous local heights away from p in Betts, Duque-Rosero, Hashimoto and Spelier (arXiv:2401.05228).
+- PARI: no report or fix of the ellpadicheight model dependence found; Sage had a different model-dependence bug
+  in p-adic heights (issue #34790, fixed).
+- Verdicts unchanged: R-012, R-013, R-015, R-016 extension (data); R-014 known; methods known.

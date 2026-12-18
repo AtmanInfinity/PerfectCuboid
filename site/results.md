@@ -125,7 +125,7 @@ If a perfect cuboid exists, its space diagonal can only be built from primes lik
   
 **Produced by:** Claude (Anthropic)
   
-**Scope:** Classical results. Comparable Lean 4 formalizations already exist in yachi/lean-playground (GitHub, pull requests #3 and #5, October 2026); ours were written independently.
+**Scope:** Classical results. Comparable Lean 4 formalizations already exist in yachi/lean-playground (GitHub, pull requests #3, #5 and #18, October 2026); ours were written independently.
   
 **Files:** [`lean/PerfectCuboid/Korec.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/Korec.lean)
 
@@ -141,7 +141,7 @@ We listed every small Euler brick of a certain kind (416 of them). None of them 
   
 **Produced by:** Claude (Anthropic)
   
-**Checked by:** ChatGPT (OpenAI): independent enumeration in C and Python (program cycle 2). Outcome: identical list of 416 bricks.
+**Checked by:** ChatGPT (OpenAI), model Luna 6, reasoning Extra High: independent enumeration in C and Python (cycle 2). Outcome: identical list of 416 bricks.
   
 **Scope:** Confirms the count of 416 given by R. L. Rathbun, arXiv:math/0111229 (2001).
   
@@ -185,13 +185,13 @@ For bins labelled 101 to 150, our computations indicate 370 bins with no perfect
   
 **Produced by:** Claude (Anthropic)
   
-**Checked by:** ChatGPT (OpenAI): independent full 2-descent in pure Python with verified local certificates (reports/reviews/2026-12-16-chatgpt-novelty-audit). Outcome: certified 52 of the 370; for the other 318 plain 2-descent gives Selmer bounds 2 to 6, which neither confirms nor contradicts rank 0.
+**Checked by:** ChatGPT (OpenAI), model Luna 6, reasoning Extra High: independent full 2-descent in pure Python with verified local certificates (reports/reviews/2026-12-16-chatgpt-novelty-audit). Outcome: certified 52 of the 370; for the other 318 plain 2-descent gives Selmer bounds 2 to 6, which neither confirms nor contradicts rank 0.
   
 **Checked by:** Claude (Anthropic): second, independent method: L(E3,1) computed for every fiber ruled out by 2-descent (src/e3_lvalues.py, selection rank0). Outcome: all nonzero (smallest |L| = 0.031), so rank 0 is confirmed; analytic Sha is a perfect square in every case.
   
 **Checked by:** Claude (Anthropic): full rerun of the census from src/e3_census.py. Outcome: same 370 fibers.
   
-**Checked by:** ChatGPT (OpenAI): exact 2-isogeny descent certificates checked by a separate verifier. Outcome: 42 of the 370 certified; none contradicts the census.
+**Checked by:** ChatGPT (OpenAI), model Luna 6, reasoning Extra High: exact 2-isogeny descent certificates checked by a separate verifier. Outcome: 42 of the 370 certified; none contradicts the census.
   
 **Checked by:** Claude (Anthropic): scripts refactored to share src/fiber_curves.py (DRY); the refactored scripts rerun on samples (E3 census 181 fibers, pair census 82, E_2 census 8) reproduce the recorded data exactly. Outcome: identical output.
   
