@@ -8,6 +8,9 @@ hence rank 0, and the fiber is excluded by the argument of docs/math/face-exclus
 Output: one CSV row per curve, written as computed; an interrupted run resumes.
 
     PYTHONPATH=src python3 src/lcert_census.py triage.csv out.csv
+
+A CSV with columns m, n, curve (for example a committed jobs list, or an earlier output) is taken
+as the job list itself, so recorded runs can be repeated exactly.
 """
 import csv
 import sys
@@ -30,7 +33,14 @@ def work(job):
 
 def jobs_from(path):
     with open(path, newline="") as f:
-        jobs = [(int(r["m"]), int(r["n"]), c) for r in csv.DictReader(f) for c in CURVES if r[c].startswith("LIVE")]
+        rows = list(csv.DictReader(f))
+    if rows and "curve" in rows[0]:
+        jobs = [(int(r["m"]), int(r["n"]), r["curve"]) for r in rows]
+        bad = [j for j in jobs if j[2] not in CURVES]
+        if bad:
+            raise ValueError(f"unknown curve in jobs list: {bad[:3]}")
+    else:
+        jobs = [(int(r["m"]), int(r["n"]), c) for r in rows for c in CURVES if r[c].startswith("LIVE")]
     return sorted(jobs, key=lambda j: (COST[j[2]], j[0], j[1]))     # cheap curves first
 
 
