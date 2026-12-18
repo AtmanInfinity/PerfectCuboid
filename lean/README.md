@@ -12,8 +12,9 @@ A correct build prints only `propext`, `Classical.choice` and `Quot.sound`
 | `Sixteen.lean` | Primitive Euler bricks: an edge divisible by 16 | R-004 |
 | `Div3.lean` … `Div37.lean` | Perfect cuboids: divisibility by 3, 5, 7, 11, 13, 17, 19, 29, 37 | R-005 |
 | `Korec.lean` | Primitive perfect cuboids: no prime 4k+3 divides the space diagonal | R-006 |
+| `E2bTorsion.lean` | Polynomial identities for a point of order 8 on E_2b (the deduction is in the math note) | R-014 |
 
-Toolchain: Lean 4.37.0; Mathlib pinned in `lakefile.toml` (only `Korec.lean` uses Mathlib).
+Toolchain: Lean 4.37.0; Mathlib pinned in `lakefile.toml` (only `Korec.lean` and `E2bTorsion.lean` use Mathlib).
 
 ```bash
 lake exe cache get
