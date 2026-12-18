@@ -1,0 +1,90 @@
+# Reproducing the results
+
+Every number in [`results/ledger.json`](../results/ledger.json) should be reproducible from the
+files in this repository with the commands below. Where a step is not yet fully reproducible,
+this page says so under [Known gaps](#known-gaps).
+
+## Software
+
+The versions used for the current data files:
+
+| Software | Version | Used for |
+| --- | --- | --- |
+| PARI/GP | 2.19.1 [pari2191] | all curve computations (2-descent, torsion, root numbers, a_p, isogenies) |
+| cypari2 | 2.2.9 [cypari2] | Python interface to PARI |
+| Python | 3.13 | all scripts |
+| gcc | 13.3.0 (x86-64, 80-bit long double) | `src/lcert/lcert.c` |
+| matplotlib | 3.11.2 | `tools/make_site_figures.py` |
+| Lean | 4.37.0 [lean4] | proofs in `lean/` |
+| Mathlib | commit 863b4fa [mathlib2020] | proofs in `lean/` |
+| ruff, pytest | 0.17.7, 9.1.1 | checks |
+
+Keys in square brackets are entries of
+[`reports/literature/references.bib`](../reports/literature/references.bib). Random choices in
+PARI's 2-descent are fixed with `setrand(1)`; see each script's docstring.
+
+## Checks
+
+    python3 tools/check_all.py
+
+runs the layout, ledger, novelty, results-page, data-package, lint, commit-message and test checks.
+The tests include known answers from published tables (Cremona's curves, a published p-adic
+height, Bianchi's local height sets).
+
+## Fiber counts for 101 ≤ m ≤ 150 (R-013, R-015, R-016)
+
+All counts come from one script, `src/fiber_status.py`. With `PYTHONPATH=src`:
+
+    C="--e3-census data/census/fiber_census_m101_150.json \
+       --e3-lvalues data/lvalues/e3_lvalues_ambiguous_m2_150.csv \
+       --pair-census data/census/pair_census_m101_150.csv \
+       --e2-census data/census/e2_census_undecided_m101_150.csv"
+    python3 src/fiber_status.py 101 150 r013.csv $C                         # 1,902 settled, 640 open
+    python3 src/fiber_status.py 101 150 r015.csv $C \
+        --isogeny-rank data/census/isogeny_rank_m101_150.csv                 # 1,994 settled, 548 open
+    python3 src/fiber_status.py 101 150 r016.csv $C \
+        --isogeny-rank data/census/isogeny_rank_m101_150.csv \
+        --lcert data/lvalues/lcert_m101_150.csv                               # 2,119 settled, 423 open
+
+These three commands were run on 2026-12-18 and reproduced the recorded tables byte for byte.
+
+## Which curves were tested with certified sums (R-016)
+
+    python3 src/triage_open.py r015.csv data/census/pair_census_m101_150.csv \
+        data/census/e2_census_undecided_m101_150.csv data/census/rootnumbers_open_m101_150.csv \
+        data/lvalues/pair_lvalues_numeric_m101_150.csv triage.csv
+    python3 src/lcert_census.py data/lvalues/jobs/lcert_m101_150_jobs.csv lcert.csv
+    python3 src/lcert_census.py data/lvalues/jobs/r016_uw_untested.csv lcert_uw_extra.csv
+
+The job lists in `data/lvalues/jobs/` are the exact curves that were run. `triage.csv` lists every
+candidate curve; its `uw` column marks the 23 curves whose numerical L-value was zero to working
+precision ("L~0 numeric"). The first run skipped those 23; they were run afterwards and none was
+certified.
+
+## Certified E3 L-values (R-010, R-011)
+
+    python3 src/lcert_census.py data/lvalues/jobs/e3_lcert_m2_150_jobs.csv e3_lcert.csv
+
+## Site figure
+
+    python3 tools/make_site_figures.py r016.csv site/assets/img/fibers-101-150.svg
+
+The illustration `site/assets/img/perfect-cuboid.svg` is drawn by hand (SVG source).
+
+## Proofs
+
+    cd lean && lake build
+
+Each file prints the axioms it uses.
+
+## Known gaps
+
+- `src/e3_census.py`, `src/e2_census.py`, `src/e3_lvalues.py`, `src/isogeny_rank.py` and
+  `src/pair_lvalues.py` document their commands in their docstrings, but some of the input lists
+  they were run on (lists of fibers) were made by hand and are not committed. Their outputs are
+  committed and are the inputs above.
+- The data files do not yet record, row by row or file by file, the software versions; the table
+  above applies to the files as of 2026-12-18.
+- `data/lvalues/e3_lvalues_ambiguous_m2_150.csv` holds PARI's numerical L-values. The fibers it
+  settles are the same as those of the certified file `data/lvalues/e3_lcert_m2_150.csv` (all 1,150
+  certified), but `fiber_status.py` still reads the numerical file.

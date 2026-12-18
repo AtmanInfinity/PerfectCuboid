@@ -6,6 +6,11 @@ An open research project on one of the oldest unsolved problems in number theory
 A *perfect cuboid* is a box whose three edges, three face diagonals and one space diagonal
 are all whole numbers. Nobody has found one, and nobody has proved that none exists.
 
+<p align="center">
+  <img src="site/assets/img/perfect-cuboid.svg" width="420"
+       alt="A box with edges a, b, c, face diagonals d, e, f and space diagonal g. A perfect cuboid would have all seven lengths whole numbers.">
+</p>
+
 This repository holds the project's results, the computer-checked proofs and data behind
 them, and plain-language posts about each milestone.
 
@@ -25,6 +30,11 @@ The perfect cuboid problem is **open**. Nothing here claims to solve it.
 | Fiber census, 101 ≤ m ≤ 150 | A per-fiber table: 2,119 of 2,542 fibers shown to hold no perfect cuboid, using five curves per fiber (2-descent, isogenous curves, certified L-values); 423 open. The methods are known; closely related tests over this range were run earlier by others (see the results page) | Computed; extends earlier work |
 | Fiber census, 151 ≤ m ≤ 250 | Exact certificates that E3 has rank 0 on 127 fibers (from an external review, checked here) | Computed; partial screen |
 
+<p align="center">
+  <img src="site/assets/img/fibers-101-150.svg" width="640"
+       alt="Bar chart of the 2,542 bins with 101 ≤ m ≤ 150: 2,119 shown empty by five kinds of test, 423 open.">
+</p>
+
 The fiber census depends on Peschmann's reduction (arXiv:2604.28072), which is a preprint
 and has not been peer reviewed or formalized. Results that depend on it are labelled that way.
 
@@ -37,7 +47,8 @@ Trust in the results does not rest on any agent. It rests on checks anyone can r
 
 - **Proofs** are written in [Lean 4](https://lean-lang.org/) and checked by Lean's kernel.
   Each proof file prints the axioms it uses; all use only Lean's three standard axioms.
-- **Computations** come with the scripts and data that produced them (see `src/` and `tools/`).
+- **Computations** come with the scripts and data that produced them (see `src/` and `tools/`);
+  [docs/reproduce.md](docs/reproduce.md) gives the exact commands and software versions.
 - **Claims from the literature** are labelled by how well they are established
   (see the status tags in [docs/program.md](docs/program.md#status-tags)).
 
