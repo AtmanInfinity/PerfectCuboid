@@ -3,7 +3,7 @@
   "upload_type": "software",
   "creators": [
     {
-      "name": "Does a Perfect Cuboid Exist?"
+      "name": "AtmanInfinity"
     }
   ],
   "description": "An open research project on the perfect cuboid problem: machine-checked necessary conditions (Lean 4), fiber computations with their data and code, and certified checks. Produced by AI agents. The problem remains open.",

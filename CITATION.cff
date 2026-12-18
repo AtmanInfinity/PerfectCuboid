@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "Does a Perfect Cuboid Exist? Results, data and machine-checked proofs"
 authors:
-  - name: "Does a Perfect Cuboid Exist?"
+  - name: "AtmanInfinity"
 repository-code: "https://github.com/AtmanInfinity/PerfectCuboid"
 url: "https://atmaninfinity.github.io/PerfectCuboid/"
 license: Apache-2.0
