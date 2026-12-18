@@ -12,11 +12,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install jsonschema frictionless ruff
+      - run: pip install jsonschema frictionless ruff pytest cypari2 cysignals
       - name: layout
         run: python3 tools/check_layout.py
       - name: results ledger
         run: python3 tools/check_ledger.py
+      - name: Novelty gate
+        run: python3 tools/check_novelty_gate.py
       - name: results page is up to date
         run: |
           python3 tools/build_results_page.py
@@ -24,7 +26,9 @@ jobs:
       - name: data package
         run: frictionless validate data/datapackage.json
       - name: code style
-        run: ruff check src tools
+        run: ruff check src tests tools
+      - name: Tests
+        run: PYTHONPATH=src python3 -m pytest -q tests
   commits:
     runs-on: ubuntu-latest
     steps:
