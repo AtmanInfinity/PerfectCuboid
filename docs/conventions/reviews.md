@@ -32,20 +32,32 @@ You are reviewing results of an open research project on the perfect cuboid prob
 Repository: <url> at commit <sha>. The attached request (JSON) lists the claims, files and
 checksums.
 
-For each claim:
+First, declare exactly how you are running, as your product shows it:
+- the product and mode (chat, deep research, agent, API);
+- the model name and version; never write "unknown" (ask first if you cannot see it);
+- the reasoning or effort setting (for example "Extra High"), or "none" if there is no such setting;
+- the tools you used (web search, code execution, file reading, others);
+- whether custom instructions, memory or other outside context were active;
+- the date and time you started, with time zone.
+
+Then, for each claim:
 1. Check it independently: recompute, reprove or find the error. Say what you ran or read.
 2. Give a verdict: "confirmed", "disputed" or "unclear".
 3. Give the evidence: files, commands, outputs, or sources with links.
 4. Name any prior work that already contains the claim.
 
-Answer as JSON that validates against review-response.schema.json (attached). Put any longer
-explanation in a Markdown report next to it. State only what you checked; mark guesses as such.
+Say whether you opened and read every file in the request. Answer as JSON that validates
+against review-response.schema.json (attached). Put any longer explanation in a Markdown report
+next to it. State only what you checked; mark guesses as such.
 ```
 
 ## What comes back
 
 A response that validates against [`schemas/review-response.schema.json`](../../schemas/review-response.schema.json),
-plus any report and files. It is stored unchanged in `reports/reviews/<YYYY-MM-DD>-<reviewer>-<topic>/`
+plus any report and files. The reviewer's declared product, model, version and reasoning setting are copied into
+`response.md` and into every `checked_by` entry the review supports (for example
+"ChatGPT (OpenAI), model Luna 6, reasoning Extra High"). It is stored unchanged in
+`reports/reviews/<YYYY-MM-DD>-<reviewer>-<topic>/`
 with `SHA256SUMS.txt`, and answered in `response.md` there. Each verdict is added to the
 `checked_by` list of the result it concerns. A response that does not validate is still kept,
 and noted as such in `response.md`.

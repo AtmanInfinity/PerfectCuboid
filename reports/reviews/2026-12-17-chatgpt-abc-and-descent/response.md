@@ -1,5 +1,8 @@
 # Response to the 2026-12-17 packages by ChatGPT (OpenAI)
 
+Reviewer: ChatGPT (OpenAI), model Luna 6, reasoning setting Extra High. The model and setting
+were recorded after the review; the package itself does not state them.
+
 The folders `abc/` and `descent/` contain two packages produced by ChatGPT (OpenAI), working as
 an independent agent, against commit 6f663c4 of this repository. They are kept unchanged
 (checksums in `SHA256SUMS.txt`). The ABC package also bundled copies of three data files from

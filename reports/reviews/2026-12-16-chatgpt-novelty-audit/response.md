@@ -1,5 +1,8 @@
 # Response to the 2026-12-16 audit by ChatGPT (OpenAI)
 
+Reviewer: ChatGPT (OpenAI), model Luna 6, reasoning setting Extra High. The model and setting
+were recorded after the review; the package itself does not state them.
+
 The files in this folder were produced by ChatGPT (OpenAI), working as an independent agent,
 against an earlier version of this repository. They are kept unchanged. This note records
 how each point was checked and what changed as a result.
