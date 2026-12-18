@@ -28,6 +28,22 @@ possible perfect cuboid into bins labelled by two whole numbers (m, n). Each bin
 *fiber*. If we prove a bin empty, no perfect cuboid is in it. There are infinitely many
 bins, so emptying bins alone cannot settle the problem.
 
+**Elliptic curve.** A kind of curve studied in number theory. Each bin comes with a few of
+them; if one has no "extra" points, the bin holds no perfect cuboid.
+
+**Rank.** A count of a curve's independent extra points. Rank 0 means none, and that is what
+empties a bin.
+
+**2-descent.** A standard computer method that gives an upper limit on the rank. An upper limit
+of 0 proves rank 0.
+
+**Isogeny.** A link between two curves that guarantees they have the same rank. If a linked
+curve is easier to handle, it can settle the original one.
+
+**L-value.** A number computed from a curve. If it is not zero, the curve has rank 0 (a proved
+theorem). *Certified* means the calculation comes with a guaranteed error bound, so "not zero"
+is certain rather than just very likely.
+
 **Lean.** A computer program that checks mathematical proofs line by line.
 
 **Preprint.** A research paper made public before other experts have reviewed it.
