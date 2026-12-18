@@ -22,4 +22,4 @@ or repositories, several AI-assisted, none peer reviewed; they still count as pr
 - Before publication, cross-check: (a) the census restricted to m ≤ 100 against drew2apps'
   1,629 closures and Peschmann's 1,072; (b) R-011's 1,052 fibers are contained in R-013's 1,902.
 - The landscape moves quickly (several independent AI-assisted fiber projects since April 2026);
-  repeat this search immediately before any submission.
+  repeat this search immediately before any result is posted elsewhere.

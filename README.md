@@ -22,7 +22,8 @@ The perfect cuboid problem is **open**. Nothing here claims to solve it.
 | Necessary conditions | Lean proofs of classical facts: some edge of every perfect cuboid is divisible by 3, 5, 7, 9, 11 and 19 (and by 16 when the cuboid is primitive), the conditions for 13, 17, 29 and 37, and Korec's condition on the space diagonal. Comparable formalizations exist elsewhere. | Machine-checked (Lean 4) |
 | Euler bricks | The 416 primitive Euler bricks with odd edge below 1,000,000 (Rathbun, 2001); none is a perfect cuboid | Reproduction |
 | Fiber census, m ≤ 100 | Reproduces two of Peschmann's counts: 359 fibers by 2-descent and 468 by the L-value test | Reproduction |
-| Fiber census, 101 ≤ m ≤ 150 | A per-fiber table: computations indicate 1,052 of 2,542 fibers with no perfect cuboid (370 by 2-descent, 682 by the L-value test). Closely related tests over this range were run earlier by others (see the results page) | Computed; partly overlaps earlier work |
+| Fiber census, 101 ≤ m ≤ 150 | A per-fiber table: 2,119 of 2,542 fibers shown to hold no perfect cuboid, using five curves per fiber (2-descent, isogenous curves, certified L-values); 423 open. The methods are known; closely related tests over this range were run earlier by others (see the results page) | Computed; extends earlier work |
+| Fiber census, 151 ≤ m ≤ 250 | Exact certificates that E3 has rank 0 on 127 fibers (from an external review, checked here) | Computed; partial screen |
 
 The fiber census depends on Peschmann's reduction (arXiv:2604.28072), which is a preprint
 and has not been peer reviewed or formalized. Results that depend on it are labelled that way.
@@ -51,7 +52,7 @@ reports/      cycle reports, reviews of this project, literature reviews
 results/      the results ledger (results/ledger.json)
 schemas/      JSON schemas for ledger records and posts
 site/         the website (GitHub Pages)
-src/          research code (census and L-value computations)
+src/          research code (fiber censuses, L-values, p-adic heights)
 tools/        repository tools (checks, page generation)
 ```
 
