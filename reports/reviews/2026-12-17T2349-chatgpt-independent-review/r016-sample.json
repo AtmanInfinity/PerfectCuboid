@@ -1,0 +1,829 @@
+[
+  {
+    "checks": [
+      {
+        "conductor": 6209698974960,
+        "curve": "uw",
+        "record_conductor": 6209698974960,
+        "reported_margin": 7.9536314263860195,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 114,
+    "n": 41
+  },
+  {
+    "checks": [
+      {
+        "conductor": 92246771760,
+        "curve": "uw",
+        "record_conductor": 92246771760,
+        "reported_margin": 1.9970279369110127,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 139,
+    "n": 4
+  },
+  {
+    "checks": [
+      {
+        "conductor": 1201758769680,
+        "curve": "uw",
+        "record_conductor": 1201758769680,
+        "reported_margin": 5.067029105227479,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 120,
+    "n": 113
+  },
+  {
+    "checks": [
+      {
+        "conductor": 4941161520,
+        "curve": "uw",
+        "record_conductor": 4941161520,
+        "reported_margin": 9.979269401553845,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 145,
+    "n": 144
+  },
+  {
+    "checks": [
+      {
+        "conductor": 442914193680,
+        "curve": "uw",
+        "record_conductor": 442914193680,
+        "reported_margin": 0.9220508037081058,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 120,
+    "n": 71
+  },
+  {
+    "checks": [
+      {
+        "conductor": 849428376720,
+        "curve": "uw",
+        "record_conductor": 849428376720,
+        "reported_margin": 2.2978993770961202,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 107,
+    "n": 58
+  },
+  {
+    "checks": [
+      {
+        "conductor": 224296079280,
+        "curve": "uw",
+        "record_conductor": 224296079280,
+        "reported_margin": 10.115704651640984,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 107,
+    "n": 16
+  },
+  {
+    "checks": [
+      {
+        "conductor": 2338638960,
+        "curve": "uw",
+        "record_conductor": 2338638960,
+        "reported_margin": 1.0249088662181929,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      },
+      {
+        "conductor": 21375866342670,
+        "curve": "uv",
+        "record_conductor": 21375866342670,
+        "reported_margin": 21.68897675290868,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 112,
+    "n": 15
+  },
+  {
+    "checks": [
+      {
+        "conductor": 2038641249840,
+        "curve": "uw",
+        "record_conductor": 2038641249840,
+        "reported_margin": 5.672639957798282,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 136,
+    "n": 71
+  },
+  {
+    "checks": [
+      {
+        "conductor": 246179804880,
+        "curve": "uw",
+        "record_conductor": 246179804880,
+        "reported_margin": 2.165141571315415,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 109,
+    "n": 2
+  },
+  {
+    "checks": [
+      {
+        "conductor": 3031065251760,
+        "curve": "uw",
+        "record_conductor": 3031065251760,
+        "reported_margin": 7.882879646366415,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 120,
+    "n": 91
+  },
+  {
+    "checks": [
+      {
+        "conductor": 2419289040,
+        "curve": "uw",
+        "record_conductor": 2419289040,
+        "reported_margin": 2.4813668218634835,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 144,
+    "n": 17
+  },
+  {
+    "checks": [
+      {
+        "conductor": 582106789680,
+        "curve": "uw",
+        "record_conductor": 582106789680,
+        "reported_margin": 12.172972471198312,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 131,
+    "n": 64
+  },
+  {
+    "checks": [
+      {
+        "conductor": 1115128084560,
+        "curve": "uw",
+        "record_conductor": 1115128084560,
+        "reported_margin": 1.8285902398123837,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 119,
+    "n": 48
+  },
+  {
+    "checks": [
+      {
+        "conductor": 343115417040,
+        "curve": "uw",
+        "record_conductor": 343115417040,
+        "reported_margin": 1.621761684344679,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 125,
+    "n": 114
+  },
+  {
+    "checks": [
+      {
+        "conductor": 8643443761680,
+        "curve": "uw",
+        "record_conductor": 8643443761680,
+        "reported_margin": 1.4544430033235956,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 133,
+    "n": 26
+  },
+  {
+    "checks": [
+      {
+        "conductor": 188929012080,
+        "curve": "uw",
+        "record_conductor": 188929012080,
+        "reported_margin": 6.282858943129825,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 116,
+    "n": 113
+  },
+  {
+    "checks": [
+      {
+        "conductor": 2287005488880,
+        "curve": "uw",
+        "record_conductor": 2287005488880,
+        "reported_margin": 2.018025500609283,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 136,
+    "n": 129
+  },
+  {
+    "checks": [
+      {
+        "conductor": 248968115760,
+        "curve": "uw",
+        "record_conductor": 248968115760,
+        "reported_margin": 2.735497502298811,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 108,
+    "n": 95
+  },
+  {
+    "checks": [
+      {
+        "conductor": 5658447172560,
+        "curve": "uw",
+        "record_conductor": 5658447172560,
+        "reported_margin": 5.3626948258261224,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 139,
+    "n": 56
+  },
+  {
+    "checks": [
+      {
+        "conductor": 9446276985360,
+        "curve": "uw",
+        "record_conductor": 9446276985360,
+        "reported_margin": 1.0671365804602484,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 122,
+    "n": 107
+  },
+  {
+    "checks": [
+      {
+        "conductor": 2768017524720,
+        "curve": "uw",
+        "record_conductor": 2768017524720,
+        "reported_margin": 0.15064434953283368,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 147,
+    "n": 76
+  },
+  {
+    "checks": [
+      {
+        "conductor": 678160608240,
+        "curve": "uw",
+        "record_conductor": 678160608240,
+        "reported_margin": 3.839254114803901,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 116,
+    "n": 41
+  },
+  {
+    "checks": [
+      {
+        "conductor": 3288742028880,
+        "curve": "uw",
+        "record_conductor": 3288742028880,
+        "reported_margin": 12.506348297627923,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 118,
+    "n": 113
+  },
+  {
+    "checks": [
+      {
+        "conductor": 4429590136080,
+        "curve": "uw",
+        "record_conductor": 4429590136080,
+        "reported_margin": 0.32315059338730545,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 141,
+    "n": 40
+  },
+  {
+    "checks": [
+      {
+        "conductor": 3044365444560,
+        "curve": "uw",
+        "record_conductor": 3044365444560,
+        "reported_margin": 1.6608472103665957,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 132,
+    "n": 19
+  },
+  {
+    "checks": [
+      {
+        "conductor": 53921855280,
+        "curve": "uw",
+        "record_conductor": 53921855280,
+        "reported_margin": 2.0877856758066873,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 111,
+    "n": 2
+  },
+  {
+    "checks": [
+      {
+        "conductor": 2552087531760,
+        "curve": "uw",
+        "record_conductor": 2552087531760,
+        "reported_margin": 0.6263343410413993,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 149,
+    "n": 108
+  },
+  {
+    "checks": [
+      {
+        "conductor": 72306789360,
+        "curve": "uw",
+        "record_conductor": 72306789360,
+        "reported_margin": 4.469398327019285,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 109,
+    "n": 64
+  },
+  {
+    "checks": [
+      {
+        "conductor": 1619590296670710,
+        "curve": "uv",
+        "record_conductor": 1619590296670710,
+        "reported_margin": 6.665268311027922,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      },
+      {
+        "conductor": 1346625724080,
+        "curve": "uw",
+        "record_conductor": 1346625724080,
+        "reported_margin": 4.177672560780155,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 111,
+    "n": 20
+  },
+  {
+    "checks": [
+      {
+        "conductor": 349872766320,
+        "curve": "uw",
+        "record_conductor": 349872766320,
+        "reported_margin": 14.857338402911067,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 119,
+    "n": 64
+  },
+  {
+    "checks": [
+      {
+        "conductor": 3197011226640,
+        "curve": "uw",
+        "record_conductor": 3197011226640,
+        "reported_margin": 3.7404440936852117,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      },
+      {
+        "conductor": 585825557847915,
+        "curve": "uv",
+        "record_conductor": 585825557847915,
+        "reported_margin": 7.638553385799785,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 118,
+    "n": 55
+  },
+  {
+    "checks": [
+      {
+        "conductor": 7729887450480,
+        "curve": "uw",
+        "record_conductor": 7729887450480,
+        "reported_margin": 1.7908547393827612,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 124,
+    "n": 87
+  },
+  {
+    "checks": [
+      {
+        "conductor": 1505098629840,
+        "curve": "uw",
+        "record_conductor": 1505098629840,
+        "reported_margin": 5.656385082969322,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 135,
+    "n": 38
+  },
+  {
+    "checks": [
+      {
+        "conductor": 4764817069680,
+        "curve": "uw",
+        "record_conductor": 4764817069680,
+        "reported_margin": 3.38154609520386,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 137,
+    "n": 120
+  },
+  {
+    "checks": [
+      {
+        "conductor": 106304930160,
+        "curve": "uw",
+        "record_conductor": 106304930160,
+        "reported_margin": 16.989359741334532,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 143,
+    "n": 8
+  },
+  {
+    "checks": [
+      {
+        "conductor": 483601914480,
+        "curve": "uw",
+        "record_conductor": 483601914480,
+        "reported_margin": 4.045965119035118,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 113,
+    "n": 40
+  },
+  {
+    "checks": [
+      {
+        "conductor": 2116297251120,
+        "curve": "uw",
+        "record_conductor": 2116297251120,
+        "reported_margin": 1.3376135855430147,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 139,
+    "n": 52
+  },
+  {
+    "checks": [
+      {
+        "conductor": 381816098160,
+        "curve": "uw",
+        "record_conductor": 381816098160,
+        "reported_margin": 3.6337624232088586,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 119,
+    "n": 4
+  },
+  {
+    "checks": [
+      {
+        "conductor": 2055748314480,
+        "curve": "uw",
+        "record_conductor": 2055748314480,
+        "reported_margin": 4.033808278650735,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 113,
+    "n": 28
+  },
+  {
+    "checks": [
+      {
+        "conductor": 224408249520,
+        "curve": "uw",
+        "record_conductor": 224408249520,
+        "reported_margin": 4.494751224145657,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 107,
+    "n": 2
+  },
+  {
+    "checks": [
+      {
+        "conductor": 267630139920,
+        "curve": "uw",
+        "record_conductor": 267630139920,
+        "reported_margin": 19.035044620361163,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 104,
+    "n": 11
+  },
+  {
+    "checks": [
+      {
+        "conductor": 6696660930960,
+        "curve": "uw",
+        "record_conductor": 6696660930960,
+        "reported_margin": 1.2575709906225372,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 143,
+    "n": 14
+  },
+  {
+    "checks": [
+      {
+        "conductor": 5395881857520,
+        "curve": "uw",
+        "record_conductor": 5395881857520,
+        "reported_margin": 2.742584015909942,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 137,
+    "n": 28
+  },
+  {
+    "checks": [
+      {
+        "conductor": 2754580274160,
+        "curve": "uw",
+        "record_conductor": 2754580274160,
+        "reported_margin": 4.559490973035149,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 107,
+    "n": 52
+  },
+  {
+    "checks": [
+      {
+        "conductor": 4078224237360,
+        "curve": "uw",
+        "record_conductor": 4078224237360,
+        "reported_margin": 6.704752226609368,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 124,
+    "n": 35
+  },
+  {
+    "checks": [
+      {
+        "conductor": 922410480,
+        "curve": "uw",
+        "record_conductor": 922410480,
+        "reported_margin": 0.4644568045696941,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 144,
+    "n": 19
+  },
+  {
+    "checks": [
+      {
+        "conductor": 8435945868240,
+        "curve": "uw",
+        "record_conductor": 8435945868240,
+        "reported_margin": 2.268489326765142,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 114,
+    "n": 59
+  },
+  {
+    "checks": [
+      {
+        "conductor": 4347945986160,
+        "curve": "uw",
+        "record_conductor": 4347945986160,
+        "reported_margin": 1.632974066875081,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 126,
+    "n": 53
+  },
+  {
+    "checks": [
+      {
+        "conductor": 351004223280,
+        "curve": "uw",
+        "record_conductor": 351004223280,
+        "reported_margin": 5.12781274198223,
+        "root_number": 1,
+        "torsion": 4,
+        "valid_inputs": true
+      }
+    ],
+    "consistent": true,
+    "m": 124,
+    "n": 27
+  }
+]

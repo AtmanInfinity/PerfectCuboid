@@ -1,0 +1,9 @@
+{
+  "schema_valid": true,
+  "claims": 7,
+  "requested_hashes_match": true,
+  "e3_nonzero_recomputed": 1150,
+  "numerical_zeros": 205,
+  "sampled_r016_curves": 53,
+  "omitted_uw_tested": 23
+}

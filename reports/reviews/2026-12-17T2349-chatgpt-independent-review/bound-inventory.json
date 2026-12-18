@@ -1,0 +1,12 @@
+{
+  "e3_lcert_m2_150.csv": {
+    "rows": 1150,
+    "above_default": 869,
+    "max_recorded_tail": "0.9999956"
+  },
+  "lcert_m101_150.csv": {
+    "rows": 234,
+    "above_default": 18,
+    "max_recorded_tail": "0.9999999"
+  }
+}

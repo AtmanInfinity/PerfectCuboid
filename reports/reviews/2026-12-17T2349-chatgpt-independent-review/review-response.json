@@ -1,0 +1,134 @@
+{
+  "reviewer": "ChatGPT (OpenAI), Codex",
+  "model": "6 Luna",
+  "model_version": "6",
+  "reasoning_setting": "Extra high",
+  "interface": "ChatGPT Work Mode, Codex agent",
+  "tools": [
+    "file reading",
+    "shell and Python execution",
+    "GCC",
+    "SymPy",
+    "PARI/GP 2.19.1 via cypari2",
+    "pytest",
+    "jsonschema",
+    "web search",
+    "GitHub source inspection"
+  ],
+  "date": "2026-12-17",
+  "started": "2026-12-17T23:49:16-05:00",
+  "commit": "e7b671874f1371de0e5a7af0ac01a5e43c5dfc9c",
+  "read_all_files": true,
+  "custom_instructions_or_memory": "System and developer instructions, project instructions and a supplied memory/conversation summary were active.",
+  "verdicts": [
+    {
+      "id": "R-010",
+      "verdict": "confirmed",
+      "method": "Fresh PARI rank and torsion checks on the recorded ambiguous selection, independent nonzero sums and numerical L1 checks.",
+      "evidence": [
+        "e3-census-check.jsonl",
+        "independent-e3all.jsonl",
+        "zero-check.jsonl",
+        "algebra-check.json"
+      ],
+      "prior_work": [
+        "Peschmann, https://arxiv.org/pdf/2604.28072 , Theorem 4.5 and §4.4"
+      ],
+      "notes": "The 56 zeros are numerical observations only. Nonzero certification uses the arithmetic assumptions in REPORT.md."
+    },
+    {
+      "id": "R-011",
+      "verdict": "confirmed",
+      "method": "Recomputed all 682 recorded nonzero central values and checked all 149 numerical zeros and the E3 census.",
+      "evidence": [
+        "independent-e3all.jsonl",
+        "zero-check.jsonl",
+        "e3-census-check.jsonl",
+        "aggregate.json"
+      ],
+      "prior_work": [
+        "Peschmann, https://arxiv.org/pdf/2604.28072 , covers the earlier range"
+      ],
+      "notes": "The exact larger-range count was not found in the selective search."
+    },
+    {
+      "id": "R-012",
+      "verdict": "confirmed",
+      "method": "Ran the supplied certificate verifier, independently recomputed rank and torsion on all 127 fibers with PARI, and enumerated the admissible parameters.",
+      "evidence": [
+        "shipped-verifier.log",
+        "r012-pari.json",
+        "screen-check.json",
+        "screen_check.py"
+      ],
+      "prior_work": [
+        "Peschmann, https://arxiv.org/pdf/2604.28072 , gives the earlier E3 criterion"
+      ],
+      "notes": "The 7,998 are undecided by this screen. No matching public per-fiber list was located."
+    },
+    {
+      "id": "R-013",
+      "verdict": "confirmed",
+      "method": "Enumerated the parameter set, recomputed all positive pair and E2b descents and all E3 nonzero sums, and checked a stratified random sample of 50 fibers.",
+      "evidence": [
+        "aggregate.json",
+        "full-exclusions.jsonl",
+        "r013-sample.json",
+        "independent-core.jsonl",
+        "independent-e3all.jsonl"
+      ],
+      "prior_work": [
+        "de Grey, Gibbs and Helm, https://arxiv.org/pdf/2401.06784 , underlying quotients"
+      ],
+      "notes": "The exact aggregate was not located in the sources searched."
+    },
+    {
+      "id": "R-014",
+      "verdict": "confirmed",
+      "method": "Verified the polynomial identities with SymPy and the supplied symbolic script, then applied the split-cubic descent criterion and Mazur torsion classification.",
+      "evidence": [
+        "algebra_check.py",
+        "algebra-check.json",
+        "e2b-symbolic.log",
+        "REPORT.md"
+      ],
+      "prior_work": [
+        "Halbeisen and Hungerbühler, https://arxiv.org/pdf/2101.08163",
+        "de Grey, Gibbs and Helm, https://arxiv.org/pdf/2401.06784"
+      ],
+      "notes": "Classical ingredients. Lean source was read without running Lean."
+    },
+    {
+      "id": "R-015",
+      "verdict": "confirmed",
+      "method": "Recomputed PARI isogeny classes and rank bounds for all 95 positive rows and checked all candidate classes in 50 randomly sampled incremental fibers.",
+      "evidence": [
+        "full-exclusions.jsonl",
+        "r015-sample.json",
+        "algebra-check.json",
+        "full_exclusion_check.py"
+      ],
+      "prior_work": [
+        "Standard invariance of rank under rational isogeny, explained in REPORT.md"
+      ],
+      "notes": "Not all negative rows were independently reconstructed. The exact 92-fiber extension was not located in the selective search."
+    },
+    {
+      "id": "R-016",
+      "verdict": "disputed",
+      "method": "Reconstructed the eligibility pool, independently summed all 53 candidate curves in 50 sampled additional fibers, and tested the 23 omitted eligible E_UW curves.",
+      "evidence": [
+        "triage-check.json",
+        "triage-pool.jsonl",
+        "independent-r016.jsonl",
+        "independent-extra-uw.jsonl",
+        "aggregate.json"
+      ],
+      "prior_work": [
+        "No matching per-fiber result found in the selective search. See sources.md for related work."
+      ],
+      "notes": "The 125 positive exclusions and recorded totals agree. An exhaustive reading of the testing claim omits 23 eligible E_UW curves; their supplemental sums did not certify nonvanishing."
+    }
+  ],
+  "report": "REPORT.md"
+}

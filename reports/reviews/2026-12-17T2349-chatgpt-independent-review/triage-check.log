@@ -1,0 +1,2 @@
+PARI stack size set to 256000000 bytes, maximum size set to 1500000256
+{'prior_settled': 1994, 'remaining': 548, 'counts': {"('uv', True)": 49, "('uw', False)": 23, "('vw', True)": 62, "('uw', True)": 123, "('uv', False)": 77}, 'attempted_not_in_pool': []}

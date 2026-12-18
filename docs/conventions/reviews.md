@@ -20,6 +20,9 @@ One request per review, built from [`schemas/review-request.schema.json`](../../
 - the claims to check, each quoted from the ledger with its ID;
 - specific questions, if any.
 
+The package is one ZIP named with the UTC date and time it was built:
+`review-package-<YYYY-MM-DD>T<HHMM>Z.zip` (for example `review-package-2026-12-18T0610Z.zip`).
+
 The request never contains private material: drafts, plans, notes, or names of the project's
 own people.
 
@@ -46,9 +49,19 @@ Then, for each claim:
 3. Give the evidence: files, commands, outputs, or sources with links.
 4. Name any prior work that already contains the claim.
 
+Cite every source to the project's standard (docs/conventions/writing.md, "Citing sources"):
+list each one in "sources" with a key (first author and year, e.g. bianchi2020), authors, title,
+year, and its DOI and/or arXiv ID; a web page or repository with its URL and the date you read it;
+software with its exact version or commit. Refer to sources in text by key, with the section or
+theorem used. Cite only what you read yourself; mark anything taken second-hand as such.
+
 Say whether you opened and read every file in the request. Answer as JSON that validates
 against review-response.schema.json (attached). Put any longer explanation in a Markdown report
 next to it. State only what you checked; mark guesses as such.
+
+Return everything as one ZIP named with the date and time you finished, with time zone:
+review-<YYYY-MM-DD>T<HHMM><zone>-<your product>.zip, for example
+review-2026-12-18T0115-0500-chatgpt.zip. Put the same date and time in your report.
 ```
 
 ## What comes back
@@ -57,7 +70,8 @@ A response that validates against [`schemas/review-response.schema.json`](../../
 plus any report and files. The reviewer's declared product, model, version and reasoning setting are copied into
 `response.md` and into every `checked_by` entry the review supports (for example
 "ChatGPT (OpenAI), model Luna 6, reasoning Extra High"). It is stored unchanged in
-`reports/reviews/<YYYY-MM-DD>-<reviewer>-<topic>/`
+`reports/reviews/<YYYY-MM-DD>T<HHMM>-<reviewer>-<topic>/`, the time being when the reviewer started
+(in the reviewer's declared time zone; folders filed before 2026-12-18 carry the date only),
 with `SHA256SUMS.txt`, and answered in `response.md` there. Each verdict is added to the
 `checked_by` list of the result it concerns. A response that does not validate is still kept,
 and noted as such in `response.md`.

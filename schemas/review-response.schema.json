@@ -14,7 +14,8 @@
     "date",
     "commit",
     "read_all_files",
-    "verdicts"
+    "verdicts",
+    "sources"
   ],
   "additionalProperties": false,
   "properties": {
@@ -73,7 +74,8 @@
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "description": "Ids from sources."
           },
           "notes": {
             "type": "string"
@@ -115,6 +117,89 @@
     "started": {
       "type": "string",
       "format": "date-time"
+    },
+    "sources": {
+      "type": "array",
+      "description": "Every source cited anywhere in the response or report (docs/conventions/writing.md, Citing sources). Cite them in text by id.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "authors",
+          "year",
+          "used_for"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*[0-9]{4}[a-z]?$",
+            "description": "Key: firstauthoryear, e.g. bianchi2020."
+          },
+          "authors": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "year": {
+            "type": "integer"
+          },
+          "venue": {
+            "type": "string",
+            "description": "Journal, book, proceedings or publisher."
+          },
+          "doi": {
+            "type": "string",
+            "pattern": "^10\\.[0-9]{4,9}/\\S+$"
+          },
+          "arxiv": {
+            "type": "string",
+            "pattern": "^([0-9]{4}\\.[0-9]{4,5}|[a-z-]+/[0-9]{7})(v[0-9]+)?$"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "urldate": {
+            "type": "string",
+            "format": "date",
+            "description": "Date the page or repository was read."
+          },
+          "version": {
+            "type": "string",
+            "description": "Software version, or commit or release of a repository."
+          },
+          "used_for": {
+            "type": "string",
+            "description": "What was checked in this source (section, theorem, table), read by the reviewer."
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "doi"
+            ]
+          },
+          {
+            "required": [
+              "arxiv"
+            ]
+          },
+          {
+            "required": [
+              "url",
+              "urldate"
+            ]
+          },
+          {
+            "required": [
+              "venue"
+            ]
+          }
+        ]
+      }
     }
   }
 }

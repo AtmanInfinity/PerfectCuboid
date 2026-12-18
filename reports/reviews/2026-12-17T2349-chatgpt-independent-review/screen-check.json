@@ -1,0 +1,10 @@
+{
+  "admissible": 8125,
+  "certified": 127,
+  "not_certified": 7998,
+  "per_range": {
+    "151-200": 68,
+    "201-250": 59
+  },
+  "pari_csv_matches": true
+}
