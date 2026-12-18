@@ -45,7 +45,7 @@ Assisted-by: <tool>:<model>
 ## Examples
 
 ```
-results(lvalues): add L-value test for undecided fibers
+results(lvalues): add l-value test for undecided fibers
 
 Refs: R-010, R-011
 Assisted-by: Claude:claude-opus-5-5
