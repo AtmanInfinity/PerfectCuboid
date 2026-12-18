@@ -20,7 +20,7 @@ The root holds only files that tools require to be there, and the top-level fold
 | --- | --- | --- |
 | `.github/` | contribution guide, workflows | project documentation |
 | `data/` | data files and `datapackage.json` | scripts, results summaries |
-| `docs/` | project description, conventions | website pages |
+| `docs/` | project description; `conventions/`; `math/` (short mathematical notes behind results) | website pages |
 | `lean/` | the Lean 4 project | other code |
 | `reports/` | `cycles/` (one report per cycle); `reviews/` (reviews of this project by others, kept unchanged, each with a `response.md`); `literature/` (literature reviews and novelty searches, with every source cited) | drafts |
 | `results/` | `ledger.json` | data files |
@@ -45,8 +45,10 @@ table and to `tools/check_layout.py` in the same change.
 - No spaces or special characters.
 - Ranges in names: `m2_100` means 2 ≤ m ≤ 100.
 - Dates as `YYYY-MM-DD` at the start of a name (`2026-12-16-chatgpt-novelty-audit`).
-- Exceptions: names that a tool requires (`README.md`, `LICENSE`, `CITATION.cff`) and Lean
-  module names, which follow Lean's `UpperCamelCase` convention.
+- Exceptions: names that a tool requires (`README.md`, `LICENSE`, `CITATION.cff`), Lean
+  module names, which follow Lean's `UpperCamelCase` convention, and files inside a review in
+  `reports/reviews/<review>/` and vendored third-party code in `src/vendor/<name>/`, which keep the
+  names their authors gave them.
 
 ## What never enters the repository
 

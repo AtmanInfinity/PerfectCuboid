@@ -12,15 +12,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ROOT_FILES = {"README.md", "LICENSE", "CITATION.cff", ".zenodo.json", ".gitignore", ".editorconfig"}
-ROOT_DIRS = {".github", "data", "docs", "lean", "reports", "results", "schemas", "site", "src", "tools"}
+ROOT_DIRS = {".github", "data", "docs", "lean", "reports", "results", "schemas", "site", "src", "tests", "tools"}
 NAME_OK = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
 # Names required by tools or kept exactly as an outside contributor supplied them.
-NAME_EXEMPT = {"README.md", "LICENSE", "CITATION.cff", "CONTRIBUTING.md", "NOVELTY_AUDIT.md",
-               "SHA256SUMS.txt"}
+NAME_EXEMPT = {"README.md", "LICENSE", "CITATION.cff", "CONTRIBUTING.md"}
 
 
 def name_ok(parts: list[str], part: str) -> bool:
     if part in NAME_EXEMPT or part.startswith("."):
+        return True
+    if (parts[:2] == ["reports", "reviews"] and len(parts) > 3) or \
+            (parts[:2] == ["src", "vendor"] and len(parts) > 3):  # outside work, kept as supplied
         return True
     if parts[0] == "lean" and part[:1].isupper():  # Lean modules use UpperCamelCase
         return True
