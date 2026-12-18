@@ -1,0 +1,279 @@
+"""Shared definitions for every script in src/ (one place for each formula and each routine).
+
+Fibers. A fiber is a pair of coprime integers m > n >= 1 with m - n odd. It gives the primitive
+Pythagorean triple U = m^2 - n^2, V = 2mn, W = m^2 + n^2.
+
+Curves attached to a fiber (see docs/math/face-exclusion.md):
+  pair curve E_AB   Jacobian of z^2 = (t^2 + A^2)(t^2 + B^2) for (A, B) = (U, V), (U, W), (V, W);
+                    E_VW is Peschmann's E3.
+  E_2a, E_2b        Y^2 = (X + p)(X + q)(X + r) with (p, q, r) = (U^2, V^2, W^2), resp.
+                    (V^2 W^2, U^2 W^2, U^2 V^2).
+
+Routines. rank_bounds and l_value apply a time limit and a fixed random seed; run_resumable writes
+one CSV row per job as soon as it is computed and skips jobs already in the file.
+
+Dependency: PARI/GP through cypari2.
+"""
+import csv
+import os
+import time
+from math import gcd
+
+PAIRS = {"uv": (0, 1), "uw": (0, 2), "vw": (1, 2)}
+
+
+def fibers(m1, m2):
+    """All admissible fibers with m1 <= m <= m2."""
+    return [(m, n) for m in range(m1, m2 + 1) for n in range(1, m) if gcd(m, n) == 1 and (m - n) % 2 == 1]
+
+
+def sides(m, n):
+    """The triple (U, V, W) of a fiber."""
+    return m * m - n * n, 2 * m * n, m * m + n * n
+
+
+def new_pari(stack=400 * 10**6, precision=38, stack_max=3 * 10**9):
+    """PARI instance starting at `stack` bytes that may grow to `stack_max` when a computation needs it."""
+    import cypari2
+    pari = cypari2.Pari()
+    pari.allocatemem(stack, stack_max)
+    pari.set_real_precision(precision)
+    return pari
+
+
+def quartic_jacobian(pari, a2, b2):
+    """Minimal model of the Jacobian of z^2 = (t^2 + a2)(t^2 + b2)."""
+    return pari(f"ellminimalmodel(ellinit(ellfromeqn(y^2-(x^2+{a2})*(x^2+{b2}))))")
+
+
+def pair_curve(pari, m, n, pair):
+    """E_AB for pair 'uv', 'uw' or 'vw' (minimal model)."""
+    s = sides(m, n)
+    i, j = PAIRS[pair]
+    return quartic_jacobian(pari, s[i] ** 2, s[j] ** 2)
+
+
+def e2_coefficients(m, n, which):
+    """(p, q, r) of E_2a or E_2b."""
+    U, V, W = sides(m, n)
+    if which == "e2a":
+        return U * U, V * V, W * W
+    if which == "e2b":
+        return V * V * W * W, U * U * W * W, U * U * V * V
+    raise ValueError(f"which must be 'e2a' or 'e2b', not {which!r}")
+
+
+def cubic_curve(pari, p, q, r):
+    """Y^2 = (X + p)(X + q)(X + r), in the coordinates X, Y (not minimised)."""
+    return pari.ellinit([0, p + q + r, 0, p * q + p * r + q * r, p * q * r])
+
+
+def e2_curve(pari, m, n, which):
+    return cubic_curve(pari, *e2_coefficients(m, n, which))
+
+
+_SIMON_LOADED = set()
+
+
+def load_simon(pari, directory=None):
+    """Load Denis Simon's GP scripts into `pari` (once per instance) from src/vendor/simon (vendored,
+    unmodified, GPL; see its README) or from $SIMON_GP_DIR."""
+    if id(pari) in _SIMON_LOADED:
+        return
+    d = directory or os.environ.get("SIMON_GP_DIR",
+                                    os.path.join(os.path.dirname(os.path.abspath(__file__)), "vendor", "simon"))
+    for name in ("ellcommon.gp", "qfsolve.gp", "ell.gp"):
+        pari(f'read("{os.path.join(d, name)}")')
+    pari("default_ell(0)")
+    _SIMON_LOADED.add(id(pari))
+
+
+def nf_rank(pari, nf_poly, coeffs):
+    """Rank information of y^2 + a1xy + a3y = x^3 + a2x^2 + a4x + a6 over the field Q[y]/(nf_poly).
+
+    Uses Simon's bnfellrank (2-descent). Returns (rank_lower, sel2_dim, points), where sel2_dim is the
+    dimension of the 2-Selmer group and includes the 2-torsion E(K)[2]; rank <= sel2_dim - dim E(K)[2].
+    Coefficients are PARI expressions in y. Needs a large C stack (`ulimit -s unlimited`).
+    """
+    load_simon(pari)
+    r = pari(f"bnfellrank(bnfinit({nf_poly},1), [{','.join(map(str, coeffs))}])")
+    return int(r[0]), int(r[1]), r[2]
+
+
+def conductor(pari, E):
+    return int(pari.ellglobalred(E)[0])
+
+
+def rank_bounds(pari, E, seconds=60, seed=1, effort=0):
+    """(lower, upper) from PARI's ellrank with a fixed seed; (-1, -1) on timeout."""
+    from cysignals.alarm import AlarmInterrupt, alarm, cancel_alarm
+    pari.setrand(seed)
+    try:
+        alarm(seconds)
+        r = pari.ellrank(E, effort)
+        cancel_alarm()
+    except AlarmInterrupt:
+        return -1, -1
+    return int(r[0]), int(r[1])
+
+
+def padic_height(pari, E, p, n, P):
+    """Canonical cyclotomic p-adic height of P on E at a good ordinary prime p (PARI normalisation, twice Silverman's).
+
+    PARI's ellpadicheight returns a vector [f, g] (P as f*omega + g*eta), not a number; the canonical height is the linear
+    form [1, -s2] applied to it, with s2 = ellpadics2(E, p, n). Tested in tests/test_fiber_curves.py.
+
+    The combination f - s2*g is model-dependent in PARI 2.19 (a translation x -> x + r changes it); it agrees with the
+    published value (Harvey 2008, 37a, p = 5, up to Sage's sign) on the reduced minimal model. So we always move to
+    ellminimalmodel first; the canonical height itself does not depend on the model.
+    """
+    Em = pari.ellminimalmodel(E)
+    ch = pari("(e)->my(v); ellminimalmodel(e, &v); v")(E)
+    Pm = pari.ellchangepoint(P, ch)
+    v = pari.ellpadicheight(Em, p, n, Pm)
+    return v[0] - pari.ellpadics2(Em, p, n) * v[1]
+
+
+def padic_log(pari, E, p, n, P):
+    """Formal-group p-adic logarithm of P, via log(N*P)/N with N = #E(F_p) (ellpadiclog needs a point that reduces to O)."""
+    N = int(pari.ellcard(E, p))
+    return pari.ellpadiclog(E, p, n, pari.ellmul(E, P, N)) / N
+
+
+def l_value(pari, E):
+    """(text of L(E,1), is_zero, seconds used). Zero means |L| < 1e-20. Time limits are set per
+    job by run_resumable(deadline=...)."""
+    t = time.time()
+    v = pari.ellL1(E)
+    return str(v), abs(float(v)) < 1e-20, time.time() - t
+
+
+def _child(work, job, queue):
+    import traceback
+    try:
+        queue.put(("ok", work(job)))
+    except Exception as e:  # noqa: BLE001 -- recorded, never swallowed: logged and written as an error row
+        queue.put(("error", f"{type(e).__name__}: {e}".splitlines()[0][:300] + " | " +
+                   traceback.format_exc().strip().splitlines()[-2].strip()[:200]))
+
+
+def _versions():
+    import platform
+    v = {"python": platform.python_version()}
+    try:
+        import cypari2
+        v["cypari2"] = getattr(cypari2, "__version__", "?")
+        v["pari"] = str(cypari2.Pari().version())
+    except Exception as e:  # noqa: BLE001 -- versions are informative only
+        v["pari"] = f"unavailable ({type(e).__name__})"
+    return v
+
+
+def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadline=None, on_timeout=None,
+                  retries=1, fail_fast=5, log=None, heartbeat=60):
+    """Run work(job) for each job whose key is not yet in the CSV `out`; append rows as they come.
+
+    Reliability (the same for every script that uses it):
+    - isolation: each job runs in its own process, so a crash or hang affects one job only;
+    - deadline: a job still running after `deadline` seconds is killed -> on_timeout(job, "timeout");
+    - errors: a Python exception in the job -> on_timeout(job, "error"), with the message logged;
+      a process that dies without any result (killed, out of memory) is retried up to `retries`
+      times, then recorded as "error"; deterministic exceptions are not retried;
+    - fail fast: if the first `fail_fast` finished jobs all fail, the run stops (likely a setup bug);
+    - log: one JSON line per event in `log` (default: OUT.log.jsonl): a manifest first (arguments,
+      versions, settings), then each job's outcome and duration, and a heartbeat every `heartbeat`
+      seconds, so a stalled run is visible from the age of the last line;
+    - resumable: rows already in `out` are skipped; outcomes 'timeout'/'error' stay in `out` and are
+      only redone when those rows are removed on purpose.
+    """
+    import json as _json
+    import multiprocessing as mp
+    import sys
+    log = log or out + ".log.jsonl"
+    with open(log, "a") as logf:
+
+        def event(kind, **kw):
+            logf.write(_json.dumps({"t": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "event": kind, **kw}, default=str) + "\n")
+            logf.flush()
+
+        if not jobs:
+            event("abort", reason="no jobs")
+            raise SystemExit("no jobs: check the input files")
+        done = set()
+        if os.path.exists(out):
+            with open(out, newline="") as f:
+                reader = csv.DictReader(f)
+                if reader.fieldnames and list(reader.fieldnames) != list(fields):
+                    raise SystemExit(f"{out} has columns {reader.fieldnames}, expected {fields}")
+                done = {tuple(r[k] for k in key) for r in reader}
+        todo = [j for j in jobs if tuple(str(x) for x in j[:len(key)]) not in done]
+        event("start", argv=sys.argv, out=out, jobs=len(jobs), done=len(jobs) - len(todo), todo=len(todo),
+              processes=processes, deadline=deadline, retries=retries, versions=_versions())
+        print(f"{len(jobs)} jobs, {len(jobs) - len(todo)} done, {len(todo)} to do (log: {log})", flush=True)
+        new = not os.path.exists(out)
+        t0 = last_beat = time.time()
+        running, attempts = {}, {}
+        counts = {"ok": 0, "timeout": 0, "error": 0, "retried": 0}
+        with open(out, "a", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=fields)
+            if new:
+                w.writeheader()
+            while todo or running:
+                while todo and len(running) < processes:
+                    job = todo.pop(0)
+                    q = mp.Queue()
+                    proc = mp.Process(target=_child, args=(work, job, q))
+                    proc.start()
+                    running[proc] = (job, q, time.time())
+                time.sleep(0.2)
+                for proc, (job, q, start) in list(running.items()):
+                    outcome, row, detail = None, None, ""
+                    if not q.empty():
+                        status, payload = q.get()
+                        if status == "ok":
+                            outcome, row = "ok", payload
+                        else:
+                            outcome, detail = "error", payload
+                    elif not proc.is_alive():
+                        attempts[job] = attempts.get(job, 0) + 1
+                        if attempts[job] <= retries:
+                            proc.join()
+                            del running[proc]
+                            todo.insert(0, job)
+                            counts["retried"] += 1
+                            event("retry", job=job, exitcode=proc.exitcode, attempt=attempts[job])
+                            continue
+                        outcome, detail = "error", f"process died, exit code {proc.exitcode}"
+                    elif deadline and time.time() - start > deadline:
+                        proc.kill()
+                        outcome, detail = "timeout", f"deadline {deadline} s"
+                    else:
+                        continue
+                    proc.join()
+                    del running[proc]
+                    if outcome != "ok" and on_timeout:
+                        row = on_timeout(job, outcome)
+                    if row is not None:
+                        w.writerow(row)
+                        f.flush()
+                    counts[outcome] += 1
+                    event("job", job=job, outcome=outcome, seconds=round(time.time() - start, 1), detail=detail)
+                    finished = counts["ok"] + counts["timeout"] + counts["error"]
+                    if fail_fast and finished == fail_fast and counts["ok"] == 0:
+                        for p in running:
+                            p.kill()
+                        event("abort", reason=f"first {fail_fast} jobs all failed", counts=counts)
+                        raise SystemExit(f"first {fail_fast} jobs all failed; see {log}")
+                    if finished % progress == 0:
+                        print(f"{finished} {job} {outcome} {time.time() - t0:.0f}s", flush=True)
+                if time.time() - last_beat > heartbeat:
+                    event("heartbeat", counts=counts, running=[j for j, _, _ in running.values()], todo=len(todo))
+                    last_beat = time.time()
+        event("finish", counts=counts, seconds=round(time.time() - t0))
+        print("finished", counts, flush=True)
+
+
+def read_fibers(path):
+    """Fibers listed in a CSV with columns m, n."""
+    with open(path, newline="") as f:
+        return [(int(r["m"]), int(r["n"])) for r in csv.DictReader(f)]
