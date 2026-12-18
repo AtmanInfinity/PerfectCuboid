@@ -59,3 +59,23 @@ def test_two_stage_matches_one_stage(pari):
     E = pari.ellinit(CURVES["15a1"])
     assert certify(pari, E, first_tail=1.0)["certified"]
     assert not certify(pari, pari.ellinit(CURVES["389a1"]), first_tail=1.0)["certified"]
+
+
+def test_dyadic_q_brackets_q(pari):
+    from fractions import Fraction
+
+    from lcert import bounds
+    for N in (11, 37, 953194622160):
+        Qd, tail = bounds(pari, N, 50)
+        q = float(pari(f"exp(-2*Pi/sqrt({N}))"))
+        assert Fraction(Qd, 2**63) <= Fraction(q) + Fraction(1, 2**52) and Fraction(Qd + 1, 2**63) >= Fraction(q) - Fraction(1, 2**52)
+        assert tail > 0
+
+
+def test_program_refuses_bad_input():
+    import subprocess
+
+    from lcert import build
+    for data in ("11 20 8 0\n", "11 20 8\n", "5 20 8 4611686018427387904\n"):
+        p = subprocess.run([build()], input=data, capture_output=True, text=True, check=False)
+        assert p.returncode == 2
