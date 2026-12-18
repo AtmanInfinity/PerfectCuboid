@@ -165,3 +165,27 @@ def test_bianchi_example_6_3_rho_values_from_local_heights():
         assert (rho(2, P2, P1) + 2 * log2).valuation(p) >= n - 2
     assert (rho(1, [0], [0, 1]) - log2).valuation(p) >= n - 2          # z = infinity
     assert (rho(2, [0], [0, 1]) + log2).valuation(p) >= n - 2          # z = (0, 1)
+
+
+def test_w_image_x_bianchi_example_6_3():
+    """Sampled local images at q = 2 reproduce Bianchi's W^1 = {0, log 2}, W^2 = {-log 2, -2 log 2}; at q = 31 only 0."""
+    from local_heights import w_image_x
+
+    pari = new_pari(10**9, 38)
+    assert w_image_x(pari, 0, 1, 1, 2, 1, K=5, J=4) == {0, 1}
+    assert w_image_x(pari, 0, 1, 1, 2, 2, K=5, J=4) == {-1, -2}
+    assert w_image_x(pari, 0, 1, 1, 31, 1, K=1, J=1) == {0}
+
+
+def test_w_image_x_contains_trivial_point_values_cuboid_100_49():
+    """Bin (100,49): at z = (0, +-UVW) the local term is w_{q,2} = 2 lam(Q2) - 2 lam(Q1), computed exactly (rational point,
+    law at q) as -10, -3, -6, -6 for q = 2, 3, 5, 7. Q2 is a torsion point, so this exercises the quasi-parallelogram
+    fallback. The sampled images must contain these values."""
+    from fiber_curves import sides
+    from local_heights import w_image_x
+
+    pari = new_pari(10**9, 38)
+    U, V, W = sides(100, 49)
+    a4, a2, a0 = U*U + V*V + W*W, U*U*V*V + U*U*W*W + V*V*W*W, (U*V*W)**2
+    for q, val in ((2, -10), (3, -3), (5, -6), (7, -6)):
+        assert val in w_image_x(pari, a4, a2, a0, q, 2, K=1, J=0)
