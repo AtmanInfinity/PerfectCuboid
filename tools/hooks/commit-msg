@@ -1,0 +1,4 @@
+#!/bin/sh
+# Rejects a commit whose message breaks docs/conventions/commits.md.
+# Enable once per clone:  git config core.hooksPath tools/hooks
+exec python3 "$(git rev-parse --show-toplevel)/tools/check_commits.py" --file "$1"

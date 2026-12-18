@@ -12,4 +12,6 @@ In short:
 - Claim only what is proved, state limits, credit prior work.
 - If AI agents did any of the work, say which, in the pull request and in `Assisted-by:` lines.
 
-The automatic checks must pass before a change is merged.
+The automatic checks must pass before a change is merged. Run them locally with
+`python3 tools/check_all.py`, and enable the commit-message check once per clone with
+`git config core.hooksPath tools/hooks`.

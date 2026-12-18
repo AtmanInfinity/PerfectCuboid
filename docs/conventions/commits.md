@@ -41,6 +41,15 @@ Assisted-by: <tool>:<model>
 - Messages describe content only. They never mention drafts, plans, private matters or the
   project's own people, and never claim more than the ledger's status tags.
 - Published history is not rewritten. Mistakes are corrected with a new `fix` commit.
+- Every agent named in `Assisted-by` names its model; reviewers' models and settings are also
+  recorded in the review (see [reviews.md](reviews.md)).
+
+## Checking before committing
+
+`tools/check_commits.py` applies these rules (the type list and length come from
+`.github/commitlint.config.mjs`, which CI uses). Enable it as a commit hook once per clone with
+`git config core.hooksPath tools/hooks`, so a message that breaks a rule is refused at commit
+time. `tools/check_all.py` runs it together with every other repository check.
 
 ## Examples
 
