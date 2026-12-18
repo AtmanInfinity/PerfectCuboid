@@ -50,6 +50,20 @@ table and to `tools/check_layout.py` in the same change.
   `reports/reviews/<review>/` and vendored third-party code in `src/vendor/<name>/`, which keep the
   names their authors gave them.
 
+## Side developments
+
+Tools and findings that are useful beyond this project stay in this repository, filed by kind,
+and are listed in one index, [`docs/side-developments.md`](../side-developments.md).
+
+| Kind | Where | With |
+| --- | --- | --- |
+| A reusable tool | `src/<tool>/` (a package: `__init__.py`, any C or other sources, `README.md`) | tests in `tests/test_<tool>.py`; the mathematics in `docs/math/<topic>.md` |
+| A finding about other software (a bug, an undocumented behaviour) | `docs/notes/software/<software>-<topic>.md` | versions, a minimal example anyone can run, expected and observed output, our workaround, and its status (not reported, or reported with a link) |
+| A method note that is not tied to one result | `docs/math/<topic>.md` | sources cited |
+
+Each entry in the index says what it is, where it lives, its status, and where it could be shared
+and why. No separate repositories, and nothing in the root.
+
 ## What never enters the repository
 
 Drafts, plans, private notes, credentials, personal names of the project's own people, and
