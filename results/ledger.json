@@ -1,7 +1,7 @@
 {
   "program": "PerfectCuboid",
   "schema": "schemas/result.schema.json",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "results": [
     {
       "id": "R-001",
@@ -272,7 +272,7 @@
         {
           "kind": "report",
           "path": "docs/math/face-exclusion.md",
-          "sha256": "01427075d4ec648e0a032cebd6503c6d9133f3d4007f3fbabd6b0bb3dd04c1d4"
+          "sha256": "b2ac86b68558de2238e2aaa78adc0d9a9cca538c5e0458ec9c40133f02a45376"
         },
         {
           "kind": "script",
@@ -347,7 +347,7 @@
         {
           "kind": "report",
           "path": "docs/math/face-exclusion.md",
-          "sha256": "01427075d4ec648e0a032cebd6503c6d9133f3d4007f3fbabd6b0bb3dd04c1d4"
+          "sha256": "b2ac86b68558de2238e2aaa78adc0d9a9cca538c5e0458ec9c40133f02a45376"
         },
         {
           "kind": "script",
@@ -433,7 +433,7 @@
         {
           "kind": "report",
           "path": "docs/math/face-exclusion.md",
-          "sha256": "01427075d4ec648e0a032cebd6503c6d9133f3d4007f3fbabd6b0bb3dd04c1d4"
+          "sha256": "b2ac86b68558de2238e2aaa78adc0d9a9cca538c5e0458ec9c40133f02a45376"
         },
         {
           "kind": "script",
@@ -443,14 +443,34 @@
         {
           "kind": "data",
           "path": "data/lvalues/e3_lcert_m2_150.csv",
-          "sha256": "1f01fd923c44311eeb4738372eaa9f16e8d1219068bdcdc06ea945b818437143"
+          "sha256": "f6752f4e7ee58b3021c25fdae779b1c699bb459973aee45cd4e1e8ec7d917a47"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert/lcert.c",
+          "sha256": "4c1a5405bba8cc85c7bede5726bdb96dd92f26e635122d13d74af4375ceef4f3"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert/__init__.py",
+          "sha256": "930ece4b136a562d1a388693bf969fa14dfd99c26036dd24458b9ae6c8c01a92"
+        },
+        {
+          "kind": "report",
+          "path": "docs/math/certified-l-values.md",
+          "sha256": "c8d6934c18b668460b6c96180003ee58e5ab1afdbc088127ce44e88f933cd28f"
+        },
+        {
+          "kind": "data",
+          "path": "data/lvalues/jobs/e3_lcert_m2_150_jobs.csv",
+          "sha256": "1be9172bb25c3768dfd71c3098e7afccf855d8dfb74f8c775730838e52902d71"
         }
       ],
       "produced_by": [
         "Claude (Anthropic)"
       ],
       "first_cycle": 6,
-      "updated": "2026-12-17",
+      "updated": "2026-12-18",
       "scope_note": "Reproduces counts stated by Peschmann (arXiv:2604.28072); other public reproductions exist, e.g. drew2apps/perfect-cuboid-census (GitHub, 2026).",
       "checked_by": [
         {
@@ -463,6 +483,18 @@
           "by": "Claude (Anthropic)",
           "method": "certified sum for L(E3,1) with explicit tail and rounding bounds (src/lcert, docs/math/certified-l-values.md) on all 468 curves (m ≤ 100)",
           "outcome": "L(E3,1) ≠ 0 certified on all 468; the sums agree with the earlier numerical values to within the stated bounds (largest difference 0.0044)",
+          "evidence": "data/lvalues/e3_lcert_m2_150.csv"
+        },
+        {
+          "by": "ChatGPT (OpenAI), Codex agent, model 6 Luna, reasoning Extra high",
+          "method": "Fresh PARI rank and torsion checks on the recorded ambiguous selection, independent nonzero sums and numerical L1 checks.",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-17T2349-chatgpt-independent-review/REPORT.md"
+        },
+        {
+          "by": "Claude (Anthropic)",
+          "method": "all certified sums recomputed with proved tail and rounding bounds (exact dyadic q, rounding bound under checked floating-point conditions; docs/math/certified-l-values.md), after the external review found the earlier rounding allowance unproved",
+          "outcome": "L(E3,1) ≠ 0 certified again on all 468; sums agree with the earlier ones to within 4e-14",
           "evidence": "data/lvalues/e3_lcert_m2_150.csv"
         }
       ]
@@ -503,7 +535,7 @@
         {
           "kind": "report",
           "path": "docs/math/face-exclusion.md",
-          "sha256": "01427075d4ec648e0a032cebd6503c6d9133f3d4007f3fbabd6b0bb3dd04c1d4"
+          "sha256": "b2ac86b68558de2238e2aaa78adc0d9a9cca538c5e0458ec9c40133f02a45376"
         },
         {
           "kind": "script",
@@ -513,14 +545,34 @@
         {
           "kind": "data",
           "path": "data/lvalues/e3_lcert_m2_150.csv",
-          "sha256": "1f01fd923c44311eeb4738372eaa9f16e8d1219068bdcdc06ea945b818437143"
+          "sha256": "f6752f4e7ee58b3021c25fdae779b1c699bb459973aee45cd4e1e8ec7d917a47"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert/lcert.c",
+          "sha256": "4c1a5405bba8cc85c7bede5726bdb96dd92f26e635122d13d74af4375ceef4f3"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert/__init__.py",
+          "sha256": "930ece4b136a562d1a388693bf969fa14dfd99c26036dd24458b9ae6c8c01a92"
+        },
+        {
+          "kind": "report",
+          "path": "docs/math/certified-l-values.md",
+          "sha256": "c8d6934c18b668460b6c96180003ee58e5ab1afdbc088127ce44e88f933cd28f"
+        },
+        {
+          "kind": "data",
+          "path": "data/lvalues/jobs/e3_lcert_m2_150_jobs.csv",
+          "sha256": "1be9172bb25c3768dfd71c3098e7afccf855d8dfb74f8c775730838e52902d71"
         }
       ],
       "produced_by": [
         "Claude (Anthropic)"
       ],
       "first_cycle": 6,
-      "updated": "2026-12-17",
+      "updated": "2026-12-18",
       "novelty_review": {
         "path": "reports/literature/2026-12-17-novelty-review.md",
         "date": "2026-12-17",
@@ -537,6 +589,18 @@
           "by": "Claude (Anthropic)",
           "method": "certified sum for L(E3,1) with explicit tail and rounding bounds (src/lcert, docs/math/certified-l-values.md) on all 682 curves (101 ≤ m ≤ 150)",
           "outcome": "L(E3,1) ≠ 0 certified on all 682; the sums agree with the earlier numerical values to within the stated bounds (largest difference 0.0044)",
+          "evidence": "data/lvalues/e3_lcert_m2_150.csv"
+        },
+        {
+          "by": "ChatGPT (OpenAI), Codex agent, model 6 Luna, reasoning Extra high",
+          "method": "Recomputed all 682 recorded nonzero central values and checked all 149 numerical zeros and the E3 census.",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-17T2349-chatgpt-independent-review/REPORT.md"
+        },
+        {
+          "by": "Claude (Anthropic)",
+          "method": "all certified sums recomputed with proved tail and rounding bounds (exact dyadic q, rounding bound under checked floating-point conditions; docs/math/certified-l-values.md), after the external review found the earlier rounding allowance unproved",
+          "outcome": "L(E3,1) ≠ 0 certified again on all 682; sums agree with the earlier ones to within 4e-14",
           "evidence": "data/lvalues/e3_lcert_m2_150.csv"
         }
       ]
@@ -583,7 +647,7 @@
         {
           "kind": "report",
           "path": "docs/math/face-exclusion.md",
-          "sha256": "01427075d4ec648e0a032cebd6503c6d9133f3d4007f3fbabd6b0bb3dd04c1d4"
+          "sha256": "b2ac86b68558de2238e2aaa78adc0d9a9cca538c5e0458ec9c40133f02a45376"
         }
       ],
       "produced_by": [
@@ -595,10 +659,16 @@
           "method": "ran the certificate verifier; PARI 2-descent (ellrank) on all 127; L(E3,1) on 37",
           "outcome": "all 127 rank 0 with torsion 4; the 37 L-values are nonzero",
           "evidence": "data/census/e3_rank0_m151_250_pari_check.csv"
+        },
+        {
+          "by": "ChatGPT (OpenAI), Codex agent, model 6 Luna, reasoning Extra high",
+          "method": "Ran the supplied certificate verifier, independently recomputed rank and torsion on all 127 fibers with PARI, and enumerated the admissible parameters.",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-17T2349-chatgpt-independent-review/REPORT.md"
         }
       ],
       "first_cycle": 8,
-      "updated": "2026-12-17",
+      "updated": "2026-12-18",
       "novelty_review": {
         "path": "reports/literature/2026-12-17-novelty-review-r012-r014.md",
         "date": "2026-12-17",
@@ -651,7 +721,7 @@
         {
           "kind": "report",
           "path": "docs/math/face-exclusion.md",
-          "sha256": "01427075d4ec648e0a032cebd6503c6d9133f3d4007f3fbabd6b0bb3dd04c1d4"
+          "sha256": "b2ac86b68558de2238e2aaa78adc0d9a9cca538c5e0458ec9c40133f02a45376"
         },
         {
           "kind": "data",
@@ -685,10 +755,16 @@
           "method": "scripts refactored to share src/fiber_curves.py (DRY); the refactored scripts rerun on samples (E3 census 181 fibers, pair census 82, E_2 census 8) reproduce the recorded data exactly",
           "outcome": "identical output",
           "evidence": "src/fiber_curves.py"
+        },
+        {
+          "by": "ChatGPT (OpenAI), Codex agent, model 6 Luna, reasoning Extra high",
+          "method": "Enumerated the parameter set, recomputed all positive pair and E2b descents and all E3 nonzero sums, and checked a stratified random sample of 50 fibers.",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-17T2349-chatgpt-independent-review/REPORT.md"
         }
       ],
       "first_cycle": 8,
-      "updated": "2026-12-17",
+      "updated": "2026-12-18",
       "novelty_review": {
         "path": "reports/literature/2026-12-17-novelty-review-r012-r014.md",
         "date": "2026-12-17",
@@ -724,7 +800,7 @@
         {
           "kind": "report",
           "path": "docs/math/face-exclusion.md",
-          "sha256": "01427075d4ec648e0a032cebd6503c6d9133f3d4007f3fbabd6b0bb3dd04c1d4"
+          "sha256": "b2ac86b68558de2238e2aaa78adc0d9a9cca538c5e0458ec9c40133f02a45376"
         },
         {
           "kind": "lean",
@@ -747,10 +823,16 @@
           "method": "Lean 4.37 + Mathlib: the three polynomial identities (Q₈ on the curve, X(2Q₈) = 0, X(4Q₈) = -U²V²) proved by ring; axioms propext, Quot.sound only",
           "outcome": "identities verified; the deduction via 2-descent and Mazur is not formalized",
           "evidence": "lean/PerfectCuboid/E2bTorsion.lean"
+        },
+        {
+          "by": "ChatGPT (OpenAI), Codex agent, model 6 Luna, reasoning Extra high",
+          "method": "Verified the polynomial identities with SymPy and the supplied symbolic script, then applied the split-cubic descent criterion and Mazur torsion classification.",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-17T2349-chatgpt-independent-review/REPORT.md"
         }
       ],
       "first_cycle": 8,
-      "updated": "2026-12-17",
+      "updated": "2026-12-18",
       "novelty_review": {
         "path": "reports/literature/2026-12-17-novelty-review-r012-r014.md",
         "date": "2026-12-17",
@@ -822,10 +904,16 @@
           "method": "src/fiber_status.py on the R-013 inputs alone reproduces 1,902 exactly before adding this file",
           "outcome": "identical",
           "evidence": "src/fiber_status.py"
+        },
+        {
+          "by": "ChatGPT (OpenAI), Codex agent, model 6 Luna, reasoning Extra high",
+          "method": "Recomputed PARI isogeny classes and rank bounds for all 95 positive rows and checked all candidate classes in 50 randomly sampled incremental fibers.",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-17T2349-chatgpt-independent-review/REPORT.md"
         }
       ],
       "first_cycle": 8,
-      "updated": "2026-12-17",
+      "updated": "2026-12-18",
       "novelty_review": {
         "path": "reports/literature/2026-12-17-novelty-review-r015.md",
         "date": "2026-12-17",
@@ -835,11 +923,11 @@
     {
       "id": "R-016",
       "title": "125 further fibers with 101 ≤ m ≤ 150 excluded by certified L(E,1) ≠ 0 on pair curves",
-      "statement": "For the fibers with 101 ≤ m ≤ 150 left undecided by R-013 and R-015, the pair curves E_UW and E_UV with torsion of order 4, root number +1 and no point found by 2-descent were tested by a direct sum for L(E,1) with an explicit tail bound and rounding bound (docs/math/certified-l-values.md). L(E,1) ≠ 0 was certified for 123 E_UW and 10 E_UV curves, so these curves have rank 0 (modularity, Gross–Zagier, Kolyvagin) and 125 further fibers are excluded by the argument of R-013. Together with R-013 and R-015: 2,119 of 2,542 fibers excluded, 423 undecided by these tests. 77 E_UV curves (conductors up to about 10^16) were not yet tested.",
-      "plain": "For 125 more bins, a carefully bounded calculation shows a key number (the L-value) is not zero, which proves the curve has no extra points. 423 bins from 101 to 150 are still open.",
+      "statement": "For the fibers with 101 ≤ m ≤ 150 left undecided by R-013 and R-015, a direct sum for L(E,1) with proved tail and rounding bounds (docs/math/certified-l-values.md) was run on 257 candidate pair curves (torsion of order 4, root number +1, no point found by 2-descent): 146 E_UW, 49 E_UV and 62 E_VW curves. L(E,1) ≠ 0 was certified for 123 E_UW and 10 E_UV curves, so these curves have rank 0 (modularity, Gross–Zagier, Kolyvagin) and 125 further fibers are excluded by the argument of R-013. Together with R-013 and R-015: 2,119 of 2,542 fibers excluded, 423 undecided by these tests. The other 124 sums did not certify; that does not show L(E,1) = 0. 77 further E_UV candidate curves (conductors up to about 10^16) were not tested.",
+      "plain": "For 125 more bins, a carefully bounded calculation shows a key number (the L-value) is not zero, which proves the curve has no extra points. Some candidate curves could not be decided this way and 77 were not tried. 423 bins from 101 to 150 are still open.",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
-      "scope_note": "Method known (Cipollini, arXiv:2609.14526, certifies central L-values for m <= 100; Peschmann, arXiv:2604.28072). No per-fiber published list for 101 <= m <= 150 found. a_p are taken from PARI (ellap) and not checked independently. See reports/literature/2026-12-17-novelty-review-r016.md.",
+      "scope_note": "Method known (Cipollini, arXiv:2609.14526, certifies central L-values for m <= 100; Peschmann, arXiv:2604.28072). No per-fiber published list for 101 <= m <= 150 found. a_p are taken from PARI (ellap) and not checked independently. See reports/literature/2026-12-17-novelty-review-r016.md. An earlier wording said every candidate E_UW curve was tested; 23 had been left out (found by the external review of 2026-12-18) and have since been run.",
       "sources": [
         "M. Cipollini, arXiv:2609.14526",
         "R. Peschmann, arXiv:2604.28072",
@@ -867,22 +955,22 @@
         {
           "kind": "data",
           "path": "data/lvalues/lcert_m101_150.csv",
-          "sha256": "8ce6a1ebe18d24e5e5b2387eedddd36f36f058a599f29a52436c98d506089792"
+          "sha256": "bc67a979b54489ec378d1abd184dc630c343327db10dd3e46941b120c0719c24"
         },
         {
           "kind": "script",
           "path": "src/lcert/lcert.c",
-          "sha256": "5054b218298eefec1833e30b0a6d38ebc37901a93c4b694d9eb714f7a8bf1074"
+          "sha256": "4c1a5405bba8cc85c7bede5726bdb96dd92f26e635122d13d74af4375ceef4f3"
         },
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "747acc67844c1109057a04e889960a01d64060f4afd48da2d1fc868419e9ec3f"
+          "sha256": "930ece4b136a562d1a388693bf969fa14dfd99c26036dd24458b9ae6c8c01a92"
         },
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "de25d0e8d19b1a1fb5da19a5fe7f5dde0155f023d02019f9f21423df116cdb76"
+          "sha256": "9cfd103449b8c888f2d59d84cc4de5f03a20af6d0834f94e4b11617df270ac3a"
         },
         {
           "kind": "script",
@@ -892,7 +980,22 @@
         {
           "kind": "report",
           "path": "docs/math/certified-l-values.md",
-          "sha256": "e1449649df4d0357d4254a0abd0e5064af39eda66556f8dbc7db82627d6971a6"
+          "sha256": "c8d6934c18b668460b6c96180003ee58e5ab1afdbc088127ce44e88f933cd28f"
+        },
+        {
+          "kind": "script",
+          "path": "src/triage_open.py",
+          "sha256": "4299db16b70d9c80ec7aadded40b489668ee92af67ebfe07a8d628f5a7561092"
+        },
+        {
+          "kind": "data",
+          "path": "data/lvalues/jobs/lcert_m101_150_jobs.csv",
+          "sha256": "840869c7a51f69241ab881e13a9fd251071f8d683f9945fab5a806a972b1df2e"
+        },
+        {
+          "kind": "data",
+          "path": "data/lvalues/jobs/r016_uw_untested.csv",
+          "sha256": "82c1ecccc20df43a55d98fe474722badd833b8ced44908a0e9fb97696f72a2d0"
         }
       ],
       "produced_by": [
@@ -916,10 +1019,22 @@
           "method": "no curve certified here has a 2-descent rank lower bound > 0 (all have lower bound 0 by construction of the candidate list)",
           "outcome": "consistent",
           "evidence": "data/census/pair_census_m101_150.csv"
+        },
+        {
+          "by": "ChatGPT (OpenAI), Codex agent, model 6 Luna, reasoning Extra high",
+          "method": "Reconstructed the eligibility pool, independently summed all 53 candidate curves in 50 sampled additional fibers, and tested the 23 omitted eligible E_UW curves.",
+          "outcome": "disputed (see response.md)",
+          "evidence": "reports/reviews/2026-12-17T2349-chatgpt-independent-review/REPORT.md"
+        },
+        {
+          "by": "Claude (Anthropic)",
+          "method": "all 234 earlier sums recomputed with proved tail and rounding bounds, and the 23 E_UW candidates missing from the first run (left out because PARI's numerical L-value was zero) run as well; candidate list rebuilt by src/triage_open.py",
+          "outcome": "the same 133 curves certify; none of the 23 added curves certifies; counts unchanged (2,119 excluded, 423 undecided; reproduced by src/fiber_status.py)",
+          "evidence": "data/lvalues/lcert_m101_150.csv"
         }
       ],
       "first_cycle": 8,
-      "updated": "2026-12-17",
+      "updated": "2026-12-18",
       "novelty_review": {
         "path": "reports/literature/2026-12-17-novelty-review-r016.md",
         "date": "2026-12-17",

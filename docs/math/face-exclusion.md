@@ -43,7 +43,7 @@ The argument uses only the standard facts that a genus-1 curve with a rational p
 isomorphic to its Jacobian, and the rank and torsion computations themselves. Rank 0 is
 established either by 2-descent (PARI `ellrank`, or the exact certificates in
 `reports/reviews/2026-12-17-chatgpt-abc-and-descent/descent/`) or by L(E, 1) ≠ 0 together with
-the theorems of Gross–Zagier and Kolyvagin.
+the theorems of Gross–Zagier [grosszagier1986] and Kolyvagin [kolyvagin1988], with modularity [bcdt2001].
 
 ## The genus-2 quotient and its two elliptic curves
 
@@ -79,7 +79,7 @@ squares lies in 2E(Q) (the standard 2-descent criterion). So the point lies in 2
 For every fiber, E_2b(Q) contains the point Q₈ = (VW·UW + VW·UV + UW·UV, (VW + UW)(VW + UV)(UW + UV))
 of order 8, with 2Q₈ = (0, ±U²V²W²) and 4Q₈ = (−U²V², 0); together with T = (−V²W², 0) it
 generates a subgroup Z/2 × Z/8. These are identities of rational functions in m and n, checked
-by `src/e2b_torsion.py`. Since 4Q₈ ≠ T, the subgroup is Z/2 × Z/8, which by Mazur's theorem is
+by `src/e2b_torsion.py`. Since 4Q₈ ≠ T, the subgroup is Z/2 × Z/8, which by Mazur's theorem [mazur1977] is
 the whole torsion subgroup. Hence 2·E_2b(Q)_tors = {O, 2Q₈, 4Q₈, 6Q₈}, whose X-coordinates are
 ∞, 0, −U²V² and 0: none is a nonzero square.
 

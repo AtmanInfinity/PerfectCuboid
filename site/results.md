@@ -4,7 +4,7 @@ title: Results
 permalink: /results.html
 ---
 
-Every result of the project, with its status. Generated from [`results/ledger.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/results/ledger.json); updated 2026-12-17.
+Every result of the project, with its status. Generated from [`results/ledger.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/results/ledger.json); updated 2026-12-18.
 
 Status tags are explained in [docs/program.md](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/program.md#status-tags).
 
@@ -217,9 +217,13 @@ For bins up to 100 that the first test could not decide, a second test proved 46
   
 **Checked by:** Claude (Anthropic): certified sum for L(E3,1) with explicit tail and rounding bounds (src/lcert, docs/math/certified-l-values.md) on all 468 curves (m ≤ 100). Outcome: L(E3,1) ≠ 0 certified on all 468; the sums agree with the earlier numerical values to within the stated bounds (largest difference 0.0044).
   
+**Checked by:** ChatGPT (OpenAI), Codex agent, model 6 Luna, reasoning Extra high: Fresh PARI rank and torsion checks on the recorded ambiguous selection, independent nonzero sums and numerical L1 checks.. Outcome: confirmed.
+  
+**Checked by:** Claude (Anthropic): all certified sums recomputed with proved tail and rounding bounds (exact dyadic q, rounding bound under checked floating-point conditions; docs/math/certified-l-values.md), after the external review found the earlier rounding allowance unproved. Outcome: L(E3,1) ≠ 0 certified again on all 468; sums agree with the earlier ones to within 4e-14.
+  
 **Scope:** Reproduces counts stated by Peschmann (arXiv:2604.28072); other public reproductions exist, e.g. drew2apps/perfect-cuboid-census (GitHub, 2026).
   
-**Files:** [`data/lvalues/e3_lvalues_ambiguous_m2_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/e3_lvalues_ambiguous_m2_150.csv), [`src/e3_lvalues.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/e3_lvalues.py), [`docs/math/face-exclusion.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/face-exclusion.md), [`src/fiber_curves.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_curves.py), [`data/lvalues/e3_lcert_m2_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/e3_lcert_m2_150.csv)
+**Files:** [`data/lvalues/e3_lvalues_ambiguous_m2_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/e3_lvalues_ambiguous_m2_150.csv), [`src/e3_lvalues.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/e3_lvalues.py), [`docs/math/face-exclusion.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/face-exclusion.md), [`src/fiber_curves.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_curves.py), [`data/lvalues/e3_lcert_m2_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/e3_lcert_m2_150.csv), [`src/lcert/lcert.c`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert/lcert.c), [`src/lcert/__init__.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert/__init__.py), [`docs/math/certified-l-values.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/certified-l-values.md), [`data/lvalues/jobs/e3_lcert_m2_150_jobs.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/jobs/e3_lcert_m2_150_jobs.csv)
 
 ## R-011: Fiber census, 101 ≤ m ≤ 150: 682 more fibers ruled out by the L-value test
 
@@ -239,9 +243,13 @@ For bins labelled 101 to 150, the L-value test shows 682 more bins with no perfe
   
 **Checked by:** Claude (Anthropic): certified sum for L(E3,1) with explicit tail and rounding bounds (src/lcert, docs/math/certified-l-values.md) on all 682 curves (101 ≤ m ≤ 150). Outcome: L(E3,1) ≠ 0 certified on all 682; the sums agree with the earlier numerical values to within the stated bounds (largest difference 0.0044).
   
+**Checked by:** ChatGPT (OpenAI), Codex agent, model 6 Luna, reasoning Extra high: Recomputed all 682 recorded nonzero central values and checked all 149 numerical zeros and the E3 census.. Outcome: confirmed.
+  
+**Checked by:** Claude (Anthropic): all certified sums recomputed with proved tail and rounding bounds (exact dyadic q, rounding bound under checked floating-point conditions; docs/math/certified-l-values.md), after the external review found the earlier rounding allowance unproved. Outcome: L(E3,1) ≠ 0 certified again on all 682; sums agree with the earlier ones to within 4e-14.
+  
 **Scope:** Partially overlapping with earlier work. E3 is 2-isogenous over Q to the face-cuboid curve y^2 = x(x+(2mn)^2)(x+(m^2+n^2)^2) (checked here on 200 random fibers), so its rank equals that curve's rank. A. de Grey, J. Gibbs, D. Helm, Geombinatorics 33(3) (2024) 107-131, arXiv:2401.06784 applied rank-zero exclusion of face ratios for p <= 1000 and report aggregate counts; carrotRakko/perfect-cuboid-playground (GitHub, 2026; unreviewed) ran 2-descent on this and related curves for all faces with p <= 200. What we did not find in the literature searched (arXiv; the papers of Peschmann, Cipollini and de Grey et al.; public GitHub repositories) is a per-fiber table of L(E3,1) values for 101 <= m <= 150.
   
-**Files:** [`data/lvalues/e3_lvalues_ambiguous_m2_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/e3_lvalues_ambiguous_m2_150.csv), [`src/e3_lvalues.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/e3_lvalues.py), [`docs/math/face-exclusion.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/face-exclusion.md), [`src/fiber_curves.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_curves.py), [`data/lvalues/e3_lcert_m2_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/e3_lcert_m2_150.csv)
+**Files:** [`data/lvalues/e3_lvalues_ambiguous_m2_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/e3_lvalues_ambiguous_m2_150.csv), [`src/e3_lvalues.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/e3_lvalues.py), [`docs/math/face-exclusion.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/face-exclusion.md), [`src/fiber_curves.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_curves.py), [`data/lvalues/e3_lcert_m2_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/e3_lcert_m2_150.csv), [`src/lcert/lcert.c`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert/lcert.c), [`src/lcert/__init__.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert/__init__.py), [`docs/math/certified-l-values.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/certified-l-values.md), [`data/lvalues/jobs/e3_lcert_m2_150_jobs.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/jobs/e3_lcert_m2_150_jobs.csv)
 
 ## R-012: E3 rank zero on 127 fibers with 151 ≤ m ≤ 250 (exact certificates)
 
@@ -258,6 +266,8 @@ For 127 more bins, labelled 151 to 250, exact whole-number certificates show the
 **Produced by:** ChatGPT (OpenAI)
   
 **Checked by:** Claude (Anthropic): ran the certificate verifier; PARI 2-descent (ellrank) on all 127; L(E3,1) on 37. Outcome: all 127 rank 0 with torsion 4; the 37 L-values are nonzero.
+  
+**Checked by:** ChatGPT (OpenAI), Codex agent, model 6 Luna, reasoning Extra high: Ran the supplied certificate verifier, independently recomputed rank and torsion on all 127 fibers with PARI, and enumerated the admissible parameters.. Outcome: confirmed.
   
 **Scope:** The curve family is the face-cuboid family of de Grey, Gibbs and Helm (arXiv:2401.06784); carrotRakko/perfect-cuboid-playground (GitHub, 2026) reports aggregate rank computations for faces with p <= 200. Not a claimed first result.
   
@@ -283,6 +293,8 @@ About three in four bins from 101 to 150 are shown to hold no perfect cuboid, us
   
 **Checked by:** Claude (Anthropic): scripts refactored to share src/fiber_curves.py (DRY); the refactored scripts rerun on samples (E3 census 181 fibers, pair census 82, E_2 census 8) reproduce the recorded data exactly. Outcome: identical output.
   
+**Checked by:** ChatGPT (OpenAI), Codex agent, model 6 Luna, reasoning Extra high: Enumerated the parameter set, recomputed all positive pair and E2b descents and all E3 nonzero sums, and checked a stratified random sample of 50 fibers.. Outcome: confirmed.
+  
 **Scope:** Same five factor curves as drew2apps/perfect-cuboid-census (m <= 100) and carrotRakko (aggregate, p <= 200); Cipollini settles m <= 100 completely. No complete or per-fiber published list for 101 <= m <= 150 found. See reports/literature/2026-12-17-novelty-review-r012-r014.md.
   
 **Files:** [`data/census/pair_census_m101_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/pair_census_m101_150.csv), [`data/census/e2_census_undecided_m101_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/e2_census_undecided_m101_150.csv), [`src/pair_census.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/pair_census.py), [`src/e2_census.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/e2_census.py), [`docs/math/face-exclusion.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/face-exclusion.md), [`data/census/e2b_isogeny_check_m101_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/e2b_isogeny_check_m101_150.csv), [`src/fiber_curves.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_curves.py)
@@ -304,6 +316,8 @@ A known fact (Ono 1996, Kubert 1976; used for cuboids by de Grey, Gibbs and Helm
 **Checked by:** Claude (Anthropic): numerical: elltors gives order 16 on all 898 fibers in data/census/e2_census_undecided_m101_150.csv, and no torsion point there has X a nonzero square. Outcome: consistent.
   
 **Checked by:** Claude (Anthropic): Lean 4.37 + Mathlib: the three polynomial identities (Q₈ on the curve, X(2Q₈) = 0, X(4Q₈) = -U²V²) proved by ring; axioms propext, Quot.sound only. Outcome: identities verified; the deduction via 2-descent and Mazur is not formalized.
+  
+**Checked by:** ChatGPT (OpenAI), Codex agent, model 6 Luna, reasoning Extra high: Verified the polynomial identities with SymPy and the supplied symbolic script, then applied the split-cubic descent criterion and Mazur torsion classification.. Outcome: confirmed.
   
 **Scope:** Known: torsion by Ono (Acta Arith. 1996) and Kubert (1976), see also Halbeisen–Hungerbühler arXiv:2101.08163; exclusion criterion is de Grey–Gibbs–Helm EF2 (arXiv:2401.06784, Thm 1); formalized in yachi/lean-playground PR #27. See reports/literature/2026-12-17-novelty-review-r012-r014.md.
   
@@ -329,15 +343,17 @@ A quicker way to show a curve has no extra points: check its 'relatives' (curves
   
 **Checked by:** Claude (Anthropic): src/fiber_status.py on the R-013 inputs alone reproduces 1,902 exactly before adding this file. Outcome: identical.
   
+**Checked by:** ChatGPT (OpenAI), Codex agent, model 6 Luna, reasoning Extra high: Recomputed PARI isogeny classes and rank bounds for all 95 positive rows and checked all candidate classes in 50 randomly sampled incremental fibers.. Outcome: confirmed.
+  
 **Scope:** Method known (Cipollini, arXiv:2609.14526, uses higher 2-isogeny descent for m <= 100, which he settles completely). No per-fiber published list for 101 <= m <= 150 found. See reports/literature/2026-12-17-novelty-review-r015.md.
   
 **Files:** [`data/census/isogeny_rank_m101_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/isogeny_rank_m101_150.csv), [`src/isogeny_rank.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/isogeny_rank.py), [`src/fiber_status.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_status.py), [`src/fiber_curves.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_curves.py)
 
 ## R-016: 125 further fibers with 101 ≤ m ≤ 150 excluded by certified L(E,1) ≠ 0 on pair curves
 
-For 125 more bins, a carefully bounded calculation shows a key number (the L-value) is not zero, which proves the curve has no extra points. 423 bins from 101 to 150 are still open.
+For 125 more bins, a carefully bounded calculation shows a key number (the L-value) is not zero, which proves the curve has no extra points. Some candidate curves could not be decided this way and 77 were not tried. 423 bins from 101 to 150 are still open.
 
-**Statement.** For the fibers with 101 ≤ m ≤ 150 left undecided by R-013 and R-015, the pair curves E_UW and E_UV with torsion of order 4, root number +1 and no point found by 2-descent were tested by a direct sum for L(E,1) with an explicit tail bound and rounding bound (docs/math/certified-l-values.md). L(E,1) ≠ 0 was certified for 123 E_UW and 10 E_UV curves, so these curves have rank 0 (modularity, Gross–Zagier, Kolyvagin) and 125 further fibers are excluded by the argument of R-013. Together with R-013 and R-015: 2,119 of 2,542 fibers excluded, 423 undecided by these tests. 77 E_UV curves (conductors up to about 10^16) were not yet tested.
+**Statement.** For the fibers with 101 ≤ m ≤ 150 left undecided by R-013 and R-015, a direct sum for L(E,1) with proved tail and rounding bounds (docs/math/certified-l-values.md) was run on 257 candidate pair curves (torsion of order 4, root number +1, no point found by 2-descent): 146 E_UW, 49 E_UV and 62 E_VW curves. L(E,1) ≠ 0 was certified for 123 E_UW and 10 E_UV curves, so these curves have rank 0 (modularity, Gross–Zagier, Kolyvagin) and 125 further fibers are excluded by the argument of R-013. Together with R-013 and R-015: 2,119 of 2,542 fibers excluded, 423 undecided by these tests. The other 124 sums did not certify; that does not show L(E,1) = 0. 77 further E_UV candidate curves (conductors up to about 10^16) were not tested.
 
 **Status:** `COMPUTATIONAL`
   
@@ -353,6 +369,10 @@ For 125 more bins, a carefully bounded calculation shows a key number (the L-val
   
 **Checked by:** Claude (Anthropic): no curve certified here has a 2-descent rank lower bound > 0 (all have lower bound 0 by construction of the candidate list). Outcome: consistent.
   
-**Scope:** Method known (Cipollini, arXiv:2609.14526, certifies central L-values for m <= 100; Peschmann, arXiv:2604.28072). No per-fiber published list for 101 <= m <= 150 found. a_p are taken from PARI (ellap) and not checked independently. See reports/literature/2026-12-17-novelty-review-r016.md.
+**Checked by:** ChatGPT (OpenAI), Codex agent, model 6 Luna, reasoning Extra high: Reconstructed the eligibility pool, independently summed all 53 candidate curves in 50 sampled additional fibers, and tested the 23 omitted eligible E_UW curves.. Outcome: disputed (see response.md).
   
-**Files:** [`data/lvalues/lcert_m101_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/lcert_m101_150.csv), [`src/lcert/lcert.c`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert/lcert.c), [`src/lcert/__init__.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert/__init__.py), [`src/lcert_census.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert_census.py), [`src/fiber_status.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_status.py), [`docs/math/certified-l-values.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/certified-l-values.md)
+**Checked by:** Claude (Anthropic): all 234 earlier sums recomputed with proved tail and rounding bounds, and the 23 E_UW candidates missing from the first run (left out because PARI's numerical L-value was zero) run as well; candidate list rebuilt by src/triage_open.py. Outcome: the same 133 curves certify; none of the 23 added curves certifies; counts unchanged (2,119 excluded, 423 undecided; reproduced by src/fiber_status.py).
+  
+**Scope:** Method known (Cipollini, arXiv:2609.14526, certifies central L-values for m <= 100; Peschmann, arXiv:2604.28072). No per-fiber published list for 101 <= m <= 150 found. a_p are taken from PARI (ellap) and not checked independently. See reports/literature/2026-12-17-novelty-review-r016.md. An earlier wording said every candidate E_UW curve was tested; 23 had been left out (found by the external review of 2026-12-18) and have since been run.
+  
+**Files:** [`data/lvalues/lcert_m101_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/lcert_m101_150.csv), [`src/lcert/lcert.c`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert/lcert.c), [`src/lcert/__init__.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert/__init__.py), [`src/lcert_census.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert_census.py), [`src/fiber_status.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_status.py), [`docs/math/certified-l-values.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/certified-l-values.md), [`src/triage_open.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/triage_open.py), [`data/lvalues/jobs/lcert_m101_150_jobs.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/jobs/lcert_m101_150_jobs.csv), [`data/lvalues/jobs/r016_uw_untested.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/jobs/r016_uw_untested.csv)

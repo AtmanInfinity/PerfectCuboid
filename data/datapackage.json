@@ -497,7 +497,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Certified sums for L(E,1) (src/lcert) on candidate pair curves (E_UV, E_UW, E_VW with torsion 4, root number +1, no point found) of fibers with 101 ≤ m ≤ 150 undecided by R-013 and R-015. S is the partial sum of the first `terms` terms; certified is True when |S| exceeds tail_bound + round_bound, i.e. L(E,1) ≠ 0.",
+      "description": "Certified sums for L(E,1) (src/lcert) on candidate pair curves (E_UV, E_UW, E_VW with torsion 4, root number +1, no point found) of fibers with 101 ≤ m ≤ 150 undecided by R-013 and R-015: the 234 curves of the first run and the 23 E_UW curves run afterwards (data/lvalues/jobs/). S is the partial sum of the first `terms` terms; tail_bound and round_bound are proved bounds (docs/math/certified-l-values.md); certified is True when |S| > tail_bound + round_bound, i.e. L(E,1) ≠ 0. Recomputed 2026-12-18 with the bounds of that note.",
       "schema": {
         "fields": [
           {
@@ -547,7 +547,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Certified sums for L(E3,1) (src/lcert) on the 1,150 E3 curves with m ≤ 150 whose numerical L-value was nonzero (R-010, R-011). Columns as in lcert_m101_150; certified is True when |S| exceeds tail_bound + round_bound, i.e. L(E3,1) ≠ 0.",
+      "description": "Certified sums for L(E3,1) (src/lcert) on the 1,150 E3 curves with m ≤ 150 whose numerical L-value was nonzero (R-010, R-011). Columns as in lcert_m101_150; certified is True when |S| > tail_bound + round_bound, i.e. L(E3,1) ≠ 0. Recomputed 2026-12-18 with the bounds of docs/math/certified-l-values.md.",
       "schema": {
         "fields": [
           {
@@ -585,6 +585,184 @@
           {
             "name": "certified",
             "type": "boolean"
+          }
+        ]
+      }
+    },
+    {
+      "name": "rootnumbers_open_m101_150",
+      "type": "table",
+      "path": "census/rootnumbers_open_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "PARI root numbers and 2-descent lower bounds of the four factor curves for the fibers with 101 ≤ m ≤ 150 open after R-013. Input of src/triage_open.py.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer"
+          },
+          {
+            "name": "n",
+            "type": "integer"
+          },
+          {
+            "name": "uv_rootno",
+            "type": "integer"
+          },
+          {
+            "name": "uw_rootno",
+            "type": "integer"
+          },
+          {
+            "name": "vw_rootno",
+            "type": "integer"
+          },
+          {
+            "name": "e2b_rootno",
+            "type": "integer"
+          },
+          {
+            "name": "uv_rank_lower",
+            "type": "integer"
+          },
+          {
+            "name": "uw_rank_lower",
+            "type": "integer"
+          },
+          {
+            "name": "vw_rank_lower",
+            "type": "integer"
+          },
+          {
+            "name": "e2b_rank_lower",
+            "type": "integer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "pair_lvalues_numeric_m101_150",
+      "type": "table",
+      "path": "lvalues/pair_lvalues_numeric_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "PARI ellL1 numerical values (38 digits, not certified) for candidate pair curves; L1_zero marks values zero to working precision. Used only to label curves in src/triage_open.py, never to settle a fiber.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer"
+          },
+          {
+            "name": "n",
+            "type": "integer"
+          },
+          {
+            "name": "pair",
+            "type": "string"
+          },
+          {
+            "name": "conductor",
+            "type": "integer"
+          },
+          {
+            "name": "root_number",
+            "type": "integer"
+          },
+          {
+            "name": "L1",
+            "type": "string"
+          },
+          {
+            "name": "L1_zero",
+            "type": "boolean"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lcert_jobs_r016",
+      "type": "table",
+      "path": "lvalues/jobs/lcert_m101_150_jobs.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Exact list of curves in the first certified-sum run of R-016 (input of src/lcert_census.py).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer"
+          },
+          {
+            "name": "n",
+            "type": "integer"
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lcert_jobs_r016_uw_untested",
+      "type": "table",
+      "path": "lvalues/jobs/r016_uw_untested.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "The 23 E_UW curves left out of the first R-016 run (numerical L-value zero), run afterwards.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer"
+          },
+          {
+            "name": "n",
+            "type": "integer"
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lcert_jobs_e3",
+      "type": "table",
+      "path": "lvalues/jobs/e3_lcert_m2_150_jobs.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Exact list of E3 curves in the certified-sum runs of R-010 and R-011.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer"
+          },
+          {
+            "name": "n",
+            "type": "integer"
+          },
+          {
+            "name": "curve",
+            "type": "string"
           }
         ]
       }
