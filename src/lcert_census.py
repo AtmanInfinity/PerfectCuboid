@@ -23,7 +23,7 @@ COST = {"vw": 0, "uw": 1, "uv": 2}   # conductor sizes ~1e10, ~1e12, ~1e14
 def work(job):
     m, n, curve = job
     pari = new_pari()
-    r = certify(pari, pair_curve(pari, m, n, curve))
+    r = certify(pari, pair_curve(pari, m, n, curve), first_tail=1.0)
     return {"m": m, "n": n, "curve": curve, "conductor": r["N"], "terms": r["B"], "S": repr(r["S"]),
             "tail_bound": repr(r["tail_bound"]), "round_bound": repr(r["round_bound"]), "certified": r["certified"]}
 

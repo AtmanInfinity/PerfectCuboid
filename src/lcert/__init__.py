@@ -26,8 +26,15 @@ def terms_for(N, tail):
     return max(10, math.ceil(math.log(4 / (-math.expm1(-r)) / tail) / r))
 
 
-def certify(pari, E, tail=1e-3):
-    """{'S', 'tail_bound', 'round_bound', 'certified', 'N', 'B'} for L(E,1); E must have root number +1."""
+def certify(pari, E, tail=1e-3, first_tail=None):
+    """{'S', 'tail_bound', 'round_bound', 'certified', 'N', 'B'} for L(E,1); E must have root number +1.
+
+    With first_tail (e.g. 1.0) a shorter sum is tried first; it is kept if it already certifies, or if |S| < 1e-4
+    (L(E,1) numerically near zero: the 1e-3 sum could not certify it either; this only skips work, it never certifies). Otherwise the full sum is run."""
+    if first_tail is not None:
+        r = certify(pari, E, first_tail)
+        if r["certified"] or abs(r["S"]) < 1e-4:
+            return r
     if int(pari.ellrootno(E)) != 1:
         raise ValueError("root number is -1: L(E,1) = 0")
     N = int(pari.ellglobalred(E)[0])

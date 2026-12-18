@@ -53,3 +53,9 @@ def test_terms_bound_meets_tail():
         B = terms_for(N, 1e-3)
         q = math.exp(-2 * math.pi / math.sqrt(N))
         assert 4 * q ** (B + 1) / (1 - q) <= 1e-3
+
+
+def test_two_stage_matches_one_stage(pari):
+    E = pari.ellinit(CURVES["15a1"])
+    assert certify(pari, E, first_tail=1.0)["certified"]
+    assert not certify(pari, pari.ellinit(CURVES["389a1"]), first_tail=1.0)["certified"]
