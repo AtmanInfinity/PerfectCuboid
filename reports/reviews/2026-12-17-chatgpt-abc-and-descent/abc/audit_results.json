@@ -1,0 +1,75 @@
+{
+  "input_sha256": "65ac5db67c77111c4e821293b5db76b84264a35b9d5ba786222589f84fd5b651",
+  "brick_rows": 416,
+  "face_triangle_observations": 1248,
+  "distinct_normalized_triangles": 799,
+  "quality_strictly_above": {
+    "1/1": 45,
+    "21/20": 20,
+    "11/10": 10,
+    "6/5": 2,
+    "4/3": 0
+  },
+  "highest_quality": [
+    {
+      "a": 231,
+      "b": 160,
+      "c": 792,
+      "face": "ac",
+      "u": 7,
+      "v": 24,
+      "w": 25,
+      "rad_uvw": 210,
+      "quality": 1.2039689893561185
+    },
+    {
+      "a": 693,
+      "b": 140,
+      "c": 480,
+      "face": "bc",
+      "u": 7,
+      "v": 24,
+      "w": 25,
+      "rad_uvw": 210,
+      "quality": 1.2039689893561185
+    },
+    {
+      "a": 42471,
+      "b": 54280,
+      "c": 59040,
+      "face": "ab",
+      "u": 42471,
+      "v": 54280,
+      "w": 68921,
+      "rad_uvw": 238682730,
+      "quality": 1.155038182874389
+    },
+    {
+      "a": 117,
+      "b": 44,
+      "c": 240,
+      "face": "ab",
+      "u": 117,
+      "v": 44,
+      "w": 125,
+      "rad_uvw": 4290,
+      "quality": 1.1545407663950151
+    },
+    {
+      "a": 429,
+      "b": 880,
+      "c": 2340,
+      "face": "bc",
+      "u": 44,
+      "v": 117,
+      "w": 125,
+      "rad_uvw": 4290,
+      "quality": 1.1545407663950151
+    }
+  ],
+  "gcd_lemma_test": {
+    "limit_each_edge": 100,
+    "primitive_boxes_with_integer_space_diagonal": 530,
+    "integral_opposite_face_triangles_checked": 34
+  }
+}

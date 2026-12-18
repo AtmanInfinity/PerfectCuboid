@@ -1,0 +1,130 @@
+{
+  "quality_strictly_above": {
+    "1/1": {
+      "count": 79,
+      "rank0_descent": 23,
+      "positive_rank_lower": 39,
+      "unresolved": 17
+    },
+    "21/20": {
+      "count": 38,
+      "rank0_descent": 10,
+      "positive_rank_lower": 20,
+      "unresolved": 8
+    },
+    "11/10": {
+      "count": 17,
+      "rank0_descent": 5,
+      "positive_rank_lower": 8,
+      "unresolved": 4
+    },
+    "6/5": {
+      "count": 7,
+      "rank0_descent": 3,
+      "positive_rank_lower": 4,
+      "unresolved": 0
+    },
+    "4/3": {
+      "count": 0,
+      "rank0_descent": 0,
+      "positive_rank_lower": 0,
+      "unresolved": 0
+    }
+  },
+  "all": {
+    "rank0": 729,
+    "positive_lower": 2498,
+    "unresolved": 1355,
+    "auc_higher_q_predicts_rank0": 0.5173208525668271,
+    "within_m_pair_weighted_auc": 0.4925467010503805,
+    "within_m_pairs": 15899
+  },
+  "m_le_100": {
+    "rank0": 359,
+    "positive_lower": 1157,
+    "unresolved": 524,
+    "auc_higher_q_predicts_rank0": 0.5366173684223198,
+    "within_m_pair_weighted_auc": 0.5087819778541428,
+    "within_m_pairs": 5238
+  },
+  "m_101_150": {
+    "rank0": 370,
+    "positive_lower": 1341,
+    "unresolved": 831,
+    "auc_higher_q_predicts_rank0": 0.49722272608178647,
+    "within_m_pair_weighted_auc": 0.48456992777413,
+    "within_m_pairs": 10661
+  },
+  "highest_q": [
+    {
+      "m": 120,
+      "n": 119,
+      "U": 239,
+      "V": 28560,
+      "W": 28561,
+      "rad_UVW": 11091990,
+      "q": 1.264944618911235,
+      "torsion": 4,
+      "rank_lower": 1,
+      "rank_upper": 3,
+      "conductor": 11091990,
+      "status": "positive_rank_lower"
+    },
+    {
+      "m": 128,
+      "n": 3,
+      "U": 16375,
+      "V": 768,
+      "W": 16393,
+      "rad_UVW": 4955730,
+      "q": 1.2590263420472423,
+      "torsion": 4,
+      "rank_lower": 0,
+      "rank_upper": 0,
+      "conductor": 4955730,
+      "status": "rank0_descent"
+    },
+    {
+      "m": 49,
+      "n": 32,
+      "U": 1377,
+      "V": 3136,
+      "W": 3425,
+      "rad_UVW": 489090,
+      "q": 1.2425449237089237,
+      "torsion": 4,
+      "rank_lower": 0,
+      "rank_upper": 0,
+      "conductor": 489090,
+      "status": "rank0_descent"
+    },
+    {
+      "m": 50,
+      "n": 49,
+      "U": 99,
+      "V": 4900,
+      "W": 4901,
+      "rad_UVW": 870870,
+      "q": 1.2425298642714369,
+      "torsion": 4,
+      "rank_lower": 1,
+      "rank_upper": 1,
+      "conductor": 435435,
+      "status": "positive_rank_lower"
+    },
+    {
+      "m": 83,
+      "n": 64,
+      "U": 2793,
+      "V": 10624,
+      "W": 10985,
+      "rad_UVW": 4305210,
+      "q": 1.218210282956427,
+      "torsion": 4,
+      "rank_lower": 1,
+      "rank_upper": 1,
+      "conductor": 4305210,
+      "status": "positive_rank_lower"
+    }
+  ]
+}
