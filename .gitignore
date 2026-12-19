@@ -4,6 +4,7 @@ _site/
 .jekyll-cache/
 __pycache__/
 *.pyc
+*.log.jsonl
 # Editors and operating systems
 .DS_Store
 .vscode/

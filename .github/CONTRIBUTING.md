@@ -6,6 +6,7 @@ Before you contribute, read the conventions in [docs/conventions](/docs/conventi
 In short:
 
 - Put files where [layout.md](/docs/conventions/layout.md) says; the root stays clean.
+- Follow [reports.md](/docs/conventions/reports.md) for cycle/literature report naming, front-matter schemas, single bibliography, and third-party licensing (never import unlicensed external code).
 - Write commit messages in the [Conventional Commits](https://www.conventionalcommits.org/) format.
 - Record every result in `results/ledger.json` with its evidence and status tag.
 - Describe data files in `data/datapackage.json`.

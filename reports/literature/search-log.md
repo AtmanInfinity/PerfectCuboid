@@ -60,7 +60,7 @@ and the review or note that uses it. Sources go in `references.bib`.
   after moving to an isogenous full-2-torsion model; Peschmann 2026 (arXiv:2604.28072) uses ellrank and exact L-values.
   That rank is an isogeny invariant, and descent via isogenies, are textbook (e.g. arXiv:2611.08029, Sec. 2.1).
 - Verdict: the METHOD is known (Cipollini uses a stronger form for m <= 100). New here is only the per-fiber data for
-  101 <= m <= 150. Label: extension.
+  101 <= m <= 150. Label: extension. Used in `2026-12-17-novelty-review-r015.md`.
 
 ## 2026-12-17 — certified central L-values for large conductors
 - Source: the search above (same queries) and Cipollini 2026 (arXiv:2609.14526), which proves rank 0 for 23 E_UW curves
@@ -68,7 +68,8 @@ and the review or note that uses it. Sources go in `references.bib`.
   symbols. The series L(E,1) = 2 sum a_n/n exp(-2 pi n/sqrt N) for root number +1 is in Cremona, Algorithms for modular
   elliptic curves (2nd ed.), section 2.11.
 - Verdict: the METHOD is known. New here: a small, tested C implementation with explicit tail and rounding bounds that runs
-  on conductors near 1e14 in about a minute, and the per-fiber results for 101 <= m <= 150. Label: extension.
+  on conductors near 1e14 in about a minute, and the per-fiber results for 101 <= m <= 150. Label: extension. Used in
+  `2026-12-17-novelty-review-r016.md`.
 
 ## 2026-12-17 — second novelty check (research agent, web) for R-012 to R-016 and the PARI note
 - Scope: arXiv, journals, GitHub, MathOverflow, PARI documentation, changelogs and mailing-list archives.

@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atmaninfinity.github.io/PerfectCuboid/schemas/literature-report.schema.json",
+  "title": "PerfectCuboid literature report front matter",
+  "description": "YAML front matter required at the top of each new report in reports/literature/YYYY-MM-DD-<topic>.md (mandatory from 2026-12-19 onward; validated whenever present on earlier reports).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "title",
+    "date",
+    "baseline_commit",
+    "agents",
+    "status",
+    "ledger_ids",
+    "search_log_updated"
+  ],
+  "properties": {
+    "kind": {
+      "description": "Category of literature report.",
+      "type": "string",
+      "enum": [
+        "novelty-review",
+        "research-census",
+        "external-audit",
+        "reconciliation",
+        "literature-review"
+      ]
+    },
+    "title": {
+      "description": "Concise descriptive title of the report.",
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 140
+    },
+    "date": {
+      "description": "Report date (YYYY-MM-DD), matching the filename prefix.",
+      "type": "string",
+      "pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+    },
+    "baseline_commit": {
+      "description": "Git commit SHA (7 to 40 lowercase hex chars) of main audited against.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{7,40}$"
+    },
+    "agents": {
+      "description": "AI agents that produced or audited this report, naming product, model, and role.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 3
+      }
+    },
+    "status": {
+      "description": "Status tag characterizing the strongest verified claim in this report.",
+      "type": "string",
+      "enum": [
+        "PROVED-LEAN",
+        "PROVED-PEER",
+        "PROVED-PREPRINT",
+        "COMPUTATIONAL",
+        "CONDITIONAL",
+        "CLAIMED-UNVERIFIED",
+        "CLAIMED-DISPUTED",
+        "GAP-FOUND"
+      ]
+    },
+    "ledger_ids": {
+      "description": "Ledger IDs reviewed or referenced (empty array if no ledger claims are introduced or reviewed).",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^R-[0-9]{3}$"
+      },
+      "uniqueItems": true
+    },
+    "search_log_updated": {
+      "description": "True once a matching row citing this filename has been added to reports/literature/search-log.md.",
+      "type": "boolean"
+    },
+    "third_party_license_check": {
+      "description": "Outcome of checking licensing before citing or referencing external repositories.",
+      "type": "string",
+      "enum": [
+        "not-applicable",
+        "open-license-verified",
+        "unlicensed-cite-only-no-import"
+      ]
+    }
+  }
+}

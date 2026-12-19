@@ -19,11 +19,13 @@ jobs:
           init-shell: bash
           create-args: >-
             -c conda-forge python=3.13 pari=2.19.1 cypari2 cysignals
-            jsonschema frictionless ruff pytest
+            jsonschema pyyaml frictionless ruff pytest
       - name: PARI version
         run: python3 -c "import cypari2; v = cypari2.Pari().version(); print(v); assert tuple(v) == (2, 19, 1)"
       - name: layout
         run: python3 tools/check_layout.py
+      - name: reports and citations
+        run: python3 tools/check_reports.py
       - name: results ledger
         run: python3 tools/check_ledger.py
       - name: Novelty gate

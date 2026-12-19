@@ -23,6 +23,8 @@ for r in ledger["results"]:
     if not rev:
         problems.append(f"{r['id']}: novelty '{r['novelty']}' has no novelty review")
         continue
+    if not rev["path"].startswith("reports/literature/"):
+        problems.append(f"{r['id']}: novelty_review path must be under reports/literature/: {rev['path']}")
     if not (ROOT / rev["path"]).exists():
         problems.append(f"{r['id']}: review file missing: {rev['path']}")
     if r["novelty"] == "new" and rev["verdict"] != "new":

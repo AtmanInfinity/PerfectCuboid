@@ -40,8 +40,9 @@ Every result in [results/ledger.json](../results/ledger.json) has exactly one ta
 
 ## Work cycles
 
-The project runs in cycles. Each cycle takes the next open item below, does the work,
-verifies it, and ends with a report in [reports/cycles/](../reports/cycles/).
+The project runs in cycles. Each cycle takes the next open item below, checks `HEAD` and existing
+cycle numbers first, does the work, verifies it, and ends with a sequentially numbered report in
+[reports/cycles/](../reports/cycles/) following [conventions/reports.md](conventions/reports.md).
 
 ## Open work
 

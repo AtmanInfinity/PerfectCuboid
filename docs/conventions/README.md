@@ -13,6 +13,7 @@ rules on every change (see `.github/workflows/checks.yml`).
 | Code | [code.md](code.md) | [PEP 8](https://peps.python.org/pep-0008/), checked with [Ruff](https://docs.astral.sh/ruff/) |
 | Lean proofs | [lean.md](lean.md) | [Mathlib style guide](https://leanprover-community.github.io/contribute/style.html) |
 | Writing and posts | [writing.md](writing.md) | Plain language; status tags in [../program.md](../program.md#status-tags) |
+| Cycle and literature reports | [reports.md](reports.md) | [JSON Schema 2020-12](https://json-schema.org/) front matter, bibliography & licensing |
 | Website style | [site.md](site.md) | colours, type and figure rules for `site/` |
 | External reviews | [reviews.md](reviews.md) | [JSON Schema 2020-12](https://json-schema.org/) request and response |
 | Releases and citation | [releases.md](releases.md) | [Semantic Versioning 2.0.0](https://semver.org/), [CFF 1.2](https://citation-file-format.github.io/) |

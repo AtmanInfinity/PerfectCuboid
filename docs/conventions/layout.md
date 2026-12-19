@@ -66,5 +66,8 @@ and why. No separate repositories, and nothing in the root.
 
 ## What never enters the repository
 
-Drafts, plans, private notes, credentials, personal names of the project's own people, and
-generated files that can be rebuilt (`.lake/`, `_site/`, caches).
+Drafts, plans, private notes, credentials, personal names of the project's own people, generated
+files that can be rebuilt (`.lake/`, `_site/`, caches, `*.log.jsonl`), stray `.bib` files outside
+`reports/literature/references.bib`, and code or data copied from unlicensed external repositories
+(see [`reports.md`](reports.md) for cycle/literature report naming, front-matter schemas, and
+third-party licensing rules).

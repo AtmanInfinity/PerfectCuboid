@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CHECKS = [
     ("layout", ["python3", "tools/check_layout.py"]),
+    ("reports and citations", ["python3", "tools/check_reports.py"]),
     ("results ledger", ["python3", "tools/check_ledger.py"]),
     ("novelty gate", ["python3", "tools/check_novelty_gate.py"]),
     # the page on disk must equal what the generator writes (CI compares against the commit instead)
