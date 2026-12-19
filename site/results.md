@@ -24,8 +24,8 @@ Status tags are explained in [docs/program.md](https://github.com/AtmanInfinity/
 | R-012 | E3 rank zero on 127 fibers with 151 ≤ m ≤ 250 (exact certificates) | `COMPUTATIONAL` | extension |
 | R-013 | 1,902 of 2,542 fibers with 101 ≤ m ≤ 150 excluded by five factor curves | `COMPUTATIONAL` | extension |
 | R-014 | E_2b has torsion Z/2 × Z/8 on every fiber; rank 0 excludes the fiber (known; checked here) | `COMPUTATIONAL` | known |
-| R-015 | 92 further fibers with 101 ≤ m ≤ 150 excluded by 2-descent on isogenous curves | `COMPUTATIONAL` | extension |
-| R-016 | 125 further fibers with 101 ≤ m ≤ 150 excluded by certified L(E,1) ≠ 0 on pair curves | `COMPUTATIONAL` | extension |
+| R-015 | 180 further fibers with 101 ≤ m ≤ 150 excluded by 2-descent on isogenous curves | `COMPUTATIONAL` | extension |
+| R-016 | 125 fibers (37 beyond R-015) with 101 ≤ m ≤ 150 excluded by certified L(E,1) ≠ 0 | `COMPUTATIONAL` | extension |
 
 ## R-001: The Halcke brick is an Euler brick but not a perfect cuboid
 
@@ -197,7 +197,7 @@ For bins labelled 101 to 150, our computations indicate 370 bins with no perfect
   
 **Depends on:** docs/math/face-exclusion.md (elementary; compare de Grey, Gibbs, Helm 2024, section 7.1.3) (PROVED-PEER)
   
-**Sources:** Peschmann, arXiv:2604.28072; A. de Grey, J. Gibbs, D. Helm, Geombinatorics 33(3) (2024) 107-131, arXiv:2401.06784
+**Sources:** Peschmann, arXiv:2604.28072; A. de Grey, P. Gibbs, L. Helm, Geombinatorics 33(3) (2024) 107-131, arXiv:2401.06784
   
 **Produced by:** Claude (Anthropic)
   
@@ -213,7 +213,7 @@ For bins labelled 101 to 150, our computations indicate 370 bins with no perfect
   
 **Checked by:** Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode): Symbolically verified E_VW = E3 and its 2-isogeny to the face-cuboid curve in SymPy, enumerated all 2,542 admissible fibers for 101 <= m <= 150, verified excluded_fibers_m101_150.csv against fiber_census_m101_150.json, and recomputed PARI 2.19.1 ellrank, elltors, and conductors on all 370 fibers. Outcome: confirmed.
   
-**Scope:** Partially overlapping with earlier work. E3 is 2-isogenous over Q to the face-cuboid curve y^2 = x(x+(2mn)^2)(x+(m^2+n^2)^2) (checked here on 200 random fibers), so its rank equals that curve's rank. A. de Grey, J. Gibbs, D. Helm, Geombinatorics 33(3) (2024) 107-131, arXiv:2401.06784 applied rank-zero exclusion of face ratios for p <= 1000 and report aggregate counts; carrotRakko/perfect-cuboid-playground (GitHub, 2026; unreviewed) ran 2-descent on this and related curves for all faces with p <= 200. What we did not find in the literature searched (arXiv; the papers of Peschmann, Cipollini and de Grey et al.; public GitHub repositories) is a per-fiber table of L(E3,1) values for 101 <= m <= 150.
+**Scope:** Partially overlapping with earlier work. E3 is 2-isogenous over Q to the face-cuboid curve y^2 = x(x+(2mn)^2)(x+(m^2+n^2)^2) (checked here on 200 random fibers), so its rank equals that curve's rank. A. de Grey, P. Gibbs, L. Helm, Geombinatorics 33(3) (2024) 107-131, arXiv:2401.06784 applied rank-zero exclusion of face ratios for p <= 1000 and report aggregate counts; carrotRakko/perfect-cuboid-playground (GitHub, 2026; unreviewed) ran 2-descent on this and related curves for all faces with p <= 200. What we did not find in the literature searched (arXiv; the papers of Peschmann, Cipollini and de Grey et al.; public GitHub repositories) is a per-fiber table of L(E3,1) values for 101 <= m <= 150.
   
 **Files:** [`data/census/fiber_census_m101_150.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/fiber_census_m101_150.json), [`data/census/excluded_fibers_m101_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/excluded_fibers_m101_150.csv), [`src/e3_census.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/e3_census.py), [`data/lvalues/e3_lvalues_rank0_by_descent_m2_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/e3_lvalues_rank0_by_descent_m2_150.csv), [`docs/math/face-exclusion.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/face-exclusion.md), [`src/fiber_curves.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_curves.py)
 
@@ -255,7 +255,7 @@ For bins labelled 101 to 150, the L-value test shows 682 more bins with no perfe
   
 **Depends on:** Gross-Zagier, Kolyvagin and modularity: L(E,1) ≠ 0 implies rank 0 (PROVED-PEER); docs/math/face-exclusion.md (elementary; compare de Grey, Gibbs, Helm 2024, section 7.1.3) (PROVED-PEER)
   
-**Sources:** Peschmann, arXiv:2604.28072; A. de Grey, J. Gibbs, D. Helm, Geombinatorics 33(3) (2024) 107-131, arXiv:2401.06784
+**Sources:** Peschmann, arXiv:2604.28072; A. de Grey, P. Gibbs, L. Helm, Geombinatorics 33(3) (2024) 107-131, arXiv:2401.06784
   
 **Produced by:** Claude (Anthropic)
   
@@ -269,7 +269,7 @@ For bins labelled 101 to 150, the L-value test shows 682 more bins with no perfe
   
 **Checked by:** Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode): Independently recomputed all 682 certified E3 sums (101 <= m <= 150) using hardware directed-interval C arithmetic (independent_lcert.c) and 100-digit mpmath bounds, verified all 149 numerical zeros via PARI ellL1, and checked census ambiguity counts (831 = 682 + 149) and total (370 + 682 = 1,052). Outcome: confirmed.
   
-**Scope:** Partially overlapping with earlier work. E3 is 2-isogenous over Q to the face-cuboid curve y^2 = x(x+(2mn)^2)(x+(m^2+n^2)^2) (checked here on 200 random fibers), so its rank equals that curve's rank. A. de Grey, J. Gibbs, D. Helm, Geombinatorics 33(3) (2024) 107-131, arXiv:2401.06784 applied rank-zero exclusion of face ratios for p <= 1000 and report aggregate counts; carrotRakko/perfect-cuboid-playground (GitHub, 2026; unreviewed) ran 2-descent on this and related curves for all faces with p <= 200. What we did not find in the literature searched (arXiv; the papers of Peschmann, Cipollini and de Grey et al.; public GitHub repositories) is a per-fiber table of L(E3,1) values for 101 <= m <= 150.
+**Scope:** Partially overlapping with earlier work. E3 is 2-isogenous over Q to the face-cuboid curve y^2 = x(x+(2mn)^2)(x+(m^2+n^2)^2) (checked here on 200 random fibers), so its rank equals that curve's rank. A. de Grey, P. Gibbs, L. Helm, Geombinatorics 33(3) (2024) 107-131, arXiv:2401.06784 applied rank-zero exclusion of face ratios for p <= 1000 and report aggregate counts; carrotRakko/perfect-cuboid-playground (GitHub, 2026; unreviewed) ran 2-descent on this and related curves for all faces with p <= 200. What we did not find in the literature searched (arXiv; the papers of Peschmann, Cipollini and de Grey et al.; public GitHub repositories) is a per-fiber table of L(E3,1) values for 101 <= m <= 150.
   
 **Files:** [`data/lvalues/e3_lvalues_ambiguous_m2_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/e3_lvalues_ambiguous_m2_150.csv), [`src/e3_lvalues.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/e3_lvalues.py), [`docs/math/face-exclusion.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/face-exclusion.md), [`src/fiber_curves.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_curves.py), [`data/lvalues/e3_lcert_m2_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/e3_lcert_m2_150.csv), [`src/lcert/lcert.c`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert/lcert.c), [`src/lcert/__init__.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert/__init__.py), [`docs/math/certified-l-values.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/certified-l-values.md), [`data/lvalues/jobs/e3_lcert_m2_150_jobs.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/jobs/e3_lcert_m2_150_jobs.csv)
 
@@ -283,7 +283,7 @@ For 127 more bins, labelled 151 to 250, exact whole-number certificates show the
   
 **Depends on:** docs/math/face-exclusion.md (elementary; compare de Grey, Gibbs, Helm 2024, section 7.1.3) (PROVED-PEER)
   
-**Sources:** A. de Grey, J. Gibbs, D. Helm, arXiv:2401.06784; Peschmann, arXiv:2604.28072
+**Sources:** A. de Grey, P. Gibbs, L. Helm, arXiv:2401.06784; Peschmann, arXiv:2604.28072
   
 **Produced by:** ChatGPT (OpenAI)
   
@@ -307,7 +307,7 @@ About three in four bins from 101 to 150 are shown to hold no perfect cuboid, us
   
 **Depends on:** docs/math/face-exclusion.md (elementary; compare de Grey, Gibbs, Helm 2024, section 7.1.3) (PROVED-PEER); R-011 (COMPUTATIONAL)
   
-**Sources:** A. de Grey, J. Gibbs, D. Helm, arXiv:2401.06784; carrotRakko/perfect-cuboid-playground (GitHub)
+**Sources:** A. de Grey, P. Gibbs, L. Helm, arXiv:2401.06784; carrotRakko/perfect-cuboid-playground (GitHub)
   
 **Produced by:** Claude (Anthropic)
   
@@ -335,7 +335,7 @@ A known fact (Ono 1996, Kubert 1976; used for cuboids by de Grey, Gibbs and Helm
   
 **Depends on:** docs/math/face-exclusion.md (COMPUTATIONAL)
   
-**Sources:** K. Ono, Euler's concordant forms, Acta Arith. 78 (1996); D. S. Kubert, Proc. London Math. Soc. (3) 33 (1976); A. de Grey, J. Gibbs, D. Helm, arXiv:2401.06784; yachi/lean-playground PR #27 (GitHub)
+**Sources:** K. Ono, Euler's concordant forms, Acta Arith. 78 (1996); D. S. Kubert, Proc. London Math. Soc. (3) 33 (1976); A. de Grey, P. Gibbs, L. Helm, arXiv:2401.06784; yachi/lean-playground PR #27 (GitHub)
   
 **Produced by:** Claude (Anthropic)
   
@@ -351,19 +351,19 @@ A known fact (Ono 1996, Kubert 1976; used for cuboids by de Grey, Gibbs and Helm
   
 **Files:** [`src/e2b_torsion.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/e2b_torsion.py), [`docs/math/face-exclusion.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/face-exclusion.md), [`lean/PerfectCuboid/E2bTorsion.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/E2bTorsion.lean)
 
-## R-015: 92 further fibers with 101 ≤ m ≤ 150 excluded by 2-descent on isogenous curves
+## R-015: 180 further fibers with 101 ≤ m ≤ 150 excluded by 2-descent on isogenous curves
 
-A quicker way to show a curve has no extra points: check its 'relatives' (curves linked to it by an isogeny), which share the answer and are often easier. It closes 92 more bins from 101 to 150, each in about a second, leaving 548 open at this step.
+A quicker way to show a curve has no extra points: check its 'relatives' (curves linked to it by an isogeny), which share the answer and are often easier. Across all 640 bins left open by R-013, this closes 180 more bins from 101 to 150, leaving 460 open at this step.
 
-**Statement.** Rank is the same on isogenous curves. For each of the 640 fibers with 101 ≤ m ≤ 150 left undecided by R-013, PARI's 2-descent (ellrank, setrand(1), 60 s limit) was run on every curve isogenous to the pair curves E_UV and E_UW with torsion of order 4, and to E_2b with no torsion point whose X is a nonzero square. On 92 fibers some isogenous curve has rank upper bound 0, so the factor curve has rank 0 and the fiber is excluded by the argument of R-013. Together with R-013: 1,994 of 2,542 fibers excluded, 548 undecided by these tests.
+**Statement.** Rank is the same on isogenous curves. For each of the 640 fibers with 101 ≤ m ≤ 150 left undecided by R-013, PARI's 2-descent (ellrank, setrand(1), 60 s limit) was run on every curve isogenous to the pair curves E_UV and E_UW with torsion of order 4, and to E_2b with no torsion point whose X is a nonzero square (1,920 candidate curves in total). On 180 fibers (194 positive curves: 103 E_UV, 86 E_UW, 5 E_2b) some isogenous curve has rank upper bound 0, so the factor curve has rank 0 and the fiber is excluded by the argument of R-013. Together with R-013: 2,082 of 2,542 fibers excluded, 460 undecided by these tests.
 
 **Status:** `COMPUTATIONAL`
   
 **Depends on:** R-013 (COMPUTATIONAL); docs/math/face-exclusion.md (PROVED-PEER)
   
-**Sources:** M. Cipollini, arXiv:2609.14526; R. Peschmann, arXiv:2604.28072
+**Sources:** R. Cipollini, arXiv:2609.14526; R. Peschmann, arXiv:2604.28072
   
-**Produced by:** Claude (Anthropic)
+**Produced by:** Claude (Anthropic), Google Antigravity (Gemini Neon High)
   
 **Checked by:** Claude (Anthropic): known-answer tests on Cremona classes 11a, 14a, 15a, 37a, 389a (class sizes; rank-1 classes never give bound 0). Outcome: pass.
   
@@ -375,21 +375,23 @@ A quicker way to show a curve has no extra points: check its 'relatives' (curves
   
 **Checked by:** Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode): Independently recomputed PARI 2.19.1 ellisomat, ellrank, and torsion conditions on all 95 positive rows (92 fibers) and 50 random negative rows of data/census/isogeny_rank_m101_150.csv; reconstructed the full candidate set on all 640 R-013-open fibers; and ran PARI ellisomat + ellrank (setrand(1), 60 s limit) on all 121 omitted fibers (363 curves). Outcome: disputed (see response.md).
   
-**Scope:** Method known (Cipollini, arXiv:2609.14526, uses higher 2-isogeny descent for m <= 100, which he settles completely). No per-fiber published list for 101 <= m <= 150 found. See reports/literature/2026-12-17-novelty-review-r015.md.
+**Checked by:** Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode): Ran src/isogeny_rank.py on all 640 R-013-open fibers to produce data/census/isogeny_rank_m101_150_complete.csv (1,920 rows, 0 timeouts, 0 errors); verified 194 positive rows (180 fibers: 103 E_UV, 86 E_UW, 5 E_2b), matching the independent review's 88 additional fiber exclusions exactly; verified combined counts with src/fiber_status.py (2,082 settled / 460 open after R-015; 2,119 settled / 423 open with R-016). Outcome: confirmed (resolves prior R-015 dispute).
   
-**Files:** [`data/census/isogeny_rank_m101_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/isogeny_rank_m101_150.csv), [`src/isogeny_rank.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/isogeny_rank.py), [`src/fiber_status.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_status.py), [`src/fiber_curves.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_curves.py)
+**Scope:** Method known (Cipollini, arXiv:2609.14526, uses higher 2-isogeny descent for m <= 100, which he settles completely). No per-fiber published list for 101 <= m <= 150 found. See reports/literature/2026-12-17-novelty-review-r015.md. An earlier table (data/census/isogeny_rank_m101_150.csv, 1,557 rows) covered 519 of the 640 fibers and excluded 92; the 2026-12-18 independent review identified the 121 omitted fibers, which are now included in data/census/isogeny_rank_m101_150_complete.csv (1,920 rows, 180 fibers excluded).
+  
+**Files:** [`data/census/isogeny_rank_m101_150_complete.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/isogeny_rank_m101_150_complete.csv), [`data/census/isogeny_rank_m101_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/isogeny_rank_m101_150.csv), [`src/isogeny_rank.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/isogeny_rank.py), [`src/fiber_status.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_status.py), [`src/fiber_curves.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_curves.py)
 
-## R-016: 125 further fibers with 101 ≤ m ≤ 150 excluded by certified L(E,1) ≠ 0 on pair curves
+## R-016: 125 fibers (37 beyond R-015) with 101 ≤ m ≤ 150 excluded by certified L(E,1) ≠ 0
 
-For 125 more bins, a carefully bounded calculation shows a key number (the L-value) is not zero, which proves the curve has no extra points. Some candidate curves could not be decided this way and 77 were not tried. 423 bins from 101 to 150 are still open.
+For 125 bins, a carefully bounded calculation shows a key number (the L-value) is not zero, which proves the curve has no extra points. 88 of these are also confirmed by the completed isogeny-descent table (R-015), and 37 are closed uniquely by this test. 423 bins from 101 to 150 are still open.
 
-**Statement.** For the fibers with 101 ≤ m ≤ 150 left undecided by R-013 and R-015, a direct sum for L(E,1) with proved tail and rounding bounds (docs/math/certified-l-values.md) was run on 257 candidate pair curves (torsion of order 4, root number +1, no point found by 2-descent): 146 E_UW, 49 E_UV and 62 E_VW curves. L(E,1) ≠ 0 was certified for 123 E_UW and 10 E_UV curves, so these curves have rank 0 (modularity, Gross–Zagier, Kolyvagin) and 125 further fibers are excluded by the argument of R-013. Together with R-013 and R-015: 2,119 of 2,542 fibers excluded, 423 undecided by these tests. The other 124 sums did not certify; that does not show L(E,1) = 0. 77 further E_UV candidate curves (conductors up to about 10^16) were not tested.
+**Statement.** For the 548 fibers with 101 ≤ m ≤ 150 left undecided by R-013 and the initial 519-fiber R-015 table, a direct sum for L(E,1) with proved tail and rounding bounds (docs/math/certified-l-values.md) was run on 257 candidate pair curves (torsion of order 4, root number +1, no point found by 2-descent): 146 E_UW, 49 E_UV and 62 E_VW curves. L(E,1) ≠ 0 was certified for 123 E_UW and 10 E_UV curves, so these curves have rank 0 (modularity, Gross–Zagier, Kolyvagin) and 125 fibers are excluded by the argument of R-013 (88 of these are also independently excluded by the complete 640-fiber R-015 table, and 37 are newly excluded by R-016 alone). Together with R-013 and R-015: 2,119 of 2,542 fibers excluded, 423 undecided by these tests. The other 124 sums did not certify; that does not show L(E,1) = 0. 77 further E_UV candidate curves (54 on the 423 still-open fibers, conductors up to about 10^16) were not tested in this run.
 
 **Status:** `COMPUTATIONAL`
   
 **Depends on:** R-013 (COMPUTATIONAL); R-015 (COMPUTATIONAL); docs/math/face-exclusion.md (PROVED-PEER); docs/math/certified-l-values.md (Gross-Zagier, Kolyvagin; modularity) (PROVED-PEER)
   
-**Sources:** M. Cipollini, arXiv:2609.14526; R. Peschmann, arXiv:2604.28072; J. E. Cremona, Algorithms for modular elliptic curves, 2nd ed., section 2.11
+**Sources:** R. Cipollini, arXiv:2609.14526; R. Peschmann, arXiv:2604.28072; J. E. Cremona, Algorithms for modular elliptic curves, 2nd ed., section 2.11
   
 **Produced by:** Claude (Anthropic)
   

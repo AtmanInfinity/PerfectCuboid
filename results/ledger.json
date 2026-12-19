@@ -375,7 +375,7 @@
       "novelty": "extension",
       "sources": [
         "Peschmann, arXiv:2604.28072",
-        "A. de Grey, J. Gibbs, D. Helm, Geombinatorics 33(3) (2024) 107-131, arXiv:2401.06784"
+        "A. de Grey, P. Gibbs, L. Helm, Geombinatorics 33(3) (2024) 107-131, arXiv:2401.06784"
       ],
       "depends_on": [
         {
@@ -420,7 +420,7 @@
       "produced_by": [
         "Claude (Anthropic)"
       ],
-      "scope_note": "Partially overlapping with earlier work. E3 is 2-isogenous over Q to the face-cuboid curve y^2 = x(x+(2mn)^2)(x+(m^2+n^2)^2) (checked here on 200 random fibers), so its rank equals that curve's rank. A. de Grey, J. Gibbs, D. Helm, Geombinatorics 33(3) (2024) 107-131, arXiv:2401.06784 applied rank-zero exclusion of face ratios for p <= 1000 and report aggregate counts; carrotRakko/perfect-cuboid-playground (GitHub, 2026; unreviewed) ran 2-descent on this and related curves for all faces with p <= 200. What we did not find in the literature searched (arXiv; the papers of Peschmann, Cipollini and de Grey et al.; public GitHub repositories) is a per-fiber table of L(E3,1) values for 101 <= m <= 150.",
+      "scope_note": "Partially overlapping with earlier work. E3 is 2-isogenous over Q to the face-cuboid curve y^2 = x(x+(2mn)^2)(x+(m^2+n^2)^2) (checked here on 200 random fibers), so its rank equals that curve's rank. A. de Grey, P. Gibbs, L. Helm, Geombinatorics 33(3) (2024) 107-131, arXiv:2401.06784 applied rank-zero exclusion of face ratios for p <= 1000 and report aggregate counts; carrotRakko/perfect-cuboid-playground (GitHub, 2026; unreviewed) ran 2-descent on this and related curves for all faces with p <= 200. What we did not find in the literature searched (arXiv; the papers of Peschmann, Cipollini and de Grey et al.; public GitHub repositories) is a per-fiber table of L(E3,1) values for 101 <= m <= 150.",
       "checked_by": [
         {
           "by": "ChatGPT (OpenAI), model Luna 6, reasoning Extra High",
@@ -578,10 +578,10 @@
       "plain": "For bins labelled 101 to 150, the L-value test shows 682 more bins with no perfect cuboid (1,052 in total); each L-value is now certified with a guaranteed error bound. We list the L-value for every bin; we did not find such a list published elsewhere.",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
-      "scope_note": "Partially overlapping with earlier work. E3 is 2-isogenous over Q to the face-cuboid curve y^2 = x(x+(2mn)^2)(x+(m^2+n^2)^2) (checked here on 200 random fibers), so its rank equals that curve's rank. A. de Grey, J. Gibbs, D. Helm, Geombinatorics 33(3) (2024) 107-131, arXiv:2401.06784 applied rank-zero exclusion of face ratios for p <= 1000 and report aggregate counts; carrotRakko/perfect-cuboid-playground (GitHub, 2026; unreviewed) ran 2-descent on this and related curves for all faces with p <= 200. What we did not find in the literature searched (arXiv; the papers of Peschmann, Cipollini and de Grey et al.; public GitHub repositories) is a per-fiber table of L(E3,1) values for 101 <= m <= 150.",
+      "scope_note": "Partially overlapping with earlier work. E3 is 2-isogenous over Q to the face-cuboid curve y^2 = x(x+(2mn)^2)(x+(m^2+n^2)^2) (checked here on 200 random fibers), so its rank equals that curve's rank. A. de Grey, P. Gibbs, L. Helm, Geombinatorics 33(3) (2024) 107-131, arXiv:2401.06784 applied rank-zero exclusion of face ratios for p <= 1000 and report aggregate counts; carrotRakko/perfect-cuboid-playground (GitHub, 2026; unreviewed) ran 2-descent on this and related curves for all faces with p <= 200. What we did not find in the literature searched (arXiv; the papers of Peschmann, Cipollini and de Grey et al.; public GitHub repositories) is a per-fiber table of L(E3,1) values for 101 <= m <= 150.",
       "sources": [
         "Peschmann, arXiv:2604.28072",
-        "A. de Grey, J. Gibbs, D. Helm, Geombinatorics 33(3) (2024) 107-131, arXiv:2401.06784"
+        "A. de Grey, P. Gibbs, L. Helm, Geombinatorics 33(3) (2024) 107-131, arXiv:2401.06784"
       ],
       "depends_on": [
         {
@@ -692,7 +692,7 @@
       "novelty": "extension",
       "scope_note": "The curve family is the face-cuboid family of de Grey, Gibbs and Helm (arXiv:2401.06784); carrotRakko/perfect-cuboid-playground (GitHub, 2026) reports aggregate rank computations for faces with p <= 200. Not a claimed first result.",
       "sources": [
-        "A. de Grey, J. Gibbs, D. Helm, arXiv:2401.06784",
+        "A. de Grey, P. Gibbs, L. Helm, arXiv:2401.06784",
         "Peschmann, arXiv:2604.28072"
       ],
       "depends_on": [
@@ -768,7 +768,7 @@
       "novelty": "extension",
       "scope_note": "Same five factor curves as drew2apps/perfect-cuboid-census (m <= 100) and carrotRakko (aggregate, p <= 200); Cipollini settles m <= 100 completely. No complete or per-fiber published list for 101 <= m <= 150 found. See reports/literature/2026-12-17-novelty-review-r012-r014.md.",
       "sources": [
-        "A. de Grey, J. Gibbs, D. Helm, arXiv:2401.06784",
+        "A. de Grey, P. Gibbs, L. Helm, arXiv:2401.06784",
         "carrotRakko/perfect-cuboid-playground (GitHub)"
       ],
       "depends_on": [
@@ -872,7 +872,7 @@
       "sources": [
         "K. Ono, Euler's concordant forms, Acta Arith. 78 (1996)",
         "D. S. Kubert, Proc. London Math. Soc. (3) 33 (1976)",
-        "A. de Grey, J. Gibbs, D. Helm, arXiv:2401.06784",
+        "A. de Grey, P. Gibbs, L. Helm, arXiv:2401.06784",
         "yachi/lean-playground PR #27 (GitHub)"
       ],
       "depends_on": [
@@ -937,14 +937,14 @@
     },
     {
       "id": "R-015",
-      "title": "92 further fibers with 101 ≤ m ≤ 150 excluded by 2-descent on isogenous curves",
-      "statement": "Rank is the same on isogenous curves. For each of the 640 fibers with 101 ≤ m ≤ 150 left undecided by R-013, PARI's 2-descent (ellrank, setrand(1), 60 s limit) was run on every curve isogenous to the pair curves E_UV and E_UW with torsion of order 4, and to E_2b with no torsion point whose X is a nonzero square. On 92 fibers some isogenous curve has rank upper bound 0, so the factor curve has rank 0 and the fiber is excluded by the argument of R-013. Together with R-013: 1,994 of 2,542 fibers excluded, 548 undecided by these tests.",
-      "plain": "A quicker way to show a curve has no extra points: check its 'relatives' (curves linked to it by an isogeny), which share the answer and are often easier. It closes 92 more bins from 101 to 150, each in about a second, leaving 548 open at this step.",
+      "title": "180 further fibers with 101 ≤ m ≤ 150 excluded by 2-descent on isogenous curves",
+      "statement": "Rank is the same on isogenous curves. For each of the 640 fibers with 101 ≤ m ≤ 150 left undecided by R-013, PARI's 2-descent (ellrank, setrand(1), 60 s limit) was run on every curve isogenous to the pair curves E_UV and E_UW with torsion of order 4, and to E_2b with no torsion point whose X is a nonzero square (1,920 candidate curves in total). On 180 fibers (194 positive curves: 103 E_UV, 86 E_UW, 5 E_2b) some isogenous curve has rank upper bound 0, so the factor curve has rank 0 and the fiber is excluded by the argument of R-013. Together with R-013: 2,082 of 2,542 fibers excluded, 460 undecided by these tests.",
+      "plain": "A quicker way to show a curve has no extra points: check its 'relatives' (curves linked to it by an isogeny), which share the answer and are often easier. Across all 640 bins left open by R-013, this closes 180 more bins from 101 to 150, leaving 460 open at this step.",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
-      "scope_note": "Method known (Cipollini, arXiv:2609.14526, uses higher 2-isogeny descent for m <= 100, which he settles completely). No per-fiber published list for 101 <= m <= 150 found. See reports/literature/2026-12-17-novelty-review-r015.md.",
+      "scope_note": "Method known (Cipollini, arXiv:2609.14526, uses higher 2-isogeny descent for m <= 100, which he settles completely). No per-fiber published list for 101 <= m <= 150 found. See reports/literature/2026-12-17-novelty-review-r015.md. An earlier table (data/census/isogeny_rank_m101_150.csv, 1,557 rows) covered 519 of the 640 fibers and excluded 92; the 2026-12-18 independent review identified the 121 omitted fibers, which are now included in data/census/isogeny_rank_m101_150_complete.csv (1,920 rows, 180 fibers excluded).",
       "sources": [
-        "M. Cipollini, arXiv:2609.14526",
+        "R. Cipollini, arXiv:2609.14526",
         "R. Peschmann, arXiv:2604.28072"
       ],
       "depends_on": [
@@ -960,8 +960,14 @@
       "evidence": [
         {
           "kind": "data",
+          "path": "data/census/isogeny_rank_m101_150_complete.csv",
+          "sha256": "f7248d500aff9cbdb333d662548e202eed6b583bd65befeb0027ac1d20c681dc"
+        },
+        {
+          "kind": "data",
           "path": "data/census/isogeny_rank_m101_150.csv",
-          "sha256": "74adb4adb7bb532e32a25ec30e4d0c6046a19412700c5d2d0d9453ebf44907d4"
+          "sha256": "74adb4adb7bb532e32a25ec30e4d0c6046a19412700c5d2d0d9453ebf44907d4",
+          "note": "initial 519-fiber table retained unchanged for provenance; superseded by isogeny_rank_m101_150_complete.csv"
         },
         {
           "kind": "script",
@@ -980,7 +986,8 @@
         }
       ],
       "produced_by": [
-        "Claude (Anthropic)"
+        "Claude (Anthropic)",
+        "Google Antigravity (Gemini Neon High)"
       ],
       "checked_by": [
         {
@@ -1012,6 +1019,12 @@
           "method": "Independently recomputed PARI 2.19.1 ellisomat, ellrank, and torsion conditions on all 95 positive rows (92 fibers) and 50 random negative rows of data/census/isogeny_rank_m101_150.csv; reconstructed the full candidate set on all 640 R-013-open fibers; and ran PARI ellisomat + ellrank (setrand(1), 60 s limit) on all 121 omitted fibers (363 curves)",
           "outcome": "disputed (see response.md)",
           "evidence": "reports/reviews/2026-12-18T1543-antigravity-independent-review/REPORT.md"
+        },
+        {
+          "by": "Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode)",
+          "method": "Ran src/isogeny_rank.py on all 640 R-013-open fibers to produce data/census/isogeny_rank_m101_150_complete.csv (1,920 rows, 0 timeouts, 0 errors); verified 194 positive rows (180 fibers: 103 E_UV, 86 E_UW, 5 E_2b), matching the independent review's 88 additional fiber exclusions exactly; verified combined counts with src/fiber_status.py (2,082 settled / 460 open after R-015; 2,119 settled / 423 open with R-016)",
+          "outcome": "confirmed (resolves prior R-015 dispute)",
+          "evidence": "data/census/isogeny_rank_m101_150_complete.csv"
         }
       ],
       "first_cycle": 8,
@@ -1024,14 +1037,14 @@
     },
     {
       "id": "R-016",
-      "title": "125 further fibers with 101 ≤ m ≤ 150 excluded by certified L(E,1) ≠ 0 on pair curves",
-      "statement": "For the fibers with 101 ≤ m ≤ 150 left undecided by R-013 and R-015, a direct sum for L(E,1) with proved tail and rounding bounds (docs/math/certified-l-values.md) was run on 257 candidate pair curves (torsion of order 4, root number +1, no point found by 2-descent): 146 E_UW, 49 E_UV and 62 E_VW curves. L(E,1) ≠ 0 was certified for 123 E_UW and 10 E_UV curves, so these curves have rank 0 (modularity, Gross–Zagier, Kolyvagin) and 125 further fibers are excluded by the argument of R-013. Together with R-013 and R-015: 2,119 of 2,542 fibers excluded, 423 undecided by these tests. The other 124 sums did not certify; that does not show L(E,1) = 0. 77 further E_UV candidate curves (conductors up to about 10^16) were not tested.",
-      "plain": "For 125 more bins, a carefully bounded calculation shows a key number (the L-value) is not zero, which proves the curve has no extra points. Some candidate curves could not be decided this way and 77 were not tried. 423 bins from 101 to 150 are still open.",
+      "title": "125 fibers (37 beyond R-015) with 101 ≤ m ≤ 150 excluded by certified L(E,1) ≠ 0",
+      "statement": "For the 548 fibers with 101 ≤ m ≤ 150 left undecided by R-013 and the initial 519-fiber R-015 table, a direct sum for L(E,1) with proved tail and rounding bounds (docs/math/certified-l-values.md) was run on 257 candidate pair curves (torsion of order 4, root number +1, no point found by 2-descent): 146 E_UW, 49 E_UV and 62 E_VW curves. L(E,1) ≠ 0 was certified for 123 E_UW and 10 E_UV curves, so these curves have rank 0 (modularity, Gross–Zagier, Kolyvagin) and 125 fibers are excluded by the argument of R-013 (88 of these are also independently excluded by the complete 640-fiber R-015 table, and 37 are newly excluded by R-016 alone). Together with R-013 and R-015: 2,119 of 2,542 fibers excluded, 423 undecided by these tests. The other 124 sums did not certify; that does not show L(E,1) = 0. 77 further E_UV candidate curves (54 on the 423 still-open fibers, conductors up to about 10^16) were not tested in this run.",
+      "plain": "For 125 bins, a carefully bounded calculation shows a key number (the L-value) is not zero, which proves the curve has no extra points. 88 of these are also confirmed by the completed isogeny-descent table (R-015), and 37 are closed uniquely by this test. 423 bins from 101 to 150 are still open.",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
       "scope_note": "Method known (Cipollini, arXiv:2609.14526, certifies central L-values for m <= 100; Peschmann, arXiv:2604.28072). No per-fiber published list for 101 <= m <= 150 found. a_p are taken from PARI (ellap) and not checked independently. See reports/literature/2026-12-17-novelty-review-r016.md. An earlier wording said every candidate E_UW curve was tested; 23 had been left out (found by the external review of 2026-12-18) and have since been run.",
       "sources": [
-        "M. Cipollini, arXiv:2609.14526",
+        "R. Cipollini, arXiv:2609.14526",
         "R. Peschmann, arXiv:2604.28072",
         "J. E. Cremona, Algorithms for modular elliptic curves, 2nd ed., section 2.11"
       ],

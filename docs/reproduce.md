@@ -41,12 +41,13 @@ All counts come from one script, `src/fiber_status.py`. With `PYTHONPATH=src`:
        --e2-census data/census/e2_census_undecided_m101_150.csv"
     python3 src/fiber_status.py 101 150 r013.csv $C                         # 1,902 settled, 640 open
     python3 src/fiber_status.py 101 150 r015.csv $C \
-        --isogeny-rank data/census/isogeny_rank_m101_150.csv                 # 1,994 settled, 548 open
+        --isogeny-rank data/census/isogeny_rank_m101_150_complete.csv        # 2,082 settled, 460 open
     python3 src/fiber_status.py 101 150 r016.csv $C \
-        --isogeny-rank data/census/isogeny_rank_m101_150.csv \
+        --isogeny-rank data/census/isogeny_rank_m101_150_complete.csv \
         --lcert data/lvalues/lcert_m101_150.csv                               # 2,119 settled, 423 open
 
-These three commands were run on 2026-12-18 and reproduced the recorded tables byte for byte.
+These commands reproduce the recorded tables (the initial 519-fiber `isogeny_rank_m101_150.csv`
+gave 1,994 settled / 548 open and was used to build the `R-016` triage input below).
 
 ## Which curves were tested with certified sums (R-016)
 

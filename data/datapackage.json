@@ -459,7 +459,45 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "For each candidate factor curve (E_UV, E_UW with torsion 4; E_2b with no torsion point of square X) on the fibers with 101 ≤ m ≤ 150 undecided by R-013: the size of its rational isogeny class and the PARI ellrank upper bound on each curve of the class (setrand(1), 60 s limit; -1 = time-out). rank0 is True when some bound is 0.",
+      "description": "Initial 519-fiber isogeny-class 2-descent table (1,557 rows, 92 excluded fibers) kept unchanged for provenance; omitted 121 fibers from the 640 left undecided by R-013 and is superseded by isogeny_rank_m101_150_complete.csv.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer"
+          },
+          {
+            "name": "n",
+            "type": "integer"
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "class_size",
+            "type": "integer"
+          },
+          {
+            "name": "upper_bounds",
+            "type": "string"
+          },
+          {
+            "name": "rank0",
+            "type": "boolean"
+          }
+        ]
+      }
+    },
+    {
+      "name": "isogeny_rank_m101_150_complete",
+      "type": "table",
+      "path": "census/isogeny_rank_m101_150_complete.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Complete 640-fiber table (1,920 rows, 180 excluded fibers) for every candidate factor curve (E_UV, E_UW with torsion 4; E_2b with no torsion point of square X) on all 640 fibers with 101 ≤ m ≤ 150 undecided by R-013: rational isogeny class size and PARI ellrank upper bound on each curve (setrand(1), 60 s limit; -1 = time-out). rank0 is True when some bound is 0.",
       "schema": {
         "fields": [
           {
