@@ -14,6 +14,8 @@ Tests (arguments in docs/math/face-exclusion.md; curves in src/fiber_curves.py):
   pair_<p>_Lcert   L(E_<p>, 1) != 0 certified by an explicit error bound (lcert files, src/lcert_census.py)
   covering_<c>     covering-class exclusion via 5-curve Selmer + good-prime sieve and rank-0
                    E_+, E_- (torsion 8) or E_tr (torsion 4) (docs/math/covering-exclusions.md)
+  covering_<c>_Lcert  L(E_<c>, 1) != 0 certified by src/lcert_census.py on a fiber whose covering
+                   data confirms other_classes == 0 (docs/math/covering-exclusions.md)
 
 Inputs are passed as file paths; a missing file simply contributes nothing.
 
@@ -69,15 +71,24 @@ def collect(m1, m2, e3_census=None, e3_lvalues=None, pair_census=None, e2_census
             if r["rank0"] == "True":
                 name = "e2b_iso" if r["curve"] == "e2b" else f"pair_{r['curve']}_iso"
                 add(int(r["m"]), int(r["n"]), name)
+    covering_ok = set()
+    for path in covering:
+        for r in _rows(path):
+            mn = (int(r["m"]), int(r["n"]))
+            if r.get("other_classes") == "0":
+                covering_ok.add(mn)
+            if r["excluded"] == "True":
+                for c in r["excluded_by"].split():
+                    add(mn[0], mn[1], f"covering_{c}")
     for path in lcert:
         for r in _rows(path):
             if r["certified"] == "True":
-                add(int(r["m"]), int(r["n"]), f"pair_{r['curve']}_Lcert")
-    for path in covering:
-        for r in _rows(path):
-            if r["excluded"] == "True":
-                for c in r["excluded_by"].split():
-                    add(int(r["m"]), int(r["n"]), f"covering_{c}")
+                m, n, c = int(r["m"]), int(r["n"]), r["curve"]
+                if c in ("e_plus", "e_minus", "e_tr"):
+                    if (m, n) in covering_ok:
+                        add(m, n, f"covering_{c}_Lcert")
+                else:
+                    add(m, n, f"pair_{c}_Lcert")
     return {mn: sorted(t) for mn, t in tests.items()}
 
 

@@ -27,6 +27,7 @@ Status tags are explained in [docs/program.md](https://github.com/AtmanInfinity/
 | R-015 | 180 further fibers with 101 ≤ m ≤ 150 excluded by 2-descent on isogenous curves | `COMPUTATIONAL` | extension |
 | R-016 | 125 fibers (37 beyond R-015) with 101 ≤ m ≤ 150 excluded by certified L(E,1) ≠ 0 | `COMPUTATIONAL` | extension |
 | R-017 | Covering-class exclusions: 295 further fibers with 101 ≤ m ≤ 150 | `COMPUTATIONAL` | extension |
+| R-018 | Certified L-values on covering curves: 22 further fibers with 101 ≤ m ≤ 150 | `COMPUTATIONAL` | extension |
 
 ## R-001: The Halcke brick is an Euler brick but not a perfect cuboid
 
@@ -433,3 +434,23 @@ By linking all five elliptic curves attached to each fiber and checking small pr
 **Scope:** Covering-class method (diagonal genus-5 two-coverings, E_0(Q(i)), E_+, E_-, E_tr) is known from Stoll [stoll2019] and Cipollini [cipollini2026, Sec. 2] (who applied it to m <= 100). Per-fiber covering-class exclusions for 101 <= m <= 150 were not found in the literature searched (arXiv, journals, GitHub; see reports/literature/2026-12-18-novelty-review-r017.md).
   
 **Files:** [`data/census/covering_m101_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/covering_m101_150.csv), [`src/covering_census.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/covering_census.py), [`src/descent_cert.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/descent_cert.py), [`src/fiber_status.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_status.py), [`docs/math/covering-exclusions.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/covering-exclusions.md)
+
+## R-018: Certified L-values on covering curves: 22 further fibers with 101 ≤ m ≤ 150
+
+For 31 of the remaining open bins from 101 to 150 where a covering curve looked likely to have rank 0 despite 2-descent being stuck, a certified sum for L(E, 1) proved 22 of them nonzero (hence rank 0). This closes 22 more bins, bringing the total to 2,436 of 2,542 closed and leaving 106 open.
+
+**Statement.** On the 128 fibers with 101 ≤ m ≤ 150 left undecided by R-017 (all already certified to have other_classes = 0 without PARI, with the infinity class excluded uniformly by E_0(Q(i))), evaluating the certified central L-value sum (src/lcert, docs/math/certified-l-values.md) on all 31 live even-parity candidates (w = +1, rk_lo = 0, exact required torsion, conductor N ≤ 4.807 × 10^14; 26 E_tr, 1 E_+, 1 E_-, 3 E_UV) certifies L(E, 1) ≠ 0 unconditionally on 22 curves (20 E_tr with torsion 4, 1 E_+ with torsion 8 on (136, 135), and 1 E_- with torsion 8 on (101, 92); 9 curves have |S| < 10^-6). By modularity and Gross–Zagier / Kolyvagin, each certified curve has rank 0, excluding 22 further fibers. Together with R-013, R-015, R-016, and R-017: 2,436 of 2,542 fibers excluded (95.83%), 106 undecided.
+
+**Status:** `COMPUTATIONAL`
+  
+**Depends on:** R-017 (COMPUTATIONAL); docs/math/covering-exclusions.md (PROVED-PREPRINT); docs/math/certified-l-values.md (Gross-Zagier, Kolyvagin; modularity) (PROVED-PEER)
+  
+**Sources:** Cremona (1997), Algorithms for Modular Elliptic Curves, 2nd ed., Sec. 2.11 [cremona1997]; Breuil, Conrad, Diamond, Taylor (2001), J. Amer. Math. Soc. 14, 843-939 [bcdt2001]; Gross and Zagier (1986), Invent. Math. 84, 225-320 [grosszagier1986]; Kolyvagin (1988), Izv. Akad. Nauk SSSR Ser. Mat. 52, 522-540 [kolyvagin1988]; Cipollini (2026), Elimination of René Peschmann's 968 remaining hard fibers for the perfect cuboid problem, arXiv:2609.14526 [cipollini2026]
+  
+**Produced by:** Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode)
+  
+**Checked by:** Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode): Exact CSV/job alignment, exact Fraction inequality |S| > tail_bound + round_bound, covering_m101_150.csv other_classes == 0 verification, PARI 2.19.1 conductor/root-number/torsion agreement on all 22 certified rows, known-answer lcert test on (5, 2) E_tr, and fiber_status.py other_classes guard and combined counts (2,436 settled, 106 open). Outcome: confirmed.
+  
+**Scope:** Certified central L(E, 1) enclosures follow Cremona [cremona1997], modularity [bcdt2001], and Gross–Zagier / Kolyvagin [grosszagier1986], [kolyvagin1988]; covering curves E_+, E_-, E_tr follow Stoll [stoll2019] and Cipollini [cipollini2026] (who applied covering methods and Method 12 L-values to m <= 100). No per-fiber certified L-value exclusions on E_tr, E_+, or E_- for 101 <= m <= 150 were found in the literature searched (see reports/literature/2026-12-19-novelty-review-r018.md).
+  
+**Files:** [`data/lvalues/covering_lcert_m101_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/covering_lcert_m101_150.csv), [`data/lvalues/jobs/covering_lcert_m101_150_jobs.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/jobs/covering_lcert_m101_150_jobs.csv), [`src/lcert/lcert.c`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert/lcert.c), [`src/lcert/__init__.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert/__init__.py), [`src/lcert_census.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert_census.py), [`src/fiber_status.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_status.py), [`docs/math/certified-l-values.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/certified-l-values.md), [`docs/math/covering-exclusions.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/covering-exclusions.md)

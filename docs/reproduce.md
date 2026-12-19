@@ -31,7 +31,7 @@ runs the layout, ledger, novelty, results-page, data-package, lint, commit-messa
 The tests include known answers from published tables (Cremona's curves, a published p-adic
 height, Bianchi's local height sets).
 
-## Fiber counts for 101 ≤ m ≤ 150 (R-013, R-015, R-016, R-017)
+## Fiber counts for 101 ≤ m ≤ 150 (R-013, R-015, R-016, R-017, R-018)
 
 All counts come from one script, `src/fiber_status.py`. With `PYTHONPATH=src`:
 
@@ -49,14 +49,19 @@ All counts come from one script, `src/fiber_status.py`. With `PYTHONPATH=src`:
         --isogeny-rank data/census/isogeny_rank_m101_150_complete.csv \
         --lcert data/lvalues/lcert_m101_150.csv \
         --covering data/census/covering_m101_150.csv                          # 2,414 settled, 128 open
+    python3 src/fiber_status.py 101 150 r018.csv $C \
+        --isogeny-rank data/census/isogeny_rank_m101_150_complete.csv \
+        --lcert data/lvalues/lcert_m101_150.csv data/lvalues/covering_lcert_m101_150.csv \
+        --covering data/census/covering_m101_150.csv                          # 2,436 settled, 106 open
 
 These commands reproduce the recorded tables (the initial 519-fiber `isogeny_rank_m101_150.csv`
 gave 1,994 settled / 548 open and was used to build the `R-016` triage input below).
 
-## Covering-class exclusions (R-017) and PARI-free 2-Selmer checks
+## Covering-class exclusions (R-017, R-018) and PARI-free 2-Selmer checks
 
     python3 src/covering_census.py open_423.csv data/census/covering_m101_150.csv --processes 4 --timeout 30
     python3 src/descent_cert.py --certify-census data/census/pari_free_2selmer_m101_150.csv
+    python3 src/lcert_census.py data/lvalues/jobs/covering_lcert_m101_150_jobs.csv covering_lcert.csv --processes 4
 
 ## Which curves were tested with certified sums (R-016)
 

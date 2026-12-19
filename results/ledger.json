@@ -977,7 +977,7 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "bb369b981372714d161ed0d017fbf30d5804083c0df443fb433585c47fe5795c"
+          "sha256": "855313f34b62865956ef49c54a802e14e9d0e28fc69ed63fa170c049f7bcfccd"
         },
         {
           "kind": "script",
@@ -1085,12 +1085,12 @@
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "9cfd103449b8c888f2d59d84cc4de5f03a20af6d0834f94e4b11617df270ac3a"
+          "sha256": "713c59251e4bfa9be34bdde5d62e4612d6cba5c8462b29eb9ae2d88c04c5bd60"
         },
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "bb369b981372714d161ed0d017fbf30d5804083c0df443fb433585c47fe5795c"
+          "sha256": "855313f34b62865956ef49c54a802e14e9d0e28fc69ed63fa170c049f7bcfccd"
         },
         {
           "kind": "report",
@@ -1214,7 +1214,7 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "bb369b981372714d161ed0d017fbf30d5804083c0df443fb433585c47fe5795c"
+          "sha256": "855313f34b62865956ef49c54a802e14e9d0e28fc69ed63fa170c049f7bcfccd"
         },
         {
           "kind": "report",
@@ -1251,6 +1251,96 @@
         "Stoll (2019), Diagonal genus 5 curves, elliptic curves over Q(t), and rational diophantine quintuples, Acta Arith. 190, 239-261 [stoll2019]",
         "Cipollini (2026), Elimination of René Peschmann's 968 remaining hard fibers for the perfect cuboid problem, arXiv:2609.14526, Sec. 2 [cipollini2026]",
         "Silverman (2009), The Arithmetic of Elliptic Curves, 2nd ed., Ch. VII & X [silverman2009]"
+      ]
+    },
+    {
+      "id": "R-018",
+      "title": "Certified L-values on covering curves: 22 further fibers with 101 ≤ m ≤ 150",
+      "status": "COMPUTATIONAL",
+      "novelty": "extension",
+      "statement": "On the 128 fibers with 101 ≤ m ≤ 150 left undecided by R-017 (all already certified to have other_classes = 0 without PARI, with the infinity class excluded uniformly by E_0(Q(i))), evaluating the certified central L-value sum (src/lcert, docs/math/certified-l-values.md) on all 31 live even-parity candidates (w = +1, rk_lo = 0, exact required torsion, conductor N ≤ 4.807 × 10^14; 26 E_tr, 1 E_+, 1 E_-, 3 E_UV) certifies L(E, 1) ≠ 0 unconditionally on 22 curves (20 E_tr with torsion 4, 1 E_+ with torsion 8 on (136, 135), and 1 E_- with torsion 8 on (101, 92); 9 curves have |S| < 10^-6). By modularity and Gross–Zagier / Kolyvagin, each certified curve has rank 0, excluding 22 further fibers. Together with R-013, R-015, R-016, and R-017: 2,436 of 2,542 fibers excluded (95.83%), 106 undecided.",
+      "plain": "For 31 of the remaining open bins from 101 to 150 where a covering curve looked likely to have rank 0 despite 2-descent being stuck, a certified sum for L(E, 1) proved 22 of them nonzero (hence rank 0). This closes 22 more bins, bringing the total to 2,436 of 2,542 closed and leaving 106 open.",
+      "depends_on": [
+        {
+          "ref": "R-017",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "docs/math/covering-exclusions.md",
+          "status": "PROVED-PREPRINT"
+        },
+        {
+          "ref": "docs/math/certified-l-values.md (Gross-Zagier, Kolyvagin; modularity)",
+          "status": "PROVED-PEER"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "data",
+          "path": "data/lvalues/covering_lcert_m101_150.csv",
+          "sha256": "096410127d66952ba9b8ca9c0dff0dc56bf6004eeb1ccb42f2e904a07916f03e"
+        },
+        {
+          "kind": "data",
+          "path": "data/lvalues/jobs/covering_lcert_m101_150_jobs.csv",
+          "sha256": "e83661b35c41dfe88cd062af797c9160abc3d8477e946b395740a6e9f1d9e91d"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert/lcert.c",
+          "sha256": "4c1a5405bba8cc85c7bede5726bdb96dd92f26e635122d13d74af4375ceef4f3"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert/__init__.py",
+          "sha256": "930ece4b136a562d1a388693bf969fa14dfd99c26036dd24458b9ae6c8c01a92"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert_census.py",
+          "sha256": "713c59251e4bfa9be34bdde5d62e4612d6cba5c8462b29eb9ae2d88c04c5bd60"
+        },
+        {
+          "kind": "script",
+          "path": "src/fiber_status.py",
+          "sha256": "855313f34b62865956ef49c54a802e14e9d0e28fc69ed63fa170c049f7bcfccd"
+        },
+        {
+          "kind": "report",
+          "path": "docs/math/certified-l-values.md",
+          "sha256": "c8d6934c18b668460b6c96180003ee58e5ab1afdbc088127ce44e88f933cd28f"
+        },
+        {
+          "kind": "report",
+          "path": "docs/math/covering-exclusions.md",
+          "sha256": "26bcdd41d5e28837855a44aeff4c95a72e6b56a01dddfbf31d03eec16adaf1f8"
+        }
+      ],
+      "produced_by": [
+        "Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode)"
+      ],
+      "checked_by": [
+        {
+          "by": "Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode)",
+          "method": "Exact CSV/job alignment, exact Fraction inequality |S| > tail_bound + round_bound, covering_m101_150.csv other_classes == 0 verification, PARI 2.19.1 conductor/root-number/torsion agreement on all 22 certified rows, known-answer lcert test on (5, 2) E_tr, and fiber_status.py other_classes guard and combined counts (2,436 settled, 106 open)",
+          "outcome": "confirmed",
+          "evidence": "tests/test_covering_lcert.py"
+        }
+      ],
+      "first_cycle": 12,
+      "updated": "2026-12-19",
+      "novelty_review": {
+        "path": "reports/literature/2026-12-19-novelty-review-r018.md",
+        "date": "2026-12-19",
+        "verdict": "extension"
+      },
+      "scope_note": "Certified central L(E, 1) enclosures follow Cremona [cremona1997], modularity [bcdt2001], and Gross–Zagier / Kolyvagin [grosszagier1986], [kolyvagin1988]; covering curves E_+, E_-, E_tr follow Stoll [stoll2019] and Cipollini [cipollini2026] (who applied covering methods and Method 12 L-values to m <= 100). No per-fiber certified L-value exclusions on E_tr, E_+, or E_- for 101 <= m <= 150 were found in the literature searched (see reports/literature/2026-12-19-novelty-review-r018.md).",
+      "sources": [
+        "Cremona (1997), Algorithms for Modular Elliptic Curves, 2nd ed., Sec. 2.11 [cremona1997]",
+        "Breuil, Conrad, Diamond, Taylor (2001), J. Amer. Math. Soc. 14, 843-939 [bcdt2001]",
+        "Gross and Zagier (1986), Invent. Math. 84, 225-320 [grosszagier1986]",
+        "Kolyvagin (1988), Izv. Akad. Nauk SSSR Ser. Mat. 52, 522-540 [kolyvagin1988]",
+        "Cipollini (2026), Elimination of René Peschmann's 968 remaining hard fibers for the perfect cuboid problem, arXiv:2609.14526 [cipollini2026]"
       ]
     }
   ]
