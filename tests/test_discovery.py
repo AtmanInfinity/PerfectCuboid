@@ -11,6 +11,11 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
 import build_discovery as bd
+import check_semantics as cs
+import frictionless
+import pyshacl
+import rdflib
+import yaml
 
 MD_LINK_RE = re.compile(r"(?<!!)\[[^\]]+\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 
@@ -28,7 +33,7 @@ def test_discovery_surfaces_up_to_date_and_deterministic():
 
 def test_ard_manifest_conformance_and_digests():
     ard = json.loads((ROOT / "site/.well-known/ard.json").read_text(encoding="utf-8"))
-    assert len(ard["entries"]) >= 10
+    assert len(ard["entries"]) >= 12
     seen = set()
     for entry in ard["entries"]:
         ident = entry["identifier"]
@@ -42,6 +47,8 @@ def test_ard_manifest_conformance_and_digests():
         assert _sha256(ROOT / repo_path) == entry["metadata"]["sha256"]
     assert "urn:air:atmaninfinity.github.io:perfectcuboid/w3c-prov:provenance" in seen
     assert "urn:air:atmaninfinity.github.io:perfectcuboid/ro-crate:crate" in seen
+    assert "urn:air:atmaninfinity.github.io:perfectcuboid/codemeta:metadata" in seen
+    assert "urn:air:atmaninfinity.github.io:perfectcuboid/sbom:sbom" in seen
 
 
 def test_integration_surface_registry_fair_and_a2a_deferral():
@@ -55,8 +62,8 @@ def test_integration_surface_registry_fair_and_a2a_deferral():
     assert surface["datasets"]["datapackage_sha256"] == _sha256(ROOT / "data/datapackage.json")
     assert surface["review_protocol"]["a2a_runtime"]["status"] == "deferred"
     assert set(surface["fair_profile"]["msc2020_codes"]) >= {"11D25", "11G05", "11Y50", "68V20"}
-    assert _sha256(ROOT / surface["discovery"]["prov_graph"]["path"]) == surface["discovery"]["prov_graph"]["sha256"]
-    assert _sha256(ROOT / surface["discovery"]["ro_crate"]["path"]) == surface["discovery"]["ro_crate"]["sha256"]
+    for key in ("prov_graph", "ro_crate", "codemeta", "sbom"):
+        assert _sha256(ROOT / surface["discovery"][key]["path"]) == surface["discovery"][key]["sha256"]
 
     for tool in surface["cli_tools"]:
         assert _sha256(ROOT / tool["path"]) == tool["sha256"]
@@ -64,6 +71,22 @@ def test_integration_surface_registry_fair_and_a2a_deferral():
         assert _sha256(ROOT / schema["path"]) == schema["sha256"]
     for doc in surface["governance"]:
         assert _sha256(ROOT / doc["path"]) == doc["sha256"]
+
+
+def test_codemeta_and_cyclonedx_sbom():
+    cff = yaml.safe_load((ROOT / "CITATION.cff").read_text(encoding="utf-8"))
+    cm = json.loads((ROOT / "codemeta.json").read_text(encoding="utf-8"))
+    assert cm["@context"] == "https://doi.org/10.5063/schema/codemeta-2.0"
+    assert cm["name"] == cff["title"]
+    assert cm["codeRepository"] == cff["repository-code"]
+    assert cm["license"] == f"https://spdx.org/licenses/{cff['license']}"
+    assert "MSC:11D25" in cm["keywords"]
+
+    sbom = json.loads((ROOT / "site/sbom.cdx.json").read_text(encoding="utf-8"))
+    assert sbom["bomFormat"] == "CycloneDX"
+    assert sbom["specVersion"] == "1.5"
+    refs = {c["bom-ref"] for c in sbom["components"]}
+    assert {"runtime:pari-gp", "runtime:lean4", "lean:mathlib4", "vendor:simon/ell.gp"} <= refs
 
 
 def test_w3c_prov_graph_completeness_and_digests():
@@ -101,6 +124,8 @@ def test_ro_crate_11_conformance_and_digests():
 
     root_ds = by_id["./"]
     assert root_ds["@type"] == "Dataset"
+    assert root_ds["author"]["@id"] == "#org-atmaninfinity"
+    assert root_ds["publisher"]["@id"] == "#org-atmaninfinity"
     assert len(root_ds["license"]) == 2
     assert len(root_ds["about"]) == 4
 
@@ -108,13 +133,91 @@ def test_ro_crate_11_conformance_and_digests():
         entity = by_id[part["@id"]]
         assert "sha256" in entity
         assert _sha256(ROOT / part["@id"]) == entity["sha256"]
+    assert "lean/lakefile.toml" in by_id
+    assert "codemeta.json" in by_id
+    assert "site/sbom.cdx.json" in by_id
 
     actions = [n for n in crate["@graph"] if n.get("@type") == "CreateAction"]
     assert len(actions) >= 3
     for act in actions:
-        for ref_list_key in ("instrument", "object", "result"):
-            for ref in act.get(ref_list_key, []):
+        for ref_key in ("instrument", "object", "result"):
+            val = act.get(ref_key)
+            if val is None:
+                continue
+            refs = val if isinstance(val, list) else [val]
+            for ref in refs:
                 assert ref["@id"] in by_id
+
+
+def test_formal_semantic_validators_pass_and_reject_invalid_prov():
+    assert cs.check_all(ROOT) == []
+
+    # Verify SHACL rejects a PROV graph with an invalid SHA-256 digest and wrong relation target
+    bad_prov = json.loads((ROOT / "site/provenance/prov.jsonld").read_text(encoding="utf-8"))
+    bad_prov["@graph"].append(
+        {
+            "@id": "pc:file/invalid",
+            "@type": "prov:Entity",
+            "rdfs:label": "invalid",
+            "pc:sha256": "not-a-valid-hex-digest",
+            "prov:wasGeneratedBy": "pc:file/invalid",
+        }
+    )
+    data_graph = rdflib.Graph().parse(data=json.dumps(bad_prov), format="json-ld")
+    shapes_graph = rdflib.Graph().parse(str(ROOT / "schemas/prov-shapes.ttl"), format="turtle")
+    conforms, _, _ = pyshacl.validate(
+        data_graph, shacl_graph=shapes_graph, ont_graph=shapes_graph, inference="rdfs"
+    )
+    assert not conforms
+
+
+def test_datapackage_enforces_primary_and_foreign_keys(tmp_path: Path):
+    dp = json.loads((ROOT / "data/datapackage.json").read_text(encoding="utf-8"))
+    for res in dp["resources"]:
+        assert res["schema"].get("primaryKey"), f"{res['name']} missing primaryKey"
+        assert res.get("dialect", {}).get("csv", {}).get("delimiter") == ","
+
+    # Construct a minimal 2-table package copying covering_m101_150 + covering_lcert_m101_150 schemas
+    # and verify Frictionless catches both a duplicate primary key and an orphaned foreign key.
+    parent = next(r for r in dp["resources"] if r["name"] == "lcert_jobs_covering_r018")
+    child = next(r for r in dp["resources"] if r["name"] == "covering_lcert_m101_150")
+    (tmp_path / "jobs.csv").write_text("m,n,curve\n101,4,e_tr\n101,4,e_tr\n", encoding="utf-8")
+    (tmp_path / "lcert.csv").write_text(
+        "m,n,curve,conductor,terms,S,tail_bound,round_bound,certified\n"
+        "149,2,e_tr,1000,10,1.0,0.001,1e-9,True\n",
+        encoding="utf-8",
+    )
+    mini_dp = {
+        "name": "test-pkg",
+        "resources": [
+            {
+                "name": "lcert_jobs_covering_r018",
+                "type": "table",
+                "path": "jobs.csv",
+                "format": "csv",
+                "dialect": parent["dialect"],
+                "schema": {
+                    "fields": parent["schema"]["fields"],
+                    "primaryKey": parent["schema"]["primaryKey"],
+                },
+            },
+            {
+                "name": "covering_lcert_m101_150",
+                "type": "table",
+                "path": "lcert.csv",
+                "format": "csv",
+                "dialect": child["dialect"],
+                "schema": child["schema"],
+            },
+        ],
+    }
+    mini_path = tmp_path / "datapackage.json"
+    mini_path.write_text(json.dumps(mini_dp), encoding="utf-8")
+    report = frictionless.validate(str(mini_path))
+    assert not report.valid
+    error_types = {e.type for t in report.tasks for e in t.errors}
+    assert "primary-key" in error_types
+    assert "foreign-key" in error_types
 
 
 def test_okf_v03_bundle_conformance_and_local_links():

@@ -1,0 +1,84 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "Does a Perfect Cuboid Exist? Results, data and machine-checked proofs",
+  "description": "Machine-checked necessary conditions, computations and data on the perfect cuboid problem, produced by AI agents.",
+  "author": [
+    {
+      "@type": "Organization",
+      "name": "AtmanInfinity",
+      "url": "https://github.com/AtmanInfinity/PerfectCuboid"
+    }
+  ],
+  "license": "https://spdx.org/licenses/Apache-2.0",
+  "isAccessibleForFree": true,
+  "codeRepository": "https://github.com/AtmanInfinity/PerfectCuboid",
+  "url": "https://atmaninfinity.github.io/PerfectCuboid/",
+  "issueTracker": "https://github.com/AtmanInfinity/PerfectCuboid/issues",
+  "contIntegration": "https://github.com/AtmanInfinity/PerfectCuboid/actions/workflows/checks.yml",
+  "readme": "https://github.com/AtmanInfinity/PerfectCuboid/blob/main/README.md",
+  "buildInstructions": "https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/reproduce.md",
+  "releaseNotes": "https://github.com/AtmanInfinity/PerfectCuboid/blob/main/CHANGELOG.md",
+  "developmentStatus": "active",
+  "dateModified": "2026-12-19",
+  "programmingLanguage": [
+    "Python",
+    "Lean 4",
+    "C",
+    "PARI/GP"
+  ],
+  "runtimePlatform": [
+    "Python 3.13",
+    "PARI/GP 2.19.1",
+    "Lean 4.37.0"
+  ],
+  "keywords": [
+    "perfect cuboid",
+    "Euler brick",
+    "number theory",
+    "Lean 4",
+    "elliptic curves",
+    "MSC:11D25",
+    "MSC:11G05",
+    "MSC:11Y50",
+    "MSC:68V20"
+  ],
+  "softwareRequirements": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "PARI/GP",
+      "softwareVersion": "2.19.1",
+      "url": "https://pari.math.u-bordeaux.fr/"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "cypari2",
+      "softwareVersion": "2.2.9",
+      "url": "https://github.com/sagemath/cypari2"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Python",
+      "softwareVersion": "3.13",
+      "url": "https://www.python.org/"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "GCC",
+      "softwareVersion": "13.3.0",
+      "url": "https://gcc.gnu.org/"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Lean 4",
+      "softwareVersion": "4.37.0",
+      "url": "https://lean-lang.org/"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Mathlib4",
+      "softwareVersion": "863b4fa6ef1c",
+      "url": "https://github.com/leanprover-community/mathlib4"
+    }
+  ]
+}

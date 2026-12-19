@@ -19,7 +19,9 @@ jobs:
           init-shell: bash
           create-args: >-
             -c conda-forge python=3.13 pari=2.19.1 cypari2 cysignals
-            jsonschema pyyaml frictionless ruff pytest
+            jsonschema pyyaml frictionless ruff pytest pip
+      - name: Install semantic and licensing validators
+        run: pip install --no-input reuse roc-validator pyshacl rdflib
       - name: PARI version
         run: python3 -c "import cypari2; v = cypari2.Pari().version(); print(v); assert tuple(v) == (2, 19, 1)"
       - name: layout
@@ -36,6 +38,10 @@ jobs:
           git diff --exit-code site/results.md
       - name: discovery surfaces are up to date
         run: python3 tools/build_discovery.py --check
+      - name: semantic validation
+        run: python3 tools/check_semantics.py
+      - name: REUSE licensing
+        run: reuse lint
       - name: data package
         run: frictionless validate data/datapackage.json
       - name: code style

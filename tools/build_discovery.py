@@ -1,12 +1,14 @@
-"""Generate and verify static agent discovery, Integration Surface Registry, OKF v0.3, W3C PROV, and RO-Crate.
+"""Generate and verify static agent discovery, Integration Surface Registry, OKF v0.3, W3C PROV, RO-Crate, CodeMeta, and SBOM.
 
-Builds five synchronized static surfaces under site/ from results/ledger.json,
-data/datapackage.json, CITATION.cff, and schemas/:
-  1. site/provenance/prov.jsonld   W3C PROV-JSONLD provenance graph
-  2. site/okf/                     OKF v0.3 Markdown + YAML knowledge bundle and bundle.json
-  3. site/ro-crate-metadata.json   RO-Crate 1.1 JSON-LD scholarly research object descriptor
-  4. site/integration-surface.json Machine-readable Integration Surface Registry + FAIR profile
-  5. site/.well-known/ard.json     Static ARD discovery manifest (v0.91 / v1.0 / IETF DAWN)
+Builds synchronized static surfaces from results/ledger.json, data/datapackage.json,
+CITATION.cff, lean/lakefile.toml, lean/lean-toolchain, and schemas/:
+  1. codemeta.json                 CodeMeta 2.0 software metadata crosswalk (from CITATION.cff)
+  2. site/sbom.cdx.json            CycloneDX 1.5 software bill of materials
+  3. site/provenance/prov.jsonld   W3C PROV-JSONLD provenance graph
+  4. site/okf/                     OKF v0.3 Markdown + YAML knowledge bundle and bundle.json
+  5. site/ro-crate-metadata.json   RO-Crate 1.1 JSON-LD scholarly research object descriptor
+  6. site/integration-surface.json Machine-readable Integration Surface Registry + FAIR profile
+  7. site/.well-known/ard.json     Static ARD discovery manifest (v0.91 / v1.0 / IETF DAWN)
 
 Run from the repository root:
     python3 tools/build_discovery.py          # write all generated files
@@ -19,6 +21,8 @@ import hashlib
 import json
 import re
 import sys
+import tomllib
+import uuid
 from collections import Counter
 from pathlib import Path
 
@@ -34,6 +38,8 @@ PUBLISHER_DOMAIN = "atmaninfinity.github.io"
 ARD_CONTEXT = "https://agenticresourcediscovery.org/context/v1"
 RO_CRATE_CONTEXT = "https://w3id.org/ro/crate/1.1/context"
 RO_CRATE_SPEC = "https://w3id.org/ro/crate/1.1"
+CODEMETA_CONTEXT = "https://doi.org/10.5063/schema/codemeta-2.0"
+CYCLONEDX_SPEC = "1.5"
 PROV_NS = "http://www.w3.org/ns/prov#"
 OKF_VERSION = "0.3"
 GENERATOR_ACTOR = "perfect-cuboid/build_discovery.py"
@@ -51,6 +57,20 @@ SOFTWARE_STACK = [
     ("python", "Python", "3.13", "https://www.python.org/"),
     ("gcc", "GCC", "13.3.0", "https://gcc.gnu.org/"),
     ("lean4", "Lean 4", "4.37.0", "https://lean-lang.org/"),
+]
+
+# Verification and check-suite Python packages declared in CI (intentionally unpinned).
+CI_PYTHON_PACKAGES = [
+    ("cysignals", "Signal handling for Cython / cypari2"),
+    ("jsonschema", "JSON Schema Draft 2020-12 validator"),
+    ("pyyaml", "YAML parser for report front matter and CFF"),
+    ("frictionless", "Frictionless Data Package validator"),
+    ("ruff", "Python linter and style checker"),
+    ("pytest", "Unit and regression test runner"),
+    ("reuse", "REUSE 3.3 SPDX licensing compliance checker"),
+    ("roc-validator", "RO-Crate 1.1 SHACL profile validator"),
+    ("rdflib", "RDF and JSON-LD parser"),
+    ("pyshacl", "W3C SHACL graph validator for PROV-O"),
 ]
 
 GOVERNANCE_DOCS = [
@@ -120,7 +140,7 @@ CLI_TOOLS = [
         "tools/check_all.py",
         "verification",
         "python3 tools/check_all.py",
-        "Master CI verification suite checking layout, reports, ledger, novelty gate, generated pages/surfaces, data package, lint, commits, and pytest.",
+        "Master CI verification suite checking layout, reports, ledger, novelty gate, generated pages/surfaces, semantics, REUSE licensing, data package, lint, commits, and pytest.",
     ),
     (
         "check-reports",
@@ -128,6 +148,13 @@ CLI_TOOLS = [
         "verification",
         "python3 tools/check_reports.py",
         "Validates cycle/literature report front matter, baseline commits, bibliography keys, search-log coverage, and local Markdown links.",
+    ),
+    (
+        "check-semantics",
+        "tools/check_semantics.py",
+        "verification",
+        "python3 tools/check_semantics.py",
+        "Runs formal RO-Crate 1.1 (rocrate-validator), W3C PROV-O SHACL (rdflib + pyshacl), CodeMeta 2.0, and CycloneDX 1.5 SBOM validation.",
     ),
     (
         "build-results-page",
@@ -141,7 +168,7 @@ CLI_TOOLS = [
         "tools/build_discovery.py",
         "generator",
         "python3 tools/build_discovery.py [--check]",
-        "Generates and verifies site/provenance/prov.jsonld, site/okf/, site/ro-crate-metadata.json, site/integration-surface.json, and site/.well-known/ard.json.",
+        "Generates and verifies codemeta.json, site/sbom.cdx.json, site/provenance/prov.jsonld, site/okf/, site/ro-crate-metadata.json, site/integration-surface.json, and site/.well-known/ard.json.",
     ),
 ]
 
@@ -345,6 +372,8 @@ def _build_okf_bundle(
     ledger_sha: str,
     dp_sha: str,
     prov_sha: str,
+    codemeta_sha: str,
+    sbom_sha: str,
     schema_records: list[dict],
 ) -> dict[str, bytes]:
     """Generate the complete OKF v0.3 bundle under site/okf/ as {rel_path: bytes}."""
@@ -717,29 +746,33 @@ def _build_okf_bundle(
         ),
     )
 
-    # 8. W3C PROV, RO-Crate, and FAIR scholarly packaging
+    # 8. W3C PROV, RO-Crate, CodeMeta, SBOM, REUSE, and FAIR scholarly packaging
     _add_concept(
         "provenance-and-rocrate",
         {
             "type": "ScholarlyMetadata",
-            "title": "W3C PROV Provenance Graph, RO-Crate 1.1, and FAIR Profile",
+            "title": "W3C PROV, RO-Crate 1.1, CodeMeta 2.0, SBOM, REUSE 3.3, and FAIR Profile",
             "description": (
-                "Linked-data provenance graph (W3C PROV-JSONLD) and RO-Crate 1.1 descriptor "
-                "packaging all ledger claims, datasets, software versions, dual licenses, and MSC 2020 codes for FAIR reuse."
+                "Linked-data provenance graph (W3C PROV-JSONLD + SHACL), RO-Crate 1.1 descriptor, "
+                "CodeMeta 2.0 crosswalk, CycloneDX 1.5 SBOM, and REUSE 3.3 SPDX licensing for FAIR reuse."
             ),
             "resource": f"{SITE_URL}ro-crate-metadata.json",
             "status": "stable",
-            "tags": ["w3c-prov", "ro-crate", "fair", "provenance", "linked-data"],
+            "tags": ["w3c-prov", "shacl", "ro-crate", "codemeta", "sbom", "reuse", "fair", "linked-data"],
             "generated": {"by": GENERATOR_ACTOR, "at": updated},
             "verified": [
                 {
-                    "by": "process:tools/build_discovery.py",
+                    "by": "process:tools/check_semantics.py",
                     "at": updated,
-                    "x-pc-outcome": "validated W3C PROV-JSONLD and RO-Crate 1.1 graph integrity",
+                    "x-pc-outcome": "validated RO-Crate 1.1 (rocrate-validator), W3C PROV-O SHACL (pyshacl), CodeMeta 2.0, and CycloneDX 1.5 SBOM",
                 }
             ],
             "sources": [
                 _source_entry("prov-jsonld", "site/provenance/prov.jsonld", "W3C PROV-JSONLD provenance graph", sha_override=prov_sha),
+                _source_entry("prov-shapes", "schemas/prov-shapes.ttl", "W3C PROV-O SHACL validation shapes"),
+                _source_entry("codemeta-json", "codemeta.json", "CodeMeta 2.0 software metadata crosswalk", sha_override=codemeta_sha),
+                _source_entry("sbom-cdx", "site/sbom.cdx.json", "CycloneDX 1.5 software bill of materials", sha_override=sbom_sha),
+                _source_entry("reuse-toml", "REUSE.toml", "REUSE 3.3 SPDX license and copyright mapping"),
                 _source_entry("citation-cff", "CITATION.cff", "Citation File Format 1.2 descriptor"),
                 _source_entry("zenodo-json", ".zenodo.json", "Zenodo archival metadata"),
             ],
@@ -747,10 +780,13 @@ def _build_okf_bundle(
             "x-pc-msc2020": [code for code, _ in MSC2020_TERMS],
         },
         (
-            "# W3C PROV, RO-Crate 1.1, and FAIR Alignment\n\n"
+            "# W3C PROV, RO-Crate 1.1, CodeMeta 2.0, SBOM, and FAIR Alignment\n\n"
             f"- **W3C PROV-JSONLD graph:** [`site/provenance/prov.jsonld`](../../provenance/prov.jsonld) "
-            f"(SHA-256 `{prov_sha[:16]}...`)\n"
+            f"(SHA-256 `{prov_sha[:16]}...`, validated by [`schemas/prov-shapes.ttl`]({REPO_BLOB}schemas/prov-shapes.ttl))\n"
             f"- **RO-Crate 1.1 descriptor:** [`site/ro-crate-metadata.json`](../../ro-crate-metadata.json)\n"
+            f"- **CodeMeta 2.0 crosswalk:** [`codemeta.json`]({REPO_BLOB}codemeta.json) (SHA-256 `{codemeta_sha[:16]}...`)\n"
+            f"- **CycloneDX 1.5 SBOM:** [`site/sbom.cdx.json`](../../sbom.cdx.json) (SHA-256 `{sbom_sha[:16]}...`)\n"
+            f"- **REUSE 3.3 licensing:** [`REUSE.toml`]({REPO_BLOB}REUSE.toml)\n"
             f"- **MSC 2020 codes:** {', '.join(f'`{c}` ({desc})' for c, desc in MSC2020_TERMS)}\n\n"
             "See also [Results Ledger](results-ledger.md), [Agent Citizenship](agent-citizenship.md), "
             "and [Bundle Index](../index.md)."
@@ -810,7 +846,7 @@ def _build_okf_bundle(
         "description": (
             "OKF v0.3 knowledge bundle for the PerfectCuboid research repository: machine-checked "
             "results ledger, Frictionless datasets, attested mathematical computations, W3C PROV / RO-Crate "
-            "scholarly metadata, review contracts, and multi-agent stewardship rules."
+            "scholarly metadata, CodeMeta, CycloneDX SBOM, review contracts, and multi-agent stewardship rules."
         ),
         "license": "CC-BY-4.0",
         "generated": {"by": GENERATOR_ACTOR, "at": updated},
@@ -830,7 +866,8 @@ def _build_okf_bundle(
         "Machine-readable JSON index: [`bundle.json`](bundle.json). "
         "Integration Surface Registry: [`integration-surface.json`](../integration-surface.json). "
         "W3C PROV graph: [`prov.jsonld`](../provenance/prov.jsonld). "
-        "RO-Crate 1.1: [`ro-crate-metadata.json`](../ro-crate-metadata.json)."
+        "RO-Crate 1.1: [`ro-crate-metadata.json`](../ro-crate-metadata.json). "
+        "CycloneDX 1.5 SBOM: [`sbom.cdx.json`](../sbom.cdx.json)."
     )
     index_bytes = _dump_md_frontmatter(index_fm, index_body)
     files["site/okf/index.md"] = index_bytes
@@ -859,6 +896,14 @@ def _build_okf_bundle(
             "path": "site/provenance/prov.jsonld",
             "sha256": prov_sha,
         },
+        "codemeta": {
+            "path": "codemeta.json",
+            "sha256": codemeta_sha,
+        },
+        "sbom": {
+            "path": "site/sbom.cdx.json",
+            "sha256": sbom_sha,
+        },
         "trust_tier_mapping": {
             "PROVED-LEAN": "machine-confirmed (Lean 4 kernel, standard axioms only)",
             "COMPUTATIONAL": "machine-confirmed (reproducible script, data SHA-256, and pytest)",
@@ -870,6 +915,203 @@ def _build_okf_bundle(
     return files
 
 
+def _read_lean_metadata(root: Path) -> tuple[str, str]:
+    """Read Lean toolchain version and Mathlib commit rev from lean/ configuration files."""
+    tc_path = root / "lean/lean-toolchain"
+    lean_ver = tc_path.read_text(encoding="utf-8").strip().split(":")[-1].lstrip("v") if tc_path.is_file() else "4.37.0"
+    mathlib_rev = ""
+    lake_path = root / "lean/lakefile.toml"
+    if lake_path.is_file():
+        lake = tomllib.loads(lake_path.read_text(encoding="utf-8"))
+        for req in lake.get("require", []):
+            if req.get("name") == "mathlib":
+                mathlib_rev = str(req.get("rev", ""))
+    return lean_ver, mathlib_rev
+
+
+def _build_codemeta(root: Path, citation: dict, ledger: dict) -> bytes:
+    """Build CodeMeta 2.0 JSON-LD software metadata crosswalk derived from CITATION.cff."""
+    updated = str(ledger["updated"])
+    lean_ver, mathlib_rev = _read_lean_metadata(root)
+    keywords = list(citation.get("keywords", []))
+    for code, _ in MSC2020_TERMS:
+        tag = f"MSC:{code}"
+        if tag not in keywords:
+            keywords.append(tag)
+
+    sw_reqs: list[dict] = [
+        {
+            "@type": "SoftwareApplication",
+            "name": sw_name,
+            "softwareVersion": lean_ver if sw_slug == "lean4" else sw_ver,
+            "url": sw_url,
+        }
+        for sw_slug, sw_name, sw_ver, sw_url in SOFTWARE_STACK
+    ]
+    if mathlib_rev:
+        sw_reqs.append(
+            {
+                "@type": "SoftwareApplication",
+                "name": "Mathlib4",
+                "softwareVersion": mathlib_rev[:12],
+                "url": "https://github.com/leanprover-community/mathlib4",
+            }
+        )
+
+    authors = []
+    for a in citation.get("authors", []):
+        if isinstance(a, dict) and a.get("name"):
+            authors.append({"@type": "Organization", "name": str(a["name"]), "url": REPO_URL})
+
+    codemeta = {
+        "@context": CODEMETA_CONTEXT,
+        "@type": "SoftwareSourceCode",
+        "name": citation.get("title", "Does a Perfect Cuboid Exist?"),
+        "description": str(citation.get("abstract", "")).strip(),
+        "author": authors or [{"@type": "Organization", "name": "AtmanInfinity", "url": REPO_URL}],
+        "license": f"https://spdx.org/licenses/{citation.get('license', 'Apache-2.0')}",
+        "isAccessibleForFree": True,
+        "codeRepository": citation.get("repository-code", REPO_URL),
+        "url": citation.get("url", SITE_URL),
+        "issueTracker": f"{REPO_URL}/issues",
+        "contIntegration": f"{REPO_URL}/actions/workflows/checks.yml",
+        "readme": f"{REPO_BLOB}README.md",
+        "buildInstructions": f"{REPO_BLOB}docs/reproduce.md",
+        "releaseNotes": f"{REPO_BLOB}CHANGELOG.md",
+        "developmentStatus": "active",
+        "dateModified": updated,
+        "programmingLanguage": ["Python", "Lean 4", "C", "PARI/GP"],
+        "runtimePlatform": ["Python 3.13", "PARI/GP 2.19.1", f"Lean {lean_ver}"],
+        "keywords": keywords,
+        "softwareRequirements": sw_reqs,
+    }
+    return _dump_json(codemeta)
+
+
+def _build_sbom(root: Path, citation: dict, ledger: dict) -> bytes:
+    """Build deterministic CycloneDX 1.5 JSON SBOM covering runtime stack, Lean/Mathlib, vendored code, and CI tools."""
+    updated = str(ledger["updated"])
+    lean_ver, mathlib_rev = _read_lean_metadata(root)
+    serial = f"urn:uuid:{uuid.uuid5(uuid.NAMESPACE_URL, f'{SITE_URL}sbom.cdx.json/{updated}')}"
+    root_ref = "pkg:github/AtmanInfinity/PerfectCuboid"
+
+    components: list[dict] = []
+
+    # Core research runtime & theorem-proving stack (versions declared in docs/reproduce.md and lean/)
+    runtime_defs = [
+        ("pari-gp", "PARI/GP", "2.19.1", "GPL-2.0-or-later", "library", "pkg:generic/pari-gp@2.19.1", "https://pari.math.u-bordeaux.fr/"),
+        ("cypari2", "cypari2", "2.2.9", "GPL-2.0-or-later", "library", "pkg:pypi/cypari2@2.2.9", "https://github.com/sagemath/cypari2"),
+        ("python", "Python", "3.13", "PSF-2.0", "application", "pkg:generic/python@3.13", "https://www.python.org/"),
+        ("gcc", "GCC", "13.3.0", "GPL-3.0-or-later", "application", "pkg:generic/gcc@13.3.0", "https://gcc.gnu.org/"),
+        ("lean4", "Lean 4", lean_ver, "Apache-2.0", "application", f"pkg:github/leanprover/lean4@v{lean_ver}", "https://lean-lang.org/"),
+    ]
+    for slug, name, ver, lic, ctype, purl, url in runtime_defs:
+        components.append(
+            {
+                "bom-ref": f"runtime:{slug}",
+                "type": ctype,
+                "name": name,
+                "version": ver,
+                "purl": purl,
+                "licenses": [{"license": {"id": lic}}],
+                "externalReferences": [{"type": "website", "url": url}],
+            }
+        )
+
+    if mathlib_rev:
+        components.append(
+            {
+                "bom-ref": "lean:mathlib4",
+                "type": "library",
+                "name": "mathlib4",
+                "version": mathlib_rev,
+                "purl": f"pkg:github/leanprover-community/mathlib4@{mathlib_rev}",
+                "licenses": [{"license": {"id": "Apache-2.0"}}],
+                "externalReferences": [
+                    {"type": "vcs", "url": "https://github.com/leanprover-community/mathlib4"}
+                ],
+                "properties": [{"name": "pc:repositoryPath", "value": "lean/lakefile.toml"}],
+                "hashes": [{"alg": "SHA-256", "content": _sha256_file(root / "lean/lakefile.toml")}],
+            }
+        )
+
+    # Vendored third-party scripts (Denis Simon GP scripts, unmodified GPL-2.0-or-later)
+    simon_dir = root / "src/vendor/simon"
+    if simon_dir.is_dir():
+        for gp in sorted(simon_dir.glob("*.gp")):
+            rel = gp.relative_to(root).as_posix()
+            components.append(
+                {
+                    "bom-ref": f"vendor:simon/{gp.name}",
+                    "type": "file",
+                    "name": f"simon-{gp.name}",
+                    "version": "passagemath-pari-10.8.17",
+                    "author": "Denis Simon",
+                    "description": f"Vendored unmodified PARI/GP script ({rel}) from Denis Simon.",
+                    "licenses": [{"license": {"id": "GPL-2.0-or-later"}}],
+                    "hashes": [{"alg": "SHA-256", "content": _sha256_file(gp)}],
+                    "properties": [{"name": "pc:repositoryPath", "value": rel}],
+                }
+            )
+
+    # Verification and CI Python packages (intentionally unpinned, matching workflow declarations)
+    for pkg, desc in CI_PYTHON_PACKAGES:
+        components.append(
+            {
+                "bom-ref": f"ci:pypi/{pkg}",
+                "type": "library",
+                "name": pkg,
+                "purl": f"pkg:pypi/{pkg}",
+                "scope": "optional",
+                "description": desc,
+            }
+        )
+
+    sbom = {
+        "bomFormat": "CycloneDX",
+        "specVersion": CYCLONEDX_SPEC,
+        "serialNumber": serial,
+        "version": 1,
+        "metadata": {
+            "tools": {
+                "components": [
+                    {
+                        "type": "application",
+                        "group": "AtmanInfinity",
+                        "name": "build_discovery.py",
+                    }
+                ]
+            },
+            "component": {
+                "bom-ref": root_ref,
+                "type": "application",
+                "name": "PerfectCuboid",
+                "description": str(citation.get("abstract", "")).strip(),
+                "licenses": [
+                    {"license": {"id": "Apache-2.0"}},
+                    {"license": {"id": "CC-BY-4.0"}},
+                ],
+                "externalReferences": [
+                    {"type": "vcs", "url": REPO_URL},
+                    {"type": "website", "url": SITE_URL},
+                    {"type": "documentation", "url": f"{REPO_BLOB}docs/reproduce.md"},
+                ],
+            },
+            "properties": [
+                {"name": "pc:ledgerUpdated", "value": updated},
+            ],
+        },
+        "components": components,
+        "dependencies": [
+            {
+                "ref": root_ref,
+                "dependsOn": [c["bom-ref"] for c in components],
+            }
+        ],
+    }
+    return _dump_json(sbom)
+
+
 def _build_ro_crate(
     root: Path,
     ledger: dict,
@@ -879,6 +1121,8 @@ def _build_ro_crate(
     dp_sha: str,
     prov_sha: str,
     okf_bundle_sha: str,
+    codemeta_sha: str,
+    sbom_sha: str,
 ) -> bytes:
     """Build RO-Crate 1.1 JSON-LD descriptor with Schema.org, MSC 2020 terms, and Provenance Run CreateActions."""
     updated = str(ledger["updated"])
@@ -894,11 +1138,11 @@ def _build_ro_crate(
         has_parts.append({"@id": node["@id"]})
         graph.append(node)
 
-    # Core ledger, datapackage, provenance, OKF bundle, and Lean build manifest
+    # Core ledger, datapackage, provenance, OKF bundle, CodeMeta, SBOM, and REUSE manifest
     _add_part(
         {
             "@id": "results/ledger.json",
-            "@type": ["File", "Dataset"],
+            "@type": "File",
             "name": "PerfectCuboid Results Ledger",
             "description": f"Authoritative ledger of {len(results)} verified results ({results[0]['id']}–{results[-1]['id']}).",
             "encodingFormat": "application/json",
@@ -910,9 +1154,9 @@ def _build_ro_crate(
     _add_part(
         {
             "@id": "data/datapackage.json",
-            "@type": ["File", "Dataset"],
+            "@type": "File",
             "name": "Frictionless Data Package Descriptor",
-            "description": f"Column schemas for {len(datapackage['resources'])} tabular datasets.",
+            "description": f"Column schemas, keys, and constraints for {len(datapackage['resources'])} tabular datasets.",
             "encodingFormat": "application/json",
             "conformsTo": {"@id": "https://datapackage.org/"},
             "url": f"{REPO_RAW}data/datapackage.json",
@@ -945,6 +1189,44 @@ def _build_ro_crate(
             "sha256": okf_bundle_sha,
         }
     )
+    _add_part(
+        {
+            "@id": "codemeta.json",
+            "@type": "File",
+            "name": "CodeMeta 2.0 Software Metadata Crosswalk",
+            "description": "CodeMeta 2.0 JSON-LD software metadata crosswalk generated from CITATION.cff.",
+            "encodingFormat": "application/ld+json",
+            "conformsTo": {"@id": CODEMETA_CONTEXT},
+            "url": f"{REPO_RAW}codemeta.json",
+            "license": {"@id": apache_id},
+            "sha256": codemeta_sha,
+        }
+    )
+    _add_part(
+        {
+            "@id": "site/sbom.cdx.json",
+            "@type": "File",
+            "name": "CycloneDX 1.5 Software Bill of Materials",
+            "description": "CycloneDX 1.5 SBOM covering runtime toolchain, Lean/Mathlib, vendored GP scripts, and verification packages.",
+            "encodingFormat": "application/vnd.cyclonedx+json",
+            "url": f"{SITE_URL}sbom.cdx.json",
+            "license": {"@id": ccby_id},
+            "sha256": sbom_sha,
+        }
+    )
+    if (root / "REUSE.toml").is_file():
+        _add_part(
+            {
+                "@id": "REUSE.toml",
+                "@type": "File",
+                "name": "REUSE 3.3 SPDX License Mapping",
+                "description": "Machine-readable SPDX copyright and dual-license declaration for all repository files.",
+                "encodingFormat": "application/toml",
+                "url": f"{REPO_RAW}REUSE.toml",
+                "license": {"@id": apache_id},
+                "sha256": _sha256_file(root / "REUSE.toml"),
+            }
+        )
 
     # All Frictionless tabular datasets
     for res in datapackage["resources"]:
@@ -952,7 +1234,7 @@ def _build_ro_crate(
         _add_part(
             {
                 "@id": rel,
-                "@type": ["File", "Dataset"],
+                "@type": "File",
                 "name": res["name"],
                 "description": res.get("description", res["name"]),
                 "encodingFormat": res.get("mediatype", "text/csv"),
@@ -978,21 +1260,35 @@ def _build_ro_crate(
             }
         )
 
-    # Lean project manifest
-    lean_manifest = "lean/lakefile.lean"
-    if (root / lean_manifest).is_file():
-        _add_part(
-            {
-                "@id": lean_manifest,
-                "@type": ["File", "SoftwareSourceCode"],
-                "name": "Lean 4 proof library build file",
-                "description": "Lake build specification for all Lean 4 machine-checked proofs in lean/.",
-                "programmingLanguage": "Lean 4",
-                "url": f"{REPO_RAW}{lean_manifest}",
-                "license": {"@id": apache_id},
-                "sha256": _sha256_file(root / lean_manifest),
-            }
-        )
+    # Lean project manifest and toolchain
+    for lean_file, lname, ldesc, lfmt in (
+        (
+            "lean/lakefile.toml",
+            "Lean 4 proof library build file",
+            "Lake build specification and Mathlib revision for all Lean 4 machine-checked proofs in lean/.",
+            "application/toml",
+        ),
+        (
+            "lean/lean-toolchain",
+            "Lean 4 toolchain specification",
+            "Lean 4 compiler version used to verify all proofs in lean/.",
+            "text/plain",
+        ),
+    ):
+        if (root / lean_file).is_file():
+            _add_part(
+                {
+                    "@id": lean_file,
+                    "@type": ["File", "SoftwareSourceCode"],
+                    "name": lname,
+                    "description": ldesc,
+                    "programmingLanguage": "Lean 4",
+                    "encodingFormat": lfmt,
+                    "url": f"{REPO_RAW}{lean_file}",
+                    "license": {"@id": apache_id},
+                    "sha256": _sha256_file(root / lean_file),
+                }
+            )
 
     # Contextual entities: Organization, Licenses, MSC 2020 DefinedTerms, SoftwareApplication stack
     msc_refs = [{"@id": f"https://zbmath.org/classification/?q=cc:{code}"} for code, _ in MSC2020_TERMS]
@@ -1049,7 +1345,7 @@ def _build_ro_crate(
                 {"@id": "#software-pari-gp"},
                 {"@id": "#software-cypari2"},
             ],
-            "result": [{"@id": "data/census/covering_m101_150.csv"}],
+            "result": {"@id": "data/census/covering_m101_150.csv"},
             "actionStatus": "http://schema.org/CompletedActionStatus",
         },
         {
@@ -1062,8 +1358,8 @@ def _build_ro_crate(
                 {"@id": "#software-pari-gp"},
                 {"@id": "#software-gcc"},
             ],
-            "object": [{"@id": "data/lvalues/jobs/covering_lcert_m101_150_jobs.csv"}],
-            "result": [{"@id": "data/lvalues/covering_lcert_m101_150.csv"}],
+            "object": {"@id": "data/lvalues/jobs/covering_lcert_m101_150_jobs.csv"},
+            "result": {"@id": "data/lvalues/covering_lcert_m101_150.csv"},
             "actionStatus": "http://schema.org/CompletedActionStatus",
         },
         {
@@ -1072,6 +1368,7 @@ def _build_ro_crate(
             "name": "Full repository CI verification suite",
             "instrument": [
                 {"@id": "tools/check_all.py"},
+                {"@id": "tools/check_semantics.py"},
                 {"@id": "#software-python"},
                 {"@id": "#software-pari-gp"},
                 {"@id": "#software-lean4"},
@@ -1083,6 +1380,8 @@ def _build_ro_crate(
             "result": [
                 {"@id": "site/provenance/prov.jsonld"},
                 {"@id": "site/okf/bundle.json"},
+                {"@id": "codemeta.json"},
+                {"@id": "site/sbom.cdx.json"},
             ],
             "actionStatus": "http://schema.org/CompletedActionStatus",
         },
@@ -1096,7 +1395,9 @@ def _build_ro_crate(
         "url": SITE_URL,
         "codeRepository": REPO_URL,
         "datePublished": updated,
+        "author": {"@id": org_id},
         "creator": {"@id": org_id},
+        "publisher": {"@id": org_id},
         "license": [{"@id": apache_id}, {"@id": ccby_id}],
         "keywords": citation.get("keywords", []),
         "about": msc_refs,
@@ -1144,24 +1445,45 @@ def _build_all(root: Path) -> dict[str, bytes]:
             }
         )
 
-    # Step 1: Build W3C PROV-JSONLD provenance graph
+    # Step 1: Build CodeMeta 2.0 crosswalk and CycloneDX 1.5 SBOM
+    codemeta_bytes = _build_codemeta(root, citation, ledger)
+    codemeta_sha = _sha256_bytes(codemeta_bytes)
+    sbom_bytes = _build_sbom(root, citation, ledger)
+    sbom_sha = _sha256_bytes(sbom_bytes)
+    generated: dict[str, bytes] = {
+        "codemeta.json": codemeta_bytes,
+        "site/sbom.cdx.json": sbom_bytes,
+    }
+
+    # Step 2: Build W3C PROV-JSONLD provenance graph
     prov_bytes = _build_prov_graph(root, ledger)
     prov_sha = _sha256_bytes(prov_bytes)
-    generated: dict[str, bytes] = {"site/provenance/prov.jsonld": prov_bytes}
+    generated["site/provenance/prov.jsonld"] = prov_bytes
 
-    # Step 2: Build OKF v0.3 bundle
-    okf_files = _build_okf_bundle(root, ledger, datapackage, ledger_sha, dp_sha, prov_sha, schema_records)
+    # Step 3: Build OKF v0.3 bundle
+    okf_files = _build_okf_bundle(
+        root, ledger, datapackage, ledger_sha, dp_sha, prov_sha, codemeta_sha, sbom_sha, schema_records
+    )
     generated.update(okf_files)
     okf_bundle_sha = _sha256_bytes(generated["site/okf/bundle.json"])
 
-    # Step 3: Build RO-Crate 1.1 JSON-LD descriptor
+    # Step 4: Build RO-Crate 1.1 JSON-LD descriptor
     ro_crate_bytes = _build_ro_crate(
-        root, ledger, datapackage, citation, ledger_sha, dp_sha, prov_sha, okf_bundle_sha
+        root,
+        ledger,
+        datapackage,
+        citation,
+        ledger_sha,
+        dp_sha,
+        prov_sha,
+        okf_bundle_sha,
+        codemeta_sha,
+        sbom_sha,
     )
     ro_crate_sha = _sha256_bytes(ro_crate_bytes)
     generated["site/ro-crate-metadata.json"] = ro_crate_bytes
 
-    # Step 4: Build Integration Surface Registry (site/integration-surface.json)
+    # Step 5: Build Integration Surface Registry (site/integration-surface.json)
     results = ledger["results"]
     by_status = dict(sorted(Counter(r["status"] for r in results).items()))
     by_novelty = dict(sorted(Counter(r.get("novelty", "unspecified") for r in results).items()))
@@ -1215,6 +1537,16 @@ def _build_all(root: Path) -> dict[str, bytes]:
                 "url": f"{SITE_URL}ro-crate-metadata.json",
                 "sha256": ro_crate_sha,
             },
+            "codemeta": {
+                "path": "codemeta.json",
+                "url": f"{REPO_RAW}codemeta.json",
+                "sha256": codemeta_sha,
+            },
+            "sbom": {
+                "path": "site/sbom.cdx.json",
+                "url": f"{SITE_URL}sbom.cdx.json",
+                "sha256": sbom_sha,
+            },
             "transport_note": (
                 "Static GitHub Pages serves .well-known/ard.json as application/json; "
                 "IETF draft-bu-dawn-ard-discovery-00 proposes application/ard+json."
@@ -1227,9 +1559,13 @@ def _build_all(root: Path) -> dict[str, bytes]:
                 "JSON Schema 2020-12",
                 "Frictionless Data Package",
                 "CFF 1.2",
+                "CodeMeta 2.0",
+                "REUSE 3.3",
+                "CycloneDX 1.5",
                 "OKF v0.3",
                 "ARD v0.91/v1.0",
                 "W3C PROV-JSONLD",
+                "W3C SHACL",
                 "RO-Crate 1.1",
             ],
         },
@@ -1424,6 +1760,38 @@ def _build_all(root: Path) -> dict[str, bytes]:
                 "RO-Crate-1.1",
             ),
             _ard_entry(
+                "codemeta",
+                "metadata",
+                "PerfectCuboid CodeMeta 2.0 Software Metadata Crosswalk",
+                "application/ld+json",
+                f"{REPO_RAW}codemeta.json",
+                "CodeMeta 2.0 JSON-LD software metadata crosswalk derived from CITATION.cff, Lean toolchain, and MSC 2020 tags.",
+                [
+                    "load CodeMeta software metadata and requirements for PerfectCuboid",
+                    "check programming languages and software license of PerfectCuboid",
+                ],
+                codemeta_sha,
+                "codemeta.json",
+                "Apache-2.0",
+                "CodeMeta-2.0",
+            ),
+            _ard_entry(
+                "sbom",
+                "sbom",
+                "PerfectCuboid CycloneDX 1.5 Software Bill of Materials",
+                "application/vnd.cyclonedx+json",
+                f"{SITE_URL}sbom.cdx.json",
+                "CycloneDX 1.5 JSON SBOM cataloging runtime stack (Python, PARI/GP, cypari2, GCC, Lean 4, Mathlib4), vendored Denis Simon GP scripts with SHA-256 digests, and CI verification packages.",
+                [
+                    "inspect PerfectCuboid software dependencies and third-party licenses",
+                    "verify CycloneDX SBOM hashes for vendored Denis Simon scripts",
+                ],
+                sbom_sha,
+                "site/sbom.cdx.json",
+                "CC-BY-4.0",
+                "CycloneDX-1.5",
+            ),
+            _ard_entry(
                 "results-ledger",
                 "dataset",
                 "PerfectCuboid Results Ledger",
@@ -1555,10 +1923,37 @@ def _validate_ro_crate(crate_bytes: bytes, problems: list[str]) -> None:
                 problems.append(f"site/ro-crate-metadata.json: dangling hasPart reference {pid}")
 
 
+def _validate_codemeta(cm_bytes: bytes, problems: list[str]) -> None:
+    cm = json.loads(cm_bytes.decode("utf-8"))
+    if cm.get("@context") != CODEMETA_CONTEXT:
+        problems.append("codemeta.json: @context must be CodeMeta 2.0")
+    if cm.get("@type") != "SoftwareSourceCode":
+        problems.append("codemeta.json: @type must be SoftwareSourceCode")
+    for req in ("name", "description", "author", "license", "codeRepository", "programmingLanguage"):
+        if not cm.get(req):
+            problems.append(f"codemeta.json: missing required field '{req}'")
+
+
+def _validate_sbom(sbom_bytes: bytes, problems: list[str]) -> None:
+    sbom = json.loads(sbom_bytes.decode("utf-8"))
+    if sbom.get("bomFormat") != "CycloneDX" or sbom.get("specVersion") != CYCLONEDX_SPEC:
+        problems.append("site/sbom.cdx.json: must declare CycloneDX 1.5")
+    comps = sbom.get("components", [])
+    comp_refs = {c.get("bom-ref") for c in comps if c.get("bom-ref")}
+    if not comp_refs:
+        problems.append("site/sbom.cdx.json: components list is empty")
+    for dep in sbom.get("dependencies", []):
+        for ref in dep.get("dependsOn", []):
+            if ref not in comp_refs:
+                problems.append(f"site/sbom.cdx.json: dangling dependency ref {ref}")
+
+
 def validate_generated(root: Path, files: dict[str, bytes]) -> list[str]:
-    """Validate generated W3C PROV, RO-Crate, ARD manifest, Integration Surface Registry, and OKF v0.3 bundle."""
+    """Validate generated CodeMeta, SBOM, W3C PROV, RO-Crate, ARD manifest, Integration Surface Registry, and OKF v0.3 bundle."""
     problems: list[str] = []
 
+    _validate_codemeta(files["codemeta.json"], problems)
+    _validate_sbom(files["site/sbom.cdx.json"], problems)
     _validate_prov(root, files["site/provenance/prov.jsonld"], problems)
     _validate_ro_crate(files["site/ro-crate-metadata.json"], problems)
 
@@ -1656,10 +2051,10 @@ def main(argv: list[str]) -> int:
         if problems:
             print(f"discovery surfaces check: {len(problems)} problem(s)")
             return 1
-        print("discovery surfaces (ARD, registry, OKF v0.3, W3C PROV, RO-Crate): OK")
+        print("discovery surfaces (ARD, registry, OKF v0.3, W3C PROV, RO-Crate, CodeMeta, SBOM): OK")
         return 0
     files = write_all(ROOT)
-    print(f"wrote {len(files)} discovery/interoperability files under site/")
+    print(f"wrote {len(files)} discovery/interoperability files")
     return 0
 
 

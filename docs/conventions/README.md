@@ -16,6 +16,6 @@ rules on every change (see `.github/workflows/checks.yml`).
 | Cycle and literature reports | [reports.md](reports.md) | [JSON Schema 2020-12](https://json-schema.org/) front matter, bibliography & licensing |
 | Website style | [site.md](site.md) | colours, type and figure rules for `site/` |
 | External reviews | [reviews.md](reviews.md) | [JSON Schema 2020-12](https://json-schema.org/) request and response |
-| Agent citizenship and interoperability | [agent-citizenship.md](agent-citizenship.md) | Multi-agent stewardship, [OKF v0.3](https://github.com/open-knowledge-format/open-knowledge-format), ARD, [W3C PROV](https://www.w3.org/TR/prov-overview/), [RO-Crate 1.1](https://www.researchobject.org/ro-crate/), and FAIR |
-| Releases and citation | [releases.md](releases.md) | [Semantic Versioning 2.0.0](https://semver.org/), [CFF 1.2](https://citation-file-format.github.io/) |
+| Agent citizenship and interoperability | [agent-citizenship.md](agent-citizenship.md) | Multi-agent stewardship, [OKF v0.3](https://github.com/open-knowledge-format/open-knowledge-format), ARD, [W3C PROV](https://www.w3.org/TR/prov-overview/) + [SHACL](https://www.w3.org/TR/shacl/), [RO-Crate 1.1](https://www.researchobject.org/ro-crate/), [CodeMeta 2.0](https://codemeta.github.io/), [CycloneDX 1.5](https://cyclonedx.org/), and FAIR |
+| Releases, citation, and licensing | [releases.md](releases.md) | [Semantic Versioning 2.0.0](https://semver.org/), [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), [CFF 1.2](https://citation-file-format.github.io/), [REUSE 3.3](https://reuse.software/spec/) |
 | Text formatting | `.editorconfig` | [EditorConfig](https://editorconfig.org/) |

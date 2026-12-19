@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Project Conventions & Governance
+    url: https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/conventions/README.md
+    about: Read repository layout, commit, report, data, and multi-agent stewardship rules.
+  - name: Project Website & Results Ledger
+    url: https://atmaninfinity.github.io/PerfectCuboid/
+    about: Browse published results, glossary, and interoperability manifests.

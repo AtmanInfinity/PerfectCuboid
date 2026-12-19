@@ -1,12 +1,12 @@
 {
   "okf_version": "0.3",
   "title": "PerfectCuboid Knowledge Bundle",
-  "description": "OKF v0.3 knowledge bundle for the PerfectCuboid research repository: machine-checked results ledger, Frictionless datasets, attested mathematical computations, W3C PROV / RO-Crate scholarly metadata, review contracts, and multi-agent stewardship rules.",
+  "description": "OKF v0.3 knowledge bundle for the PerfectCuboid research repository: machine-checked results ledger, Frictionless datasets, attested mathematical computations, W3C PROV / RO-Crate scholarly metadata, CodeMeta, CycloneDX SBOM, review contracts, and multi-agent stewardship rules.",
   "license": "CC-BY-4.0",
   "updated": "2026-12-19",
   "repository": "https://github.com/AtmanInfinity/PerfectCuboid",
   "index_path": "site/okf/index.md",
-  "index_sha256": "e50fc8c9e31060e836e569fa7374001eceb9f45b77c067ac5ae848d660c1e08b",
+  "index_sha256": "9a44757c220242104fcada4771099c39e12555d8ba65bcf287b22bdccfca7f65",
   "ledger": {
     "path": "results/ledger.json",
     "sha256": "5429f7a08545f56587870e9c6013b54a1261e0f25e246acd9482aec802a6aee2",
@@ -15,12 +15,20 @@
   },
   "datapackage": {
     "path": "data/datapackage.json",
-    "sha256": "d099737ec5ee479845685d7e554a9252854ea27dbd2952c257c8d8fda10d5c1e",
+    "sha256": "dccd30f079753abfa94ef8a82530ec5de574db40b1cba13c364ee4656d434c49",
     "resource_count": 23
   },
   "prov_graph": {
     "path": "site/provenance/prov.jsonld",
     "sha256": "e23d49075a9b96fda7055c9f8d9d49a2cdc0b5b29bebcbad23d4739dd7907db9"
+  },
+  "codemeta": {
+    "path": "codemeta.json",
+    "sha256": "2ecccd53782fe64ebd1dbf20dab5806a59468c8940f1cbd0319fd4931e7fa3dc"
+  },
+  "sbom": {
+    "path": "site/sbom.cdx.json",
+    "sha256": "1b0e296fa006625a745c9d90b2eb4b80ca57469011ec579a3c44778f2da97664"
   },
   "trust_tier_mapping": {
     "PROVED-LEAN": "machine-confirmed (Lean 4 kernel, standard axioms only)",
@@ -46,7 +54,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "COMPUTATIONAL",
-      "sha256": "dab7d16a9d12a046d67e58f3ee6f44cf401002879bcc2ed0552f5bd5aaca4f9f"
+      "sha256": "c1d43ec20faa83be670a57face412db7c3682ded50b138152fe5761ee2fa76c0"
     },
     {
       "id": "concepts/fiber-status",
@@ -86,7 +94,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "PROVED-LEAN",
-      "sha256": "561a3fa9afdb490f2a42a1de8557bac83f488b3ebbf09372840f80d6205feb4b"
+      "sha256": "edd8eb3d07df55f935f1912990c73f8f6cff912ea39a226ba1d500338111b8b3"
     },
     {
       "id": "concepts/review-protocol",
@@ -102,11 +110,11 @@
       "id": "concepts/provenance-and-rocrate",
       "path": "concepts/provenance-and-rocrate.md",
       "type": "ScholarlyMetadata",
-      "title": "W3C PROV Provenance Graph, RO-Crate 1.1, and FAIR Profile",
+      "title": "W3C PROV, RO-Crate 1.1, CodeMeta 2.0, SBOM, REUSE 3.3, and FAIR Profile",
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "GOVERNANCE",
-      "sha256": "92994d458f6f8151608831b504846c236b958d941a64014805ba7d461bbaf080"
+      "sha256": "07970a08b7288bbd2fd4320ec2d6a81533b18b778c017d83abd9745d8e595543"
     },
     {
       "id": "concepts/agent-citizenship",
@@ -116,7 +124,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "GOVERNANCE",
-      "sha256": "9b95946d9f82d07e903629785c5fbf025936bd83c1f763271b40d0491b2060c7"
+      "sha256": "2bb119f98fd72e492c34d7fb297857fae1d18469ac5aee06fdf2e97d0ec77189"
     }
   ]
 }

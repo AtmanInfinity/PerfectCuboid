@@ -11,15 +11,53 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ROOT_FILES = {"README.md", "LICENSE", "CITATION.cff", ".zenodo.json", ".gitignore", ".editorconfig"}
-ROOT_DIRS = {".github", "data", "docs", "lean", "reports", "results", "schemas", "site", "src", "tests", "tools"}
+ROOT_FILES = {
+    "README.md",
+    "LICENSE",
+    "CITATION.cff",
+    ".zenodo.json",
+    ".gitignore",
+    ".editorconfig",
+    "codemeta.json",
+    "REUSE.toml",
+    "CHANGELOG.md",
+}
+ROOT_DIRS = {
+    ".github",
+    "LICENSES",
+    "data",
+    "docs",
+    "lean",
+    "reports",
+    "results",
+    "schemas",
+    "site",
+    "src",
+    "tests",
+    "tools",
+}
 NAME_OK = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
 # Names required by tools or kept exactly as an outside contributor supplied them.
-NAME_EXEMPT = {"README.md", "LICENSE", "CITATION.cff", "CONTRIBUTING.md", "__init__.py"}
+NAME_EXEMPT = {
+    "README.md",
+    "LICENSE",
+    "LICENSES",
+    "CITATION.cff",
+    "REUSE.toml",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "CODE_OF_CONDUCT.md",
+    "PULL_REQUEST_TEMPLATE.md",
+    "ISSUE_TEMPLATE",
+    "__init__.py",
+}
 
 
 def name_ok(parts: list[str], part: str) -> bool:
     if part in NAME_EXEMPT or part.startswith("."):
+        return True
+    if parts[0] == "LICENSES" and len(parts) == 2 and part.endswith(".txt"):  # REUSE 3.3 SPDX filenames
         return True
     if (parts[:2] == ["reports", "reviews"] and len(parts) > 3) or \
             (parts[:2] == ["src", "vendor"] and len(parts) > 3):  # outside work, kept as supplied

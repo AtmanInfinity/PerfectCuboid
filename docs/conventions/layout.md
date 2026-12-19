@@ -9,6 +9,9 @@ The root holds only files that tools require to be there, and the top-level fold
 | `README.md` | Shown on the repository's front page |
 | `LICENSE` | Detected by GitHub as the code license |
 | `CITATION.cff` | Detected by GitHub for "Cite this repository" |
+| `codemeta.json` | CodeMeta 2.0 software metadata crosswalk (generated from `CITATION.cff`) |
+| `REUSE.toml` | REUSE 3.3 SPDX license and copyright mapping (`reuse lint`) |
+| `CHANGELOG.md` | Keep a Changelog release history |
 | `.zenodo.json` | Read by Zenodo when a release is archived |
 | `.gitignore`, `.editorconfig` | Read by Git and by editors |
 
@@ -18,14 +21,15 @@ The root holds only files that tools require to be there, and the top-level fold
 
 | Folder | Holds | Does not hold |
 | --- | --- | --- |
-| `.github/` | contribution guide, workflows | project documentation |
+| `.github/` | contribution guide, `SECURITY.md`, `CODE_OF_CONDUCT.md`, issue/PR templates, workflows | project documentation |
+| `LICENSES/` | SPDX full license texts required by REUSE 3.3 (`Apache-2.0.txt`, `CC-BY-4.0.txt`, `GPL-2.0-or-later.txt`) | project files |
 | `data/` | data files and `datapackage.json` | scripts, results summaries |
 | `docs/` | project description; `conventions/`; `math/` (short mathematical notes behind results) | website pages |
 | `lean/` | the Lean 4 project | other code |
 | `reports/` | `cycles/` (one report per cycle); `reviews/` (reviews of this project by others, kept unchanged, each with a `response.md`); `literature/` (literature reviews and novelty searches, with every source cited) | drafts |
 | `results/` | `ledger.json` | data files |
-| `schemas/` | JSON schemas | data |
-| `site/` | website pages, posts, and generated interoperability surfaces (`.well-known/ard.json`, `integration-surface.json`, `okf/`, `provenance/prov.jsonld`, `ro-crate-metadata.json`) | project documentation |
+| `schemas/` | JSON schemas and SHACL shapes (`prov-shapes.ttl`) | data |
+| `site/` | website pages, posts, and generated interoperability surfaces (`.well-known/ard.json`, `integration-surface.json`, `okf/`, `provenance/prov.jsonld`, `ro-crate-metadata.json`, `sbom.cdx.json`) | project documentation |
 | `src/` | research code that produces data | repository tooling |
 | `tools/` | checks and generators for the repository itself | research code |
 
@@ -45,7 +49,9 @@ table and to `tools/check_layout.py` in the same change.
 - No spaces or special characters.
 - Ranges in names: `m2_100` means 2 ≤ m ≤ 100.
 - Dates as `YYYY-MM-DD` at the start of a name (`2026-12-16-chatgpt-novelty-audit`).
-- Exceptions: names that a tool requires (`README.md`, `LICENSE`, `CITATION.cff`, Python's `__init__.py`), Lean
+- Exceptions: names that a tool requires (`README.md`, `LICENSE`, `LICENSES/<SPDX-ID>.txt`,
+  `CITATION.cff`, `REUSE.toml`, `CHANGELOG.md`, `.github/` community health files and
+  `ISSUE_TEMPLATE/`, Python's `__init__.py`), Lean
   module names, which follow Lean's `UpperCamelCase` convention, and files inside a review in
   `reports/reviews/<review>/` and vendored third-party code in `src/vendor/<name>/`, which keep the
   names their authors gave them.

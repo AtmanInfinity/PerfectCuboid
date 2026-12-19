@@ -1,0 +1,60 @@
+version = 1
+
+# Code, Lean proofs, JSON schemas, tests, tooling, and CI/repo configuration: Apache-2.0
+[[annotations]]
+path = [
+  "src/**",
+  "lean/**",
+  "schemas/**",
+  "tests/**",
+  "tools/**",
+  ".github/workflows/**",
+  ".github/commitlint.config.mjs",
+  ".github/ISSUE_TEMPLATE/config.yml",
+  ".editorconfig",
+  ".gitignore",
+  ".zenodo.json",
+  "CITATION.cff",
+  "LICENSE",
+  "REUSE.toml",
+  "codemeta.json",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 AtmanInfinity"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Vendored Denis Simon GP scripts: unmodified GPL-2.0-or-later
+[[annotations]]
+path = "src/vendor/simon/*.gp"
+precedence = "override"
+SPDX-FileCopyrightText = "2011, 2014 Denis Simon"
+SPDX-License-Identifier = "GPL-2.0-or-later"
+
+[[annotations]]
+path = "src/vendor/simon/COPYING"
+precedence = "override"
+SPDX-FileCopyrightText = "1989, 1991 Free Software Foundation, Inc."
+SPDX-License-Identifier = "GPL-2.0-or-later"
+
+[[annotations]]
+path = "src/vendor/simon/README.md"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 AtmanInfinity"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Text, documentation, reports, results ledger, data tables, website, and discovery artifacts: CC-BY-4.0
+[[annotations]]
+path = [
+  "README.md",
+  "CHANGELOG.md",
+  ".github/**/*.md",
+  "data/**",
+  "docs/**",
+  "reports/**",
+  "results/**",
+  "site/**",
+  "site/.well-known/**",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 AtmanInfinity"
+SPDX-License-Identifier = "CC-BY-4.0"

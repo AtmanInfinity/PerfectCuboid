@@ -15,7 +15,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "021b79de9b067d4029843fe5aa3df69b2ce8e601272c11efa6658ab690890b47",
+        "sha256": "13b63d96ff8c99e614e8e6c0f3d418a641dc142dd339b2492cab119216e5e509",
         "repositoryPath": "site/integration-surface.json",
         "license": "CC-BY-4.0",
         "spec": "PerfectCuboid-Integration-Surface-1.0.0",
@@ -37,7 +37,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "6468d962b9a7d34473d58397ebc36fa5349faf55fb08ef863e9cc036e570fd30",
+        "sha256": "a6c03b41882f09d7699e2cbafad281901715875c4cc1954ddedd25c4f50952ea",
         "repositoryPath": "site/okf/bundle.json",
         "license": "CC-BY-4.0",
         "spec": "OKF-0.3",
@@ -59,7 +59,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "e50fc8c9e31060e836e569fa7374001eceb9f45b77c067ac5ae848d660c1e08b",
+        "sha256": "9a44757c220242104fcada4771099c39e12555d8ba65bcf287b22bdccfca7f65",
         "repositoryPath": "site/okf/index.md",
         "license": "CC-BY-4.0",
         "spec": "OKF-0.3",
@@ -103,10 +103,54 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "8fabb398decd4c31b0d42221f712e508d3c9bc85a903257fce1a4a02f4194d68",
+        "sha256": "afe06970ca57c8a7c57258018691f279690e03f8798c45728b864deb2f9466a8",
         "repositoryPath": "site/ro-crate-metadata.json",
         "license": "CC-BY-4.0",
         "spec": "RO-Crate-1.1",
+        "updated": "2026-12-19"
+      }
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:atmaninfinity.github.io:perfectcuboid/codemeta:metadata",
+      "displayName": "PerfectCuboid CodeMeta 2.0 Software Metadata Crosswalk",
+      "type": "application/ld+json",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/codemeta.json",
+      "description": "CodeMeta 2.0 JSON-LD software metadata crosswalk derived from CITATION.cff, Lean toolchain, and MSC 2020 tags.",
+      "representativeQueries": [
+        "load CodeMeta software metadata and requirements for PerfectCuboid",
+        "check programming languages and software license of PerfectCuboid"
+      ],
+      "trustManifest": {
+        "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
+      },
+      "metadata": {
+        "sha256": "2ecccd53782fe64ebd1dbf20dab5806a59468c8940f1cbd0319fd4931e7fa3dc",
+        "repositoryPath": "codemeta.json",
+        "license": "Apache-2.0",
+        "spec": "CodeMeta-2.0",
+        "updated": "2026-12-19"
+      }
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:atmaninfinity.github.io:perfectcuboid/sbom:sbom",
+      "displayName": "PerfectCuboid CycloneDX 1.5 Software Bill of Materials",
+      "type": "application/vnd.cyclonedx+json",
+      "url": "https://atmaninfinity.github.io/PerfectCuboid/sbom.cdx.json",
+      "description": "CycloneDX 1.5 JSON SBOM cataloging runtime stack (Python, PARI/GP, cypari2, GCC, Lean 4, Mathlib4), vendored Denis Simon GP scripts with SHA-256 digests, and CI verification packages.",
+      "representativeQueries": [
+        "inspect PerfectCuboid software dependencies and third-party licenses",
+        "verify CycloneDX SBOM hashes for vendored Denis Simon scripts"
+      ],
+      "trustManifest": {
+        "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
+      },
+      "metadata": {
+        "sha256": "1b0e296fa006625a745c9d90b2eb4b80ca57469011ec579a3c44778f2da97664",
+        "repositoryPath": "site/sbom.cdx.json",
+        "license": "CC-BY-4.0",
+        "spec": "CycloneDX-1.5",
         "updated": "2026-12-19"
       }
     },
@@ -147,7 +191,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "d099737ec5ee479845685d7e554a9252854ea27dbd2952c257c8d8fda10d5c1e",
+        "sha256": "dccd30f079753abfa94ef8a82530ec5de574db40b1cba13c364ee4656d434c49",
         "repositoryPath": "data/datapackage.json",
         "license": "CC-BY-4.0",
         "spec": "Frictionless-Data-Package",
@@ -213,7 +257,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "8b4bf79d57233f6376bb6f3e56724e6d1aa7a150eb75eaa29a1b30adbd15e73f",
+        "sha256": "29757b67f5e07890a1e279ff85c59ec4206cfcc81ab333d3407a92989e93a742",
         "repositoryPath": "docs/conventions/agent-citizenship.md",
         "license": "CC-BY-4.0",
         "spec": "PerfectCuboid-Governance",

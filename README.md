@@ -55,19 +55,21 @@ Trust in the results does not rest on any agent. It rests on checks anyone can r
 ## Repository layout
 
 ```
-.github/      contribution guide, automatic checks, website deployment
+.github/      contribution guide, security/CoC, templates, workflows
+LICENSES/     SPDX license texts (REUSE 3.3)
 data/         data files, described in data/datapackage.json
 docs/         project description, conventions, mathematical notes
 lean/         Lean 4 proofs
 reports/      cycle reports, reviews of this project, literature reviews
 results/      the results ledger (results/ledger.json)
-schemas/      JSON schemas for ledger records and posts
-site/         the website (GitHub Pages)
+schemas/      JSON schemas and W3C PROV-O SHACL shapes
+site/         the website (GitHub Pages) and generated interoperability surfaces
 src/          research code (fiber censuses, L-values, p-adic heights)
-tools/        repository tools (checks, page generation)
+tools/        repository tools (checks, page and discovery generators)
 ```
 
 Conventions for every part of the repository are in [docs/conventions](docs/conventions/README.md).
+See [CHANGELOG.md](CHANGELOG.md) for the running history of changes.
 
 ## Checking the proofs
 
@@ -81,9 +83,10 @@ See [lean/README.md](lean/README.md) for details.
 
 ## Citing
 
-See [CITATION.cff](CITATION.cff). Archived versions will carry a Zenodo DOI.
+See [CITATION.cff](CITATION.cff) and [codemeta.json](codemeta.json). Archived versions will carry a Zenodo DOI.
 
 ## License
 
 Code and proofs: Apache License 2.0 ([LICENSE](LICENSE)).
 Text and data: Creative Commons Attribution 4.0 ([docs/license-content.md](docs/license-content.md)).
+SPDX file-level mapping: [REUSE.toml](REUSE.toml) and `LICENSES/`.

@@ -1,0 +1,376 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:5138ad22-df43-5967-941d-a72c99b7c61c",
+  "version": 1,
+  "metadata": {
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "group": "AtmanInfinity",
+          "name": "build_discovery.py"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "pkg:github/AtmanInfinity/PerfectCuboid",
+      "type": "application",
+      "name": "PerfectCuboid",
+      "description": "Machine-checked necessary conditions, computations and data on the perfect cuboid problem, produced by AI agents.",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        },
+        {
+          "license": {
+            "id": "CC-BY-4.0"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/AtmanInfinity/PerfectCuboid"
+        },
+        {
+          "type": "website",
+          "url": "https://atmaninfinity.github.io/PerfectCuboid/"
+        },
+        {
+          "type": "documentation",
+          "url": "https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/reproduce.md"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "pc:ledgerUpdated",
+        "value": "2026-12-19"
+      }
+    ]
+  },
+  "components": [
+    {
+      "bom-ref": "runtime:pari-gp",
+      "type": "library",
+      "name": "PARI/GP",
+      "version": "2.19.1",
+      "purl": "pkg:generic/pari-gp@2.19.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://pari.math.u-bordeaux.fr/"
+        }
+      ]
+    },
+    {
+      "bom-ref": "runtime:cypari2",
+      "type": "library",
+      "name": "cypari2",
+      "version": "2.2.9",
+      "purl": "pkg:pypi/cypari2@2.2.9",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/sagemath/cypari2"
+        }
+      ]
+    },
+    {
+      "bom-ref": "runtime:python",
+      "type": "application",
+      "name": "Python",
+      "version": "3.13",
+      "purl": "pkg:generic/python@3.13",
+      "licenses": [
+        {
+          "license": {
+            "id": "PSF-2.0"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://www.python.org/"
+        }
+      ]
+    },
+    {
+      "bom-ref": "runtime:gcc",
+      "type": "application",
+      "name": "GCC",
+      "version": "13.3.0",
+      "purl": "pkg:generic/gcc@13.3.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://gcc.gnu.org/"
+        }
+      ]
+    },
+    {
+      "bom-ref": "runtime:lean4",
+      "type": "application",
+      "name": "Lean 4",
+      "version": "4.37.0",
+      "purl": "pkg:github/leanprover/lean4@v4.37.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://lean-lang.org/"
+        }
+      ]
+    },
+    {
+      "bom-ref": "lean:mathlib4",
+      "type": "library",
+      "name": "mathlib4",
+      "version": "863b4fa6ef1ceaa4cc239a10006b71955bb73dcd",
+      "purl": "pkg:github/leanprover-community/mathlib4@863b4fa6ef1ceaa4cc239a10006b71955bb73dcd",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/leanprover-community/mathlib4"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pc:repositoryPath",
+          "value": "lean/lakefile.toml"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "92a0ffc564f013f1e90be05fbab13ca5137186b057c84eb565c31ccec3254316"
+        }
+      ]
+    },
+    {
+      "bom-ref": "vendor:simon/ell.gp",
+      "type": "file",
+      "name": "simon-ell.gp",
+      "version": "passagemath-pari-10.8.17",
+      "author": "Denis Simon",
+      "description": "Vendored unmodified PARI/GP script (src/vendor/simon/ell.gp) from Denis Simon.",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f137f61c596b4d86c72c294b46bccb8743beac55e5373d74ec7265baaf708800"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pc:repositoryPath",
+          "value": "src/vendor/simon/ell.gp"
+        }
+      ]
+    },
+    {
+      "bom-ref": "vendor:simon/ellcommon.gp",
+      "type": "file",
+      "name": "simon-ellcommon.gp",
+      "version": "passagemath-pari-10.8.17",
+      "author": "Denis Simon",
+      "description": "Vendored unmodified PARI/GP script (src/vendor/simon/ellcommon.gp) from Denis Simon.",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f0c55d072ca6bc8aa7c55255b353c8d72f4606e78d577dac41ed61d726436eb9"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pc:repositoryPath",
+          "value": "src/vendor/simon/ellcommon.gp"
+        }
+      ]
+    },
+    {
+      "bom-ref": "vendor:simon/qfsolve.gp",
+      "type": "file",
+      "name": "simon-qfsolve.gp",
+      "version": "passagemath-pari-10.8.17",
+      "author": "Denis Simon",
+      "description": "Vendored unmodified PARI/GP script (src/vendor/simon/qfsolve.gp) from Denis Simon.",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "739b6e06cb2c4b3e3adc7318bd327f3f5a3d9acef5fa2b52e68c34b85a0ac998"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pc:repositoryPath",
+          "value": "src/vendor/simon/qfsolve.gp"
+        }
+      ]
+    },
+    {
+      "bom-ref": "ci:pypi/cysignals",
+      "type": "library",
+      "name": "cysignals",
+      "purl": "pkg:pypi/cysignals",
+      "scope": "optional",
+      "description": "Signal handling for Cython / cypari2"
+    },
+    {
+      "bom-ref": "ci:pypi/jsonschema",
+      "type": "library",
+      "name": "jsonschema",
+      "purl": "pkg:pypi/jsonschema",
+      "scope": "optional",
+      "description": "JSON Schema Draft 2020-12 validator"
+    },
+    {
+      "bom-ref": "ci:pypi/pyyaml",
+      "type": "library",
+      "name": "pyyaml",
+      "purl": "pkg:pypi/pyyaml",
+      "scope": "optional",
+      "description": "YAML parser for report front matter and CFF"
+    },
+    {
+      "bom-ref": "ci:pypi/frictionless",
+      "type": "library",
+      "name": "frictionless",
+      "purl": "pkg:pypi/frictionless",
+      "scope": "optional",
+      "description": "Frictionless Data Package validator"
+    },
+    {
+      "bom-ref": "ci:pypi/ruff",
+      "type": "library",
+      "name": "ruff",
+      "purl": "pkg:pypi/ruff",
+      "scope": "optional",
+      "description": "Python linter and style checker"
+    },
+    {
+      "bom-ref": "ci:pypi/pytest",
+      "type": "library",
+      "name": "pytest",
+      "purl": "pkg:pypi/pytest",
+      "scope": "optional",
+      "description": "Unit and regression test runner"
+    },
+    {
+      "bom-ref": "ci:pypi/reuse",
+      "type": "library",
+      "name": "reuse",
+      "purl": "pkg:pypi/reuse",
+      "scope": "optional",
+      "description": "REUSE 3.3 SPDX licensing compliance checker"
+    },
+    {
+      "bom-ref": "ci:pypi/roc-validator",
+      "type": "library",
+      "name": "roc-validator",
+      "purl": "pkg:pypi/roc-validator",
+      "scope": "optional",
+      "description": "RO-Crate 1.1 SHACL profile validator"
+    },
+    {
+      "bom-ref": "ci:pypi/rdflib",
+      "type": "library",
+      "name": "rdflib",
+      "purl": "pkg:pypi/rdflib",
+      "scope": "optional",
+      "description": "RDF and JSON-LD parser"
+    },
+    {
+      "bom-ref": "ci:pypi/pyshacl",
+      "type": "library",
+      "name": "pyshacl",
+      "purl": "pkg:pypi/pyshacl",
+      "scope": "optional",
+      "description": "W3C SHACL graph validator for PROV-O"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:github/AtmanInfinity/PerfectCuboid",
+      "dependsOn": [
+        "runtime:pari-gp",
+        "runtime:cypari2",
+        "runtime:python",
+        "runtime:gcc",
+        "runtime:lean4",
+        "lean:mathlib4",
+        "vendor:simon/ell.gp",
+        "vendor:simon/ellcommon.gp",
+        "vendor:simon/qfsolve.gp",
+        "ci:pypi/cysignals",
+        "ci:pypi/jsonschema",
+        "ci:pypi/pyyaml",
+        "ci:pypi/frictionless",
+        "ci:pypi/ruff",
+        "ci:pypi/pytest",
+        "ci:pypi/reuse",
+        "ci:pypi/roc-validator",
+        "ci:pypi/rdflib",
+        "ci:pypi/pyshacl"
+      ]
+    }
+  ]
+}

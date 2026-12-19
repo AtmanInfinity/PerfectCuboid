@@ -1,0 +1,63 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix pc: <https://atmaninfinity.github.io/PerfectCuboid/ns#> .
+
+# Minimal PROV-O subclass axioms for RDFS inference during SHACL validation
+prov:SoftwareAgent rdfs:subClassOf prov:Agent .
+prov:Organization rdfs:subClassOf prov:Agent .
+prov:Person rdfs:subClassOf prov:Agent .
+
+pc:EntityShape
+    a sh:NodeShape ;
+    sh:targetClass prov:Entity ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path prov:wasGeneratedBy ;
+        sh:class prov:Activity ;
+    ] ;
+    sh:property [
+        sh:path prov:wasAttributedTo ;
+        sh:class prov:Agent ;
+    ] ;
+    sh:property [
+        sh:path prov:wasDerivedFrom ;
+        sh:class prov:Entity ;
+    ] ;
+    sh:property [
+        sh:path pc:sha256 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[0-9a-f]{64}$" ;
+    ] .
+
+pc:ActivityShape
+    a sh:NodeShape ;
+    sh:targetClass prov:Activity ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path prov:wasAssociatedWith ;
+        sh:class prov:Agent ;
+    ] ;
+    sh:property [
+        sh:path prov:used ;
+        sh:class prov:Entity ;
+    ] .
+
+pc:SoftwareAgentShape
+    a sh:NodeShape ;
+    sh:targetClass prov:SoftwareAgent ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+    ] .

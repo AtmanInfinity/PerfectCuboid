@@ -61,6 +61,8 @@
         "okf_bundle_json",
         "prov_graph",
         "ro_crate",
+        "codemeta",
+        "sbom",
         "transport_note"
       ],
       "properties": {
@@ -78,6 +80,8 @@
         "okf_bundle_json": { "$ref": "#/$defs/file_ref" },
         "prov_graph": { "$ref": "#/$defs/file_ref" },
         "ro_crate": { "$ref": "#/$defs/file_ref" },
+        "codemeta": { "$ref": "#/$defs/file_ref" },
+        "sbom": { "$ref": "#/$defs/file_ref" },
         "transport_note": { "type": "string", "minLength": 1 }
       }
     },

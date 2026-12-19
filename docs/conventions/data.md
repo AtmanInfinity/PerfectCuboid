@@ -17,4 +17,8 @@ every CSV file against it.
   precision; no rounding in stored data.
 - **Changes**: a data file that supports a published result is not edited in place. A
   corrected version gets a new file name, and the ledger is updated in a `fix` commit.
+- **Schema integrity**: every table in `datapackage.json` declares its CSV `dialect`,
+  `primaryKey`, applicable `foreignKeys`, and field `constraints` (`required`, range bounds,
+  or allowed `enum` values) so `frictionless validate` catches duplicate keys, orphaned rows,
+  and out-of-domain values automatically.
 - Every new file is added to `datapackage.json` in the same change.

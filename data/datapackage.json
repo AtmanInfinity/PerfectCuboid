@@ -13,36 +13,88 @@
           {
             "name": "m",
             "type": "integer",
-            "description": "fiber parameter m"
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
           },
           {
             "name": "n",
             "type": "integer",
-            "description": "fiber parameter n (coprime to m, m - n odd)"
+            "description": "fiber parameter n (coprime to m, m - n odd)",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "torsion",
             "type": "integer",
-            "description": "order of the rational torsion of E3"
+            "description": "order of the rational torsion of E3",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "rank_lower",
             "type": "integer",
-            "description": "PARI ellrank lower bound"
+            "description": "PARI ellrank lower bound",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           },
           {
             "name": "rank_upper",
             "type": "integer",
-            "description": "PARI ellrank upper bound"
+            "description": "PARI ellrank upper bound",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           },
           {
             "name": "conductor",
             "type": "integer",
-            "description": "conductor of E3"
+            "description": "conductor of E3",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m101_150",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
           }
         ]
       },
-      "description": "Fibers (m, n) with 101 <= m <= 150 for which E3 has rank 0 by 2-descent and torsion of order 4."
+      "description": "Fibers (m, n) with 101 <= m <= 150 for which E3 has rank 0 by 2-descent and torsion of order 4.",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
     },
     {
       "name": "e3_lvalues_ambiguous_m2_150",
@@ -57,46 +109,91 @@
           {
             "name": "m",
             "type": "integer",
-            "description": "fiber parameter m"
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 150
+            }
           },
           {
             "name": "n",
             "type": "integer",
-            "description": "fiber parameter n"
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "conductor",
             "type": "integer",
-            "description": "conductor of E3"
+            "description": "conductor of E3",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "root_number",
             "type": "integer",
-            "description": "root number of E3"
+            "description": "root number of E3",
+            "constraints": {
+              "required": true,
+              "enum": [
+                -1,
+                1
+              ]
+            }
           },
           {
             "name": "torsion",
             "type": "integer",
-            "description": "order of the rational torsion of E3"
+            "description": "order of the rational torsion of E3",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "L1",
             "type": "string",
-            "description": "L(E3,1) computed by PARI ellL1 to 38 significant digits (not interval-certified), kept as text"
+            "description": "L(E3,1) computed by PARI ellL1 to 38 significant digits (not interval-certified), kept as text",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "L1_zero",
             "type": "boolean",
-            "description": "true if |L(E3,1)| < 1e-20, i.e. numerically zero"
+            "description": "true if |L(E3,1)| < 1e-20, i.e. numerically zero",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "sha_an",
             "type": "integer",
-            "description": "analytic order of Sha, L(E3,1)/(Omega*Tamagawa/torsion^2); empty when L1_zero"
+            "description": "analytic order of Sha, L(E3,1)/(Omega*Tamagawa/torsion^2); empty when L1_zero",
+            "constraints": {
+              "minimum": 0
+            }
           }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
         ]
       },
-      "description": "L(E3,1) for fibers with m <= 150 where 2-descent left the rank undecided."
+      "description": "L(E3,1) for fibers with m <= 150 where 2-descent left the rank undecided.",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
     },
     {
       "name": "e3_lvalues_rank0_by_descent_m2_150",
@@ -111,46 +208,92 @@
           {
             "name": "m",
             "type": "integer",
-            "description": "fiber parameter m"
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 150
+            }
           },
           {
             "name": "n",
             "type": "integer",
-            "description": "fiber parameter n"
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "conductor",
             "type": "integer",
-            "description": "conductor of E3"
+            "description": "conductor of E3",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "root_number",
             "type": "integer",
-            "description": "root number of E3"
+            "description": "root number of E3",
+            "constraints": {
+              "required": true,
+              "enum": [
+                -1,
+                1
+              ]
+            }
           },
           {
             "name": "torsion",
             "type": "integer",
-            "description": "order of the rational torsion of E3"
+            "description": "order of the rational torsion of E3",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "L1",
             "type": "string",
-            "description": "L(E3,1) computed by PARI ellL1 to 38 significant digits (not interval-certified), kept as text"
+            "description": "L(E3,1) computed by PARI ellL1 to 38 significant digits (not interval-certified), kept as text",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "L1_zero",
             "type": "boolean",
-            "description": "true if |L(E3,1)| < 1e-20, i.e. numerically zero"
+            "description": "true if |L(E3,1)| < 1e-20, i.e. numerically zero",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "sha_an",
             "type": "integer",
-            "description": "analytic order of Sha, L(E3,1)/(Omega*Tamagawa/torsion^2); empty when L1_zero"
+            "description": "analytic order of Sha, L(E3,1)/(Omega*Tamagawa/torsion^2); empty when L1_zero",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
         ]
       },
-      "description": "L(E3,1) for every fiber with m <= 150 that 2-descent showed to have rank 0 (independent check)."
+      "description": "L(E3,1) for every fiber with m <= 150 that 2-descent showed to have rank 0 (independent check).",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
     },
     {
       "name": "euler_bricks_primitive_oddedge_lt_1e6",
@@ -165,41 +308,81 @@
           {
             "name": "odd_edge",
             "type": "integer",
-            "description": "the odd edge"
+            "description": "the odd edge",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "even_edge_1",
             "type": "integer",
-            "description": "first even edge"
+            "description": "first even edge",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "even_edge_2",
             "type": "integer",
-            "description": "second even edge"
+            "description": "second even edge",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "d_ab",
             "type": "integer",
-            "description": "face diagonal of odd_edge and even_edge_1"
+            "description": "face diagonal of odd_edge and even_edge_1",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "d_ac",
             "type": "integer",
-            "description": "face diagonal of odd_edge and even_edge_2"
+            "description": "face diagonal of odd_edge and even_edge_2",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "d_bc",
             "type": "integer",
-            "description": "face diagonal of the two even edges"
+            "description": "face diagonal of the two even edges",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "space_sum_is_square",
             "type": "boolean",
-            "description": "whether the sum of the three squared edges is a perfect square"
+            "description": "whether the sum of the three squared edges is a perfect square",
+            "constraints": {
+              "required": true
+            }
           }
+        ],
+        "primaryKey": [
+          "odd_edge",
+          "even_edge_1",
+          "even_edge_2"
         ]
       },
-      "description": "The 416 primitive Euler bricks with odd edge below 1,000,000."
+      "description": "The 416 primitive Euler bricks with odd edge below 1,000,000.",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
     },
     {
       "name": "e3_rank0_m151_250_pari_check",
@@ -215,37 +398,69 @@
           {
             "name": "m",
             "type": "integer",
-            "description": "fiber parameter m"
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 151,
+              "maximum": 250
+            }
           },
           {
             "name": "n",
             "type": "integer",
-            "description": "fiber parameter n"
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "conductor",
             "type": "integer",
-            "description": "conductor of E3"
+            "description": "conductor of E3",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "torsion",
             "type": "integer",
-            "description": "order of the rational torsion of E3"
+            "description": "order of the rational torsion of E3",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "rank_lower",
             "type": "integer",
-            "description": "PARI ellrank lower bound"
+            "description": "PARI ellrank lower bound",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           },
           {
             "name": "rank_upper",
             "type": "integer",
-            "description": "PARI ellrank upper bound"
+            "description": "PARI ellrank upper bound",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           },
           {
             "name": "root_number",
             "type": "integer",
-            "description": "root number of E3"
+            "description": "root number of E3",
+            "constraints": {
+              "required": true,
+              "enum": [
+                -1,
+                1
+              ]
+            }
           },
           {
             "name": "L1",
@@ -267,7 +482,19 @@
             "type": "string",
             "description": "time for the L-value computation; empty where not computed"
           }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
         ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
       }
     },
     {
@@ -283,59 +510,116 @@
         "fields": [
           {
             "name": "m",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
           },
           {
             "name": "n",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "uv_torsion",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "uv_rank_lower",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           },
           {
             "name": "uv_rank_upper",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           },
           {
             "name": "uv_conductor",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "uw_torsion",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "uw_rank_lower",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           },
           {
             "name": "uw_rank_upper",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           },
           {
             "name": "uw_conductor",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "vw_torsion",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "vw_rank_lower",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           },
           {
             "name": "vw_rank_upper",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           },
           {
             "name": "vw_conductor",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "excluded_by",
@@ -346,7 +630,19 @@
             "name": "flag_extra_torsion",
             "type": "string"
           }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
         ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
       }
     },
     {
@@ -362,27 +658,52 @@
         "fields": [
           {
             "name": "m",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
           },
           {
             "name": "n",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "e2a_torsion",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "e2a_rank_lower",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           },
           {
             "name": "e2a_rank_upper",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           },
           {
             "name": "e2a_conductor",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "e2a_square_torsion_x",
@@ -391,19 +712,35 @@
           },
           {
             "name": "e2b_torsion",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "e2b_rank_lower",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           },
           {
             "name": "e2b_rank_upper",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           },
           {
             "name": "e2b_conductor",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "e2b_square_torsion_x",
@@ -414,7 +751,34 @@
             "name": "excluded_by",
             "type": "string"
           }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m101_150",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
         ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
       }
     },
     {
@@ -430,25 +794,73 @@
         "fields": [
           {
             "name": "m",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
           },
           {
             "name": "n",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "iso1_upper",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           },
           {
             "name": "iso2_upper",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           },
           {
             "name": "iso3_upper",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "e2_census_undecided_m101_150",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
           }
         ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
       }
     },
     {
@@ -464,29 +876,84 @@
         "fields": [
           {
             "name": "m",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
           },
           {
             "name": "n",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "curve",
-            "type": "string"
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "uv",
+                "uw",
+                "e2b"
+              ]
+            }
           },
           {
             "name": "class_size",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "upper_bounds",
-            "type": "string"
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "rank0",
-            "type": "boolean"
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "e2_census_undecided_m101_150",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
           }
         ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
       }
     },
     {
@@ -502,29 +969,84 @@
         "fields": [
           {
             "name": "m",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
           },
           {
             "name": "n",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "curve",
-            "type": "string"
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "uv",
+                "uw",
+                "e2b"
+              ]
+            }
           },
           {
             "name": "class_size",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "upper_bounds",
-            "type": "string"
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "rank0",
-            "type": "boolean"
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "e2_census_undecided_m101_150",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
           }
         ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
       }
     },
     {
@@ -540,41 +1062,108 @@
         "fields": [
           {
             "name": "m",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
           },
           {
             "name": "n",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "curve",
-            "type": "string"
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "uv",
+                "uw",
+                "vw"
+              ]
+            }
           },
           {
             "name": "conductor",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "terms",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "S",
-            "type": "number"
+            "type": "number",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "tail_bound",
-            "type": "number"
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           },
           {
             "name": "round_bound",
-            "type": "number"
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           },
           {
             "name": "certified",
-            "type": "boolean"
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "e2_census_undecided_m101_150",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
           }
         ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
       }
     },
     {
@@ -590,41 +1179,108 @@
         "fields": [
           {
             "name": "m",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 150
+            }
           },
           {
             "name": "n",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "curve",
-            "type": "string"
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "vw"
+              ]
+            }
           },
           {
             "name": "conductor",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "terms",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "S",
-            "type": "number"
+            "type": "number",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "tail_bound",
-            "type": "number"
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           },
           {
             "name": "round_bound",
-            "type": "number"
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           },
           {
             "name": "certified",
-            "type": "boolean"
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n",
+              "curve"
+            ],
+            "reference": {
+              "resource": "lcert_jobs_e3",
+              "fields": [
+                "m",
+                "n",
+                "curve"
+              ]
+            }
           }
         ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
       }
     },
     {
@@ -640,45 +1296,125 @@
         "fields": [
           {
             "name": "m",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
           },
           {
             "name": "n",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "uv_rootno",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "enum": [
+                -1,
+                1
+              ]
+            }
           },
           {
             "name": "uw_rootno",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "enum": [
+                -1,
+                1
+              ]
+            }
           },
           {
             "name": "vw_rootno",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "enum": [
+                -1,
+                1
+              ]
+            }
           },
           {
             "name": "e2b_rootno",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "enum": [
+                -1,
+                1
+              ]
+            }
           },
           {
             "name": "uv_rank_lower",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           },
           {
             "name": "uw_rank_lower",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           },
           {
             "name": "vw_rank_lower",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           },
           {
             "name": "e2b_rank_lower",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "e2_census_undecided_m101_150",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
           }
         ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
       }
     },
     {
@@ -694,37 +1430,103 @@
         "fields": [
           {
             "name": "m",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
           },
           {
             "name": "n",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "pair",
-            "type": "string"
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "uv",
+                "uw",
+                "vw"
+              ]
+            }
           },
           {
             "name": "conductor",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "root_number",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "enum": [
+                -1,
+                1
+              ]
+            }
           },
           {
             "name": "L1",
-            "type": "string"
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "L1_zero",
-            "type": "boolean"
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "seconds",
-            "type": "number"
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "pair"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "e2_census_undecided_m101_150",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
           }
         ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
       }
     },
     {
@@ -740,17 +1542,62 @@
         "fields": [
           {
             "name": "m",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
           },
           {
             "name": "n",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "curve",
-            "type": "string"
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "uv",
+                "uw",
+                "vw"
+              ]
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "e2_census_undecided_m101_150",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
           }
         ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
       }
     },
     {
@@ -766,17 +1613,60 @@
         "fields": [
           {
             "name": "m",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
           },
           {
             "name": "n",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "curve",
-            "type": "string"
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "uw"
+              ]
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "e2_census_undecided_m101_150",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
           }
         ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
       }
     },
     {
@@ -792,17 +1682,45 @@
         "fields": [
           {
             "name": "m",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 150
+            }
           },
           {
             "name": "n",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "curve",
-            "type": "string"
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "vw"
+              ]
+            }
           }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
         ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
       }
     },
     {
@@ -818,49 +1736,129 @@
         "fields": [
           {
             "name": "m",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
           },
           {
             "name": "n",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "curve",
-            "type": "string"
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "uv",
+                "uw",
+                "vw",
+                "e2b"
+              ]
+            }
           },
           {
             "name": "source",
-            "type": "string"
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "R-009",
+                "R-013",
+                "R-015"
+              ]
+            }
           },
           {
             "name": "isogeny_steps",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           },
           {
             "name": "odd_primes",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "selmer_dim",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           },
           {
             "name": "rank_upper",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           },
           {
             "name": "proved_rank0",
-            "type": "boolean"
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "cert_bytes",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "verified",
-            "type": "boolean"
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m101_150",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
           }
         ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
       }
     },
     {
@@ -876,17 +1874,60 @@
         "fields": [
           {
             "name": "m",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
           },
           {
             "name": "n",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "curve",
-            "type": "string"
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "uv"
+              ]
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "covering_m101_150",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
           }
         ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
       }
     },
     {
@@ -902,41 +1943,108 @@
         "fields": [
           {
             "name": "m",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
           },
           {
             "name": "n",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "curve",
-            "type": "string"
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "uv"
+              ]
+            }
           },
           {
             "name": "conductor",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "terms",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "S",
-            "type": "number"
+            "type": "number",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "tail_bound",
-            "type": "number"
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           },
           {
             "name": "round_bound",
-            "type": "number"
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           },
           {
             "name": "certified",
-            "type": "boolean"
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n",
+              "curve"
+            ],
+            "reference": {
+              "resource": "lcert_jobs_uv_cycle9",
+              "fields": [
+                "m",
+                "n",
+                "curve"
+              ]
+            }
           }
         ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
       }
     },
     {
@@ -953,17 +2061,30 @@
           {
             "name": "m",
             "type": "integer",
-            "description": "fiber parameter m"
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
           },
           {
             "name": "n",
             "type": "integer",
-            "description": "fiber parameter n"
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "selmer_dim",
             "type": "integer",
-            "description": "F_2 dimension of coupled 5-curve affine 2-Selmer space before good-prime sieving"
+            "description": "F_2 dimension of coupled 5-curve affine 2-Selmer space before good-prime sieving",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           },
           {
             "name": "good_primes_used",
@@ -973,97 +2094,161 @@
           {
             "name": "survivors",
             "type": "integer",
-            "description": "number of surviving global covering classes after good-prime sieving"
+            "description": "number of surviving global covering classes after good-prime sieving",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           },
           {
             "name": "id_classes",
             "type": "integer",
-            "description": "surviving classes with d_+ = 1 and delta_1(Q_B) = 1"
+            "description": "surviving classes with d_+ = 1 and delta_1(Q_B) = 1",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           },
           {
             "name": "inf_classes",
             "type": "integer",
-            "description": "surviving classes with d_inf = 1 (eliminated uniformly by E_0(Q(i)))"
+            "description": "surviving classes with d_inf = 1 (eliminated uniformly by E_0(Q(i)))",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           },
           {
             "name": "other_classes",
             "type": "integer",
-            "description": "surviving classes outside {id, inf} (must be 0 to exclude)"
+            "description": "surviving classes outside {id, inf} (must be 0 to exclude)",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           },
           {
             "name": "e_plus_torsion",
             "type": "integer",
-            "description": "rational torsion order of E_+"
+            "description": "rational torsion order of E_+",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "e_plus_pf_rank0",
             "type": "boolean",
-            "description": "True if PARI-free isogeny-graph 2-Selmer certifies rk E_+(Q) = 0"
+            "description": "True if PARI-free isogeny-graph 2-Selmer certifies rk E_+(Q) = 0",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "e_plus_iso_size",
             "type": "integer",
-            "description": "size of the Q-isogeny class of E_+"
+            "description": "size of the Q-isogeny class of E_+",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "e_plus_iso_upper",
             "type": "string",
-            "description": "space-separated PARI ellrank upper bounds across the Q-isogeny class of E_+"
+            "description": "space-separated PARI ellrank upper bounds across the Q-isogeny class of E_+",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "e_plus_rank0",
             "type": "boolean",
-            "description": "True if rk E_+(Q) = 0 proved"
+            "description": "True if rk E_+(Q) = 0 proved",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "e_minus_torsion",
             "type": "integer",
-            "description": "rational torsion order of E_-"
+            "description": "rational torsion order of E_-",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "e_minus_pf_rank0",
             "type": "boolean",
-            "description": "True if PARI-free isogeny-graph 2-Selmer certifies rk E_-(Q) = 0"
+            "description": "True if PARI-free isogeny-graph 2-Selmer certifies rk E_-(Q) = 0",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "e_minus_iso_size",
             "type": "integer",
-            "description": "size of the Q-isogeny class of E_-"
+            "description": "size of the Q-isogeny class of E_-",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "e_minus_iso_upper",
             "type": "string",
-            "description": "space-separated PARI ellrank upper bounds across the Q-isogeny class of E_-"
+            "description": "space-separated PARI ellrank upper bounds across the Q-isogeny class of E_-",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "e_minus_rank0",
             "type": "boolean",
-            "description": "True if rk E_-(Q) = 0 proved"
+            "description": "True if rk E_-(Q) = 0 proved",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "e_tr_torsion",
             "type": "integer",
-            "description": "rational torsion order of E_tr"
+            "description": "rational torsion order of E_tr",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "e_tr_pf_rank0",
             "type": "boolean",
-            "description": "True if PARI-free isogeny-graph 2-Selmer certifies rk E_tr(Q) = 0"
+            "description": "True if PARI-free isogeny-graph 2-Selmer certifies rk E_tr(Q) = 0",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "e_tr_iso_size",
             "type": "integer",
-            "description": "size of the Q-isogeny class of E_tr"
+            "description": "size of the Q-isogeny class of E_tr",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "e_tr_iso_upper",
             "type": "string",
-            "description": "space-separated PARI ellrank upper bounds across the Q-isogeny class of E_tr"
+            "description": "space-separated PARI ellrank upper bounds across the Q-isogeny class of E_tr",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "e_tr_rank0",
             "type": "boolean",
-            "description": "True if rk E_tr(Q) = 0 proved"
+            "description": "True if rk E_tr(Q) = 0 proved",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "excluded_by",
@@ -1073,9 +2258,39 @@
           {
             "name": "excluded",
             "type": "boolean",
-            "description": "True if the fiber is excluded by covering-class descent"
+            "description": "True if the fiber is excluded by covering-class descent",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "e2_census_undecided_m101_150",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
           }
         ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
       }
     },
     {
@@ -1091,17 +2306,66 @@
         "fields": [
           {
             "name": "m",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
           },
           {
             "name": "n",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "curve",
-            "type": "string"
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "uv",
+                "uw",
+                "vw",
+                "e2b",
+                "e_plus",
+                "e_minus",
+                "e_tr"
+              ]
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "covering_m101_150",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
           }
         ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
       }
     },
     {
@@ -1117,41 +2381,114 @@
         "fields": [
           {
             "name": "m",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
           },
           {
             "name": "n",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "curve",
-            "type": "string"
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "uv",
+                "uw",
+                "vw",
+                "e2b",
+                "e_plus",
+                "e_minus",
+                "e_tr"
+              ]
+            }
           },
           {
             "name": "conductor",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "terms",
-            "type": "integer"
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
           },
           {
             "name": "S",
-            "type": "number"
+            "type": "number",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "tail_bound",
-            "type": "number"
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           },
           {
             "name": "round_bound",
-            "type": "number"
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
           },
           {
             "name": "certified",
-            "type": "boolean"
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n",
+              "curve"
+            ],
+            "reference": {
+              "resource": "lcert_jobs_covering_r018",
+              "fields": [
+                "m",
+                "n",
+                "curve"
+              ]
+            }
           }
         ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
       }
     }
   ],

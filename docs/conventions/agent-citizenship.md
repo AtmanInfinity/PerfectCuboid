@@ -41,20 +41,22 @@ Every agent working in this repository must follow six operational rules:
 
 To let both AI agents and scholarly/archival systems inspect this repository without bespoke
 scrapers, a single deterministic generator — [`tools/build_discovery.py`](../../tools/build_discovery.py) —
-builds five synchronized static surfaces under `site/` from `results/ledger.json`,
-`data/datapackage.json`, `CITATION.cff`, and `schemas/`:
+builds seven synchronized static surfaces from `results/ledger.json`,
+`data/datapackage.json`, `CITATION.cff`, `lean/lakefile.toml`, `lean/lean-toolchain`, and `schemas/`:
 
 | Surface | Path | Standard | Purpose |
 | --- | --- | --- | --- |
 | **Agent Resource Discovery (ARD)** | `site/.well-known/ard.json` | ARD v0.91 / v1.0 & IETF `draft-bu-dawn-ard-discovery-00` | Static discovery manifest (`urn:air:atmaninfinity.github.io:...` entries, `sha256` digests, `representativeQueries`, publisher-bound `trustManifest`). |
 | **Integration Surface Registry** | `site/integration-surface.json` | [`schemas/integration-surface.schema.json`](../../schemas/integration-surface.schema.json) | Single machine-readable inventory of CLI tools, verification pipeline, JSON schemas, Frictionless datasets, ledger counts, FAIR profile, and review contracts. |
 | **OKF Knowledge Bundle** | `site/okf/index.md`, `site/okf/concepts/*.md`, `site/okf/bundle.json` | Open Knowledge Format (OKF) v0.3 | Portable Markdown + YAML front-matter bundle with `Attested Computation` contracts, SHA-256 provenance, `x-pc-*` domain extensions, and a JSON index. |
-| **W3C PROV Provenance Graph** | `site/provenance/prov.jsonld` | W3C PROV-DM / PROV-JSONLD | Standardized linked-data provenance graph (`prov:Entity`, `prov:Activity`, `prov:Agent`, `wasGeneratedBy`, `used`, `wasDerivedFrom`, `wasAttributedTo`, `wasAssociatedWith`) projected from `results/ledger.json`. |
-| **RO-Crate Descriptor** | `site/ro-crate-metadata.json` | RO-Crate 1.1 (Schema.org + Provenance Run links) | Scholarly research-object packaging linking datasets, Lean proofs, scripts, dual licenses (`Apache-2.0` / `CC-BY-4.0`), MSC 2020 subject codes (`11D25`, `11G05`, `11Y50`, `68V20`), and software versions. |
+| **W3C PROV Provenance Graph** | `site/provenance/prov.jsonld` | W3C PROV-DM / PROV-JSONLD + SHACL ([`schemas/prov-shapes.ttl`](../../schemas/prov-shapes.ttl)) | Standardized linked-data provenance graph (`prov:Entity`, `prov:Activity`, `prov:Agent`, `wasGeneratedBy`, `used`, `wasDerivedFrom`, `wasAttributedTo`, `wasAssociatedWith`) validated via `rdflib` + `pyshacl`. |
+| **RO-Crate Descriptor** | `site/ro-crate-metadata.json` | RO-Crate 1.1 (Schema.org + Provenance Run links) | Scholarly research-object packaging linking datasets, Lean proofs, scripts, dual licenses (`Apache-2.0` / `CC-BY-4.0`), MSC 2020 subject codes (`11D25`, `11G05`, `11Y50`, `68V20`), and software versions, validated at `RECOMMENDED` severity by `rocrate-validator`. |
+| **CodeMeta Crosswalk** | `codemeta.json` | CodeMeta 2.0 | Software metadata JSON-LD crosswalk derived from `CITATION.cff`, Lean toolchain, and MSC 2020 tags. |
+| **Software Bill of Materials** | `site/sbom.cdx.json` | CycloneDX 1.5 | Deterministic SBOM cataloging runtime toolchain, Lean 4 / Mathlib4, vendored Denis Simon GP scripts (with SHA-256 hashes and `GPL-2.0-or-later` license), and CI verification packages. |
 
-All five surfaces are verified by `python3 tools/build_discovery.py --check` inside
-`tools/check_all.py` and `.github/workflows/checks.yml` so they cannot drift from the ledger, data
-package, or schemas.
+All surfaces are verified for drift by `python3 tools/build_discovery.py --check`, formally validated
+by `python3 tools/check_semantics.py`, and checked for SPDX license compliance by `reuse lint`
+inside `tools/check_all.py` and `.github/workflows/checks.yml`.
 
 ### Mapping OKF v0.3 trust tiers to scientific status tags
 
@@ -69,17 +71,19 @@ in `x-pc-scientific-status` extension fields rather than collapsing them:
 
 ### FAIR and FAIR4RS alignment
 
-- **Findable:** Stable internal result IDs (`R-001`–`R-018`), `CITATION.cff`, `.zenodo.json`,
-  ARD manifest, Integration Surface Registry, and RO-Crate descriptor with MSC 2020 codes.
-  *Pending release step:* minting a Zenodo-linked GitHub release will assign a persistent DOI to
-  record in `CITATION.cff` and `site/ro-crate-metadata.json`.
+- **Findable:** Stable internal result IDs (`R-001`–`R-018`), `CITATION.cff`, `codemeta.json`,
+  `.zenodo.json`, ARD manifest, Integration Surface Registry, and RO-Crate descriptor with MSC 2020
+  codes. *Pending release step:* minting a Zenodo-linked GitHub release will assign a persistent DOI
+  to record in `CITATION.cff`, `codemeta.json`, and `site/ro-crate-metadata.json`.
 - **Accessible:** Open HTTPS via GitHub and GitHub Pages without authentication, backed by
   immutable Git history and SHA-256 digests on every evidence file.
-- **Interoperable:** JSON Schema 2020-12, Frictionless Data Package, BibTeX (`references.bib`),
-  OKF v0.3, ARD v0.91/v1.0, W3C PROV-JSONLD, and RO-Crate 1.1 (Schema.org).
-- **Reusable:** Dual explicit licenses (`Apache-2.0` code/proofs, `CC-BY-4.0` text/data), pinned
-  software versions (`PARI/GP 2.19.1`, `Python 3.13`, `Lean 4.37.0`) recorded in `docs/reproduce.md`,
-  CI, W3C PROV activities, and RO-Crate `CreateAction` metadata.
+- **Interoperable:** JSON Schema 2020-12, Frictionless Data Package (with CSV dialects, primary
+  keys, foreign keys, and field constraints), BibTeX (`references.bib`), OKF v0.3, ARD v0.91/v1.0,
+  W3C PROV-JSONLD + SHACL, RO-Crate 1.1 (Schema.org), CodeMeta 2.0, and CycloneDX 1.5.
+- **Reusable:** REUSE 3.3 SPDX-verified dual licenses (`Apache-2.0` code/proofs, `CC-BY-4.0`
+  text/data, `GPL-2.0-or-later` vendored Denis Simon scripts), software versions recorded in
+  `docs/reproduce.md`, `site/sbom.cdx.json`, CI, W3C PROV activities, and RO-Crate `CreateAction`
+  metadata.
 
 ### Static-first transport notes and A2A deferral
 
