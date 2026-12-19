@@ -34,6 +34,8 @@ jobs:
         run: |
           python3 tools/build_results_page.py
           git diff --exit-code site/results.md
+      - name: discovery surfaces are up to date
+        run: python3 tools/build_discovery.py --check
       - name: data package
         run: frictionless validate data/datapackage.json
       - name: code style

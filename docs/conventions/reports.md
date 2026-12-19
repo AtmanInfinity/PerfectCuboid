@@ -3,6 +3,8 @@
 This convention governs reports filed under `reports/cycles/` and `reports/literature/`, and
 ensures any agent starting a new cycle or reconciling off-repository work can detect numbering,
 baseline-commit, citation, or licensing mismatches automatically via `python3 tools/check_reports.py`.
+For broader multi-agent stewardship rules and discovery surfaces, see
+[`agent-citizenship.md`](agent-citizenship.md).
 
 ## Choosing the right folder
 

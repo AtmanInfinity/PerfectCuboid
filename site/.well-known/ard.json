@@ -1,0 +1,180 @@
+{
+  "entries": [
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:atmaninfinity.github.io:perfectcuboid/integration-surface:registry",
+      "displayName": "PerfectCuboid Integration Surface Registry",
+      "type": "application/json",
+      "url": "https://atmaninfinity.github.io/PerfectCuboid/integration-surface.json",
+      "description": "Machine-readable inventory of PerfectCuboid CLI tools, verification pipeline, JSON schemas, Frictionless datasets, OKF knowledge bundle, and review contracts.",
+      "representativeQueries": [
+        "list machine-callable verification tools and schemas in PerfectCuboid",
+        "inspect PerfectCuboid integration capabilities and A2A status"
+      ],
+      "trustManifest": {
+        "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
+      },
+      "metadata": {
+        "sha256": "710478b7f3c791e6d7d23244786bc6235df9dda8fb307f2b5ed8d00274e03271",
+        "repositoryPath": "site/integration-surface.json",
+        "license": "CC-BY-4.0",
+        "spec": "PerfectCuboid-Integration-Surface-1.0.0",
+        "updated": "2026-12-19"
+      }
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:atmaninfinity.github.io:perfectcuboid/okf-bundle:knowledge",
+      "displayName": "PerfectCuboid OKF v0.3 Knowledge Bundle (JSON Index)",
+      "type": "application/json",
+      "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
+      "description": "JSON index of the Open Knowledge Format (OKF v0.3) knowledge bundle covering the results ledger, Frictionless datasets, attested computations, and governance.",
+      "representativeQueries": [
+        "load PerfectCuboid Open Knowledge Format bundle metadata and concept digests",
+        "find attested computation contracts for PerfectCuboid fiber exclusions"
+      ],
+      "trustManifest": {
+        "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
+      },
+      "metadata": {
+        "sha256": "83c4bdcc06b0461044736db10fb9389b1e0fc8c13bd36b157eae93fdb239ebac",
+        "repositoryPath": "site/okf/bundle.json",
+        "license": "CC-BY-4.0",
+        "spec": "OKF-0.3",
+        "updated": "2026-12-19"
+      }
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:atmaninfinity.github.io:perfectcuboid/okf-index:knowledge",
+      "displayName": "PerfectCuboid OKF v0.3 Bundle Root Index",
+      "type": "text/markdown",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/site/okf/index.md",
+      "description": "Markdown + YAML front-matter bundle root index following Open Knowledge Format (OKF) v0.3 for progressive navigation by humans and AI agents.",
+      "representativeQueries": [
+        "read PerfectCuboid OKF v0.3 markdown bundle root index",
+        "navigate PerfectCuboid research concepts with trust tiers and provenance"
+      ],
+      "trustManifest": {
+        "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
+      },
+      "metadata": {
+        "sha256": "31ff420a444c3c5d56d9583f9a5b24c199038e43361e624a83a04af3c085b450",
+        "repositoryPath": "site/okf/index.md",
+        "license": "CC-BY-4.0",
+        "spec": "OKF-0.3",
+        "updated": "2026-12-19"
+      }
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:atmaninfinity.github.io:perfectcuboid/results-ledger:dataset",
+      "displayName": "PerfectCuboid Results Ledger",
+      "type": "application/json",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/results/ledger.json",
+      "description": "Authoritative ledger of 18 verified Lean 4 and computational results (R-001–R-018) with status tags and SHA-256 evidence checksums.",
+      "representativeQueries": [
+        "get all verified perfect cuboid fiber exclusion results and status tags",
+        "verify SHA-256 evidence checksums for PerfectCuboid ledger claims"
+      ],
+      "trustManifest": {
+        "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
+      },
+      "metadata": {
+        "sha256": "5429f7a08545f56587870e9c6013b54a1261e0f25e246acd9482aec802a6aee2",
+        "repositoryPath": "results/ledger.json",
+        "license": "CC-BY-4.0",
+        "spec": "JSON-Schema-2020-12",
+        "updated": "2026-12-19"
+      }
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:atmaninfinity.github.io:perfectcuboid/datapackage:dataset",
+      "displayName": "PerfectCuboid Frictionless Data Package",
+      "type": "application/json",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json",
+      "description": "Frictionless Data Package descriptor for 23 per-fiber census, Euler brick, covering-class, and certified L-value CSV tables.",
+      "representativeQueries": [
+        "inspect PerfectCuboid Frictionless data package CSV schemas",
+        "find per-fiber census and certified L-value datasets for 101 <= m <= 150"
+      ],
+      "trustManifest": {
+        "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
+      },
+      "metadata": {
+        "sha256": "d099737ec5ee479845685d7e554a9252854ea27dbd2952c257c8d8fda10d5c1e",
+        "repositoryPath": "data/datapackage.json",
+        "license": "CC-BY-4.0",
+        "spec": "Frictionless-Data-Package",
+        "updated": "2026-12-19"
+      }
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:atmaninfinity.github.io:perfectcuboid/review-request-schema:schema",
+      "displayName": "PerfectCuboid External Review Request Schema",
+      "type": "application/schema+json",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/schemas/review-request.schema.json",
+      "description": "JSON Schema 2020-12 defining static external review request packages sent to independent agents and human reviewers.",
+      "representativeQueries": [
+        "validate a PerfectCuboid independent review request package",
+        "read the external review request contract for PerfectCuboid"
+      ],
+      "trustManifest": {
+        "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
+      },
+      "metadata": {
+        "sha256": "58a6d90e9449414de4c7f6f51b71a8a4ec37e4a8f815adbbcf31f115d2596698",
+        "repositoryPath": "schemas/review-request.schema.json",
+        "license": "Apache-2.0",
+        "spec": "JSON-Schema-2020-12",
+        "updated": "2026-12-19"
+      }
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:atmaninfinity.github.io:perfectcuboid/review-response-schema:schema",
+      "displayName": "PerfectCuboid External Review Response Schema",
+      "type": "application/schema+json",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/schemas/review-response.schema.json",
+      "description": "JSON Schema 2020-12 defining structured independent review responses, model declarations, verdicts, and citations.",
+      "representativeQueries": [
+        "validate an independent review response for PerfectCuboid",
+        "format a multi-agent verification verdict for PerfectCuboid"
+      ],
+      "trustManifest": {
+        "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
+      },
+      "metadata": {
+        "sha256": "c2e80303834321fabaf5698d577e6bb3e7d23c8c2ec71d1e56e987ae697a6d5f",
+        "repositoryPath": "schemas/review-response.schema.json",
+        "license": "Apache-2.0",
+        "spec": "JSON-Schema-2020-12",
+        "updated": "2026-12-19"
+      }
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:atmaninfinity.github.io:perfectcuboid/agent-citizenship:policy",
+      "displayName": "PerfectCuboid Agent Citizenship and Interoperability Policy",
+      "type": "text/markdown",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/agent-citizenship.md",
+      "description": "Multi-agent stewardship rules covering baseline pinning, author/verifier separation, third-party licensing, untrusted input hygiene, OKF mapping, and A2A deferral.",
+      "representativeQueries": [
+        "read multi-agent citizenship and stewardship rules for PerfectCuboid",
+        "check third-party licensing and cycle numbering governance in PerfectCuboid"
+      ],
+      "trustManifest": {
+        "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
+      },
+      "metadata": {
+        "sha256": "9d66aaad76d900c2cc73d5d0e15c1c6f96b7c840f77d03d2f77b90103934d495",
+        "repositoryPath": "docs/conventions/agent-citizenship.md",
+        "license": "CC-BY-4.0",
+        "spec": "PerfectCuboid-Governance",
+        "updated": "2026-12-19"
+      }
+    }
+  ]
+}

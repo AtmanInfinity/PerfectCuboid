@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atmaninfinity.github.io/PerfectCuboid/schemas/integration-surface.schema.json",
+  "title": "Integration Surface Registry",
+  "description": "Machine-readable inventory of PerfectCuboid CLI tools, verification pipeline, schemas, Frictionless datasets, OKF knowledge bundle, ARD manifest, and review contracts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project",
+    "repository",
+    "site_url",
+    "updated",
+    "licenses",
+    "discovery",
+    "governance",
+    "verification_pipeline",
+    "cli_tools",
+    "schemas",
+    "datasets",
+    "ledger_summary",
+    "review_protocol"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "project": {
+      "type": "string",
+      "minLength": 1
+    },
+    "repository": {
+      "type": "string",
+      "pattern": "^https://"
+    },
+    "site_url": {
+      "type": "string",
+      "pattern": "^https://"
+    },
+    "updated": {
+      "type": "string",
+      "pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+    },
+    "licenses": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code_and_proofs", "text_and_data"],
+      "properties": {
+        "code_and_proofs": { "type": "string", "minLength": 1 },
+        "text_and_data": { "type": "string", "minLength": 1 }
+      }
+    },
+    "discovery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ard_manifest", "okf_bundle_index", "okf_bundle_json", "transport_note"],
+      "properties": {
+        "ard_manifest": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path", "url", "spec"],
+          "properties": {
+            "path": { "type": "string" },
+            "url": { "type": "string", "pattern": "^https://" },
+            "spec": { "type": "string" }
+          }
+        },
+        "okf_bundle_index": { "$ref": "#/$defs/file_ref" },
+        "okf_bundle_json": { "$ref": "#/$defs/file_ref" },
+        "transport_note": { "type": "string", "minLength": 1 }
+      }
+    },
+    "governance": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "path", "url", "sha256", "purpose"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "path": { "type": "string", "minLength": 1 },
+          "url": { "type": "string", "pattern": "^https://" },
+          "sha256": { "$ref": "#/$defs/sha256" },
+          "purpose": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "verification_pipeline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entrypoint", "checks", "lean_build"],
+      "properties": {
+        "entrypoint": { "type": "string", "minLength": 1 },
+        "checks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "command"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "command": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "lean_build": { "type": "string", "minLength": 1 }
+      }
+    },
+    "cli_tools": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "path", "sha256", "category", "invocation", "purpose"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "path": { "type": "string", "minLength": 1 },
+          "sha256": { "$ref": "#/$defs/sha256" },
+          "category": { "type": "string", "enum": ["research", "verification", "generator"] },
+          "invocation": { "type": "string", "minLength": 1 },
+          "purpose": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "schemas": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "path", "url", "sha256", "title"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "path": { "type": "string", "minLength": 1 },
+          "url": { "type": "string", "pattern": "^https://" },
+          "sha256": { "$ref": "#/$defs/sha256" },
+          "title": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "datasets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["datapackage_path", "datapackage_sha256", "count", "resources"],
+      "properties": {
+        "datapackage_path": { "type": "string", "minLength": 1 },
+        "datapackage_sha256": { "$ref": "#/$defs/sha256" },
+        "count": { "type": "integer", "minimum": 1 },
+        "resources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "path", "format", "sha256", "description"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "path": { "type": "string", "minLength": 1 },
+              "format": { "type": "string", "minLength": 1 },
+              "sha256": { "$ref": "#/$defs/sha256" },
+              "description": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "ledger_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256",
+        "total_results",
+        "latest_id",
+        "by_status",
+        "by_novelty"
+      ],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "total_results": { "type": "integer", "minimum": 1 },
+        "latest_id": { "type": "string", "pattern": "^R-[0-9]{3}$" },
+        "by_status": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "by_novelty": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "review_protocol": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "request_schema", "response_schema", "convention", "a2a_runtime"],
+      "properties": {
+        "mode": { "type": "string", "const": "static-file-exchange" },
+        "request_schema": { "$ref": "#/$defs/file_ref" },
+        "response_schema": { "$ref": "#/$defs/file_ref" },
+        "convention": { "$ref": "#/$defs/file_ref" },
+        "a2a_runtime": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "rationale", "future_mapping"],
+          "properties": {
+            "status": { "type": "string", "enum": ["deferred", "active"] },
+            "rationale": { "type": "string", "minLength": 1 },
+            "future_mapping": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "file_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "url", "sha256"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "pattern": "^https://" },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "okf_version": "0.3",
+  "title": "PerfectCuboid Knowledge Bundle",
+  "description": "OKF v0.3 knowledge bundle for the PerfectCuboid research repository: machine-checked results ledger, Frictionless datasets, attested mathematical computations, review contracts, and multi-agent stewardship rules.",
+  "license": "CC-BY-4.0",
+  "updated": "2026-12-19",
+  "repository": "https://github.com/AtmanInfinity/PerfectCuboid",
+  "index_path": "site/okf/index.md",
+  "index_sha256": "31ff420a444c3c5d56d9583f9a5b24c199038e43361e624a83a04af3c085b450",
+  "ledger": {
+    "path": "results/ledger.json",
+    "sha256": "5429f7a08545f56587870e9c6013b54a1261e0f25e246acd9482aec802a6aee2",
+    "total_results": 18,
+    "latest_id": "R-018"
+  },
+  "datapackage": {
+    "path": "data/datapackage.json",
+    "sha256": "d099737ec5ee479845685d7e554a9252854ea27dbd2952c257c8d8fda10d5c1e",
+    "resource_count": 23
+  },
+  "trust_tier_mapping": {
+    "PROVED-LEAN": "machine-confirmed (Lean 4 kernel, standard axioms only)",
+    "COMPUTATIONAL": "machine-confirmed (reproducible script, data SHA-256, and pytest)",
+    "GOVERNANCE": "machine-confirmed (validated by tools/check_reports.py and tools/check_layout.py)"
+  },
+  "concepts": [
+    {
+      "id": "concepts/results-ledger",
+      "path": "concepts/results-ledger.md",
+      "type": "ResearchLedger",
+      "title": "Perfect Cuboid Results Ledger",
+      "status": "stable",
+      "trust_tier": "machine-confirmed",
+      "scientific_status": "MIXED-TAGGED",
+      "sha256": "bd5a8eb2eb5ce8bd75dc8bfe199ddfa358cd04c233a6dd0f4e604410b5db4a87"
+    },
+    {
+      "id": "concepts/data-package",
+      "path": "concepts/data-package.md",
+      "type": "DatasetCatalog",
+      "title": "Perfect Cuboid Frictionless Data Package",
+      "status": "stable",
+      "trust_tier": "machine-confirmed",
+      "scientific_status": "COMPUTATIONAL",
+      "sha256": "dab7d16a9d12a046d67e58f3ee6f44cf401002879bcc2ed0552f5bd5aaca4f9f"
+    },
+    {
+      "id": "concepts/fiber-status",
+      "path": "concepts/fiber-status.md",
+      "type": "Attested Computation",
+      "title": "Canonical Fiber Status Combiner",
+      "status": "stable",
+      "trust_tier": "machine-confirmed",
+      "scientific_status": "COMPUTATIONAL",
+      "sha256": "4e6b6ce1e033149a6c928b988d7baf13651f20468053970585b8fa3e4f1920dc"
+    },
+    {
+      "id": "concepts/certified-l-values",
+      "path": "concepts/certified-l-values.md",
+      "type": "Attested Computation",
+      "title": "Certified Central L-Value Enclosures (src/lcert)",
+      "status": "stable",
+      "trust_tier": "machine-confirmed",
+      "scientific_status": "COMPUTATIONAL",
+      "sha256": "83f5aee268f3af4abe55c96d3ada8236a5dba62e9610d9c38a0b844d47fd60b4"
+    },
+    {
+      "id": "concepts/covering-exclusions",
+      "path": "concepts/covering-exclusions.md",
+      "type": "Attested Computation",
+      "title": "Covering-Class Exclusions and PARI-Free 2-Selmer Certifier",
+      "status": "stable",
+      "trust_tier": "machine-confirmed",
+      "scientific_status": "COMPUTATIONAL",
+      "sha256": "873ea8df0f3565a9ecaf44edac93667ef4e735ff8aece7becad4da9d17299101"
+    },
+    {
+      "id": "concepts/verification-suite",
+      "path": "concepts/verification-suite.md",
+      "type": "Attested Computation",
+      "title": "Repository Verification Suite and Lean 4 Proof Build",
+      "status": "stable",
+      "trust_tier": "machine-confirmed",
+      "scientific_status": "PROVED-LEAN",
+      "sha256": "8bc9fccfe195fa2f47effa6c4403e47f7268809908efafb7e687eca722115f0a"
+    },
+    {
+      "id": "concepts/review-protocol",
+      "path": "concepts/review-protocol.md",
+      "type": "ReviewContract",
+      "title": "External Independent Review Contract (Static Exchange)",
+      "status": "stable",
+      "trust_tier": "machine-confirmed",
+      "scientific_status": "GOVERNANCE",
+      "sha256": "f347811825f3ceb8ef024432ba37e7b19bfba7a2a3184572f052e1a5cedee026"
+    },
+    {
+      "id": "concepts/agent-citizenship",
+      "path": "concepts/agent-citizenship.md",
+      "type": "GovernancePolicy",
+      "title": "Agent Citizenship, Schemas, and Stewardship Rules",
+      "status": "stable",
+      "trust_tier": "machine-confirmed",
+      "scientific_status": "GOVERNANCE",
+      "sha256": "a6558f83208d2bf59c8bae1f62794e927524dfbd7b8620f7d6e1eeb0124dab4f"
+    }
+  ]
+}

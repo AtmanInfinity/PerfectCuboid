@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atmaninfinity.github.io/PerfectCuboid/schemas/ard-manifest.schema.json",
+  "title": "ARD Static Discovery Manifest",
+  "description": "Schema for site/.well-known/ard.json following Agent Resource Discovery (ARD v0.91 / v1.0 & IETF draft-bu-dawn-ard-discovery-00).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["entries"],
+  "properties": {
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "@context",
+          "identifier",
+          "displayName",
+          "type",
+          "url",
+          "description",
+          "representativeQueries",
+          "trustManifest",
+          "metadata"
+        ],
+        "not": {
+          "required": ["url", "data"]
+        },
+        "properties": {
+          "@context": {
+            "type": "string",
+            "const": "https://agenticresourcediscovery.org/context/v1"
+          },
+          "identifier": {
+            "type": "string",
+            "pattern": "^urn:air:[a-z0-9.-]+:[a-z0-9._/-]+(:[a-z0-9._-]+)?$"
+          },
+          "displayName": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "type": "string",
+            "pattern": "^[a-z0-9!#$&^_.+-]+/[a-z0-9!#$&^_.+-]+$"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "representativeQueries": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 5,
+            "items": {
+              "type": "string",
+              "minLength": 3
+            }
+          },
+          "trustManifest": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["identity"],
+            "properties": {
+              "identity": {
+                "type": "string",
+                "pattern": "^https://"
+              }
+            }
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": {
+              "type": ["string", "number", "boolean"]
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -27,7 +27,8 @@ PARI's 2-descent are fixed with `setrand(1)`; see each script's docstring.
 
     python3 tools/check_all.py
 
-runs the layout, ledger, novelty, results-page, data-package, lint, commit-message and test checks.
+runs the layout, report/citation, ledger, novelty, results-page, discovery-surface, data-package,
+lint, commit-message and test checks.
 The tests include known answers from published tables (Cremona's curves, a published p-adic
 height, Bianchi's local height sets).
 

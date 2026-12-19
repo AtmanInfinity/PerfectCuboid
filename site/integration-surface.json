@@ -1,0 +1,449 @@
+{
+  "schema_version": "1.0.0",
+  "project": "PerfectCuboid",
+  "repository": "https://github.com/AtmanInfinity/PerfectCuboid",
+  "site_url": "https://atmaninfinity.github.io/PerfectCuboid/",
+  "updated": "2026-12-19",
+  "licenses": {
+    "code_and_proofs": "Apache-2.0",
+    "text_and_data": "CC-BY-4.0"
+  },
+  "discovery": {
+    "ard_manifest": {
+      "path": "site/.well-known/ard.json",
+      "url": "https://atmaninfinity.github.io/PerfectCuboid/.well-known/ard.json",
+      "spec": "ARD v0.91 / v1.0 and IETF draft-bu-dawn-ard-discovery-00"
+    },
+    "okf_bundle_index": {
+      "path": "site/okf/index.md",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/site/okf/index.md",
+      "sha256": "31ff420a444c3c5d56d9583f9a5b24c199038e43361e624a83a04af3c085b450"
+    },
+    "okf_bundle_json": {
+      "path": "site/okf/bundle.json",
+      "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
+      "sha256": "83c4bdcc06b0461044736db10fb9389b1e0fc8c13bd36b157eae93fdb239ebac"
+    },
+    "transport_note": "Static GitHub Pages serves .well-known/ard.json as application/json; IETF draft-bu-dawn-ard-discovery-00 proposes application/ard+json."
+  },
+  "governance": [
+    {
+      "id": "agent-citizenship",
+      "path": "docs/conventions/agent-citizenship.md",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/agent-citizenship.md",
+      "sha256": "9d66aaad76d900c2cc73d5d0e15c1c6f96b7c840f77d03d2f77b90103934d495",
+      "purpose": "Multi-agent stewardship rules, discovery surfaces, OKF mapping, and A2A deferral policy."
+    },
+    {
+      "id": "reports",
+      "path": "docs/conventions/reports.md",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/reports.md",
+      "sha256": "40ac74a9cb69b5bc9da35b8393aaa934fed0b4d04bd74bdaff2900daab786d4e",
+      "purpose": "Cycle and literature report naming, front-matter schemas, single bibliography, and licensing."
+    },
+    {
+      "id": "layout",
+      "path": "docs/conventions/layout.md",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/layout.md",
+      "sha256": "8019ae70cfaefe846f37a717590deee81c2d77948fa33754633b781b94427a31",
+      "purpose": "Research-compendium folder allowlist, file naming rules, and excluded artifact policy."
+    },
+    {
+      "id": "reviews",
+      "path": "docs/conventions/reviews.md",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/reviews.md",
+      "sha256": "45036b4f1192274060864742a8a1457997c4a360abbed0856fc5444fd9a36bab",
+      "purpose": "Static file-based external review request/response contract and archival rules."
+    },
+    {
+      "id": "program",
+      "path": "docs/program.md",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/program.md",
+      "sha256": "1c943d704378890cd062d8b1b0c0e28c4129e4061dead473d882a1db18de9dcc",
+      "purpose": "Project aim, scientific status tags, work cycles, and open research directions."
+    },
+    {
+      "id": "reproduce",
+      "path": "docs/reproduce.md",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/reproduce.md",
+      "sha256": "8845ffc950a5d1b52ed6d487967da0dc52b48792f466366913c76132961a98bf",
+      "purpose": "Exact software versions and commands to reproduce every recorded result."
+    }
+  ],
+  "verification_pipeline": {
+    "entrypoint": "python3 tools/check_all.py",
+    "checks": [
+      {
+        "name": "layout",
+        "command": "python3 tools/check_layout.py"
+      },
+      {
+        "name": "reports and citations",
+        "command": "python3 tools/check_reports.py"
+      },
+      {
+        "name": "results ledger",
+        "command": "python3 tools/check_ledger.py"
+      },
+      {
+        "name": "novelty gate",
+        "command": "python3 tools/check_novelty_gate.py"
+      },
+      {
+        "name": "results page is up to date",
+        "command": "sh -c cp site/results.md /tmp/results.before && python3 tools/build_results_page.py >/dev/null && cmp -s /tmp/results.before site/results.md"
+      },
+      {
+        "name": "discovery surfaces are up to date",
+        "command": "python3 tools/build_discovery.py --check"
+      },
+      {
+        "name": "data package",
+        "command": "frictionless validate data/datapackage.json"
+      },
+      {
+        "name": "code style",
+        "command": "ruff check src tests tools"
+      },
+      {
+        "name": "commit messages",
+        "command": "python3 tools/check_commits.py"
+      },
+      {
+        "name": "tests",
+        "command": "sh -c PYTHONPATH=src python3 -m pytest -q tests"
+      }
+    ],
+    "lean_build": "cd lean && lake build"
+  },
+  "cli_tools": [
+    {
+      "id": "fiber-status",
+      "path": "src/fiber_status.py",
+      "sha256": "855313f34b62865956ef49c54a802e14e9d0e28fc69ed63fa170c049f7bcfccd",
+      "category": "research",
+      "invocation": "PYTHONPATH=src python3 src/fiber_status.py M1 M2 OUT.csv --e3-census ... --covering ... --lcert ...",
+      "purpose": "Canonical combiner that computes per-fiber settled/open counts across all census and L-value tables."
+    },
+    {
+      "id": "covering-census",
+      "path": "src/covering_census.py",
+      "sha256": "3aedd500c5b276bd47a8923bcacd3566c2aa5ccdbb9e6a46dddd29abd982ffab",
+      "category": "research",
+      "invocation": "PYTHONPATH=src python3 src/covering_census.py OPEN.csv OUT.csv --processes 4 --timeout 30",
+      "purpose": "PARI-free 5-curve coupled 2-Selmer sieve plus E_+, E_-, E_tr rank-0 covering-class exclusions."
+    },
+    {
+      "id": "descent-cert",
+      "path": "src/descent_cert.py",
+      "sha256": "0e1ad74a052168ab839cfa2efe0dd1ad2042675184efd14503ddf253c010ed16",
+      "category": "verification",
+      "invocation": "PYTHONPATH=src python3 src/descent_cert.py --certify-census OUT.csv",
+      "purpose": "PARI-free positive-witness 2-Selmer rank-zero certificate generator and verifier."
+    },
+    {
+      "id": "lcert-census",
+      "path": "src/lcert_census.py",
+      "sha256": "713c59251e4bfa9be34bdde5d62e4612d6cba5c8462b29eb9ae2d88c04c5bd60",
+      "category": "research",
+      "invocation": "PYTHONPATH=src python3 src/lcert_census.py JOBS.csv OUT.csv --processes 4",
+      "purpose": "Certified central L(E, 1) partial-sum runner with explicit proved tail and rounding bounds."
+    },
+    {
+      "id": "check-all",
+      "path": "tools/check_all.py",
+      "sha256": "8997cba741feb7e6c51ad1aa659939c0dce1a1cee43f10e76f733267e152ea43",
+      "category": "verification",
+      "invocation": "python3 tools/check_all.py",
+      "purpose": "Master CI verification suite checking layout, reports, ledger, novelty gate, generated pages, data package, lint, commits, and pytest."
+    },
+    {
+      "id": "check-reports",
+      "path": "tools/check_reports.py",
+      "sha256": "7e7c92a298b8fcb607ecd7297a9c2a33304435ab339a296a85adf9cb64fceac0",
+      "category": "verification",
+      "invocation": "python3 tools/check_reports.py",
+      "purpose": "Validates cycle/literature report front matter, baseline commits, bibliography keys, search-log coverage, and local Markdown links."
+    },
+    {
+      "id": "build-results-page",
+      "path": "tools/build_results_page.py",
+      "sha256": "a8ebae5fa4c9f433e2e1f4fa7a8416280a5e1e96d9433c6394fdef028a2ac678",
+      "category": "generator",
+      "invocation": "python3 tools/build_results_page.py",
+      "purpose": "Renders site/results.md deterministically from results/ledger.json."
+    },
+    {
+      "id": "build-discovery",
+      "path": "tools/build_discovery.py",
+      "sha256": "2aa81e7c5a3498260705f44132a248c4f10f6375bcf227787f2f800e8b951672",
+      "category": "generator",
+      "invocation": "python3 tools/build_discovery.py [--check]",
+      "purpose": "Generates and verifies site/okf/, site/integration-surface.json, and site/.well-known/ard.json."
+    }
+  ],
+  "schemas": [
+    {
+      "name": "ard-manifest.schema.json",
+      "path": "schemas/ard-manifest.schema.json",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/schemas/ard-manifest.schema.json",
+      "sha256": "d69c3f57b5c542f1aa8c191f56c254722dc7511ab72af4a3e00e4cc040d0353a",
+      "title": "ARD Static Discovery Manifest"
+    },
+    {
+      "name": "cycle-report.schema.json",
+      "path": "schemas/cycle-report.schema.json",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/schemas/cycle-report.schema.json",
+      "sha256": "d9c15755ef4da26e74168c838ae3ae2a521771b18db28450077f5f658fd0c363",
+      "title": "PerfectCuboid cycle report front matter"
+    },
+    {
+      "name": "integration-surface.schema.json",
+      "path": "schemas/integration-surface.schema.json",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/schemas/integration-surface.schema.json",
+      "sha256": "7f5fd46c6a89d408d38358fdafcd05de8878fea556bec8b662cabd738ff96308",
+      "title": "Integration Surface Registry"
+    },
+    {
+      "name": "literature-report.schema.json",
+      "path": "schemas/literature-report.schema.json",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/schemas/literature-report.schema.json",
+      "sha256": "9b8b40fa3d26f9d52d668af0cb3f83b8238f706da3422a9dc01e040556e04433",
+      "title": "PerfectCuboid literature report front matter"
+    },
+    {
+      "name": "post.schema.json",
+      "path": "schemas/post.schema.json",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/schemas/post.schema.json",
+      "sha256": "5f0de7a26c94e93112e4a2128f35f471a3f93fea564e11605541f6ac9343cc03",
+      "title": "PerfectCuboid post front matter"
+    },
+    {
+      "name": "result.schema.json",
+      "path": "schemas/result.schema.json",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/schemas/result.schema.json",
+      "sha256": "ed9882b836d33e6a2f3748da89c1074594eb640b51df4b82d10b9d86cc1aaa2d",
+      "title": "PerfectCuboid result record"
+    },
+    {
+      "name": "review-request.schema.json",
+      "path": "schemas/review-request.schema.json",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/schemas/review-request.schema.json",
+      "sha256": "58a6d90e9449414de4c7f6f51b71a8a4ec37e4a8f815adbbcf31f115d2596698",
+      "title": "PerfectCuboid review request"
+    },
+    {
+      "name": "review-response.schema.json",
+      "path": "schemas/review-response.schema.json",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/schemas/review-response.schema.json",
+      "sha256": "c2e80303834321fabaf5698d577e6bb3e7d23c8c2ec71d1e56e987ae697a6d5f",
+      "title": "PerfectCuboid review response"
+    }
+  ],
+  "datasets": {
+    "datapackage_path": "data/datapackage.json",
+    "datapackage_sha256": "d099737ec5ee479845685d7e554a9252854ea27dbd2952c257c8d8fda10d5c1e",
+    "count": 23,
+    "resources": [
+      {
+        "name": "excluded_fibers_m101_150",
+        "path": "data/census/excluded_fibers_m101_150.csv",
+        "format": "csv",
+        "sha256": "e3afe06ab6536ae7597c571a2d36a1178c10b50007961ba7b80bf0285a34c472",
+        "description": "Fibers (m, n) with 101 <= m <= 150 for which E3 has rank 0 by 2-descent and torsion of order 4."
+      },
+      {
+        "name": "e3_lvalues_ambiguous_m2_150",
+        "path": "data/lvalues/e3_lvalues_ambiguous_m2_150.csv",
+        "format": "csv",
+        "sha256": "275960194b5ab04b4c101668be8fd5fec80b38051d0329448b5bd38825eb21bb",
+        "description": "L(E3,1) for fibers with m <= 150 where 2-descent left the rank undecided."
+      },
+      {
+        "name": "e3_lvalues_rank0_by_descent_m2_150",
+        "path": "data/lvalues/e3_lvalues_rank0_by_descent_m2_150.csv",
+        "format": "csv",
+        "sha256": "bb23ad9d90a64d69e4ad06486deb106c8095384ebdde759307014355f5728413",
+        "description": "L(E3,1) for every fiber with m <= 150 that 2-descent showed to have rank 0 (independent check)."
+      },
+      {
+        "name": "euler_bricks_primitive_oddedge_lt_1e6",
+        "path": "data/bricks/euler_bricks_primitive_oddedge_lt_1e6.csv",
+        "format": "csv",
+        "sha256": "65ac5db67c77111c4e821293b5db76b84264a35b9d5ba786222589f84fd5b651",
+        "description": "The 416 primitive Euler bricks with odd edge below 1,000,000."
+      },
+      {
+        "name": "e3_rank0_m151_250_pari_check",
+        "path": "data/census/e3_rank0_m151_250_pari_check.csv",
+        "format": "csv",
+        "sha256": "26e00f76e85756eb5d56cbf4313d0e1034a9ffdc1ce0177bb879e7ab124f6af1",
+        "description": "PARI check of 127 fibers (151 <= m <= 250) certified rank 0 by exact 2-isogeny descent: 2-descent bounds, torsion, and for some rows L(E3,1)."
+      },
+      {
+        "name": "pair_census_m101_150",
+        "path": "data/census/pair_census_m101_150.csv",
+        "format": "csv",
+        "sha256": "4e3b23b73d79afa4b39290d8915ceeb52d4c87c466ee233c9a48faaa478837c2",
+        "description": "PARI 2-descent (ellrank, setrand(1)) on the three pair curves z^2=(t^2+A^2)(t^2+B^2), (A,B) in {(U,V),(U,W),(V,W)}, for every admissible fiber 101 <= m <= 150."
+      },
+      {
+        "name": "e2_census_undecided_m101_150",
+        "path": "data/census/e2_census_undecided_m101_150.csv",
+        "format": "csv",
+        "sha256": "febbf6e58d92267ff53dcee794f61f9be83de8506ef0a0ff5b04487bf4c87b91",
+        "description": "PARI 2-descent and torsion points of the curves E_2a and E_2b (genus-2 quotient) for the 898 fibers with 101 <= m <= 150 not excluded by E3 or the pair curves."
+      },
+      {
+        "name": "e2b_isogeny_check_m101_150",
+        "path": "data/census/e2b_isogeny_check_m101_150.csv",
+        "format": "csv",
+        "sha256": "133c62b3738ddcba0d4e7988a0257ed0157e79b536738b2077c24337af65c2cf",
+        "description": "For each fiber excluded by E_2b, the PARI ellrank upper bound on each of its three 2-isogenous curves (setrand(7), 60 s limit)."
+      },
+      {
+        "name": "isogeny_rank_m101_150",
+        "path": "data/census/isogeny_rank_m101_150.csv",
+        "format": "csv",
+        "sha256": "74adb4adb7bb532e32a25ec30e4d0c6046a19412700c5d2d0d9453ebf44907d4",
+        "description": "Initial 519-fiber isogeny-class 2-descent table (1,557 rows, 92 excluded fibers) kept unchanged for provenance; omitted 121 fibers from the 640 left undecided by R-013 and is superseded by isogeny_rank_m101_150_complete.csv."
+      },
+      {
+        "name": "isogeny_rank_m101_150_complete",
+        "path": "data/census/isogeny_rank_m101_150_complete.csv",
+        "format": "csv",
+        "sha256": "f7248d500aff9cbdb333d662548e202eed6b583bd65befeb0027ac1d20c681dc",
+        "description": "Complete 640-fiber table (1,920 rows, 180 excluded fibers) for every candidate factor curve (E_UV, E_UW with torsion 4; E_2b with no torsion point of square X) on all 640 fibers with 101 ≤ m ≤ 150 undecided by R-013: rational isogeny class size and PARI ellrank upper bound on each curve (setrand(1), 60 s limit; -1 = time-out). rank0 is True when some bound is 0."
+      },
+      {
+        "name": "lcert_m101_150",
+        "path": "data/lvalues/lcert_m101_150.csv",
+        "format": "csv",
+        "sha256": "bc67a979b54489ec378d1abd184dc630c343327db10dd3e46941b120c0719c24",
+        "description": "Certified sums for L(E,1) (src/lcert) on candidate pair curves (E_UV, E_UW, E_VW with torsion 4, root number +1, no point found) of fibers with 101 ≤ m ≤ 150 undecided by R-013 and R-015: the 234 curves of the first run and the 23 E_UW curves run afterwards (data/lvalues/jobs/). S is the partial sum of the first `terms` terms; tail_bound and round_bound are proved bounds (docs/math/certified-l-values.md); certified is True when |S| > tail_bound + round_bound, i.e. L(E,1) ≠ 0. Recomputed 2026-12-18 with the bounds of that note."
+      },
+      {
+        "name": "e3_lcert_m2_150",
+        "path": "data/lvalues/e3_lcert_m2_150.csv",
+        "format": "csv",
+        "sha256": "f6752f4e7ee58b3021c25fdae779b1c699bb459973aee45cd4e1e8ec7d917a47",
+        "description": "Certified sums for L(E3,1) (src/lcert) on the 1,150 E3 curves with m ≤ 150 whose numerical L-value was nonzero (R-010, R-011). Columns as in lcert_m101_150; certified is True when |S| > tail_bound + round_bound, i.e. L(E3,1) ≠ 0. Recomputed 2026-12-18 with the bounds of docs/math/certified-l-values.md."
+      },
+      {
+        "name": "rootnumbers_open_m101_150",
+        "path": "data/census/rootnumbers_open_m101_150.csv",
+        "format": "csv",
+        "sha256": "cd827a964b12459979b6db06e2571633e1befe1158061e0ef5beadccf8bac97b",
+        "description": "PARI root numbers and 2-descent lower bounds of the four factor curves for the fibers with 101 ≤ m ≤ 150 open after R-013. Input of src/triage_open.py."
+      },
+      {
+        "name": "pair_lvalues_numeric_m101_150",
+        "path": "data/lvalues/pair_lvalues_numeric_m101_150.csv",
+        "format": "csv",
+        "sha256": "b15b870735723047e1dc83643988fa1d26af5b6b2cec1ec72069305cfd83f6ec",
+        "description": "PARI ellL1 numerical values (38 digits, not certified) for candidate pair curves; L1_zero marks values zero to working precision. Used only to label curves in src/triage_open.py, never to settle a fiber."
+      },
+      {
+        "name": "lcert_jobs_r016",
+        "path": "data/lvalues/jobs/lcert_m101_150_jobs.csv",
+        "format": "csv",
+        "sha256": "840869c7a51f69241ab881e13a9fd251071f8d683f9945fab5a806a972b1df2e",
+        "description": "Exact list of curves in the first certified-sum run of R-016 (input of src/lcert_census.py)."
+      },
+      {
+        "name": "lcert_jobs_r016_uw_untested",
+        "path": "data/lvalues/jobs/r016_uw_untested.csv",
+        "format": "csv",
+        "sha256": "82c1ecccc20df43a55d98fe474722badd833b8ced44908a0e9fb97696f72a2d0",
+        "description": "The 23 E_UW curves left out of the first R-016 run (numerical L-value zero), run afterwards."
+      },
+      {
+        "name": "lcert_jobs_e3",
+        "path": "data/lvalues/jobs/e3_lcert_m2_150_jobs.csv",
+        "format": "csv",
+        "sha256": "1be9172bb25c3768dfd71c3098e7afccf855d8dfb74f8c775730838e52902d71",
+        "description": "Exact list of E3 curves in the certified-sum runs of R-010 and R-011."
+      },
+      {
+        "name": "pari_free_2selmer_m101_150",
+        "path": "data/census/pari_free_2selmer_m101_150.csv",
+        "format": "csv",
+        "sha256": "f30b26efaa808c8e3e69ac96df653e5a79e208a51a355d90c2d8bd4d7d5cd59c",
+        "description": "Independent PARI-free positive-witness full 2-Selmer certification summary (src/descent_cert.py) across all descent-excluded factor curves in R-009, R-013, and complete R-015 for 101 ≤ m ≤ 150."
+      },
+      {
+        "name": "lcert_jobs_uv_cycle9",
+        "path": "data/lvalues/jobs/lcert_uv_cycle9_jobs.csv",
+        "format": "csv",
+        "sha256": "8eaf3361e03c9d7c99263b161f5087e0a4a68a5a05b53f69ce44fe2a35e788fc",
+        "description": "The 11 smallest untested LIVE E_UV candidate curves (conductor N <= 2e14) on the 423 open fibers of 101 ≤ m ≤ 150 tested in Cycle 9."
+      },
+      {
+        "name": "lcert_uv_cycle9_m101_150",
+        "path": "data/lvalues/lcert_uv_cycle9_m101_150.csv",
+        "format": "csv",
+        "sha256": "8dffc04faf4d55ac740017cb8b802b4328168b67dc6f08965222c423296baf7a",
+        "description": "Certified sums for L(E_UV, 1) (src/lcert) on the 11 smallest untested LIVE E_UV candidate curves (N <= 2e14) from Cycle 9; none certified (all |S| < 2e-7, consistent with rank >= 2)."
+      },
+      {
+        "name": "covering_m101_150",
+        "path": "data/census/covering_m101_150.csv",
+        "format": "csv",
+        "sha256": "f79f7af0244c894536cecedafebe7d9a80e19ba9165f5811482e1e1c63c92887",
+        "description": "Covering-class exclusions on all 423 fibers with 101 <= m <= 150 left open after R-013, R-015, and R-016: PARI-free 5-curve 2-Selmer + good-prime sieve counts and rank-0 / torsion results on E_+, E_-, and E_tr (295 fibers excluded; 187 PARI-free)."
+      },
+      {
+        "name": "lcert_jobs_covering_r018",
+        "path": "data/lvalues/jobs/covering_lcert_m101_150_jobs.csv",
+        "format": "csv",
+        "sha256": "e83661b35c41dfe88cd062af797c9160abc3d8477e946b395740a6e9f1d9e91d",
+        "description": "Exact list of 31 live even-parity covering and pair curves (w = +1, rk_lo = 0, N <= 4.807e14) on the 128 fibers with 101 <= m <= 150 open after R-017, input to src/lcert_census.py for R-018."
+      },
+      {
+        "name": "covering_lcert_m101_150",
+        "path": "data/lvalues/covering_lcert_m101_150.csv",
+        "format": "csv",
+        "sha256": "096410127d66952ba9b8ca9c0dff0dc56bf6004eeb1ccb42f2e904a07916f03e",
+        "description": "Certified sums for L(E,1) (src/lcert, src/lcert_census.py) on 31 live even-parity covering and pair curves (26 E_tr, 1 E_+, 1 E_-, 3 E_UV; N <= 4.807e14) of fibers with 101 <= m <= 150 open after R-017 (all having other_classes = 0 in covering_m101_150.csv). 22 curves certify L(E,1) != 0 (20 E_tr, 1 E_+, 1 E_-), excluding 22 further fibers (R-018)."
+      }
+    ]
+  },
+  "ledger_summary": {
+    "path": "results/ledger.json",
+    "sha256": "5429f7a08545f56587870e9c6013b54a1261e0f25e246acd9482aec802a6aee2",
+    "total_results": 18,
+    "latest_id": "R-018",
+    "by_status": {
+      "COMPUTATIONAL": 12,
+      "PROVED-LEAN": 6
+    },
+    "by_novelty": {
+      "extension": 8,
+      "known": 7,
+      "reproduction": 3
+    }
+  },
+  "review_protocol": {
+    "mode": "static-file-exchange",
+    "request_schema": {
+      "path": "schemas/review-request.schema.json",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/schemas/review-request.schema.json",
+      "sha256": "58a6d90e9449414de4c7f6f51b71a8a4ec37e4a8f815adbbcf31f115d2596698"
+    },
+    "response_schema": {
+      "path": "schemas/review-response.schema.json",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/schemas/review-response.schema.json",
+      "sha256": "c2e80303834321fabaf5698d577e6bb3e7d23c8c2ec71d1e56e987ae697a6d5f"
+    },
+    "convention": {
+      "path": "docs/conventions/reviews.md",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/reviews.md",
+      "sha256": "45036b4f1192274060864742a8a1457997c4a360abbed0856fc5444fd9a36bab"
+    },
+    "a2a_runtime": {
+      "status": "deferred",
+      "rationale": "PerfectCuboid is a static Git and GitHub Pages research compendium with no hosted runtime agent server; file-based review packages avoid unnecessary server/auth surface.",
+      "future_mapping": "If a hosted verification bot is later deployed, project its A2A v1.0 Agent Card from cli_tools, verification_pipeline, and review_protocol in this registry."
+    }
+  }
+}

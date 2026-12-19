@@ -4,7 +4,7 @@ title: Results
 permalink: /results.html
 ---
 
-Every result of the project, with its status. Generated from [`results/ledger.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/results/ledger.json); updated 2026-12-18.
+Every result of the project, with its status. Generated from [`results/ledger.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/results/ledger.json); updated 2026-12-19.
 
 Status tags are explained in [docs/program.md](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/program.md#status-tags).
 

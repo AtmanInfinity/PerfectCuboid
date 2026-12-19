@@ -16,5 +16,6 @@ rules on every change (see `.github/workflows/checks.yml`).
 | Cycle and literature reports | [reports.md](reports.md) | [JSON Schema 2020-12](https://json-schema.org/) front matter, bibliography & licensing |
 | Website style | [site.md](site.md) | colours, type and figure rules for `site/` |
 | External reviews | [reviews.md](reviews.md) | [JSON Schema 2020-12](https://json-schema.org/) request and response |
+| Agent citizenship and discovery | [agent-citizenship.md](agent-citizenship.md) | Multi-agent stewardship, [OKF v0.3](https://github.com/open-knowledge-format/open-knowledge-format), ARD, and Integration Surface Registry |
 | Releases and citation | [releases.md](releases.md) | [Semantic Versioning 2.0.0](https://semver.org/), [CFF 1.2](https://citation-file-format.github.io/) |
 | Text formatting | `.editorconfig` | [EditorConfig](https://editorconfig.org/) |
