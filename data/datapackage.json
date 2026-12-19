@@ -804,6 +804,140 @@
           }
         ]
       }
+    },
+    {
+      "name": "pari_free_2selmer_m101_150",
+      "type": "table",
+      "path": "census/pari_free_2selmer_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Independent PARI-free positive-witness full 2-Selmer certification summary (src/descent_cert.py) across all descent-excluded factor curves in R-009, R-013, and complete R-015 for 101 ≤ m ≤ 150.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer"
+          },
+          {
+            "name": "n",
+            "type": "integer"
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "source",
+            "type": "string"
+          },
+          {
+            "name": "isogeny_steps",
+            "type": "integer"
+          },
+          {
+            "name": "odd_primes",
+            "type": "integer"
+          },
+          {
+            "name": "selmer_dim",
+            "type": "integer"
+          },
+          {
+            "name": "rank_upper",
+            "type": "integer"
+          },
+          {
+            "name": "proved_rank0",
+            "type": "boolean"
+          },
+          {
+            "name": "cert_bytes",
+            "type": "integer"
+          },
+          {
+            "name": "verified",
+            "type": "boolean"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lcert_jobs_uv_cycle9",
+      "type": "table",
+      "path": "lvalues/jobs/lcert_uv_cycle9_jobs.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "The 11 smallest untested LIVE E_UV candidate curves (conductor N <= 2e14) on the 423 open fibers of 101 ≤ m ≤ 150 tested in Cycle 9.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer"
+          },
+          {
+            "name": "n",
+            "type": "integer"
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lcert_uv_cycle9_m101_150",
+      "type": "table",
+      "path": "lvalues/lcert_uv_cycle9_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Certified sums for L(E_UV, 1) (src/lcert) on the 11 smallest untested LIVE E_UV candidate curves (N <= 2e14) from Cycle 9; none certified (all |S| < 2e-7, consistent with rank >= 2).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer"
+          },
+          {
+            "name": "n",
+            "type": "integer"
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "conductor",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "S",
+            "type": "number"
+          },
+          {
+            "name": "tail_bound",
+            "type": "number"
+          },
+          {
+            "name": "round_bound",
+            "type": "number"
+          },
+          {
+            "name": "certified",
+            "type": "boolean"
+          }
+        ]
+      }
     }
   ],
   "name": "perfect-cuboid-data",
