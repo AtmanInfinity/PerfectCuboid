@@ -17,22 +17,50 @@
     "okf_bundle_index": {
       "path": "site/okf/index.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/site/okf/index.md",
-      "sha256": "31ff420a444c3c5d56d9583f9a5b24c199038e43361e624a83a04af3c085b450"
+      "sha256": "e50fc8c9e31060e836e569fa7374001eceb9f45b77c067ac5ae848d660c1e08b"
     },
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "83c4bdcc06b0461044736db10fb9389b1e0fc8c13bd36b157eae93fdb239ebac"
+      "sha256": "6468d962b9a7d34473d58397ebc36fa5349faf55fb08ef863e9cc036e570fd30"
+    },
+    "prov_graph": {
+      "path": "site/provenance/prov.jsonld",
+      "url": "https://atmaninfinity.github.io/PerfectCuboid/provenance/prov.jsonld",
+      "sha256": "e23d49075a9b96fda7055c9f8d9d49a2cdc0b5b29bebcbad23d4739dd7907db9"
+    },
+    "ro_crate": {
+      "path": "site/ro-crate-metadata.json",
+      "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
+      "sha256": "8fabb398decd4c31b0d42221f712e508d3c9bc85a903257fce1a4a02f4194d68"
     },
     "transport_note": "Static GitHub Pages serves .well-known/ard.json as application/json; IETF draft-bu-dawn-ard-discovery-00 proposes application/ard+json."
+  },
+  "fair_profile": {
+    "doi_status": "pending-first-zenodo-release",
+    "msc2020_codes": [
+      "11D25",
+      "11G05",
+      "11Y50",
+      "68V20"
+    ],
+    "standards": [
+      "JSON Schema 2020-12",
+      "Frictionless Data Package",
+      "CFF 1.2",
+      "OKF v0.3",
+      "ARD v0.91/v1.0",
+      "W3C PROV-JSONLD",
+      "RO-Crate 1.1"
+    ]
   },
   "governance": [
     {
       "id": "agent-citizenship",
       "path": "docs/conventions/agent-citizenship.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/agent-citizenship.md",
-      "sha256": "9d66aaad76d900c2cc73d5d0e15c1c6f96b7c840f77d03d2f77b90103934d495",
-      "purpose": "Multi-agent stewardship rules, discovery surfaces, OKF mapping, and A2A deferral policy."
+      "sha256": "8b4bf79d57233f6376bb6f3e56724e6d1aa7a150eb75eaa29a1b30adbd15e73f",
+      "purpose": "Multi-agent stewardship rules, discovery surfaces, OKF/PROV/RO-Crate/FAIR alignment, and A2A deferral policy."
     },
     {
       "id": "reports",
@@ -45,7 +73,7 @@
       "id": "layout",
       "path": "docs/conventions/layout.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/layout.md",
-      "sha256": "8019ae70cfaefe846f37a717590deee81c2d77948fa33754633b781b94427a31",
+      "sha256": "02567d974756e7616ba9c4aaa190b07c88d2453a00abdcd152eaf503b2a2161c",
       "purpose": "Research-compendium folder allowlist, file naming rules, and excluded artifact policy."
     },
     {
@@ -155,7 +183,7 @@
       "sha256": "8997cba741feb7e6c51ad1aa659939c0dce1a1cee43f10e76f733267e152ea43",
       "category": "verification",
       "invocation": "python3 tools/check_all.py",
-      "purpose": "Master CI verification suite checking layout, reports, ledger, novelty gate, generated pages, data package, lint, commits, and pytest."
+      "purpose": "Master CI verification suite checking layout, reports, ledger, novelty gate, generated pages/surfaces, data package, lint, commits, and pytest."
     },
     {
       "id": "check-reports",
@@ -176,10 +204,10 @@
     {
       "id": "build-discovery",
       "path": "tools/build_discovery.py",
-      "sha256": "2aa81e7c5a3498260705f44132a248c4f10f6375bcf227787f2f800e8b951672",
+      "sha256": "6f3250f4e515e7f13e2f0a7df2437594ee2b72fd7eb4945fe46c68a9c92da38a",
       "category": "generator",
       "invocation": "python3 tools/build_discovery.py [--check]",
-      "purpose": "Generates and verifies site/okf/, site/integration-surface.json, and site/.well-known/ard.json."
+      "purpose": "Generates and verifies site/provenance/prov.jsonld, site/okf/, site/ro-crate-metadata.json, site/integration-surface.json, and site/.well-known/ard.json."
     }
   ],
   "schemas": [
@@ -201,7 +229,7 @@
       "name": "integration-surface.schema.json",
       "path": "schemas/integration-surface.schema.json",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/schemas/integration-surface.schema.json",
-      "sha256": "7f5fd46c6a89d408d38358fdafcd05de8878fea556bec8b662cabd738ff96308",
+      "sha256": "da678945d1830c2a0fa4dbdf702ea61aaf2bc150500cb95339701a9b540d9a64",
       "title": "Integration Surface Registry"
     },
     {

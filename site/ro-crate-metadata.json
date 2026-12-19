@@ -1,0 +1,879 @@
+{
+  "@context": "https://w3id.org/ro/crate/1.1/context",
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.1"
+      },
+      "about": {
+        "@id": "./"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "name": "Does a Perfect Cuboid Exist? Results, data and machine-checked proofs",
+      "description": "Machine-checked necessary conditions, computations and data on the perfect cuboid problem, produced by AI agents.",
+      "url": "https://atmaninfinity.github.io/PerfectCuboid/",
+      "codeRepository": "https://github.com/AtmanInfinity/PerfectCuboid",
+      "datePublished": "2026-12-19",
+      "creator": {
+        "@id": "#org-atmaninfinity"
+      },
+      "license": [
+        {
+          "@id": "https://spdx.org/licenses/Apache-2.0"
+        },
+        {
+          "@id": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "keywords": [
+        "perfect cuboid",
+        "Euler brick",
+        "number theory",
+        "Lean 4",
+        "elliptic curves"
+      ],
+      "about": [
+        {
+          "@id": "https://zbmath.org/classification/?q=cc:11D25"
+        },
+        {
+          "@id": "https://zbmath.org/classification/?q=cc:11G05"
+        },
+        {
+          "@id": "https://zbmath.org/classification/?q=cc:11Y50"
+        },
+        {
+          "@id": "https://zbmath.org/classification/?q=cc:68V20"
+        }
+      ],
+      "hasPart": [
+        {
+          "@id": "results/ledger.json"
+        },
+        {
+          "@id": "data/datapackage.json"
+        },
+        {
+          "@id": "site/provenance/prov.jsonld"
+        },
+        {
+          "@id": "site/okf/bundle.json"
+        },
+        {
+          "@id": "data/census/excluded_fibers_m101_150.csv"
+        },
+        {
+          "@id": "data/lvalues/e3_lvalues_ambiguous_m2_150.csv"
+        },
+        {
+          "@id": "data/lvalues/e3_lvalues_rank0_by_descent_m2_150.csv"
+        },
+        {
+          "@id": "data/bricks/euler_bricks_primitive_oddedge_lt_1e6.csv"
+        },
+        {
+          "@id": "data/census/e3_rank0_m151_250_pari_check.csv"
+        },
+        {
+          "@id": "data/census/pair_census_m101_150.csv"
+        },
+        {
+          "@id": "data/census/e2_census_undecided_m101_150.csv"
+        },
+        {
+          "@id": "data/census/e2b_isogeny_check_m101_150.csv"
+        },
+        {
+          "@id": "data/census/isogeny_rank_m101_150.csv"
+        },
+        {
+          "@id": "data/census/isogeny_rank_m101_150_complete.csv"
+        },
+        {
+          "@id": "data/lvalues/lcert_m101_150.csv"
+        },
+        {
+          "@id": "data/lvalues/e3_lcert_m2_150.csv"
+        },
+        {
+          "@id": "data/census/rootnumbers_open_m101_150.csv"
+        },
+        {
+          "@id": "data/lvalues/pair_lvalues_numeric_m101_150.csv"
+        },
+        {
+          "@id": "data/lvalues/jobs/lcert_m101_150_jobs.csv"
+        },
+        {
+          "@id": "data/lvalues/jobs/r016_uw_untested.csv"
+        },
+        {
+          "@id": "data/lvalues/jobs/e3_lcert_m2_150_jobs.csv"
+        },
+        {
+          "@id": "data/census/pari_free_2selmer_m101_150.csv"
+        },
+        {
+          "@id": "data/lvalues/jobs/lcert_uv_cycle9_jobs.csv"
+        },
+        {
+          "@id": "data/lvalues/lcert_uv_cycle9_m101_150.csv"
+        },
+        {
+          "@id": "data/census/covering_m101_150.csv"
+        },
+        {
+          "@id": "data/lvalues/jobs/covering_lcert_m101_150_jobs.csv"
+        },
+        {
+          "@id": "data/lvalues/covering_lcert_m101_150.csv"
+        },
+        {
+          "@id": "src/fiber_status.py"
+        },
+        {
+          "@id": "src/covering_census.py"
+        },
+        {
+          "@id": "src/descent_cert.py"
+        },
+        {
+          "@id": "src/lcert_census.py"
+        },
+        {
+          "@id": "tools/check_all.py"
+        },
+        {
+          "@id": "tools/check_reports.py"
+        },
+        {
+          "@id": "tools/build_results_page.py"
+        },
+        {
+          "@id": "tools/build_discovery.py"
+        }
+      ],
+      "mentions": [
+        {
+          "@id": "#action-covering-census"
+        },
+        {
+          "@id": "#action-covering-lcert"
+        },
+        {
+          "@id": "#action-repository-verification"
+        }
+      ]
+    },
+    {
+      "@id": "results/ledger.json",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "PerfectCuboid Results Ledger",
+      "description": "Authoritative ledger of 18 verified results (R-001–R-018).",
+      "encodingFormat": "application/json",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/results/ledger.json",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "5429f7a08545f56587870e9c6013b54a1261e0f25e246acd9482aec802a6aee2"
+    },
+    {
+      "@id": "data/datapackage.json",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "Frictionless Data Package Descriptor",
+      "description": "Column schemas for 23 tabular datasets.",
+      "encodingFormat": "application/json",
+      "conformsTo": {
+        "@id": "https://datapackage.org/"
+      },
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "d099737ec5ee479845685d7e554a9252854ea27dbd2952c257c8d8fda10d5c1e"
+    },
+    {
+      "@id": "site/provenance/prov.jsonld",
+      "@type": "File",
+      "name": "W3C PROV-JSONLD Provenance Graph",
+      "description": "Linked-data provenance graph linking ledger results, cycles, AI agents, evidence digests, and verification events.",
+      "encodingFormat": "application/ld+json",
+      "conformsTo": {
+        "@id": "https://www.w3.org/TR/prov-dm/"
+      },
+      "url": "https://atmaninfinity.github.io/PerfectCuboid/provenance/prov.jsonld",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "e23d49075a9b96fda7055c9f8d9d49a2cdc0b5b29bebcbad23d4739dd7907db9"
+    },
+    {
+      "@id": "site/okf/bundle.json",
+      "@type": "File",
+      "name": "OKF v0.3 Knowledge Bundle Index",
+      "description": "Open Knowledge Format v0.3 bundle index for agent-consumable knowledge interoperability.",
+      "encodingFormat": "application/json",
+      "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "6468d962b9a7d34473d58397ebc36fa5349faf55fb08ef863e9cc036e570fd30"
+    },
+    {
+      "@id": "data/census/excluded_fibers_m101_150.csv",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "excluded_fibers_m101_150",
+      "description": "Fibers (m, n) with 101 <= m <= 150 for which E3 has rank 0 by 2-descent and torsion of order 4.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/excluded_fibers_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "e3afe06ab6536ae7597c571a2d36a1178c10b50007961ba7b80bf0285a34c472"
+    },
+    {
+      "@id": "data/lvalues/e3_lvalues_ambiguous_m2_150.csv",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "e3_lvalues_ambiguous_m2_150",
+      "description": "L(E3,1) for fibers with m <= 150 where 2-descent left the rank undecided.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/e3_lvalues_ambiguous_m2_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "275960194b5ab04b4c101668be8fd5fec80b38051d0329448b5bd38825eb21bb"
+    },
+    {
+      "@id": "data/lvalues/e3_lvalues_rank0_by_descent_m2_150.csv",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "e3_lvalues_rank0_by_descent_m2_150",
+      "description": "L(E3,1) for every fiber with m <= 150 that 2-descent showed to have rank 0 (independent check).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/e3_lvalues_rank0_by_descent_m2_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "bb23ad9d90a64d69e4ad06486deb106c8095384ebdde759307014355f5728413"
+    },
+    {
+      "@id": "data/bricks/euler_bricks_primitive_oddedge_lt_1e6.csv",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "euler_bricks_primitive_oddedge_lt_1e6",
+      "description": "The 416 primitive Euler bricks with odd edge below 1,000,000.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/bricks/euler_bricks_primitive_oddedge_lt_1e6.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "65ac5db67c77111c4e821293b5db76b84264a35b9d5ba786222589f84fd5b651"
+    },
+    {
+      "@id": "data/census/e3_rank0_m151_250_pari_check.csv",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "e3_rank0_m151_250_pari_check",
+      "description": "PARI check of 127 fibers (151 <= m <= 250) certified rank 0 by exact 2-isogeny descent: 2-descent bounds, torsion, and for some rows L(E3,1).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/e3_rank0_m151_250_pari_check.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "26e00f76e85756eb5d56cbf4313d0e1034a9ffdc1ce0177bb879e7ab124f6af1"
+    },
+    {
+      "@id": "data/census/pair_census_m101_150.csv",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "pair_census_m101_150",
+      "description": "PARI 2-descent (ellrank, setrand(1)) on the three pair curves z^2=(t^2+A^2)(t^2+B^2), (A,B) in {(U,V),(U,W),(V,W)}, for every admissible fiber 101 <= m <= 150.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/pair_census_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "4e3b23b73d79afa4b39290d8915ceeb52d4c87c466ee233c9a48faaa478837c2"
+    },
+    {
+      "@id": "data/census/e2_census_undecided_m101_150.csv",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "e2_census_undecided_m101_150",
+      "description": "PARI 2-descent and torsion points of the curves E_2a and E_2b (genus-2 quotient) for the 898 fibers with 101 <= m <= 150 not excluded by E3 or the pair curves.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/e2_census_undecided_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "febbf6e58d92267ff53dcee794f61f9be83de8506ef0a0ff5b04487bf4c87b91"
+    },
+    {
+      "@id": "data/census/e2b_isogeny_check_m101_150.csv",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "e2b_isogeny_check_m101_150",
+      "description": "For each fiber excluded by E_2b, the PARI ellrank upper bound on each of its three 2-isogenous curves (setrand(7), 60 s limit).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/e2b_isogeny_check_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "133c62b3738ddcba0d4e7988a0257ed0157e79b536738b2077c24337af65c2cf"
+    },
+    {
+      "@id": "data/census/isogeny_rank_m101_150.csv",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "isogeny_rank_m101_150",
+      "description": "Initial 519-fiber isogeny-class 2-descent table (1,557 rows, 92 excluded fibers) kept unchanged for provenance; omitted 121 fibers from the 640 left undecided by R-013 and is superseded by isogeny_rank_m101_150_complete.csv.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/isogeny_rank_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "74adb4adb7bb532e32a25ec30e4d0c6046a19412700c5d2d0d9453ebf44907d4"
+    },
+    {
+      "@id": "data/census/isogeny_rank_m101_150_complete.csv",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "isogeny_rank_m101_150_complete",
+      "description": "Complete 640-fiber table (1,920 rows, 180 excluded fibers) for every candidate factor curve (E_UV, E_UW with torsion 4; E_2b with no torsion point of square X) on all 640 fibers with 101 ≤ m ≤ 150 undecided by R-013: rational isogeny class size and PARI ellrank upper bound on each curve (setrand(1), 60 s limit; -1 = time-out). rank0 is True when some bound is 0.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/isogeny_rank_m101_150_complete.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "f7248d500aff9cbdb333d662548e202eed6b583bd65befeb0027ac1d20c681dc"
+    },
+    {
+      "@id": "data/lvalues/lcert_m101_150.csv",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "lcert_m101_150",
+      "description": "Certified sums for L(E,1) (src/lcert) on candidate pair curves (E_UV, E_UW, E_VW with torsion 4, root number +1, no point found) of fibers with 101 ≤ m ≤ 150 undecided by R-013 and R-015: the 234 curves of the first run and the 23 E_UW curves run afterwards (data/lvalues/jobs/). S is the partial sum of the first `terms` terms; tail_bound and round_bound are proved bounds (docs/math/certified-l-values.md); certified is True when |S| > tail_bound + round_bound, i.e. L(E,1) ≠ 0. Recomputed 2026-12-18 with the bounds of that note.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/lcert_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "bc67a979b54489ec378d1abd184dc630c343327db10dd3e46941b120c0719c24"
+    },
+    {
+      "@id": "data/lvalues/e3_lcert_m2_150.csv",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "e3_lcert_m2_150",
+      "description": "Certified sums for L(E3,1) (src/lcert) on the 1,150 E3 curves with m ≤ 150 whose numerical L-value was nonzero (R-010, R-011). Columns as in lcert_m101_150; certified is True when |S| > tail_bound + round_bound, i.e. L(E3,1) ≠ 0. Recomputed 2026-12-18 with the bounds of docs/math/certified-l-values.md.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/e3_lcert_m2_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "f6752f4e7ee58b3021c25fdae779b1c699bb459973aee45cd4e1e8ec7d917a47"
+    },
+    {
+      "@id": "data/census/rootnumbers_open_m101_150.csv",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "rootnumbers_open_m101_150",
+      "description": "PARI root numbers and 2-descent lower bounds of the four factor curves for the fibers with 101 ≤ m ≤ 150 open after R-013. Input of src/triage_open.py.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/rootnumbers_open_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "cd827a964b12459979b6db06e2571633e1befe1158061e0ef5beadccf8bac97b"
+    },
+    {
+      "@id": "data/lvalues/pair_lvalues_numeric_m101_150.csv",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "pair_lvalues_numeric_m101_150",
+      "description": "PARI ellL1 numerical values (38 digits, not certified) for candidate pair curves; L1_zero marks values zero to working precision. Used only to label curves in src/triage_open.py, never to settle a fiber.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/pair_lvalues_numeric_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "b15b870735723047e1dc83643988fa1d26af5b6b2cec1ec72069305cfd83f6ec"
+    },
+    {
+      "@id": "data/lvalues/jobs/lcert_m101_150_jobs.csv",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "lcert_jobs_r016",
+      "description": "Exact list of curves in the first certified-sum run of R-016 (input of src/lcert_census.py).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/jobs/lcert_m101_150_jobs.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "840869c7a51f69241ab881e13a9fd251071f8d683f9945fab5a806a972b1df2e"
+    },
+    {
+      "@id": "data/lvalues/jobs/r016_uw_untested.csv",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "lcert_jobs_r016_uw_untested",
+      "description": "The 23 E_UW curves left out of the first R-016 run (numerical L-value zero), run afterwards.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/jobs/r016_uw_untested.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "82c1ecccc20df43a55d98fe474722badd833b8ced44908a0e9fb97696f72a2d0"
+    },
+    {
+      "@id": "data/lvalues/jobs/e3_lcert_m2_150_jobs.csv",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "lcert_jobs_e3",
+      "description": "Exact list of E3 curves in the certified-sum runs of R-010 and R-011.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/jobs/e3_lcert_m2_150_jobs.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "1be9172bb25c3768dfd71c3098e7afccf855d8dfb74f8c775730838e52902d71"
+    },
+    {
+      "@id": "data/census/pari_free_2selmer_m101_150.csv",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "pari_free_2selmer_m101_150",
+      "description": "Independent PARI-free positive-witness full 2-Selmer certification summary (src/descent_cert.py) across all descent-excluded factor curves in R-009, R-013, and complete R-015 for 101 ≤ m ≤ 150.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/pari_free_2selmer_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "f30b26efaa808c8e3e69ac96df653e5a79e208a51a355d90c2d8bd4d7d5cd59c"
+    },
+    {
+      "@id": "data/lvalues/jobs/lcert_uv_cycle9_jobs.csv",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "lcert_jobs_uv_cycle9",
+      "description": "The 11 smallest untested LIVE E_UV candidate curves (conductor N <= 2e14) on the 423 open fibers of 101 ≤ m ≤ 150 tested in Cycle 9.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/jobs/lcert_uv_cycle9_jobs.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "8eaf3361e03c9d7c99263b161f5087e0a4a68a5a05b53f69ce44fe2a35e788fc"
+    },
+    {
+      "@id": "data/lvalues/lcert_uv_cycle9_m101_150.csv",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "lcert_uv_cycle9_m101_150",
+      "description": "Certified sums for L(E_UV, 1) (src/lcert) on the 11 smallest untested LIVE E_UV candidate curves (N <= 2e14) from Cycle 9; none certified (all |S| < 2e-7, consistent with rank >= 2).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/lcert_uv_cycle9_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "8dffc04faf4d55ac740017cb8b802b4328168b67dc6f08965222c423296baf7a"
+    },
+    {
+      "@id": "data/census/covering_m101_150.csv",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "covering_m101_150",
+      "description": "Covering-class exclusions on all 423 fibers with 101 <= m <= 150 left open after R-013, R-015, and R-016: PARI-free 5-curve 2-Selmer + good-prime sieve counts and rank-0 / torsion results on E_+, E_-, and E_tr (295 fibers excluded; 187 PARI-free).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "f79f7af0244c894536cecedafebe7d9a80e19ba9165f5811482e1e1c63c92887"
+    },
+    {
+      "@id": "data/lvalues/jobs/covering_lcert_m101_150_jobs.csv",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "lcert_jobs_covering_r018",
+      "description": "Exact list of 31 live even-parity covering and pair curves (w = +1, rk_lo = 0, N <= 4.807e14) on the 128 fibers with 101 <= m <= 150 open after R-017, input to src/lcert_census.py for R-018.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/jobs/covering_lcert_m101_150_jobs.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "e83661b35c41dfe88cd062af797c9160abc3d8477e946b395740a6e9f1d9e91d"
+    },
+    {
+      "@id": "data/lvalues/covering_lcert_m101_150.csv",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "covering_lcert_m101_150",
+      "description": "Certified sums for L(E,1) (src/lcert, src/lcert_census.py) on 31 live even-parity covering and pair curves (26 E_tr, 1 E_+, 1 E_-, 3 E_UV; N <= 4.807e14) of fibers with 101 <= m <= 150 open after R-017 (all having other_classes = 0 in covering_m101_150.csv). 22 curves certify L(E,1) != 0 (20 E_tr, 1 E_+, 1 E_-), excluding 22 further fibers (R-018).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/covering_lcert_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "096410127d66952ba9b8ca9c0dff0dc56bf6004eeb1ccb42f2e904a07916f03e"
+    },
+    {
+      "@id": "src/fiber_status.py",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "fiber-status",
+      "description": "Canonical combiner that computes per-fiber settled/open counts across all census and L-value tables.",
+      "programmingLanguage": "Python",
+      "encodingFormat": "text/x-python",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/fiber_status.py",
+      "license": {
+        "@id": "https://spdx.org/licenses/Apache-2.0"
+      },
+      "sha256": "855313f34b62865956ef49c54a802e14e9d0e28fc69ed63fa170c049f7bcfccd"
+    },
+    {
+      "@id": "src/covering_census.py",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "covering-census",
+      "description": "PARI-free 5-curve coupled 2-Selmer sieve plus E_+, E_-, E_tr rank-0 covering-class exclusions.",
+      "programmingLanguage": "Python",
+      "encodingFormat": "text/x-python",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/covering_census.py",
+      "license": {
+        "@id": "https://spdx.org/licenses/Apache-2.0"
+      },
+      "sha256": "3aedd500c5b276bd47a8923bcacd3566c2aa5ccdbb9e6a46dddd29abd982ffab"
+    },
+    {
+      "@id": "src/descent_cert.py",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "descent-cert",
+      "description": "PARI-free positive-witness 2-Selmer rank-zero certificate generator and verifier.",
+      "programmingLanguage": "Python",
+      "encodingFormat": "text/x-python",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/descent_cert.py",
+      "license": {
+        "@id": "https://spdx.org/licenses/Apache-2.0"
+      },
+      "sha256": "0e1ad74a052168ab839cfa2efe0dd1ad2042675184efd14503ddf253c010ed16"
+    },
+    {
+      "@id": "src/lcert_census.py",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "lcert-census",
+      "description": "Certified central L(E, 1) partial-sum runner with explicit proved tail and rounding bounds.",
+      "programmingLanguage": "Python",
+      "encodingFormat": "text/x-python",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/lcert_census.py",
+      "license": {
+        "@id": "https://spdx.org/licenses/Apache-2.0"
+      },
+      "sha256": "713c59251e4bfa9be34bdde5d62e4612d6cba5c8462b29eb9ae2d88c04c5bd60"
+    },
+    {
+      "@id": "tools/check_all.py",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "check-all",
+      "description": "Master CI verification suite checking layout, reports, ledger, novelty gate, generated pages/surfaces, data package, lint, commits, and pytest.",
+      "programmingLanguage": "Python",
+      "encodingFormat": "text/x-python",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tools/check_all.py",
+      "license": {
+        "@id": "https://spdx.org/licenses/Apache-2.0"
+      },
+      "sha256": "8997cba741feb7e6c51ad1aa659939c0dce1a1cee43f10e76f733267e152ea43"
+    },
+    {
+      "@id": "tools/check_reports.py",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "check-reports",
+      "description": "Validates cycle/literature report front matter, baseline commits, bibliography keys, search-log coverage, and local Markdown links.",
+      "programmingLanguage": "Python",
+      "encodingFormat": "text/x-python",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tools/check_reports.py",
+      "license": {
+        "@id": "https://spdx.org/licenses/Apache-2.0"
+      },
+      "sha256": "7e7c92a298b8fcb607ecd7297a9c2a33304435ab339a296a85adf9cb64fceac0"
+    },
+    {
+      "@id": "tools/build_results_page.py",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "build-results-page",
+      "description": "Renders site/results.md deterministically from results/ledger.json.",
+      "programmingLanguage": "Python",
+      "encodingFormat": "text/x-python",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tools/build_results_page.py",
+      "license": {
+        "@id": "https://spdx.org/licenses/Apache-2.0"
+      },
+      "sha256": "a8ebae5fa4c9f433e2e1f4fa7a8416280a5e1e96d9433c6394fdef028a2ac678"
+    },
+    {
+      "@id": "tools/build_discovery.py",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "build-discovery",
+      "description": "Generates and verifies site/provenance/prov.jsonld, site/okf/, site/ro-crate-metadata.json, site/integration-surface.json, and site/.well-known/ard.json.",
+      "programmingLanguage": "Python",
+      "encodingFormat": "text/x-python",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tools/build_discovery.py",
+      "license": {
+        "@id": "https://spdx.org/licenses/Apache-2.0"
+      },
+      "sha256": "6f3250f4e515e7f13e2f0a7df2437594ee2b72fd7eb4945fe46c68a9c92da38a"
+    },
+    {
+      "@id": "#org-atmaninfinity",
+      "@type": "Organization",
+      "name": "AtmanInfinity",
+      "url": "https://github.com/AtmanInfinity/PerfectCuboid"
+    },
+    {
+      "@id": "https://spdx.org/licenses/Apache-2.0",
+      "@type": "CreativeWork",
+      "name": "Apache License 2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0"
+    },
+    {
+      "@id": "https://creativecommons.org/licenses/by/4.0/",
+      "@type": "CreativeWork",
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@id": "https://zbmath.org/classification/?q=cc:11D25",
+      "@type": "DefinedTerm",
+      "termCode": "11D25",
+      "name": "Cubic and quartic Diophantine equations",
+      "inDefinedTermSet": "MSC2020"
+    },
+    {
+      "@id": "https://zbmath.org/classification/?q=cc:11G05",
+      "@type": "DefinedTerm",
+      "termCode": "11G05",
+      "name": "Elliptic curves over global fields",
+      "inDefinedTermSet": "MSC2020"
+    },
+    {
+      "@id": "https://zbmath.org/classification/?q=cc:11Y50",
+      "@type": "DefinedTerm",
+      "termCode": "11Y50",
+      "name": "Computer solution of Diophantine equations",
+      "inDefinedTermSet": "MSC2020"
+    },
+    {
+      "@id": "https://zbmath.org/classification/?q=cc:68V20",
+      "@type": "DefinedTerm",
+      "termCode": "68V20",
+      "name": "Formalization of mathematics in connection with theorem provers",
+      "inDefinedTermSet": "MSC2020"
+    },
+    {
+      "@id": "#software-pari-gp",
+      "@type": "SoftwareApplication",
+      "name": "PARI/GP",
+      "softwareVersion": "2.19.1",
+      "url": "https://pari.math.u-bordeaux.fr/"
+    },
+    {
+      "@id": "#software-cypari2",
+      "@type": "SoftwareApplication",
+      "name": "cypari2",
+      "softwareVersion": "2.2.9",
+      "url": "https://github.com/sagemath/cypari2"
+    },
+    {
+      "@id": "#software-python",
+      "@type": "SoftwareApplication",
+      "name": "Python",
+      "softwareVersion": "3.13",
+      "url": "https://www.python.org/"
+    },
+    {
+      "@id": "#software-gcc",
+      "@type": "SoftwareApplication",
+      "name": "GCC",
+      "softwareVersion": "13.3.0",
+      "url": "https://gcc.gnu.org/"
+    },
+    {
+      "@id": "#software-lean4",
+      "@type": "SoftwareApplication",
+      "name": "Lean 4",
+      "softwareVersion": "4.37.0",
+      "url": "https://lean-lang.org/"
+    },
+    {
+      "@id": "#action-covering-census",
+      "@type": "CreateAction",
+      "name": "Covering-class 5-curve 2-Selmer and rank-0 census (R-017)",
+      "instrument": [
+        {
+          "@id": "src/covering_census.py"
+        },
+        {
+          "@id": "#software-python"
+        },
+        {
+          "@id": "#software-pari-gp"
+        },
+        {
+          "@id": "#software-cypari2"
+        }
+      ],
+      "result": [
+        {
+          "@id": "data/census/covering_m101_150.csv"
+        }
+      ],
+      "actionStatus": "http://schema.org/CompletedActionStatus"
+    },
+    {
+      "@id": "#action-covering-lcert",
+      "@type": "CreateAction",
+      "name": "Certified central L-value exclusions on covering curves (R-018)",
+      "instrument": [
+        {
+          "@id": "src/lcert_census.py"
+        },
+        {
+          "@id": "#software-python"
+        },
+        {
+          "@id": "#software-pari-gp"
+        },
+        {
+          "@id": "#software-gcc"
+        }
+      ],
+      "object": [
+        {
+          "@id": "data/lvalues/jobs/covering_lcert_m101_150_jobs.csv"
+        }
+      ],
+      "result": [
+        {
+          "@id": "data/lvalues/covering_lcert_m101_150.csv"
+        }
+      ],
+      "actionStatus": "http://schema.org/CompletedActionStatus"
+    },
+    {
+      "@id": "#action-repository-verification",
+      "@type": "CreateAction",
+      "name": "Full repository CI verification suite",
+      "instrument": [
+        {
+          "@id": "tools/check_all.py"
+        },
+        {
+          "@id": "#software-python"
+        },
+        {
+          "@id": "#software-pari-gp"
+        },
+        {
+          "@id": "#software-lean4"
+        }
+      ],
+      "object": [
+        {
+          "@id": "results/ledger.json"
+        },
+        {
+          "@id": "data/datapackage.json"
+        }
+      ],
+      "result": [
+        {
+          "@id": "site/provenance/prov.jsonld"
+        },
+        {
+          "@id": "site/okf/bundle.json"
+        }
+      ],
+      "actionStatus": "http://schema.org/CompletedActionStatus"
+    }
+  ]
+}

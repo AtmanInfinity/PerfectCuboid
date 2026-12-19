@@ -2,8 +2,8 @@
 type: Attested Computation
 title: Repository Verification Suite and Lean 4 Proof Build
 description: Automated verification gate checking layout, reports, bibliography, ledger SHA-256s, novelty
-  gate, generated pages/discovery surfaces, Frictionless data package, lint, commits, pytest, and Lean
-  4 proofs.
+  gate, generated pages/discovery/PROV/RO-Crate surfaces, Frictionless data package, lint, commits, pytest,
+  and Lean 4 proofs.
 resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tools/check_all.py
 status: stable
 tags:

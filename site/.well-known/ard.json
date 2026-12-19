@@ -6,7 +6,7 @@
       "displayName": "PerfectCuboid Integration Surface Registry",
       "type": "application/json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/integration-surface.json",
-      "description": "Machine-readable inventory of PerfectCuboid CLI tools, verification pipeline, JSON schemas, Frictionless datasets, OKF knowledge bundle, and review contracts.",
+      "description": "Machine-readable inventory of PerfectCuboid CLI tools, verification pipeline, JSON schemas, Frictionless datasets, OKF bundle, W3C PROV, RO-Crate, FAIR profile, and review contracts.",
       "representativeQueries": [
         "list machine-callable verification tools and schemas in PerfectCuboid",
         "inspect PerfectCuboid integration capabilities and A2A status"
@@ -15,7 +15,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "710478b7f3c791e6d7d23244786bc6235df9dda8fb307f2b5ed8d00274e03271",
+        "sha256": "021b79de9b067d4029843fe5aa3df69b2ce8e601272c11efa6658ab690890b47",
         "repositoryPath": "site/integration-surface.json",
         "license": "CC-BY-4.0",
         "spec": "PerfectCuboid-Integration-Surface-1.0.0",
@@ -28,7 +28,7 @@
       "displayName": "PerfectCuboid OKF v0.3 Knowledge Bundle (JSON Index)",
       "type": "application/json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "description": "JSON index of the Open Knowledge Format (OKF v0.3) knowledge bundle covering the results ledger, Frictionless datasets, attested computations, and governance.",
+      "description": "JSON index of the Open Knowledge Format (OKF v0.3) knowledge bundle covering the results ledger, Frictionless datasets, attested computations, W3C PROV, RO-Crate, and governance.",
       "representativeQueries": [
         "load PerfectCuboid Open Knowledge Format bundle metadata and concept digests",
         "find attested computation contracts for PerfectCuboid fiber exclusions"
@@ -37,7 +37,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "83c4bdcc06b0461044736db10fb9389b1e0fc8c13bd36b157eae93fdb239ebac",
+        "sha256": "6468d962b9a7d34473d58397ebc36fa5349faf55fb08ef863e9cc036e570fd30",
         "repositoryPath": "site/okf/bundle.json",
         "license": "CC-BY-4.0",
         "spec": "OKF-0.3",
@@ -59,10 +59,54 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "31ff420a444c3c5d56d9583f9a5b24c199038e43361e624a83a04af3c085b450",
+        "sha256": "e50fc8c9e31060e836e569fa7374001eceb9f45b77c067ac5ae848d660c1e08b",
         "repositoryPath": "site/okf/index.md",
         "license": "CC-BY-4.0",
         "spec": "OKF-0.3",
+        "updated": "2026-12-19"
+      }
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:atmaninfinity.github.io:perfectcuboid/w3c-prov:provenance",
+      "displayName": "PerfectCuboid W3C PROV-JSONLD Provenance Graph",
+      "type": "application/ld+json",
+      "url": "https://atmaninfinity.github.io/PerfectCuboid/provenance/prov.jsonld",
+      "description": "W3C PROV-JSONLD provenance graph mapping every PerfectCuboid ledger claim, research cycle, AI agent, software runtime, dependency, SHA-256 evidence file, and independent verification.",
+      "representativeQueries": [
+        "inspect W3C PROV provenance graph of PerfectCuboid results and verifications",
+        "trace which AI agents and scripts generated or checked each PerfectCuboid claim"
+      ],
+      "trustManifest": {
+        "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
+      },
+      "metadata": {
+        "sha256": "e23d49075a9b96fda7055c9f8d9d49a2cdc0b5b29bebcbad23d4739dd7907db9",
+        "repositoryPath": "site/provenance/prov.jsonld",
+        "license": "CC-BY-4.0",
+        "spec": "W3C-PROV-DM",
+        "updated": "2026-12-19"
+      }
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:atmaninfinity.github.io:perfectcuboid/ro-crate:crate",
+      "displayName": "PerfectCuboid RO-Crate 1.1 Research Object Descriptor",
+      "type": "application/ld+json",
+      "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
+      "description": "RO-Crate 1.1 JSON-LD scholarly research object packaging datasets, Lean 4 proofs, scripts, dual licenses, MSC 2020 codes, and Provenance Run CreateActions for FAIR reuse.",
+      "representativeQueries": [
+        "load RO-Crate metadata for PerfectCuboid datasets and software versions",
+        "retrieve Schema.org and MSC 2020 scholarly metadata for PerfectCuboid"
+      ],
+      "trustManifest": {
+        "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
+      },
+      "metadata": {
+        "sha256": "8fabb398decd4c31b0d42221f712e508d3c9bc85a903257fce1a4a02f4194d68",
+        "repositoryPath": "site/ro-crate-metadata.json",
+        "license": "CC-BY-4.0",
+        "spec": "RO-Crate-1.1",
         "updated": "2026-12-19"
       }
     },
@@ -160,7 +204,7 @@
       "displayName": "PerfectCuboid Agent Citizenship and Interoperability Policy",
       "type": "text/markdown",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/agent-citizenship.md",
-      "description": "Multi-agent stewardship rules covering baseline pinning, author/verifier separation, third-party licensing, untrusted input hygiene, OKF mapping, and A2A deferral.",
+      "description": "Multi-agent stewardship rules covering baseline pinning, author/verifier separation, third-party licensing, untrusted input hygiene, OKF/PROV/RO-Crate/FAIR mapping, and A2A deferral.",
       "representativeQueries": [
         "read multi-agent citizenship and stewardship rules for PerfectCuboid",
         "check third-party licensing and cycle numbering governance in PerfectCuboid"
@@ -169,7 +213,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "9d66aaad76d900c2cc73d5d0e15c1c6f96b7c840f77d03d2f77b90103934d495",
+        "sha256": "8b4bf79d57233f6376bb6f3e56724e6d1aa7a150eb75eaa29a1b30adbd15e73f",
         "repositoryPath": "docs/conventions/agent-citizenship.md",
         "license": "CC-BY-4.0",
         "spec": "PerfectCuboid-Governance",

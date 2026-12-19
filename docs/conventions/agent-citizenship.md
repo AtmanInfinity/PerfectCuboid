@@ -37,20 +37,22 @@ Every agent working in this repository must follow six operational rules:
    through canonical scripts (`src/fiber_status.py`), verify proofs with Lean's kernel, and run
    `python3 tools/check_all.py` before accepting any claim.
 
-## 2. Machine-readable discovery and knowledge bundles
+## 2. Machine-readable discovery, provenance, and research-object surfaces
 
-To let external agents and tools inspect this repository without bespoke scrapers, a single
-deterministic generator — [`tools/build_discovery.py`](../../tools/build_discovery.py) — builds
-three synchronized static surfaces under `site/` from `results/ledger.json`,
-`data/datapackage.json`, and `schemas/`:
+To let both AI agents and scholarly/archival systems inspect this repository without bespoke
+scrapers, a single deterministic generator — [`tools/build_discovery.py`](../../tools/build_discovery.py) —
+builds five synchronized static surfaces under `site/` from `results/ledger.json`,
+`data/datapackage.json`, `CITATION.cff`, and `schemas/`:
 
 | Surface | Path | Standard | Purpose |
 | --- | --- | --- | --- |
 | **Agent Resource Discovery (ARD)** | `site/.well-known/ard.json` | ARD v0.91 / v1.0 & IETF `draft-bu-dawn-ard-discovery-00` | Static discovery manifest (`urn:air:atmaninfinity.github.io:...` entries, `sha256` digests, `representativeQueries`, publisher-bound `trustManifest`). |
-| **Integration Surface Registry** | `site/integration-surface.json` | [`schemas/integration-surface.schema.json`](../../schemas/integration-surface.schema.json) | Single machine-readable inventory of CLI tools, verification pipeline, JSON schemas, Frictionless datasets, ledger counts, and review contracts. |
+| **Integration Surface Registry** | `site/integration-surface.json` | [`schemas/integration-surface.schema.json`](../../schemas/integration-surface.schema.json) | Single machine-readable inventory of CLI tools, verification pipeline, JSON schemas, Frictionless datasets, ledger counts, FAIR profile, and review contracts. |
 | **OKF Knowledge Bundle** | `site/okf/index.md`, `site/okf/concepts/*.md`, `site/okf/bundle.json` | Open Knowledge Format (OKF) v0.3 | Portable Markdown + YAML front-matter bundle with `Attested Computation` contracts, SHA-256 provenance, `x-pc-*` domain extensions, and a JSON index. |
+| **W3C PROV Provenance Graph** | `site/provenance/prov.jsonld` | W3C PROV-DM / PROV-JSONLD | Standardized linked-data provenance graph (`prov:Entity`, `prov:Activity`, `prov:Agent`, `wasGeneratedBy`, `used`, `wasDerivedFrom`, `wasAttributedTo`, `wasAssociatedWith`) projected from `results/ledger.json`. |
+| **RO-Crate Descriptor** | `site/ro-crate-metadata.json` | RO-Crate 1.1 (Schema.org + Provenance Run links) | Scholarly research-object packaging linking datasets, Lean proofs, scripts, dual licenses (`Apache-2.0` / `CC-BY-4.0`), MSC 2020 subject codes (`11D25`, `11G05`, `11Y50`, `68V20`), and software versions. |
 
-All three surfaces are verified by `python3 tools/build_discovery.py --check` inside
+All five surfaces are verified by `python3 tools/build_discovery.py --check` inside
 `tools/check_all.py` and `.github/workflows/checks.yml` so they cannot drift from the ledger, data
 package, or schemas.
 
@@ -64,6 +66,20 @@ in `x-pc-scientific-status` extension fields rather than collapsing them:
 - `PROVED-LEAN` → OKF `machine-confirmed` (Lean 4 kernel check) + `x-pc-scientific-status: PROVED-LEAN`
 - `COMPUTATIONAL` → OKF `machine-confirmed` (`tools/check_all.py` / `pytest` / independent replay) + `x-pc-scientific-status: COMPUTATIONAL`
 - `PROVED-PEER` / `PROVED-PREPRINT` / `CONDITIONAL` / `CLAIMED-*` / `GAP-FOUND` → carried verbatim in `x-pc-scientific-status` alongside provenance `sources`.
+
+### FAIR and FAIR4RS alignment
+
+- **Findable:** Stable internal result IDs (`R-001`–`R-018`), `CITATION.cff`, `.zenodo.json`,
+  ARD manifest, Integration Surface Registry, and RO-Crate descriptor with MSC 2020 codes.
+  *Pending release step:* minting a Zenodo-linked GitHub release will assign a persistent DOI to
+  record in `CITATION.cff` and `site/ro-crate-metadata.json`.
+- **Accessible:** Open HTTPS via GitHub and GitHub Pages without authentication, backed by
+  immutable Git history and SHA-256 digests on every evidence file.
+- **Interoperable:** JSON Schema 2020-12, Frictionless Data Package, BibTeX (`references.bib`),
+  OKF v0.3, ARD v0.91/v1.0, W3C PROV-JSONLD, and RO-Crate 1.1 (Schema.org).
+- **Reusable:** Dual explicit licenses (`Apache-2.0` code/proofs, `CC-BY-4.0` text/data), pinned
+  software versions (`PARI/GP 2.19.1`, `Python 3.13`, `Lean 4.37.0`) recorded in `docs/reproduce.md`,
+  CI, W3C PROV activities, and RO-Crate `CreateAction` metadata.
 
 ### Static-first transport notes and A2A deferral
 

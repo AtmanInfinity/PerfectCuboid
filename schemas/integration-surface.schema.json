@@ -13,6 +13,7 @@
     "updated",
     "licenses",
     "discovery",
+    "fair_profile",
     "governance",
     "verification_pipeline",
     "cli_tools",
@@ -54,7 +55,14 @@
     "discovery": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["ard_manifest", "okf_bundle_index", "okf_bundle_json", "transport_note"],
+      "required": [
+        "ard_manifest",
+        "okf_bundle_index",
+        "okf_bundle_json",
+        "prov_graph",
+        "ro_crate",
+        "transport_note"
+      ],
       "properties": {
         "ard_manifest": {
           "type": "object",
@@ -68,7 +76,27 @@
         },
         "okf_bundle_index": { "$ref": "#/$defs/file_ref" },
         "okf_bundle_json": { "$ref": "#/$defs/file_ref" },
+        "prov_graph": { "$ref": "#/$defs/file_ref" },
+        "ro_crate": { "$ref": "#/$defs/file_ref" },
         "transport_note": { "type": "string", "minLength": 1 }
+      }
+    },
+    "fair_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["doi_status", "msc2020_codes", "standards"],
+      "properties": {
+        "doi_status": { "type": "string", "minLength": 1 },
+        "msc2020_codes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^[0-9]{2}[A-Z][0-9]{2}$" }
+        },
+        "standards": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
       }
     },
     "governance": {

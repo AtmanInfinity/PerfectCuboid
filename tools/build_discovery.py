@@ -1,10 +1,12 @@
-"""Generate and verify static agent discovery, Integration Surface Registry, and OKF v0.3 bundle.
+"""Generate and verify static agent discovery, Integration Surface Registry, OKF v0.3, W3C PROV, and RO-Crate.
 
-Builds three synchronized static surfaces under site/ from results/ledger.json,
-data/datapackage.json, and schemas/:
-  1. site/okf/                     OKF v0.3 Markdown + YAML knowledge bundle and bundle.json
-  2. site/integration-surface.json Machine-readable Integration Surface Registry
-  3. site/.well-known/ard.json     Static ARD discovery manifest (v0.91 / v1.0 / IETF DAWN draft)
+Builds five synchronized static surfaces under site/ from results/ledger.json,
+data/datapackage.json, CITATION.cff, and schemas/:
+  1. site/provenance/prov.jsonld   W3C PROV-JSONLD provenance graph
+  2. site/okf/                     OKF v0.3 Markdown + YAML knowledge bundle and bundle.json
+  3. site/ro-crate-metadata.json   RO-Crate 1.1 JSON-LD scholarly research object descriptor
+  4. site/integration-surface.json Machine-readable Integration Surface Registry + FAIR profile
+  5. site/.well-known/ard.json     Static ARD discovery manifest (v0.91 / v1.0 / IETF DAWN)
 
 Run from the repository root:
     python3 tools/build_discovery.py          # write all generated files
@@ -12,8 +14,10 @@ Run from the repository root:
 """
 from __future__ import annotations
 
+import ast
 import hashlib
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -28,14 +32,32 @@ REPO_RAW = "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/"
 SITE_URL = "https://atmaninfinity.github.io/PerfectCuboid/"
 PUBLISHER_DOMAIN = "atmaninfinity.github.io"
 ARD_CONTEXT = "https://agenticresourcediscovery.org/context/v1"
+RO_CRATE_CONTEXT = "https://w3id.org/ro/crate/1.1/context"
+RO_CRATE_SPEC = "https://w3id.org/ro/crate/1.1"
+PROV_NS = "http://www.w3.org/ns/prov#"
 OKF_VERSION = "0.3"
 GENERATOR_ACTOR = "perfect-cuboid/build_discovery.py"
+
+MSC2020_TERMS = [
+    ("11D25", "Cubic and quartic Diophantine equations"),
+    ("11G05", "Elliptic curves over global fields"),
+    ("11Y50", "Computer solution of Diophantine equations"),
+    ("68V20", "Formalization of mathematics in connection with theorem provers"),
+]
+
+SOFTWARE_STACK = [
+    ("pari-gp", "PARI/GP", "2.19.1", "https://pari.math.u-bordeaux.fr/"),
+    ("cypari2", "cypari2", "2.2.9", "https://github.com/sagemath/cypari2"),
+    ("python", "Python", "3.13", "https://www.python.org/"),
+    ("gcc", "GCC", "13.3.0", "https://gcc.gnu.org/"),
+    ("lean4", "Lean 4", "4.37.0", "https://lean-lang.org/"),
+]
 
 GOVERNANCE_DOCS = [
     (
         "agent-citizenship",
         "docs/conventions/agent-citizenship.md",
-        "Multi-agent stewardship rules, discovery surfaces, OKF mapping, and A2A deferral policy.",
+        "Multi-agent stewardship rules, discovery surfaces, OKF/PROV/RO-Crate/FAIR alignment, and A2A deferral policy.",
     ),
     (
         "reports",
@@ -98,7 +120,7 @@ CLI_TOOLS = [
         "tools/check_all.py",
         "verification",
         "python3 tools/check_all.py",
-        "Master CI verification suite checking layout, reports, ledger, novelty gate, generated pages, data package, lint, commits, and pytest.",
+        "Master CI verification suite checking layout, reports, ledger, novelty gate, generated pages/surfaces, data package, lint, commits, and pytest.",
     ),
     (
         "check-reports",
@@ -119,7 +141,7 @@ CLI_TOOLS = [
         "tools/build_discovery.py",
         "generator",
         "python3 tools/build_discovery.py [--check]",
-        "Generates and verifies site/okf/, site/integration-surface.json, and site/.well-known/ard.json.",
+        "Generates and verifies site/provenance/prov.jsonld, site/okf/, site/ro-crate-metadata.json, site/integration-surface.json, and site/.well-known/ard.json.",
     ),
 ]
 
@@ -133,7 +155,7 @@ def _sha256_file(path: Path) -> str:
 
 
 def _dump_json(obj: dict) -> bytes:
-    return (json.dumps(obj, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    return (json.dumps(obj, ensure_ascii=False, indent=2) + "\n").encode()
 
 
 def _dump_md_frontmatter(frontmatter: dict, body: str) -> bytes:
@@ -153,10 +175,12 @@ def _parse_md_frontmatter(text: str) -> tuple[dict, str]:
     return data, text[end + 5:]
 
 
+def _slug(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
 def _load_pipeline_checks(root: Path) -> list[dict[str, str]]:
     """Read the canonical check names/commands from tools/check_all.py without circular import."""
-    import ast
-
     src = (root / "tools/check_all.py").read_text(encoding="utf-8")
     tree = ast.parse(src)
     checks: list[dict[str, str]] = []
@@ -170,12 +194,157 @@ def _load_pipeline_checks(root: Path) -> list[dict[str, str]]:
     return checks
 
 
+def _build_prov_graph(root: Path, ledger: dict) -> bytes:
+    """Build W3C PROV-JSONLD graph from results/ledger.json."""
+    results = ledger["results"]
+    known_result_ids = {r["id"] for r in results}
+
+    agents: dict[str, dict] = {}
+    entities: dict[str, dict] = {}
+    activities: dict[str, dict] = {}
+
+    def _ensure_agent(label: str) -> str:
+        aid = f"pc:agent/{_slug(label)}"
+        if aid not in agents:
+            agents[aid] = {
+                "@id": aid,
+                "@type": "prov:SoftwareAgent",
+                "rdfs:label": label,
+            }
+        return aid
+
+    def _ensure_file_entity(rel_path: str, kind: str, sha256: str | None = None) -> str:
+        eid = f"pc:file/{rel_path}"
+        if eid not in entities:
+            actual_sha = sha256 or (_sha256_file(root / rel_path) if (root / rel_path).is_file() else None)
+            node: dict = {
+                "@id": eid,
+                "@type": "prov:Entity",
+                "rdfs:label": rel_path,
+                "pc:kind": kind,
+                "schema:url": f"{REPO_RAW}{rel_path}",
+            }
+            if actual_sha:
+                node["pc:sha256"] = actual_sha
+            entities[eid] = node
+        return eid
+
+    # Register pinned software runtimes as PROV SoftwareAgents
+    for sw_slug, sw_name, sw_ver, sw_url in SOFTWARE_STACK:
+        aid = f"pc:software/{sw_slug}"
+        agents[aid] = {
+            "@id": aid,
+            "@type": "prov:SoftwareAgent",
+            "rdfs:label": f"{sw_name} {sw_ver}",
+            "schema:softwareVersion": sw_ver,
+            "schema:url": sw_url,
+        }
+
+    # Build cycle activities, result entities, evidence entities, and verification activities
+    for r in results:
+        rid = r["id"]
+        cycle_num = int(r["first_cycle"])
+        cycle_id = f"pc:activity/cycle-{cycle_num:02d}"
+        if cycle_id not in activities:
+            activities[cycle_id] = {
+                "@id": cycle_id,
+                "@type": "prov:Activity",
+                "rdfs:label": f"Research Cycle {cycle_num:02d}",
+                "prov:wasAssociatedWith": [],
+                "prov:used": [],
+            }
+
+        producer_ids = [_ensure_agent(p) for p in r["produced_by"]]
+        for pid in producer_ids:
+            if pid not in activities[cycle_id]["prov:wasAssociatedWith"]:
+                activities[cycle_id]["prov:wasAssociatedWith"].append(pid)
+
+        evidence_ids = []
+        for ev in r["evidence"]:
+            eid = _ensure_file_entity(ev["path"], ev["kind"], ev.get("sha256"))
+            evidence_ids.append(eid)
+            if ev["kind"] in ("script", "data") and eid not in activities[cycle_id]["prov:used"]:
+                activities[cycle_id]["prov:used"].append(eid)
+
+        derived_from: list[str] = list(dict.fromkeys(evidence_ids))
+        for dep in r.get("depends_on", []):
+            ref = dep["ref"]
+            if ref in known_result_ids:
+                dep_id = f"pc:result/{ref}"
+                if dep_id not in derived_from:
+                    derived_from.append(dep_id)
+
+        result_entity: dict = {
+            "@id": f"pc:result/{rid}",
+            "@type": "prov:Entity",
+            "rdfs:label": f"{rid}: {r['title']}",
+            "pc:resultId": rid,
+            "pc:status": r["status"],
+            "pc:novelty": r.get("novelty", "unspecified"),
+            "dct:modified": r["updated"],
+            "prov:wasGeneratedBy": cycle_id,
+            "prov:wasAttributedTo": producer_ids,
+            "prov:wasDerivedFrom": derived_from,
+        }
+        if r.get("novelty_review"):
+            nr = r["novelty_review"]
+            nr_eid = _ensure_file_entity(nr["path"], "novelty-review")
+            result_entity["pc:noveltyReview"] = nr_eid
+        entities[result_entity["@id"]] = result_entity
+
+        for idx, chk in enumerate(r.get("checked_by", []), start=1):
+            chk_agent = _ensure_agent(chk["by"])
+            chk_act_id = f"pc:activity/check-{rid.lower()}-{idx:02d}"
+            used_refs = [f"pc:result/{rid}"]
+            ev_path = chk.get("evidence")
+            if ev_path and (root / ev_path).is_file():
+                used_refs.append(_ensure_file_entity(ev_path, "verification-evidence"))
+            activities[chk_act_id] = {
+                "@id": chk_act_id,
+                "@type": "prov:Activity",
+                "rdfs:label": f"Verification #{idx} of {rid}",
+                "prov:wasAssociatedWith": [chk_agent],
+                "prov:used": used_refs,
+                "pc:method": chk["method"],
+                "pc:outcome": chk["outcome"],
+            }
+
+    # Normalize empty lists out of activities for compact PROV-JSONLD
+    graph_nodes: list[dict] = []
+    for bucket in (agents, entities, activities):
+        for key in sorted(bucket):
+            node = dict(bucket[key])
+            for list_field in ("prov:used", "prov:wasAssociatedWith"):
+                if list_field in node and not node[list_field]:
+                    del node[list_field]
+            graph_nodes.append(node)
+
+    prov_doc = {
+        "@context": {
+            "prov": PROV_NS,
+            "pc": f"{SITE_URL}ns#",
+            "schema": "https://schema.org/",
+            "dct": "http://purl.org/dc/terms/",
+            "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+            "prov:wasGeneratedBy": {"@type": "@id"},
+            "prov:wasAttributedTo": {"@type": "@id"},
+            "prov:wasDerivedFrom": {"@type": "@id"},
+            "prov:wasAssociatedWith": {"@type": "@id"},
+            "prov:used": {"@type": "@id"},
+            "pc:noveltyReview": {"@type": "@id"},
+        },
+        "@graph": graph_nodes,
+    }
+    return _dump_json(prov_doc)
+
+
 def _build_okf_bundle(
     root: Path,
     ledger: dict,
     datapackage: dict,
     ledger_sha: str,
     dp_sha: str,
+    prov_sha: str,
     schema_records: list[dict],
 ) -> dict[str, bytes]:
     """Generate the complete OKF v0.3 bundle under site/okf/ as {rel_path: bytes}."""
@@ -185,13 +354,13 @@ def _build_okf_bundle(
     by_novelty = dict(sorted(Counter(r.get("novelty", "unspecified") for r in results).items()))
     latest = results[-1]
 
-    def _source_entry(sid: str, rel_path: str, title: str) -> dict:
+    def _source_entry(sid: str, rel_path: str, title: str, sha_override: str | None = None) -> dict:
         return {
             "id": sid,
             "title": title,
             "resource": f"{REPO_RAW}{rel_path}",
             "x-pc-path": rel_path,
-            "x-pc-sha256": _sha256_file(root / rel_path),
+            "x-pc-sha256": sha_override or _sha256_file(root / rel_path),
         }
 
     concepts_meta: list[dict] = []
@@ -260,8 +429,8 @@ def _build_okf_bundle(
             "| ID | Title | Status | Novelty |\n"
             "| --- | --- | --- | --- |\n"
             f"{recent_rows}\n\n"
-            "See also [Data Package](data-package.md), [Fiber Status](fiber-status.md), and "
-            "[Bundle Index](../index.md)."
+            "See also [Data Package](data-package.md), [Provenance and RO-Crate](provenance-and-rocrate.md), "
+            "and [Bundle Index](../index.md)."
         ),
     )
 
@@ -469,7 +638,7 @@ def _build_okf_bundle(
             "title": "Repository Verification Suite and Lean 4 Proof Build",
             "description": (
                 "Automated verification gate checking layout, reports, bibliography, ledger SHA-256s, "
-                "novelty gate, generated pages/discovery surfaces, Frictionless data package, lint, commits, pytest, and Lean 4 proofs."
+                "novelty gate, generated pages/discovery/PROV/RO-Crate surfaces, Frictionless data package, lint, commits, pytest, and Lean 4 proofs."
             ),
             "resource": f"{REPO_RAW}tools/check_all.py",
             "status": "stable",
@@ -548,7 +717,47 @@ def _build_okf_bundle(
         ),
     )
 
-    # 8. Agent Citizenship & Governance
+    # 8. W3C PROV, RO-Crate, and FAIR scholarly packaging
+    _add_concept(
+        "provenance-and-rocrate",
+        {
+            "type": "ScholarlyMetadata",
+            "title": "W3C PROV Provenance Graph, RO-Crate 1.1, and FAIR Profile",
+            "description": (
+                "Linked-data provenance graph (W3C PROV-JSONLD) and RO-Crate 1.1 descriptor "
+                "packaging all ledger claims, datasets, software versions, dual licenses, and MSC 2020 codes for FAIR reuse."
+            ),
+            "resource": f"{SITE_URL}ro-crate-metadata.json",
+            "status": "stable",
+            "tags": ["w3c-prov", "ro-crate", "fair", "provenance", "linked-data"],
+            "generated": {"by": GENERATOR_ACTOR, "at": updated},
+            "verified": [
+                {
+                    "by": "process:tools/build_discovery.py",
+                    "at": updated,
+                    "x-pc-outcome": "validated W3C PROV-JSONLD and RO-Crate 1.1 graph integrity",
+                }
+            ],
+            "sources": [
+                _source_entry("prov-jsonld", "site/provenance/prov.jsonld", "W3C PROV-JSONLD provenance graph", sha_override=prov_sha),
+                _source_entry("citation-cff", "CITATION.cff", "Citation File Format 1.2 descriptor"),
+                _source_entry("zenodo-json", ".zenodo.json", "Zenodo archival metadata"),
+            ],
+            "x-pc-scientific-status": "GOVERNANCE",
+            "x-pc-msc2020": [code for code, _ in MSC2020_TERMS],
+        },
+        (
+            "# W3C PROV, RO-Crate 1.1, and FAIR Alignment\n\n"
+            f"- **W3C PROV-JSONLD graph:** [`site/provenance/prov.jsonld`](../../provenance/prov.jsonld) "
+            f"(SHA-256 `{prov_sha[:16]}...`)\n"
+            f"- **RO-Crate 1.1 descriptor:** [`site/ro-crate-metadata.json`](../../ro-crate-metadata.json)\n"
+            f"- **MSC 2020 codes:** {', '.join(f'`{c}` ({desc})' for c, desc in MSC2020_TERMS)}\n\n"
+            "See also [Results Ledger](results-ledger.md), [Agent Citizenship](agent-citizenship.md), "
+            "and [Bundle Index](../index.md)."
+        ),
+    )
+
+    # 9. Agent Citizenship & Governance
     schema_lines = "\n".join(
         f"- [`{s['path']}`]({REPO_BLOB}{s['path']}) — {s['title']}"
         for s in schema_records
@@ -600,8 +809,8 @@ def _build_okf_bundle(
         "title": "PerfectCuboid Knowledge Bundle",
         "description": (
             "OKF v0.3 knowledge bundle for the PerfectCuboid research repository: machine-checked "
-            "results ledger, Frictionless datasets, attested mathematical computations, review contracts, "
-            "and multi-agent stewardship rules."
+            "results ledger, Frictionless datasets, attested mathematical computations, W3C PROV / RO-Crate "
+            "scholarly metadata, review contracts, and multi-agent stewardship rules."
         ),
         "license": "CC-BY-4.0",
         "generated": {"by": GENERATOR_ACTOR, "at": updated},
@@ -618,13 +827,14 @@ def _build_okf_bundle(
         "| Concept | OKF Type | OKF Trust Tier | Scientific Status |\n"
         "| --- | --- | --- | --- |\n"
         f"{index_rows}\n\n"
-        f"Machine-readable JSON index: [`bundle.json`](bundle.json). "
-        f"Integration Surface Registry: [`integration-surface.json`](../integration-surface.json)."
+        "Machine-readable JSON index: [`bundle.json`](bundle.json). "
+        "Integration Surface Registry: [`integration-surface.json`](../integration-surface.json). "
+        "W3C PROV graph: [`prov.jsonld`](../provenance/prov.jsonld). "
+        "RO-Crate 1.1: [`ro-crate-metadata.json`](../ro-crate-metadata.json)."
     )
     index_bytes = _dump_md_frontmatter(index_fm, index_body)
     files["site/okf/index.md"] = index_bytes
 
-    # Machine-readable bundle.json bridge
     bundle_json = {
         "okf_version": OKF_VERSION,
         "title": index_fm["title"],
@@ -645,6 +855,10 @@ def _build_okf_bundle(
             "sha256": dp_sha,
             "resource_count": len(datapackage["resources"]),
         },
+        "prov_graph": {
+            "path": "site/provenance/prov.jsonld",
+            "sha256": prov_sha,
+        },
         "trust_tier_mapping": {
             "PROVED-LEAN": "machine-confirmed (Lean 4 kernel, standard axioms only)",
             "COMPUTATIONAL": "machine-confirmed (reproducible script, data SHA-256, and pytest)",
@@ -656,11 +870,261 @@ def _build_okf_bundle(
     return files
 
 
+def _build_ro_crate(
+    root: Path,
+    ledger: dict,
+    datapackage: dict,
+    citation: dict,
+    ledger_sha: str,
+    dp_sha: str,
+    prov_sha: str,
+    okf_bundle_sha: str,
+) -> bytes:
+    """Build RO-Crate 1.1 JSON-LD descriptor with Schema.org, MSC 2020 terms, and Provenance Run CreateActions."""
+    updated = str(ledger["updated"])
+    results = ledger["results"]
+    apache_id = "https://spdx.org/licenses/Apache-2.0"
+    ccby_id = "https://creativecommons.org/licenses/by/4.0/"
+    org_id = "#org-atmaninfinity"
+
+    has_parts: list[dict[str, str]] = []
+    graph: list[dict] = []
+
+    def _add_part(node: dict) -> None:
+        has_parts.append({"@id": node["@id"]})
+        graph.append(node)
+
+    # Core ledger, datapackage, provenance, OKF bundle, and Lean build manifest
+    _add_part(
+        {
+            "@id": "results/ledger.json",
+            "@type": ["File", "Dataset"],
+            "name": "PerfectCuboid Results Ledger",
+            "description": f"Authoritative ledger of {len(results)} verified results ({results[0]['id']}–{results[-1]['id']}).",
+            "encodingFormat": "application/json",
+            "url": f"{REPO_RAW}results/ledger.json",
+            "license": {"@id": ccby_id},
+            "sha256": ledger_sha,
+        }
+    )
+    _add_part(
+        {
+            "@id": "data/datapackage.json",
+            "@type": ["File", "Dataset"],
+            "name": "Frictionless Data Package Descriptor",
+            "description": f"Column schemas for {len(datapackage['resources'])} tabular datasets.",
+            "encodingFormat": "application/json",
+            "conformsTo": {"@id": "https://datapackage.org/"},
+            "url": f"{REPO_RAW}data/datapackage.json",
+            "license": {"@id": ccby_id},
+            "sha256": dp_sha,
+        }
+    )
+    _add_part(
+        {
+            "@id": "site/provenance/prov.jsonld",
+            "@type": "File",
+            "name": "W3C PROV-JSONLD Provenance Graph",
+            "description": "Linked-data provenance graph linking ledger results, cycles, AI agents, evidence digests, and verification events.",
+            "encodingFormat": "application/ld+json",
+            "conformsTo": {"@id": "https://www.w3.org/TR/prov-dm/"},
+            "url": f"{SITE_URL}provenance/prov.jsonld",
+            "license": {"@id": ccby_id},
+            "sha256": prov_sha,
+        }
+    )
+    _add_part(
+        {
+            "@id": "site/okf/bundle.json",
+            "@type": "File",
+            "name": "OKF v0.3 Knowledge Bundle Index",
+            "description": "Open Knowledge Format v0.3 bundle index for agent-consumable knowledge interoperability.",
+            "encodingFormat": "application/json",
+            "url": f"{SITE_URL}okf/bundle.json",
+            "license": {"@id": ccby_id},
+            "sha256": okf_bundle_sha,
+        }
+    )
+
+    # All Frictionless tabular datasets
+    for res in datapackage["resources"]:
+        rel = f"data/{res['path']}"
+        _add_part(
+            {
+                "@id": rel,
+                "@type": ["File", "Dataset"],
+                "name": res["name"],
+                "description": res.get("description", res["name"]),
+                "encodingFormat": res.get("mediatype", "text/csv"),
+                "url": f"{REPO_RAW}{rel}",
+                "license": {"@id": ccby_id},
+                "sha256": _sha256_file(root / rel),
+            }
+        )
+
+    # Core research & verification software source files
+    for cid, cpath, cat, inv, purpose in CLI_TOOLS:
+        _add_part(
+            {
+                "@id": cpath,
+                "@type": ["File", "SoftwareSourceCode"],
+                "name": cid,
+                "description": purpose,
+                "programmingLanguage": "Python",
+                "encodingFormat": "text/x-python",
+                "url": f"{REPO_RAW}{cpath}",
+                "license": {"@id": apache_id},
+                "sha256": _sha256_file(root / cpath),
+            }
+        )
+
+    # Lean project manifest
+    lean_manifest = "lean/lakefile.lean"
+    if (root / lean_manifest).is_file():
+        _add_part(
+            {
+                "@id": lean_manifest,
+                "@type": ["File", "SoftwareSourceCode"],
+                "name": "Lean 4 proof library build file",
+                "description": "Lake build specification for all Lean 4 machine-checked proofs in lean/.",
+                "programmingLanguage": "Lean 4",
+                "url": f"{REPO_RAW}{lean_manifest}",
+                "license": {"@id": apache_id},
+                "sha256": _sha256_file(root / lean_manifest),
+            }
+        )
+
+    # Contextual entities: Organization, Licenses, MSC 2020 DefinedTerms, SoftwareApplication stack
+    msc_refs = [{"@id": f"https://zbmath.org/classification/?q=cc:{code}"} for code, _ in MSC2020_TERMS]
+    contextual: list[dict] = [
+        {
+            "@id": org_id,
+            "@type": "Organization",
+            "name": "AtmanInfinity",
+            "url": REPO_URL,
+        },
+        {
+            "@id": apache_id,
+            "@type": "CreativeWork",
+            "name": "Apache License 2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        },
+        {
+            "@id": ccby_id,
+            "@type": "CreativeWork",
+            "name": "Creative Commons Attribution 4.0 International",
+            "url": ccby_id,
+        },
+    ]
+    for code, label in MSC2020_TERMS:
+        contextual.append(
+            {
+                "@id": f"https://zbmath.org/classification/?q=cc:{code}",
+                "@type": "DefinedTerm",
+                "termCode": code,
+                "name": label,
+                "inDefinedTermSet": "MSC2020",
+            }
+        )
+    for sw_slug, sw_name, sw_ver, sw_url in SOFTWARE_STACK:
+        contextual.append(
+            {
+                "@id": f"#software-{sw_slug}",
+                "@type": "SoftwareApplication",
+                "name": sw_name,
+                "softwareVersion": sw_ver,
+                "url": sw_url,
+            }
+        )
+
+    # Provenance Run Crate CreateActions binding software versions to data/verification outputs
+    actions: list[dict] = [
+        {
+            "@id": "#action-covering-census",
+            "@type": "CreateAction",
+            "name": "Covering-class 5-curve 2-Selmer and rank-0 census (R-017)",
+            "instrument": [
+                {"@id": "src/covering_census.py"},
+                {"@id": "#software-python"},
+                {"@id": "#software-pari-gp"},
+                {"@id": "#software-cypari2"},
+            ],
+            "result": [{"@id": "data/census/covering_m101_150.csv"}],
+            "actionStatus": "http://schema.org/CompletedActionStatus",
+        },
+        {
+            "@id": "#action-covering-lcert",
+            "@type": "CreateAction",
+            "name": "Certified central L-value exclusions on covering curves (R-018)",
+            "instrument": [
+                {"@id": "src/lcert_census.py"},
+                {"@id": "#software-python"},
+                {"@id": "#software-pari-gp"},
+                {"@id": "#software-gcc"},
+            ],
+            "object": [{"@id": "data/lvalues/jobs/covering_lcert_m101_150_jobs.csv"}],
+            "result": [{"@id": "data/lvalues/covering_lcert_m101_150.csv"}],
+            "actionStatus": "http://schema.org/CompletedActionStatus",
+        },
+        {
+            "@id": "#action-repository-verification",
+            "@type": "CreateAction",
+            "name": "Full repository CI verification suite",
+            "instrument": [
+                {"@id": "tools/check_all.py"},
+                {"@id": "#software-python"},
+                {"@id": "#software-pari-gp"},
+                {"@id": "#software-lean4"},
+            ],
+            "object": [
+                {"@id": "results/ledger.json"},
+                {"@id": "data/datapackage.json"},
+            ],
+            "result": [
+                {"@id": "site/provenance/prov.jsonld"},
+                {"@id": "site/okf/bundle.json"},
+            ],
+            "actionStatus": "http://schema.org/CompletedActionStatus",
+        },
+    ]
+
+    root_dataset: dict = {
+        "@id": "./",
+        "@type": "Dataset",
+        "name": citation.get("title", "Does a Perfect Cuboid Exist?"),
+        "description": str(citation.get("abstract", "")).strip(),
+        "url": SITE_URL,
+        "codeRepository": REPO_URL,
+        "datePublished": updated,
+        "creator": {"@id": org_id},
+        "license": [{"@id": apache_id}, {"@id": ccby_id}],
+        "keywords": citation.get("keywords", []),
+        "about": msc_refs,
+        "hasPart": has_parts,
+        "mentions": [{"@id": a["@id"]} for a in actions],
+    }
+
+    descriptor = {
+        "@id": "ro-crate-metadata.json",
+        "@type": "CreativeWork",
+        "conformsTo": {"@id": RO_CRATE_SPEC},
+        "about": {"@id": "./"},
+    }
+
+    crate = {
+        "@context": RO_CRATE_CONTEXT,
+        "@graph": [descriptor, root_dataset, *graph, *contextual, *actions],
+    }
+    return _dump_json(crate)
+
+
 def _build_all(root: Path) -> dict[str, bytes]:
     ledger_path = root / "results/ledger.json"
     dp_path = root / "data/datapackage.json"
+    cff_path = root / "CITATION.cff"
     ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
     datapackage = json.loads(dp_path.read_text(encoding="utf-8"))
+    citation = yaml.safe_load(cff_path.read_text(encoding="utf-8"))
     ledger_sha = _sha256_file(ledger_path)
     dp_sha = _sha256_file(dp_path)
     updated = str(ledger["updated"])
@@ -680,10 +1144,24 @@ def _build_all(root: Path) -> dict[str, bytes]:
             }
         )
 
-    # Step 1: Build OKF v0.3 bundle
-    generated = _build_okf_bundle(root, ledger, datapackage, ledger_sha, dp_sha, schema_records)
+    # Step 1: Build W3C PROV-JSONLD provenance graph
+    prov_bytes = _build_prov_graph(root, ledger)
+    prov_sha = _sha256_bytes(prov_bytes)
+    generated: dict[str, bytes] = {"site/provenance/prov.jsonld": prov_bytes}
 
-    # Step 2: Build Integration Surface Registry (site/integration-surface.json)
+    # Step 2: Build OKF v0.3 bundle
+    okf_files = _build_okf_bundle(root, ledger, datapackage, ledger_sha, dp_sha, prov_sha, schema_records)
+    generated.update(okf_files)
+    okf_bundle_sha = _sha256_bytes(generated["site/okf/bundle.json"])
+
+    # Step 3: Build RO-Crate 1.1 JSON-LD descriptor
+    ro_crate_bytes = _build_ro_crate(
+        root, ledger, datapackage, citation, ledger_sha, dp_sha, prov_sha, okf_bundle_sha
+    )
+    ro_crate_sha = _sha256_bytes(ro_crate_bytes)
+    generated["site/ro-crate-metadata.json"] = ro_crate_bytes
+
+    # Step 4: Build Integration Surface Registry (site/integration-surface.json)
     results = ledger["results"]
     by_status = dict(sorted(Counter(r["status"] for r in results).items()))
     by_novelty = dict(sorted(Counter(r.get("novelty", "unspecified") for r in results).items()))
@@ -725,12 +1203,35 @@ def _build_all(root: Path) -> dict[str, bytes]:
             "okf_bundle_json": {
                 "path": "site/okf/bundle.json",
                 "url": f"{SITE_URL}okf/bundle.json",
-                "sha256": _sha256_bytes(generated["site/okf/bundle.json"]),
+                "sha256": okf_bundle_sha,
+            },
+            "prov_graph": {
+                "path": "site/provenance/prov.jsonld",
+                "url": f"{SITE_URL}provenance/prov.jsonld",
+                "sha256": prov_sha,
+            },
+            "ro_crate": {
+                "path": "site/ro-crate-metadata.json",
+                "url": f"{SITE_URL}ro-crate-metadata.json",
+                "sha256": ro_crate_sha,
             },
             "transport_note": (
                 "Static GitHub Pages serves .well-known/ard.json as application/json; "
                 "IETF draft-bu-dawn-ard-discovery-00 proposes application/ard+json."
             ),
+        },
+        "fair_profile": {
+            "doi_status": "pending-first-zenodo-release",
+            "msc2020_codes": [code for code, _ in MSC2020_TERMS],
+            "standards": [
+                "JSON Schema 2020-12",
+                "Frictionless Data Package",
+                "CFF 1.2",
+                "OKF v0.3",
+                "ARD v0.91/v1.0",
+                "W3C PROV-JSONLD",
+                "RO-Crate 1.1",
+            ],
         },
         "governance": [
             {
@@ -806,7 +1307,7 @@ def _build_all(root: Path) -> dict[str, bytes]:
     surface_bytes = _dump_json(surface)
     generated["site/integration-surface.json"] = surface_bytes
 
-    # Step 3: Build ARD Static Discovery Manifest (site/.well-known/ard.json)
+    # Step 5: Build ARD Static Discovery Manifest (site/.well-known/ard.json)
     trust_manifest = {"identity": SITE_URL}
 
     def _ard_entry(
@@ -848,7 +1349,7 @@ def _build_all(root: Path) -> dict[str, bytes]:
                 "PerfectCuboid Integration Surface Registry",
                 "application/json",
                 f"{SITE_URL}integration-surface.json",
-                "Machine-readable inventory of PerfectCuboid CLI tools, verification pipeline, JSON schemas, Frictionless datasets, OKF knowledge bundle, and review contracts.",
+                "Machine-readable inventory of PerfectCuboid CLI tools, verification pipeline, JSON schemas, Frictionless datasets, OKF bundle, W3C PROV, RO-Crate, FAIR profile, and review contracts.",
                 [
                     "list machine-callable verification tools and schemas in PerfectCuboid",
                     "inspect PerfectCuboid integration capabilities and A2A status",
@@ -864,12 +1365,12 @@ def _build_all(root: Path) -> dict[str, bytes]:
                 "PerfectCuboid OKF v0.3 Knowledge Bundle (JSON Index)",
                 "application/json",
                 f"{SITE_URL}okf/bundle.json",
-                "JSON index of the Open Knowledge Format (OKF v0.3) knowledge bundle covering the results ledger, Frictionless datasets, attested computations, and governance.",
+                "JSON index of the Open Knowledge Format (OKF v0.3) knowledge bundle covering the results ledger, Frictionless datasets, attested computations, W3C PROV, RO-Crate, and governance.",
                 [
                     "load PerfectCuboid Open Knowledge Format bundle metadata and concept digests",
                     "find attested computation contracts for PerfectCuboid fiber exclusions",
                 ],
-                _sha256_bytes(generated["site/okf/bundle.json"]),
+                okf_bundle_sha,
                 "site/okf/bundle.json",
                 "CC-BY-4.0",
                 "OKF-0.3",
@@ -889,6 +1390,38 @@ def _build_all(root: Path) -> dict[str, bytes]:
                 "site/okf/index.md",
                 "CC-BY-4.0",
                 "OKF-0.3",
+            ),
+            _ard_entry(
+                "w3c-prov",
+                "provenance",
+                "PerfectCuboid W3C PROV-JSONLD Provenance Graph",
+                "application/ld+json",
+                f"{SITE_URL}provenance/prov.jsonld",
+                "W3C PROV-JSONLD provenance graph mapping every PerfectCuboid ledger claim, research cycle, AI agent, software runtime, dependency, SHA-256 evidence file, and independent verification.",
+                [
+                    "inspect W3C PROV provenance graph of PerfectCuboid results and verifications",
+                    "trace which AI agents and scripts generated or checked each PerfectCuboid claim",
+                ],
+                prov_sha,
+                "site/provenance/prov.jsonld",
+                "CC-BY-4.0",
+                "W3C-PROV-DM",
+            ),
+            _ard_entry(
+                "ro-crate",
+                "crate",
+                "PerfectCuboid RO-Crate 1.1 Research Object Descriptor",
+                "application/ld+json",
+                f"{SITE_URL}ro-crate-metadata.json",
+                "RO-Crate 1.1 JSON-LD scholarly research object packaging datasets, Lean 4 proofs, scripts, dual licenses, MSC 2020 codes, and Provenance Run CreateActions for FAIR reuse.",
+                [
+                    "load RO-Crate metadata for PerfectCuboid datasets and software versions",
+                    "retrieve Schema.org and MSC 2020 scholarly metadata for PerfectCuboid",
+                ],
+                ro_crate_sha,
+                "site/ro-crate-metadata.json",
+                "CC-BY-4.0",
+                "RO-Crate-1.1",
             ),
             _ard_entry(
                 "results-ledger",
@@ -960,7 +1493,7 @@ def _build_all(root: Path) -> dict[str, bytes]:
                 "PerfectCuboid Agent Citizenship and Interoperability Policy",
                 "text/markdown",
                 f"{REPO_RAW}docs/conventions/agent-citizenship.md",
-                "Multi-agent stewardship rules covering baseline pinning, author/verifier separation, third-party licensing, untrusted input hygiene, OKF mapping, and A2A deferral.",
+                "Multi-agent stewardship rules covering baseline pinning, author/verifier separation, third-party licensing, untrusted input hygiene, OKF/PROV/RO-Crate/FAIR mapping, and A2A deferral.",
                 [
                     "read multi-agent citizenship and stewardship rules for PerfectCuboid",
                     "check third-party licensing and cycle numbering governance in PerfectCuboid",
@@ -976,9 +1509,58 @@ def _build_all(root: Path) -> dict[str, bytes]:
     return generated
 
 
+def _validate_prov(root: Path, prov_bytes: bytes, problems: list[str]) -> None:
+    prov = json.loads(prov_bytes.decode("utf-8"))
+    if prov.get("@context", {}).get("prov") != PROV_NS:
+        problems.append("site/provenance/prov.jsonld: missing W3C PROV namespace in @context")
+    graph = prov.get("@graph", [])
+    by_id = {n["@id"]: n for n in graph if isinstance(n, dict) and "@id" in n}
+    ledger = json.loads((root / "results/ledger.json").read_text(encoding="utf-8"))
+    for r in ledger["results"]:
+        rid = f"pc:result/{r['id']}"
+        if rid not in by_id:
+            problems.append(f"site/provenance/prov.jsonld: missing prov:Entity for {r['id']}")
+    for node in graph:
+        for rel in ("prov:wasGeneratedBy", "prov:wasAttributedTo", "prov:wasDerivedFrom", "prov:wasAssociatedWith", "prov:used"):
+            val = node.get(rel)
+            if not val:
+                continue
+            refs = [val] if isinstance(val, str) else val
+            for ref in refs:
+                if ref not in by_id:
+                    problems.append(f"site/provenance/prov.jsonld: dangling {rel} reference {ref}")
+
+
+def _validate_ro_crate(crate_bytes: bytes, problems: list[str]) -> None:
+    crate = json.loads(crate_bytes.decode("utf-8"))
+    if crate.get("@context") != RO_CRATE_CONTEXT:
+        problems.append("site/ro-crate-metadata.json: @context must be RO-Crate 1.1 context")
+    graph = crate.get("@graph", [])
+    by_id = {n["@id"]: n for n in graph if isinstance(n, dict) and "@id" in n}
+    desc = by_id.get("ro-crate-metadata.json")
+    if not desc or desc.get("about", {}).get("@id") != "./":
+        problems.append("site/ro-crate-metadata.json: missing valid ro-crate-metadata.json descriptor node")
+    elif desc.get("conformsTo", {}).get("@id") != RO_CRATE_SPEC:
+        problems.append("site/ro-crate-metadata.json: descriptor conformsTo must reference RO-Crate 1.1")
+    root_ds = by_id.get("./")
+    if not root_ds or root_ds.get("@type") != "Dataset":
+        problems.append("site/ro-crate-metadata.json: missing root './' Dataset entity")
+    else:
+        for req in ("name", "description", "datePublished", "license", "hasPart"):
+            if not root_ds.get(req):
+                problems.append(f"site/ro-crate-metadata.json: root Dataset missing '{req}'")
+        for part in root_ds.get("hasPart", []):
+            pid = part.get("@id")
+            if pid not in by_id:
+                problems.append(f"site/ro-crate-metadata.json: dangling hasPart reference {pid}")
+
+
 def validate_generated(root: Path, files: dict[str, bytes]) -> list[str]:
-    """Validate generated ARD manifest, Integration Surface Registry, and OKF v0.3 bundle."""
+    """Validate generated W3C PROV, RO-Crate, ARD manifest, Integration Surface Registry, and OKF v0.3 bundle."""
     problems: list[str] = []
+
+    _validate_prov(root, files["site/provenance/prov.jsonld"], problems)
+    _validate_ro_crate(files["site/ro-crate-metadata.json"], problems)
 
     surface_schema = json.loads((root / "schemas/integration-surface.schema.json").read_text(encoding="utf-8"))
     surface_data = json.loads(files["site/integration-surface.json"].decode("utf-8"))
@@ -999,7 +1581,7 @@ def validate_generated(root: Path, files: dict[str, bytes]) -> list[str]:
         seen_ids.add(ident)
         publisher = ident.split(":")[2]
         identity_url = entry["trustManifest"]["identity"]
-        if f"https://{publisher}/" not in identity_url and not identity_url.startswith(f"https://{publisher}/"):
+        if not identity_url.startswith(f"https://{publisher}/"):
             problems.append(f"site/.well-known/ard.json: trustManifest.identity domain mismatch for {ident}")
 
     # OKF v0.3 conformance checks on every generated Markdown file under site/okf/
@@ -1033,13 +1615,13 @@ def write_all(root: Path = ROOT) -> dict[str, bytes]:
     problems = validate_generated(root, files)
     if problems:
         raise RuntimeError("Generated discovery surfaces failed validation:\n" + "\n".join(problems))
-    # Clean any stale files inside site/okf/ before writing
-    okf_dir = root / "site/okf"
-    if okf_dir.exists():
-        expected_okf = {root / rel for rel in files if rel.startswith("site/okf/")}
-        for existing in list(okf_dir.rglob("*")):
-            if existing.is_file() and existing not in expected_okf:
-                existing.unlink()
+    for managed_dir in ("site/okf", "site/provenance"):
+        mdir = root / managed_dir
+        if mdir.exists():
+            expected = {root / rel for rel in files if rel.startswith(f"{managed_dir}/")}
+            for existing in list(mdir.rglob("*")):
+                if existing.is_file() and existing not in expected:
+                    existing.unlink()
     for rel, raw in sorted(files.items()):
         target = root / rel
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -1056,12 +1638,13 @@ def check_all(root: Path = ROOT) -> list[str]:
             problems.append(f"missing generated file: {rel} (run python3 tools/build_discovery.py)")
         elif target.read_bytes() != expected:
             problems.append(f"stale generated file: {rel} (run python3 tools/build_discovery.py)")
-    okf_dir = root / "site/okf"
-    if okf_dir.exists():
-        expected_okf = {root / rel for rel in files if rel.startswith("site/okf/")}
-        for existing in sorted(okf_dir.rglob("*")):
-            if existing.is_file() and existing not in expected_okf:
-                problems.append(f"unexpected file in site/okf/: {existing.relative_to(root).as_posix()}")
+    for managed_dir in ("site/okf", "site/provenance"):
+        mdir = root / managed_dir
+        if mdir.exists():
+            expected = {root / rel for rel in files if rel.startswith(f"{managed_dir}/")}
+            for existing in sorted(mdir.rglob("*")):
+                if existing.is_file() and existing not in expected:
+                    problems.append(f"unexpected file in {managed_dir}/: {existing.relative_to(root).as_posix()}")
     return problems
 
 
@@ -1073,10 +1656,10 @@ def main(argv: list[str]) -> int:
         if problems:
             print(f"discovery surfaces check: {len(problems)} problem(s)")
             return 1
-        print("discovery surfaces (ARD, registry, OKF v0.3): OK")
+        print("discovery surfaces (ARD, registry, OKF v0.3, W3C PROV, RO-Crate): OK")
         return 0
     files = write_all(ROOT)
-    print(f"wrote {len(files)} discovery/OKF files under site/")
+    print(f"wrote {len(files)} discovery/interoperability files under site/")
     return 0
 
 

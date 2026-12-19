@@ -25,7 +25,7 @@ The root holds only files that tools require to be there, and the top-level fold
 | `reports/` | `cycles/` (one report per cycle); `reviews/` (reviews of this project by others, kept unchanged, each with a `response.md`); `literature/` (literature reviews and novelty searches, with every source cited) | drafts |
 | `results/` | `ledger.json` | data files |
 | `schemas/` | JSON schemas | data |
-| `site/` | website pages, posts, and generated discovery/knowledge surfaces (`.well-known/ard.json`, `integration-surface.json`, `okf/`) | project documentation |
+| `site/` | website pages, posts, and generated interoperability surfaces (`.well-known/ard.json`, `integration-surface.json`, `okf/`, `provenance/prov.jsonld`, `ro-crate-metadata.json`) | project documentation |
 | `src/` | research code that produces data | repository tooling |
 | `tools/` | checks and generators for the repository itself | research code |
 

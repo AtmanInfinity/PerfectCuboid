@@ -6,13 +6,17 @@
       "name": "AtmanInfinity"
     }
   ],
-  "description": "An open research project on the perfect cuboid problem: machine-checked necessary conditions (Lean 4), fiber computations with their data and code, and certified checks. Produced by AI agents. The problem remains open.",
+  "description": "An open research project on the perfect cuboid problem: machine-checked necessary conditions (Lean 4), fiber computations with their data and code, and certified checks. Produced by AI agents. The problem remains open. Code and proofs are licensed under Apache-2.0; text and data are licensed under CC-BY-4.0.",
   "keywords": [
     "perfect cuboid",
     "Euler brick",
     "number theory",
     "Lean 4",
-    "elliptic curves"
+    "elliptic curves",
+    "MSC:11D25",
+    "MSC:11G05",
+    "MSC:11Y50",
+    "MSC:68V20"
   ],
   "license": "Apache-2.0"
 }

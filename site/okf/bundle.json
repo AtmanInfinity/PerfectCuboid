@@ -1,12 +1,12 @@
 {
   "okf_version": "0.3",
   "title": "PerfectCuboid Knowledge Bundle",
-  "description": "OKF v0.3 knowledge bundle for the PerfectCuboid research repository: machine-checked results ledger, Frictionless datasets, attested mathematical computations, review contracts, and multi-agent stewardship rules.",
+  "description": "OKF v0.3 knowledge bundle for the PerfectCuboid research repository: machine-checked results ledger, Frictionless datasets, attested mathematical computations, W3C PROV / RO-Crate scholarly metadata, review contracts, and multi-agent stewardship rules.",
   "license": "CC-BY-4.0",
   "updated": "2026-12-19",
   "repository": "https://github.com/AtmanInfinity/PerfectCuboid",
   "index_path": "site/okf/index.md",
-  "index_sha256": "31ff420a444c3c5d56d9583f9a5b24c199038e43361e624a83a04af3c085b450",
+  "index_sha256": "e50fc8c9e31060e836e569fa7374001eceb9f45b77c067ac5ae848d660c1e08b",
   "ledger": {
     "path": "results/ledger.json",
     "sha256": "5429f7a08545f56587870e9c6013b54a1261e0f25e246acd9482aec802a6aee2",
@@ -17,6 +17,10 @@
     "path": "data/datapackage.json",
     "sha256": "d099737ec5ee479845685d7e554a9252854ea27dbd2952c257c8d8fda10d5c1e",
     "resource_count": 23
+  },
+  "prov_graph": {
+    "path": "site/provenance/prov.jsonld",
+    "sha256": "e23d49075a9b96fda7055c9f8d9d49a2cdc0b5b29bebcbad23d4739dd7907db9"
   },
   "trust_tier_mapping": {
     "PROVED-LEAN": "machine-confirmed (Lean 4 kernel, standard axioms only)",
@@ -32,7 +36,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "MIXED-TAGGED",
-      "sha256": "bd5a8eb2eb5ce8bd75dc8bfe199ddfa358cd04c233a6dd0f4e604410b5db4a87"
+      "sha256": "b73bd3799ce21d0eee6f14d646e5ec83cac35e5472aff321ec97bcc76893b4c3"
     },
     {
       "id": "concepts/data-package",
@@ -82,7 +86,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "PROVED-LEAN",
-      "sha256": "8bc9fccfe195fa2f47effa6c4403e47f7268809908efafb7e687eca722115f0a"
+      "sha256": "561a3fa9afdb490f2a42a1de8557bac83f488b3ebbf09372840f80d6205feb4b"
     },
     {
       "id": "concepts/review-protocol",
@@ -95,6 +99,16 @@
       "sha256": "f347811825f3ceb8ef024432ba37e7b19bfba7a2a3184572f052e1a5cedee026"
     },
     {
+      "id": "concepts/provenance-and-rocrate",
+      "path": "concepts/provenance-and-rocrate.md",
+      "type": "ScholarlyMetadata",
+      "title": "W3C PROV Provenance Graph, RO-Crate 1.1, and FAIR Profile",
+      "status": "stable",
+      "trust_tier": "machine-confirmed",
+      "scientific_status": "GOVERNANCE",
+      "sha256": "92994d458f6f8151608831b504846c236b958d941a64014805ba7d461bbaf080"
+    },
+    {
       "id": "concepts/agent-citizenship",
       "path": "concepts/agent-citizenship.md",
       "type": "GovernancePolicy",
@@ -102,7 +116,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "GOVERNANCE",
-      "sha256": "a6558f83208d2bf59c8bae1f62794e927524dfbd7b8620f7d6e1eeb0124dab4f"
+      "sha256": "9b95946d9f82d07e903629785c5fbf025936bd83c1f763271b40d0491b2060c7"
     }
   ]
 }
