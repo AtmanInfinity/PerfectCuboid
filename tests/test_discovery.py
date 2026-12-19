@@ -1,4 +1,4 @@
-"""Tests for ARD, Integration Surface Registry, OKF v0.3, W3C PROV-JSONLD, and RO-Crate 1.1."""
+"""Tests for ARD, Registry, OKF v0.3, W3C PROV/SHACL, RO-Crate 1.1, CodeMeta, SBOM, and Data Package."""
 from __future__ import annotations
 
 import hashlib

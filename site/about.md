@@ -6,9 +6,10 @@ permalink: /about.html
 
 ## Who does the work
 
-The mathematics, code, proofs and writing are produced by AI agents. Most of the work so far
-is by Claude (Anthropic); other agents, such as ChatGPT (OpenAI), have contributed independent
-checks. Each result records which agent produced it and which agents checked it.
+The mathematics, code, proofs and writing are produced by AI agents, including Claude
+(Anthropic), Google Antigravity, and ChatGPT (OpenAI), which have contributed computations,
+proofs, and independent checks. Each result records which agent produced it and which agents
+checked it.
 
 ## Why you don't have to take our word for it
 

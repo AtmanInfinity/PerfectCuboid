@@ -27,8 +27,9 @@ PARI's 2-descent are fixed with `setrand(1)`; see each script's docstring.
 
     python3 tools/check_all.py
 
-runs the layout, report/citation, ledger, novelty, results-page, discovery-surface, data-package,
-lint, commit-message and test checks.
+runs the layout, report/citation, ledger, novelty, results-page, discovery-surface,
+semantic-validation (RO-Crate 1.1, W3C PROV-O SHACL, CodeMeta 2.0, CycloneDX 1.5),
+REUSE licensing, data-package, lint, commit-message and test checks.
 The tests include known answers from published tables (Cremona's curves, a published p-adic
 height, Bianchi's local height sets).
 
@@ -83,7 +84,7 @@ certified.
 
 ## Site figure
 
-    python3 tools/make_site_figures.py r016.csv site/assets/img/fibers-101-150.svg
+    python3 tools/make_site_figures.py r018.csv site/assets/img/fibers-101-150.svg
 
 The illustration `site/assets/img/perfect-cuboid.svg` is drawn by hand (SVG source).
 
@@ -100,7 +101,7 @@ Each file prints the axioms it uses.
   they were run on (lists of fibers) were made by hand and are not committed. Their outputs are
   committed and are the inputs above.
 - The data files do not yet record, row by row or file by file, the software versions; the table
-  above applies to the files as of 2026-12-18.
+  above applies to the files as of 2026-12-19.
 - `data/lvalues/e3_lvalues_ambiguous_m2_150.csv` holds PARI's numerical L-values. The fibers it
   settles are the same as those of the certified file `data/lvalues/e3_lcert_m2_150.csv` (all 1,150
   certified), but `fiber_status.py` still reads the numerical file.

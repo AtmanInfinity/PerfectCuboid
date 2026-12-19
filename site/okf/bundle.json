@@ -9,7 +9,7 @@
   "index_sha256": "9a44757c220242104fcada4771099c39e12555d8ba65bcf287b22bdccfca7f65",
   "ledger": {
     "path": "results/ledger.json",
-    "sha256": "5429f7a08545f56587870e9c6013b54a1261e0f25e246acd9482aec802a6aee2",
+    "sha256": "845e12b1c92ca8fdec04cb99c43c3d9d38f71f7e31de96dfb4707efd1aad9963",
     "total_results": 18,
     "latest_id": "R-018"
   },
@@ -44,7 +44,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "MIXED-TAGGED",
-      "sha256": "b73bd3799ce21d0eee6f14d646e5ec83cac35e5472aff321ec97bcc76893b4c3"
+      "sha256": "112153a7b7f1f281f8b30432503a546ce351c84168e056151d39e23a894fcc31"
     },
     {
       "id": "concepts/data-package",
@@ -64,7 +64,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "COMPUTATIONAL",
-      "sha256": "4e6b6ce1e033149a6c928b988d7baf13651f20468053970585b8fa3e4f1920dc"
+      "sha256": "4720701f405dbb36256f6fbe543fde288f7a3dc5502d00ca05037f34c28d10b2"
     },
     {
       "id": "concepts/certified-l-values",
