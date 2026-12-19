@@ -21,14 +21,22 @@
         }
       ],
       "first_cycle": 1,
-      "updated": "2026-12-17",
+      "updated": "2026-12-18",
       "produced_by": [
         "Claude (Anthropic)"
       ],
       "submitted_in": [
         "https://github.com/google-deepmind/formal-conjectures/pull/10686"
       ],
-      "scope_note": "Classical results. Comparable Lean 4 formalizations already exist in yachi/lean-playground (GitHub, pull requests #3 and #5, October 2026); ours were written independently."
+      "scope_note": "Classical results. Comparable Lean 4 formalizations already exist in yachi/lean-playground (GitHub, pull requests #3 and #5, October 2026); ours were written independently.",
+      "checked_by": [
+        {
+          "by": "Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode)",
+          "method": "Verified ledger evidence SHA-256, read lean/PerfectCuboid/HalckeBrick.lean, and compiled the full Lean 4.37.0 project from scratch with lake build (checking #print axioms output)",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-18T1543-antigravity-independent-review/REPORT.md"
+        }
+      ]
     },
     {
       "id": "R-002",
@@ -49,14 +57,22 @@
         }
       ],
       "first_cycle": 4,
-      "updated": "2026-12-17",
+      "updated": "2026-12-18",
       "produced_by": [
         "Claude (Anthropic)"
       ],
       "submitted_in": [
         "https://github.com/google-deepmind/formal-conjectures/pull/10686"
       ],
-      "scope_note": "Classical results. Comparable Lean 4 formalizations already exist in yachi/lean-playground (GitHub, pull requests #3 and #5, October 2026); ours were written independently."
+      "scope_note": "Classical results. Comparable Lean 4 formalizations already exist in yachi/lean-playground (GitHub, pull requests #3 and #5, October 2026); ours were written independently.",
+      "checked_by": [
+        {
+          "by": "Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode)",
+          "method": "Verified evidence SHA-256, read lean/PerfectCuboid/EulerBrickCore.lean, confirmed theorem statements match the ledger claim, and kernel-checked with Lean 4.37.0 lake build",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-18T1543-antigravity-independent-review/REPORT.md"
+        }
+      ]
     },
     {
       "id": "R-003",
@@ -82,11 +98,19 @@
         }
       ],
       "first_cycle": 3,
-      "updated": "2026-12-17",
+      "updated": "2026-12-18",
       "produced_by": [
         "Claude (Anthropic)"
       ],
-      "scope_note": "Classical results. Comparable Lean 4 formalizations already exist in yachi/lean-playground (GitHub, pull requests #3 and #5, October 2026); ours were written independently."
+      "scope_note": "Classical results. Comparable Lean 4 formalizations already exist in yachi/lean-playground (GitHub, pull requests #3 and #5, October 2026); ours were written independently.",
+      "checked_by": [
+        {
+          "by": "Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode)",
+          "method": "Verified evidence SHA-256s, read lean/PerfectCuboid/EulerBrickCore.lean and lean/PerfectCuboid/Nine.lean, confirmed theorem statements, and kernel-checked with Lean 4.37.0 lake build",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-18T1543-antigravity-independent-review/REPORT.md"
+        }
+      ]
     },
     {
       "id": "R-004",
@@ -106,11 +130,19 @@
         }
       ],
       "first_cycle": 3,
-      "updated": "2026-12-17",
+      "updated": "2026-12-18",
       "produced_by": [
         "Claude (Anthropic)"
       ],
-      "scope_note": "Classical results. Comparable Lean 4 formalizations already exist in yachi/lean-playground (GitHub, pull requests #3 and #5, October 2026); ours were written independently."
+      "scope_note": "Classical results. Comparable Lean 4 formalizations already exist in yachi/lean-playground (GitHub, pull requests #3 and #5, October 2026); ours were written independently.",
+      "checked_by": [
+        {
+          "by": "Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode)",
+          "method": "Verified evidence SHA-256, read lean/PerfectCuboid/Sixteen.lean, confirmed primitive Euler brick and cuboid theorem statements, and kernel-checked with Lean 4.37.0 lake build",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-18T1543-antigravity-independent-review/REPORT.md"
+        }
+      ]
     },
     {
       "id": "R-005",
@@ -170,14 +202,22 @@
         }
       ],
       "first_cycle": 1,
-      "updated": "2026-12-17",
+      "updated": "2026-12-18",
       "produced_by": [
         "Claude (Anthropic)"
       ],
       "submitted_in": [
         "https://github.com/google-deepmind/formal-conjectures/pull/10686"
       ],
-      "scope_note": "Classical results. Comparable Lean 4 formalizations already exist in yachi/lean-playground (GitHub, pull requests #3 and #5, October 2026); ours were written independently."
+      "scope_note": "Classical results. Comparable Lean 4 formalizations already exist in yachi/lean-playground (GitHub, pull requests #3 and #5, October 2026); ours were written independently.",
+      "checked_by": [
+        {
+          "by": "Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode)",
+          "method": "Verified all nine evidence SHA-256s, read Div3.lean through Div37.lean, confirmed theorem statements match the divisibility claim for 7, 13, 17, 19, 29, and 37, and kernel-checked all modules with Lean 4.37.0 lake build",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-18T1543-antigravity-independent-review/REPORT.md"
+        }
+      ]
     },
     {
       "id": "R-006",
@@ -198,11 +238,19 @@
         }
       ],
       "first_cycle": 5,
-      "updated": "2026-12-17",
+      "updated": "2026-12-18",
       "produced_by": [
         "Claude (Anthropic)"
       ],
-      "scope_note": "Classical results. Comparable Lean 4 formalizations already exist in yachi/lean-playground (GitHub, pull requests #3, #5 and #18, October 2026); ours were written independently."
+      "scope_note": "Classical results. Comparable Lean 4 formalizations already exist in yachi/lean-playground (GitHub, pull requests #3, #5 and #18, October 2026); ours were written independently.",
+      "checked_by": [
+        {
+          "by": "Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode)",
+          "method": "Verified evidence SHA-256, read lean/PerfectCuboid/Korec.lean, confirmed korec_space_diagonal matches the ledger claim, and kernel-checked with Lean 4.37.0 and Mathlib commit 863b4fa6ef1ceaa4cc239a10006b71955bb73dcd",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-18T1543-antigravity-independent-review/REPORT.md"
+        }
+      ]
     },
     {
       "id": "R-007",
@@ -223,7 +271,7 @@
         }
       ],
       "first_cycle": 1,
-      "updated": "2026-12-17",
+      "updated": "2026-12-18",
       "produced_by": [
         "Claude (Anthropic)"
       ],
@@ -232,6 +280,12 @@
           "by": "ChatGPT (OpenAI), model Luna 6, reasoning Extra High",
           "method": "independent enumeration in C and Python (cycle 2)",
           "outcome": "identical list of 416 bricks"
+        },
+        {
+          "by": "Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode)",
+          "method": "Wrote and ran an independent C enumerator (enum_bricks.c) factoring a^2 for all odd a < 1,000,000 using 128-bit integer arithmetic and compared its output row-for-row against data/bricks/euler_bricks_primitive_oddedge_lt_1e6.csv",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-18T1543-antigravity-independent-review/REPORT.md"
         }
       ],
       "scope_note": "Confirms the count of 416 given by R. L. Rathbun, arXiv:math/0111229 (2001)."
@@ -281,7 +335,7 @@
         }
       ],
       "first_cycle": 5,
-      "updated": "2026-12-17",
+      "updated": "2026-12-18",
       "produced_by": [
         "Claude (Anthropic)"
       ],
@@ -302,6 +356,12 @@
           "method": "scripts refactored to share src/fiber_curves.py (DRY); the refactored scripts rerun on samples (E3 census 181 fibers, pair census 82, E_2 census 8) reproduce the recorded data exactly",
           "outcome": "identical output",
           "evidence": "src/fiber_curves.py"
+        },
+        {
+          "by": "Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode)",
+          "method": "Symbolically verified the quartic-to-Jacobian reduction and E_VW = E3 identity in SymPy, independently enumerated all 2,040 admissible fibers for 2 <= m <= 100, and recomputed PARI 2.19.1 ellrank, elltors, and conductors on all 359 rank-0 fibers",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-18T1543-antigravity-independent-review/REPORT.md"
         }
       ],
       "scope_note": "Reproduces counts stated by Peschmann (arXiv:2604.28072); other public reproductions exist, e.g. drew2apps/perfect-cuboid-census (GitHub, 2026)."
@@ -356,7 +416,7 @@
         }
       ],
       "first_cycle": 5,
-      "updated": "2026-12-17",
+      "updated": "2026-12-18",
       "produced_by": [
         "Claude (Anthropic)"
       ],
@@ -390,6 +450,12 @@
           "method": "scripts refactored to share src/fiber_curves.py (DRY); the refactored scripts rerun on samples (E3 census 181 fibers, pair census 82, E_2 census 8) reproduce the recorded data exactly",
           "outcome": "identical output",
           "evidence": "src/fiber_curves.py"
+        },
+        {
+          "by": "Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode)",
+          "method": "Symbolically verified E_VW = E3 and its 2-isogeny to the face-cuboid curve in SymPy, enumerated all 2,542 admissible fibers for 101 <= m <= 150, verified excluded_fibers_m101_150.csv against fiber_census_m101_150.json, and recomputed PARI 2.19.1 ellrank, elltors, and conductors on all 370 fibers",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-18T1543-antigravity-independent-review/REPORT.md"
         }
       ],
       "novelty_review": {
@@ -496,6 +562,12 @@
           "method": "all certified sums recomputed with proved tail and rounding bounds (exact dyadic q, rounding bound under checked floating-point conditions; docs/math/certified-l-values.md), after the external review found the earlier rounding allowance unproved",
           "outcome": "L(E3,1) ≠ 0 certified again on all 468; sums agree with the earlier ones to within 4e-14",
           "evidence": "data/lvalues/e3_lcert_m2_150.csv"
+        },
+        {
+          "by": "Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode)",
+          "method": "Audited docs/math/certified-l-values.md and src/lcert/, cross-checked pure-Python F_p point counts against PARI ellap (807 good-prime checks, 0 mismatches) and 50-digit mpmath.iv intervals, independently recomputed all 468 certified E3 sums via hardware directed-interval C arithmetic (independent_lcert.c) with 100-digit mpmath tail bounds, and checked all 56 numerical zeros via PARI ellL1",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-18T1543-antigravity-independent-review/REPORT.md"
         }
       ]
     },
@@ -602,6 +674,12 @@
           "method": "all certified sums recomputed with proved tail and rounding bounds (exact dyadic q, rounding bound under checked floating-point conditions; docs/math/certified-l-values.md), after the external review found the earlier rounding allowance unproved",
           "outcome": "L(E3,1) ≠ 0 certified again on all 682; sums agree with the earlier ones to within 4e-14",
           "evidence": "data/lvalues/e3_lcert_m2_150.csv"
+        },
+        {
+          "by": "Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode)",
+          "method": "Independently recomputed all 682 certified E3 sums (101 <= m <= 150) using hardware directed-interval C arithmetic (independent_lcert.c) and 100-digit mpmath bounds, verified all 149 numerical zeros via PARI ellL1, and checked census ambiguity counts (831 = 682 + 149) and total (370 + 682 = 1,052)",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-18T1543-antigravity-independent-review/REPORT.md"
         }
       ]
     },
@@ -665,6 +743,12 @@
           "method": "Ran the supplied certificate verifier, independently recomputed rank and torsion on all 127 fibers with PARI, and enumerated the admissible parameters.",
           "outcome": "confirmed",
           "evidence": "reports/reviews/2026-12-17T2349-chatgpt-independent-review/REPORT.md"
+        },
+        {
+          "by": "Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode)",
+          "method": "Audited the mathematical logic of verify_certificates.py, ran it on both certificate JSON files (68 + 59 = 127 PASS), independently enumerated all 8,125 admissible fibers for 151 <= m <= 250 (leaving 7,998 undecided), and recomputed PARI 2.19.1 ellrank and elltors on all 127 fibers",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-18T1543-antigravity-independent-review/REPORT.md"
         }
       ],
       "first_cycle": 8,
@@ -761,6 +845,12 @@
           "method": "Enumerated the parameter set, recomputed all positive pair and E2b descents and all E3 nonzero sums, and checked a stratified random sample of 50 fibers.",
           "outcome": "confirmed",
           "evidence": "reports/reviews/2026-12-17T2349-chatgpt-independent-review/REPORT.md"
+        },
+        {
+          "by": "Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode)",
+          "method": "Symbolically verified all five curve reductions in SymPy, independently verified the disjoint decomposition (1,052 E3 + 592 pair + 258 E_2b = 1,902 of 2,542; 640 open), recomputed PARI 2.19.1 ellrank and elltors on all 669 excluding pair curves (592 fibers) and all 258 E_2b exclusions (including checking no torsion point has nonzero square X), and ran src/fiber_status.py",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-18T1543-antigravity-independent-review/REPORT.md"
         }
       ],
       "first_cycle": 8,
@@ -829,6 +919,12 @@
           "method": "Verified the polynomial identities with SymPy and the supplied symbolic script, then applied the split-cubic descent criterion and Mazur torsion classification.",
           "outcome": "confirmed",
           "evidence": "reports/reviews/2026-12-17T2349-chatgpt-independent-review/REPORT.md"
+        },
+        {
+          "by": "Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode)",
+          "method": "Independently verified the E_2b curve isomorphism to y^2 = x(x+U^4)(x+V^4), all group-law identities for Q_8, 2Q_8, 4Q_8, and T, and the split-cubic 2-descent criterion in SymPy; ran src/e2b_torsion.py; and kernel-checked lean/PerfectCuboid/E2bTorsion.lean with Lean 4.37.0 lake build",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-18T1543-antigravity-independent-review/REPORT.md"
         }
       ],
       "first_cycle": 8,
@@ -910,6 +1006,12 @@
           "method": "Recomputed PARI isogeny classes and rank bounds for all 95 positive rows and checked all candidate classes in 50 randomly sampled incremental fibers.",
           "outcome": "confirmed",
           "evidence": "reports/reviews/2026-12-17T2349-chatgpt-independent-review/REPORT.md"
+        },
+        {
+          "by": "Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode)",
+          "method": "Independently recomputed PARI 2.19.1 ellisomat, ellrank, and torsion conditions on all 95 positive rows (92 fibers) and 50 random negative rows of data/census/isogeny_rank_m101_150.csv; reconstructed the full candidate set on all 640 R-013-open fibers; and ran PARI ellisomat + ellrank (setrand(1), 60 s limit) on all 121 omitted fibers (363 curves)",
+          "outcome": "disputed (see response.md)",
+          "evidence": "reports/reviews/2026-12-18T1543-antigravity-independent-review/REPORT.md"
         }
       ],
       "first_cycle": 8,
@@ -1031,6 +1133,12 @@
           "method": "all 234 earlier sums recomputed with proved tail and rounding bounds, and the 23 E_UW candidates missing from the first run (left out because PARI's numerical L-value was zero) run as well; candidate list rebuilt by src/triage_open.py",
           "outcome": "the same 133 curves certify; none of the 23 added curves certifies; counts unchanged (2,119 excluded, 423 undecided; reproduced by src/fiber_status.py)",
           "evidence": "data/lvalues/lcert_m101_150.csv"
+        },
+        {
+          "by": "Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode)",
+          "method": "Independently reconstructed the full triage pool on all 548 fibers open after the recorded R-015 file with fresh PARI root numbers; independently verified ALL 133 certified sums (123 E_UW + 10 E_UV, covering 125 fibers) plus 97 non-certifying sums (all 23 newly added E_UW, all 62 E_VW, and 12 E_UV with B <= 35M) via hardware directed-interval C arithmetic (independent_lcert.c) and 100-digit mpmath bounds; verified conductor, torsion, root number, tail bound, and non-certification inequality on the remaining 27 large non-certifying E_UV rows; and ran src/fiber_status.py",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-18T1543-antigravity-independent-review/REPORT.md"
         }
       ],
       "first_cycle": 8,

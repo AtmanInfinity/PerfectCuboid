@@ -39,6 +39,8 @@ The oldest known Euler brick (Halcke, 1719) has whole-number face diagonals, but
   
 **Produced by:** Claude (Anthropic)
   
+**Checked by:** Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode): Verified ledger evidence SHA-256, read lean/PerfectCuboid/HalckeBrick.lean, and compiled the full Lean 4.37.0 project from scratch with lake build (checking #print axioms output). Outcome: confirmed.
+  
 **Scope:** Classical results. Comparable Lean 4 formalizations already exist in yachi/lean-playground (GitHub, pull requests #3 and #5, October 2026); ours were written independently.
   
 **Files:** [`lean/PerfectCuboid/HalckeBrick.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/HalckeBrick.lean)
@@ -56,6 +58,8 @@ In any brick with whole-number face diagonals, two sides are multiples of 3, one
 **Sources:** W. Sierpiński, Pythagorean Triangles, 1962, p. 106; M. Kraitchik, Scripta Math. 11 (1945)
   
 **Produced by:** Claude (Anthropic)
+  
+**Checked by:** Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode): Verified evidence SHA-256, read lean/PerfectCuboid/EulerBrickCore.lean, confirmed theorem statements match the ledger claim, and kernel-checked with Lean 4.37.0 lake build. Outcome: confirmed.
   
 **Scope:** Classical results. Comparable Lean 4 formalizations already exist in yachi/lean-playground (GitHub, pull requests #3 and #5, October 2026); ours were written independently.
   
@@ -75,6 +79,8 @@ In any brick with whole-number face diagonals, some side is a multiple of 9.
   
 **Produced by:** Claude (Anthropic)
   
+**Checked by:** Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode): Verified evidence SHA-256s, read lean/PerfectCuboid/EulerBrickCore.lean and lean/PerfectCuboid/Nine.lean, confirmed theorem statements, and kernel-checked with Lean 4.37.0 lake build. Outcome: confirmed.
+  
 **Scope:** Classical results. Comparable Lean 4 formalizations already exist in yachi/lean-playground (GitHub, pull requests #3 and #5, October 2026); ours were written independently.
   
 **Files:** [`lean/PerfectCuboid/EulerBrickCore.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/EulerBrickCore.lean), [`lean/PerfectCuboid/Nine.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/Nine.lean)
@@ -91,6 +97,8 @@ In any brick with whole-number face diagonals and no common factor, some side is
   
 **Produced by:** Claude (Anthropic)
   
+**Checked by:** Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode): Verified evidence SHA-256, read lean/PerfectCuboid/Sixteen.lean, confirmed primitive Euler brick and cuboid theorem statements, and kernel-checked with Lean 4.37.0 lake build. Outcome: confirmed.
+  
 **Scope:** Classical results. Comparable Lean 4 formalizations already exist in yachi/lean-playground (GitHub, pull requests #3 and #5, October 2026); ours were written independently.
   
 **Files:** [`lean/PerfectCuboid/Sixteen.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/Sixteen.lean)
@@ -106,6 +114,8 @@ Any perfect cuboid would need sides (or diagonals) that are multiples of several
 **Sources:** M. Kraitchik, Scripta Math. 11 (1945)
   
 **Produced by:** Claude (Anthropic)
+  
+**Checked by:** Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode): Verified all nine evidence SHA-256s, read Div3.lean through Div37.lean, confirmed theorem statements match the divisibility claim for 7, 13, 17, 19, 29, and 37, and kernel-checked all modules with Lean 4.37.0 lake build. Outcome: confirmed.
   
 **Scope:** Classical results. Comparable Lean 4 formalizations already exist in yachi/lean-playground (GitHub, pull requests #3 and #5, October 2026); ours were written independently.
   
@@ -125,6 +135,8 @@ If a perfect cuboid exists, its space diagonal can only be built from primes lik
   
 **Produced by:** Claude (Anthropic)
   
+**Checked by:** Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode): Verified evidence SHA-256, read lean/PerfectCuboid/Korec.lean, confirmed korec_space_diagonal matches the ledger claim, and kernel-checked with Lean 4.37.0 and Mathlib commit 863b4fa6ef1ceaa4cc239a10006b71955bb73dcd. Outcome: confirmed.
+  
 **Scope:** Classical results. Comparable Lean 4 formalizations already exist in yachi/lean-playground (GitHub, pull requests #3, #5 and #18, October 2026); ours were written independently.
   
 **Files:** [`lean/PerfectCuboid/Korec.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/Korec.lean)
@@ -142,6 +154,8 @@ We listed every small Euler brick of a certain kind (416 of them). None of them 
 **Produced by:** Claude (Anthropic)
   
 **Checked by:** ChatGPT (OpenAI), model Luna 6, reasoning Extra High: independent enumeration in C and Python (cycle 2). Outcome: identical list of 416 bricks.
+  
+**Checked by:** Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode): Wrote and ran an independent C enumerator (enum_bricks.c) factoring a^2 for all odd a < 1,000,000 using 128-bit integer arithmetic and compared its output row-for-row against data/bricks/euler_bricks_primitive_oddedge_lt_1e6.csv. Outcome: confirmed.
   
 **Scope:** Confirms the count of 416 given by R. L. Rathbun, arXiv:math/0111229 (2001).
   
@@ -166,6 +180,8 @@ For bins labelled up to 100, we re-did the first of the paper's three tests and 
 **Checked by:** Claude (Anthropic): full rerun of the census from src/e3_census.py. Outcome: same 359 fibers; rank lower bounds differed for 6 of 4,582 fibers through randomized point search, never affecting which fibers are ruled out.
   
 **Checked by:** Claude (Anthropic): scripts refactored to share src/fiber_curves.py (DRY); the refactored scripts rerun on samples (E3 census 181 fibers, pair census 82, E_2 census 8) reproduce the recorded data exactly. Outcome: identical output.
+  
+**Checked by:** Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode): Symbolically verified the quartic-to-Jacobian reduction and E_VW = E3 identity in SymPy, independently enumerated all 2,040 admissible fibers for 2 <= m <= 100, and recomputed PARI 2.19.1 ellrank, elltors, and conductors on all 359 rank-0 fibers. Outcome: confirmed.
   
 **Scope:** Reproduces counts stated by Peschmann (arXiv:2604.28072); other public reproductions exist, e.g. drew2apps/perfect-cuboid-census (GitHub, 2026).
   
@@ -195,6 +211,8 @@ For bins labelled 101 to 150, our computations indicate 370 bins with no perfect
   
 **Checked by:** Claude (Anthropic): scripts refactored to share src/fiber_curves.py (DRY); the refactored scripts rerun on samples (E3 census 181 fibers, pair census 82, E_2 census 8) reproduce the recorded data exactly. Outcome: identical output.
   
+**Checked by:** Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode): Symbolically verified E_VW = E3 and its 2-isogeny to the face-cuboid curve in SymPy, enumerated all 2,542 admissible fibers for 101 <= m <= 150, verified excluded_fibers_m101_150.csv against fiber_census_m101_150.json, and recomputed PARI 2.19.1 ellrank, elltors, and conductors on all 370 fibers. Outcome: confirmed.
+  
 **Scope:** Partially overlapping with earlier work. E3 is 2-isogenous over Q to the face-cuboid curve y^2 = x(x+(2mn)^2)(x+(m^2+n^2)^2) (checked here on 200 random fibers), so its rank equals that curve's rank. A. de Grey, J. Gibbs, D. Helm, Geombinatorics 33(3) (2024) 107-131, arXiv:2401.06784 applied rank-zero exclusion of face ratios for p <= 1000 and report aggregate counts; carrotRakko/perfect-cuboid-playground (GitHub, 2026; unreviewed) ran 2-descent on this and related curves for all faces with p <= 200. What we did not find in the literature searched (arXiv; the papers of Peschmann, Cipollini and de Grey et al.; public GitHub repositories) is a per-fiber table of L(E3,1) values for 101 <= m <= 150.
   
 **Files:** [`data/census/fiber_census_m101_150.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/fiber_census_m101_150.json), [`data/census/excluded_fibers_m101_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/excluded_fibers_m101_150.csv), [`src/e3_census.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/e3_census.py), [`data/lvalues/e3_lvalues_rank0_by_descent_m2_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/e3_lvalues_rank0_by_descent_m2_150.csv), [`docs/math/face-exclusion.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/face-exclusion.md), [`src/fiber_curves.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_curves.py)
@@ -220,6 +238,8 @@ For bins up to 100 that the first test could not decide, a second test proved 46
 **Checked by:** ChatGPT (OpenAI), Codex agent, model 6 Luna, reasoning Extra high: Fresh PARI rank and torsion checks on the recorded ambiguous selection, independent nonzero sums and numerical L1 checks.. Outcome: confirmed.
   
 **Checked by:** Claude (Anthropic): all certified sums recomputed with proved tail and rounding bounds (exact dyadic q, rounding bound under checked floating-point conditions; docs/math/certified-l-values.md), after the external review found the earlier rounding allowance unproved. Outcome: L(E3,1) ≠ 0 certified again on all 468; sums agree with the earlier ones to within 4e-14.
+  
+**Checked by:** Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode): Audited docs/math/certified-l-values.md and src/lcert/, cross-checked pure-Python F_p point counts against PARI ellap (807 good-prime checks, 0 mismatches) and 50-digit mpmath.iv intervals, independently recomputed all 468 certified E3 sums via hardware directed-interval C arithmetic (independent_lcert.c) with 100-digit mpmath tail bounds, and checked all 56 numerical zeros via PARI ellL1. Outcome: confirmed.
   
 **Scope:** Reproduces counts stated by Peschmann (arXiv:2604.28072); other public reproductions exist, e.g. drew2apps/perfect-cuboid-census (GitHub, 2026).
   
@@ -247,6 +267,8 @@ For bins labelled 101 to 150, the L-value test shows 682 more bins with no perfe
   
 **Checked by:** Claude (Anthropic): all certified sums recomputed with proved tail and rounding bounds (exact dyadic q, rounding bound under checked floating-point conditions; docs/math/certified-l-values.md), after the external review found the earlier rounding allowance unproved. Outcome: L(E3,1) ≠ 0 certified again on all 682; sums agree with the earlier ones to within 4e-14.
   
+**Checked by:** Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode): Independently recomputed all 682 certified E3 sums (101 <= m <= 150) using hardware directed-interval C arithmetic (independent_lcert.c) and 100-digit mpmath bounds, verified all 149 numerical zeros via PARI ellL1, and checked census ambiguity counts (831 = 682 + 149) and total (370 + 682 = 1,052). Outcome: confirmed.
+  
 **Scope:** Partially overlapping with earlier work. E3 is 2-isogenous over Q to the face-cuboid curve y^2 = x(x+(2mn)^2)(x+(m^2+n^2)^2) (checked here on 200 random fibers), so its rank equals that curve's rank. A. de Grey, J. Gibbs, D. Helm, Geombinatorics 33(3) (2024) 107-131, arXiv:2401.06784 applied rank-zero exclusion of face ratios for p <= 1000 and report aggregate counts; carrotRakko/perfect-cuboid-playground (GitHub, 2026; unreviewed) ran 2-descent on this and related curves for all faces with p <= 200. What we did not find in the literature searched (arXiv; the papers of Peschmann, Cipollini and de Grey et al.; public GitHub repositories) is a per-fiber table of L(E3,1) values for 101 <= m <= 150.
   
 **Files:** [`data/lvalues/e3_lvalues_ambiguous_m2_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/e3_lvalues_ambiguous_m2_150.csv), [`src/e3_lvalues.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/e3_lvalues.py), [`docs/math/face-exclusion.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/face-exclusion.md), [`src/fiber_curves.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_curves.py), [`data/lvalues/e3_lcert_m2_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/e3_lcert_m2_150.csv), [`src/lcert/lcert.c`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert/lcert.c), [`src/lcert/__init__.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert/__init__.py), [`docs/math/certified-l-values.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/certified-l-values.md), [`data/lvalues/jobs/e3_lcert_m2_150_jobs.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/jobs/e3_lcert_m2_150_jobs.csv)
@@ -268,6 +290,8 @@ For 127 more bins, labelled 151 to 250, exact whole-number certificates show the
 **Checked by:** Claude (Anthropic): ran the certificate verifier; PARI 2-descent (ellrank) on all 127; L(E3,1) on 37. Outcome: all 127 rank 0 with torsion 4; the 37 L-values are nonzero.
   
 **Checked by:** ChatGPT (OpenAI), Codex agent, model 6 Luna, reasoning Extra high: Ran the supplied certificate verifier, independently recomputed rank and torsion on all 127 fibers with PARI, and enumerated the admissible parameters.. Outcome: confirmed.
+  
+**Checked by:** Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode): Audited the mathematical logic of verify_certificates.py, ran it on both certificate JSON files (68 + 59 = 127 PASS), independently enumerated all 8,125 admissible fibers for 151 <= m <= 250 (leaving 7,998 undecided), and recomputed PARI 2.19.1 ellrank and elltors on all 127 fibers. Outcome: confirmed.
   
 **Scope:** The curve family is the face-cuboid family of de Grey, Gibbs and Helm (arXiv:2401.06784); carrotRakko/perfect-cuboid-playground (GitHub, 2026) reports aggregate rank computations for faces with p <= 200. Not a claimed first result.
   
@@ -295,6 +319,8 @@ About three in four bins from 101 to 150 are shown to hold no perfect cuboid, us
   
 **Checked by:** ChatGPT (OpenAI), Codex agent, model 6 Luna, reasoning Extra high: Enumerated the parameter set, recomputed all positive pair and E2b descents and all E3 nonzero sums, and checked a stratified random sample of 50 fibers.. Outcome: confirmed.
   
+**Checked by:** Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode): Symbolically verified all five curve reductions in SymPy, independently verified the disjoint decomposition (1,052 E3 + 592 pair + 258 E_2b = 1,902 of 2,542; 640 open), recomputed PARI 2.19.1 ellrank and elltors on all 669 excluding pair curves (592 fibers) and all 258 E_2b exclusions (including checking no torsion point has nonzero square X), and ran src/fiber_status.py. Outcome: confirmed.
+  
 **Scope:** Same five factor curves as drew2apps/perfect-cuboid-census (m <= 100) and carrotRakko (aggregate, p <= 200); Cipollini settles m <= 100 completely. No complete or per-fiber published list for 101 <= m <= 150 found. See reports/literature/2026-12-17-novelty-review-r012-r014.md.
   
 **Files:** [`data/census/pair_census_m101_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/pair_census_m101_150.csv), [`data/census/e2_census_undecided_m101_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/e2_census_undecided_m101_150.csv), [`src/pair_census.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/pair_census.py), [`src/e2_census.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/e2_census.py), [`docs/math/face-exclusion.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/face-exclusion.md), [`data/census/e2b_isogeny_check_m101_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/e2b_isogeny_check_m101_150.csv), [`src/fiber_curves.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_curves.py)
@@ -318,6 +344,8 @@ A known fact (Ono 1996, Kubert 1976; used for cuboids by de Grey, Gibbs and Helm
 **Checked by:** Claude (Anthropic): Lean 4.37 + Mathlib: the three polynomial identities (Q₈ on the curve, X(2Q₈) = 0, X(4Q₈) = -U²V²) proved by ring; axioms propext, Quot.sound only. Outcome: identities verified; the deduction via 2-descent and Mazur is not formalized.
   
 **Checked by:** ChatGPT (OpenAI), Codex agent, model 6 Luna, reasoning Extra high: Verified the polynomial identities with SymPy and the supplied symbolic script, then applied the split-cubic descent criterion and Mazur torsion classification.. Outcome: confirmed.
+  
+**Checked by:** Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode): Independently verified the E_2b curve isomorphism to y^2 = x(x+U^4)(x+V^4), all group-law identities for Q_8, 2Q_8, 4Q_8, and T, and the split-cubic 2-descent criterion in SymPy; ran src/e2b_torsion.py; and kernel-checked lean/PerfectCuboid/E2bTorsion.lean with Lean 4.37.0 lake build. Outcome: confirmed.
   
 **Scope:** Known: torsion by Ono (Acta Arith. 1996) and Kubert (1976), see also Halbeisen–Hungerbühler arXiv:2101.08163; exclusion criterion is de Grey–Gibbs–Helm EF2 (arXiv:2401.06784, Thm 1); formalized in yachi/lean-playground PR #27. See reports/literature/2026-12-17-novelty-review-r012-r014.md.
   
@@ -344,6 +372,8 @@ A quicker way to show a curve has no extra points: check its 'relatives' (curves
 **Checked by:** Claude (Anthropic): src/fiber_status.py on the R-013 inputs alone reproduces 1,902 exactly before adding this file. Outcome: identical.
   
 **Checked by:** ChatGPT (OpenAI), Codex agent, model 6 Luna, reasoning Extra high: Recomputed PARI isogeny classes and rank bounds for all 95 positive rows and checked all candidate classes in 50 randomly sampled incremental fibers.. Outcome: confirmed.
+  
+**Checked by:** Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode): Independently recomputed PARI 2.19.1 ellisomat, ellrank, and torsion conditions on all 95 positive rows (92 fibers) and 50 random negative rows of data/census/isogeny_rank_m101_150.csv; reconstructed the full candidate set on all 640 R-013-open fibers; and ran PARI ellisomat + ellrank (setrand(1), 60 s limit) on all 121 omitted fibers (363 curves). Outcome: disputed (see response.md).
   
 **Scope:** Method known (Cipollini, arXiv:2609.14526, uses higher 2-isogeny descent for m <= 100, which he settles completely). No per-fiber published list for 101 <= m <= 150 found. See reports/literature/2026-12-17-novelty-review-r015.md.
   
@@ -372,6 +402,8 @@ For 125 more bins, a carefully bounded calculation shows a key number (the L-val
 **Checked by:** ChatGPT (OpenAI), Codex agent, model 6 Luna, reasoning Extra high: Reconstructed the eligibility pool, independently summed all 53 candidate curves in 50 sampled additional fibers, and tested the 23 omitted eligible E_UW curves.. Outcome: disputed (see response.md).
   
 **Checked by:** Claude (Anthropic): all 234 earlier sums recomputed with proved tail and rounding bounds, and the 23 E_UW candidates missing from the first run (left out because PARI's numerical L-value was zero) run as well; candidate list rebuilt by src/triage_open.py. Outcome: the same 133 curves certify; none of the 23 added curves certifies; counts unchanged (2,119 excluded, 423 undecided; reproduced by src/fiber_status.py).
+  
+**Checked by:** Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode): Independently reconstructed the full triage pool on all 548 fibers open after the recorded R-015 file with fresh PARI root numbers; independently verified ALL 133 certified sums (123 E_UW + 10 E_UV, covering 125 fibers) plus 97 non-certifying sums (all 23 newly added E_UW, all 62 E_VW, and 12 E_UV with B <= 35M) via hardware directed-interval C arithmetic (independent_lcert.c) and 100-digit mpmath bounds; verified conductor, torsion, root number, tail bound, and non-certification inequality on the remaining 27 large non-certifying E_UV rows; and ran src/fiber_status.py. Outcome: confirmed.
   
 **Scope:** Method known (Cipollini, arXiv:2609.14526, certifies central L-values for m <= 100; Peschmann, arXiv:2604.28072). No per-fiber published list for 101 <= m <= 150 found. a_p are taken from PARI (ellap) and not checked independently. See reports/literature/2026-12-17-novelty-review-r016.md. An earlier wording said every candidate E_UW curve was tested; 23 had been left out (found by the external review of 2026-12-18) and have since been run.
   

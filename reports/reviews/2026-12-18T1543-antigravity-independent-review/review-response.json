@@ -1,0 +1,559 @@
+{
+  "reviewer": "Google Antigravity",
+  "model": "Gemini Neon High",
+  "model_version": "not shown",
+  "reasoning_setting": "High (Turbo mode)",
+  "interface": "Google Antigravity remote agent (Turbo mode)",
+  "tools": [
+    "file reading",
+    "shell and Python 3.13.18 execution",
+    "GCC 13.3.0",
+    "Lean 4.37.0 and Mathlib commit 863b4fa6ef1ceaa4cc239a10006b71955bb73dcd",
+    "PARI/GP 2.19.1 via cypari2 2.2.9",
+    "SymPy 1.14.0",
+    "mpmath 1.4.1",
+    "jsonschema 4.26.0",
+    "frictionless 5.21.0",
+    "pytest 9.2.0",
+    "ruff 0.17.8",
+    "web search and web browsing",
+    "GitHub API via gh CLI"
+  ],
+  "custom_instructions_or_memory": "System and developer instructions were active; no external memory or private context was supplied beyond the public repository and the user's product/model display label (Gemini Neon High, on Turbo).",
+  "date": "2026-12-18",
+  "started": "2026-12-18T15:43:11-08:00",
+  "commit": "2102b8f8428cf36ceb9b8d6072f41c8557f46856",
+  "read_all_files": true,
+  "report": "REPORT.md",
+  "verdicts": [
+    {
+      "id": "R-001",
+      "verdict": "confirmed",
+      "method": "Verified ledger evidence SHA-256, read lean/PerfectCuboid/HalckeBrick.lean, and compiled the full Lean 4.37.0 project from scratch with lake build (checking #print axioms output).",
+      "evidence": [
+        "manifest-check.json",
+        "lean-build.log"
+      ],
+      "prior_work": [
+        "halcke1719",
+        "yachi2026"
+      ],
+      "notes": "brick_faces, brick_space_sum, and brick_44_117_240_not_perfect compile cleanly under Lean 4.37.0 with only standard axioms [propext, Classical.choice, Quot.sound] and no sorry."
+    },
+    {
+      "id": "R-002",
+      "verdict": "confirmed",
+      "method": "Verified evidence SHA-256, read lean/PerfectCuboid/EulerBrickCore.lean, confirmed theorem statements match the ledger claim, and kernel-checked with Lean 4.37.0 lake build.",
+      "evidence": [
+        "manifest-check.json",
+        "lean-build.log"
+      ],
+      "prior_work": [
+        "kraitchik1945",
+        "sierpinski1962",
+        "yachi2026"
+      ],
+      "notes": "brick_dvd_3, brick_dvd_5, and brick_dvd_11 compile cleanly under Lean 4.37.0 with standard axioms only."
+    },
+    {
+      "id": "R-003",
+      "verdict": "confirmed",
+      "method": "Verified evidence SHA-256s, read lean/PerfectCuboid/EulerBrickCore.lean and lean/PerfectCuboid/Nine.lean, confirmed theorem statements, and kernel-checked with Lean 4.37.0 lake build.",
+      "evidence": [
+        "manifest-check.json",
+        "lean-build.log"
+      ],
+      "prior_work": [
+        "kraitchik1945",
+        "yachi2026"
+      ],
+      "notes": "brick_nine (Euler brick version) and cuboid_nine (perfect-cuboid version) compile cleanly with standard axioms only."
+    },
+    {
+      "id": "R-004",
+      "verdict": "confirmed",
+      "method": "Verified evidence SHA-256, read lean/PerfectCuboid/Sixteen.lean, confirmed primitive Euler brick and cuboid theorem statements, and kernel-checked with Lean 4.37.0 lake build.",
+      "evidence": [
+        "manifest-check.json",
+        "lean-build.log"
+      ],
+      "prior_work": [
+        "kraitchik1945",
+        "yachi2026"
+      ],
+      "notes": "primitive_euler_brick_sixteen and primitive_perfect_cuboid_sixteen compile cleanly with standard axioms only."
+    },
+    {
+      "id": "R-005",
+      "verdict": "confirmed",
+      "method": "Verified all nine evidence SHA-256s, read Div3.lean through Div37.lean, confirmed theorem statements match the divisibility claim for 7, 13, 17, 19, 29, and 37, and kernel-checked all modules with Lean 4.37.0 lake build.",
+      "evidence": [
+        "manifest-check.json",
+        "lean-build.log"
+      ],
+      "prior_work": [
+        "kraitchik1945",
+        "yachi2026"
+      ],
+      "notes": "All nine Lean modules compile cleanly (including Div29 in 51 s and Div37 in 95 s) with standard axioms only."
+    },
+    {
+      "id": "R-006",
+      "verdict": "confirmed",
+      "method": "Verified evidence SHA-256, read lean/PerfectCuboid/Korec.lean, confirmed korec_space_diagonal matches the ledger claim, and kernel-checked with Lean 4.37.0 and Mathlib commit 863b4fa6ef1ceaa4cc239a10006b71955bb73dcd.",
+      "evidence": [
+        "manifest-check.json",
+        "lean-build.log"
+      ],
+      "prior_work": [
+        "korec1992",
+        "roberts2010",
+        "yachi2026"
+      ],
+      "notes": "korec_space_diagonal compiles cleanly with standard axioms only; Mathlib import emits a non-fatal module-system warning only."
+    },
+    {
+      "id": "R-007",
+      "verdict": "confirmed",
+      "method": "Wrote and ran an independent C enumerator (enum_bricks.c) factoring a^2 for all odd a < 1,000,000 using 128-bit integer arithmetic and compared its output row-for-row against data/bricks/euler_bricks_primitive_oddedge_lt_1e6.csv.",
+      "evidence": [
+        "enum_bricks.c",
+        "r007-bricks-check.json",
+        "manifest-check.json"
+      ],
+      "prior_work": [
+        "rathbun2001"
+      ],
+      "notes": "Independent enumeration found exactly 416 primitive Euler bricks matching the repository CSV identically in row order and values; none has a square space diagonal."
+    },
+    {
+      "id": "R-008",
+      "verdict": "confirmed",
+      "method": "Symbolically verified the quartic-to-Jacobian reduction and E_VW = E3 identity in SymPy, independently enumerated all 2,040 admissible fibers for 2 <= m <= 100, and recomputed PARI 2.19.1 ellrank, elltors, and conductors on all 359 rank-0 fibers.",
+      "evidence": [
+        "check_algebra.py",
+        "algebra-check.json",
+        "check_r008_r015.py",
+        "r008-r015-check.json"
+      ],
+      "prior_work": [
+        "peschmann2026b",
+        "degrey2024",
+        "drew2apps2026"
+      ],
+      "notes": "All 359 fibers confirmed rank 0 with torsion 4 and matching conductors; matches Peschmann [peschmann2026b, §4.4] count of 359."
+    },
+    {
+      "id": "R-009",
+      "verdict": "confirmed",
+      "method": "Symbolically verified E_VW = E3 and its 2-isogeny to the face-cuboid curve in SymPy, enumerated all 2,542 admissible fibers for 101 <= m <= 150, verified excluded_fibers_m101_150.csv against fiber_census_m101_150.json, and recomputed PARI 2.19.1 ellrank, elltors, and conductors on all 370 fibers.",
+      "evidence": [
+        "check_algebra.py",
+        "algebra-check.json",
+        "check_r008_r015.py",
+        "r008-r015-check.json"
+      ],
+      "prior_work": [
+        "degrey2024",
+        "peschmann2026b",
+        "carrotrakko2026"
+      ],
+      "notes": "All 370 fibers confirmed rank 0 with torsion 4 and matching conductors. No published per-fiber list for 101 <= m <= 150 was found in our selective search."
+    },
+    {
+      "id": "R-010",
+      "verdict": "confirmed",
+      "method": "Audited docs/math/certified-l-values.md and src/lcert/, cross-checked pure-Python F_p point counts against PARI ellap (807 good-prime checks, 0 mismatches) and 50-digit mpmath.iv intervals, independently recomputed all 468 certified E3 sums via hardware directed-interval C arithmetic (independent_lcert.c) with 100-digit mpmath tail bounds, and checked all 56 numerical zeros via PARI ellL1.",
+      "evidence": [
+        "independent_lcert.c",
+        "check_lvalues.py",
+        "lvalues-init.json",
+        "lvalues-e3.jsonl",
+        "lvalues-zeros.jsonl",
+        "lvalues-check.json"
+      ],
+      "prior_work": [
+        "peschmann2026b",
+        "cremona1997",
+        "grosszagier1986",
+        "kolyvagin1988",
+        "bcdt2001",
+        "drew2apps2026"
+      ],
+      "notes": "All 468 curves independently certified nonzero (min margin 0.010018); all 56 numerical zeros have |L(E3,1)| < 1e-20 (numerical observation only). Minor serialization note: on 1 small-B row ((5,4), B=18), storing S as 53-bit float introduces 1.92e-16 truncation exceeding round_bound=1.25e-16, though the internal Fraction certification is exact and unaffected."
+    },
+    {
+      "id": "R-011",
+      "verdict": "confirmed",
+      "method": "Independently recomputed all 682 certified E3 sums (101 <= m <= 150) using hardware directed-interval C arithmetic (independent_lcert.c) and 100-digit mpmath bounds, verified all 149 numerical zeros via PARI ellL1, and checked census ambiguity counts (831 = 682 + 149) and total (370 + 682 = 1,052).",
+      "evidence": [
+        "independent_lcert.c",
+        "check_lvalues.py",
+        "lvalues-e3.jsonl",
+        "lvalues-zeros.jsonl",
+        "lvalues-check.json",
+        "r008-r015-check.json"
+      ],
+      "prior_work": [
+        "degrey2024",
+        "peschmann2026b",
+        "carrotrakko2026",
+        "cremona1997",
+        "grosszagier1986",
+        "kolyvagin1988",
+        "bcdt2001"
+      ],
+      "notes": "All 682 curves independently certified nonzero (min margin 0.004226); all 149 numerical zeros have |L(E3,1)| < 1e-20 (not a proof of vanishing). No published per-fiber L(E3,1) table for 101 <= m <= 150 was found in our selective search."
+    },
+    {
+      "id": "R-012",
+      "verdict": "confirmed",
+      "method": "Audited the mathematical logic of verify_certificates.py, ran it on both certificate JSON files (68 + 59 = 127 PASS), independently enumerated all 8,125 admissible fibers for 151 <= m <= 250 (leaving 7,998 undecided), and recomputed PARI 2.19.1 ellrank and elltors on all 127 fibers.",
+      "evidence": [
+        "check_r008_r015.py",
+        "r008-r015-check.json",
+        "manifest-check.json"
+      ],
+      "prior_work": [
+        "degrey2024",
+        "peschmann2026b",
+        "carrotrakko2026"
+      ],
+      "notes": "Both exact 2-isogeny descent certificates and independent PARI 2-descent confirm rank 0 and torsion 4 on all 127 fibers. No matching per-fiber list for 151 <= m <= 250 was found in our selective search."
+    },
+    {
+      "id": "R-013",
+      "verdict": "confirmed",
+      "method": "Symbolically verified all five curve reductions in SymPy, independently verified the disjoint decomposition (1,052 E3 + 592 pair + 258 E_2b = 1,902 of 2,542; 640 open), recomputed PARI 2.19.1 ellrank and elltors on all 669 excluding pair curves (592 fibers) and all 258 E_2b exclusions (including checking no torsion point has nonzero square X), and ran src/fiber_status.py.",
+      "evidence": [
+        "check_algebra.py",
+        "algebra-check.json",
+        "check_r008_r015.py",
+        "r008-r015-check.json",
+        "lvalues-check.json"
+      ],
+      "prior_work": [
+        "degrey2024",
+        "peschmann2026b",
+        "cipollini2026",
+        "drew2apps2026",
+        "carrotrakko2026"
+      ],
+      "notes": "Every positive exclusion and aggregate count (1,902 excluded, 640 open) is independently confirmed. No published per-fiber list for 101 <= m <= 150 was found in our selective search."
+    },
+    {
+      "id": "R-014",
+      "verdict": "confirmed",
+      "method": "Independently verified the E_2b curve isomorphism to y^2 = x(x+U^4)(x+V^4), all group-law identities for Q_8, 2Q_8, 4Q_8, and T, and the split-cubic 2-descent criterion in SymPy; ran src/e2b_torsion.py; and kernel-checked lean/PerfectCuboid/E2bTorsion.lean with Lean 4.37.0 lake build.",
+      "evidence": [
+        "check_algebra.py",
+        "algebra-check.json",
+        "lean-build.log",
+        "manifest-check.json"
+      ],
+      "prior_work": [
+        "kubert1976",
+        "ono1996",
+        "mazur1977",
+        "halbeisen2021",
+        "degrey2024",
+        "yachi2026"
+      ],
+      "notes": "All three Lean polynomial identities compile with only [propext] / [propext, Quot.sound]. Classical torsion structure and exclusion criterion are properly labelled known."
+    },
+    {
+      "id": "R-015",
+      "verdict": "disputed",
+      "method": "Independently recomputed PARI 2.19.1 ellisomat, ellrank, and torsion conditions on all 95 positive rows (92 fibers) and 50 random negative rows of data/census/isogeny_rank_m101_150.csv; reconstructed the full candidate set on all 640 R-013-open fibers; and ran PARI ellisomat + ellrank (setrand(1), 60 s limit) on all 121 omitted fibers (363 curves).",
+      "evidence": [
+        "check_r008_r015.py",
+        "r008-r015-check.json",
+        "check_r015_omitted.py",
+        "r015-omitted-check.json"
+      ],
+      "prior_work": [
+        "cipollini2026",
+        "peschmann2026b"
+      ],
+      "notes": "All 95 recorded positive rows (92 additional fibers -> 1,994 settled, 548 open) are confirmed valid. However, the statement asserts that isogeny 2-descent was run on each of the 640 fibers left undecided by R-013, whereas data/census/isogeny_rank_m101_150.csv covers only 519 fibers (1,557 rows) and omits 121 fibers (all of which had numerical L(E_UW,1) != 0 and were later certified in R-016). Running the exact R-015 test on those 121 omitted fibers produces 88 additional rank-zero fiber exclusions (99 positive rows: 76 uw, 22 uv, 1 e2b), so the complete 640-fiber test yields 180 exclusions (2,082 settled, 460 open) rather than 92. The combined R-013+R-015+R-016 total (2,119 settled, 423 open) is unaffected."
+    },
+    {
+      "id": "R-016",
+      "verdict": "confirmed",
+      "method": "Independently reconstructed the full triage pool on all 548 fibers open after the recorded R-015 file with fresh PARI root numbers; independently verified ALL 133 certified sums (123 E_UW + 10 E_UV, covering 125 fibers) plus 97 non-certifying sums (all 23 newly added E_UW, all 62 E_VW, and 12 E_UV with B <= 35M) via hardware directed-interval C arithmetic (independent_lcert.c) and 100-digit mpmath bounds; verified conductor, torsion, root number, tail bound, and non-certification inequality on the remaining 27 large non-certifying E_UV rows; and ran src/fiber_status.py.",
+      "evidence": [
+        "independent_lcert.c",
+        "check_lvalues.py",
+        "lvalues-init.json",
+        "lvalues-r016.jsonl",
+        "lvalues-check.json",
+        "r008-r015-check.json"
+      ],
+      "prior_work": [
+        "cipollini2026",
+        "peschmann2026b",
+        "cremona1997",
+        "grosszagier1986",
+        "kolyvagin1988",
+        "bcdt2001",
+        "higham2002"
+      ],
+      "notes": "The post-fc2c9d1 statement accurately reflects the 257 tested curves (146/146 E_UW, 49/126 E_UV with 77 untested, 62/62 E_VW), the 133 certified curves (123 E_UW, 10 E_UV, min margin 0.026142), and the combined totals (2,119 excluded, 423 undecided). Note that 88 of these 125 fibers are also settled by isogeny 2-descent when R-015 is run on all 640 R-013-open fibers; this strengthens rather than weakens their exclusion."
+    }
+  ],
+  "sources": [
+    {
+      "id": "halcke1719",
+      "authors": "Paul Halcke",
+      "title": "Deliciae Mathematicae",
+      "year": 1719,
+      "venue": "Hamburg",
+      "used_for": "Secondary citation (not read directly; taken from results/ledger.json R-001) for historical attribution of the (44, 117, 240) Euler brick."
+    },
+    {
+      "id": "kraitchik1945",
+      "authors": "Maurice Kraitchik",
+      "title": "On certain rational cuboids",
+      "year": 1945,
+      "venue": "Scripta Mathematica 11, pp. 317-326",
+      "used_for": "Secondary citation (not read directly; taken from results/ledger.json R-002 to R-005) for classical divisibility conditions on Euler bricks and perfect cuboids."
+    },
+    {
+      "id": "sierpinski1962",
+      "authors": "Waclaw Sierpinski",
+      "title": "Pythagorean Triangles",
+      "year": 1962,
+      "venue": "Yeshiva University, Scripta Mathematica Studies No. 9",
+      "used_for": "Secondary citation (not read directly; taken from results/ledger.json R-002) for classical Euler-brick divisibility conditions."
+    },
+    {
+      "id": "korec1992",
+      "authors": "Ivan Korec",
+      "title": "Lower bounds for perfect rational cuboids",
+      "year": 1992,
+      "venue": "Mathematica Slovaca 42(5), pp. 565-582",
+      "used_for": "Secondary citation (not read directly; taken from results/ledger.json R-006) for the 4k+3 prime condition on the space diagonal."
+    },
+    {
+      "id": "roberts2010",
+      "authors": "Tim S. Roberts",
+      "title": "Some constraints on the existence of a perfect cuboid",
+      "year": 2010,
+      "venue": "Australian Mathematical Society Gazette 37(1), pp. 29-31",
+      "used_for": "Secondary citation (not read directly; taken from results/ledger.json R-006) for elementary proof of the space-diagonal condition."
+    },
+    {
+      "id": "rathbun2001",
+      "authors": "Randall L. Rathbun",
+      "title": "The Rational Cuboid Table of Maurice Kraitchik",
+      "year": 2001,
+      "arxiv": "math/0111229v2",
+      "doi": "10.48550/arXiv.math/0111229",
+      "used_for": "Read arXiv abstract directly on 2026-12-18; confirms prior count of 416 primitive Euler bricks with odd edge below 1,000,000."
+    },
+    {
+      "id": "kubert1976",
+      "authors": "Daniel Sion Kubert",
+      "title": "Universal bounds on the torsion of elliptic curves",
+      "year": 1976,
+      "venue": "Proceedings of the London Mathematical Society (3) 33, pp. 193-237",
+      "doi": "10.1112/plms/s3-33.2.193",
+      "used_for": "Standard literature citation (not read directly in full) for the universal parametrization of elliptic curves with torsion Z/2 x Z/8."
+    },
+    {
+      "id": "ono1996",
+      "authors": "Ken Ono",
+      "title": "Euler's concordant forms",
+      "year": 1996,
+      "venue": "Acta Arithmetica 78, pp. 101-123",
+      "used_for": "Standard literature citation (not read directly in full; cross-referenced via reports/literature/2026-12-17-novelty-review-r012-r014.md) for the Z/2 x Z/8 torsion family y^2 = x(x+U^4)(x+V^4)."
+    },
+    {
+      "id": "mazur1977",
+      "authors": "Barry Mazur",
+      "title": "Modular curves and the Eisenstein ideal",
+      "year": 1977,
+      "venue": "Publications Mathematiques de l'IHES 47, pp. 33-186",
+      "used_for": "Standard theorem (torsion classification over Q) establishing that Z/2 x Z/8 is maximal among rational torsion subgroups of elliptic curves."
+    },
+    {
+      "id": "grosszagier1986",
+      "authors": "Benedict H. Gross and Don B. Zagier",
+      "title": "Heegner points and derivatives of L-series",
+      "year": 1986,
+      "venue": "Inventiones Mathematicae 84, pp. 225-320",
+      "doi": "10.1007/BF01388809",
+      "used_for": "Standard theorem used with modularity and Kolyvagin's theorem to deduce rank 0 from L(E,1) != 0 in R-010, R-011, and R-016."
+    },
+    {
+      "id": "kolyvagin1988",
+      "authors": "V. A. Kolyvagin",
+      "title": "Finiteness of E(Q) and Sha(E,Q) for a subclass of Weil curves",
+      "year": 1988,
+      "venue": "Izvestiya Akademii Nauk SSSR Seriya Matematicheskaya 52(3), pp. 522-540",
+      "used_for": "Standard theorem used with Gross-Zagier and modularity to deduce rank 0 from L(E,1) != 0 in R-010, R-011, and R-016."
+    },
+    {
+      "id": "bcdt2001",
+      "authors": "Christophe Breuil, Brian Conrad, Fred Diamond, and Richard Taylor",
+      "title": "On the modularity of elliptic curves over Q: wild 3-adic exercises",
+      "year": 2001,
+      "venue": "Journal of the American Mathematical Society 14(4), pp. 843-939",
+      "doi": "10.1090/S0894-0347-01-00370-8",
+      "used_for": "Standard modularity theorem for elliptic curves over Q used in R-010, R-011, and R-016."
+    },
+    {
+      "id": "cremona1997",
+      "authors": "J. E. Cremona",
+      "title": "Algorithms for Modular Elliptic Curves",
+      "year": 1997,
+      "venue": "Cambridge University Press, 2nd ed.",
+      "used_for": "Standard reference (§2.11) for the rapidly convergent series L(E,1) = 2 sum (a_n/n) exp(-2*pi*n/sqrt(N)) for root number +1."
+    },
+    {
+      "id": "higham2002",
+      "authors": "Nicholas J. Higham",
+      "title": "Accuracy and Stability of Numerical Algorithms",
+      "year": 2002,
+      "venue": "SIAM, 2nd ed.",
+      "doi": "10.1137/1.9780898718027",
+      "used_for": "Standard floating-point error analysis (Ch. 3-4) used to audit the rounding bound in docs/math/certified-l-values.md."
+    },
+    {
+      "id": "harvey2008",
+      "authors": "David Harvey",
+      "title": "Efficient computation of p-adic heights",
+      "year": 2008,
+      "venue": "LMS Journal of Computation and Mathematics 11, pp. 40-59",
+      "arxiv": "0708.3404",
+      "used_for": "Secondary citation (as quoted in docs/notes/software/pari-ellpadicheight-model.md) for the published 5-adic height of 37a1."
+    },
+    {
+      "id": "halbeisen2021",
+      "authors": "Lorenz Halbeisen and Norbert Hungerbuhler",
+      "title": "Pairing Pythagorean Pairs",
+      "year": 2021,
+      "arxiv": "2101.08163v1",
+      "doi": "10.48550/arXiv.2101.08163",
+      "used_for": "Read arXiv abstract and page 1 directly on 2026-12-18; confirms prior attribution of the Z/2 x Z/8 curve attached to Pythagorean pairs."
+    },
+    {
+      "id": "degrey2024",
+      "authors": "Aubrey de Grey, Philip Gibbs, and Louie Helm",
+      "title": "Novel required properties of, and efficient algorithms to seek, perfect cuboids",
+      "year": 2024,
+      "venue": "Geombinatorics Quarterly 33(3), pp. 107-131",
+      "arxiv": "2401.06784v1",
+      "doi": "10.48550/arXiv.2401.06784",
+      "used_for": "Read arXiv abstract and PDF search snippets (EF3, EF4, page 14) directly on 2026-12-18; confirms author names (Philip Gibbs, Louie Helm) and prior face-aspect-ratio elliptic-curve exclusions."
+    },
+    {
+      "id": "peschmann2026b",
+      "authors": "Rene Peschmann",
+      "title": "A torsion-intersection proof of perfect-cuboid nonexistence on 1072 explicit master-tuple fibers",
+      "year": 2026,
+      "arxiv": "2604.28072v1",
+      "doi": "10.48550/arXiv.2604.28072",
+      "used_for": "Read arXiv HTML sections 1-4 directly on 2026-12-18 (Theorem 2.4, §3.2, Theorem 4.5, §4.4, Theorem 4.7, Remark 4.6); confirms 359 E3 ellrank + 468 E3 L-value + 245 E_uV = 1,072 fibers for m <= 100."
+    },
+    {
+      "id": "cipollini2026",
+      "authors": "Ricky Cipollini",
+      "title": "Elimination of Rene Peschmann's 968 Remaining Hard Fibers for the Perfect Cuboid Problem",
+      "year": 2026,
+      "arxiv": "2609.14526v1",
+      "doi": "10.48550/arXiv.2609.14526",
+      "used_for": "Read full arXiv HTML sections 1-5 directly on 2026-12-18; confirms elimination of all 2,040 fibers for m <= 100, including 35 higher 2-isogeny descent fibers and 23 E_UW central L-value enclosure fibers (section 3)."
+    },
+    {
+      "id": "yachi2026",
+      "authors": "yachi",
+      "title": "lean-playground (pull requests 3, 5, 18, 27)",
+      "year": 2026,
+      "url": "https://github.com/yachi/lean-playground",
+      "urldate": "2026-12-18",
+      "version": "cdf4d695d275ee43c26c993ce57123287aa53fd8",
+      "used_for": "Inspected repository metadata and merged PRs #3, #5, #18, and #27 via GitHub API on 2026-12-18; confirms prior independent Lean 4 formalizations of Euler brick/perfect cuboid conditions, Korec's condition, and Kubert's Z/2 x Z/8 curve."
+    },
+    {
+      "id": "drew2apps2026",
+      "authors": "drew2apps",
+      "title": "perfect-cuboid-census",
+      "year": 2026,
+      "url": "https://github.com/drew2apps/perfect-cuboid-census",
+      "urldate": "2026-12-18",
+      "version": "ff3f8153502d63e781a8f75791e1202561a888cf",
+      "used_for": "Inspected repository metadata and latest commit via GitHub API on 2026-12-18; confirms prior m <= 100 fiber census reproduction."
+    },
+    {
+      "id": "carrotrakko2026",
+      "authors": "carrotRakko",
+      "title": "perfect-cuboid-playground",
+      "year": 2026,
+      "url": "https://github.com/carrotRakko/perfect-cuboid-playground",
+      "urldate": "2026-12-18",
+      "version": "667eb37df1c92f47abfe02394cac97cb3b94fc68",
+      "used_for": "Inspected repository metadata and latest commit via GitHub API on 2026-12-18; confirms prior five-curve aggregate rank scan up to p <= 200."
+    },
+    {
+      "id": "pari2191",
+      "authors": "The PARI Group",
+      "title": "PARI/GP version 2.19.1",
+      "year": 2026,
+      "url": "https://pari.math.u-bordeaux.fr/",
+      "urldate": "2026-12-18",
+      "version": "2.19.1",
+      "used_for": "Executed directly via cypari2 2.2.9 for ellrank, elltors, ellisomat, ellglobalred, ellrootno, ellap, ellL1, and ellpadicheight checks."
+    },
+    {
+      "id": "cypari2026",
+      "authors": "The SageMath Developers",
+      "title": "cypari2: Python interface to PARI",
+      "year": 2026,
+      "url": "https://github.com/sagemath/cypari2",
+      "urldate": "2026-12-18",
+      "version": "2.2.9",
+      "used_for": "Executed directly as the Python binding to PARI/GP 2.19.1."
+    },
+    {
+      "id": "lean2026",
+      "authors": "The Lean FRO",
+      "title": "Lean 4",
+      "year": 2026,
+      "url": "https://github.com/leanprover/lean4",
+      "urldate": "2026-12-18",
+      "version": "4.37.0 (commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d)",
+      "used_for": "Executed directly via lake build to kernel-check all 15 Lean modules in lean/PerfectCuboid/."
+    },
+    {
+      "id": "mathlib2020",
+      "authors": "The mathlib Community",
+      "title": "The Lean Mathematical Library",
+      "year": 2020,
+      "venue": "Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), pp. 367-381",
+      "doi": "10.1145/3372885.3373824",
+      "version": "commit 863b4fa6ef1ceaa4cc239a10006b71955bb73dcd",
+      "used_for": "Built and used directly via lake build to kernel-check Korec.lean and E2bTorsion.lean."
+    },
+    {
+      "id": "sympy2026",
+      "authors": "SymPy Development Team",
+      "title": "SymPy: Python library for symbolic mathematics",
+      "year": 2026,
+      "url": "https://www.sympy.org/",
+      "urldate": "2026-12-18",
+      "version": "1.14.0",
+      "used_for": "Executed directly in check_algebra.py for independent symbolic verification of all curve isomorphisms, 2-isogenies, and E_2b torsion identities."
+    },
+    {
+      "id": "mpmath2026",
+      "authors": "Fredrik Johansson and mpmath contributors",
+      "title": "mpmath: Python library for arbitrary-precision floating-point arithmetic",
+      "year": 2026,
+      "url": "https://mpmath.org/",
+      "urldate": "2026-12-18",
+      "version": "1.4.1",
+      "used_for": "Executed directly in check_lvalues.py for 100-digit q and tail bounds and 50-digit mpmath.iv interval cross-checks."
+    }
+  ]
+}

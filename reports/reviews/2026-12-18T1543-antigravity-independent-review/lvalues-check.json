@@ -1,0 +1,85 @@
+{
+  "self_test_11a1": {
+    "S_lo": "2.538418608559106831774e-01",
+    "S_hi": "2.538418608559106839636e-01",
+    "tail": 2.4836936817012897e-17
+  },
+  "mpmath_iv_crosscheck": {
+    "checked": 10,
+    "all_contained": true
+  },
+  "pure_python_ap_check": {
+    "curves": 20,
+    "good_prime_checks": 807,
+    "mismatches": 0
+  },
+  "r010": {
+    "certified_count": 468,
+    "all_independently_certified": true,
+    "all_bounds_consistent_with_f64": true,
+    "f64_serialization_exceeds_small_B_round_bound_rows": 1,
+    "min_margin": 0.01001819490343574,
+    "max_interval_width": 2.293071008e-12,
+    "numerical_zero_count": 56,
+    "all_zeros_below_1e_20": true
+  },
+  "r011": {
+    "certified_count": 682,
+    "all_independently_certified": true,
+    "all_bounds_consistent_with_f64": true,
+    "f64_serialization_exceeds_small_B_round_bound_rows": 0,
+    "min_margin": 0.004225952599166791,
+    "max_interval_width": 2.341362522e-11,
+    "numerical_zero_count": 149,
+    "all_zeros_below_1e_20": true
+  },
+  "r016": {
+    "triage": {
+      "open_after_r015": 548,
+      "fresh_rootno_mismatches": 0,
+      "jobs1_count": 234,
+      "jobs2_count": 23,
+      "lcert_csv_rows": 257,
+      "pool_breakdown": {
+        "uw": {
+          "eligible": 146,
+          "tested": 146,
+          "untested": 0,
+          "extra_outside_pool": 0
+        },
+        "uv": {
+          "eligible": 126,
+          "tested": 49,
+          "untested": 77,
+          "extra_outside_pool": 0
+        },
+        "vw": {
+          "eligible": 62,
+          "tested": 62,
+          "untested": 0,
+          "extra_outside_pool": 0
+        }
+      },
+      "certified_by_curve": {
+        "uw": 123,
+        "uv": 10,
+        "vw": 0
+      },
+      "certified_distinct_fibers": 125,
+      "final_settled": 2119,
+      "final_open": 423
+    },
+    "certified_rows_checked": 133,
+    "all_133_certified_independently_confirmed": true,
+    "f64_serialization_exceeds_small_B_round_bound_rows": 0,
+    "min_certified_margin": 0.026141967813249192,
+    "max_certified_interval_width": 3.262746917262e-09,
+    "non_certified_rows_summed": 97,
+    "non_certified_rows_all_unconfirmed_as_expected": true,
+    "non_certified_uw_checked": 23,
+    "non_certified_vw_checked": 62,
+    "non_certified_uv_summed": 12,
+    "large_uncert_uv_metadata_checked": 27,
+    "large_uncert_uv_metadata_ok": true
+  }
+}
