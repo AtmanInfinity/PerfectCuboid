@@ -497,7 +497,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Complete 640-fiber table (1,920 rows, 180 excluded fibers) for every candidate factor curve (E_UV, E_UW with torsion 4; E_2b with no torsion point of square X) on all 640 fibers with 101 ≤ m ≤ 150 undecided by R-013: rational isogeny class size and PARI ellrank upper bound on each curve (setrand(1), 60 s limit; -1 = time-out). rank0 is True when some bound is 0.",
+      "description": "Complete 640-fiber table (1,920 rows, 180 excluded fibers) for every candidate factor curve (E_UV, E_UW with torsion 4; E_2b with no torsion point of square X) on all 640 fibers with 101 \u2264 m \u2264 150 undecided by R-013: rational isogeny class size and PARI ellrank upper bound on each curve (setrand(1), 60 s limit; -1 = time-out). rank0 is True when some bound is 0.",
       "schema": {
         "fields": [
           {
@@ -535,7 +535,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Certified sums for L(E,1) (src/lcert) on candidate pair curves (E_UV, E_UW, E_VW with torsion 4, root number +1, no point found) of fibers with 101 ≤ m ≤ 150 undecided by R-013 and R-015: the 234 curves of the first run and the 23 E_UW curves run afterwards (data/lvalues/jobs/). S is the partial sum of the first `terms` terms; tail_bound and round_bound are proved bounds (docs/math/certified-l-values.md); certified is True when |S| > tail_bound + round_bound, i.e. L(E,1) ≠ 0. Recomputed 2026-12-18 with the bounds of that note.",
+      "description": "Certified sums for L(E,1) (src/lcert) on candidate pair curves (E_UV, E_UW, E_VW with torsion 4, root number +1, no point found) of fibers with 101 \u2264 m \u2264 150 undecided by R-013 and R-015: the 234 curves of the first run and the 23 E_UW curves run afterwards (data/lvalues/jobs/). S is the partial sum of the first `terms` terms; tail_bound and round_bound are proved bounds (docs/math/certified-l-values.md); certified is True when |S| > tail_bound + round_bound, i.e. L(E,1) \u2260 0. Recomputed 2026-12-18 with the bounds of that note.",
       "schema": {
         "fields": [
           {
@@ -585,7 +585,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Certified sums for L(E3,1) (src/lcert) on the 1,150 E3 curves with m ≤ 150 whose numerical L-value was nonzero (R-010, R-011). Columns as in lcert_m101_150; certified is True when |S| > tail_bound + round_bound, i.e. L(E3,1) ≠ 0. Recomputed 2026-12-18 with the bounds of docs/math/certified-l-values.md.",
+      "description": "Certified sums for L(E3,1) (src/lcert) on the 1,150 E3 curves with m \u2264 150 whose numerical L-value was nonzero (R-010, R-011). Columns as in lcert_m101_150; certified is True when |S| > tail_bound + round_bound, i.e. L(E3,1) \u2260 0. Recomputed 2026-12-18 with the bounds of docs/math/certified-l-values.md.",
       "schema": {
         "fields": [
           {
@@ -635,7 +635,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "PARI root numbers and 2-descent lower bounds of the four factor curves for the fibers with 101 ≤ m ≤ 150 open after R-013. Input of src/triage_open.py.",
+      "description": "PARI root numbers and 2-descent lower bounds of the four factor curves for the fibers with 101 \u2264 m \u2264 150 open after R-013. Input of src/triage_open.py.",
       "schema": {
         "fields": [
           {
@@ -813,7 +813,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Independent PARI-free positive-witness full 2-Selmer certification summary (src/descent_cert.py) across all descent-excluded factor curves in R-009, R-013, and complete R-015 for 101 ≤ m ≤ 150.",
+      "description": "Independent PARI-free positive-witness full 2-Selmer certification summary (src/descent_cert.py) across all descent-excluded factor curves in R-009, R-013, and complete R-015 for 101 \u2264 m \u2264 150.",
       "schema": {
         "fields": [
           {
@@ -871,7 +871,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "The 11 smallest untested LIVE E_UV candidate curves (conductor N <= 2e14) on the 423 open fibers of 101 ≤ m ≤ 150 tested in Cycle 9.",
+      "description": "The 11 smallest untested LIVE E_UV candidate curves (conductor N <= 2e14) on the 423 open fibers of 101 \u2264 m \u2264 150 tested in Cycle 9.",
       "schema": {
         "fields": [
           {
@@ -935,6 +935,145 @@
           {
             "name": "certified",
             "type": "boolean"
+          }
+        ]
+      }
+    },
+    {
+      "name": "covering_m101_150",
+      "type": "table",
+      "path": "census/covering_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Covering-class exclusions on all 423 fibers with 101 <= m <= 150 left open after R-013, R-015, and R-016: PARI-free 5-curve 2-Selmer + good-prime sieve counts and rank-0 / torsion results on E_+, E_-, and E_tr (295 fibers excluded; 187 PARI-free).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m"
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n"
+          },
+          {
+            "name": "selmer_dim",
+            "type": "integer",
+            "description": "F_2 dimension of coupled 5-curve affine 2-Selmer space before good-prime sieving"
+          },
+          {
+            "name": "good_primes_used",
+            "type": "string",
+            "description": "space-separated good odd primes used to sieve the 5-curve Selmer space"
+          },
+          {
+            "name": "survivors",
+            "type": "integer",
+            "description": "number of surviving global covering classes after good-prime sieving"
+          },
+          {
+            "name": "id_classes",
+            "type": "integer",
+            "description": "surviving classes with d_+ = 1 and delta_1(Q_B) = 1"
+          },
+          {
+            "name": "inf_classes",
+            "type": "integer",
+            "description": "surviving classes with d_inf = 1 (eliminated uniformly by E_0(Q(i)))"
+          },
+          {
+            "name": "other_classes",
+            "type": "integer",
+            "description": "surviving classes outside {id, inf} (must be 0 to exclude)"
+          },
+          {
+            "name": "e_plus_torsion",
+            "type": "integer",
+            "description": "rational torsion order of E_+"
+          },
+          {
+            "name": "e_plus_pf_rank0",
+            "type": "boolean",
+            "description": "True if PARI-free isogeny-graph 2-Selmer certifies rk E_+(Q) = 0"
+          },
+          {
+            "name": "e_plus_iso_size",
+            "type": "integer",
+            "description": "size of the Q-isogeny class of E_+"
+          },
+          {
+            "name": "e_plus_iso_upper",
+            "type": "string",
+            "description": "space-separated PARI ellrank upper bounds across the Q-isogeny class of E_+"
+          },
+          {
+            "name": "e_plus_rank0",
+            "type": "boolean",
+            "description": "True if rk E_+(Q) = 0 proved"
+          },
+          {
+            "name": "e_minus_torsion",
+            "type": "integer",
+            "description": "rational torsion order of E_-"
+          },
+          {
+            "name": "e_minus_pf_rank0",
+            "type": "boolean",
+            "description": "True if PARI-free isogeny-graph 2-Selmer certifies rk E_-(Q) = 0"
+          },
+          {
+            "name": "e_minus_iso_size",
+            "type": "integer",
+            "description": "size of the Q-isogeny class of E_-"
+          },
+          {
+            "name": "e_minus_iso_upper",
+            "type": "string",
+            "description": "space-separated PARI ellrank upper bounds across the Q-isogeny class of E_-"
+          },
+          {
+            "name": "e_minus_rank0",
+            "type": "boolean",
+            "description": "True if rk E_-(Q) = 0 proved"
+          },
+          {
+            "name": "e_tr_torsion",
+            "type": "integer",
+            "description": "rational torsion order of E_tr"
+          },
+          {
+            "name": "e_tr_pf_rank0",
+            "type": "boolean",
+            "description": "True if PARI-free isogeny-graph 2-Selmer certifies rk E_tr(Q) = 0"
+          },
+          {
+            "name": "e_tr_iso_size",
+            "type": "integer",
+            "description": "size of the Q-isogeny class of E_tr"
+          },
+          {
+            "name": "e_tr_iso_upper",
+            "type": "string",
+            "description": "space-separated PARI ellrank upper bounds across the Q-isogeny class of E_tr"
+          },
+          {
+            "name": "e_tr_rank0",
+            "type": "boolean",
+            "description": "True if rk E_tr(Q) = 0 proved"
+          },
+          {
+            "name": "excluded_by",
+            "type": "string",
+            "description": "space-separated covering curves (e_plus, e_minus, e_tr) excluding the fiber"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean",
+            "description": "True if the fiber is excluded by covering-class descent"
           }
         ]
       }

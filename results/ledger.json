@@ -977,7 +977,7 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "a8d0c0cf83b8ee7c6e78b6ded421d198e0ff1ccabdef5a1f592d8a9a0f2878fd"
+          "sha256": "bb369b981372714d161ed0d017fbf30d5804083c0df443fb433585c47fe5795c"
         },
         {
           "kind": "script",
@@ -1090,7 +1090,7 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "a8d0c0cf83b8ee7c6e78b6ded421d198e0ff1ccabdef5a1f592d8a9a0f2878fd"
+          "sha256": "bb369b981372714d161ed0d017fbf30d5804083c0df443fb433585c47fe5795c"
         },
         {
           "kind": "report",
@@ -1161,6 +1161,97 @@
         "date": "2026-12-17",
         "verdict": "extension"
       }
+    },
+    {
+      "id": "R-017",
+      "title": "Covering-class exclusions: 295 further fibers with 101 ≤ m ≤ 150",
+      "status": "COMPUTATIONAL",
+      "novelty": "extension",
+      "statement": "On all 423 fibers with 101 ≤ m ≤ 150 left undecided by R-013, R-015, and R-016, a PARI-free 5-curve coupled 2-Selmer computation intersected with exact good-prime local images (at most 15 good odd primes per fiber) reduces every fiber's positive covering classes to exactly the identity class (d_+ = 1, delta_1(Q_B) = 1) and the infinity class (d_inf = 1). The infinity class is excluded uniformly via E_0(Q(i)). On 295 of the 423 fibers, rank 0 is proved by 2-descent across the Q-isogeny class of at least one of the three covering curves (139 E_+ with torsion 8, 117 E_- with torsion 8, 177 E_tr with torsion 4; 210 via E_+ or E_-, 85 uniquely via E_tr; 187 of the 295 fibers certified PARI-free end-to-end by src/descent_cert.py), excluding 295 further fibers (docs/math/covering-exclusions.md). Together with R-013, R-015, and R-016: 2,414 of 2,542 fibers excluded (94.96%), 128 undecided.",
+      "plain": "By linking all five elliptic curves attached to each fiber and checking small primes, every remaining fiber splits into just two cases: one is ruled out once and for all, and the other maps to three auxiliary curves (E_+, E_-, E_tr). Showing at least one of those curves has rank 0 closes 295 more bins from 101 to 150, bringing the total to 2,414 of 2,542 closed and leaving 128 open.",
+      "depends_on": [
+        {
+          "ref": "R-013",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "R-015",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "R-016",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "stoll2019",
+          "status": "PROVED-PEER"
+        },
+        {
+          "ref": "silverman2009",
+          "status": "PROVED-PEER"
+        },
+        {
+          "ref": "cipollini2026",
+          "status": "PROVED-PREPRINT"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "data",
+          "path": "data/census/covering_m101_150.csv",
+          "sha256": "f79f7af0244c894536cecedafebe7d9a80e19ba9165f5811482e1e1c63c92887"
+        },
+        {
+          "kind": "script",
+          "path": "src/covering_census.py",
+          "sha256": "3aedd500c5b276bd47a8923bcacd3566c2aa5ccdbb9e6a46dddd29abd982ffab"
+        },
+        {
+          "kind": "script",
+          "path": "src/descent_cert.py",
+          "sha256": "0e1ad74a052168ab839cfa2efe0dd1ad2042675184efd14503ddf253c010ed16"
+        },
+        {
+          "kind": "script",
+          "path": "src/fiber_status.py",
+          "sha256": "bb369b981372714d161ed0d017fbf30d5804083c0df443fb433585c47fe5795c"
+        },
+        {
+          "kind": "report",
+          "path": "docs/math/covering-exclusions.md",
+          "sha256": "26bcdd41d5e28837855a44aeff4c95a72e6b56a01dddfbf31d03eec16adaf1f8"
+        }
+      ],
+      "produced_by": [
+        "Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode)"
+      ],
+      "checked_by": [
+        {
+          "by": "Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode)",
+          "method": "Exact zero-remainder SymPy verification of all covering identities (C_pm, E_0(Q(i)), Q_B coordinates, E_tr Galois-trace resultants) plus known-answer positive, negative ((7,2)), and Sha[2]-blocked ((88,83)) fiber tests",
+          "outcome": "pass",
+          "evidence": "tests/test_covering_census.py"
+        },
+        {
+          "by": "Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode)",
+          "method": "Dual-method cross-check: PARI-free positive-witness 2-Selmer certifier (src/descent_cert.py) independently certifies 243 rank-0 covering curves across 187 of the 295 excluded fibers (84 E_+, 64 E_-, 95 E_tr), with 100% agreement against PARI 2.19.1 isogeny-class ellrank and zero timeouts; combined counts verified via src/fiber_status.py (2,414 settled, 128 open)",
+          "outcome": "confirmed",
+          "evidence": "data/census/covering_m101_150.csv"
+        }
+      ],
+      "first_cycle": 10,
+      "updated": "2026-12-18",
+      "novelty_review": {
+        "path": "reports/literature/2026-12-18-novelty-review-r017.md",
+        "date": "2026-12-18",
+        "verdict": "extension"
+      },
+      "scope_note": "Covering-class method (diagonal genus-5 two-coverings, E_0(Q(i)), E_+, E_-, E_tr) is known from Stoll [stoll2019] and Cipollini [cipollini2026, Sec. 2] (who applied it to m <= 100). Per-fiber covering-class exclusions for 101 <= m <= 150 were not found in the literature searched (arXiv, journals, GitHub; see reports/literature/2026-12-18-novelty-review-r017.md).",
+      "sources": [
+        "Stoll (2019), Diagonal genus 5 curves, elliptic curves over Q(t), and rational diophantine quintuples, Acta Arith. 190, 239-261 [stoll2019]",
+        "Cipollini (2026), Elimination of René Peschmann's 968 remaining hard fibers for the perfect cuboid problem, arXiv:2609.14526, Sec. 2 [cipollini2026]",
+        "Silverman (2009), The Arithmetic of Elliptic Curves, 2nd ed., Ch. VII & X [silverman2009]"
+      ]
     }
   ]
 }

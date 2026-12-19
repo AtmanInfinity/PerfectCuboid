@@ -26,6 +26,7 @@ Status tags are explained in [docs/program.md](https://github.com/AtmanInfinity/
 | R-014 | E_2b has torsion Z/2 × Z/8 on every fiber; rank 0 excludes the fiber (known; checked here) | `COMPUTATIONAL` | known |
 | R-015 | 180 further fibers with 101 ≤ m ≤ 150 excluded by 2-descent on isogenous curves | `COMPUTATIONAL` | extension |
 | R-016 | 125 fibers (37 beyond R-015) with 101 ≤ m ≤ 150 excluded by certified L(E,1) ≠ 0 | `COMPUTATIONAL` | extension |
+| R-017 | Covering-class exclusions: 295 further fibers with 101 ≤ m ≤ 150 | `COMPUTATIONAL` | extension |
 
 ## R-001: The Halcke brick is an Euler brick but not a perfect cuboid
 
@@ -410,3 +411,25 @@ For 125 bins, a carefully bounded calculation shows a key number (the L-value) i
 **Scope:** Method known (Cipollini, arXiv:2609.14526, certifies central L-values for m <= 100; Peschmann, arXiv:2604.28072). No per-fiber published list for 101 <= m <= 150 found. a_p are taken from PARI (ellap) and not checked independently. See reports/literature/2026-12-17-novelty-review-r016.md. An earlier wording said every candidate E_UW curve was tested; 23 had been left out (found by the external review of 2026-12-18) and have since been run.
   
 **Files:** [`data/lvalues/lcert_m101_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/lcert_m101_150.csv), [`src/lcert/lcert.c`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert/lcert.c), [`src/lcert/__init__.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert/__init__.py), [`src/lcert_census.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert_census.py), [`src/fiber_status.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_status.py), [`docs/math/certified-l-values.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/certified-l-values.md), [`src/triage_open.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/triage_open.py), [`data/lvalues/jobs/lcert_m101_150_jobs.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/jobs/lcert_m101_150_jobs.csv), [`data/lvalues/jobs/r016_uw_untested.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/jobs/r016_uw_untested.csv)
+
+## R-017: Covering-class exclusions: 295 further fibers with 101 ≤ m ≤ 150
+
+By linking all five elliptic curves attached to each fiber and checking small primes, every remaining fiber splits into just two cases: one is ruled out once and for all, and the other maps to three auxiliary curves (E_+, E_-, E_tr). Showing at least one of those curves has rank 0 closes 295 more bins from 101 to 150, bringing the total to 2,414 of 2,542 closed and leaving 128 open.
+
+**Statement.** On all 423 fibers with 101 ≤ m ≤ 150 left undecided by R-013, R-015, and R-016, a PARI-free 5-curve coupled 2-Selmer computation intersected with exact good-prime local images (at most 15 good odd primes per fiber) reduces every fiber's positive covering classes to exactly the identity class (d_+ = 1, delta_1(Q_B) = 1) and the infinity class (d_inf = 1). The infinity class is excluded uniformly via E_0(Q(i)). On 295 of the 423 fibers, rank 0 is proved by 2-descent across the Q-isogeny class of at least one of the three covering curves (139 E_+ with torsion 8, 117 E_- with torsion 8, 177 E_tr with torsion 4; 210 via E_+ or E_-, 85 uniquely via E_tr; 187 of the 295 fibers certified PARI-free end-to-end by src/descent_cert.py), excluding 295 further fibers (docs/math/covering-exclusions.md). Together with R-013, R-015, and R-016: 2,414 of 2,542 fibers excluded (94.96%), 128 undecided.
+
+**Status:** `COMPUTATIONAL`
+  
+**Depends on:** R-013 (COMPUTATIONAL); R-015 (COMPUTATIONAL); R-016 (COMPUTATIONAL); stoll2019 (PROVED-PEER); silverman2009 (PROVED-PEER); cipollini2026 (PROVED-PREPRINT)
+  
+**Sources:** Stoll (2019), Diagonal genus 5 curves, elliptic curves over Q(t), and rational diophantine quintuples, Acta Arith. 190, 239-261 [stoll2019]; Cipollini (2026), Elimination of René Peschmann's 968 remaining hard fibers for the perfect cuboid problem, arXiv:2609.14526, Sec. 2 [cipollini2026]; Silverman (2009), The Arithmetic of Elliptic Curves, 2nd ed., Ch. VII & X [silverman2009]
+  
+**Produced by:** Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode)
+  
+**Checked by:** Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode): Exact zero-remainder SymPy verification of all covering identities (C_pm, E_0(Q(i)), Q_B coordinates, E_tr Galois-trace resultants) plus known-answer positive, negative ((7,2)), and Sha[2]-blocked ((88,83)) fiber tests. Outcome: pass.
+  
+**Checked by:** Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode): Dual-method cross-check: PARI-free positive-witness 2-Selmer certifier (src/descent_cert.py) independently certifies 243 rank-0 covering curves across 187 of the 295 excluded fibers (84 E_+, 64 E_-, 95 E_tr), with 100% agreement against PARI 2.19.1 isogeny-class ellrank and zero timeouts; combined counts verified via src/fiber_status.py (2,414 settled, 128 open). Outcome: confirmed.
+  
+**Scope:** Covering-class method (diagonal genus-5 two-coverings, E_0(Q(i)), E_+, E_-, E_tr) is known from Stoll [stoll2019] and Cipollini [cipollini2026, Sec. 2] (who applied it to m <= 100). Per-fiber covering-class exclusions for 101 <= m <= 150 were not found in the literature searched (arXiv, journals, GitHub; see reports/literature/2026-12-18-novelty-review-r017.md).
+  
+**Files:** [`data/census/covering_m101_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/covering_m101_150.csv), [`src/covering_census.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/covering_census.py), [`src/descent_cert.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/descent_cert.py), [`src/fiber_status.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_status.py), [`docs/math/covering-exclusions.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/covering-exclusions.md)
