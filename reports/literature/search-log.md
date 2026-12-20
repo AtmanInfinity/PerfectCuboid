@@ -83,3 +83,9 @@ and the review or note that uses it. Sources go in `references.bib`.
 - PARI: no report or fix of the ellpadicheight model dependence found; Sage had a different model-dependence bug
   in p-adic heights (issue #34790, fixed).
 - Verdicts unchanged: R-012, R-013, R-015, R-016 extension (data); R-014 known; methods known.
+
+## 2026-12-19 — covering bielliptic quadratic Chabauty and unified X = T^2 QC on 101 <= m <= 150 (R-019)
+- Scope: builds on the 2026-12-17 bielliptic QC search, the 2026-12-18 covering-class search, and the 2026-12-19 Cipollini package audit (`2026-12-19-exploratory-reconciliation-and-cipollini-audit.md`).
+- Found: Bielliptic quadratic Chabauty via $p$-adic sigma functions and minimal-model local height tables is Bianchi (2020, arXiv:1904.04622), Bianchi–Padurariu (arXiv:2212.11635), and Betts–Duque-Rosero–Hashimoto–Spelier (arXiv:2401.05228); Mordell–Weil sieving is Bruin–Stoll (2009); covering curves and $p$-adic height exclusions for perfect cuboid fibers with $m \le 100$ are Cipollini (2026, arXiv:2609.14526; unlicensed code archive `mrricky22/968-fibers` is cite-only and was not imported). No published per-fiber quadratic Chabauty or covering $L$-value exclusions were found for $101 \le m \le 150$.
+- Verdict: underlying methods `known`; per-fiber exclusion data for 84 further fibers in `101 <= m <= 150` (`R-019`) labelled `extension`. Used in `2026-12-19-novelty-review-r019.md`.
+

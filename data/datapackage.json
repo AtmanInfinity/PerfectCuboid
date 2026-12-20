@@ -964,7 +964,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Complete 640-fiber table (1,920 rows, 180 excluded fibers) for every candidate factor curve (E_UV, E_UW with torsion 4; E_2b with no torsion point of square X) on all 640 fibers with 101 \u2264 m \u2264 150 undecided by R-013: rational isogeny class size and PARI ellrank upper bound on each curve (setrand(1), 60 s limit; -1 = time-out). rank0 is True when some bound is 0.",
+      "description": "Complete 640-fiber table (1,920 rows, 180 excluded fibers) for every candidate factor curve (E_UV, E_UW with torsion 4; E_2b with no torsion point of square X) on all 640 fibers with 101 ≤ m ≤ 150 undecided by R-013: rational isogeny class size and PARI ellrank upper bound on each curve (setrand(1), 60 s limit; -1 = time-out). rank0 is True when some bound is 0.",
       "schema": {
         "fields": [
           {
@@ -1057,7 +1057,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Certified sums for L(E,1) (src/lcert) on candidate pair curves (E_UV, E_UW, E_VW with torsion 4, root number +1, no point found) of fibers with 101 \u2264 m \u2264 150 undecided by R-013 and R-015: the 234 curves of the first run and the 23 E_UW curves run afterwards (data/lvalues/jobs/). S is the partial sum of the first `terms` terms; tail_bound and round_bound are proved bounds (docs/math/certified-l-values.md); certified is True when |S| > tail_bound + round_bound, i.e. L(E,1) \u2260 0. Recomputed 2026-12-18 with the bounds of that note.",
+      "description": "Certified sums for L(E,1) (src/lcert) on candidate pair curves (E_UV, E_UW, E_VW with torsion 4, root number +1, no point found) of fibers with 101 ≤ m ≤ 150 undecided by R-013 and R-015: the 234 curves of the first run and the 23 E_UW curves run afterwards (data/lvalues/jobs/). S is the partial sum of the first `terms` terms; tail_bound and round_bound are proved bounds (docs/math/certified-l-values.md); certified is True when |S| > tail_bound + round_bound, i.e. L(E,1) ≠ 0. Recomputed 2026-12-18 with the bounds of that note.",
       "schema": {
         "fields": [
           {
@@ -1174,7 +1174,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Certified sums for L(E3,1) (src/lcert) on the 1,150 E3 curves with m \u2264 150 whose numerical L-value was nonzero (R-010, R-011). Columns as in lcert_m101_150; certified is True when |S| > tail_bound + round_bound, i.e. L(E3,1) \u2260 0. Recomputed 2026-12-18 with the bounds of docs/math/certified-l-values.md.",
+      "description": "Certified sums for L(E3,1) (src/lcert) on the 1,150 E3 curves with m ≤ 150 whose numerical L-value was nonzero (R-010, R-011). Columns as in lcert_m101_150; certified is True when |S| > tail_bound + round_bound, i.e. L(E3,1) ≠ 0. Recomputed 2026-12-18 with the bounds of docs/math/certified-l-values.md.",
       "schema": {
         "fields": [
           {
@@ -1291,7 +1291,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "PARI root numbers and 2-descent lower bounds of the four factor curves for the fibers with 101 \u2264 m \u2264 150 open after R-013. Input of src/triage_open.py.",
+      "description": "PARI root numbers and 2-descent lower bounds of the four factor curves for the fibers with 101 ≤ m ≤ 150 open after R-013. Input of src/triage_open.py.",
       "schema": {
         "fields": [
           {
@@ -1731,7 +1731,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Independent PARI-free positive-witness full 2-Selmer certification summary (src/descent_cert.py) across all descent-excluded factor curves in R-009, R-013, and complete R-015 for 101 \u2264 m \u2264 150.",
+      "description": "Independent PARI-free positive-witness full 2-Selmer certification summary (src/descent_cert.py) across all descent-excluded factor curves in R-009, R-013, and complete R-015 for 101 ≤ m ≤ 150.",
       "schema": {
         "fields": [
           {
@@ -1869,7 +1869,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "The 11 smallest untested LIVE E_UV candidate curves (conductor N <= 2e14) on the 423 open fibers of 101 \u2264 m \u2264 150 tested in Cycle 9.",
+      "description": "The 11 smallest untested LIVE E_UV candidate curves (conductor N <= 2e14) on the 423 open fibers of 101 ≤ m ≤ 150 tested in Cycle 9.",
       "schema": {
         "fields": [
           {
@@ -2477,6 +2477,550 @@
                 "m",
                 "n",
                 "curve"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "lcert_jobs_covering_r019",
+      "type": "table",
+      "path": "lvalues/jobs/covering_lcert_r019_m101_150_jobs.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Job list (8 curves: 4 E_tr, 2 E_UV, 1 E_-, 1 E_tr; 4.807e14 < N <= 1.83e15) for Cycle 13 (R-019) covering central L-value certification.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "uv",
+                "uw",
+                "vw",
+                "e2b",
+                "e_plus",
+                "e_minus",
+                "e_tr"
+              ]
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "covering_m101_150",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "covering_lcert_r019_m101_150",
+      "type": "table",
+      "path": "lvalues/covering_lcert_r019_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Certified sums for L(E,1) (src/lcert, src/lcert_census.py) on 8 higher-conductor even-parity curves (4.807e14 < N <= 1.83e15) of fibers open after R-018. 5 curves certify L(E,1) != 0 (4 E_tr, 1 E_-), excluding 5 further fibers (part of R-019).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "uv",
+                "uw",
+                "vw",
+                "e2b",
+                "e_plus",
+                "e_minus",
+                "e_tr"
+              ]
+            }
+          },
+          {
+            "name": "conductor",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "terms",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "S",
+            "type": "number",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "tail_bound",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "round_bound",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "certified",
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n",
+              "curve"
+            ],
+            "reference": {
+              "resource": "lcert_jobs_covering_r019",
+              "fields": [
+                "m",
+                "n",
+                "curve"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "covering_qc_m101_150",
+      "type": "table",
+      "path": "census/covering_qc_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "2-torsion translated covering bielliptic quadratic Chabauty + full-group Bruin-Stoll Mordell-Weil sieve (src/covering_qc.py) across all 101 fibers open after the R-019 lcert batch (all with other_classes = 0 in covering_m101_150.csv). Excludes 53 fibers (29 X_pm, 14 X_muv, 10 X_puv; part of R-019).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "family",
+            "type": "string",
+            "constraints": {
+              "enum": [
+                "X_pm",
+                "X_puv",
+                "X_muv"
+              ]
+            }
+          },
+          {
+            "name": "p",
+            "type": "integer",
+            "constraints": {
+              "minimum": 3
+            }
+          },
+          {
+            "name": "prec",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "terms",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "sat_B",
+            "type": "integer",
+            "constraints": {
+              "minimum": 2
+            }
+          },
+          {
+            "name": "effort",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "targets_A",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "targets_B",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "raw_roots",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "init_surv",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "final_M1",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "final_M2",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "final_surv",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string"
+          },
+          {
+            "name": "seconds",
+            "type": "number",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "excluded",
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "covering_m101_150",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "t2_qc_m101_150",
+      "type": "table",
+      "path": "census/t2_qc_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Unified X = T^2 quadratic Chabauty + C_{U,V,W}(F_ell) Mordell-Weil sieve (src/t2_qc.py) across the 48 fibers still undecided after covering_qc_m101_150.csv. Excludes 26 fibers unconditionally on C_{U,V,W} (12 uw_vw, 5 vw_e2a, 4 uv_vw, 2 uv_uw, 2 uw_e2a, 1 uv_e2a; part of R-019).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "pair",
+            "type": "string",
+            "constraints": {
+              "enum": [
+                "uv_uw",
+                "uv_vw",
+                "uw_e2a",
+                "vw_e2a",
+                "uv_e2a",
+                "uw_vw"
+              ]
+            }
+          },
+          {
+            "name": "p",
+            "type": "integer",
+            "constraints": {
+              "minimum": 3
+            }
+          },
+          {
+            "name": "prec",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "terms",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "sat_B",
+            "type": "integer",
+            "constraints": {
+              "minimum": 2
+            }
+          },
+          {
+            "name": "effort",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "targets",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "raw_roots",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "init_surv",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "final_M1",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "final_M2",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "final_surv",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string"
+          },
+          {
+            "name": "seconds",
+            "type": "number",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "excluded",
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "covering_m101_150",
+              "fields": [
+                "m",
+                "n"
               ]
             }
           }

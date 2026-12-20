@@ -71,7 +71,7 @@ in `x-pc-scientific-status` extension fields rather than collapsing them:
 
 ### FAIR and FAIR4RS alignment
 
-- **Findable:** Stable internal result IDs (`R-001`–`R-018`), `CITATION.cff`, `codemeta.json`,
+- **Findable:** Stable internal result IDs (`R-001`–`R-019`), `CITATION.cff`, `codemeta.json`,
   `.zenodo.json`, ARD manifest, Integration Surface Registry, and RO-Crate descriptor with MSC 2020
   codes. *Pending release step:* minting a Zenodo-linked GitHub release will assign a persistent DOI
   to record in `CITATION.cff`, `codemeta.json`, and `site/ro-crate-metadata.json`.

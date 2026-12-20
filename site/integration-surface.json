@@ -17,22 +17,22 @@
     "okf_bundle_index": {
       "path": "site/okf/index.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/site/okf/index.md",
-      "sha256": "9a44757c220242104fcada4771099c39e12555d8ba65bcf287b22bdccfca7f65"
+      "sha256": "736f458bc20f6b963f6e5d0944beffcc0f647aaa052fab85ce1fcb8f48e6e1c4"
     },
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "d16808e98016a0e3eae449845928dd42140c17a3f43fa9c063bb1afe3e1c998c"
+      "sha256": "39bd2f81f82d2f50ccc6aea3f42817c9e617eac82bbe6958303fa4dcb15f8859"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/provenance/prov.jsonld",
-      "sha256": "e23d49075a9b96fda7055c9f8d9d49a2cdc0b5b29bebcbad23d4739dd7907db9"
+      "sha256": "7467ab43bca454ca7a255aea29d23acea74ab8b220caf5ef003dd761f768225c"
     },
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "cd98de746189783a61f4f69cb9b29b45d311b8ecd102220a247f01df39dc1b89"
+      "sha256": "618f6b8e9143173a383ebffc3b98be2ea121a8f5ed3898d7d5e1d8f8b2c75770"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -73,7 +73,7 @@
       "id": "agent-citizenship",
       "path": "docs/conventions/agent-citizenship.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/agent-citizenship.md",
-      "sha256": "29757b67f5e07890a1e279ff85c59ec4206cfcc81ab333d3407a92989e93a742",
+      "sha256": "556a1c1001198f0a3a480897ed9aa678d6bbcf14c0cb34ea0d06a51dde51eec9",
       "purpose": "Multi-agent stewardship rules, discovery surfaces, OKF/PROV/RO-Crate/FAIR alignment, and A2A deferral policy."
     },
     {
@@ -101,14 +101,14 @@
       "id": "program",
       "path": "docs/program.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/program.md",
-      "sha256": "1c943d704378890cd062d8b1b0c0e28c4129e4061dead473d882a1db18de9dcc",
+      "sha256": "e0d3febf4ed58f1233e104129442ec39f87d977f3ae9300185184ba90ccb9195",
       "purpose": "Project aim, scientific status tags, work cycles, and open research directions."
     },
     {
       "id": "reproduce",
       "path": "docs/reproduce.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/reproduce.md",
-      "sha256": "86f99bed28176022d1e252c0c8c4dcd612b1f8a6b92d5ce827bdcb7ae012acf0",
+      "sha256": "756c71445533acda615d5b550c8311c1c6c4c8d2162fbdba2ce931ed2a5dd48f",
       "purpose": "Exact software versions and commands to reproduce every recorded result."
     }
   ],
@@ -170,7 +170,7 @@
     {
       "id": "fiber-status",
       "path": "src/fiber_status.py",
-      "sha256": "855313f34b62865956ef49c54a802e14e9d0e28fc69ed63fa170c049f7bcfccd",
+      "sha256": "7750d70b2ad0bf54a5617c2367b77f5067e169f6983a4ea23f7da415ca1593ee",
       "category": "research",
       "invocation": "PYTHONPATH=src python3 src/fiber_status.py M1 M2 OUT.csv --e3-census ... --covering ... --lcert ...",
       "purpose": "Canonical combiner that computes per-fiber settled/open counts across all census and L-value tables."
@@ -300,8 +300,8 @@
   ],
   "datasets": {
     "datapackage_path": "data/datapackage.json",
-    "datapackage_sha256": "dccd30f079753abfa94ef8a82530ec5de574db40b1cba13c364ee4656d434c49",
-    "count": 23,
+    "datapackage_sha256": "ad66083c2810f3d8592f922c03a7f297fdc6d0b68c4ae982bd025c86a604c29e",
+    "count": 27,
     "resources": [
       {
         "name": "excluded_fibers_m101_150",
@@ -463,20 +463,48 @@
         "format": "csv",
         "sha256": "096410127d66952ba9b8ca9c0dff0dc56bf6004eeb1ccb42f2e904a07916f03e",
         "description": "Certified sums for L(E,1) (src/lcert, src/lcert_census.py) on 31 live even-parity covering and pair curves (26 E_tr, 1 E_+, 1 E_-, 3 E_UV; N <= 4.807e14) of fibers with 101 <= m <= 150 open after R-017 (all having other_classes = 0 in covering_m101_150.csv). 22 curves certify L(E,1) != 0 (20 E_tr, 1 E_+, 1 E_-), excluding 22 further fibers (R-018)."
+      },
+      {
+        "name": "lcert_jobs_covering_r019",
+        "path": "data/lvalues/jobs/covering_lcert_r019_m101_150_jobs.csv",
+        "format": "csv",
+        "sha256": "92575cd86acbeab89a00df04c323e9d7d6331e3f2c9469ba60b4d03b1d152346",
+        "description": "Job list (8 curves: 4 E_tr, 2 E_UV, 1 E_-, 1 E_tr; 4.807e14 < N <= 1.83e15) for Cycle 13 (R-019) covering central L-value certification."
+      },
+      {
+        "name": "covering_lcert_r019_m101_150",
+        "path": "data/lvalues/covering_lcert_r019_m101_150.csv",
+        "format": "csv",
+        "sha256": "cebf2be467d96c42e57020368baf629331db0c55d441f893e0288a8107bfa8e9",
+        "description": "Certified sums for L(E,1) (src/lcert, src/lcert_census.py) on 8 higher-conductor even-parity curves (4.807e14 < N <= 1.83e15) of fibers open after R-018. 5 curves certify L(E,1) != 0 (4 E_tr, 1 E_-), excluding 5 further fibers (part of R-019)."
+      },
+      {
+        "name": "covering_qc_m101_150",
+        "path": "data/census/covering_qc_m101_150.csv",
+        "format": "csv",
+        "sha256": "ec03fcfea2d8d511196c1d5e124ba5af9f89b1bc7d9c748cece5b8c7f594556e",
+        "description": "2-torsion translated covering bielliptic quadratic Chabauty + full-group Bruin-Stoll Mordell-Weil sieve (src/covering_qc.py) across all 101 fibers open after the R-019 lcert batch (all with other_classes = 0 in covering_m101_150.csv). Excludes 53 fibers (29 X_pm, 14 X_muv, 10 X_puv; part of R-019)."
+      },
+      {
+        "name": "t2_qc_m101_150",
+        "path": "data/census/t2_qc_m101_150.csv",
+        "format": "csv",
+        "sha256": "59ab64d99ba6133db7c6f95241268deacfe5853f40c571ba1256e182f5788507",
+        "description": "Unified X = T^2 quadratic Chabauty + C_{U,V,W}(F_ell) Mordell-Weil sieve (src/t2_qc.py) across the 48 fibers still undecided after covering_qc_m101_150.csv. Excludes 26 fibers unconditionally on C_{U,V,W} (12 uw_vw, 5 vw_e2a, 4 uv_vw, 2 uv_uw, 2 uw_e2a, 1 uv_e2a; part of R-019)."
       }
     ]
   },
   "ledger_summary": {
     "path": "results/ledger.json",
-    "sha256": "845e12b1c92ca8fdec04cb99c43c3d9d38f71f7e31de96dfb4707efd1aad9963",
-    "total_results": 18,
-    "latest_id": "R-018",
+    "sha256": "67e4b900ae855d8dde78846fdc82774086c836cf013604bec1bfefea77511eee",
+    "total_results": 19,
+    "latest_id": "R-019",
     "by_status": {
-      "COMPUTATIONAL": 12,
+      "COMPUTATIONAL": 13,
       "PROVED-LEAN": 6
     },
     "by_novelty": {
-      "extension": 8,
+      "extension": 9,
       "known": 7,
       "reproduction": 3
     }

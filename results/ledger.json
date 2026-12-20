@@ -977,7 +977,7 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "855313f34b62865956ef49c54a802e14e9d0e28fc69ed63fa170c049f7bcfccd"
+          "sha256": "7750d70b2ad0bf54a5617c2367b77f5067e169f6983a4ea23f7da415ca1593ee"
         },
         {
           "kind": "script",
@@ -1090,7 +1090,7 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "855313f34b62865956ef49c54a802e14e9d0e28fc69ed63fa170c049f7bcfccd"
+          "sha256": "7750d70b2ad0bf54a5617c2367b77f5067e169f6983a4ea23f7da415ca1593ee"
         },
         {
           "kind": "report",
@@ -1214,7 +1214,7 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "855313f34b62865956ef49c54a802e14e9d0e28fc69ed63fa170c049f7bcfccd"
+          "sha256": "7750d70b2ad0bf54a5617c2367b77f5067e169f6983a4ea23f7da415ca1593ee"
         },
         {
           "kind": "report",
@@ -1303,7 +1303,7 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "855313f34b62865956ef49c54a802e14e9d0e28fc69ed63fa170c049f7bcfccd"
+          "sha256": "7750d70b2ad0bf54a5617c2367b77f5067e169f6983a4ea23f7da415ca1593ee"
         },
         {
           "kind": "report",
@@ -1341,6 +1341,115 @@
         "Gross and Zagier (1986), Invent. Math. 84, 225-320 [grosszagier1986]",
         "Kolyvagin (1988), Izv. Akad. Nauk SSSR Ser. Mat. 52, 522-540 [kolyvagin1988]",
         "Cipollini (2026), Elimination of René Peschmann's 968 remaining hard fibers for the perfect cuboid problem, arXiv:2609.14526 [cipollini2026]"
+      ]
+    },
+    {
+      "id": "R-019",
+      "title": "Quadratic Chabauty, Mordell-Weil sieving, and L-values: 84 fibers (101 ≤ m ≤ 150)",
+      "status": "COMPUTATIONAL",
+      "novelty": "extension",
+      "statement": "On the 106 fibers with 101 ≤ m ≤ 150 left undecided by R-018, three clean-room methods exclude 84 further fibers: (1) certified central L-values (src/lcert, N ≤ 1.83 × 10^15) exclude 5 fibers (4 E_tr, 1 E_-); (2) 2-torsion translated covering bielliptic quadratic Chabauty on X_pm, X_puv, X_muv with closed-form minimal-model local-height sets and full-group B-saturated Bruin-Stoll Mordell-Weil sieving (src/covering_qc.py, guarded by R-017 other_classes = 0) excludes 53 fibers (29 X_pm, 14 X_muv, 10 X_puv); (3) unified X = T^2 quadratic Chabauty on pairs in {E_UV, E_UW, E_VW, E_2a} with C_{U,V,W}(F_ell) Mordell-Weil sieving (src/t2_qc.py, unconditional on C_{U,V,W}) excludes 26 fibers (12 uw_vw, 5 vw_e2a, 4 uv_vw, 2 uv_uw, 2 uw_e2a, 1 uv_e2a). Together with R-013, R-015, R-016, R-017, and R-018: 2,520 of 2,542 fibers excluded (99.13%), 22 undecided.",
+      "plain": "Using certified L-values plus two p-adic height (quadratic Chabauty) and Mordell-Weil sieve tests on the 106 remaining bins from 101 to 150, we rule out 84 more bins (5 by L-values, 53 by covering bielliptic curves, and 26 by pairs of fiber curves sharing X = T^2). That brings 101 to 150 to 2,520 of 2,542 bins closed (99.13%), leaving 22 open.",
+      "depends_on": [
+        {
+          "ref": "R-017",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "R-018",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "docs/math/covering-bielliptic-qc.md (Bianchi 2020; Bruin-Stoll 2009)",
+          "status": "PROVED-PEER"
+        },
+        {
+          "ref": "docs/math/certified-l-values.md (Gross-Zagier, Kolyvagin; modularity)",
+          "status": "PROVED-PEER"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "data",
+          "path": "data/lvalues/covering_lcert_r019_m101_150.csv",
+          "sha256": "cebf2be467d96c42e57020368baf629331db0c55d441f893e0288a8107bfa8e9"
+        },
+        {
+          "kind": "data",
+          "path": "data/lvalues/jobs/covering_lcert_r019_m101_150_jobs.csv",
+          "sha256": "92575cd86acbeab89a00df04c323e9d7d6331e3f2c9469ba60b4d03b1d152346"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_m101_150.csv",
+          "sha256": "ec03fcfea2d8d511196c1d5e124ba5af9f89b1bc7d9c748cece5b8c7f594556e"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/t2_qc_m101_150.csv",
+          "sha256": "59ab64d99ba6133db7c6f95241268deacfe5853f40c571ba1256e182f5788507"
+        },
+        {
+          "kind": "script",
+          "path": "src/covering_qc.py",
+          "sha256": "b2524c9c9b1cc4415bfe3969dc3fda32d61f7761169fc420abd5e287f8b0e789"
+        },
+        {
+          "kind": "script",
+          "path": "src/t2_qc.py",
+          "sha256": "02fc45f072ee01d429dc515197eccd81896edfff531882adf451b6ba1a6345c1"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert_census.py",
+          "sha256": "713c59251e4bfa9be34bdde5d62e4612d6cba5c8462b29eb9ae2d88c04c5bd60"
+        },
+        {
+          "kind": "script",
+          "path": "src/fiber_status.py",
+          "sha256": "7750d70b2ad0bf54a5617c2367b77f5067e169f6983a4ea23f7da415ca1593ee"
+        },
+        {
+          "kind": "report",
+          "path": "docs/math/covering-bielliptic-qc.md",
+          "sha256": "e2eb40ff0bf808b750fca943cf1c969788773cd11b0129114cf893770426e897"
+        },
+        {
+          "kind": "report",
+          "path": "docs/math/covering-exclusions.md",
+          "sha256": "26bcdd41d5e28837855a44aeff4c95a72e6b56a01dddfbf31d03eec16adaf1f8"
+        },
+        {
+          "kind": "report",
+          "path": "docs/math/certified-l-values.md",
+          "sha256": "c8d6934c18b668460b6c96180003ee58e5ab1afdbc088127ce44e88f933cd28f"
+        }
+      ],
+      "produced_by": [
+        "Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode)"
+      ],
+      "checked_by": [
+        {
+          "by": "Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode)",
+          "method": "Exact rational identity checks for X_pm/X_puv/X_muv; real-fiber positive control tests confirming genuine non-trivial rational points survive both QC and full MW sieving ((10,1) X_puv, (16,11) X_pm, C_{5,9,16} T*=12); full vs symmetry disk equality; dual-method live replay on (101,84) independently excluded by both CoveringQC and T2QC; exact Fraction lcert inequalities; other_classes == 0 guard; and combined fiber_status.py tally (2,520 settled, 22 open)",
+          "outcome": "confirmed",
+          "evidence": "tests/test_covering_qc.py"
+        }
+      ],
+      "first_cycle": 13,
+      "updated": "2026-12-19",
+      "novelty_review": {
+        "path": "reports/literature/2026-12-19-novelty-review-r019.md",
+        "date": "2026-12-19",
+        "verdict": "extension"
+      },
+      "scope_note": "Bielliptic quadratic Chabauty with p-adic sigma functions and minimal-model local-height tables is Bianchi [bianchi2020], Mordell-Weil sieving is Bruin-Stoll [bruinstoll2009], covering curves are Stoll [stoll2019] and Cipollini [cipollini2026] (m <= 100 only; unlicensed archive cite-only), and central L-values follow Cremona [cremona1997], [bcdt2001], [grosszagier1986], [kolyvagin1988]. No per-fiber quadratic Chabauty or covering L-value exclusions in 101 <= m <= 150 were found in the literature searched (see reports/literature/2026-12-19-novelty-review-r019.md).",
+      "sources": [
+        "Bianchi (2020), Quadratic Chabauty for (bi)elliptic curves and Kim's conjecture, Algebra Number Theory 14, 2369-2416 [bianchi2020]",
+        "Bruin and Stoll (2009), The Mordell-Weil sieve: proving non-existence of rational points on curves, LMS J. Comput. Math. 13, 272-306 [bruinstoll2009]",
+        "Stoll (2019), Diagonal genus 5 curves, elliptic curves over Q(t), and rational diophantine quintuples, Acta Arith. 190, 239-261 [stoll2019]",
+        "Cipollini (2026), Elimination of René Peschmann's 968 remaining hard fibers for the perfect cuboid problem, arXiv:2609.14526 [cipollini2026]",
+        "Cremona (1997), Algorithms for Modular Elliptic Curves, 2nd ed., Sec. 2.11 [cremona1997]"
       ]
     }
   ]

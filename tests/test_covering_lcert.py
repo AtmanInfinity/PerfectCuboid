@@ -34,9 +34,16 @@ def test_covering_lcert_csv_integrity() -> None:
 
 
 def test_covering_lcert_pari_preconditions() -> None:
-    """Verify exact conductor, root number +1, and expected torsion on all 22 certified rows."""
+    """Verify exact conductor, root number +1, and expected torsion on non-retracted certified rows.
+
+    Note (Cycle 14 erratum): the 20 e_tr rows in the historical R-018 CSV used the pre-Cycle-14
+    untwisted model omitting sqfree(2UV); they are preserved unchanged for provenance, excluded
+    by default in src/fiber_status.py, and re-certified in Cycle 14 (R-020). Here we verify the
+    unaffected e_plus / e_minus rows directly against PARI 2.19.1.
+    """
     with (ROOT / "data/lvalues/covering_lcert_m101_150.csv").open(newline="") as f:
-        cert = [r for r in csv.DictReader(f) if r["certified"] == "True"]
+        cert = [r for r in csv.DictReader(f) if r["certified"] == "True" and r["curve"] != "e_tr"]
+    assert len(cert) == 2
     pari = new_pari()
     for r in cert:
         m, n, c = int(r["m"]), int(r["n"]), r["curve"]
@@ -47,9 +54,9 @@ def test_covering_lcert_pari_preconditions() -> None:
 
 
 def test_covering_lcert_known_answer_small_fiber() -> None:
-    """Small known-answer check: (5, 2) on e_tr has rank 0 and certifies L(E_tr, 1) > 0 fast."""
+    """Small known-answer check: (2, 1) on 2UV-twisted e_tr has rank 0 and certifies L(E_tr, 1) > 0."""
     pari = new_pari()
-    E = pari.ellminimalmodel(lcert_census.curve_for(pari, 5, 2, "e_tr"))
+    E = pari.ellminimalmodel(lcert_census.curve_for(pari, 2, 1, "e_tr"))
     assert int(pari.elltors(E)[0]) == 4
     r = lcert.certify(pari, E, first_tail=1.0)
     assert r["certified"] is True

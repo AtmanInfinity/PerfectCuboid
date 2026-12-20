@@ -21,10 +21,10 @@ from lcert import certify
 
 FIELDS = ["m", "n", "curve", "conductor", "terms", "S", "tail_bound", "round_bound", "certified"]
 PAIR_CURVES = ("uv", "uw", "vw")
-COVERING_CURVES = ("e_plus", "e_minus", "e_tr")
+COVERING_CURVES = ("e_plus", "e_minus", "e_tr", "e_tr_m1")
 CURVES = PAIR_CURVES + COVERING_CURVES
-EXPECTED_TORSION = {"uv": 4, "uw": 4, "vw": 4, "e_tr": 4, "e_plus": 8, "e_minus": 8}
-COST = {"vw": 0, "uw": 1, "e_tr": 2, "e_minus": 3, "e_plus": 4, "uv": 5}
+EXPECTED_TORSION = {"uv": 4, "uw": 4, "vw": 4, "e_tr": 4, "e_tr_m1": 4, "e_plus": 8, "e_minus": 8}
+COST = {"vw": 0, "uw": 1, "e_tr": 2, "e_tr_m1": 2, "e_minus": 3, "e_plus": 4, "uv": 5}
 
 
 def curve_for(pari, m, n, curve):

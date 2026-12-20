@@ -141,13 +141,29 @@ $2\alpha\beta = -k(\lambda^4 - 1)$, and the Mordell transformation from the base
 $(\lambda, W_{\mathrm{tr}}) = (1, 1 + i)$ maps $(\lambda, W_{\mathrm{tr}})$ birationally over
 $\mathbb{Q}(i)$ to a point $P_{\mathrm{tr}} = (x, y)$ on
 
-$$E_{\mathrm{tr}} : \quad y^2 = (x + 8)\bigl(x - (8 - 8k)\bigr)\bigl(x - (8 + 8k)\bigr) \;\cong_{\mathbb{Q}}\; Y^2 = X\bigl(X + (U - V)^2\bigr)\bigl(X - (U + V)^2\bigr),$$
+$$E_{\mathrm{tr}} : \quad y^2 = (x + 8)\bigl(x - (8 - 8k)\bigr)\bigl(x - (8 + 8k)\bigr) \;\cong_{\mathbb{Q}}\; Y^2 = X\bigl(X + d (U - V)^2\bigr)\bigl(X - d (U + V)^2\bigr),$$
 
-with $x = \bigl(16(\alpha + i\beta) + 8(\lambda + 1)^2 - 8 i k (\lambda^2 - 1)\bigr) / (\lambda - 1)^2$.
+where $d = \mathrm{sqfree}(2UV) = \mathrm{sqfree}\bigl(m n (m^2 - n^2)\bigr)$ (the substitution
+$x + 8 = \frac{8}{UV} \tilde{X}$ scales $y^2$ by $(8/(UV))^3 \equiv d \pmod{\mathbb{Q}^{\times 2}}$,
+so clearing denominators over $\mathbb{Q}$ multiplies the cubic roots by $d$; see the Cycle 14
+erratum for the untwisted model used in `R-017`–`R-019`), with
+$x = \bigl(16(\alpha + i\beta) + 8(\lambda + 1)^2 - 8 i k (\lambda^2 - 1)\bigr) / (\lambda - 1)^2$.
 
-The Galois trace $P_{\mathrm{tr}} + \overline{P_{\mathrm{tr}}}$ lies in $E_{\mathrm{tr}}(\mathbb{Q})$.
-If $\mathrm{rk}\,E_{\mathrm{tr}}(\mathbb{Q}) = 0$ and $|E_{\mathrm{tr}}(\mathbb{Q})_{\mathrm{tors}}| = 4$,
-then $P_{\mathrm{tr}} + \overline{P_{\mathrm{tr}}} \in \{O, (-8, 0), (8 - 8k, 0), (8 + 8k, 0)\}$:
+Both the Galois trace $P_{\mathrm{tr}} + \overline{P_{\mathrm{tr}}} \in E_{\mathrm{tr}}(\mathbb{Q})$
+and the Galois anti-trace $\phi(P_{\mathrm{tr}} - \overline{P_{\mathrm{tr}}}) \in E_{\mathrm{tr}}^{(-1)}(\mathbb{Q})$
+— where $\phi(X, Y) = (-X, iY)$ identifies $E_{\mathrm{tr}}(\mathbb{Q}(i))^{\sigma = -1}$ with the
+$(-1)$-quadratic twist
+
+$$E_{\mathrm{tr}}^{(-1)} : \quad Y^2 = X\bigl(X - d (U - V)^2\bigr)\bigl(X + d (U + V)^2\bigr)$$
+
+and maps $E_{\mathrm{tr}}(\mathbb{Q})[2]$ bijectively onto $E_{\mathrm{tr}}^{(-1)}(\mathbb{Q})[2]$ —
+exclude the identity class whenever their rank is 0 and rational torsion order is 4. Indeed, if
+either $\mathrm{rk}\,E_{\mathrm{tr}}(\mathbb{Q}) = 0$ with $|E_{\mathrm{tr}}(\mathbb{Q})_{\mathrm{tors}}| = 4$,
+or $\mathrm{rk}\,E_{\mathrm{tr}}^{(-1)}(\mathbb{Q}) = 0$ with $|E_{\mathrm{tr}}^{(-1)}(\mathbb{Q})_{\mathrm{tors}}| = 4$,
+then $\overline{P_{\mathrm{tr}}} = \pm P_{\mathrm{tr}} + T$ for some
+$T \in E_{\mathrm{tr}}(\mathbb{Q})[2] = \{O, (-8, 0), (8 - 8k, 0), (8 + 8k, 0)\}$. Because
+$x(-P_{\mathrm{tr}} + T) = x(P_{\mathrm{tr}} + T)$ for every 2-torsion point $T$, both signs yield
+the identical equation $\overline{x(P_{\mathrm{tr}})} = x(P_{\mathrm{tr}} + T)$:
 
 1. **$O$:** $\mathrm{Im}(x) = 0 \implies \beta = \frac{k}{2}(\lambda^2 - 1)$, whence
    $(1 - k^2/4)(\lambda^2 - 1)^2 = 0$; since $k > 2$, $\lambda = \pm 1$ ($T = 0$), degenerate.
@@ -164,5 +180,6 @@ then $P_{\mathrm{tr}} + \overline{P_{\mathrm{tr}}} \in \{O, (-8, 0), (8 - 8k, 0)
 
 Therefore, whenever the 5-curve Selmer + good-prime sieve leaves `other_classes == 0` (every
 surviving class satisfies either $d_\infty = 1$ or both $d_+ = 1$ and $\delta_1(Q_B) = 1$) and at
-least one of $E_+$ (torsion 8), $E_-$ (torsion 8), or $E_{\mathrm{tr}}$ (torsion 4) has rank 0 over
-$\mathbb{Q}$, the fiber $(m, n)$ admits no positive perfect cuboid.
+least one of $E_+$ (torsion 8), $E_-$ (torsion 8), $E_{\mathrm{tr}}$ (torsion 4), or
+$E_{\mathrm{tr}}^{(-1)}$ (torsion 4) has rank 0 over $\mathbb{Q}$, the fiber $(m, n)$ admits no
+positive perfect cuboid.

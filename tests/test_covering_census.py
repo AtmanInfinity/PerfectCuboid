@@ -259,12 +259,13 @@ def test_good_prime_image_contains_boundary_signatures():
 
 
 def test_known_answer_covering_fibers():
-    """Known-answer checks: positive exclusions, rank-1 negative case, and Sha[2]-blocked (88,83)."""
+    """Known-answer checks: positive exclusions, corrected E_tr, and Sha[2]-blocked (88,83)."""
     for m, n, expected in (
         (2, 1, {"e_plus", "e_minus", "e_tr"}),
         (3, 2, {"e_plus"}),
         (5, 2, {"e_minus", "e_tr"}),
-        (7, 4, {"e_minus"}),
+        (7, 4, {"e_minus", "e_tr"}),
+        (7, 2, {"e_tr"}),
     ):
         sieve = verify_covering_classes(m, n)
         assert sieve["other_classes"] == 0
@@ -276,14 +277,10 @@ def test_known_answer_covering_fibers():
         assert row["e_plus_torsion"] == 8
         assert row["e_minus_torsion"] == 8
         assert row["e_tr_torsion"] == 4
-
-    # Negative known-answer: (7, 2) has rank 1 on all three covering curves -> must NOT exclude.
-    r72 = evaluate_fiber((7, 2), seconds=15)
-    assert r72["other_classes"] == 0
-    assert r72["excluded"] is False
+        assert row["e_tr_m1_torsion"] == 4
 
     # Known Sha[2]-blocked fiber from Cipollini [cipollini2026, Sec. 3]: sieve collapses to {id, inf},
-    # but ordinary 2-descent gives upper bound 2 on E_- -> must NOT falsely exclude.
+    # but ordinary 2-descent leaves all four covering curves undecided -> must NOT falsely exclude.
     r88 = evaluate_fiber((88, 83), seconds=15)
     assert r88["other_classes"] == 0
     assert r88["id_classes"] == 1
@@ -291,9 +288,30 @@ def test_known_answer_covering_fibers():
     assert r88["excluded"] is False
 
 
+def test_etr_exact_isomorphism_and_antitrace_twist():
+    """Verify E_tr minimal model matches E_k: y^2 = (x+8)(x-(8-8k))(x-(8+8k)) over Q,
+    and E_tr^{(-1)} matches its exact (-1)-quadratic twist."""
+    from covering_census import covering_ell_curve
+    from fiber_curves import new_pari
+
+    pari = new_pari()
+    for m, n in ((2, 1), (3, 2), (5, 2), (101, 42)):
+        U, V, W = sides(m, n)
+        k = pari(W * W) / pari(U * V)
+        e1, e2, e3 = pari(-8), 8 - 8 * k, 8 + 8 * k
+        Ek = pari.ellminimalmodel(
+            pari.ellinit([0, -(e1 + e2 + e3), 0, e1 * e2 + e1 * e3 + e2 * e3, -e1 * e2 * e3])
+        )
+        Etr = covering_ell_curve(pari, m, n, "e_tr")
+        Etr_m1 = covering_ell_curve(pari, m, n, "e_tr_m1")
+        Etr_tw = pari.ellminimalmodel(pari.ellinit(pari.elltwist(Etr, -4)))
+        assert list(Ek[:5]) == list(Etr[:5])
+        assert list(Etr_tw[:5]) == list(Etr_m1[:5])
+
+
 def test_covering_curve_roots_distinct():
-    """Roots of E_+, E_-, and E_tr are pairwise distinct for any primitive triple."""
+    """Roots of E_+, E_-, E_tr, and E_tr^{(-1)} are pairwise distinct for any primitive triple."""
     for m, n in ((2, 1), (3, 2), (101, 2)):
-        for cname in ("e_plus", "e_minus", "e_tr"):
+        for cname in ("e_plus", "e_minus", "e_tr", "e_tr_m1"):
             e1, e2, e3 = covering_curve_roots(m, n, cname)
             assert len({e1, e2, e3}) == 3

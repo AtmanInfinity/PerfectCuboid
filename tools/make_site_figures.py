@@ -20,8 +20,9 @@ ORDER = [
     ("E_2b curve", lambda t: t == "e2b_descent", "#3d7fb0"),
     ("isogenous curves", lambda t: t.endswith("_iso"), "#6a9fc8"),
     ("pair L-values", lambda t: t.endswith("_Lcert") and not t.startswith("covering_"), "#9dc0dc"),
-    ("covering descent", lambda t: t.startswith("covering_") and not t.endswith("_Lcert"), "#2b6f9e"),
+    ("covering descent", lambda t: t.startswith("covering_") and not t.endswith("_Lcert") and not t.startswith("covering_qc_"), "#2b6f9e"),
     ("covering L-values", lambda t: t.startswith("covering_") and t.endswith("_Lcert"), "#b9d4e8"),
+    ("quadratic Chabauty", lambda t: t.startswith(("covering_qc_", "t2_qc_", "cross_qc_", "dual_t2_qc_", "cross_2b_qc_")), "#4d89b3"),
 ]
 INK = "#1d2433"
 
@@ -50,7 +51,7 @@ def draw(path_in, path_out):
         "svg.hashsalt": "fibers",
         "font.family": "DejaVu Sans",
     })
-    fig, ax = plt.subplots(figsize=(7.8, 3.0))
+    fig, ax = plt.subplots(figsize=(7.8, 3.2))
     left = 0
     narrow_slots = []
     for (label, _, colour), k in zip(ORDER, c):
@@ -68,7 +69,15 @@ def draw(path_in, path_out):
     # Stagger narrow-segment callouts across clean tiers so labels never overlap or cross lines.
     n_narrow = len(narrow_slots)
     for idx, (mid, label, k) in enumerate(narrow_slots):
-        if n_narrow == 3 and idx == 0:
+        if n_narrow == 4 and idx == 0:
+            y_top, tx, ha, text = 2.35, mid - 15, "right", f"{label}\n{k:,}"
+        elif n_narrow == 4 and idx == 1:
+            y_top, tx, ha, text = 3.55, mid - 12, "right", f"{label} ({k:,})"
+        elif n_narrow == 4 and idx == 2:
+            y_top, tx, ha, text = 3.55, mid + 12, "left", f"covering L-values ({k:,})"
+        elif n_narrow == 4 and idx == 3:
+            y_top, tx, ha, text = 2.35, mid + 12, "left", f"quadratic\nChabauty ({k:,})"
+        elif n_narrow == 3 and idx == 0:
             y_top, tx, ha, text = 2.35, mid - 15, "right", f"{label}\n{k:,}"
         elif n_narrow == 3 and idx == 1:
             y_top, tx, ha, text = 3.35, mid, "center", f"{label} ({k:,})"
@@ -85,9 +94,9 @@ def draw(path_in, path_out):
     open_n = total - settled
     ax.bar(left, 1, width=open_n, align="edge", color="#e9ecef", edgecolor=INK, linewidth=0.6,
            hatch="////")
-    ax.text(left + open_n / 2 + 12, 1.18, f"open\n{open_n:,}", ha="center", va="bottom", color="#a25d14")
+    ax.text(total + 15, 1.18, f"open\n{open_n:,}", ha="left", va="bottom", color="#a25d14")
     ax.set_xlim(0, total)
-    ax.set_ylim(0, 4.15)
+    ax.set_ylim(0, 4.35)
     ax.set_yticks([])
     ax.set_xticks([0, 500, 1000, 1500, 2000, total], ["0", "500", "1,000", "1,500", "2,000", f"{total:,}"])
     ax.set_xlabel("bins (fibers) with 101 ≤ m ≤ 150", color=INK)

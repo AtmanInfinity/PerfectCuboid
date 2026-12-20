@@ -28,12 +28,14 @@ perfect cuboid specialization gives a finite nonzero rational point (T, y_U, y_V
        E_pm: y^2 = (x - 2W(U +- V))(x + 2W(U +- V))(x - (W^2 + (U +- V)^2)).
    When rk E_pm(Q) = 0 and |E_pm(Q)_tors| = 8, all 8 torsion points map to degenerate values
    s in {0, inf, +-1, +-(U +- V)/W}.
-   Moreover, any surviving class with delta_1(Q_B) = 1 maps over Q(i) to a point R on
-       E_tr: y^2 = x(x + (U - V)^2)(x - (U + V)^2)
-   (equivalently Y^2 = (X + 8)(X - (8 - 8k))(X - (8 + 8k)) with k = W^2/(U*V)). When
-   rk E_tr(Q) = 0 and |E_tr(Q)_tors| = 4, all four cases for the Galois trace R + Rbar in
-   E_tr[2](Q) force either T = 0, a sign contradiction, or mn(m^2 - n^2) = square (excluded by
-   Fermat's right-triangle theorem).
+   Moreover, any surviving class with delta_1(Q_B) = 1 maps over Q(i) to a point P_tr on
+       E_tr: y^2 = (x + 8)(x - (8 - 8k))(x - (8 + 8k))  (k = W^2 / (U*V))
+           ==_Q  Y^2 = X(X + d*(U - V)^2)(X - d*(U + V)^2),   d = sqfree(2*U*V).
+   Both the Galois trace P_tr + P_tr_bar in E_tr(Q) and the Galois anti-trace
+   phi(P_tr - P_tr_bar) in E_tr^{(-1)}(Q) (where E_tr^{(-1)}: Y^2 = X(X - d*(U - V)^2)(X + d*(U + V)^2))
+   reduce, whenever rank == 0 and torsion == 4, to x_bar = x(P_tr + T) for T in E_tr[2](Q),
+   whose four cases force either T = 0, a sign contradiction, or mn(m^2 - n^2) = square
+   (excluded by Fermat's right-triangle theorem).
 
 Output: one CSV row per input fiber, written as computed; an interrupted run resumes.
 
@@ -58,8 +60,8 @@ from fiber_curves import new_pari, rank_bounds, read_fibers, run_resumable, side
 
 TIMEOUT_S = 60
 GOOD_PRIMES_LIMIT = 30
-EXPECTED_TORSION = {"e_plus": 8, "e_minus": 8, "e_tr": 4}
-COVERING_CURVES = ("e_plus", "e_minus", "e_tr")
+EXPECTED_TORSION = {"e_plus": 8, "e_minus": 8, "e_tr": 4, "e_tr_m1": 4}
+COVERING_CURVES = ("e_plus", "e_minus", "e_tr", "e_tr_m1")
 
 FIELDS = [
     "m",
@@ -85,6 +87,11 @@ FIELDS = [
     "e_tr_iso_size",
     "e_tr_iso_upper",
     "e_tr_rank0",
+    "e_tr_m1_torsion",
+    "e_tr_m1_pf_rank0",
+    "e_tr_m1_iso_size",
+    "e_tr_m1_iso_upper",
+    "e_tr_m1_rank0",
     "excluded_by",
     "excluded",
 ]
@@ -390,7 +397,7 @@ def verify_covering_classes(m: int, n: int, good_primes_limit: int = GOOD_PRIMES
 
 
 def covering_curve_roots(m: int, n: int, name: str) -> tuple[int, int, int]:
-    """Integer roots (e1, e2, e3) of Y^2 = (X - e1)(X - e2)(X - e3) for E_+, E_-, or E_tr."""
+    """Integer roots (e1, e2, e3) of Y^2 = (X - e1)(X - e2)(X - e3) for E_+, E_-, E_tr, or E_tr^{(-1)}."""
     U, V, W = sides(m, n)
     if name == "e_plus":
         R = U + V
@@ -399,12 +406,16 @@ def covering_curve_roots(m: int, n: int, name: str) -> tuple[int, int, int]:
         R = U - V
         return (2 * W * R, -2 * W * R, W * W + R * R)
     if name == "e_tr":
-        return (0, -((U - V) ** 2), (U + V) ** 2)
+        d = _squarefree_part(2 * U * V)
+        return (0, -d * ((U - V) ** 2), d * ((U + V) ** 2))
+    if name == "e_tr_m1":
+        d = _squarefree_part(2 * U * V)
+        return (0, d * ((U - V) ** 2), -d * ((U + V) ** 2))
     raise ValueError(f"Unknown covering curve {name!r}")
 
 
 def covering_ell_curve(pari, m: int, n: int, name: str):
-    """PARI minimal ellinit structure for E_+, E_-, or E_tr."""
+    """PARI minimal ellinit structure for E_+, E_-, E_tr, or E_tr^{(-1)}."""
     e1, e2, e3 = covering_curve_roots(m, n, name)
     a2 = -(e1 + e2 + e3)
     a4 = e1 * e2 + e1 * e3 + e2 * e3
@@ -421,6 +432,57 @@ def isogeny_class_bounds(pari, E, seconds: int = TIMEOUT_S) -> tuple[int, list[i
         lows.append(lo)
         ups.append(up)
     return len(curves), lows, ups
+
+
+ETR_FIELDS = [
+    "m",
+    "n",
+    "other_classes",
+    "e_tr_torsion",
+    "e_tr_pf_rank0",
+    "e_tr_iso_size",
+    "e_tr_iso_upper",
+    "e_tr_rank0",
+    "e_tr_m1_torsion",
+    "e_tr_m1_pf_rank0",
+    "e_tr_m1_iso_size",
+    "e_tr_m1_iso_upper",
+    "e_tr_m1_rank0",
+    "excluded_by",
+    "excluded",
+]
+
+
+def evaluate_etr_only(job: tuple[int, int], seconds: int = TIMEOUT_S) -> dict:
+    """Run corrected E_tr and Galois anti-trace E_tr^{(-1)} 2-descent audit on a fiber (m, n)."""
+    m, n = job
+    sieve = verify_covering_classes(m, n)
+    pari = new_pari()
+    row: dict = {"m": m, "n": n, "other_classes": sieve["other_classes"]}
+    excluded_by: list[str] = []
+    for cname in ("e_tr", "e_tr_m1"):
+        roots = covering_curve_roots(m, n, cname)
+        pf_cert = certify_isogeny_graph_2selmer(*roots)
+        pf_r0 = bool(pf_cert["proved_rank0"])
+        E = covering_ell_curve(pari, m, n, cname)
+        tors = int(pari.elltors(E)[0])
+        csize, lows, ups = isogeny_class_bounds(pari, E, seconds=seconds)
+        iso_r0 = 0 in ups
+        if pf_r0 and any(lo > 0 for lo in lows):
+            raise RuntimeError(
+                f"Contradiction on ({m},{n}) {cname}: PARI-free rank 0 vs PARI lower bound {lows}"
+            )
+        rank0 = pf_r0 or iso_r0
+        row[f"{cname}_torsion"] = tors
+        row[f"{cname}_pf_rank0"] = pf_r0
+        row[f"{cname}_iso_size"] = csize
+        row[f"{cname}_iso_upper"] = " ".join(map(str, ups))
+        row[f"{cname}_rank0"] = rank0
+        if sieve["other_classes"] == 0 and rank0 and tors == EXPECTED_TORSION[cname]:
+            excluded_by.append(cname)
+    row["excluded_by"] = " ".join(excluded_by)
+    row["excluded"] = bool(excluded_by)
+    return row
 
 
 def evaluate_fiber(job: tuple[int, int], seconds: int = TIMEOUT_S) -> dict:
@@ -477,16 +539,19 @@ def main() -> None:
     ap.add_argument("out_csv", help="Output CSV path (resumable)")
     ap.add_argument("--processes", type=int, default=4, help="Parallel worker count")
     ap.add_argument("--timeout", type=int, default=TIMEOUT_S, help="Per-curve PARI ellrank timeout")
+    ap.add_argument("--etr-only", action="store_true", help="Evaluate only corrected E_tr and E_tr^{(-1)}")
     args = ap.parse_args()
 
     jobs = read_fibers(args.fibers_csv)
+    worker = partial(evaluate_etr_only if args.etr_only else evaluate_fiber, seconds=args.timeout)
+    fields = ETR_FIELDS if args.etr_only else FIELDS
 
     run_resumable(
         jobs,
         ("m", "n"),
-        partial(evaluate_fiber, seconds=args.timeout),
+        worker,
         args.out_csv,
-        FIELDS,
+        fields,
         processes=args.processes,
         progress=25,
     )

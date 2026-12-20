@@ -149,6 +149,18 @@
           "@id": "data/lvalues/covering_lcert_m101_150.csv"
         },
         {
+          "@id": "data/lvalues/jobs/covering_lcert_r019_m101_150_jobs.csv"
+        },
+        {
+          "@id": "data/lvalues/covering_lcert_r019_m101_150.csv"
+        },
+        {
+          "@id": "data/census/covering_qc_m101_150.csv"
+        },
+        {
+          "@id": "data/census/t2_qc_m101_150.csv"
+        },
+        {
           "@id": "src/fiber_status.py"
         },
         {
@@ -198,19 +210,19 @@
       "@id": "results/ledger.json",
       "@type": "File",
       "name": "PerfectCuboid Results Ledger",
-      "description": "Authoritative ledger of 18 verified results (R-001–R-018).",
+      "description": "Authoritative ledger of 19 verified results (R-001–R-019).",
       "encodingFormat": "application/json",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/results/ledger.json",
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "845e12b1c92ca8fdec04cb99c43c3d9d38f71f7e31de96dfb4707efd1aad9963"
+      "sha256": "67e4b900ae855d8dde78846fdc82774086c836cf013604bec1bfefea77511eee"
     },
     {
       "@id": "data/datapackage.json",
       "@type": "File",
       "name": "Frictionless Data Package Descriptor",
-      "description": "Column schemas, keys, and constraints for 23 tabular datasets.",
+      "description": "Column schemas, keys, and constraints for 27 tabular datasets.",
       "encodingFormat": "application/json",
       "conformsTo": {
         "@id": "https://datapackage.org/"
@@ -219,7 +231,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "dccd30f079753abfa94ef8a82530ec5de574db40b1cba13c364ee4656d434c49"
+      "sha256": "ad66083c2810f3d8592f922c03a7f297fdc6d0b68c4ae982bd025c86a604c29e"
     },
     {
       "@id": "site/provenance/prov.jsonld",
@@ -234,7 +246,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "e23d49075a9b96fda7055c9f8d9d49a2cdc0b5b29bebcbad23d4739dd7907db9"
+      "sha256": "7467ab43bca454ca7a255aea29d23acea74ab8b220caf5ef003dd761f768225c"
     },
     {
       "@id": "site/okf/bundle.json",
@@ -246,7 +258,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "d16808e98016a0e3eae449845928dd42140c17a3f43fa9c063bb1afe3e1c998c"
+      "sha256": "39bd2f81f82d2f50ccc6aea3f42817c9e617eac82bbe6958303fa4dcb15f8859"
     },
     {
       "@id": "codemeta.json",
@@ -564,6 +576,54 @@
       "sha256": "096410127d66952ba9b8ca9c0dff0dc56bf6004eeb1ccb42f2e904a07916f03e"
     },
     {
+      "@id": "data/lvalues/jobs/covering_lcert_r019_m101_150_jobs.csv",
+      "@type": "File",
+      "name": "lcert_jobs_covering_r019",
+      "description": "Job list (8 curves: 4 E_tr, 2 E_UV, 1 E_-, 1 E_tr; 4.807e14 < N <= 1.83e15) for Cycle 13 (R-019) covering central L-value certification.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/jobs/covering_lcert_r019_m101_150_jobs.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "92575cd86acbeab89a00df04c323e9d7d6331e3f2c9469ba60b4d03b1d152346"
+    },
+    {
+      "@id": "data/lvalues/covering_lcert_r019_m101_150.csv",
+      "@type": "File",
+      "name": "covering_lcert_r019_m101_150",
+      "description": "Certified sums for L(E,1) (src/lcert, src/lcert_census.py) on 8 higher-conductor even-parity curves (4.807e14 < N <= 1.83e15) of fibers open after R-018. 5 curves certify L(E,1) != 0 (4 E_tr, 1 E_-), excluding 5 further fibers (part of R-019).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/covering_lcert_r019_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "cebf2be467d96c42e57020368baf629331db0c55d441f893e0288a8107bfa8e9"
+    },
+    {
+      "@id": "data/census/covering_qc_m101_150.csv",
+      "@type": "File",
+      "name": "covering_qc_m101_150",
+      "description": "2-torsion translated covering bielliptic quadratic Chabauty + full-group Bruin-Stoll Mordell-Weil sieve (src/covering_qc.py) across all 101 fibers open after the R-019 lcert batch (all with other_classes = 0 in covering_m101_150.csv). Excludes 53 fibers (29 X_pm, 14 X_muv, 10 X_puv; part of R-019).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "ec03fcfea2d8d511196c1d5e124ba5af9f89b1bc7d9c748cece5b8c7f594556e"
+    },
+    {
+      "@id": "data/census/t2_qc_m101_150.csv",
+      "@type": "File",
+      "name": "t2_qc_m101_150",
+      "description": "Unified X = T^2 quadratic Chabauty + C_{U,V,W}(F_ell) Mordell-Weil sieve (src/t2_qc.py) across the 48 fibers still undecided after covering_qc_m101_150.csv. Excludes 26 fibers unconditionally on C_{U,V,W} (12 uw_vw, 5 vw_e2a, 4 uv_vw, 2 uv_uw, 2 uw_e2a, 1 uv_e2a; part of R-019).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/t2_qc_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "59ab64d99ba6133db7c6f95241268deacfe5853f40c571ba1256e182f5788507"
+    },
+    {
       "@id": "src/fiber_status.py",
       "@type": [
         "File",
@@ -577,7 +637,7 @@
       "license": {
         "@id": "https://spdx.org/licenses/Apache-2.0"
       },
-      "sha256": "855313f34b62865956ef49c54a802e14e9d0e28fc69ed63fa170c049f7bcfccd"
+      "sha256": "7750d70b2ad0bf54a5617c2367b77f5067e169f6983a4ea23f7da415ca1593ee"
     },
     {
       "@id": "src/covering_census.py",

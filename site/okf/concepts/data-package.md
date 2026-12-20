@@ -1,7 +1,7 @@
 ---
 type: DatasetCatalog
 title: Perfect Cuboid Frictionless Data Package
-description: Frictionless Data Package indexing 23 tabular census, Euler-brick, and certified L-value
+description: Frictionless Data Package indexing 27 tabular census, Euler-brick, and certified L-value
   CSV files with column schemas.
 resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json
 status: stable
@@ -16,20 +16,20 @@ generated:
 verified:
 - by: process:frictionless-validate
   at: '2026-12-19'
-  x-pc-outcome: validated 23 resources
+  x-pc-outcome: validated 27 resources
 sources:
 - id: datapackage
   title: Frictionless Data Package
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json
   x-pc-path: data/datapackage.json
-  x-pc-sha256: dccd30f079753abfa94ef8a82530ec5de574db40b1cba13c364ee4656d434c49
+  x-pc-sha256: ad66083c2810f3d8592f922c03a7f297fdc6d0b68c4ae982bd025c86a604c29e
 x-pc-scientific-status: COMPUTATIONAL
-x-pc-resource-count: 23
+x-pc-resource-count: 27
 ---
 
 # Perfect Cuboid Frictionless Data Package
 
-Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/datapackage.json) (SHA-256 `dccd30f079753abf...`, license `CC-BY-4.0`).
+Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/datapackage.json) (SHA-256 `ad66083c2810f3d8...`, license `CC-BY-4.0`).
 
 | Resource | Path | Format |
 | --- | --- | --- |
@@ -56,5 +56,9 @@ Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity
 | `covering_m101_150` | `data/census/covering_m101_150.csv` | `csv` |
 | `lcert_jobs_covering_r018` | `data/lvalues/jobs/covering_lcert_m101_150_jobs.csv` | `csv` |
 | `covering_lcert_m101_150` | `data/lvalues/covering_lcert_m101_150.csv` | `csv` |
+| `lcert_jobs_covering_r019` | `data/lvalues/jobs/covering_lcert_r019_m101_150_jobs.csv` | `csv` |
+| `covering_lcert_r019_m101_150` | `data/lvalues/covering_lcert_r019_m101_150.csv` | `csv` |
+| `covering_qc_m101_150` | `data/census/covering_qc_m101_150.csv` | `csv` |
+| `t2_qc_m101_150` | `data/census/t2_qc_m101_150.csv` | `csv` |
 
 See also [Results Ledger](results-ledger.md) and [Bundle Index](../index.md).
