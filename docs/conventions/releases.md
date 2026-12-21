@@ -15,8 +15,12 @@
 - **Licensing and SBOM**: `REUSE.toml` and `LICENSES/` enforce [REUSE 3.3](https://reuse.software/spec/)
   SPDX compliance across all files (`reuse lint`), and `site/sbom.cdx.json` publishes the
   CycloneDX 1.5 software bill of materials.
-- **Notes** for each release are kept in `docs/releases/vMAJOR.MINOR.PATCH.md` and copied into
-  the GitHub release; Zenodo archives the release and returns its DOI, which is then added to
-  `CITATION.cff`, `codemeta.json`, and the README.
+- **Notes** for each release are kept in `docs/releases/vMAJOR.MINOR.PATCH.md`. When such a file
+  reaches `main`, the `release draft` workflow (`.github/workflows/release-draft.yml`) creates or
+  updates a **draft** GitHub release with that tag and those notes (the file's first heading is
+  dropped). A draft has no tag yet and is not archived. The owner reviews it and publishes it under
+  Releases; publishing is the approval, creates the tag and starts Zenodo archiving. The workflow
+  never changes a published release. Zenodo returns a DOI, which is then added to `CITATION.cff`,
+  `codemeta.json`, and the README.
 - **Side developments** are filed as [layout.md](layout.md#side-developments) says and listed in
   the release notes.

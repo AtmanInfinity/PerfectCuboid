@@ -1,0 +1,38 @@
+name: release draft
+# Turns each docs/releases/vMAJOR.MINOR.PATCH.md on main into a draft GitHub release.
+# A draft creates no tag and starts no archiving; the owner publishes it with one click
+# (Releases -> the draft -> Publish release). Published releases are never changed here.
+on:
+  push:
+    branches: [main]
+    paths: ["docs/releases/v*.md", ".github/workflows/release-draft.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: release-draft
+  cancel-in-progress: false
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: create or update draft releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for f in $(ls docs/releases/v*.md | sort -V); do
+            tag=$(basename "$f" .md)
+            if ! printf '%s' "$tag" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+              echo "skip $f: name is not vMAJOR.MINOR.PATCH.md"; continue
+            fi
+            tail -n +2 "$f" | sed '/./,$!d' > notes.md
+            state=$(gh release view "$tag" --json isDraft --jq '.isDraft' 2>/dev/null || echo none)
+            case "$state" in
+              false) echo "$tag is published; left unchanged" ;;
+              true)  gh release edit "$tag" --draft --title "$tag" --notes-file notes.md --target "$GITHUB_SHA"
+                     echo "$tag draft updated" ;;
+              *)     gh release create "$tag" --draft --title "$tag" --notes-file notes.md --target "$GITHUB_SHA"
+                     echo "$tag draft created" ;;
+            esac
+          done
