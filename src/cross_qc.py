@@ -30,13 +30,12 @@ Dependency: PARI/GP through cypari2.
 from __future__ import annotations
 
 import argparse
-import csv
+import logging
 import math
 import time
 from fractions import Fraction
 from functools import partial
 
-from covering_census import covering_curve_roots
 from covering_qc import _crt_combine, _max_prime_factor, find_saturated_generator
 from fiber_curves import (
     new_pari,
@@ -47,6 +46,8 @@ from fiber_curves import (
     sides,
 )
 from local_heights import plog, psi, sigma_series, w_table_minimal
+
+LOG = logging.getLogger(__name__)
 
 CROSS_PAIRS = (
     ("e_plus", "vw"),
@@ -153,7 +154,7 @@ def _orbit_sums_pm_in(n: int) -> set[Fraction]:
     assert n % 2 == 0
     half = n // 2
     out = set()
-    for j in range(0, half + 1):
+    for j in range(half + 1):
         val_j = Fraction(-j * (n - j), n)
         val_jh = Fraction(-(half - j) * (half + j), n)
         out.add(2 * val_j + 2 * val_jh)
@@ -259,7 +260,7 @@ def exact_cross_W_q(pari, U: int, V: int, W: int, pm: str, Epm_m, ch_pm, ij: str
     # Odd prime q with nu1 == nu2 == 0: exact 5-case classification!
     if Rp % q == 0:
         e = vq(Rp)
-        s4_le0 = {Fraction(2 * k) for k in range(0, e + 1)}
+        s4_le0 = {Fraction(2 * k) for k in range(e + 1)}
         l2_le0 = _even_in_values(2 * e) if ij == "uv" else {Fraction(0)}
         return sorted(asymp | {a - b for a in s4_le0 for b in l2_le0})
 
@@ -730,7 +731,7 @@ class _BasePoleQC:
                 continue
             El = {i: pari.ellinit(self.Em[i], ell) for i in (1, 2)}
 
-            def red_l(i, P):
+            def red_l(i, P, ell=ell):
                 if list(P) == [0]:
                     return pari("[0]")
                 if (P[0] != 0 and int(pari.valuation(P[0], ell)) < 0) or (P[1] != 0 and int(pari.valuation(P[1], ell)) < 0):
@@ -904,7 +905,7 @@ class CrossQC(_BasePoleQC):
             self.ij, self.Em[2], self.ch[2], p, self.prec,
         )
         pe = p * p
-        Ep, red_pt, ord_Gp, pt_to_kt = self._setup_red_p()
+        _Ep, red_pt, ord_Gp, pt_to_kt = self._setup_red_p()
         M1 = math.lcm(pe, ord_Gp[1])
         M2 = math.lcm(pe, ord_Gp[2])
 
@@ -1238,7 +1239,7 @@ class DualT2QC(_BasePoleQC):
             self.Em[2], self.ch[2], p, self.prec,
         )
         pe = p * p
-        Ep, red_pt, ord_Gp, pt_to_kt = self._setup_red_p()
+        _Ep, red_pt, ord_Gp, pt_to_kt = self._setup_red_p()
         M1 = math.lcm(pe, ord_Gp[1])
         M2 = math.lcm(pe, ord_Gp[2])
 
@@ -1499,6 +1500,7 @@ def evaluate_fiber(job: tuple[int, int], max_effort: int = 3, sat_B: int = 100,
                     res.pop("survivors", None)
                     return {"m": m, "n": n, "effort": eff, "note": "cross_qc_excluded", **res}
         except Exception:
+            LOG.exception("cross_qc: effort %s failed on fiber (%s, %s); trying the next effort", eff, m, n)
             continue
 
     return {
