@@ -1,0 +1,15 @@
+half UV PASS 
+double UV PASS 
+half UW PASS 
+double UW PASS 
+half VW PASS 
+double VW PASS 
+half A PASS 
+infinity S^2 PASS 
+cross-cover R^2 PASS 
+cross identity 1 PASS 
+double ordinate PASS
+X_pm PASS
+X_puv PASS
+X_muv PASS
+2-torsion ratio PASS

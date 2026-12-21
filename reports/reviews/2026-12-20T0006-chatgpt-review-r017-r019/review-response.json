@@ -1,0 +1,187 @@
+{
+  "reviewer": "ChatGPT (OpenAI)",
+  "model": "6 Luna",
+  "model_version": "GPT-6 Luna; release date not shown",
+  "reasoning_setting": "Extra High",
+  "interface": "ChatGPT Codex Work Mode, agent",
+  "tools": [
+    "Filesystem reading",
+    "Shell and Python code execution",
+    "PARI/GP via cypari2",
+    "SymPy",
+    "GCC",
+    "pytest",
+    "Web search and page reading",
+    "JSON Schema validation"
+  ],
+  "date": "2026-12-20",
+  "started": "2026-12-19T23:51:14-05:00",
+  "commit": "7b5cb6de67613f27689ef81bda1d6f3be2c9c258",
+  "read_all_files": true,
+  "custom_instructions_or_memory": "Custom instructions, project instructions and conversation memory active. Model and effort labels were provided by the user in the preceding conversation. Start time is the first observed clock reading after work began.",
+  "verdicts": [
+    {
+      "id": "R-017",
+      "verdict": "unclear",
+      "method": "Replayed all 423 class computations; rebuilt rank-zero checks on all 295 flagged fibers; checked polynomial identities and trace resultants symbolically.",
+      "evidence": [
+        "REPORT.md, R-017",
+        "evidence/replay.json",
+        "evidence/ranks.log",
+        "evidence/algebra.log",
+        "evidence/covers.log",
+        "evidence/trace.log",
+        "evidence/trace_map.log"
+      ],
+      "prior_work": [
+        "cipollini2026",
+        "stoll2019"
+      ],
+      "notes": "Counts and rank checks reproduced. Full good-prime image and all cross-Kummer relations were not independently proved. Requested commit could not be authenticated remotely."
+    },
+    {
+      "id": "R-018",
+      "verdict": "unclear",
+      "method": "Checked all 39 recorded inequalities with exact Fractions, verified curve metadata and rational tail bounds, and independently reconstructed one L sum.",
+      "evidence": [
+        "REPORT.md, R-018",
+        "evidence/lcheck.py",
+        "evidence/lcheck.log",
+        "evidence/guards.log",
+        "evidence/replay.json"
+      ],
+      "prior_work": [
+        "cipollini2026"
+      ],
+      "notes": "Numerical comparisons and metadata confirmed. Full cumulative exclusion depends on R-017 and the floating-point error argument, not fully independently proved here."
+    },
+    {
+      "id": "R-019",
+      "verdict": "disputed",
+      "method": "Replayed selected QC rows and supplied controls, checked algebraic maps and found a Q_17 counterexample to the claimed local-height cancellation; conservatively reran the affected row.",
+      "evidence": [
+        "REPORT.md, R-019",
+        "evidence/counterexample.py",
+        "evidence/counterexample.log",
+        "evidence/repair_replay.log",
+        "evidence/samples.log",
+        "evidence/pytest.log",
+        "evidence/replay.json"
+      ],
+      "prior_work": [
+        "bianchi2020",
+        "bruinstoll2009",
+        "cipollini2026"
+      ],
+      "notes": "A universal local-height statement is false as written. The corrected target still excluded the tested fiber in a conditional replay. The 2520/22 split is a flag count, not verified as a theorem."
+    }
+  ],
+  "sources": [
+    {
+      "id": "atmaninfinity2026",
+      "authors": "AtmanInfinity/PerfectCuboid contributors",
+      "title": "PerfectCuboid repository snapshot",
+      "year": 2026,
+      "url": "https://github.com/AtmanInfinity/PerfectCuboid",
+      "urldate": "2026-12-20",
+      "version": "7b5cb6de67613f27689ef81bda1d6f3be2c9c258",
+      "used_for": "Attached snapshot, requested claims and implementation; remote commit unavailable."
+    },
+    {
+      "id": "cipollini2026",
+      "authors": "Ricky Cipollini",
+      "title": "Elimination of René Peschmann’s 968 Remaining Hard Fibers for the Perfect Cuboid Problem",
+      "year": 2026,
+      "arxiv": "2609.14526v1",
+      "used_for": "Sections 1–3, genus-five curve, correlated halves, covering and height sieves."
+    },
+    {
+      "id": "bianchi2020",
+      "authors": "Francesca Bianchi",
+      "title": "Quadratic Chabauty for (bi)elliptic curves and Kim’s conjecture",
+      "year": 2020,
+      "arxiv": "1904.04622v2",
+      "used_for": "Section 2, Proposition 2.4 and Table 1, local-height conventions and bounds."
+    },
+    {
+      "id": "bruinstoll2009",
+      "authors": "Nils Bruin and Michael Stoll",
+      "title": "The Mordell-Weil Sieve: Proving Non-Existence of Rational Points on Curves",
+      "year": 2009,
+      "arxiv": "0906.1934",
+      "used_for": "Sections 1–3, sieve construction."
+    },
+    {
+      "id": "stoll2019",
+      "authors": "Michael Stoll",
+      "title": "Diagonal genus 5 curves, elliptic curves over Q(t), and rational diophantine quintuples",
+      "year": 2019,
+      "doi": "10.4064/aa180416-4-10",
+      "used_for": "Publisher abstract only, diagonal genus-five framework."
+    },
+    {
+      "id": "python2026",
+      "authors": "Python Software Foundation",
+      "title": "Python",
+      "year": 2026,
+      "venue": "Installed software",
+      "version": "3.12.16",
+      "used_for": "Local execution or validation; version observed in this review."
+    },
+    {
+      "id": "pari2026",
+      "authors": "The PARI Group",
+      "title": "PARI/GP",
+      "year": 2026,
+      "venue": "Installed software",
+      "version": "2.19.1",
+      "used_for": "Local execution or validation; version observed in this review."
+    },
+    {
+      "id": "passagemath2026",
+      "authors": "passagemath contributors",
+      "title": "passagemath-pari, providing the cypari2 interface",
+      "year": 2026,
+      "venue": "Installed software",
+      "version": "10.8.17",
+      "used_for": "Local execution or validation; version observed in this review."
+    },
+    {
+      "id": "sympy2026",
+      "authors": "SymPy developers",
+      "title": "SymPy",
+      "year": 2026,
+      "venue": "Installed software",
+      "version": "1.14.0",
+      "used_for": "Local execution or validation; version observed in this review."
+    },
+    {
+      "id": "pytest2026",
+      "authors": "pytest developers",
+      "title": "pytest",
+      "year": 2026,
+      "venue": "Installed software",
+      "version": "9.2.0",
+      "used_for": "Local execution or validation; version observed in this review."
+    },
+    {
+      "id": "gcc2026",
+      "authors": "GNU Project",
+      "title": "GCC",
+      "year": 2026,
+      "venue": "Installed software",
+      "version": "14.2.0",
+      "used_for": "Local execution or validation; version observed in this review."
+    },
+    {
+      "id": "jsonschema2026",
+      "authors": "python-jsonschema contributors",
+      "title": "python-jsonschema",
+      "year": 2026,
+      "venue": "Installed software",
+      "version": "4.26.0",
+      "used_for": "Local execution or validation; version observed in this review."
+    }
+  ],
+  "report": "REPORT.md"
+}

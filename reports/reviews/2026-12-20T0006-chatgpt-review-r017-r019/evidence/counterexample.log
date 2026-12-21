@@ -1,0 +1,11 @@
+m,n,q,T 107 84 17 975 U,V,W 4393 17976 18505
+valuations of squared y 2 2 0
+units mod 17 9 4 15
+uv change u valuation 0 kod 8
+v(x(R)), v(x(2R)), v(psi2(R)) 0 0 2
+v(dF/dy at 2R) 0
+lambda/log(17) -1
+vw change u valuation 0 kod 1
+v(x(R)), v(x(2R)), v(psi2(R)) 0 -2 1
+lambda/log(17) 0
+code target Delta [Fraction(0, 1)]

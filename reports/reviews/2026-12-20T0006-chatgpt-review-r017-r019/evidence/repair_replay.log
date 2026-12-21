@@ -1,0 +1,2 @@
+PARI stack size set to 400000000 bytes, maximum size set to 3000000512
+{'m': 107, 'n': 84, 'pair': 'uv_vw', 'p': 11, 'prec': 14, 'terms': 18, 'sat_B': 500, 'effort': 0, 'targets': 624, 'raw_roots': 618, 'init_surv': 1264, 'final_M1': 242, 'final_M2': 242, 'final_surv': 0, 'sieve_primes': '947 349', 'seconds': 1.81, 'excluded': True, 'note': ''}

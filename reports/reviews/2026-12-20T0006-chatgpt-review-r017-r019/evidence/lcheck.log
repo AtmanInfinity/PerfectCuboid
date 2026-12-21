@@ -1,0 +1,42 @@
+PARI stack size set to 100000000 bytes, maximum size set to 1000001536
+row 135 56 e_tr N 640132093408 tors 4 w 1 tail_verified True inequality False
+row 112 65 e_tr N 969887300128 tors 4 w 1 tail_verified True inequality False
+row 102 43 e_tr N 1474264884064 tors 4 w 1 tail_verified True inequality True
+row 109 38 e_tr N 3437322372640 tors 4 w 1 tail_verified True inequality True
+row 127 56 e_tr N 20654624212960 tors 4 w 1 tail_verified True inequality True
+row 107 28 e_tr N 30470215152416 tors 4 w 1 tail_verified True inequality True
+row 109 30 e_tr N 31823978762912 tors 4 w 1 tail_verified True inequality True
+row 105 8 e_tr N 41631165144608 tors 4 w 1 tail_verified True inequality True
+row 148 39 e_tr N 42307836729760 tors 4 w 1 tail_verified True inequality True
+row 106 3 e_tr N 45210669314720 tors 4 w 1 tail_verified True inequality True
+row 134 49 e_tr N 45279570897824 tors 4 w 1 tail_verified True inequality True
+row 114 11 e_tr N 66938909876384 tors 4 w 1 tail_verified True inequality True
+row 121 64 e_tr N 77155140054496 tors 4 w 1 tail_verified True inequality False
+row 118 67 e_tr N 94863846116704 tors 4 w 1 tail_verified True inequality True
+row 145 68 e_tr N 98398263320032 tors 4 w 1 tail_verified True inequality True
+row 128 17 e_tr N 128106859981856 tors 4 w 1 tail_verified True inequality False
+row 140 37 e_tr N 151003479949088 tors 4 w 1 tail_verified True inequality False
+row 137 30 e_tr N 158442613635488 tors 4 w 1 tail_verified True inequality False
+row 139 28 e_tr N 182089996155680 tors 4 w 1 tail_verified True inequality True
+row 136 135 e_plus N 187737071285310 tors 8 w 1 tail_verified True inequality True
+row 109 84 e_tr N 189096530934496 tors 4 w 1 tail_verified True inequality True
+row 124 79 e_tr N 207798679438816 tors 4 w 1 tail_verified True inequality True
+row 142 25 e_tr N 220438254370208 tors 4 w 1 tail_verified True inequality True
+row 129 80 e_tr N 236774122536928 tors 4 w 1 tail_verified True inequality True
+row 122 83 e_tr N 241226361864544 tors 4 w 1 tail_verified True inequality True
+row 136 79 e_tr N 246617297814496 tors 4 w 1 tail_verified True inequality True
+row 128 71 uv N 324884759018862 tors 4 w 1 tail_verified True inequality False
+row 132 49 uv N 404988532391058 tors 4 w 1 tail_verified True inequality False
+row 147 4 uv N 421597630191738 tors 4 w 1 tail_verified True inequality False
+row 101 92 e_minus N 422939593612335 tors 8 w 1 tail_verified True inequality True
+row 131 96 e_tr N 480694514681056 tors 4 w 1 tail_verified True inequality True
+row 119 104 e_tr N 480735299455456 tors 4 w 1 tail_verified True inequality True
+row 123 116 e_tr N 742299274582240 tors 4 w 1 tail_verified True inequality True
+row 125 102 e_tr N 518906780083552 tors 4 w 1 tail_verified True inequality False
+row 128 115 e_tr N 811745486440672 tors 4 w 1 tail_verified True inequality True
+row 136 37 uv N 1379288357103426 tors 4 w 1 tail_verified True inequality False
+row 144 113 e_tr N 1067484146199520 tors 4 w 1 tail_verified True inequality True
+row 145 48 e_minus N 1824215430505830 tors 8 w 1 tail_verified True inequality True
+row 148 81 uv N 1156185355737342 tors 4 w 1 tail_verified True inequality False
+all rows 39
+sample 102 43 B 2620016 S_fixed 2.970499134154838 recorded 2.9704991341548346 difference 3.3310980056121142e-15 fixed_error 3.4656803325661423e-16 recorded_round_bound 1.696101789573629e-09
