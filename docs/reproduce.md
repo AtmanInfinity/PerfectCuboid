@@ -33,7 +33,7 @@ REUSE licensing, data-package, lint, commit-message and test checks.
 The tests include known answers from published tables (Cremona's curves, a published p-adic
 height, Bianchi's local height sets).
 
-## Fiber counts for 101 ≤ m ≤ 150 (R-013, R-015, R-016, R-017, R-018, R-019)
+## Fiber counts for 101 ≤ m ≤ 150 (R-013, R-015, R-016, R-020)
 
 All counts come from one script, `src/fiber_status.py`. With `PYTHONPATH=src`:
 
@@ -47,33 +47,42 @@ All counts come from one script, `src/fiber_status.py`. With `PYTHONPATH=src`:
     python3 src/fiber_status.py 101 150 r016.csv $C \
         --isogeny-rank data/census/isogeny_rank_m101_150_complete.csv \
         --lcert data/lvalues/lcert_m101_150.csv                               # 2,119 settled, 423 open
-    python3 src/fiber_status.py 101 150 r017.csv $C \
-        --isogeny-rank data/census/isogeny_rank_m101_150_complete.csv \
-        --lcert data/lvalues/lcert_m101_150.csv \
-        --covering data/census/covering_m101_150.csv                          # 2,414 settled, 128 open
-    python3 src/fiber_status.py 101 150 r018.csv $C \
-        --isogeny-rank data/census/isogeny_rank_m101_150_complete.csv \
-        --lcert data/lvalues/lcert_m101_150.csv data/lvalues/covering_lcert_m101_150.csv \
-        --covering data/census/covering_m101_150.csv                          # 2,436 settled, 106 open
-    python3 src/fiber_status.py 101 150 r019.csv $C \
+    python3 src/fiber_status.py 101 150 r020.csv $C \
         --isogeny-rank data/census/isogeny_rank_m101_150_complete.csv \
         --lcert data/lvalues/lcert_m101_150.csv data/lvalues/covering_lcert_m101_150.csv \
                 data/lvalues/covering_lcert_r019_m101_150.csv \
         --covering data/census/covering_m101_150.csv \
-        --covering-qc data/census/covering_qc_m101_150.csv \
-        --t2-qc data/census/t2_qc_m101_150.csv                                # 2,520 settled, 22 open
+                   data/census/covering_etr_m101_150.csv                      # 2,414 settled, 128 open
+
+The 128 open fibers are listed in `data/census/open_fibers_m101_150.csv`.
 
 These commands reproduce the recorded tables (the initial 519-fiber `isogeny_rank_m101_150.csv`
 gave 1,994 settled / 548 open and was used to build the `R-016` triage input below).
 
-## Covering-class exclusions (R-017, R-018, R-019) and quadratic Chabauty
+**Withdrawn counts (R-017, R-018, R-019, status `GAP-FOUND`).** Their published counts used a
+trace curve `E_tr` that is a quadratic twist of the curve in the proof, and quadratic Chabauty
+runs whose root counts are not proved complete (see the 2026-12-20 and 2026-12-21 reviews in
+`reports/reviews/`). They are reproduced only for the record, by adding `--include-legacy-etr`:
+the `R-017` inputs give 2,414 / 128, the `R-018` inputs 2,436 / 106, and the `R-019` inputs
+(with `--covering-qc data/census/covering_qc_m101_150.csv --t2-qc data/census/t2_qc_m101_150.csv`)
+2,520 / 22. None of these counts is used.
+
+## Covering-class exclusions (R-020) and exploratory quadratic Chabauty
+
+`open_423.csv` lists the 423 fibers left open by `R-016` (the `m,n` columns of
+`data/census/covering_m101_150.csv`).
 
     python3 src/covering_census.py open_423.csv data/census/covering_m101_150.csv --processes 4 --timeout 30
+    python3 src/covering_census.py open_423.csv data/census/covering_etr_m101_150.csv --etr-only --processes 2
     python3 src/descent_cert.py --certify-census data/census/pari_free_2selmer_m101_150.csv
     python3 src/lcert_census.py data/lvalues/jobs/covering_lcert_m101_150_jobs.csv covering_lcert.csv --processes 4
     python3 src/lcert_census.py data/lvalues/jobs/covering_lcert_r019_m101_150_jobs.csv covering_lcert_r019.csv --processes 4
     python3 src/covering_qc.py open_101.csv covering_qc.csv --covering data/census/covering_m101_150.csv --processes 4 --effort 2 --ell-max 15000
     python3 src/t2_qc.py open_48.csv t2_qc.csv --processes 4 --effort 2 --ell-max 8000
+
+The quadratic Chabauty scripts (`src/covering_qc.py`, `src/t2_qc.py`, `src/cross_qc.py`) and their
+outputs (`data/census/*qc*.csv`) are exploratory. Their p-adic root counts are not yet proved
+complete, so no count above uses them.
 
 ## Which curves were tested with certified sums (R-016)
 

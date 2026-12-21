@@ -12,17 +12,17 @@ tags:
 - pari-free
 generated:
   by: perfect-cuboid/build_discovery.py
-  at: '2026-12-19'
+  at: '2026-12-21'
 verified:
 - by: process:pytest/tests/test_covering_census.py
-  at: '2026-12-19'
+  at: '2026-12-21'
   x-pc-outcome: pass
 runtime: python3.13+pari2.19.1
 executor:
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/covering_census.py
   command: PYTHONPATH=src python3 src/covering_census.py OPEN.csv data/census/covering_m101_150.csv --processes
     4
-  x-pc-sha256: 3aedd500c5b276bd47a8923bcacd3566c2aa5ccdbb9e6a46dddd29abd982ffab
+  x-pc-sha256: 6609ef78fe7f78d928513c67eafbe6ab621c94e2746abafbc1d1dc576c886d7d
 attester:
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/descent_cert.py
   command: PYTHONPATH=src python3 -m pytest -q tests/test_covering_census.py
@@ -32,7 +32,7 @@ sources:
   title: Covering-class exclusion note
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/math/covering-exclusions.md
   x-pc-path: docs/math/covering-exclusions.md
-  x-pc-sha256: 26bcdd41d5e28837855a44aeff4c95a72e6b56a01dddfbf31d03eec16adaf1f8
+  x-pc-sha256: 85da4f35a0e17ba60ef6dffa674640360a1fcdf0c3e9d9f00ca3d637bf4a7eb2
 - id: covering-csv
   title: R-017 covering-class table
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_m101_150.csv

@@ -14,24 +14,22 @@ release live in [`docs/releases/v0.1.0.md`](docs/releases/v0.1.0.md).
 - **Machine-checked Lean 4 proofs (`R-001`–`R-006`)**: Halcke brick non-perfection,
   classical divisibility conditions (3, 5, 9, 11, 16, 7, 13, 17, 19, 29, 37), and Korec's
   theorem on prime factors `4k + 3` of the space diagonal (Lean 4.37.0 / Mathlib).
-- **Euler brick and fiber censuses (`R-007`–`R-019`)**:
+- **Euler brick and fiber censuses (`R-007`–`R-020`)**:
   - Primitive Euler bricks with odd edge `< 1,000,000` (`R-007`).
   - Reproduction of Peschmann's `m ≤ 100` E3 census (`R-008`, `R-010`) and extension to
     `101 ≤ m ≤ 150` (`R-009`, `R-011`) plus 127 exact E3 certificates for `151 ≤ m ≤ 250` (`R-012`).
   - Five-curve census (`R-013`), E_2b torsion check (`R-014`), complete 640-fiber isogeny
     2-descent (`R-015`), and certified central L-values (`R-016`).
-  - Covering-class 5-curve coupled 2-Selmer sieve and E_+, E_-, E_tr rank-0 exclusions (`R-017`,
-    +295 fibers), certified central L-values on covering curves (`R-018`, +22 fibers), and
-    higher-conductor covering L-values + 2-torsion translated covering bielliptic quadratic Chabauty
-    + unified `X = T^2` quadratic Chabauty and Mordell-Weil sieving (`R-019`, +84 fibers),
-    reaching **2,520 of 2,542 fibers settled (99.13%, 22 open)** in `101 ≤ m ≤ 150`.
+  - Covering-class 5-curve coupled 2-Selmer sieve with rank 0 on E_+, E_- or the corrected trace
+    curve E_tr, plus three certified covering L-values (`R-020`, +295 fibers), reaching
+    **2,414 of 2,542 fibers settled (94.96%, 128 open)** in `101 ≤ m ≤ 150`.
 - **Research and verification tools**:
   - `src/lcert/` certified `L(E, 1)` partial-sum evaluator with proved tail and rounding bounds.
   - `src/descent_cert.py` PARI-free positive-witness 2-Selmer rank-0 certificate generator/verifier.
   - `src/covering_census.py` covering-class 2-Selmer and rank-0 census tool.
-  - `src/covering_qc.py` 2-torsion translated covering bielliptic QC + Mordell-Weil sieve engine
-    and `src/t2_qc.py` unified `X = T^2` QC + `C_{U,V,W}(F_ell)` Mordell-Weil sieve engine.
-  - `src/fiber_status.py` canonical combiner reproducing all `R-013`–`R-019` fiber counts.
+  - Exploratory quadratic Chabauty code (`src/covering_qc.py`, `src/t2_qc.py`, `src/cross_qc.py`);
+    not used in any count until its p-adic root counts are proved complete.
+  - `src/fiber_status.py` canonical combiner reproducing all fiber counts.
 - **Literature reviews, external audits, and cycle reports**:
   - Worldwide 2021–2026 literature census, 28-cycle reconciliation, Cipollini archive licensing
     audit (`unlicensed-cite-only-no-import`), and Cycles 01–13 including kill-tests of `N01`–`N20`.
@@ -50,7 +48,7 @@ release live in [`docs/releases/v0.1.0.md`](docs/releases/v0.1.0.md).
   - REUSE 3.3 SPDX license and copyright compliance (`REUSE.toml` + `LICENSES/`), covering
     Apache-2.0 code/proofs, CC-BY-4.0 text/data, and GPL-2.0-or-later vendored Denis Simon scripts.
   - Frictionless Data Package CSV dialects, primary keys, 21 cross-table foreign keys, and
-    field-level range/enum/required constraints across all 27 CSV tables (`data/datapackage.json`).
+    field-level range/enum/required constraints across all 32 CSV tables (`data/datapackage.json`).
   - Community health files in `.github/` (`SECURITY.md`, `CODE_OF_CONDUCT.md`,
     `PULL_REQUEST_TEMPLATE.md`, and `ISSUE_TEMPLATE/`).
 
@@ -58,4 +56,10 @@ release live in [`docs/releases/v0.1.0.md`](docs/releases/v0.1.0.md).
 
 - Completed the 640-fiber isogeny rank table for `R-015` (superseding the initial 519-fiber run)
   and updated `R-016` wording following independent review.
-- Aligned `docs/releases/v0.1.0.md` with the current ledger through `R-019`.
+- Aligned `docs/releases/v0.1.0.md` with the current ledger through `R-020`.
+
+### Removed
+
+- Withdrew `R-017`, `R-018` and `R-019` (status `GAP-FOUND`): wrong twist of the trace curve, and
+  quadratic Chabauty root counts not proved complete. Valid exclusions moved to `R-020`
+  (`reports/cycles/cycle-14.md`).

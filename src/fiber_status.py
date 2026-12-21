@@ -132,10 +132,9 @@ def collect(m1, m2, e3_census=None, e3_lvalues=None, pair_census=None, e2_census
                 m, n, mode, pair = int(r["m"]), int(r["n"]), r["mode"], r["pair"]
                 if mode == "dual_t2":
                     add(m, n, f"dual_t2_qc_{pair}")
-                elif mode in ("cross", "cross_2b"):
-                    if (m, n) in covering_ok:
-                        prefix = "cross_qc" if mode == "cross" else "cross_2b_qc"
-                        add(m, n, f"{prefix}_{pair}")
+                elif mode in ("cross", "cross_2b") and (m, n) in covering_ok:
+                    prefix = "cross_qc" if mode == "cross" else "cross_2b_qc"
+                    add(m, n, f"{prefix}_{pair}")
     return {mn: sorted(t) for mn, t in tests.items()}
 
 

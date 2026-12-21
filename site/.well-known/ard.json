@@ -15,11 +15,11 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "4fdabec3118c88ca32debea929d1436262dc0dfaded59da3b6045f669cee7f5e",
+        "sha256": "776369f7b61ec579bdb032d191f9f0e74dceb84b0d6637623c00793550c74ed4",
         "repositoryPath": "site/integration-surface.json",
         "license": "CC-BY-4.0",
         "spec": "PerfectCuboid-Integration-Surface-1.0.0",
-        "updated": "2026-12-19"
+        "updated": "2026-12-21"
       }
     },
     {
@@ -37,11 +37,11 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "39bd2f81f82d2f50ccc6aea3f42817c9e617eac82bbe6958303fa4dcb15f8859",
+        "sha256": "15d3a469a93fb184628a53696447919628c4d0110ae997a24c26a4f4d9b595a8",
         "repositoryPath": "site/okf/bundle.json",
         "license": "CC-BY-4.0",
         "spec": "OKF-0.3",
-        "updated": "2026-12-19"
+        "updated": "2026-12-21"
       }
     },
     {
@@ -59,11 +59,11 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "736f458bc20f6b963f6e5d0944beffcc0f647aaa052fab85ce1fcb8f48e6e1c4",
+        "sha256": "e70c90b9e8deecbc7dd210b24b9658b351df408c3f77314f039ed9643aa2f3c5",
         "repositoryPath": "site/okf/index.md",
         "license": "CC-BY-4.0",
         "spec": "OKF-0.3",
-        "updated": "2026-12-19"
+        "updated": "2026-12-21"
       }
     },
     {
@@ -81,11 +81,11 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "7467ab43bca454ca7a255aea29d23acea74ab8b220caf5ef003dd761f768225c",
+        "sha256": "53721955d9b1acc0f099d7d13da7badc75ef4007b4c6e466f20775c8cf5f8f27",
         "repositoryPath": "site/provenance/prov.jsonld",
         "license": "CC-BY-4.0",
         "spec": "W3C-PROV-DM",
-        "updated": "2026-12-19"
+        "updated": "2026-12-21"
       }
     },
     {
@@ -103,11 +103,11 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "618f6b8e9143173a383ebffc3b98be2ea121a8f5ed3898d7d5e1d8f8b2c75770",
+        "sha256": "d1260d809b94b77bd024a8b3fd3928e35b1de4fc6623c242dfa7b57b392985e7",
         "repositoryPath": "site/ro-crate-metadata.json",
         "license": "CC-BY-4.0",
         "spec": "RO-Crate-1.1",
-        "updated": "2026-12-19"
+        "updated": "2026-12-21"
       }
     },
     {
@@ -125,11 +125,11 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "2ecccd53782fe64ebd1dbf20dab5806a59468c8940f1cbd0319fd4931e7fa3dc",
+        "sha256": "d00d943ee0b3625a93c9e1a33be0a7c4b84e1af88602d4cea520fa23f2a0f177",
         "repositoryPath": "codemeta.json",
         "license": "Apache-2.0",
         "spec": "CodeMeta-2.0",
-        "updated": "2026-12-19"
+        "updated": "2026-12-21"
       }
     },
     {
@@ -147,11 +147,11 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "1b0e296fa006625a745c9d90b2eb4b80ca57469011ec579a3c44778f2da97664",
+        "sha256": "cd8f733418d79d17ea062d3f9df5ee93b63b2eb84a3ee42eba0fbfb95a7068c9",
         "repositoryPath": "site/sbom.cdx.json",
         "license": "CC-BY-4.0",
         "spec": "CycloneDX-1.5",
-        "updated": "2026-12-19"
+        "updated": "2026-12-21"
       }
     },
     {
@@ -160,7 +160,7 @@
       "displayName": "PerfectCuboid Results Ledger",
       "type": "application/json",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/results/ledger.json",
-      "description": "Authoritative ledger of 19 verified Lean 4 and computational results (R-001–R-019) with status tags and SHA-256 evidence checksums.",
+      "description": "Authoritative ledger of 20 verified Lean 4 and computational results (R-001–R-020) with status tags and SHA-256 evidence checksums.",
       "representativeQueries": [
         "get all verified perfect cuboid fiber exclusion results and status tags",
         "verify SHA-256 evidence checksums for PerfectCuboid ledger claims"
@@ -169,11 +169,11 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "67e4b900ae855d8dde78846fdc82774086c836cf013604bec1bfefea77511eee",
+        "sha256": "74dea74fc4e577f60a43d2c81137b8f6272e0f2186876a994d62d7862df1ba70",
         "repositoryPath": "results/ledger.json",
         "license": "CC-BY-4.0",
         "spec": "JSON-Schema-2020-12",
-        "updated": "2026-12-19"
+        "updated": "2026-12-21"
       }
     },
     {
@@ -182,7 +182,7 @@
       "displayName": "PerfectCuboid Frictionless Data Package",
       "type": "application/json",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json",
-      "description": "Frictionless Data Package descriptor for 27 per-fiber census, Euler brick, covering-class, and certified L-value CSV tables.",
+      "description": "Frictionless Data Package descriptor for 32 per-fiber census, Euler brick, covering-class, and certified L-value CSV tables.",
       "representativeQueries": [
         "inspect PerfectCuboid Frictionless data package CSV schemas",
         "find per-fiber census and certified L-value datasets for 101 <= m <= 150"
@@ -191,11 +191,11 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "ad66083c2810f3d8592f922c03a7f297fdc6d0b68c4ae982bd025c86a604c29e",
+        "sha256": "b0dd554de54bb1fffe8876c9487be7bb55d541fcabdbffc3aaaaf5d71b81c356",
         "repositoryPath": "data/datapackage.json",
         "license": "CC-BY-4.0",
         "spec": "Frictionless-Data-Package",
-        "updated": "2026-12-19"
+        "updated": "2026-12-21"
       }
     },
     {
@@ -217,7 +217,7 @@
         "repositoryPath": "schemas/review-request.schema.json",
         "license": "Apache-2.0",
         "spec": "JSON-Schema-2020-12",
-        "updated": "2026-12-19"
+        "updated": "2026-12-21"
       }
     },
     {
@@ -239,7 +239,7 @@
         "repositoryPath": "schemas/review-response.schema.json",
         "license": "Apache-2.0",
         "spec": "JSON-Schema-2020-12",
-        "updated": "2026-12-19"
+        "updated": "2026-12-21"
       }
     },
     {
@@ -261,7 +261,7 @@
         "repositoryPath": "docs/conventions/agent-citizenship.md",
         "license": "CC-BY-4.0",
         "spec": "PerfectCuboid-Governance",
-        "updated": "2026-12-19"
+        "updated": "2026-12-21"
       }
     }
   ]

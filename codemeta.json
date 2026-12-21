@@ -20,7 +20,7 @@
   "buildInstructions": "https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/reproduce.md",
   "releaseNotes": "https://github.com/AtmanInfinity/PerfectCuboid/blob/main/CHANGELOG.md",
   "developmentStatus": "active",
-  "dateModified": "2026-12-19",
+  "dateModified": "2026-12-21",
   "programmingLanguage": [
     "Python",
     "Lean 4",

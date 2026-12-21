@@ -3,7 +3,7 @@
   "project": "PerfectCuboid",
   "repository": "https://github.com/AtmanInfinity/PerfectCuboid",
   "site_url": "https://atmaninfinity.github.io/PerfectCuboid/",
-  "updated": "2026-12-19",
+  "updated": "2026-12-21",
   "licenses": {
     "code_and_proofs": "Apache-2.0",
     "text_and_data": "CC-BY-4.0"
@@ -17,32 +17,32 @@
     "okf_bundle_index": {
       "path": "site/okf/index.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/site/okf/index.md",
-      "sha256": "736f458bc20f6b963f6e5d0944beffcc0f647aaa052fab85ce1fcb8f48e6e1c4"
+      "sha256": "e70c90b9e8deecbc7dd210b24b9658b351df408c3f77314f039ed9643aa2f3c5"
     },
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "39bd2f81f82d2f50ccc6aea3f42817c9e617eac82bbe6958303fa4dcb15f8859"
+      "sha256": "15d3a469a93fb184628a53696447919628c4d0110ae997a24c26a4f4d9b595a8"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/provenance/prov.jsonld",
-      "sha256": "7467ab43bca454ca7a255aea29d23acea74ab8b220caf5ef003dd761f768225c"
+      "sha256": "53721955d9b1acc0f099d7d13da7badc75ef4007b4c6e466f20775c8cf5f8f27"
     },
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "618f6b8e9143173a383ebffc3b98be2ea121a8f5ed3898d7d5e1d8f8b2c75770"
+      "sha256": "d1260d809b94b77bd024a8b3fd3928e35b1de4fc6623c242dfa7b57b392985e7"
     },
     "codemeta": {
       "path": "codemeta.json",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/codemeta.json",
-      "sha256": "2ecccd53782fe64ebd1dbf20dab5806a59468c8940f1cbd0319fd4931e7fa3dc"
+      "sha256": "d00d943ee0b3625a93c9e1a33be0a7c4b84e1af88602d4cea520fa23f2a0f177"
     },
     "sbom": {
       "path": "site/sbom.cdx.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/sbom.cdx.json",
-      "sha256": "1b0e296fa006625a745c9d90b2eb4b80ca57469011ec579a3c44778f2da97664"
+      "sha256": "cd8f733418d79d17ea062d3f9df5ee93b63b2eb84a3ee42eba0fbfb95a7068c9"
     },
     "transport_note": "Static GitHub Pages serves .well-known/ard.json as application/json; IETF draft-bu-dawn-ard-discovery-00 proposes application/ard+json."
   },
@@ -101,14 +101,14 @@
       "id": "program",
       "path": "docs/program.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/program.md",
-      "sha256": "e0d3febf4ed58f1233e104129442ec39f87d977f3ae9300185184ba90ccb9195",
+      "sha256": "501730fbc3063220567b2879c32e4eec615e55f9bc0dea3f3d38a770d93e5d4f",
       "purpose": "Project aim, scientific status tags, work cycles, and open research directions."
     },
     {
       "id": "reproduce",
       "path": "docs/reproduce.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/reproduce.md",
-      "sha256": "756c71445533acda615d5b550c8311c1c6c4c8d2162fbdba2ce931ed2a5dd48f",
+      "sha256": "d429531ef772d6dbdc51f5b9def7f820a2f07877c12761087bf35ab415a42c28",
       "purpose": "Exact software versions and commands to reproduce every recorded result."
     }
   ],
@@ -170,7 +170,7 @@
     {
       "id": "fiber-status",
       "path": "src/fiber_status.py",
-      "sha256": "7750d70b2ad0bf54a5617c2367b77f5067e169f6983a4ea23f7da415ca1593ee",
+      "sha256": "44236ac7bff738b4ffaba72dd3f65a5e715b2753c87ab3e9c3f19d926eebb8ae",
       "category": "research",
       "invocation": "PYTHONPATH=src python3 src/fiber_status.py M1 M2 OUT.csv --e3-census ... --covering ... --lcert ...",
       "purpose": "Canonical combiner that computes per-fiber settled/open counts across all census and L-value tables."
@@ -178,7 +178,7 @@
     {
       "id": "covering-census",
       "path": "src/covering_census.py",
-      "sha256": "3aedd500c5b276bd47a8923bcacd3566c2aa5ccdbb9e6a46dddd29abd982ffab",
+      "sha256": "6609ef78fe7f78d928513c67eafbe6ab621c94e2746abafbc1d1dc576c886d7d",
       "category": "research",
       "invocation": "PYTHONPATH=src python3 src/covering_census.py OPEN.csv OUT.csv --processes 4 --timeout 30",
       "purpose": "PARI-free 5-curve coupled 2-Selmer sieve plus E_+, E_-, E_tr rank-0 covering-class exclusions."
@@ -194,7 +194,7 @@
     {
       "id": "lcert-census",
       "path": "src/lcert_census.py",
-      "sha256": "713c59251e4bfa9be34bdde5d62e4612d6cba5c8462b29eb9ae2d88c04c5bd60",
+      "sha256": "c333c9d1912e739f1125743bf9559919d9e43a48ad06b2a32f18892190bb2bdb",
       "category": "research",
       "invocation": "PYTHONPATH=src python3 src/lcert_census.py JOBS.csv OUT.csv --processes 4",
       "purpose": "Certified central L(E, 1) partial-sum runner with explicit proved tail and rounding bounds."
@@ -300,8 +300,8 @@
   ],
   "datasets": {
     "datapackage_path": "data/datapackage.json",
-    "datapackage_sha256": "ad66083c2810f3d8592f922c03a7f297fdc6d0b68c4ae982bd025c86a604c29e",
-    "count": 27,
+    "datapackage_sha256": "b0dd554de54bb1fffe8876c9487be7bb55d541fcabdbffc3aaaaf5d71b81c356",
+    "count": 32,
     "resources": [
       {
         "name": "excluded_fibers_m101_150",
@@ -448,7 +448,7 @@
         "path": "data/census/covering_m101_150.csv",
         "format": "csv",
         "sha256": "f79f7af0244c894536cecedafebe7d9a80e19ba9165f5811482e1e1c63c92887",
-        "description": "Covering-class exclusions on all 423 fibers with 101 <= m <= 150 left open after R-013, R-015, and R-016: PARI-free 5-curve 2-Selmer + good-prime sieve counts and rank-0 / torsion results on E_+, E_-, and E_tr (295 fibers excluded; 187 PARI-free)."
+        "description": "Covering-class sieve on all 423 fibers with 101 <= m <= 150 left open after R-013, R-015, and R-016: PARI-free 5-curve 2-Selmer + good-prime sieve counts and rank-0 / torsion results on E_+ and E_-. The e_tr columns use an untwisted model that is a quadratic twist of the trace curve in the proof and are not used (R-017, GAP-FOUND); the corrected trace curves are in covering_etr_m101_150.csv."
       },
       {
         "name": "lcert_jobs_covering_r018",
@@ -462,7 +462,7 @@
         "path": "data/lvalues/covering_lcert_m101_150.csv",
         "format": "csv",
         "sha256": "096410127d66952ba9b8ca9c0dff0dc56bf6004eeb1ccb42f2e904a07916f03e",
-        "description": "Certified sums for L(E,1) (src/lcert, src/lcert_census.py) on 31 live even-parity covering and pair curves (26 E_tr, 1 E_+, 1 E_-, 3 E_UV; N <= 4.807e14) of fibers with 101 <= m <= 150 open after R-017 (all having other_classes = 0 in covering_m101_150.csv). 22 curves certify L(E,1) != 0 (20 E_tr, 1 E_+, 1 E_-), excluding 22 further fibers (R-018)."
+        "description": "Certified sums for L(E,1) (src/lcert, src/lcert_census.py) on 31 live even-parity covering and pair curves (26 E_tr, 1 E_+, 1 E_-, 3 E_UV; N <= 4.807e14) of fibers with 101 <= m <= 150 open after R-017 (all having other_classes = 0 in covering_m101_150.csv). 22 curves certify L(E,1) != 0 (20 E_tr, 1 E_+, 1 E_-), excluding 22 further fibers (R-018). Rows on curve e_tr used the untwisted model and are not used (GAP-FOUND); the e_plus and e_minus rows stand (R-020)."
       },
       {
         "name": "lcert_jobs_covering_r019",
@@ -476,35 +476,71 @@
         "path": "data/lvalues/covering_lcert_r019_m101_150.csv",
         "format": "csv",
         "sha256": "cebf2be467d96c42e57020368baf629331db0c55d441f893e0288a8107bfa8e9",
-        "description": "Certified sums for L(E,1) (src/lcert, src/lcert_census.py) on 8 higher-conductor even-parity curves (4.807e14 < N <= 1.83e15) of fibers open after R-018. 5 curves certify L(E,1) != 0 (4 E_tr, 1 E_-), excluding 5 further fibers (part of R-019)."
+        "description": "Certified sums for L(E,1) (src/lcert, src/lcert_census.py) on 8 higher-conductor even-parity curves (4.807e14 < N <= 1.83e15) of fibers open after R-018. 5 curves certify L(E,1) != 0 (4 E_tr, 1 E_-), excluding 5 further fibers (part of R-019). Rows on curve e_tr used the untwisted model and are not used (GAP-FOUND); the e_plus and e_minus rows stand (R-020)."
       },
       {
         "name": "covering_qc_m101_150",
         "path": "data/census/covering_qc_m101_150.csv",
         "format": "csv",
         "sha256": "ec03fcfea2d8d511196c1d5e124ba5af9f89b1bc7d9c748cece5b8c7f594556e",
-        "description": "2-torsion translated covering bielliptic quadratic Chabauty + full-group Bruin-Stoll Mordell-Weil sieve (src/covering_qc.py) across all 101 fibers open after the R-019 lcert batch (all with other_classes = 0 in covering_m101_150.csv). Excludes 53 fibers (29 X_pm, 14 X_muv, 10 X_puv; part of R-019)."
+        "description": "Exploratory; not used in any count (R-019, GAP-FOUND: p-adic root counts not proved complete). 2-torsion translated covering bielliptic quadratic Chabauty + full-group Bruin-Stoll Mordell-Weil sieve (src/covering_qc.py) across all 101 fibers open after the R-019 lcert batch (all with other_classes = 0 in covering_m101_150.csv). Excludes 53 fibers (29 X_pm, 14 X_muv, 10 X_puv; part of R-019)."
       },
       {
         "name": "t2_qc_m101_150",
         "path": "data/census/t2_qc_m101_150.csv",
         "format": "csv",
         "sha256": "59ab64d99ba6133db7c6f95241268deacfe5853f40c571ba1256e182f5788507",
-        "description": "Unified X = T^2 quadratic Chabauty + C_{U,V,W}(F_ell) Mordell-Weil sieve (src/t2_qc.py) across the 48 fibers still undecided after covering_qc_m101_150.csv. Excludes 26 fibers unconditionally on C_{U,V,W} (12 uw_vw, 5 vw_e2a, 4 uv_vw, 2 uv_uw, 2 uw_e2a, 1 uv_e2a; part of R-019)."
+        "description": "Exploratory; not used in any count (R-019, GAP-FOUND: p-adic root counts not proved complete). Unified X = T^2 quadratic Chabauty + C_{U,V,W}(F_ell) Mordell-Weil sieve (src/t2_qc.py) across the 48 fibers still undecided after covering_qc_m101_150.csv. Excludes 26 fibers unconditionally on C_{U,V,W} (12 uw_vw, 5 vw_e2a, 4 uv_vw, 2 uv_uw, 2 uw_e2a, 1 uv_e2a; part of R-019)."
+      },
+      {
+        "name": "covering_etr_m101_150",
+        "path": "data/census/covering_etr_m101_150.csv",
+        "format": "csv",
+        "sha256": "32833cc93473a7ab9c31c330885bc054739bfd6896534a0f9f9c5ce512f356a9",
+        "description": "Corrected trace curves on all 423 fibers with 101 <= m <= 150 left open after R-016 (src/covering_census.py --etr-only): rank and torsion of E_tr with the sqfree(2UV) twist of docs/math/covering-exclusions.md section 4.2, and of its (-1)-twist. E_tr has rank 0 with torsion 4 on 153 fibers; E_tr^(-1) on none (part of R-020)."
+      },
+      {
+        "name": "open_fibers_m101_150",
+        "path": "data/census/open_fibers_m101_150.csv",
+        "format": "csv",
+        "sha256": "657ffb5419f1db84575181989b1a82ad2ecfcfe19e4bae5ffdc87dc716693ce3",
+        "description": "The 128 fibers with 101 <= m <= 150 that no test in R-020 settles (output of src/fiber_status.py with the R-020 inputs in docs/reproduce.md)."
+      },
+      {
+        "name": "covering_qc_r020_m101_150",
+        "path": "data/census/covering_qc_r020_m101_150.csv",
+        "format": "csv",
+        "sha256": "6c9ff742bab5c79c5634da0be782ed57a412d4986527a4c0728ebc8a2b25bc90",
+        "description": "Exploratory covering bielliptic quadratic Chabauty (src/covering_qc.py) runs from 2026-12-21. Not used in any count: p-adic root counts are not proved complete (reports/cycles/cycle-14.md)."
+      },
+      {
+        "name": "cross_qc_r020_m101_150",
+        "path": "data/census/cross_qc_r020_m101_150.csv",
+        "format": "csv",
+        "sha256": "e046ca4d5d925d164a6b8e3eb81542f1eefa6bf87271df68acb617a28a5fab11",
+        "description": "Exploratory cross-curve quadratic Chabauty (src/cross_qc.py) runs from 2026-12-21. Not used in any count: p-adic root counts are not proved complete (reports/cycles/cycle-14.md)."
+      },
+      {
+        "name": "t2_qc_r020_m101_150",
+        "path": "data/census/t2_qc_r020_m101_150.csv",
+        "format": "csv",
+        "sha256": "a30f33741e7bbe4fb4cd615190f6113c1acdf992f8cd2146cc1a02030f32d164",
+        "description": "Exploratory X = T^2 quadratic Chabauty (src/t2_qc.py) runs from 2026-12-21. Not used in any count: p-adic root counts are not proved complete (reports/cycles/cycle-14.md)."
       }
     ]
   },
   "ledger_summary": {
     "path": "results/ledger.json",
-    "sha256": "67e4b900ae855d8dde78846fdc82774086c836cf013604bec1bfefea77511eee",
-    "total_results": 19,
-    "latest_id": "R-019",
+    "sha256": "74dea74fc4e577f60a43d2c81137b8f6272e0f2186876a994d62d7862df1ba70",
+    "total_results": 20,
+    "latest_id": "R-020",
     "by_status": {
-      "COMPUTATIONAL": 13,
+      "COMPUTATIONAL": 11,
+      "GAP-FOUND": 3,
       "PROVED-LEAN": 6
     },
     "by_novelty": {
-      "extension": 9,
+      "extension": 10,
       "known": 7,
       "reproduction": 3
     }

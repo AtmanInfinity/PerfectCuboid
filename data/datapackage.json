@@ -2055,7 +2055,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Covering-class exclusions on all 423 fibers with 101 <= m <= 150 left open after R-013, R-015, and R-016: PARI-free 5-curve 2-Selmer + good-prime sieve counts and rank-0 / torsion results on E_+, E_-, and E_tr (295 fibers excluded; 187 PARI-free).",
+      "description": "Covering-class sieve on all 423 fibers with 101 <= m <= 150 left open after R-013, R-015, and R-016: PARI-free 5-curve 2-Selmer + good-prime sieve counts and rank-0 / torsion results on E_+ and E_-. The e_tr columns use an untwisted model that is a quadratic twist of the trace curve in the proof and are not used (R-017, GAP-FOUND); the corrected trace curves are in covering_etr_m101_150.csv.",
       "schema": {
         "fields": [
           {
@@ -2376,7 +2376,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Certified sums for L(E,1) (src/lcert, src/lcert_census.py) on 31 live even-parity covering and pair curves (26 E_tr, 1 E_+, 1 E_-, 3 E_UV; N <= 4.807e14) of fibers with 101 <= m <= 150 open after R-017 (all having other_classes = 0 in covering_m101_150.csv). 22 curves certify L(E,1) != 0 (20 E_tr, 1 E_+, 1 E_-), excluding 22 further fibers (R-018).",
+      "description": "Certified sums for L(E,1) (src/lcert, src/lcert_census.py) on 31 live even-parity covering and pair curves (26 E_tr, 1 E_+, 1 E_-, 3 E_UV; N <= 4.807e14) of fibers with 101 <= m <= 150 open after R-017 (all having other_classes = 0 in covering_m101_150.csv). 22 curves certify L(E,1) != 0 (20 E_tr, 1 E_+, 1 E_-), excluding 22 further fibers (R-018). Rows on curve e_tr used the untwisted model and are not used (GAP-FOUND); the e_plus and e_minus rows stand (R-020).",
       "schema": {
         "fields": [
           {
@@ -2574,7 +2574,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Certified sums for L(E,1) (src/lcert, src/lcert_census.py) on 8 higher-conductor even-parity curves (4.807e14 < N <= 1.83e15) of fibers open after R-018. 5 curves certify L(E,1) != 0 (4 E_tr, 1 E_-), excluding 5 further fibers (part of R-019).",
+      "description": "Certified sums for L(E,1) (src/lcert, src/lcert_census.py) on 8 higher-conductor even-parity curves (4.807e14 < N <= 1.83e15) of fibers open after R-018. 5 curves certify L(E,1) != 0 (4 E_tr, 1 E_-), excluding 5 further fibers (part of R-019). Rows on curve e_tr used the untwisted model and are not used (GAP-FOUND); the e_plus and e_minus rows stand (R-020).",
       "schema": {
         "fields": [
           {
@@ -2697,7 +2697,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "2-torsion translated covering bielliptic quadratic Chabauty + full-group Bruin-Stoll Mordell-Weil sieve (src/covering_qc.py) across all 101 fibers open after the R-019 lcert batch (all with other_classes = 0 in covering_m101_150.csv). Excludes 53 fibers (29 X_pm, 14 X_muv, 10 X_puv; part of R-019).",
+      "description": "Exploratory; not used in any count (R-019, GAP-FOUND: p-adic root counts not proved complete). 2-torsion translated covering bielliptic quadratic Chabauty + full-group Bruin-Stoll Mordell-Weil sieve (src/covering_qc.py) across all 101 fibers open after the R-019 lcert batch (all with other_classes = 0 in covering_m101_150.csv). Excludes 53 fibers (29 X_pm, 14 X_muv, 10 X_puv; part of R-019).",
       "schema": {
         "fields": [
           {
@@ -2872,7 +2872,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Unified X = T^2 quadratic Chabauty + C_{U,V,W}(F_ell) Mordell-Weil sieve (src/t2_qc.py) across the 48 fibers still undecided after covering_qc_m101_150.csv. Excludes 26 fibers unconditionally on C_{U,V,W} (12 uw_vw, 5 vw_e2a, 4 uv_vw, 2 uv_uw, 2 uw_e2a, 1 uv_e2a; part of R-019).",
+      "description": "Exploratory; not used in any count (R-019, GAP-FOUND: p-adic root counts not proved complete). Unified X = T^2 quadratic Chabauty + C_{U,V,W}(F_ell) Mordell-Weil sieve (src/t2_qc.py) across the 48 fibers still undecided after covering_qc_m101_150.csv. Excludes 26 fibers unconditionally on C_{U,V,W} (12 uw_vw, 5 vw_e2a, 4 uv_vw, 2 uv_uw, 2 uw_e2a, 1 uv_e2a; part of R-019).",
       "schema": {
         "fields": [
           {
@@ -3024,6 +3024,496 @@
               ]
             }
           }
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "covering_etr_m101_150",
+      "type": "table",
+      "path": "census/covering_etr_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Corrected trace curves on all 423 fibers with 101 <= m <= 150 left open after R-016 (src/covering_census.py --etr-only): rank and torsion of E_tr with the sqfree(2UV) twist of docs/math/covering-exclusions.md section 4.2, and of its (-1)-twist. E_tr has rank 0 with torsion 4 on 153 fibers; E_tr^(-1) on none (part of R-020).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "other_classes",
+            "type": "integer",
+            "description": "surviving covering classes outside {id, inf}; must be 0 to exclude (copied from covering_m101_150.csv)"
+          },
+          {
+            "name": "e_tr_torsion",
+            "type": "integer",
+            "description": "rational torsion order of E_tr : Y^2 = X(X + d(U-V)^2)(X - d(U+V)^2), d = sqfree(2UV)"
+          },
+          {
+            "name": "e_tr_pf_rank0",
+            "type": "boolean",
+            "description": "True if PARI-free isogeny-graph 2-Selmer certifies rk E_tr(Q) = 0"
+          },
+          {
+            "name": "e_tr_iso_size",
+            "type": "integer",
+            "description": "size of the Q-isogeny class of E_tr"
+          },
+          {
+            "name": "e_tr_iso_upper",
+            "type": "string",
+            "description": "least 2-descent rank upper bound over the isogeny class of E_tr"
+          },
+          {
+            "name": "e_tr_rank0",
+            "type": "boolean",
+            "description": "True if rk E_tr(Q) = 0 is proved by 2-descent over the isogeny class"
+          },
+          {
+            "name": "e_tr_m1_torsion",
+            "type": "integer",
+            "description": "rational torsion order of the (-1)-twist E_tr^(-1) : Y^2 = X(X - d(U-V)^2)(X + d(U+V)^2)"
+          },
+          {
+            "name": "e_tr_m1_pf_rank0",
+            "type": "boolean",
+            "description": "True if PARI-free isogeny-graph 2-Selmer certifies rk E_tr^(-1)(Q) = 0"
+          },
+          {
+            "name": "e_tr_m1_iso_size",
+            "type": "integer",
+            "description": "size of the Q-isogeny class of E_tr^(-1)"
+          },
+          {
+            "name": "e_tr_m1_iso_upper",
+            "type": "string",
+            "description": "least 2-descent rank upper bound over the isogeny class of E_tr^(-1)"
+          },
+          {
+            "name": "e_tr_m1_rank0",
+            "type": "boolean",
+            "description": "True if rk E_tr^(-1)(Q) = 0 is proved by 2-descent over the isogeny class"
+          },
+          {
+            "name": "excluded_by",
+            "type": "string",
+            "description": "space-separated curves (e_tr, e_tr_m1) that exclude the fiber"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean",
+            "description": "True if other_classes = 0 and E_tr or E_tr^(-1) has rank 0 with torsion 4"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "open_fibers_m101_150",
+      "type": "table",
+      "path": "census/open_fibers_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "The 128 fibers with 101 <= m <= 150 that no test in R-020 settles (output of src/fiber_status.py with the R-020 inputs in docs/reproduce.md).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "covering_qc_r020_m101_150",
+      "type": "table",
+      "path": "census/covering_qc_r020_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Exploratory covering bielliptic quadratic Chabauty (src/covering_qc.py) runs from 2026-12-21. Not used in any count: p-adic root counts are not proved complete (reports/cycles/cycle-14.md).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "family",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "targets_A",
+            "type": "integer"
+          },
+          {
+            "name": "targets_B",
+            "type": "integer"
+          },
+          {
+            "name": "raw_roots",
+            "type": "integer"
+          },
+          {
+            "name": "init_surv",
+            "type": "integer"
+          },
+          {
+            "name": "final_M1",
+            "type": "integer"
+          },
+          {
+            "name": "final_M2",
+            "type": "integer"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "cross_qc_r020_m101_150",
+      "type": "table",
+      "path": "census/cross_qc_r020_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Exploratory cross-curve quadratic Chabauty (src/cross_qc.py) runs from 2026-12-21. Not used in any count: p-adic root counts are not proved complete (reports/cycles/cycle-14.md).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "mode",
+            "type": "string"
+          },
+          {
+            "name": "pair",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "targets",
+            "type": "integer"
+          },
+          {
+            "name": "raw_roots",
+            "type": "integer"
+          },
+          {
+            "name": "init_surv",
+            "type": "integer"
+          },
+          {
+            "name": "final_M1",
+            "type": "integer"
+          },
+          {
+            "name": "final_M2",
+            "type": "integer"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "t2_qc_r020_m101_150",
+      "type": "table",
+      "path": "census/t2_qc_r020_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Exploratory X = T^2 quadratic Chabauty (src/t2_qc.py) runs from 2026-12-21. Not used in any count: p-adic root counts are not proved complete (reports/cycles/cycle-14.md).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "pair",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "targets",
+            "type": "integer"
+          },
+          {
+            "name": "raw_roots",
+            "type": "integer"
+          },
+          {
+            "name": "init_surv",
+            "type": "integer"
+          },
+          {
+            "name": "final_M1",
+            "type": "integer"
+          },
+          {
+            "name": "final_M2",
+            "type": "integer"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
         ]
       },
       "dialect": {

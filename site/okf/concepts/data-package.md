@@ -1,7 +1,7 @@
 ---
 type: DatasetCatalog
 title: Perfect Cuboid Frictionless Data Package
-description: Frictionless Data Package indexing 27 tabular census, Euler-brick, and certified L-value
+description: Frictionless Data Package indexing 32 tabular census, Euler-brick, and certified L-value
   CSV files with column schemas.
 resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json
 status: stable
@@ -12,24 +12,24 @@ tags:
 - csv
 generated:
   by: perfect-cuboid/build_discovery.py
-  at: '2026-12-19'
+  at: '2026-12-21'
 verified:
 - by: process:frictionless-validate
-  at: '2026-12-19'
-  x-pc-outcome: validated 27 resources
+  at: '2026-12-21'
+  x-pc-outcome: validated 32 resources
 sources:
 - id: datapackage
   title: Frictionless Data Package
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json
   x-pc-path: data/datapackage.json
-  x-pc-sha256: ad66083c2810f3d8592f922c03a7f297fdc6d0b68c4ae982bd025c86a604c29e
+  x-pc-sha256: b0dd554de54bb1fffe8876c9487be7bb55d541fcabdbffc3aaaaf5d71b81c356
 x-pc-scientific-status: COMPUTATIONAL
-x-pc-resource-count: 27
+x-pc-resource-count: 32
 ---
 
 # Perfect Cuboid Frictionless Data Package
 
-Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/datapackage.json) (SHA-256 `ad66083c2810f3d8...`, license `CC-BY-4.0`).
+Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/datapackage.json) (SHA-256 `b0dd554de54bb1ff...`, license `CC-BY-4.0`).
 
 | Resource | Path | Format |
 | --- | --- | --- |
@@ -60,5 +60,10 @@ Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity
 | `covering_lcert_r019_m101_150` | `data/lvalues/covering_lcert_r019_m101_150.csv` | `csv` |
 | `covering_qc_m101_150` | `data/census/covering_qc_m101_150.csv` | `csv` |
 | `t2_qc_m101_150` | `data/census/t2_qc_m101_150.csv` | `csv` |
+| `covering_etr_m101_150` | `data/census/covering_etr_m101_150.csv` | `csv` |
+| `open_fibers_m101_150` | `data/census/open_fibers_m101_150.csv` | `csv` |
+| `covering_qc_r020_m101_150` | `data/census/covering_qc_r020_m101_150.csv` | `csv` |
+| `cross_qc_r020_m101_150` | `data/census/cross_qc_r020_m101_150.csv` | `csv` |
+| `t2_qc_r020_m101_150` | `data/census/t2_qc_r020_m101_150.csv` | `csv` |
 
 See also [Results Ledger](results-ledger.md) and [Bundle Index](../index.md).

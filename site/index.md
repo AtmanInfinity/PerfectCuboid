@@ -24,12 +24,12 @@ Every possible perfect cuboid falls into one of infinitely many numbered bins (f
 a bin is empty rules out every perfect cuboid in it, but cannot settle the whole problem.
 
 <figure>
-  <img src="{{ '/assets/img/fibers-101-150.svg' | relative_url }}" alt="Bar chart of the 2,542 bins with 101 ≤ m ≤ 150: 2,520 shown empty by eight kinds of test, 22 open.">
+  <img src="{{ '/assets/img/fibers-101-150.svg' | relative_url }}" alt="Bar chart of the 2,542 bins with 101 ≤ m ≤ 150: 2,414 shown empty by seven kinds of test, 128 open.">
   <figcaption>The 2,542 bins with 101 ≤ m ≤ 150, by the first test that shows each one empty
   (E3 curve 1,052; pair curves 592; E_2b curve 258; isogenous curves 180; pair L-values 37;
-  covering descent 295; covering L-values 27; quadratic Chabauty 79); 22 are open. All of these are
-  computer results; the tests are known methods. Details:
-  <a href="{{ '/results.html' | relative_url }}">results</a> R-013, R-015, R-016, R-017, R-018 and R-019.</figcaption>
+  covering descent 292; covering L-values 3); 128 are open. All of these are computer results; the
+  tests are known methods. Details:
+  <a href="{{ '/results.html' | relative_url }}">results</a> R-013, R-015, R-016 and R-020.</figcaption>
 </figure>
 
 - [How this work is done](about.html): who does what, and why you don't have to trust us.

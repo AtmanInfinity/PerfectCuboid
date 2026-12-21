@@ -220,4 +220,5 @@ def test_r019_datasets_and_fiber_status_counts(tmp_path):
         t2_qc=[str(T2_QC_CSV)],
         ignore_legacy_etr=False,
     )
+    # Historical (withdrawn, GAP-FOUND) R-019 count, reproduced only with the legacy flag.
     assert summary(status) == {"fibers": 2542, "settled": 2520, "open": 22}

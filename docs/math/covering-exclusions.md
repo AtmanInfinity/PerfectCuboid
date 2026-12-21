@@ -145,8 +145,9 @@ $$E_{\mathrm{tr}} : \quad y^2 = (x + 8)\bigl(x - (8 - 8k)\bigr)\bigl(x - (8 + 8k
 
 where $d = \mathrm{sqfree}(2UV) = \mathrm{sqfree}\bigl(m n (m^2 - n^2)\bigr)$ (the substitution
 $x + 8 = \frac{8}{UV} \tilde{X}$ scales $y^2$ by $(8/(UV))^3 \equiv d \pmod{\mathbb{Q}^{\times 2}}$,
-so clearing denominators over $\mathbb{Q}$ multiplies the cubic roots by $d$; see the Cycle 14
-erratum for the untwisted model used in `R-017`–`R-019`), with
+so clearing denominators over $\mathbb{Q}$ multiplies the cubic roots by $d$; the untwisted model
+used in the withdrawn `R-017`–`R-019` is corrected in
+[Cycle 14](../../reports/cycles/cycle-14.md)), with
 $x = \bigl(16(\alpha + i\beta) + 8(\lambda + 1)^2 - 8 i k (\lambda^2 - 1)\bigr) / (\lambda - 1)^2$.
 
 Both the Galois trace $P_{\mathrm{tr}} + \overline{P_{\mathrm{tr}}} \in E_{\mathrm{tr}}(\mathbb{Q})$

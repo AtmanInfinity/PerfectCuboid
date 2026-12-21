@@ -46,6 +46,16 @@
       "rdfs:label": "Claude (Anthropic)"
     },
     {
+      "@id": "pc:agent/claude-anthropic-model-claude-opus-5-5",
+      "@type": "prov:SoftwareAgent",
+      "rdfs:label": "Claude (Anthropic), model Claude Opus 5.5"
+    },
+    {
+      "@id": "pc:agent/claude-anthropic-model-claude-opus-5-5-corrected-e-tr-census-and-counts",
+      "@type": "prov:SoftwareAgent",
+      "rdfs:label": "Claude (Anthropic), model Claude Opus 5.5 (corrected E_tr census and counts)"
+    },
+    {
       "@id": "pc:agent/google-antigravity-gemini-neon-high",
       "@type": "prov:SoftwareAgent",
       "rdfs:label": "Google Antigravity (Gemini Neon High)"
@@ -54,6 +64,11 @@
       "@id": "pc:agent/google-antigravity-model-gemini-neon-high-reasoning-high-turbo-mode",
       "@type": "prov:SoftwareAgent",
       "rdfs:label": "Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode)"
+    },
+    {
+      "@id": "pc:agent/google-antigravity-model-gemini-neon-high-reasoning-high-turbo-mode-covering-sieve-e-e-census-code",
+      "@type": "prov:SoftwareAgent",
+      "rdfs:label": "Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode) (covering sieve, E_+/E_- census, code)"
     },
     {
       "@id": "pc:software/cypari2",
@@ -97,6 +112,14 @@
       "pc:kind": "data",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/bricks/euler_bricks_primitive_oddedge_lt_1e6.csv",
       "pc:sha256": "65ac5db67c77111c4e821293b5db76b84264a35b9d5ba786222589f84fd5b651"
+    },
+    {
+      "@id": "pc:file/data/census/covering_etr_m101_150.csv",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/census/covering_etr_m101_150.csv",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_etr_m101_150.csv",
+      "pc:sha256": "32833cc93473a7ab9c31c330885bc054739bfd6896534a0f9f9c5ce512f356a9"
     },
     {
       "@id": "pc:file/data/census/covering_m101_150.csv",
@@ -177,6 +200,14 @@
       "pc:kind": "data",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/isogeny_rank_m101_150_complete.csv",
       "pc:sha256": "f7248d500aff9cbdb333d662548e202eed6b583bd65befeb0027ac1d20c681dc"
+    },
+    {
+      "@id": "pc:file/data/census/open_fibers_m101_150.csv",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/census/open_fibers_m101_150.csv",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/open_fibers_m101_150.csv",
+      "pc:sha256": "657ffb5419f1db84575181989b1a82ad2ecfcfe19e4bae5ffdc87dc716693ce3"
     },
     {
       "@id": "pc:file/data/census/pair_census_m101_150.csv",
@@ -296,7 +327,7 @@
       "rdfs:label": "docs/math/covering-bielliptic-qc.md",
       "pc:kind": "report",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/math/covering-bielliptic-qc.md",
-      "pc:sha256": "e2eb40ff0bf808b750fca943cf1c969788773cd11b0129114cf893770426e897"
+      "pc:sha256": "7621676414815ad447f0de5b0e238c934fa72ff2d934abaf68237f40819053c9"
     },
     {
       "@id": "pc:file/docs/math/covering-exclusions.md",
@@ -304,7 +335,7 @@
       "rdfs:label": "docs/math/covering-exclusions.md",
       "pc:kind": "report",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/math/covering-exclusions.md",
-      "pc:sha256": "26bcdd41d5e28837855a44aeff4c95a72e6b56a01dddfbf31d03eec16adaf1f8"
+      "pc:sha256": "85da4f35a0e17ba60ef6dffa674640360a1fcdf0c3e9d9f00ca3d637bf4a7eb2"
     },
     {
       "@id": "pc:file/docs/math/face-exclusion.md",
@@ -435,6 +466,14 @@
       "pc:sha256": "dd8b667d61942378931642c4ef3c6099da78313f1c451015d4edfbd0d820077a"
     },
     {
+      "@id": "pc:file/reports/cycles/cycle-14.md",
+      "@type": "prov:Entity",
+      "rdfs:label": "reports/cycles/cycle-14.md",
+      "pc:kind": "report",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/cycles/cycle-14.md",
+      "pc:sha256": "c99ab2552c87b74e4880433ca5dae289eaacb57f18d7076fb28967ede23016ab"
+    },
+    {
       "@id": "pc:file/reports/literature/2026-12-17-novelty-review-r012-r014.md",
       "@type": "prov:Entity",
       "rdfs:label": "reports/literature/2026-12-17-novelty-review-r012-r014.md",
@@ -489,6 +528,14 @@
       "pc:kind": "novelty-review",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/literature/2026-12-19-novelty-review-r019.md",
       "pc:sha256": "0c538ceb012d4a02d250d9650d0f81f87d143ac43c5a2f77bd1cf28d0d103baf"
+    },
+    {
+      "@id": "pc:file/reports/literature/2026-12-21-novelty-review-r020.md",
+      "@type": "prov:Entity",
+      "rdfs:label": "reports/literature/2026-12-21-novelty-review-r020.md",
+      "pc:kind": "novelty-review",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/literature/2026-12-21-novelty-review-r020.md",
+      "pc:sha256": "887f0d7ca5edd22ae681a78b44192db922b09b8406e4c375e16cdb7ea9154b42"
     },
     {
       "@id": "pc:file/reports/reviews/2026-12-16-chatgpt-novelty-audit/certified.csv",
@@ -547,12 +594,28 @@
       "pc:sha256": "3dba7c4892c26b8c19b380eebdbb668d6a2bf1c378a54fa797a542b8e79578a4"
     },
     {
+      "@id": "pc:file/reports/reviews/2026-12-20T0006-chatgpt-review-r017-r019/REPORT.md",
+      "@type": "prov:Entity",
+      "rdfs:label": "reports/reviews/2026-12-20T0006-chatgpt-review-r017-r019/REPORT.md",
+      "pc:kind": "verification-evidence",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/reviews/2026-12-20T0006-chatgpt-review-r017-r019/REPORT.md",
+      "pc:sha256": "5d35b0081947170a20c242374f582b9dede44761ce6df59f69c8fbad03c4a046"
+    },
+    {
+      "@id": "pc:file/reports/reviews/2026-12-21T1626-claude-formal-review-r017-r019/REPORT.md",
+      "@type": "prov:Entity",
+      "rdfs:label": "reports/reviews/2026-12-21T1626-claude-formal-review-r017-r019/REPORT.md",
+      "pc:kind": "verification-evidence",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/reviews/2026-12-21T1626-claude-formal-review-r017-r019/REPORT.md",
+      "pc:sha256": "2a8883951276b693d7f69e8e0136bae9f6ae0ca1076f378cd2a2511631f508b9"
+    },
+    {
       "@id": "pc:file/src/covering_census.py",
       "@type": "prov:Entity",
       "rdfs:label": "src/covering_census.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/covering_census.py",
-      "pc:sha256": "3aedd500c5b276bd47a8923bcacd3566c2aa5ccdbb9e6a46dddd29abd982ffab"
+      "pc:sha256": "6609ef78fe7f78d928513c67eafbe6ab621c94e2746abafbc1d1dc576c886d7d"
     },
     {
       "@id": "pc:file/src/covering_qc.py",
@@ -560,7 +623,7 @@
       "rdfs:label": "src/covering_qc.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/covering_qc.py",
-      "pc:sha256": "b2524c9c9b1cc4415bfe3969dc3fda32d61f7761169fc420abd5e287f8b0e789"
+      "pc:sha256": "a1cb83aa20770116b7b1aaf43ce2a4136b7605c28b80bd2e142544d2fec9298c"
     },
     {
       "@id": "pc:file/src/descent_cert.py",
@@ -616,7 +679,7 @@
       "rdfs:label": "src/fiber_status.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/fiber_status.py",
-      "pc:sha256": "7750d70b2ad0bf54a5617c2367b77f5067e169f6983a4ea23f7da415ca1593ee"
+      "pc:sha256": "44236ac7bff738b4ffaba72dd3f65a5e715b2753c87ab3e9c3f19d926eebb8ae"
     },
     {
       "@id": "pc:file/src/isogeny_rank.py",
@@ -648,7 +711,7 @@
       "rdfs:label": "src/lcert_census.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/lcert_census.py",
-      "pc:sha256": "713c59251e4bfa9be34bdde5d62e4612d6cba5c8462b29eb9ae2d88c04c5bd60"
+      "pc:sha256": "c333c9d1912e739f1125743bf9559919d9e43a48ad06b2a32f18892190bb2bdb"
     },
     {
       "@id": "pc:file/src/pair_census.py",
@@ -680,7 +743,7 @@
       "rdfs:label": "tests/test_covering_census.py",
       "pc:kind": "verification-evidence",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_covering_census.py",
-      "pc:sha256": "8961351a04e9b73ae0b76c4add99c6d09dd2bd28deee18d39ca0a1a8f2f7e612"
+      "pc:sha256": "0946bd35ee2d9afc2f10760b23883adda3ae61dbf31fcc7da6b90e116e8539af"
     },
     {
       "@id": "pc:file/tests/test_covering_lcert.py",
@@ -688,7 +751,7 @@
       "rdfs:label": "tests/test_covering_lcert.py",
       "pc:kind": "verification-evidence",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_covering_lcert.py",
-      "pc:sha256": "40f68dd661289e8b8b970764b609798f475a930bdffc2c5d95186b9cee888928"
+      "pc:sha256": "c5abbc20af3f7ee0d02f5f09b483900be0d27fc21663a5d076acdfacb6a3f8e9"
     },
     {
       "@id": "pc:file/tests/test_covering_qc.py",
@@ -696,7 +759,7 @@
       "rdfs:label": "tests/test_covering_qc.py",
       "pc:kind": "verification-evidence",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_covering_qc.py",
-      "pc:sha256": "250844cae7a72147e35d72533bc8429adbbd181d43ecb67bd05f5897ea1af739"
+      "pc:sha256": "b36db87d2abb3a6b873a99a6433d57fa71ac3780e19c81bd3d9bef75215ba014"
     },
     {
       "@id": "pc:file/tests/test_isogeny_rank.py",
@@ -1045,9 +1108,9 @@
       "@type": "prov:Entity",
       "rdfs:label": "R-017: Covering-class exclusions: 295 further fibers with 101 ≤ m ≤ 150",
       "pc:resultId": "R-017",
-      "pc:status": "COMPUTATIONAL",
+      "pc:status": "GAP-FOUND",
       "pc:novelty": "extension",
-      "dct:modified": "2026-12-18",
+      "dct:modified": "2026-12-21",
       "prov:wasGeneratedBy": "pc:activity/cycle-10",
       "prov:wasAttributedTo": [
         "pc:agent/google-antigravity-model-gemini-neon-high-reasoning-high-turbo-mode"
@@ -1069,9 +1132,9 @@
       "@type": "prov:Entity",
       "rdfs:label": "R-018: Certified L-values on covering curves: 22 further fibers with 101 ≤ m ≤ 150",
       "pc:resultId": "R-018",
-      "pc:status": "COMPUTATIONAL",
+      "pc:status": "GAP-FOUND",
       "pc:novelty": "extension",
-      "dct:modified": "2026-12-19",
+      "dct:modified": "2026-12-21",
       "prov:wasGeneratedBy": "pc:activity/cycle-12",
       "prov:wasAttributedTo": [
         "pc:agent/google-antigravity-model-gemini-neon-high-reasoning-high-turbo-mode"
@@ -1094,9 +1157,9 @@
       "@type": "prov:Entity",
       "rdfs:label": "R-019: Quadratic Chabauty, Mordell-Weil sieving, and L-values: 84 fibers (101 ≤ m ≤ 150)",
       "pc:resultId": "R-019",
-      "pc:status": "COMPUTATIONAL",
+      "pc:status": "GAP-FOUND",
       "pc:novelty": "extension",
-      "dct:modified": "2026-12-19",
+      "dct:modified": "2026-12-21",
       "prov:wasGeneratedBy": "pc:activity/cycle-13",
       "prov:wasAttributedTo": [
         "pc:agent/google-antigravity-model-gemini-neon-high-reasoning-high-turbo-mode"
@@ -1117,6 +1180,39 @@
         "pc:result/R-018"
       ],
       "pc:noveltyReview": "pc:file/reports/literature/2026-12-19-novelty-review-r019.md"
+    },
+    {
+      "@id": "pc:result/R-020",
+      "@type": "prov:Entity",
+      "rdfs:label": "R-020: Covering-class exclusions with corrected trace curves: 295 further fibers with 101 ≤ m ≤ 150",
+      "pc:resultId": "R-020",
+      "pc:status": "COMPUTATIONAL",
+      "pc:novelty": "extension",
+      "dct:modified": "2026-12-21",
+      "prov:wasGeneratedBy": "pc:activity/cycle-14",
+      "prov:wasAttributedTo": [
+        "pc:agent/google-antigravity-model-gemini-neon-high-reasoning-high-turbo-mode-covering-sieve-e-e-census-code",
+        "pc:agent/claude-anthropic-model-claude-opus-5-5-corrected-e-tr-census-and-counts"
+      ],
+      "prov:wasDerivedFrom": [
+        "pc:file/data/census/covering_m101_150.csv",
+        "pc:file/data/census/covering_etr_m101_150.csv",
+        "pc:file/data/census/open_fibers_m101_150.csv",
+        "pc:file/data/lvalues/covering_lcert_m101_150.csv",
+        "pc:file/data/lvalues/covering_lcert_r019_m101_150.csv",
+        "pc:file/src/covering_census.py",
+        "pc:file/src/descent_cert.py",
+        "pc:file/src/lcert_census.py",
+        "pc:file/src/lcert/lcert.c",
+        "pc:file/src/fiber_status.py",
+        "pc:file/docs/math/covering-exclusions.md",
+        "pc:file/docs/math/certified-l-values.md",
+        "pc:file/reports/cycles/cycle-14.md",
+        "pc:result/R-013",
+        "pc:result/R-015",
+        "pc:result/R-016"
+      ],
+      "pc:noveltyReview": "pc:file/reports/literature/2026-12-21-novelty-review-r020.md"
     },
     {
       "@id": "pc:activity/check-r-001-01",
@@ -1872,6 +1968,34 @@
       "pc:outcome": "confirmed"
     },
     {
+      "@id": "pc:activity/check-r-017-03",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #3 of R-017",
+      "prov:wasAssociatedWith": [
+        "pc:agent/chatgpt-openai-model-luna-6-reasoning-extra-high"
+      ],
+      "prov:used": [
+        "pc:result/R-017",
+        "pc:file/reports/reviews/2026-12-20T0006-chatgpt-review-r017-r019/REPORT.md"
+      ],
+      "pc:method": "Independent review of the R-017 to R-019 package at commit 7b5cb6d: recomputed the trace map and found the coded E_tr differs from the curve in the proof by a quadratic twist",
+      "pc:outcome": "disputed"
+    },
+    {
+      "@id": "pc:activity/check-r-017-04",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #4 of R-017",
+      "prov:wasAssociatedWith": [
+        "pc:agent/claude-anthropic-model-claude-opus-5-5"
+      ],
+      "prov:used": [
+        "pc:result/R-017",
+        "pc:file/reports/reviews/2026-12-21T1626-claude-formal-review-r017-r019/REPORT.md"
+      ],
+      "pc:method": "Formal review at commit 7b5cb6d: exact SymPy checks of all covering identities, cross-curve relations at 2,232 finite-field points, local images against 7,780 p-adic points (all pass); PARI 2.19.1 isogeny-class ranks on the proof curve E_tr for all 423 fibers",
+      "pc:outcome": "disputed: E_+/E_- flags and the sieve confirmed; E_tr model wrong; 292 of 423 fibers excluded on the correct curves"
+    },
+    {
       "@id": "pc:activity/check-r-018-01",
       "@type": "prov:Activity",
       "rdfs:label": "Verification #1 of R-018",
@@ -1886,6 +2010,20 @@
       "pc:outcome": "confirmed"
     },
     {
+      "@id": "pc:activity/check-r-018-02",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #2 of R-018",
+      "prov:wasAssociatedWith": [
+        "pc:agent/claude-anthropic-model-claude-opus-5-5"
+      ],
+      "prov:used": [
+        "pc:result/R-018",
+        "pc:file/reports/reviews/2026-12-21T1626-claude-formal-review-r017-r019/REPORT.md"
+      ],
+      "pc:method": "Rebuilt E_+ (136,135) and E_- (101,92) independently and reran src/lcert: torsion 8, root number +1, same certified sums; checked the curve of every E_tr row",
+      "pc:outcome": "disputed: 2 of 22 stand, 20 are on the wrong curve"
+    },
+    {
       "@id": "pc:activity/check-r-019-01",
       "@type": "prov:Activity",
       "rdfs:label": "Verification #1 of R-019",
@@ -1898,6 +2036,61 @@
       ],
       "pc:method": "Exact rational identity checks for X_pm/X_puv/X_muv; real-fiber positive control tests confirming genuine non-trivial rational points survive both QC and full MW sieving ((10,1) X_puv, (16,11) X_pm, C_{5,9,16} T*=12); full vs symmetry disk equality; dual-method live replay on (101,84) independently excluded by both CoveringQC and T2QC; exact Fraction lcert inequalities; other_classes == 0 guard; and combined fiber_status.py tally (2,520 settled, 22 open)",
       "pc:outcome": "confirmed"
+    },
+    {
+      "@id": "pc:activity/check-r-019-02",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #2 of R-019",
+      "prov:wasAssociatedWith": [
+        "pc:agent/chatgpt-openai-model-luna-6-reasoning-extra-high"
+      ],
+      "prov:used": [
+        "pc:result/R-019",
+        "pc:file/reports/reviews/2026-12-20T0006-chatgpt-review-r017-r019/REPORT.md"
+      ],
+      "pc:method": "Independent review: constructed a counterexample to the local height set at q = 17 on fiber (107,84), T = 975",
+      "pc:outcome": "disputed"
+    },
+    {
+      "@id": "pc:activity/check-r-019-03",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #3 of R-019",
+      "prov:wasAssociatedWith": [
+        "pc:agent/claude-anthropic-model-claude-opus-5-5"
+      ],
+      "prov:used": [
+        "pc:result/R-019",
+        "pc:file/reports/reviews/2026-12-21T1626-claude-formal-review-r017-r019/REPORT.md"
+      ],
+      "pc:method": "Confirmed the q = 17 counterexample in PARI 2.19.1 (E_UV type I_4, c = 4, point reduces to the singular point); read the root finder; rebuilt E_- (145,48) and reran src/lcert",
+      "pc:outcome": "disputed: 1 L-value stands; 79 Chabauty exclusions not established"
+    },
+    {
+      "@id": "pc:activity/check-r-020-01",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #1 of R-020",
+      "prov:wasAssociatedWith": [
+        "pc:agent/claude-anthropic-model-claude-opus-5-5"
+      ],
+      "prov:used": [
+        "pc:result/R-020",
+        "pc:file/reports/reviews/2026-12-21T1626-claude-formal-review-r017-r019/REPORT.md"
+      ],
+      "pc:method": "Formal review at commit 7b5cb6d: exact SymPy checks of the covering identities, 2,232 finite-field cross-curve checks, 7,780 p-adic local-image samples, independent recomputation of E_+/E_- flags and of E_tr on the proof curve for all 423 fibers",
+      "pc:outcome": "confirmed (E_+/E_- flags identical; 292 fibers by descent)"
+    },
+    {
+      "@id": "pc:activity/check-r-020-02",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #2 of R-020",
+      "prov:wasAssociatedWith": [
+        "pc:agent/google-antigravity-model-gemini-neon-high-reasoning-high-turbo-mode"
+      ],
+      "prov:used": [
+        "pc:result/R-020"
+      ],
+      "pc:method": "Independent corrected E_tr and E_tr^(-1) census on 131 fibers (commit f2ca276, data/census/covering_etr_r020_m101_150.csv)",
+      "pc:outcome": "confirmed: rank-0 flags agree on all 131 rows"
     },
     {
       "@id": "pc:activity/cycle-01",
@@ -2038,6 +2231,27 @@
         "pc:file/src/covering_qc.py",
         "pc:file/src/t2_qc.py",
         "pc:file/src/lcert_census.py",
+        "pc:file/src/fiber_status.py"
+      ]
+    },
+    {
+      "@id": "pc:activity/cycle-14",
+      "@type": "prov:Activity",
+      "rdfs:label": "Research Cycle 14",
+      "prov:wasAssociatedWith": [
+        "pc:agent/google-antigravity-model-gemini-neon-high-reasoning-high-turbo-mode-covering-sieve-e-e-census-code",
+        "pc:agent/claude-anthropic-model-claude-opus-5-5-corrected-e-tr-census-and-counts"
+      ],
+      "prov:used": [
+        "pc:file/data/census/covering_m101_150.csv",
+        "pc:file/data/census/covering_etr_m101_150.csv",
+        "pc:file/data/census/open_fibers_m101_150.csv",
+        "pc:file/data/lvalues/covering_lcert_m101_150.csv",
+        "pc:file/data/lvalues/covering_lcert_r019_m101_150.csv",
+        "pc:file/src/covering_census.py",
+        "pc:file/src/descent_cert.py",
+        "pc:file/src/lcert_census.py",
+        "pc:file/src/lcert/lcert.c",
         "pc:file/src/fiber_status.py"
       ]
     }

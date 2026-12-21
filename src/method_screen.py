@@ -242,6 +242,9 @@ def check_n08_invariant_scan() -> dict:
         isogeny_rank=["data/census/isogeny_rank_m101_150_complete.csv"],
         lcert=["data/lvalues/lcert_m101_150.csv"],
         covering=["data/census/covering_m101_150.csv"],
+        # Cycle 11 ran on the R-017 state, before the trace curve was corrected (Cycle 14);
+        # the legacy rows are kept so this screen reproduces what Cycle 11 reported.
+        ignore_legacy_etr=False,
     )
     total = len(status)
     settled = sum(1 for v in status.values() if v)
