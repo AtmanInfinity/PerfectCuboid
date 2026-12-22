@@ -37,7 +37,8 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 - `src/lcert/apgen.c`: a_p by baby-step giant-step with the torsion congruence and the quadratic
   twist, keeping only a value proved unique; it matches PARI on 1.4 million primes and is 50 to 100
   times faster than PARI's `ellap` above 2^31; a second round of small changes made it 2 to 3 times
-  faster again with the same output. `src/lcert_census.py --skip-settled` skips curves of
+  faster again with the same output. The C programs are now compiled from a hashed snapshot of their
+  source, so a running job cannot pick up a later edit. `src/lcert_census.py --skip-settled` skips curves of
   fibers that already have a certificate.
 - A partial audit of an off-repository argument for the fiber (147, 4); the fiber stays open.
 

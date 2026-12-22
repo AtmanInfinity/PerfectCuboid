@@ -105,9 +105,25 @@ static pt madd(pt p, u32 qx, u32 qy) {
     return (pt){x, y, z};
 }
 static pt neg(pt p) { return (pt){p.x, p.y ? P - p.y : 0, p.z}; }
-static pt mul(pt p, u64 n) {
+/* n (x, y) for an affine point: left to right over the signed digits (NAF) of n, so about one
+ * mixed addition per three bits instead of a full addition per two. */
+static pt mula(u32 x, u32 y, u64 n) {
+    if (n == 0) return (pt){0, ONE, 0};
+    signed char d[66]; int len = 0;
+    u64 k = n; int carry = 0;                      /* NAF of n, low digit first */
+    while (k || carry) {
+        int b = (int)(k & 1) + carry; k >>= 1;
+        if (b == 1 && (k & 1)) { d[len++] = -1; carry = 1; }
+        else if (b == 1) { d[len++] = 1; carry = 0; }
+        else if (b == 2) { d[len++] = 0; carry = 1; }
+        else { d[len++] = 0; carry = 0; }
+    }
+    u32 ny = y ? P - y : 0;
     pt r = {0, ONE, 0};
-    while (n) { if (n & 1) r = add(r, p); p = dbl(p); n >>= 1; }
+    for (int i = len - 1; i >= 0; i--) {
+        r = dbl(r);
+        if (d[i] > 0) r = madd(r, x, y); else if (d[i] < 0) r = madd(r, x, ny);
+    }
     return r;
 }
 
@@ -135,15 +151,15 @@ static u32 bx[1 << 15], by[1 << 15], gx[1 << 15], gy[1 << 15], tmpv[1 << 15];
 
 /* All k in [0, K] with N0 P + k (step P) = O, written to ks (at most cap); returns the count, or -1. */
 static int bsgs(pt Pa, u64 N0, u64 step, long K, long *ks, int cap) {
-    pt Qj = mul(Pa, step);
+    pt Qj = mula(Pa.x, Pa.y, step);                 /* Pa is affine (z = 1) */
     if (Qj.z == 0) return -1;                      /* step P = O: no information */
-    pt R0 = mul(Pa, N0);
     long m = 1; while (2 * m * m < K + 1) m++;      /* baby steps 1..m, giant step 2m+1: about 2 sqrt(K/2) */
     if (m > (1 << 14)) return -1;
     long s = 2 * m + 1, ng = (K + 1) / s + 2;
     if (ng > (1 << 15)) return -1;
     u32 qx, qy;                                    /* Q in affine form, for mixed additions */
     { u32 zi = minv(Qj.z), z2 = mm(zi, zi); qx = mm(Qj.x, z2); qy = mm(Qj.y, mm(z2, zi)); }
+    pt R0 = mula(qx, qy, N0 / step);               /* N0 P = (N0 / step) Q, as step | N0 */
     pt cur = {0, ONE, 0};
     int nb = 0;
     for (long j = 1; j <= m; j++) {
@@ -159,7 +175,7 @@ static int bsgs(pt Pa, u64 N0, u64 step, long K, long *ks, int cap) {
         hx[h] = bx[j]; hy[h] = by[j]; hj[h] = j + 1; hgen[h] = GEN;
     }
     /* giant points G_i = -R0 - i s Q, i = 0..ng-1; k = i s + e with e Q = G_i, e in {0, +-1..+-m} */
-    pt mSj = neg(mul(Qj, (u64)s));
+    pt mSj = neg(mula(qx, qy, (u64)s));
     if (mSj.z == 0) return -1;
     u32 sx, sy;
     { u32 zi = minv(mSj.z), z2 = mm(zi, zi); sx = mm(mSj.x, z2); sy = mm(mSj.y, mm(z2, zi)); }

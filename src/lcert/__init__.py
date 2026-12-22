@@ -11,16 +11,37 @@ import tempfile
 from fractions import Fraction
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BINARY = os.path.join(os.environ.get("TMPDIR", "/tmp"), "lcert_bin")
+_SOURCES = {}                   # C source bytes, read once per process
+
+
+def _compile(name, flags):
+    """Path of a binary compiled from the C source as it was when this process first asked for it.
+
+    The binary's name carries a hash of the source, so a long run never picks up a later edit
+    (mistake-proofing: an untested change cannot enter a running census), and two versions never
+    overwrite each other. The compiler is fail-fast; the binary appears only when complete."""
+    import hashlib
+    if name not in _SOURCES:
+        with open(os.path.join(HERE, name + ".c"), "rb") as f:
+            _SOURCES[name] = f.read()
+    code = _SOURCES[name]
+    tag = hashlib.sha256(code + " ".join(flags).encode()).hexdigest()[:12]
+    out_dir = os.environ.get("TMPDIR", "/tmp")
+    binary = os.path.join(out_dir, f"{name}-{tag}")
+    if not os.path.exists(binary):
+        os.makedirs(out_dir, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=out_dir) as tmp:
+            src, part = os.path.join(tmp, name + ".c"), os.path.join(tmp, name)
+            with open(src, "wb") as f:
+                f.write(code)
+            subprocess.run(["gcc", *flags, "-o", part, src, "-lm"], check=True)
+            os.replace(part, binary)
+    return binary
 
 
 def build():
     """Compile lcert.c once (fails fast if the compiler fails)."""
-    src = os.path.join(HERE, "lcert.c")
-    if not os.path.exists(BINARY) or os.path.getmtime(BINARY) < os.path.getmtime(src):
-        os.makedirs(os.path.dirname(BINARY), exist_ok=True)
-        subprocess.run(["gcc", "-O2", "-o", BINARY, src, "-lm"], check=True)
-    return BINARY
+    return _compile("lcert", ["-O2"])
 
 
 def terms_for(N, tail):
@@ -121,16 +142,9 @@ def float_up(x):
 CHUNK = 2_000_000                # primes are sent to lcert.c in ranges of this many integers
 
 
-APGEN = os.path.join(os.environ.get("TMPDIR", "/tmp"), "lcert_apgen")
-
-
 def build_apgen():
-    """Compile apgen.c once (fails fast if the compiler fails)."""
-    src = os.path.join(HERE, "apgen.c")
-    if not os.path.exists(APGEN) or os.path.getmtime(APGEN) < os.path.getmtime(src):
-        os.makedirs(os.path.dirname(APGEN), exist_ok=True)
-        subprocess.run(["gcc", "-O3", "-march=native", "-o", APGEN, src, "-lm"], check=True)
-    return APGEN
+    """Compile apgen.c once (fails fast if the compiler fails); integer arithmetic only, so -O3 is safe."""
+    return _compile("apgen", ["-O3", "-march=native"])
 
 
 def run_sum(pari, E, N, B, Qd):

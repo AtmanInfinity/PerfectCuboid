@@ -63,7 +63,10 @@ from a heuristic. `tests/test_apgen.py` compares it with PARI on all primes up t
 ranges near 10⁸, 2 · 10⁹ and 4 · 10⁹ for several curves; before use it was also compared on all
 primes up to 2 · 10⁶ for nine curves, again after each speed change. The speed changes (mixed
 affine–Jacobian additions, the square-root-free points above, an exact ⌊2√p⌋, c₄ and c₆ reduced from
-base-10⁹ limbs, a search table reused without clearing, `-O3`) changed no output.
+base-10⁹ limbs, a search table reused without clearing, signed-digit scalar multiplication, `-O3`)
+changed no output. The driver compiles each C program from a snapshot of its source taken when the
+process starts, under a name that carries the source's hash, so a running census never picks up a
+later, untested edit.
 
 ### Exact bounds for Qd and T
 

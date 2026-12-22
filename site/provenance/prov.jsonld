@@ -527,7 +527,7 @@
       "rdfs:label": "docs/math/certified-l-values.md",
       "pc:kind": "report",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/math/certified-l-values.md",
-      "pc:sha256": "0ec515df6d0cea4cfb0c3c8e63cd50af899b3de8dbe8edaf87dc19d71d98c0a0"
+      "pc:sha256": "4197bd01df7f0f0749cb540754b40b0358482766d8c05bb59a4a6e56dbce3ccc"
     },
     {
       "@id": "pc:file/docs/math/covering-bielliptic-qc.md",
@@ -711,7 +711,7 @@
       "rdfs:label": "reports/cycles/cycle-18.md",
       "pc:kind": "report",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/cycles/cycle-18.md",
-      "pc:sha256": "cb891e55dc5876022c456f81b4920eeeaed6d5ea76d2f5b680d8406337f68ba1"
+      "pc:sha256": "630624b5a99dc37adfa434f805635572be7e940034626e3216fdf3b9e2b1187f"
     },
     {
       "@id": "pc:file/reports/literature/2026-12-17-novelty-review-r012-r014.md",
@@ -1023,7 +1023,7 @@
       "rdfs:label": "src/lcert/__init__.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/lcert/__init__.py",
-      "pc:sha256": "23572d6a0a75b5099a50901d5c8862aab19840b7335cc09d2f4f7f37403c5128"
+      "pc:sha256": "9872970683e83f18a103800bb9eddd85df0e9bbc614110b2ea71c2ac8cfc356b"
     },
     {
       "@id": "pc:file/src/lcert/lcert.c",
