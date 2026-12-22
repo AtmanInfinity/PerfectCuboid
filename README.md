@@ -83,7 +83,9 @@ See [lean/README.md](lean/README.md) for details.
 
 ## Citing
 
-See [CITATION.cff](CITATION.cff) and [codemeta.json](codemeta.json). Archived versions will carry a Zenodo DOI.
+See [CITATION.cff](CITATION.cff) and [codemeta.json](codemeta.json). Version v0.1.0 is archived on
+Zenodo: [doi:10.5281/zenodo.25508226](https://doi.org/10.5281/zenodo.25508226). To cite all versions, use
+[doi:10.5281/zenodo.25508225](https://doi.org/10.5281/zenodo.25508225), which always points to the newest release.
 
 ## License
 

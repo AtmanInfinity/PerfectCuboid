@@ -4,10 +4,17 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
-No tagged release has been published yet; release notes prepared for the first archived
-release live in [`docs/releases/v0.1.0.md`](docs/releases/v0.1.0.md).
+Release notes for each version live in [`docs/releases/`](docs/releases/).
 
 ## [Unreleased]
+
+### Added
+
+- Zenodo DOI for v0.1.0 in `CITATION.cff`, `codemeta.json` and the README.
+
+## [0.1.0] - 2026-12-22
+
+Archived on Zenodo: [doi:10.5281/zenodo.25508226](https://doi.org/10.5281/zenodo.25508226).
 
 ### Added
 

@@ -985,6 +985,13 @@ def _build_codemeta(root: Path, citation: dict, ledger: dict) -> bytes:
         "keywords": keywords,
         "softwareRequirements": sw_reqs,
     }
+    # CFF -> CodeMeta crosswalk for the archived release, when CITATION.cff records one.
+    if citation.get("version"):
+        codemeta["version"] = str(citation["version"])
+    if citation.get("date-released"):
+        codemeta["datePublished"] = str(citation["date-released"])
+    if citation.get("doi"):
+        codemeta["identifier"] = f"https://doi.org/{citation['doi']}"
     return _dump_json(codemeta)
 
 
@@ -1404,6 +1411,10 @@ def _build_ro_crate(
         "hasPart": has_parts,
         "mentions": [{"@id": a["@id"]} for a in actions],
     }
+    if citation.get("doi"):
+        root_dataset["identifier"] = f"https://doi.org/{citation['doi']}"
+    if citation.get("version"):
+        root_dataset["version"] = str(citation["version"])
 
     descriptor = {
         "@id": "ro-crate-metadata.json",

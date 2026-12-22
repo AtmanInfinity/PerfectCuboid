@@ -22,7 +22,7 @@
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "15d3a469a93fb184628a53696447919628c4d0110ae997a24c26a4f4d9b595a8"
+      "sha256": "6e98b57add4e6efa697b6277479bc9ace9575bdee80213575b0f18977fab2c71"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
@@ -32,12 +32,12 @@
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "d1260d809b94b77bd024a8b3fd3928e35b1de4fc6623c242dfa7b57b392985e7"
+      "sha256": "f643345fa4aa207d2b0e045e304bcea8e1f2ab4420f9e8b245294094a4837085"
     },
     "codemeta": {
       "path": "codemeta.json",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/codemeta.json",
-      "sha256": "d00d943ee0b3625a93c9e1a33be0a7c4b84e1af88602d4cea520fa23f2a0f177"
+      "sha256": "09caf813c93adbea2d21d0839a1059c291802019c93d84ce34e12e7948415144"
     },
     "sbom": {
       "path": "site/sbom.cdx.json",
@@ -73,7 +73,7 @@
       "id": "agent-citizenship",
       "path": "docs/conventions/agent-citizenship.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/agent-citizenship.md",
-      "sha256": "556a1c1001198f0a3a480897ed9aa678d6bbcf14c0cb34ea0d06a51dde51eec9",
+      "sha256": "56fdcb7a8337c2cb0003a8f239c74098d20092c0571d0651de51856b7382ffc0",
       "purpose": "Multi-agent stewardship rules, discovery surfaces, OKF/PROV/RO-Crate/FAIR alignment, and A2A deferral policy."
     },
     {
@@ -234,7 +234,7 @@
     {
       "id": "build-discovery",
       "path": "tools/build_discovery.py",
-      "sha256": "52911f934ed8218ff2fabe662cab157d70e6ab2061757570e7617305c1ebba6d",
+      "sha256": "f2777c5bec6c0822ed4e9779ecdba345ee988762b411d759ef99e27867bd662d",
       "category": "generator",
       "invocation": "python3 tools/build_discovery.py [--check]",
       "purpose": "Generates and verifies codemeta.json, site/sbom.cdx.json, site/provenance/prov.jsonld, site/okf/, site/ro-crate-metadata.json, site/integration-surface.json, and site/.well-known/ard.json."
