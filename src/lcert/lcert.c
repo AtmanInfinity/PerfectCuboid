@@ -11,7 +11,8 @@
  * long double, with qd^n built by repeated multiplication (no libm calls in the sum). The caller
  * adds the tail bound and a rounding allowance proved under these checked conditions:
  * long double has a 64-bit significand, the rounding mode is round-to-nearest, 1/8 <= qd < 1
- * and B <= 10^9, and q^B stays well inside the normal range. The program refuses to run otherwise.
+ * and B <= 4 * 10^9, and q^B stays well inside the normal range. The program refuses to run otherwise.
+ * For n <= 4 * 10^9, n fits in uint32 and |a_n| <= d(n) sqrt(n) < 1.3 * 10^8 (d(n) <= 1920) fits in int32.
  *
  * Memory: the a_n are built segment by segment. Only a_p for the primes p coprime to 30 are kept,
  * as int32 in a mod-30 wheel (8 slots per 30 integers, about 1.07 bytes per n), plus the small
@@ -47,7 +48,7 @@ int main(void) {
     uint64_t N, Qd;
     long B, k;
     if (scanf("%" SCNu64 " %ld %ld %" SCNu64, &N, &B, &k, &Qd) != 4) return fail("bad header");
-    if (B < 2 || B > 1000000000L || k < 1 || N < 11) return fail("header out of range");
+    if (B < 2 || B > 4000000000L || k < 1 || N < 11) return fail("header out of range");
     long double qd = (long double)Qd / 9223372036854775808.0L;      /* exact: Qd < 2^64, divisor 2^63 */
     if (qd < 0.125L || qd >= 1.0L) return fail("q must lie in [1/8, 1)");
 

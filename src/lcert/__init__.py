@@ -30,6 +30,7 @@ def terms_for(N, tail):
 
 
 U = Fraction(1, 2**64)          # unit roundoff of a 64-bit significand
+MAX_TERMS = 4 * 10**9           # largest B that lcert.c and docs/math/certified-l-values.md cover
 ALLOWANCE = 32                  # rounding allowance factor; docs/math/certified-l-values.md derives 18
 
 
@@ -158,8 +159,8 @@ def certify(pari, E, tail=1e-3, first_tail=None):
     if N >= 2**64:
         raise ValueError("conductor too large for lcert")
     B = terms_for(N, tail)
-    if B > 10**9:                                     # fail fast: lcert.c's rounding proof covers B <= 10^9
-        raise ValueError(f"needs {B} terms, more than the 10^9 that lcert covers")
+    if B > MAX_TERMS:                                 # fail fast: lcert.c's rounding proof covers B <= 4 * 10^9
+        raise ValueError(f"needs {B} terms, more than the {MAX_TERMS} that lcert covers")
     Qd, tail_bound = bounds(pari, N, B)
     stdout, stderr, code = run_sum(pari, E, N, B, Qd)
     if code != 0:                                     # fail fast, with the program's own reason in the log

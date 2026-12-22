@@ -56,6 +56,17 @@ sum of 10⁹ terms needs about 1.1 GB instead of about 6 GB, so two large curves
 program is about 40% faster. On 63 test inputs, and end to end on six curves, the output is
 byte-for-byte the same as before.
 
+With less memory per term, the cap on the number of terms was raised from 10⁹ to 4 · 10⁹: the
+rounding proof needs only that (B + 2)u stays tiny, and for n ≤ 4 · 10⁹ the index still fits an
+unsigned 32-bit integer and |a_n| ≤ d(n)√n < 1.3 · 10⁸ (d(n) ≤ 1,920) a signed one. This brings 6
+more curves within reach in 101 ≤ m ≤ 150, on (122, 83), (127, 106), (129, 58), (130, 71),
+(137, 30) and (149, 142), and 142 in 151 ≤ m ≤ 250. They are running.
+
+The open-source program mwrank (eclib 20261210, with its second 2-descent) was tried as an
+alternative to Magma on the 19 curves of `R-022`: it gives 0 ≤ rank ≤ 2 on every curve tried, the
+same as PARI, so it cannot replace Magma's higher descent there. Certified L-values remain the
+project's own independent check of those curves.
+
 ## 5. Reviews
 
 ChatGPT (model 6 Luna, Extra High) reviewed `R-024`, `R-025` and the L-value code changes of Cycle 17

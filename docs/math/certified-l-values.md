@@ -27,12 +27,13 @@ and the curve is certified only when |Ŝ| > T + R.
   so |a_n| ≤ 2n. Hence |2 Σ_{n > B} (a_n / n) qⁿ| ≤ 4 q^{B+1} / (1 − q) ≤ 4 q_h^{B+1} / (1 − q_h)
   with q_h = (Qd + 1)/2⁶³ > q. T is this last number, bounded above exactly (below).
 - **Rounding R.** The program refuses to run unless long double has a 64-bit significand (unit
-  roundoff u = 2⁻⁶⁴), rounding is to nearest, 1/8 ≤ q_d < 1 and B ≤ 10⁹. Under these conditions
+  roundoff u = 2⁻⁶⁴), rounding is to nearest, 1/8 ≤ q_d < 1 and B ≤ 4 · 10⁹. Under these conditions
   (standard model, Higham [higham2002, ch. 3–4]):
   each computed term is the exact term times (1 + θ), |θ| ≤ γ_{n+2} (n products for q_dⁿ, one
   division, one product; 2a_n is exact); the recursive sum adds at most γ_{B−1} Σ|terms|; and
   replacing q by q_d changes the n-th term by at most 16 n u (1 + 17 n u) of its size, since
-  0 ≤ q − q_d < 2u and q ≥ 1/8. Together this is at most 18 (B + 2) u A (1 + 10⁻⁸). The program uses
+  0 ≤ q − q_d < 2u and q ≥ 1/8. Together this is at most 18 (B + 2) u A (1 + 10⁻⁸), since
+  (B + 2) u < 2.2 · 10⁻¹⁰ and 17 B u < 3.7 · 10⁻⁹ for B ≤ 4 · 10⁹. The program uses
   R = 32 (B + 2) u A, plus allowances for the last printed digit of Ŝ and A. The relative-error
   argument needs every q_dⁿ and every term to be a normal number, so the program also refuses to
   print a sum unless q_d^B ≥ 2⁶⁴ · LDBL_MIN; since |2a_n/n| ≥ 2/B, every non-zero term is then
@@ -84,11 +85,14 @@ seven curves of Cycle 17 independently.
 
 The program builds a_n segment by segment (2¹⁸ integers at a time) from the small primes up to
 max(√B, 30) and their prime-power values, and keeps a_p only for the larger primes, in a mod-30
-wheel of 32-bit integers (about 1.07 bytes per term); |a_n| ≤ d(n)√n < 2³¹ for n ≤ 10⁹ is checked as
+wheel of 32-bit integers (about 1.07 bytes per term); |a_n| ≤ d(n)√n < 1.3 · 10⁸ < 2³¹ for n ≤ 4 · 10⁹
+(d(n) ≤ 1,920 there, the most being at the highly composite 3,491,888,400) is checked as
 it goes. The terms are added in the same order with the same operations as before, so the output is
 unchanged; the driver streams the a_p range by range. B = 10⁹ needs about 1.1 GB in all, so two
 curves fit in 8 GB at once. Stored tail and rounding bounds are rounded upward to binary64.
-The rounding argument covers B ≤ 10⁹, so curves that need more terms are refused before any work.
+The rounding argument covers B ≤ 4 · 10⁹ (raised from 10⁹ in Cycle 18, when the memory allowed it;
+n then still fits in an unsigned 32-bit integer), so curves that need more terms are refused before
+any work. B = 4 · 10⁹ needs about 4.3 GB.
 
 The a_p come from PARI and are not checked independently. The cost grows like √N: about a minute
 for N ≈ 10¹⁴, out of reach for the curves E_2b (N ≈ 10¹⁷–10¹⁹).

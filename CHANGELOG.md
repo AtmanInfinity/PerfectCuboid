@@ -32,7 +32,8 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
   were already excluded by Magma, so the methods agree there.
 - `src/lcert`: a segmented coefficient sieve and streamed input, about 1.1 bytes per term instead of
   12, with the same output; curves needing more than 10^9 terms are refused at once; stored bounds
-  are rounded upward (external review of 2026-12-22, 14:01).
+  are rounded upward (external review of 2026-12-22, 14:01). The term cap is raised from 10^9 to
+  4 · 10^9, which the rounding proof and the number types allow.
 - A partial audit of an off-repository argument for the fiber (147, 4); the fiber stays open.
 
 ### Fixed

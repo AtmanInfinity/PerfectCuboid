@@ -76,6 +76,14 @@ def test_program_refuses_bad_input():
     import subprocess
 
     from lcert import build
-    for data in ("11 20 8 0\n", "11 20 8\n", "5 20 8 4611686018427387904\n"):
+    for data in ("11 20 8 0\n", "11 20 8\n", "5 20 8 4611686018427387904\n",
+                 "11 4000000001 8 4611686018427387904\n"):              # B above the 4 * 10^9 cap
         p = subprocess.run([build()], input=data, capture_output=True, text=True, check=False)
         assert p.returncode == 2
+    p = subprocess.run([build()], input="11 4000000000 8 0\n", capture_output=True, text=True, check=False)
+    assert "q must lie" in p.stderr                    # B = 4 * 10^9 passes the header check
+
+
+def test_cap_matches_c_program():
+    from lcert import MAX_TERMS
+    assert MAX_TERMS == 4 * 10**9
