@@ -170,7 +170,8 @@ def _versions():
 
 
 def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadline=None, on_timeout=None,
-                  retries=1, fail_fast=5, log=None, heartbeat=60):
+                  retries=1, fail_fast=5, log=None, heartbeat=60, skip=None, weight=None, capacity=None,
+                  max_failures_in_a_row=10):
     """Run work(job) for each job whose key is not yet in the CSV `out`; append rows as they come.
 
     Reliability (the same for every script that uses it):
@@ -184,7 +185,13 @@ def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadl
       versions, settings), then each job's outcome and duration, and a heartbeat every `heartbeat`
       seconds, so a stalled run is visible from the age of the last line;
     - resumable: rows already in `out` are skipped; outcomes 'timeout'/'error' stay in `out` and are
-      only redone when those rows are removed on purpose.
+      only redone when those rows are removed on purpose;
+    - stop on a broken setup mid-run: after `max_failures_in_a_row` failed jobs in a row the run stops
+      (a compiler or library failure would otherwise fail every remaining job);
+    - skip(job), if given, is asked just before a job starts; a true value (the reason) drops the job
+      without a row, so a later run still sees it as not done;
+    - weight(job) and capacity, if given, limit the running jobs to a total weight (for example
+      memory in GB); a job heavier than the capacity runs alone.
     """
     import json as _json
     import multiprocessing as mp
@@ -213,18 +220,31 @@ def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadl
         new = not os.path.exists(out)
         t0 = last_beat = time.time()
         running, attempts = {}, {}
-        counts = {"ok": 0, "timeout": 0, "error": 0, "retried": 0}
+        counts = {"ok": 0, "timeout": 0, "error": 0, "retried": 0, "skipped": 0}
+        in_a_row = 0
+        weights = {}
         with open(out, "a", newline="") as f:
             w = csv.DictWriter(f, fieldnames=fields)
             if new:
                 w.writeheader()
             while todo or running:
                 while todo and len(running) < processes:
-                    job = todo.pop(0)
+                    job = todo[0]
+                    reason = skip(job) if skip else None
+                    if reason:
+                        todo.pop(0)
+                        counts["skipped"] += 1
+                        event("skip", job=job, reason=reason)
+                        continue
+                    wt = weight(job) if weight else 0.0
+                    if capacity is not None and running and sum(weights.values()) + wt > capacity:
+                        break                                  # wait until enough jobs finish
+                    todo.pop(0)
                     q = mp.Queue()
                     proc = mp.Process(target=_child, args=(work, job, q))
                     proc.start()
                     running[proc] = (job, q, time.time())
+                    weights[proc] = wt
                 time.sleep(0.2)
                 for proc, (job, q, start) in list(running.items()):
                     outcome, row, detail = None, None, ""
@@ -239,6 +259,7 @@ def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadl
                         if attempts[job] <= retries:
                             proc.join()
                             del running[proc]
+                            weights.pop(proc, None)
                             todo.insert(0, job)
                             counts["retried"] += 1
                             event("retry", job=job, exitcode=proc.exitcode, attempt=attempts[job])
@@ -251,6 +272,8 @@ def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadl
                         continue
                     proc.join()
                     del running[proc]
+                    weights.pop(proc, None)
+                    in_a_row = 0 if outcome == "ok" else in_a_row + 1
                     if outcome != "ok" and on_timeout:
                         row = on_timeout(job, outcome)
                     if row is not None:
@@ -264,6 +287,11 @@ def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadl
                             p.kill()
                         event("abort", reason=f"first {fail_fast} jobs all failed", counts=counts)
                         raise SystemExit(f"first {fail_fast} jobs all failed; see {log}")
+                    if max_failures_in_a_row and in_a_row >= max_failures_in_a_row:
+                        for p in running:
+                            p.kill()
+                        event("abort", reason=f"{in_a_row} jobs in a row failed", counts=counts)
+                        raise SystemExit(f"{in_a_row} jobs in a row failed (last: {detail[:200]}); see {log}")
                     if finished % progress == 0:
                         print(f"{finished} {job} {outcome} {time.time() - t0:.0f}s", flush=True)
                 if time.time() - last_beat > heartbeat:
