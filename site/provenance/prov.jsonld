@@ -463,7 +463,7 @@
       "rdfs:label": "docs/math/certified-l-values.md",
       "pc:kind": "report",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/math/certified-l-values.md",
-      "pc:sha256": "c8d6934c18b668460b6c96180003ee58e5ab1afdbc088127ce44e88f933cd28f"
+      "pc:sha256": "243ae947a958affb451a0d395ac4995671521e6edc97a5ac7e8474951a1733a4"
     },
     {
       "@id": "pc:file/docs/math/covering-bielliptic-qc.md",
@@ -639,7 +639,7 @@
       "rdfs:label": "reports/cycles/cycle-17.md",
       "pc:kind": "report",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/cycles/cycle-17.md",
-      "pc:sha256": "6ee30018773e233ced11a1377da5f93a2eb3dffd68bc3308a2e7ce066449c421"
+      "pc:sha256": "1b3581fdd6483bc741514fce05b4dac2a8d09ed68402d99678f04c95665f7d44"
     },
     {
       "@id": "pc:file/reports/literature/2026-12-17-novelty-review-r012-r014.md",
@@ -810,6 +810,14 @@
       "pc:sha256": "2c73ae530ab351b4295dc7745ad761a65617eefd00e6c19c4faa2bf563f63a45"
     },
     {
+      "@id": "pc:file/reports/reviews/2026-12-22T0145-chatgpt-review-r021-lvalues/report.md",
+      "@type": "prov:Entity",
+      "rdfs:label": "reports/reviews/2026-12-22T0145-chatgpt-review-r021-lvalues/report.md",
+      "pc:kind": "verification-evidence",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/reviews/2026-12-22T0145-chatgpt-review-r021-lvalues/report.md",
+      "pc:sha256": "a35b0d8fe7a6f2b76946c96721deecd24fa175d0d36850b6eed3dbb37ac5dbc5"
+    },
+    {
       "@id": "pc:file/src/covering_census.py",
       "@type": "prov:Entity",
       "rdfs:label": "src/covering_census.py",
@@ -895,7 +903,7 @@
       "rdfs:label": "src/lcert/__init__.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/lcert/__init__.py",
-      "pc:sha256": "930ece4b136a562d1a388693bf969fa14dfd99c26036dd24458b9ae6c8c01a92"
+      "pc:sha256": "65e75fd54ba280469451dc1f4820d5e109028b2d677a25691ef42083bbafc802"
     },
     {
       "@id": "pc:file/src/lcert/lcert.c",
@@ -903,7 +911,7 @@
       "rdfs:label": "src/lcert/lcert.c",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/lcert/lcert.c",
-      "pc:sha256": "4c1a5405bba8cc85c7bede5726bdb96dd92f26e635122d13d74af4375ceef4f3"
+      "pc:sha256": "f3f297e999d2737e34b8a2d1e793159d4b84468a01c6efc3c3c01dfc5ccc7f9c"
     },
     {
       "@id": "pc:file/src/lcert_census.py",
@@ -2460,6 +2468,20 @@
       ],
       "pc:method": "Independent review at commit 02af237: confirmed the candidate selection, root numbers and conductors (Magma), the dyadic q floors and tail bounds, and the first 2,000 terms of both sums; the full Magma L-value runs failed with a server error. Disputed the wording that the 80 small sums imply analytic rank at least 2 (corrected)",
       "pc:outcome": "disputed"
+    },
+    {
+      "@id": "pc:activity/check-r-021-03",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #3 of R-021",
+      "prov:wasAssociatedWith": [
+        "pc:agent/chatgpt-openai-model-luna-6-reasoning-extra-high"
+      ],
+      "prov:used": [
+        "pc:result/R-021",
+        "pc:file/reports/reviews/2026-12-22T0145-chatgpt-review-r021-lvalues/report.md"
+      ],
+      "pc:method": "Independent review at commit e4de306: all 896 invariant records recomputed with standalone PARI/GP 2.19.1; independent C sums with their own sieve for the two R-021 curves and five later certificates (agreement with the stored sums within 3e-15; enclosures of L(E,1) bounded away from 0; L(E,1)/Omega close to k/t^2); exact rational checks of the dyadic floors and tail bounds. Found that the general code used 80-digit floating evaluations for Qd and the tail and had no underflow guard; both fixed and all stored certificates rechecked (tests/test_lcert_exact_bounds.py)",
+      "pc:outcome": "confirmed"
     },
     {
       "@id": "pc:activity/check-r-022-01",

@@ -1,0 +1,34 @@
+{
+  "m": "144",
+  "n": "137",
+  "curve": "uv",
+  "command": [
+    "/workspace/scratch/304ccd74a7d6/review_e4/sum-run/independent_sum",
+    "2510854705336278",
+    "137793058",
+    "9223370880319785024",
+    "[1, 0, 0, -52247761455219964, 4007776026049591899156944]"
+  ],
+  "build": [
+    "gcc",
+    "-O3",
+    "-std=c11",
+    "-D_DEFAULT_SOURCE",
+    "-fno-fast-math",
+    "-I/workspace/scratch/304ccd74a7d6/local_tools/pari/include",
+    "/workspace/scratch/304ccd74a7d6/review_e4/output/evidence/independent_sum.c",
+    "-L/workspace/scratch/304ccd74a7d6/local_tools/pari/lib",
+    "-Wl,-rpath,/workspace/scratch/304ccd74a7d6/local_tools/pari/lib",
+    "-lpari",
+    "-lgmp",
+    "-lm",
+    "-o",
+    "review_e4/sum-run/independent_sum"
+  ],
+  "timeout_seconds": 1200,
+  "status": "ok",
+  "stdout": "S 1.093033280327872526667e+01\nABSUM 4.508486131996760601037e+03\nCOMPENSATED 1.093033280327872481912e+01\n",
+  "stderr": "prime 10000019\n",
+  "returncode": 0,
+  "seconds": 298.825
+}

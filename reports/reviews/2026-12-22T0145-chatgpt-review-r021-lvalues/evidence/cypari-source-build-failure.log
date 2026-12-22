@@ -1,0 +1,103 @@
+Collecting cypari2==2.2.4
+  Using cached cypari2-2.2.4.tar.gz (692 kB)
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): still running...
+  Preparing metadata (pyproject.toml): finished with status 'error'
+  error: subprocess-exited-with-error
+  
+  × Preparing metadata (pyproject.toml) did not run successfully.
+  │ exit code: 1
+  ╰─> [80 lines of output]
+      + meson setup /tmp/pip-install-hdr34xzq/cypari2_b41f6a5ae0a5407cbfe3f0887b45b2e5 /tmp/pip-install-hdr34xzq/cypari2_b41f6a5ae0a5407cbfe3f0887b45b2e5/.mesonpy-giyce9y1 -Dbuildtype=release -Db_ndebug=if-release -Db_vscrt=md --native-file=/tmp/pip-install-hdr34xzq/cypari2_b41f6a5ae0a5407cbfe3f0887b45b2e5/.mesonpy-giyce9y1/meson-python-native-file.ini
+      The Meson build system
+      Version: 1.13.0
+      Source dir: /tmp/pip-install-hdr34xzq/cypari2_b41f6a5ae0a5407cbfe3f0887b45b2e5
+      Build dir: /tmp/pip-install-hdr34xzq/cypari2_b41f6a5ae0a5407cbfe3f0887b45b2e5/.mesonpy-giyce9y1
+      Build type: native build
+      Project name: cypari2
+      Project version: 2.2.4
+      C compiler for the host machine: cc (gcc 14.2.0 "cc (Debian 14.2.0-19) 14.2.0")
+      C linker for the host machine: cc ld.bfd 2.44
+      Cython compiler for the host machine: cython (cython 3.1.8)
+      Host machine cpu family: x86_64
+      Host machine cpu: x86_64
+      Program python found: YES (/workspace/scratch/304ccd74a7d6/local_tools/venv-pari219/bin/python)
+      Run-time dependency gmp found: YES 6.3.0
+      Has header "pari/pari.h" : YES
+      Has header "pari/pari.h" : YES
+      Library pari found: YES
+      Checking if "pari version" with dependencies -lpari, gmp runs: YES
+      Message: PARI Version: [2, 19, 1]
+      Checking if "pari datadir" with dependencies -lpari, gmp runs: YES
+      Message: PARI Datadir: /workspace/scratch/304ccd74a7d6/local_tools/pari/share/pari
+      ../meson.build:136: WARNING: '/tmp/pip-install-hdr34xzq/cypari2_b41f6a5ae0a5407cbfe3f0887b45b2e5/.mesonpy-giyce9y1/cypari2/auto_paridecl.pxd' is a generated file, and should be passed by reference instead of string name. This will become a hard error in Meson 2.0
+      ../meson.build:136: WARNING: '/tmp/pip-install-hdr34xzq/cypari2_b41f6a5ae0a5407cbfe3f0887b45b2e5/.mesonpy-giyce9y1/cypari2/auto_gen.pxi' is a generated file, and should be passed by reference instead of string name. This will become a hard error in Meson 2.0
+      ../meson.build:136: WARNING: '/tmp/pip-install-hdr34xzq/cypari2_b41f6a5ae0a5407cbfe3f0887b45b2e5/.mesonpy-giyce9y1/cypari2/auto_instance.pxi' is a generated file, and should be passed by reference instead of string name. This will become a hard error in Meson 2.0
+      Found pkg-config: YES (/usr/bin/pkg-config) 1.8.1
+      Run-time dependency python found: YES 3.12
+      Configuring cypari2.py using configuration
+      Build targets in project: 9
+      
+      cypari2 2.2.4
+      
+        User defined options
+          Native files: /tmp/pip-install-hdr34xzq/cypari2_b41f6a5ae0a5407cbfe3f0887b45b2e5/.mesonpy-giyce9y1/meson-python-native-file.ini
+          b_ndebug    : if-release
+          b_vscrt     : md
+          buildtype   : release
+      
+      Found ninja-1.13.2.git.kitware.jobserver-pipe-1 at /workspace/scratch/304ccd74a7d6/local_tools/venv-pari219/bin/ninja
+      + /workspace/scratch/304ccd74a7d6/local_tools/venv-pari219/bin/ninja
+      [1/27] Compiling Cython source /tmp/pip-install-hdr34xzq/cypari2_b41f6a5ae0a5407cbfe3f0887b45b2e5/cypari2/string_utils.pyx
+      [2/27] Compiling Cython source /tmp/pip-install-hdr34xzq/cypari2_b41f6a5ae0a5407cbfe3f0887b45b2e5/cypari2/custom_block.pyx
+      [3/27] Compiling C object cypari2/custom_block.cpython-312-x86_64-linux-gnu.so.p/meson-generated_custom_block.pyx.c.o
+      [4/27] Linking target cypari2/custom_block.cpython-312-x86_64-linux-gnu.so
+      [5/27] Compiling Cython source /tmp/pip-install-hdr34xzq/cypari2_b41f6a5ae0a5407cbfe3f0887b45b2e5/cypari2/convert.pyx
+      [6/27] Compiling C object cypari2/string_utils.cpython-312-x86_64-linux-gnu.so.p/meson-generated_string_utils.pyx.c.o
+      [7/27] Linking target cypari2/string_utils.cpython-312-x86_64-linux-gnu.so
+      [8/27] Compiling Cython source /tmp/pip-install-hdr34xzq/cypari2_b41f6a5ae0a5407cbfe3f0887b45b2e5/tests/test.pyx
+      [9/27] Compiling Cython source /tmp/pip-install-hdr34xzq/cypari2_b41f6a5ae0a5407cbfe3f0887b45b2e5/cypari2/stack.pyx
+      [10/27] Compiling Cython source /tmp/pip-install-hdr34xzq/cypari2_b41f6a5ae0a5407cbfe3f0887b45b2e5/cypari2/closure.pyx
+      [11/27] Compiling Cython source /tmp/pip-install-hdr34xzq/cypari2_b41f6a5ae0a5407cbfe3f0887b45b2e5/cypari2/handle_error.pyx
+      [12/27] Compiling C object tests/test.cpython-312-x86_64-linux-gnu.so.p/meson-generated_test.pyx.c.o
+      [13/27] Linking target tests/test.cpython-312-x86_64-linux-gnu.so
+      [14/27] Compiling C object cypari2/convert.cpython-312-x86_64-linux-gnu.so.p/meson-generated_convert.pyx.c.o
+      [15/27] Linking target cypari2/convert.cpython-312-x86_64-linux-gnu.so
+      [16/27] Compiling C object cypari2/closure.cpython-312-x86_64-linux-gnu.so.p/meson-generated_closure.pyx.c.o
+      [17/27] Linking target cypari2/closure.cpython-312-x86_64-linux-gnu.so
+      [18/27] Compiling C object cypari2/stack.cpython-312-x86_64-linux-gnu.so.p/meson-generated_stack.pyx.c.o
+      [19/27] Linking target cypari2/stack.cpython-312-x86_64-linux-gnu.so
+      [20/27] Compiling C object cypari2/handle_error.cpython-312-x86_64-linux-gnu.so.p/meson-generated_handle_error.pyx.c.o
+      [21/27] Linking target cypari2/handle_error.cpython-312-x86_64-linux-gnu.so
+      [22/27] Compiling Cython source /tmp/pip-install-hdr34xzq/cypari2_b41f6a5ae0a5407cbfe3f0887b45b2e5/cypari2/pari_instance.pyx
+      warning: /tmp/pip-install-hdr34xzq/cypari2_b41f6a5ae0a5407cbfe3f0887b45b2e5/cypari2/pari_instance.pyx:588:8: The 'IF' statement is deprecated and will be removed in a future Cython version. Consider using runtime conditions or C macros instead. See https://github.com/cython/cython/issues/4310
+      warning: /tmp/pip-install-hdr34xzq/cypari2_b41f6a5ae0a5407cbfe3f0887b45b2e5/cypari2/pari_instance.pyx:1420:0: The 'IF' statement is deprecated and will be removed in a future Cython version. Consider using runtime conditions or C macros instead. See https://github.com/cython/cython/issues/4310
+      [23/27] Compiling Cython source /tmp/pip-install-hdr34xzq/cypari2_b41f6a5ae0a5407cbfe3f0887b45b2e5/cypari2/gen.pyx
+      warning: /tmp/pip-install-hdr34xzq/cypari2_b41f6a5ae0a5407cbfe3f0887b45b2e5/cypari2/gen.pyx:2030:4: __nonzero__ was removed in Python 3; use __bool__ instead
+      [24/27] Compiling C object cypari2/pari_instance.cpython-312-x86_64-linux-gnu.so.p/meson-generated_pari_instance.pyx.c.o
+      FAILED: [code=1] cypari2/pari_instance.cpython-312-x86_64-linux-gnu.so.p/meson-generated_pari_instance.pyx.c.o
+      cc -Icypari2/pari_instance.cpython-312-x86_64-linux-gnu.so.p -Icypari2 -I../cypari2 -I. -I.. -I../../../../workspace/scratch/304ccd74a7d6/local_tools/venv-pari219/lib/python3.12/site-packages/cysignals -I/install/include/python3.12 -I/opt/codex/runtimes/codex-primary-runtime/dependencies/python/include/python3.12 -fvisibility=hidden -fdiagnostics-color=always -DNDEBUG -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -std=c17 -O3 -D_DEFAULT_SOURCE -fPIC -MD -MQ cypari2/pari_instance.cpython-312-x86_64-linux-gnu.so.p/meson-generated_pari_instance.pyx.c.o -MF cypari2/pari_instance.cpython-312-x86_64-linux-gnu.so.p/meson-generated_pari_instance.pyx.c.o.d -o cypari2/pari_instance.cpython-312-x86_64-linux-gnu.so.p/meson-generated_pari_instance.pyx.c.o -c cypari2/pari_instance.cpython-312-x86_64-linux-gnu.so.p/pari_instance.pyx.c
+      cypari2/pari_instance.cpython-312-x86_64-linux-gnu.so.p/pari_instance.pyx.c: In function ‘__pyx_pf_7cypari2_13pari_instance_4Pari_46init_primes’:
+      cypari2/pari_instance.cpython-312-x86_64-linux-gnu.so.p/pari_instance.pyx.c:280223:3: error: too few arguments to function ‘initprimetable’
+      280223 |   initprimetable(__pyx_v_M);
+             |   ^~~~~~~~~~~~~~
+      In file included from /workspace/scratch/304ccd74a7d6/local_tools/pari/include/pari/pari.h:47,
+                       from cypari2/pari_instance.cpython-312-x86_64-linux-gnu.so.p/pari_instance.pyx.c:1135:
+      /workspace/scratch/304ccd74a7d6/local_tools/pari/include/pari/paridecl.h:3791:9: note: declared here
+       3791 | void    initprimetable(ulong maxnum, ulong factorlimit);
+            |         ^~~~~~~~~~~~~~
+      [25/27] Compiling C object cypari2/gen.cpython-312-x86_64-linux-gnu.so.p/meson-generated_gen.pyx.c.o
+      ninja: build stopped: subcommand failed.
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+error: metadata-generation-failed
+
+× Encountered error while generating package metadata.
+╰─> cypari2
+
+note: This is an issue with the package mentioned above, not pip.
+hint: See above for details.

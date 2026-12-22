@@ -15,7 +15,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "dce61e31c61d749096f2d84c19976977242cf01b0fe380fe0b6a21475147f61c",
+        "sha256": "0e132fcd18944a6d1862d369bec9d64e35b9ed5ab95ba57a5c08b9290b142b27",
         "repositoryPath": "site/integration-surface.json",
         "license": "CC-BY-4.0",
         "spec": "PerfectCuboid-Integration-Surface-1.0.0",
@@ -37,7 +37,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "8ed3918d6e0aaae87ae547b4a487440596b529c9d43a0214e687ceb25e30c0d9",
+        "sha256": "30864906508745ce454c6353ddd386d7454cdb4383b9a04062248930c0849817",
         "repositoryPath": "site/okf/bundle.json",
         "license": "CC-BY-4.0",
         "spec": "OKF-0.3",
@@ -81,7 +81,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "b19137f3b9149cc503db8e618e1d157abdaa1b1a3d0e6f647d365268f8c9f266",
+        "sha256": "aa2a0367b657995d400e2fc68734f59f10f88eb4637a21ee2e3b6e833c555d43",
         "repositoryPath": "site/provenance/prov.jsonld",
         "license": "CC-BY-4.0",
         "spec": "W3C-PROV-DM",
@@ -103,7 +103,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "dbdafb1cb8977a57a95c8f003a60c117a393b789ae3920d62b1d9be3cefa64ba",
+        "sha256": "daed282ae25fd967ef370f2e03004d24fdde955e0244e9f0910f549594dd4b94",
         "repositoryPath": "site/ro-crate-metadata.json",
         "license": "CC-BY-4.0",
         "spec": "RO-Crate-1.1",
@@ -169,7 +169,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "d2d116e52261f7356ee5ca26912a5b6ef45349dc177468a6b8bab0aa72eeac26",
+        "sha256": "ce8dcf90a3cbadfdf33548381a7aa7a203ee090340f12246ee4432ae5dd1171e",
         "repositoryPath": "results/ledger.json",
         "license": "CC-BY-4.0",
         "spec": "JSON-Schema-2020-12",

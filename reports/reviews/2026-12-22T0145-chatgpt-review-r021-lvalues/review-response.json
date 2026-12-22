@@ -1,0 +1,202 @@
+{
+  "reviewer": "ChatGPT (OpenAI)",
+  "model": "6 Luna",
+  "model_version": "6 Luna as displayed; separate build not shown",
+  "reasoning_setting": "Extra High",
+  "interface": "ChatGPT Work Mode agent",
+  "tools": [
+    "Web search and reading",
+    "Shell and file reading",
+    "Python 3.12.16",
+    "GCC 14.2.0",
+    "PARI/GP and libPARI 2.19.1",
+    "cypari2 2.2.4 with PARI 2.17.2",
+    "pytest 9.2.0",
+    "SymPy 1.14.0",
+    "jsonschema 4.26.0",
+    "Lean 4.37.0 version check"
+  ],
+  "date": "2026-12-22",
+  "started": "2026-12-22T00:55:51-05:00",
+  "commit": "e4de306f984a5ae08fe68d4c783acc481ca4112d",
+  "custom_instructions_or_memory": "Custom instructions, project instructions and conversation memory were active.",
+  "read_all_files": true,
+  "report": "report.md",
+  "verdicts": [
+    {
+      "id": "R-021",
+      "verdict": "confirmed",
+      "method": "Recomputed all 896 invariant records with standalone GP, audited the selection and counts, independently summed both ledger L-series with explicit bounds, and replayed the covering sieve for (109,84).",
+      "evidence": [
+        "report.md",
+        "evidence/counts.json",
+        "evidence/invariants.jsonl",
+        "evidence/proven-metadata.json",
+        "evidence/comparison.json",
+        "evidence/cert-bounds.json",
+        "evidence/covering-replay.json",
+        "evidence/pari-lvalues/"
+      ],
+      "prior_work": [
+        "atmaninfinity2026",
+        "cremona1997",
+        "breuil2001",
+        "darmon2004"
+      ],
+      "notes": "Computational counts and sample nonvanishing reproduce. Fiber exclusions use the prior covering/face lemmas and sieve soundness. The generic certificate implementation has proof gaps in its floating transcendental enclosures and underflow assumptions. The report details these limitations. Direct ellL1 attempts are separately recorded."
+    }
+  ],
+  "sources": [
+    {
+      "id": "atmaninfinity2026",
+      "title": "PerfectCuboid",
+      "authors": "AtmanInfinity and project contributors",
+      "year": 2026,
+      "used_for": "R-021, cycles 15–16, covering and face exclusion notes, source code and data",
+      "url": "https://github.com/AtmanInfinity/PerfectCuboid/tree/e4de306f984a5ae08fe68d4c783acc481ca4112d",
+      "urldate": "2026-12-22",
+      "version": "e4de306f984a5ae08fe68d4c783acc481ca4112d",
+      "venue": "Supplied git archive; public Git object not authenticated"
+    },
+    {
+      "id": "cremona1997",
+      "title": "Algorithms for Modular Elliptic Curves",
+      "authors": "John E. Cremona",
+      "year": 1997,
+      "used_for": "§2.11, Proposition 2.11.1 and equation 2.11.2",
+      "url": "https://johncremona.github.io/book/fulltext/chapter2.pdf",
+      "urldate": "2026-12-22",
+      "venue": "2nd edition, Cambridge University Press"
+    },
+    {
+      "id": "breuil2001",
+      "title": "On the modularity of elliptic curves over Q: wild 3-adic exercises",
+      "authors": "Christophe Breuil; Brian Conrad; Fred Diamond; Richard Taylor",
+      "year": 2001,
+      "used_for": "Theorem A, modularity over Q",
+      "url": "https://math.stanford.edu/~conrad/papers/tswfinal.pdf",
+      "urldate": "2026-12-22",
+      "venue": "Journal of the American Mathematical Society 14, 843–939",
+      "doi": "10.1090/S0894-0347-01-00370-8"
+    },
+    {
+      "id": "darmon2004",
+      "title": "Rational Points on Modular Elliptic Curves",
+      "authors": "Henri Darmon",
+      "year": 2004,
+      "used_for": "§§3.7–3.9, Theorem 3.22. Secondary account of Gross–Zagier and Kolyvagin.",
+      "url": "https://math.mcgill.ca/darmon/pub/Articles/Research/36.NSF-CBMS/chapter.pdf",
+      "urldate": "2026-12-22",
+      "venue": "CBMS Regional Conference Series in Mathematics 101, American Mathematical Society"
+    },
+    {
+      "id": "sutherland2015",
+      "title": "18.783 Elliptic Curves, Lecture 8",
+      "authors": "Andrew V. Sutherland",
+      "year": 2015,
+      "used_for": "§8.1, Theorem 8.1. Lecture account of Hasse’s bound.",
+      "url": "https://math.mit.edu/classes/18.783/2015/LectureNotes8.pdf",
+      "urldate": "2026-12-22"
+    },
+    {
+      "id": "parigroup2026",
+      "title": "PARI/GP and libPARI",
+      "authors": "The PARI Group",
+      "year": 2026,
+      "used_for": "ellap, ellan, ellrank, ellisomat, ellglobalred, ellrootno, elltors, ellL1, E.omega; local executable and official manual",
+      "url": "https://pari.math.u-bordeaux.fr/dochtml/html-stable/Elliptic_curves.html",
+      "urldate": "2026-12-22",
+      "version": "2.19.1"
+    },
+    {
+      "id": "parigroup2025",
+      "title": "PARI bundled with cypari2 wheel",
+      "authors": "The PARI Group",
+      "year": 2025,
+      "used_for": "Version reported by cypari2 during repository tests and bound comparisons",
+      "url": "https://pari.math.u-bordeaux.fr/archives/pari-announce-25/msg00001.html",
+      "urldate": "2026-12-22",
+      "version": "2.17.2"
+    },
+    {
+      "id": "defeo2025",
+      "title": "CyPari 2",
+      "authors": "Luca De Feo; Vincent Delecroix; Jeroen Demeyer; Vincent Klein",
+      "year": 2025,
+      "used_for": "Installed wheel metadata, PARI interface and repository tests",
+      "url": "https://pypi.org/project/cypari2/2.2.4/",
+      "urldate": "2026-12-22",
+      "version": "2.2.4"
+    },
+    {
+      "id": "python2026",
+      "title": "Python",
+      "authors": "Python Software Foundation",
+      "year": 2026,
+      "used_for": "Python 3.12 runtime and standard library",
+      "url": "https://docs.python.org/3.12/",
+      "urldate": "2026-12-22",
+      "version": "3.12.16"
+    },
+    {
+      "id": "krekel2026",
+      "title": "pytest",
+      "authors": "Holger Krekel and pytest contributors",
+      "year": 2026,
+      "used_for": "Repository test runner",
+      "url": "https://pypi.org/project/pytest/9.2.0/",
+      "urldate": "2026-12-22",
+      "version": "9.2.0"
+    },
+    {
+      "id": "sympy2025",
+      "title": "SymPy",
+      "authors": "SymPy development team",
+      "year": 2025,
+      "used_for": "Installed and version checked",
+      "url": "https://pypi.org/project/sympy/1.14.0/",
+      "urldate": "2026-12-22",
+      "version": "1.14.0"
+    },
+    {
+      "id": "berman2026",
+      "title": "jsonschema",
+      "authors": "Julian Berman and contributors",
+      "year": 2026,
+      "used_for": "Response schema validation",
+      "url": "https://pypi.org/project/jsonschema/4.26.0/",
+      "urldate": "2026-12-22",
+      "version": "4.26.0"
+    },
+    {
+      "id": "leanfro2026",
+      "title": "Lean 4",
+      "authors": "Lean FRO and contributors",
+      "year": 2026,
+      "used_for": "Toolchain installation and version check only",
+      "url": "https://github.com/leanprover/lean4/releases/tag/v4.37.0",
+      "urldate": "2026-12-22",
+      "version": "4.37.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d"
+    },
+    {
+      "id": "gccdevelopers2024",
+      "title": "GNU Compiler Collection",
+      "authors": "GCC developers",
+      "year": 2024,
+      "used_for": "Compile project and independent C kernels",
+      "url": "https://gcc.gnu.org/gcc-14/",
+      "urldate": "2026-12-22",
+      "version": "14.2.0 (Debian 14.2.0-19)"
+    },
+    {
+      "id": "gmplib2023",
+      "title": "GNU Multiple Precision Arithmetic Library",
+      "authors": "GMP contributors",
+      "year": 2023,
+      "used_for": "Linked arithmetic library reported by GP",
+      "url": "https://gmplib.org/list-archives/gmp-announce/2023-July/000050.html",
+      "urldate": "2026-12-22",
+      "version": "6.3.0"
+    }
+  ]
+}

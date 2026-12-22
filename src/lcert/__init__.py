@@ -31,17 +31,81 @@ U = Fraction(1, 2**64)          # unit roundoff of a 64-bit significand
 ALLOWANCE = 32                  # rounding allowance factor; docs/math/certified-l-values.md derives 18
 
 
+P_BITS = 256                    # fixed-point precision of the directed tail power
+
+
+def _arctan_inv(k, terms):
+    """Exact enclosure (lo, hi) of arctan(1/k) for integer k > 1: alternating series, error below the next term."""
+    s, x2 = Fraction(0), Fraction(1, k * k)
+    t = Fraction(1, k)
+    for j in range(terms):
+        s += t / (2 * j + 1) if j % 2 == 0 else -t / (2 * j + 1)
+        t *= x2
+    err = t / (2 * terms + 1)
+    return s - err, s + err
+
+
+def pi_bounds():
+    """Exact rational lo < pi < hi from Machin's formula pi = 16 arctan(1/5) - 4 arctan(1/239), width < 10^-80."""
+    a_lo, a_hi = _arctan_inv(5, 60)
+    b_lo, b_hi = _arctan_inv(239, 20)
+    return 16 * a_lo - 4 * b_hi, 16 * a_hi - 4 * b_lo
+
+
+def _round(x, bits, up):
+    """x rounded to a multiple of 2^-bits, down or up (directed)."""
+    num = x.numerator << bits
+    v = -((-num) // x.denominator) if up else num // x.denominator
+    return Fraction(v, 1 << bits)
+
+
+def _exp_neg(x, terms=60):
+    """Exact enclosure of exp(-x) for 0 < x < 2: Taylor sum, Lagrange remainder at most x^(K+1)/(K+1)!."""
+    s, t = Fraction(0), Fraction(1)
+    for k in range(terms + 1):
+        s += t
+        t *= -x / (k + 1)
+    return s - abs(t), s + abs(t)
+
+
+def q_bounds(N):
+    """Exact rational lo <= exp(-2 pi / sqrt N) <= hi, width far below 2^-63 (no floating point)."""
+    pi_lo, pi_hi = pi_bounds()
+    r = math.isqrt(N * 10**160)
+    s_lo, s_hi = Fraction(r, 10**80), Fraction(r + 1, 10**80)            # s_lo <= sqrt(N) < s_hi
+    x_lo = _round(2 * pi_lo / s_hi, 320, up=False)
+    x_hi = _round(2 * pi_hi / s_lo, 320, up=True)
+    if not 0 < x_lo <= x_hi < 2:
+        raise ValueError("conductor too small for lcert")
+    return _exp_neg(x_hi)[0], _exp_neg(x_lo)[1]
+
+
+def pow_up(Xnum, k, bits=P_BITS):
+    """Upper bound, as a Fraction, for (Xnum / 2^bits)^k with 0 < Xnum < 2^bits: square-and-multiply in
+    fixed point with every product rounded up, so each step can only overestimate."""
+    one = 1 << bits
+    r, b = one, Xnum
+    while k:
+        if k & 1:
+            r = -((-r * b) >> bits)
+        b = -((-b * b) >> bits)
+        k >>= 1
+    return Fraction(r, one)
+
+
 def bounds(pari, N, B):
     """(Qd, tail): Qd = floor(q 2^63) for q = exp(-2 pi / sqrt N), and an upper bound for the tail
-    |2 sum_{n>B} a_n/n q^n| <= 4 qh^(B+1) / (1 - qh), qh = (Qd + 1) / 2^63 > q, as a Fraction."""
-    old = pari.default("realprecision")
-    pari.set_real_precision(80)
-    try:
-        Qd = int(pari(f"floor(exp(-2*Pi/sqrt({N})) * 2^63)"))
-        t = int(pari(f"my(qh = ({Qd} + 1) / 2^63); ceil(4 * exp(({B} + 1) * log(qh)) / (1 - qh) * 10^40)"))
-        tail = Fraction(t + 1, 10**40) * (1 + Fraction(1, 10**30))
-    finally:
-        pari.set_real_precision(int(old))
+    |2 sum_{n>B} a_n/n q^n| <= 4 qh^(B+1) / (1 - qh), qh = (Qd + 1) / 2^63 > q, as a Fraction.
+
+    Both are proved with exact rational arithmetic (q_bounds, pow_up); no floating-point or library
+    transcendental function is used. Fails fast if the enclosure of q cannot decide the floor.
+    The pari argument is kept for compatibility and not used."""
+    q_lo, q_hi = q_bounds(N)
+    Qd = (q_lo.numerator << 63) // q_lo.denominator
+    if Fraction(Qd + 1, 2**63) <= q_hi:
+        raise ValueError("enclosure of q does not decide floor(q 2^63)")
+    qh = Fraction(Qd + 1, 2**63)
+    tail = 4 * pow_up((Qd + 1) << (P_BITS - 63), B + 1) / (1 - qh)
     return Qd, tail
 
 

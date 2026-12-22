@@ -11,7 +11,7 @@
  * long double, with qd^n built by repeated multiplication (no libm calls in the sum). The caller
  * adds the tail bound and a rounding allowance proved under these checked conditions:
  * long double has a 64-bit significand, the rounding mode is round-to-nearest, 1/8 <= qd < 1
- * and B <= 10^9. The program refuses to run otherwise.
+ * and B <= 10^9, and q^B stays well inside the normal range. The program refuses to run otherwise.
  *
  * Build: gcc -O2 -o lcert lcert.c -lm
  */
@@ -73,6 +73,11 @@ int main(void) {
         S += t;
         absum += (t < 0 ? -t : t);
     }
+    /* Underflow guard (review of 2026-12-22): power is non-increasing, so if the last one is at least
+     * 2^64 LDBL_MIN, every power and every non-zero term (|2 a_n / n| >= 2 / B > 2^-30) is a normal
+     * number and the relative-error bound holds; a sum that cancels into the subnormal range is
+     * computed exactly. Otherwise the bound is not proved, so refuse. */
+    if (power < LDBL_MIN * 0x1p64L) return fail("q^B too small: possible underflow");
     printf("S %.21Le\nABSUM %.21Le\n", S, absum);
     free(spf); free(a);
     return 0;

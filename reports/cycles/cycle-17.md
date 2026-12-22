@@ -71,6 +71,12 @@ A follow-up review of `R-023` (same reviewer, commit `3e73b9c`;
 census with its own PARI/GP code: all 28,720 curves agree with the stored tables. Magma agreed on
 a 40-curve sample, controls included.
 
+A third review by the same reviewer (commit `e4de306`;
+[response](../reviews/2026-12-22T0145-chatgpt-review-r021-lvalues/response.md)) confirmed `R-021` and
+the five later certificates with an independent C sum, and found two gaps in the general L-value
+code (floating-point bounds for q and the tail; no underflow guard). Both are fixed, and every
+stored certificate was rechecked with the exact bounds.
+
 ## 6. Next
 
 - Record the isogenous-curve stage for 151 ≤ m ≤ 250, then L-values and the covering sieve there.

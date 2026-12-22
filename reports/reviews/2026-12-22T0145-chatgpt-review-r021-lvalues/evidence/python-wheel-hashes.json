@@ -1,0 +1,38 @@
+[
+  {
+    "name": "pytest",
+    "version": "9.2.0",
+    "filename": "pytest-9.2.0-py3-none-any.whl",
+    "url": "https://pypi.org/pypi/pytest/9.2.0/json",
+    "published_sha256": "07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588",
+    "actual_sha256": "07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588",
+    "match": true
+  },
+  {
+    "name": "cypari2",
+    "version": "2.2.4",
+    "filename": "cypari2-2.2.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "url": "https://pypi.org/pypi/cypari2/2.2.4/json",
+    "published_sha256": "d73ff3eaa67ceba6ffd4388f21755c062a6a841c9587dd397a823d113b40d321",
+    "actual_sha256": "d73ff3eaa67ceba6ffd4388f21755c062a6a841c9587dd397a823d113b40d321",
+    "match": true
+  },
+  {
+    "name": "sympy",
+    "version": "1.14.0",
+    "filename": "sympy-1.14.0-py3-none-any.whl",
+    "url": "https://pypi.org/pypi/sympy/1.14.0/json",
+    "published_sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5",
+    "actual_sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5",
+    "match": true
+  },
+  {
+    "name": "jsonschema",
+    "version": "4.26.0",
+    "filename": "jsonschema-4.26.0-py3-none-any.whl",
+    "url": "https://pypi.org/pypi/jsonschema/4.26.0/json",
+    "published_sha256": "d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce",
+    "actual_sha256": "d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce",
+    "match": true
+  }
+]

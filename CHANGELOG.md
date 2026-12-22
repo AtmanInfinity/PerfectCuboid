@@ -27,6 +27,9 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 
 ### Fixed
 
+- `src/lcert`: the dyadic q and the tail bound are now proved by exact rational arithmetic, and the
+  C sum refuses inputs whose powers could underflow; every stored certificate still holds
+  (external review of 2026-12-22, 01:45).
 - `R-021`: the 80 L-value sums below 10^-4 no longer claim analytic rank at least 2; the test
   simply could not decide them (external review of 2026-12-22).
 - `R-022`: two of the 38 curves had PARI bound 0 to 4, not 0 or 2; no count changes (same review).

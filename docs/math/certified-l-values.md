@@ -14,7 +14,7 @@ L(E, 1) ≠ 0 the rank is 0 by Gross–Zagier [grosszagier1986] and Kolyvagin [k
 
 ## Error bounds
 
-Write q = exp(−2π/√N). The caller computes Qd = ⌊q·2⁶³⌋ with PARI at 80 digits, so the dyadic
+Write q = exp(−2π/√N). The caller computes Qd = ⌊q·2⁶³⌋ by exact rational arithmetic (below), so the dyadic
 number q_d = Qd/2⁶³ satisfies q_d ≤ q < q_d + 2⁻⁶³, and passes Qd to the program. The program
 forms Ŝ ≈ S_d = 2 Σ_{n ≤ B} (a_n / n) q_dⁿ and A ≈ Σ_{n ≤ B} |2 a_n q_dⁿ / n| in long double, with
 q_dⁿ built by repeated multiplication. Then
@@ -25,8 +25,7 @@ and the curve is certified only when |Ŝ| > T + R.
 
 - **Tail T.** |a_p| ≤ 2√p (Hasse) and multiplicativity give |a_n| ≤ d(n)√n, and d(n) ≤ 2√n,
   so |a_n| ≤ 2n. Hence |2 Σ_{n > B} (a_n / n) qⁿ| ≤ 4 q^{B+1} / (1 − q) ≤ 4 q_h^{B+1} / (1 − q_h)
-  with q_h = (Qd + 1)/2⁶³ > q. T is this last number, evaluated by PARI at 80 digits and rounded
-  up to an exact fraction.
+  with q_h = (Qd + 1)/2⁶³ > q. T is this last number, bounded above exactly (below).
 - **Rounding R.** The program refuses to run unless long double has a 64-bit significand (unit
   roundoff u = 2⁻⁶⁴), rounding is to nearest, 1/8 ≤ q_d < 1 and B ≤ 10⁹. Under these conditions
   (standard model, Higham [higham2002, ch. 3–4]):
@@ -34,7 +33,21 @@ and the curve is certified only when |Ŝ| > T + R.
   division, one product; 2a_n is exact); the recursive sum adds at most γ_{B−1} Σ|terms|; and
   replacing q by q_d changes the n-th term by at most 16 n u (1 + 17 n u) of its size, since
   0 ≤ q − q_d < 2u and q ≥ 1/8. Together this is at most 18 (B + 2) u A (1 + 10⁻⁸). The program uses
-  R = 32 (B + 2) u A, plus allowances for the last printed digit of Ŝ and A.
+  R = 32 (B + 2) u A, plus allowances for the last printed digit of Ŝ and A. The relative-error
+  argument needs every q_dⁿ and every term to be a normal number, so the program also refuses to
+  print a sum unless q_d^B ≥ 2⁶⁴ · LDBL_MIN; since |2a_n/n| ≥ 2/B, every non-zero term is then
+  normal, and a partial sum that cancels into the subnormal range is computed exactly.
+
+### Exact bounds for Qd and T
+
+`lcert.bounds` uses no floating point and no library transcendental function. π is enclosed by
+Machin's formula π = 16 arctan(1/5) − 4 arctan(1/239), each arctangent by its alternating series
+with the error below the next term (width under 10⁻⁸⁰). √N is enclosed by an integer square root at
+scale 10⁸⁰. These give x_lo ≤ 2π/√N ≤ x_hi, rounded outward to multiples of 2⁻³²⁰, and e^{−x} is
+enclosed by its Taylor polynomial of degree 60 plus or minus the Lagrange remainder x⁶¹/61!. Qd is
+the floor of 2⁶³ times the lower end; the code fails if the upper end reaches (Qd + 1)/2⁶³, so
+q_d ≤ q < q_h holds exactly. q_h^{B+1} is bounded above by square-and-multiply in 256-bit fixed
+point with every product rounded up, and T = 4 · that bound / (1 − q_h) is an exact fraction.
 
 The sum itself has no calls to `exp` or other library functions, so the bound does not depend on
 how a C library rounds them. `lcert_census.py` first tries B with T ≤ 1 and keeps that sum if it
@@ -49,7 +62,9 @@ and a_n multiplicatively.
 
 ## Checks
 
-`tests/test_lcert.py`: the published value of L(11a1, 1); agreement with PARI's `ellL1` on 14a1,
+`tests/test_lcert_exact_bounds.py`: the exact enclosures bracket PARI's value of q at 200 digits, the
+directed power is an upper bound, and every certified row in `data/lvalues/` still certifies with the
+exact T. `tests/test_lcert.py`: the published value of L(11a1, 1); agreement with PARI's `ellL1` on 14a1,
 15a1, 27a1, 36a1 and a cuboid pair curve; 389a1 (rank 2) is not certified; root number −1 is refused.
 
 ## History
@@ -57,6 +72,13 @@ and a_n multiplicatively.
 Rows computed before 2026-12-18 used `expl` for each term and an allowance of 10⁻¹² Σ|terms|, which
 is far above the real rounding error but not a proved bound. All certified rows were recomputed
 with the bounds above (see the review in `reports/reviews/2026-12-17T2349-chatgpt-independent-review/`).
+
+On 2026-12-22 an external review
+(`reports/reviews/2026-12-22T0145-chatgpt-review-r021-lvalues/`) found that Qd and T had been
+computed with PARI at 80 digits plus a margin, which is not a proved enclosure, and that the rounding
+argument did not exclude underflow. Both are now proved as above; every stored certified row was
+checked again with the exact T (`tests/test_lcert_exact_bounds.py`), and the review checked the
+seven curves of Cycle 17 independently.
 
 ## Limits
 

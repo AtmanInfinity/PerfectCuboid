@@ -1,0 +1,102 @@
+{
+  "repository": "https://github.com/AtmanInfinity/PerfectCuboid",
+  "commit": "e4de306f984a5ae08fe68d4c783acc481ca4112d",
+  "date": "2026-12-22",
+  "claims": [
+    {
+      "id": "R-021",
+      "statement": "On the 128 fibers left open by R-020, every test curve was classified by conductor, root number, torsion and 2-descent rank bounds (data/census/open_invariants_m101_150.csv). Of the 125 curves with root number +1, the required torsion, conductor below 2^64 and no earlier L-value run, the 82 with the smallest conductors (up to 3.36 × 10^15) were evaluated with src/lcert. L(E, 1) ≠ 0 is certified for E_- on (109, 84) (torsion 8; the fiber has other_classes = 0) and for the pair curve E_UV on (144, 137) (torsion 4), so both fibers are excluded (docs/math/covering-exclusions.md, docs/math/face-exclusion.md, docs/math/certified-l-values.md). For the other 80 the computed sum is below 10^-4, too small for the certificate to prove L(E, 1) ≠ 0; this does not show that L(E, 1) = 0, and those fibers stay open. Together with earlier results: 2,416 of 2,542 fibers excluded, 126 undecided (data/census/open_fibers_m101_150.csv).",
+      "status": "COMPUTATIONAL",
+      "evidence": [
+        "data/census/open_invariants_m101_150.csv",
+        "data/lvalues/jobs/lcert_c15_open_jobs.csv",
+        "data/lvalues/lcert_c15_open_m101_150.csv",
+        "data/census/open_fibers_m101_150.csv",
+        "src/open_invariants.py",
+        "src/lcert_census.py",
+        "src/lcert/lcert.c",
+        "src/fiber_status.py",
+        "reports/cycles/cycle-15.md",
+        "reports/cycles/cycle-16.md"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "data/census/open_fibers_m101_150.csv",
+      "sha256": "0aed8d60b8862d0d2bd0842407afa25449d9dd63de3329a65d47fe2e89dec8fa"
+    },
+    {
+      "path": "data/census/open_invariants_m101_150.csv",
+      "sha256": "128fb82ac2120c74f153efc3195b5af5e304cf2eb6c9f8461bf4053629f186ab"
+    },
+    {
+      "path": "data/lvalues/jobs/lcert_c15_open_jobs.csv",
+      "sha256": "618884fb1f5091bcc1a23323ba4a8a084169087b0e79e0bfe816d7f302605c50"
+    },
+    {
+      "path": "data/lvalues/lcert_c15_open_m101_150.csv",
+      "sha256": "d2c5c0050e70c749e52f05e4131b0ce6a0802287c3d20a7083c910cfeca99085"
+    },
+    {
+      "path": "docs/conventions/code.md",
+      "sha256": "ebdc9dd31bd2907fef6053638bd5083d10fa212a32655ecdff9412bc5bd2cb12"
+    },
+    {
+      "path": "docs/conventions/reviews.md",
+      "sha256": "cd562e350ece4ea65f467ac7c329ae3c29afa9a662644bae21d781f704697ae8"
+    },
+    {
+      "path": "docs/conventions/writing.md",
+      "sha256": "3beaa9780d143066243c1e7ee14982db7e3e2469004f9654435514593d73aebd"
+    },
+    {
+      "path": "docs/math/certified-l-values.md",
+      "sha256": "c8d6934c18b668460b6c96180003ee58e5ab1afdbc088127ce44e88f933cd28f"
+    },
+    {
+      "path": "reports/cycles/cycle-15.md",
+      "sha256": "b065cc815b5f940d8771cc46062717768a26880f353550616b5a81396acb9efa"
+    },
+    {
+      "path": "reports/cycles/cycle-16.md",
+      "sha256": "bc57603cb998fc2652e0a1a0d8c451e6e398b838c8316f14878b47b00fc29cb6"
+    },
+    {
+      "path": "src/fiber_status.py",
+      "sha256": "e9fc4392ae4463f903ec2cd46f725879db68084a0190dc5cc0e9a79a2fd63df4"
+    },
+    {
+      "path": "src/lcert/README.md",
+      "sha256": "e905bf8aa8aa798fcb6afd091c478a9fb9ab7ca6b3831f1203638ab2bd693e33"
+    },
+    {
+      "path": "src/lcert/__init__.py",
+      "sha256": "930ece4b136a562d1a388693bf969fa14dfd99c26036dd24458b9ae6c8c01a92"
+    },
+    {
+      "path": "src/lcert/lcert.c",
+      "sha256": "4c1a5405bba8cc85c7bede5726bdb96dd92f26e635122d13d74af4375ceef4f3"
+    },
+    {
+      "path": "src/lcert_census.py",
+      "sha256": "c333c9d1912e739f1125743bf9559919d9e43a48ad06b2a32f18892190bb2bdb"
+    },
+    {
+      "path": "src/open_invariants.py",
+      "sha256": "902037fd0fdadafdd2695363f8f61987729b9e71bcbe4d75ea6a0b2eb6b5140f"
+    },
+    {
+      "path": "lcert-certificates-sample.csv",
+      "sha256": "adf24ddb92519d5e2c3956178131e642af19ebbcaae440474ef1bbf695240923"
+    }
+  ],
+  "questions": [
+    "Follow-up to your reviews of 2026-12-22 (00:03 and 00:46). In the first, the full evaluation of the two certified L-values of R-021 could not be completed (Magma server error). Now that you can install PARI/GP, please check them independently. The commit is not yet public; repository-<sha>.zip is a full snapshot (git archive).",
+    "lcert-certificates-sample.csv lists 7 curves on which this project's certified L-value code (src/lcert, docs/math/certified-l-values.md) reports L(E, 1) != 0: the two in R-021, and five more found since by the same run and not yet in the ledger ((123,116) E_- and E_+, (125,102) E_+, (149,18) E_+, (140,137) E_UV). For each, first rebuild the curve yourself from m, n and the curve name (src/open_invariants.py, docs/math/covering-exclusions.md, docs/math/face-exclusion.md) and check that it is rationally isomorphic to the listed a_invariants, with the listed conductor, root number +1 and torsion equal to required_torsion.",
+    "Then compute L(E, 1) independently with PARI/GP 2.19.1 (for example lfun(lfuncreate(E), 1) or ellL1(E)), smallest conductor first. These conductors are 5.6e14 to 1.2e16, so each needs on the order of 10^8 coefficients: raise parisizemax (several GB), set a time limit, and record any run that does not finish (a timeout is not a result). Report L(E, 1), the precision, the run time and the exact commands.",
+    "For each curve where PARI finishes, check (a) that L(E, 1) is clearly nonzero, (b) that it is consistent with the project's sum S as defined in docs/math/certified-l-values.md, and (c) as a sanity check, that L(E, 1)/Omega (real period, ellperiods or E.omega, times the number of real components) is close to a rational number whose denominator divides the square of the torsion order, as the Birch and Swinnerton-Dyer formula predicts.",
+    "Separately, review whether the certificate in src/lcert proves L(E, 1) != 0 rigorously: the tail bound, the floating-point rounding bound and the dyadic q floor, and whether rank 0 then follows (modularity, Gross-Zagier, Kolyvagin) for these curves with no further hypothesis.",
+    "Out of scope: the 80 curves where the sum was too small to certify, R-022 and R-023 (already reviewed), and the fiber (147, 4)."
+  ]
+}

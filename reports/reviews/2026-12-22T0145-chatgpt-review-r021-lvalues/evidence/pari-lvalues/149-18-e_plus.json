@@ -1,0 +1,26 @@
+{
+  "m": 149,
+  "n": 18,
+  "curve": "e_plus",
+  "rebuilt_model": [
+    0,
+    -1249447706,
+    0,
+    -1506037143569702500,
+    1881714654183957439727465000
+  ],
+  "listed_model": [
+    0,
+    1,
+    0,
+    -126650645848703540,
+    17343627992611356849782400
+  ],
+  "iso": true,
+  "input": "default(parisizemax,3000000000);default(parisize,128000000);default(realprecision,38);\nE=ellminimalmodel(ellinit([0, -1249447706, 0, -1506037143569702500, 1881714654183957439727465000]));print(\"META|\",ellglobalred(E)[1],\"|\",ellrootno(E),\"|\",elltors(E)[1]);\nL=ellL1(E);om=abs(E.omega[1])*(if(E.disc>0,2,1));print(\"L|\",L);print(\"OMEGA|\",om);print(\"RATIO|\",L/om);print(\"PREC|\",precision(L));\n",
+  "timeout_seconds": 300,
+  "status": "timeout",
+  "stdout": "META|9600704847107160|1|8\n",
+  "stderr": "  ***   Warning: new maximum stack size = 3000000512 (2861.023 Mbytes).\n  *** ellL1: Warning: increasing stack size to 16000000.\n  *** ellL1: Warning: increasing stack size to 32000000.\n  *** ellL1: Warning: increasing stack size to 64000000.\n  *** ellL1: Warning: increasing stack size to 128000000.\n",
+  "seconds": 300.123
+}
