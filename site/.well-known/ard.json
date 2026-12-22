@@ -15,7 +15,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "934f3666f2cb3edd9c2c7b056bff53c16947a931f6e114f690963b2669ee708a",
+        "sha256": "3ceb1e9a8919b231eb1d4b48ddff9be29f53cd5e8b9821de4b320f19572385f3",
         "repositoryPath": "site/integration-surface.json",
         "license": "CC-BY-4.0",
         "spec": "PerfectCuboid-Integration-Surface-1.0.0",
@@ -37,7 +37,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "ee1f3082611ce013442e27b8fd54114795879b48fa0d6ed63dbbb38047354456",
+        "sha256": "84960160a9d42ca883ea9b7ed7c53660b6a20e3489eb3beeaf8ab5fefbb2d89c",
         "repositoryPath": "site/okf/bundle.json",
         "license": "CC-BY-4.0",
         "spec": "OKF-0.3",
@@ -59,7 +59,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "02405340b6bb346836936aa709b888169e4a429c71c8b639e1bb355e562eec52",
+        "sha256": "2412e485878fa44310367a3f10b3d7338064bf46b0f4aab506a26aee50d316db",
         "repositoryPath": "site/okf/index.md",
         "license": "CC-BY-4.0",
         "spec": "OKF-0.3",
@@ -81,7 +81,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "dfd6d6b0756c3f1894834cfcc543532cf2d2b669fa410af3f239a5ca0c8772b3",
+        "sha256": "7bc80c404d21ce4802df2b850077c40aa7651b0cbaa7fca4d37fa0bf414a1729",
         "repositoryPath": "site/provenance/prov.jsonld",
         "license": "CC-BY-4.0",
         "spec": "W3C-PROV-DM",
@@ -103,7 +103,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "f4dbf70ad7a76207793d6a3808294528c8f50e76e288da9b0083de90230c4fdf",
+        "sha256": "66348347251464361ff119066da3efa6bfc34486468e0f175990d61dea8fef6b",
         "repositoryPath": "site/ro-crate-metadata.json",
         "license": "CC-BY-4.0",
         "spec": "RO-Crate-1.1",
@@ -160,7 +160,7 @@
       "displayName": "PerfectCuboid Results Ledger",
       "type": "application/json",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/results/ledger.json",
-      "description": "Authoritative ledger of 26 verified Lean 4 and computational results (R-001–R-026) with status tags and SHA-256 evidence checksums.",
+      "description": "Authoritative ledger of 27 verified Lean 4 and computational results (R-001–R-027) with status tags and SHA-256 evidence checksums.",
       "representativeQueries": [
         "get all verified perfect cuboid fiber exclusion results and status tags",
         "verify SHA-256 evidence checksums for PerfectCuboid ledger claims"
@@ -169,7 +169,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "5d24c810047636093834d2d38fd46795b995576bf17a1707c17a096cde167c5a",
+        "sha256": "aaa29b4280587854dd1c3f1ae00a4ccfa468b18914e1c686833a258b9b10c72a",
         "repositoryPath": "results/ledger.json",
         "license": "CC-BY-4.0",
         "spec": "JSON-Schema-2020-12",
@@ -182,7 +182,7 @@
       "displayName": "PerfectCuboid Frictionless Data Package",
       "type": "application/json",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json",
-      "description": "Frictionless Data Package descriptor for 54 per-fiber census, Euler brick, covering-class, and certified L-value CSV tables.",
+      "description": "Frictionless Data Package descriptor for 57 per-fiber census, Euler brick, covering-class, and certified L-value CSV tables.",
       "representativeQueries": [
         "inspect PerfectCuboid Frictionless data package CSV schemas",
         "find per-fiber census and certified L-value datasets for 101 <= m <= 150"
@@ -191,7 +191,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "48b0f6a9febc906d2ed8cd2d9e9378a3b1a666b7873e761d4c166ab4f53dd6b0",
+        "sha256": "5ee0556aff8c2a1934ed458402c5e33194106cc5c3ede0f2696d48b4ef9db5dc",
         "repositoryPath": "data/datapackage.json",
         "license": "CC-BY-4.0",
         "spec": "Frictionless-Data-Package",

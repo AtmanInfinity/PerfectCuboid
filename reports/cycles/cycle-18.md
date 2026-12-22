@@ -1,6 +1,6 @@
 ---
 cycle: 18
-title: Covering classes on 151 <= m <= 250 (R-026)
+title: Covering classes and certified L-values on 151 <= m <= 250 (R-026, R-027)
 date: 2026-12-22
 baseline_commit: 1e66470
 agents:
@@ -8,6 +8,7 @@ agents:
 status: COMPUTATIONAL
 ledger_ids:
   - R-026
+  - R-027
 open_fibers_m101_150: 121
 search_log_updated: true
 prior_cycles_checked: 17
@@ -18,12 +19,12 @@ prior_cycles_checked: 17
 - **Date:** 2026-12-22
 - **Baseline commit:** `1e66470`
 - **Agent:** Claude (Anthropic), model Claude Opus 5.5
-- **Status:** `R-026` `COMPUTATIONAL`, novelty `extension`
+- **Status:** `R-026`, `R-027` `COMPUTATIONAL`, novelty `extension`
 
 ## 1. Headline
 
-Perfect cuboid problem: **OPEN**. In 151 ≤ m ≤ 250 the covering-class test settles 1,418 more fibers:
-**7,431 of 8,125 excluded, 694 open.** 101 ≤ m ≤ 150 is unchanged (2,421 excluded, 121 open; 109 if
+Perfect cuboid problem: **OPEN**. In 151 ≤ m ≤ 250 the covering-class test settles 1,418 more fibers (7,431 of 8,125 excluded, 694
+open), and a first batch of certified L-values 97 more: **7,528 excluded, 597 open.** 101 ≤ m ≤ 150 is unchanged (2,421 excluded, 121 open; 109 if
 the Magma results of `R-022` are accepted).
 
 ## 2. Covering classes (R-026)
@@ -38,14 +39,21 @@ list of 2,112 was run with `src/covering_census.py` (47 minutes), then the trace
   PARI-free by `src/descent_cert.py`. The (-1)-twist of E_tr settles none, as in 101 ≤ m ≤ 150.
 - The two runs agree on the trace curves for every fiber.
 
-## 3. Reviews
+## 3. Certified L-values (R-027, first batch)
+
+On the 694 open fibers, 496 test curves (on 356 fibers) have the required torsion, root number +1
+and need at most 10⁹ terms; 416 need more, and 2,558 have root number −1, where L(E, 1) = 0 and this
+test cannot help. The run goes smallest conductor first with two processes. The first 246 curves
+(about two hours) give 101 certificates, mostly on E_UW (89), excluding 97 fibers; the other 145
+sums are below 10⁻⁴. The batch is frozen in `data/lvalues/lcert_c18_batch1_m151_250.csv`; the
+remaining 250 curves are larger and still running, and will be recorded as a second batch.
+
+## 4. Reviews
 
 A package for an external review of `R-024`, `R-025` and the L-value code changes of Cycle 17 was
 prepared (`review-package-2026-12-22T1437Z.zip`); no reply yet. Reviews are not gates.
 
-## 4. Next
+## 5. Next
 
-- Certified L-values on the covering and pair curves of the 694 open fibers with 151 ≤ m ≤ 250, as
-  `R-016`, `R-021` and `R-025` did for 101 ≤ m ≤ 150; most conductors there exceed what `src/lcert`
-  covers, so the first step is to count how many curves are in reach.
+- Record the second L-value batch for 151 ≤ m ≤ 250 when the run finishes.
 - For 101 ≤ m ≤ 150: the queued methods in `docs/methods.md`.

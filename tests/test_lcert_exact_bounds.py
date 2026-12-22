@@ -62,7 +62,7 @@ def certified_rows():
 
 def test_stored_certificates_survive_exact_bounds(pari):
     rows = list(certified_rows())
-    assert len(rows) >= 1300
+    assert len(rows) >= 1400
     for name, r in rows:
         _, tail = bounds(pari, int(r["conductor"]), int(r["terms"]))
         assert tail <= Fraction(r["tail_bound"]) * (1 + Fraction(1, 10**6)), (name, r["m"], r["n"], r["curve"])

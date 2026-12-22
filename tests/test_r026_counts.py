@@ -20,7 +20,7 @@ def test_r026_counts_and_open_list():
                      isogeny_rank=[str(CENSUS / "isogeny_rank_m151_250.csv")],
                      covering=[str(CENSUS / "covering_m151_250.csv"), str(CENSUS / "covering_etr_m151_250.csv")])
     assert summary(status) == {"fibers": 8125, "settled": 7431, "open": 694}
-    assert set(read("open_fibers_m151_250.csv")) == {k for k, t in status.items() if not t}
+    assert set(read("jobs/undecided_after_r026_m151_250.csv")) == {k for k, t in status.items() if not t}
 
 
 def test_two_trace_runs_agree_and_other_classes_vanish():

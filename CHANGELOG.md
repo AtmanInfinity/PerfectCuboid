@@ -24,6 +24,8 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 - `R-023`: the five factor curves on all 8,125 fibers with 151 ≤ m ≤ 250 (5,023 settled,
   3,102 open); `src/pair_census.py` takes an optional list of fibers.
 - `R-024`: 2-descent on isogenous curves settles 990 more of those fibers (6,013 settled, 2,112 open).
+- `R-027`: certified L-values on the first 246 of 496 candidate curves settle 97 more fibers with
+  151 ≤ m ≤ 250 (7,528 settled, 597 open).
 - `R-026`: covering classes settle 1,418 more fibers with 151 ≤ m ≤ 250 (7,431 settled, 694 open).
 - `R-025`: certified L-values on the rest of the open-fiber curves exclude 5 more fibers with
   101 ≤ m ≤ 150 (2,421 settled, 121 open; 109 if the Magma results are accepted). Four of the five

@@ -242,6 +242,15 @@
           "@id": "data/census/jobs/undecided_after_r024_m151_250.csv"
         },
         {
+          "@id": "data/lvalues/lcert_c18_batch1_m151_250.csv"
+        },
+        {
+          "@id": "data/census/jobs/undecided_after_r026_m151_250.csv"
+        },
+        {
+          "@id": "data/lvalues/jobs/lcert_c18_open_jobs_m151_250.csv"
+        },
+        {
           "@id": "src/fiber_status.py"
         },
         {
@@ -293,19 +302,19 @@
       "@id": "results/ledger.json",
       "@type": "File",
       "name": "PerfectCuboid Results Ledger",
-      "description": "Authoritative ledger of 26 verified results (R-001–R-026).",
+      "description": "Authoritative ledger of 27 verified results (R-001–R-027).",
       "encodingFormat": "application/json",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/results/ledger.json",
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "5d24c810047636093834d2d38fd46795b995576bf17a1707c17a096cde167c5a"
+      "sha256": "aaa29b4280587854dd1c3f1ae00a4ccfa468b18914e1c686833a258b9b10c72a"
     },
     {
       "@id": "data/datapackage.json",
       "@type": "File",
       "name": "Frictionless Data Package Descriptor",
-      "description": "Column schemas, keys, and constraints for 54 tabular datasets.",
+      "description": "Column schemas, keys, and constraints for 57 tabular datasets.",
       "encodingFormat": "application/json",
       "conformsTo": {
         "@id": "https://datapackage.org/"
@@ -314,7 +323,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "48b0f6a9febc906d2ed8cd2d9e9378a3b1a666b7873e761d4c166ab4f53dd6b0"
+      "sha256": "5ee0556aff8c2a1934ed458402c5e33194106cc5c3ede0f2696d48b4ef9db5dc"
     },
     {
       "@id": "site/provenance/prov.jsonld",
@@ -329,7 +338,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "dfd6d6b0756c3f1894834cfcc543532cf2d2b669fa410af3f239a5ca0c8772b3"
+      "sha256": "7bc80c404d21ce4802df2b850077c40aa7651b0cbaa7fca4d37fa0bf414a1729"
     },
     {
       "@id": "site/okf/bundle.json",
@@ -341,7 +350,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "ee1f3082611ce013442e27b8fd54114795879b48fa0d6ed63dbbb38047354456"
+      "sha256": "84960160a9d42ca883ea9b7ed7c53660b6a20e3489eb3beeaf8ab5fefbb2d89c"
     },
     {
       "@id": "codemeta.json",
@@ -950,13 +959,13 @@
       "@id": "data/census/open_fibers_m151_250.csv",
       "@type": "File",
       "name": "open_fibers_m151_250",
-      "description": "The 694 fibers with 151 <= m <= 250 left open by R-026 (current open list).",
+      "description": "The 597 fibers with 151 <= m <= 250 left open by R-027 (current open list).",
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/open_fibers_m151_250.csv",
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "fc5af9d48eee30dd7c77ecf6584e628ceac7571ea13c742d852b2d11943d007a"
+      "sha256": "a6eab37ec065039798b5033d8ec3501ba06857a4cad674cdffb145f7aa1824b1"
     },
     {
       "@id": "data/census/jobs/undecided_after_pairs_m151_250.csv",
@@ -1029,6 +1038,42 @@
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
       "sha256": "a7f367d8818c7ed8ad9f9b67beac535f455db1766cceb78b9698f055afba626c"
+    },
+    {
+      "@id": "data/lvalues/lcert_c18_batch1_m151_250.csv",
+      "@type": "File",
+      "name": "lcert_c18_batch1_m151_250",
+      "description": "Certified L(E,1) runs (src/lcert_census.py) on the 246 curves of smallest conductor in lcert_c18_open_jobs_m151_250; 101 certified (R-027).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/lcert_c18_batch1_m151_250.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "5ef610cecc69d5456e0528467889db92965e39fa9911aa0d9b355e63580c5178"
+    },
+    {
+      "@id": "data/census/jobs/undecided_after_r026_m151_250.csv",
+      "@type": "File",
+      "name": "undecided_after_r026_m151_250",
+      "description": "The 694 fibers with 151 <= m <= 250 left open by R-026 (input to the L-value stage, R-027).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/undecided_after_r026_m151_250.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "fc5af9d48eee30dd7c77ecf6584e628ceac7571ea13c742d852b2d11943d007a"
+    },
+    {
+      "@id": "data/lvalues/jobs/lcert_c18_open_jobs_m151_250.csv",
+      "@type": "File",
+      "name": "lcert_c18_open_jobs_m151_250",
+      "description": "The 496 test curves with required torsion, root number +1 and at most 10^9 terms on the 694 fibers with 151 <= m <= 250 left open by R-026, smallest conductor first (input to R-027).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/jobs/lcert_c18_open_jobs_m151_250.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "b9d96798453c1386946c275f3c54e3623716160f7fc4aa5422ad97ad6ee82f2c"
     },
     {
       "@id": "src/fiber_status.py",
