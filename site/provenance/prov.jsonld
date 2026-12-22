@@ -234,6 +234,46 @@
       "pc:sha256": "6382b17e5ed7bd534d099d96fb1d4560c476b7038d0432b5efee35cb0f9cd7ed"
     },
     {
+      "@id": "pc:file/data/census/magma_isogenous_check_m101_150.csv",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/census/magma_isogenous_check_m101_150.csv",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/magma_isogenous_check_m101_150.csv",
+      "pc:sha256": "5fc0e8a0328e92fe54612ca9d4f71bad3edf43e16764be26c00f89f81a4bd969"
+    },
+    {
+      "@id": "pc:file/data/census/magma_isogenous_check_m101_150.jsonl",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/census/magma_isogenous_check_m101_150.jsonl",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/magma_isogenous_check_m101_150.jsonl",
+      "pc:sha256": "fdebe661b2db4ae38d764661fb32e21256a5f7b298e555e8ea6b22aa63699067"
+    },
+    {
+      "@id": "pc:file/data/census/magma_rank0_pointsearch_m101_150.csv",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/census/magma_rank0_pointsearch_m101_150.csv",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/magma_rank0_pointsearch_m101_150.csv",
+      "pc:sha256": "462b037fc873cfdf769294da019a334fbfd82bc8fbfad1d47495c670d456584a"
+    },
+    {
+      "@id": "pc:file/data/census/magma_validation_lmfdb.csv",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/census/magma_validation_lmfdb.csv",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/magma_validation_lmfdb.csv",
+      "pc:sha256": "879897fe4693cd43f2e4fec4484e43aefccf735b885cfd68816c1de465063e1b"
+    },
+    {
+      "@id": "pc:file/data/census/magma_validation_lmfdb.jsonl",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/census/magma_validation_lmfdb.jsonl",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/magma_validation_lmfdb.jsonl",
+      "pc:sha256": "75063a52963033bc4ab478d0f7240e499bf38d88dedeb9ac1120f1daabd6360d"
+    },
+    {
       "@id": "pc:file/data/census/open_fibers_conditional_m101_150.csv",
       "@type": "prov:Entity",
       "rdfs:label": "data/census/open_fibers_conditional_m101_150.csv",
@@ -375,7 +415,7 @@
       "rdfs:label": "data/lvalues/lcert_c15_open_m101_150.csv",
       "pc:kind": "data",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/lcert_c15_open_m101_150.csv",
-      "pc:sha256": "a05d840e733e0c3f1ba1507f92b71f0cb9d3db1d02cab66e867e6dc0f1672975"
+      "pc:sha256": "d2c5c0050e70c749e52f05e4131b0ce6a0802287c3d20a7083c910cfeca99085"
     },
     {
       "@id": "pc:file/data/lvalues/lcert_m101_150.csv",
@@ -552,6 +592,14 @@
       "pc:kind": "report",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/cycles/cycle-15.md",
       "pc:sha256": "b065cc815b5f940d8771cc46062717768a26880f353550616b5a81396acb9efa"
+    },
+    {
+      "@id": "pc:file/reports/cycles/cycle-16.md",
+      "@type": "prov:Entity",
+      "rdfs:label": "reports/cycles/cycle-16.md",
+      "pc:kind": "report",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/cycles/cycle-16.md",
+      "pc:sha256": "bc57603cb998fc2652e0a1a0d8c451e6e398b838c8316f14878b47b00fc29cb6"
     },
     {
       "@id": "pc:file/reports/literature/2026-12-17-novelty-review-r012-r014.md",
@@ -807,7 +855,7 @@
       "rdfs:label": "src/magma_descent.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/magma_descent.py",
-      "pc:sha256": "6614a4f33ac80ecb6cf3d857aa6b8648e5399ca9016707268fd11a2d1bf6182c"
+      "pc:sha256": "e32d1c1788b78f0a4c0552fa01fc6687c86fbbf21427f49e5d778ba08403f327"
     },
     {
       "@id": "pc:file/src/open_invariants.py",
@@ -887,7 +935,23 @@
       "rdfs:label": "tests/test_magma_descent.py",
       "pc:kind": "verification-evidence",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_magma_descent.py",
-      "pc:sha256": "5212bd563c170e76a5348c31cbd1825417d5f4e73c85a1573fac922fa22e0c20"
+      "pc:sha256": "f2e9752db73d054292e3dd83f193e3c404a7ae92e3db37d9a1ab239e3711ab6c"
+    },
+    {
+      "@id": "pc:file/tools/check_magma_isogenous.py",
+      "@type": "prov:Entity",
+      "rdfs:label": "tools/check_magma_isogenous.py",
+      "pc:kind": "script",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tools/check_magma_isogenous.py",
+      "pc:sha256": "5548b77616b67a10b78481cc88522defd2e3ca8667161a2d0146d16eeed86476"
+    },
+    {
+      "@id": "pc:file/tools/validate_magma_descent.py",
+      "@type": "prov:Entity",
+      "rdfs:label": "tools/validate_magma_descent.py",
+      "pc:kind": "script",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tools/validate_magma_descent.py",
+      "pc:sha256": "714163c4ee9d9e67b3c31a558afcf71b41a1b2b001e6aab47b6b82fc37deb0cd"
     },
     {
       "@id": "pc:result/R-001",
@@ -1347,6 +1411,7 @@
         "pc:file/src/lcert/lcert.c",
         "pc:file/src/fiber_status.py",
         "pc:file/reports/cycles/cycle-15.md",
+        "pc:file/reports/cycles/cycle-16.md",
         "pc:result/R-020"
       ],
       "pc:noveltyReview": "pc:file/reports/literature/2026-12-21-novelty-review-r021-r022.md"
@@ -1374,6 +1439,14 @@
         "pc:file/src/open_invariants.py",
         "pc:file/src/fiber_status.py",
         "pc:file/reports/cycles/cycle-15.md",
+        "pc:file/tools/validate_magma_descent.py",
+        "pc:file/tools/check_magma_isogenous.py",
+        "pc:file/data/census/magma_validation_lmfdb.csv",
+        "pc:file/data/census/magma_validation_lmfdb.jsonl",
+        "pc:file/data/census/magma_isogenous_check_m101_150.csv",
+        "pc:file/data/census/magma_isogenous_check_m101_150.jsonl",
+        "pc:file/data/census/magma_rank0_pointsearch_m101_150.csv",
+        "pc:file/reports/cycles/cycle-16.md",
         "pc:result/R-021"
       ],
       "pc:noveltyReview": "pc:file/reports/literature/2026-12-21-novelty-review-r021-r022.md"
@@ -2285,6 +2358,20 @@
       "pc:outcome": "consistent (not an independent review)"
     },
     {
+      "@id": "pc:activity/check-r-022-02",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #2 of R-022",
+      "prov:wasAssociatedWith": [
+        "pc:agent/claude-anthropic-model-claude-opus-5-5"
+      ],
+      "prov:used": [
+        "pc:result/R-022",
+        "pc:file/data/census/magma_validation_lmfdb.csv"
+      ],
+      "pc:method": "Cycle 16: known-answer test of the same Magma method on 32 LMFDB curves of known rank, 20 of them undecidable by PARI (all bounds equal the LMFDB rank); descent on every other curve of each isogeny class (each of the 19 classes has a second curve with bound 0); PARI point search at effort 5 (no point)",
+      "pc:outcome": "consistent; still a single closed-source system, so CONDITIONAL"
+    },
+    {
       "@id": "pc:activity/cycle-01",
       "@type": "prov:Activity",
       "rdfs:label": "Research Cycle 01",
@@ -2468,7 +2555,14 @@
         "pc:file/data/census/magma_descent_m101_150.csv",
         "pc:file/data/census/magma_descent_m101_150.jsonl",
         "pc:file/data/census/open_fibers_conditional_m101_150.csv",
-        "pc:file/src/magma_descent.py"
+        "pc:file/src/magma_descent.py",
+        "pc:file/tools/validate_magma_descent.py",
+        "pc:file/tools/check_magma_isogenous.py",
+        "pc:file/data/census/magma_validation_lmfdb.csv",
+        "pc:file/data/census/magma_validation_lmfdb.jsonl",
+        "pc:file/data/census/magma_isogenous_check_m101_150.csv",
+        "pc:file/data/census/magma_isogenous_check_m101_150.jsonl",
+        "pc:file/data/census/magma_rank0_pointsearch_m101_150.csv"
       ]
     }
   ]

@@ -67,3 +67,34 @@ def test_combiner_counts_with_and_without_magma():
     added = {k for k, t in with_magma.items() if t and all(x.endswith("_magma") for x in t)}
     assert len(added) == 18
     assert summary(with_magma)["settled"] == 2414 + 18
+
+
+def test_lmfdb_known_answers():
+    """Magma's descent never goes below the LMFDB rank, and reaches it on all 32 test curves,
+    including 20 rank-0 curves with a Tate-Shafarevich group of order 16 that PARI cannot decide."""
+    with open(ROOT / "data/census/magma_validation_lmfdb.csv", newline="") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 32
+    assert all(r["status"] == "ok" and r["sound"] == "True" for r in rows)
+    assert all(r["rank_bound"] == r["lmfdb_rank"] for r in rows)
+    assert sum(1 for r in rows if r["lmfdb_rank"] == "0" and int(r["pari_upper"]) > 0) == 20
+    archive = ROOT / "data/census/magma_validation_lmfdb.jsonl"
+    by_label = {r["label"]: r for r in rows}
+    for line in archive.read_text(encoding="utf-8").splitlines():
+        rec = json.loads(line)
+        assert hashlib.sha256(rec["reply"].encode()).hexdigest() == by_label[rec["label"]]["reply_sha256"]
+
+
+def test_isogenous_curves_agree():
+    """Each curve with Magma rank bound 0 also gets bound 0 on at least one other curve of its
+    isogeny class (tools/check_magma_isogenous.py), and the stored replies match."""
+    with open(ROOT / "data/census/magma_isogenous_check_m101_150.csv", newline="") as f:
+        rows = list(csv.DictReader(f))
+    by = {}
+    for r in rows:
+        assert r["status"] == "ok"
+        by.setdefault((r["m"], r["n"], r["curve"]), []).append(r["rank_bound"])
+    assert len(by) == 19 and all("0" in v for v in by.values())
+    sums = {r["reply_sha256"] for r in rows}
+    archive = (ROOT / "data/census/magma_isogenous_check_m101_150.jsonl").read_text(encoding="utf-8")
+    assert {hashlib.sha256(json.loads(line)["reply"].encode()).hexdigest() for line in archive.splitlines()} == sums

@@ -3970,7 +3970,7 @@
           "doubleQuote": true
         }
       },
-      "description": "Certified L(E,1) runs (src/lcert_census.py) on the first 79 jobs of lcert_c15_open_jobs; 2 certified (R-021); the rest resume next cycle.",
+      "description": "Certified L(E,1) runs (src/lcert_census.py) on the first 82 jobs of lcert_c15_open_jobs; 2 certified (R-021); the rest resume later.",
       "schema": {
         "fields": [
           {
@@ -4025,6 +4025,282 @@
           "m",
           "n",
           "curve"
+        ]
+      }
+    },
+    {
+      "name": "magma_validation_jobs",
+      "type": "table",
+      "path": "census/jobs/magma_validation_lmfdb.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "LMFDB curves with full rational 2-torsion used to validate the Magma descent client: 20 of rank 0 and Sha of order 16 that PARI ellrank cannot decide, 2 of rank 1 and Sha 16, 10 of rank 1 and Sha 4 [lmfdb2026].",
+      "schema": {
+        "fields": [
+          {
+            "name": "label",
+            "type": "string"
+          },
+          {
+            "name": "ainvs",
+            "type": "string"
+          },
+          {
+            "name": "lmfdb_rank",
+            "type": "integer"
+          },
+          {
+            "name": "lmfdb_sha",
+            "type": "integer"
+          },
+          {
+            "name": "pari_lower",
+            "type": "integer"
+          },
+          {
+            "name": "pari_upper",
+            "type": "integer"
+          }
+        ],
+        "primaryKey": [
+          "label"
+        ]
+      }
+    },
+    {
+      "name": "magma_validation_lmfdb",
+      "type": "table",
+      "path": "census/magma_validation_lmfdb.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Magma descent bounds on the validation curves (tools/validate_magma_descent.py); every bound equals the LMFDB rank. Replies in magma_validation_lmfdb.jsonl.",
+      "schema": {
+        "fields": [
+          {
+            "name": "label",
+            "type": "string"
+          },
+          {
+            "name": "lmfdb_rank",
+            "type": "integer"
+          },
+          {
+            "name": "lmfdb_sha",
+            "type": "integer"
+          },
+          {
+            "name": "pari_upper",
+            "type": "integer"
+          },
+          {
+            "name": "magma_version",
+            "type": "string"
+          },
+          {
+            "name": "bounds",
+            "type": "string"
+          },
+          {
+            "name": "rank_bound",
+            "type": "integer"
+          },
+          {
+            "name": "sound",
+            "type": "boolean"
+          },
+          {
+            "name": "reply_sha256",
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "label"
+        ]
+      }
+    },
+    {
+      "name": "magma_rank0_jobs",
+      "type": "table",
+      "path": "census/jobs/magma_rank0_c15.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "The 19 open-fiber curves with Magma rank bound 0 (R-022).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer"
+          },
+          {
+            "name": "n",
+            "type": "integer"
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ]
+      }
+    },
+    {
+      "name": "magma_rank0_pointsearch_m101_150",
+      "type": "table",
+      "path": "census/magma_rank0_pointsearch_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "PARI ellrank at effort 5 on the 19 rank-0 curves: no point found (a point would contradict rank 0).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer"
+          },
+          {
+            "name": "n",
+            "type": "integer"
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "seconds_limit",
+            "type": "integer"
+          },
+          {
+            "name": "rank_lower",
+            "type": "integer"
+          },
+          {
+            "name": "rank_upper",
+            "type": "integer"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ]
+      }
+    },
+    {
+      "name": "magma_isogenous_check_m101_150",
+      "type": "table",
+      "path": "census/magma_isogenous_check_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Magma descent on every other curve of the isogeny class of the 19 rank-0 curves (tools/check_magma_isogenous.py); each class has a second curve with bound 0. Replies in magma_isogenous_check_m101_150.jsonl.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer"
+          },
+          {
+            "name": "n",
+            "type": "integer"
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "class_index",
+            "type": "integer"
+          },
+          {
+            "name": "a_invariants",
+            "type": "string"
+          },
+          {
+            "name": "two_torsion_points",
+            "type": "integer"
+          },
+          {
+            "name": "bounds",
+            "type": "string"
+          },
+          {
+            "name": "rank_bound",
+            "type": "integer"
+          },
+          {
+            "name": "reply_sha256",
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve",
+          "class_index"
         ]
       }
     }

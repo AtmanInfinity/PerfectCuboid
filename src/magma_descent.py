@@ -51,15 +51,16 @@ def call_magma(code, timeout=330):
         return r.read()
 
 
-def parse(reply):
-    """List of (point, bound) from the calculator's stdout; raises if the run did not finish."""
+def parse(reply, expected=3):
+    """List of (point, bound) from the calculator's stdout; raises if the run did not finish.
+    `expected` is the number of non-zero rational 2-torsion points (3 for full 2-torsion)."""
     data = json.loads(reply)
     if not data.get("success"):
         raise RuntimeError(f"Magma run failed: {data.get('error')}")
     found = [LINE.match(s.strip()) for s in data["stdout"].splitlines()]
     out = [(m.group(1), int(m.group(2))) for m in found if m]
-    if len(out) != 3:
-        raise RuntimeError(f"expected 3 bounds (full rational 2-torsion), got {len(out)}")
+    if len(out) != expected:
+        raise RuntimeError(f"expected {expected} bounds, got {len(out)}")
     return data, out
 
 

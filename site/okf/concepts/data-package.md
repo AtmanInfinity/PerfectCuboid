@@ -1,7 +1,7 @@
 ---
 type: DatasetCatalog
 title: Perfect Cuboid Frictionless Data Package
-description: Frictionless Data Package indexing 40 tabular census, Euler-brick, and certified L-value
+description: Frictionless Data Package indexing 45 tabular census, Euler-brick, and certified L-value
   CSV files with column schemas.
 resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json
 status: stable
@@ -16,20 +16,20 @@ generated:
 verified:
 - by: process:frictionless-validate
   at: '2026-12-21'
-  x-pc-outcome: validated 40 resources
+  x-pc-outcome: validated 45 resources
 sources:
 - id: datapackage
   title: Frictionless Data Package
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json
   x-pc-path: data/datapackage.json
-  x-pc-sha256: bce5c5bc83f6366709dc65587bd14827a2361c21ce15ce71d7dc0623df0d29e9
+  x-pc-sha256: f732575a0de3090e92bace6a3196439c6f8af7f1d0b9f4d6a15c776149bed3bb
 x-pc-scientific-status: COMPUTATIONAL
-x-pc-resource-count: 40
+x-pc-resource-count: 45
 ---
 
 # Perfect Cuboid Frictionless Data Package
 
-Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/datapackage.json) (SHA-256 `bce5c5bc83f63667...`, license `CC-BY-4.0`).
+Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/datapackage.json) (SHA-256 `f732575a0de3090e...`, license `CC-BY-4.0`).
 
 | Resource | Path | Format |
 | --- | --- | --- |
@@ -73,5 +73,10 @@ Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity
 | `open_fibers_conditional_m101_150` | `data/census/open_fibers_conditional_m101_150.csv` | `csv` |
 | `lcert_c15_open_jobs` | `data/lvalues/jobs/lcert_c15_open_jobs.csv` | `csv` |
 | `lcert_c15_open_m101_150` | `data/lvalues/lcert_c15_open_m101_150.csv` | `csv` |
+| `magma_validation_jobs` | `data/census/jobs/magma_validation_lmfdb.csv` | `csv` |
+| `magma_validation_lmfdb` | `data/census/magma_validation_lmfdb.csv` | `csv` |
+| `magma_rank0_jobs` | `data/census/jobs/magma_rank0_c15.csv` | `csv` |
+| `magma_rank0_pointsearch_m101_150` | `data/census/magma_rank0_pointsearch_m101_150.csv` | `csv` |
+| `magma_isogenous_check_m101_150` | `data/census/magma_isogenous_check_m101_150.csv` | `csv` |
 
 See also [Results Ledger](results-ledger.md) and [Bundle Index](../index.md).

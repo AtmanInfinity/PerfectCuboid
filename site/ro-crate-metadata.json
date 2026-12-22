@@ -200,6 +200,21 @@
           "@id": "data/lvalues/lcert_c15_open_m101_150.csv"
         },
         {
+          "@id": "data/census/jobs/magma_validation_lmfdb.csv"
+        },
+        {
+          "@id": "data/census/magma_validation_lmfdb.csv"
+        },
+        {
+          "@id": "data/census/jobs/magma_rank0_c15.csv"
+        },
+        {
+          "@id": "data/census/magma_rank0_pointsearch_m101_150.csv"
+        },
+        {
+          "@id": "data/census/magma_isogenous_check_m101_150.csv"
+        },
+        {
           "@id": "src/fiber_status.py"
         },
         {
@@ -257,13 +272,13 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "2862a1f7f1753701684b2d04be88ccc1011f1ede94f76e45f65a08c383d55dae"
+      "sha256": "058fc017905f4bd9db965a98481d63903d9fdbd6c5e8e306b83c14f12af18764"
     },
     {
       "@id": "data/datapackage.json",
       "@type": "File",
       "name": "Frictionless Data Package Descriptor",
-      "description": "Column schemas, keys, and constraints for 40 tabular datasets.",
+      "description": "Column schemas, keys, and constraints for 45 tabular datasets.",
       "encodingFormat": "application/json",
       "conformsTo": {
         "@id": "https://datapackage.org/"
@@ -272,7 +287,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "bce5c5bc83f6366709dc65587bd14827a2361c21ce15ce71d7dc0623df0d29e9"
+      "sha256": "f732575a0de3090e92bace6a3196439c6f8af7f1d0b9f4d6a15c776149bed3bb"
     },
     {
       "@id": "site/provenance/prov.jsonld",
@@ -287,7 +302,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "4c5e0239316d2990f9fb6f6ee466ada948bd01b19473c628df58bce2932b6343"
+      "sha256": "8c19aee89a3bfa5855ad59914239d653cdd325ad7f213b0ebf5cef5b4a735ac8"
     },
     {
       "@id": "site/okf/bundle.json",
@@ -299,7 +314,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "6adf4188914b3befd0ef01b703d1be8901eb4ebe2b68595862e38ce74474f62d"
+      "sha256": "ee2fff7d86ebeb4bc33580c2b766d5b4c827d82000193bc465d53c6da94a99cb"
     },
     {
       "@id": "codemeta.json",
@@ -812,13 +827,73 @@
       "@id": "data/lvalues/lcert_c15_open_m101_150.csv",
       "@type": "File",
       "name": "lcert_c15_open_m101_150",
-      "description": "Certified L(E,1) runs (src/lcert_census.py) on the first 79 jobs of lcert_c15_open_jobs; 2 certified (R-021); the rest resume next cycle.",
+      "description": "Certified L(E,1) runs (src/lcert_census.py) on the first 82 jobs of lcert_c15_open_jobs; 2 certified (R-021); the rest resume later.",
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/lcert_c15_open_m101_150.csv",
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "a05d840e733e0c3f1ba1507f92b71f0cb9d3db1d02cab66e867e6dc0f1672975"
+      "sha256": "d2c5c0050e70c749e52f05e4131b0ce6a0802287c3d20a7083c910cfeca99085"
+    },
+    {
+      "@id": "data/census/jobs/magma_validation_lmfdb.csv",
+      "@type": "File",
+      "name": "magma_validation_jobs",
+      "description": "LMFDB curves with full rational 2-torsion used to validate the Magma descent client: 20 of rank 0 and Sha of order 16 that PARI ellrank cannot decide, 2 of rank 1 and Sha 16, 10 of rank 1 and Sha 4 [lmfdb2026].",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/magma_validation_lmfdb.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "490e3b881429148da2d6932a0d024b8a4965a4e8e1266e443dbbe3151477af63"
+    },
+    {
+      "@id": "data/census/magma_validation_lmfdb.csv",
+      "@type": "File",
+      "name": "magma_validation_lmfdb",
+      "description": "Magma descent bounds on the validation curves (tools/validate_magma_descent.py); every bound equals the LMFDB rank. Replies in magma_validation_lmfdb.jsonl.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/magma_validation_lmfdb.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "879897fe4693cd43f2e4fec4484e43aefccf735b885cfd68816c1de465063e1b"
+    },
+    {
+      "@id": "data/census/jobs/magma_rank0_c15.csv",
+      "@type": "File",
+      "name": "magma_rank0_jobs",
+      "description": "The 19 open-fiber curves with Magma rank bound 0 (R-022).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/magma_rank0_c15.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "c95184085bde6f7af9563fff7ab3f2acfd7a7b1ca5b8d462e4018a2735a6e957"
+    },
+    {
+      "@id": "data/census/magma_rank0_pointsearch_m101_150.csv",
+      "@type": "File",
+      "name": "magma_rank0_pointsearch_m101_150",
+      "description": "PARI ellrank at effort 5 on the 19 rank-0 curves: no point found (a point would contradict rank 0).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/magma_rank0_pointsearch_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "462b037fc873cfdf769294da019a334fbfd82bc8fbfad1d47495c670d456584a"
+    },
+    {
+      "@id": "data/census/magma_isogenous_check_m101_150.csv",
+      "@type": "File",
+      "name": "magma_isogenous_check_m101_150",
+      "description": "Magma descent on every other curve of the isogeny class of the 19 rank-0 curves (tools/check_magma_isogenous.py); each class has a second curve with bound 0. Replies in magma_isogenous_check_m101_150.jsonl.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/magma_isogenous_check_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "5fc0e8a0328e92fe54612ca9d4f71bad3edf43e16764be26c00f89f81a4bd969"
     },
     {
       "@id": "src/fiber_status.py",

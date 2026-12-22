@@ -1613,8 +1613,8 @@
       "title": "Certified L-values on the open fibers: 2 further fibers with 101 ≤ m ≤ 150",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
-      "statement": "On the 128 fibers left open by R-020, every test curve was classified by conductor, root number, torsion and 2-descent rank bounds (data/census/open_invariants_m101_150.csv). Of the 125 curves with root number +1, the required torsion, conductor below 2^64 and no earlier L-value run, the 79 with the smallest conductors (up to 2.51 × 10^15) were evaluated with src/lcert. L(E, 1) ≠ 0 is certified for E_- on (109, 84) (torsion 8; the fiber has other_classes = 0) and for the pair curve E_UV on (144, 137) (torsion 4), so both fibers are excluded (docs/math/covering-exclusions.md, docs/math/face-exclusion.md, docs/math/certified-l-values.md). The other 77 sums are numerically zero (|S| < 10^-4), so those curves have even analytic rank at least 2 and cannot exclude their fibers this way. Together with earlier results: 2,416 of 2,542 fibers excluded, 126 undecided (data/census/open_fibers_m101_150.csv).",
-      "plain": "For the 128 bins still open, a certified L-value test was run on 79 of the 125 helper curves where it could work. It closes 2 more bins; for the other 77 curves the test shows it cannot help. That makes 2,416 of 2,542 closed, with 126 open.",
+      "statement": "On the 128 fibers left open by R-020, every test curve was classified by conductor, root number, torsion and 2-descent rank bounds (data/census/open_invariants_m101_150.csv). Of the 125 curves with root number +1, the required torsion, conductor below 2^64 and no earlier L-value run, the 82 with the smallest conductors (up to 3.36 × 10^15) were evaluated with src/lcert. L(E, 1) ≠ 0 is certified for E_- on (109, 84) (torsion 8; the fiber has other_classes = 0) and for the pair curve E_UV on (144, 137) (torsion 4), so both fibers are excluded (docs/math/covering-exclusions.md, docs/math/face-exclusion.md, docs/math/certified-l-values.md). The other 80 sums are numerically zero (|S| < 10^-4), so those curves have even analytic rank at least 2 and cannot exclude their fibers this way. Together with earlier results: 2,416 of 2,542 fibers excluded, 126 undecided (data/census/open_fibers_m101_150.csv).",
+      "plain": "For the 128 bins still open, a certified L-value test was run on 82 of the 125 helper curves where it could work. It closes 2 more bins; for the other 80 curves the test shows it cannot help. That makes 2,416 of 2,542 closed, with 126 open.",
       "sources": [
         "Cremona (1997), Algorithms for Modular Elliptic Curves, 2nd ed. [cremona1997]",
         "Breuil, Conrad, Diamond, Taylor (2001), modularity [bcdt2001]",
@@ -1649,7 +1649,7 @@
         {
           "kind": "data",
           "path": "data/lvalues/lcert_c15_open_m101_150.csv",
-          "sha256": "a05d840e733e0c3f1ba1507f92b71f0cb9d3db1d02cab66e867e6dc0f1672975"
+          "sha256": "d2c5c0050e70c749e52f05e4131b0ce6a0802287c3d20a7083c910cfeca99085"
         },
         {
           "kind": "data",
@@ -1680,6 +1680,11 @@
           "kind": "report",
           "path": "reports/cycles/cycle-15.md",
           "sha256": "b065cc815b5f940d8771cc46062717768a26880f353550616b5a81396acb9efa"
+        },
+        {
+          "kind": "report",
+          "path": "reports/cycles/cycle-16.md",
+          "sha256": "bc57603cb998fc2652e0a1a0d8c451e6e398b838c8316f14878b47b00fc29cb6"
         }
       ],
       "produced_by": [
@@ -1712,7 +1717,8 @@
       "sources": [
         "Fisher (2015), Higher descents on an elliptic curve with a rational 2-torsion point, arXiv:1509.03234 [fisher2015]",
         "Bosma, Cannon, Playoust (1997), The Magma algebra system I, J. Symbolic Comput. 24, 235-265 [bosma1997]",
-        "Cipollini (2026), arXiv:2609.14526 [cipollini2026]"
+        "Cipollini (2026), arXiv:2609.14526 [cipollini2026]",
+        "The LMFDB Collaboration, The L-functions and modular forms database, https://www.lmfdb.org [lmfdb2026]"
       ],
       "depends_on": [
         {
@@ -1762,7 +1768,7 @@
         {
           "kind": "script",
           "path": "src/magma_descent.py",
-          "sha256": "6614a4f33ac80ecb6cf3d857aa6b8648e5399ca9016707268fd11a2d1bf6182c"
+          "sha256": "e32d1c1788b78f0a4c0552fa01fc6687c86fbbf21427f49e5d778ba08403f327"
         },
         {
           "kind": "script",
@@ -1778,6 +1784,46 @@
           "kind": "report",
           "path": "reports/cycles/cycle-15.md",
           "sha256": "b065cc815b5f940d8771cc46062717768a26880f353550616b5a81396acb9efa"
+        },
+        {
+          "kind": "script",
+          "path": "tools/validate_magma_descent.py",
+          "sha256": "714163c4ee9d9e67b3c31a558afcf71b41a1b2b001e6aab47b6b82fc37deb0cd"
+        },
+        {
+          "kind": "script",
+          "path": "tools/check_magma_isogenous.py",
+          "sha256": "5548b77616b67a10b78481cc88522defd2e3ca8667161a2d0146d16eeed86476"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/magma_validation_lmfdb.csv",
+          "sha256": "879897fe4693cd43f2e4fec4484e43aefccf735b885cfd68816c1de465063e1b"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/magma_validation_lmfdb.jsonl",
+          "sha256": "75063a52963033bc4ab478d0f7240e499bf38d88dedeb9ac1120f1daabd6360d"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/magma_isogenous_check_m101_150.csv",
+          "sha256": "5fc0e8a0328e92fe54612ca9d4f71bad3edf43e16764be26c00f89f81a4bd969"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/magma_isogenous_check_m101_150.jsonl",
+          "sha256": "fdebe661b2db4ae38d764661fb32e21256a5f7b298e555e8ea6b22aa63699067"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/magma_rank0_pointsearch_m101_150.csv",
+          "sha256": "462b037fc873cfdf769294da019a334fbfd82bc8fbfad1d47495c670d456584a"
+        },
+        {
+          "kind": "report",
+          "path": "reports/cycles/cycle-16.md",
+          "sha256": "bc57603cb998fc2652e0a1a0d8c451e6e398b838c8316f14878b47b00fc29cb6"
         }
       ],
       "produced_by": [
@@ -1789,6 +1835,12 @@
           "method": "Same agent: stored replies re-parsed and inputs regenerated (tests/test_magma_descent.py); controls; agreement with certified L-values on (109, 84), (144, 137) and (136, 135)",
           "outcome": "consistent (not an independent review)",
           "evidence": "tests/test_magma_descent.py"
+        },
+        {
+          "by": "Claude (Anthropic), model Claude Opus 5.5",
+          "method": "Cycle 16: known-answer test of the same Magma method on 32 LMFDB curves of known rank, 20 of them undecidable by PARI (all bounds equal the LMFDB rank); descent on every other curve of each isogeny class (each of the 19 classes has a second curve with bound 0); PARI point search at effort 5 (no point)",
+          "outcome": "consistent; still a single closed-source system, so CONDITIONAL",
+          "evidence": "data/census/magma_validation_lmfdb.csv"
         }
       ],
       "first_cycle": 15,

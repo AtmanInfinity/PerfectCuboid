@@ -102,7 +102,7 @@ complete, so no count above uses them.
     python3 src/magma_descent.py data/census/jobs/magma_descent_c15_jobs.csv magma.csv --processes 2
 
 `open_invariants.py` was run on the 128 fibers open after R-020 (the list R-020 left; it is the
-R-020 command's output). The L-value run covers the first 79 jobs so far and resumes where it
+R-020 command's output). The L-value run covers the first 82 jobs so far and resumes where it
 stopped. `magma_descent.py` needs network access to the Magma calculator; the stored replies in
 `data/census/magma_descent_m101_150.jsonl` let the tests re-check every row without it.
 

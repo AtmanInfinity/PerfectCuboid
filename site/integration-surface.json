@@ -22,17 +22,17 @@
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "6adf4188914b3befd0ef01b703d1be8901eb4ebe2b68595862e38ce74474f62d"
+      "sha256": "ee2fff7d86ebeb4bc33580c2b766d5b4c827d82000193bc465d53c6da94a99cb"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/provenance/prov.jsonld",
-      "sha256": "4c5e0239316d2990f9fb6f6ee466ada948bd01b19473c628df58bce2932b6343"
+      "sha256": "8c19aee89a3bfa5855ad59914239d653cdd325ad7f213b0ebf5cef5b4a735ac8"
     },
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "090bc91889a084fba39b3d7bb74fa45981b05391d30c6504a5e92e91b10e1140"
+      "sha256": "ed016af168ef63897df95aacdaa35917e64060331a092544bafa8788ff7ff20b"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -101,14 +101,14 @@
       "id": "program",
       "path": "docs/program.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/program.md",
-      "sha256": "ef1cac4ed85fd09fcd323c3ab620b090130064da40c110e9cf8f474fc8ad5b23",
+      "sha256": "c811d00bfa19a6919b9c4abc3b3bb270b6e8c0bc10a174cf24a43878c197e644",
       "purpose": "Project aim, scientific status tags, work cycles, and open research directions."
     },
     {
       "id": "reproduce",
       "path": "docs/reproduce.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/reproduce.md",
-      "sha256": "db912dc7071b5013634f900b57a7726e88c81a8954313f831147a352d85cc285",
+      "sha256": "17092ed98849eb4a55bfb818b8d7320aa60f8c2dc421b1e157c03980ed9ad675",
       "purpose": "Exact software versions and commands to reproduce every recorded result."
     }
   ],
@@ -300,8 +300,8 @@
   ],
   "datasets": {
     "datapackage_path": "data/datapackage.json",
-    "datapackage_sha256": "bce5c5bc83f6366709dc65587bd14827a2361c21ce15ce71d7dc0623df0d29e9",
-    "count": 40,
+    "datapackage_sha256": "f732575a0de3090e92bace6a3196439c6f8af7f1d0b9f4d6a15c776149bed3bb",
+    "count": 45,
     "resources": [
       {
         "name": "excluded_fibers_m101_150",
@@ -580,14 +580,49 @@
         "name": "lcert_c15_open_m101_150",
         "path": "data/lvalues/lcert_c15_open_m101_150.csv",
         "format": "csv",
-        "sha256": "a05d840e733e0c3f1ba1507f92b71f0cb9d3db1d02cab66e867e6dc0f1672975",
-        "description": "Certified L(E,1) runs (src/lcert_census.py) on the first 79 jobs of lcert_c15_open_jobs; 2 certified (R-021); the rest resume next cycle."
+        "sha256": "d2c5c0050e70c749e52f05e4131b0ce6a0802287c3d20a7083c910cfeca99085",
+        "description": "Certified L(E,1) runs (src/lcert_census.py) on the first 82 jobs of lcert_c15_open_jobs; 2 certified (R-021); the rest resume later."
+      },
+      {
+        "name": "magma_validation_jobs",
+        "path": "data/census/jobs/magma_validation_lmfdb.csv",
+        "format": "csv",
+        "sha256": "490e3b881429148da2d6932a0d024b8a4965a4e8e1266e443dbbe3151477af63",
+        "description": "LMFDB curves with full rational 2-torsion used to validate the Magma descent client: 20 of rank 0 and Sha of order 16 that PARI ellrank cannot decide, 2 of rank 1 and Sha 16, 10 of rank 1 and Sha 4 [lmfdb2026]."
+      },
+      {
+        "name": "magma_validation_lmfdb",
+        "path": "data/census/magma_validation_lmfdb.csv",
+        "format": "csv",
+        "sha256": "879897fe4693cd43f2e4fec4484e43aefccf735b885cfd68816c1de465063e1b",
+        "description": "Magma descent bounds on the validation curves (tools/validate_magma_descent.py); every bound equals the LMFDB rank. Replies in magma_validation_lmfdb.jsonl."
+      },
+      {
+        "name": "magma_rank0_jobs",
+        "path": "data/census/jobs/magma_rank0_c15.csv",
+        "format": "csv",
+        "sha256": "c95184085bde6f7af9563fff7ab3f2acfd7a7b1ca5b8d462e4018a2735a6e957",
+        "description": "The 19 open-fiber curves with Magma rank bound 0 (R-022)."
+      },
+      {
+        "name": "magma_rank0_pointsearch_m101_150",
+        "path": "data/census/magma_rank0_pointsearch_m101_150.csv",
+        "format": "csv",
+        "sha256": "462b037fc873cfdf769294da019a334fbfd82bc8fbfad1d47495c670d456584a",
+        "description": "PARI ellrank at effort 5 on the 19 rank-0 curves: no point found (a point would contradict rank 0)."
+      },
+      {
+        "name": "magma_isogenous_check_m101_150",
+        "path": "data/census/magma_isogenous_check_m101_150.csv",
+        "format": "csv",
+        "sha256": "5fc0e8a0328e92fe54612ca9d4f71bad3edf43e16764be26c00f89f81a4bd969",
+        "description": "Magma descent on every other curve of the isogeny class of the 19 rank-0 curves (tools/check_magma_isogenous.py); each class has a second curve with bound 0. Replies in magma_isogenous_check_m101_150.jsonl."
       }
     ]
   },
   "ledger_summary": {
     "path": "results/ledger.json",
-    "sha256": "2862a1f7f1753701684b2d04be88ccc1011f1ede94f76e45f65a08c383d55dae",
+    "sha256": "058fc017905f4bd9db965a98481d63903d9fdbd6c5e8e306b83c14f12af18764",
     "total_results": 22,
     "latest_id": "R-022",
     "by_status": {
