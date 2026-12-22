@@ -1,0 +1,193 @@
+{
+  "reviewer": "ChatGPT (OpenAI)",
+  "model": "6 Luna",
+  "model_version": "not shown",
+  "reasoning_setting": "Extra High",
+  "interface": "ChatGPT Work Mode, agent",
+  "tools": [
+    "Local file reading and Python code execution",
+    "SymPy 1.14.0",
+    "GCC 14.2.0",
+    "jsonschema 4.26.0",
+    "Web search and page reading",
+    "Magma online calculator V2.30-1",
+    "Browser automation"
+  ],
+  "date": "2026-12-22",
+  "commit": "02af23758ed75108ab6ff2d6b74379c3e3460a72",
+  "read_all_files": false,
+  "started": "2026-12-21T23:29:38-05:00",
+  "custom_instructions_or_memory": "Yes. Project instructions and conversation memory were active.",
+  "report": "report.md",
+  "verdicts": [
+    {
+      "id": "R-020",
+      "verdict": "unclear",
+      "method": "Replayed all 423 sieve rows, checked 1,692 model formulas, regenerated 215 positive-witness certificates, ran exact identities and recomputed counts.",
+      "evidence": [
+        "evidence/covering-replay.json",
+        "evidence/covering-models.json",
+        "evidence/identity-tests.json",
+        "evidence/pf-replay.json",
+        "evidence/r020-rank-counts.json",
+        "evidence/counts.json",
+        "report.md#r-020"
+      ],
+      "prior_work": [
+        "cipollini2026",
+        "peschmann2026"
+      ],
+      "notes": "The remaining PARI rank bounds and three long L-value sums were not independently reproduced. The full global sieve proof was not independently rederived."
+    },
+    {
+      "id": "R-021",
+      "verdict": "disputed",
+      "method": "Recomputed candidate selection, checked root numbers and conductors in Magma, bounded q and the tail with rational arithmetic, and independently computed the first 2,000 terms.",
+      "evidence": [
+        "evidence/metadata-check.json",
+        "evidence/lvalue-check.json",
+        "evidence/magma-lvalue-log.json",
+        "report.md#r-021"
+      ],
+      "prior_work": [
+        "peschmann2026"
+      ],
+      "notes": "The 80 small numerical sums do not prove exact vanishing or rank at least 2. Full L-value attempts failed, so the two nonvanishing certificates remain incompletely checked. Rank zero follows if nonvanishing is established."
+    },
+    {
+      "id": "R-022",
+      "verdict": "disputed",
+      "method": "Reran all 20 relevant Magma rows, checked exact rational isomorphisms and torsion, and compared the archived PARI bounds.",
+      "evidence": [
+        "evidence/magma-rerun.json",
+        "evidence/torsion-r022.json",
+        "evidence/pari-bound-discrepancy.json",
+        "evidence/counts.json",
+        "report.md#r-022"
+      ],
+      "prior_work": [
+        "fisher2015",
+        "magma2026"
+      ],
+      "notes": "The 19 zero bounds on 18 fibers all reran successfully, conditional on Magma. The preceding 0-or-2 PARI description is not supported for (129,80) E_tr^(-1), whose archived bounds are [0,4]. The later Magma bound is 2. Two positive controls were checked in the archive only."
+    },
+    {
+      "id": "R-023",
+      "verdict": "unclear",
+      "method": "Recomputed counts with fiber_status, ran selected known-answer tests, sampled 30 distinct fibers, checked 75 torsion orders and descent certificates, and ran Magma on five unresolved sampled zeros.",
+      "evidence": [
+        "evidence/count-tests.json",
+        "evidence/counts.json",
+        "evidence/sample-r023-all-curves.json",
+        "evidence/magma-sample-r023.json",
+        "evidence/metadata-check.json",
+        "report.md#r-023"
+      ],
+      "prior_work": [
+        "degrey2024",
+        "peschmann2026"
+      ],
+      "notes": "The counts and sampled rank-zero exclusions agree using alternate methods. I did not rerun PARI ellrank or independently establish that no jobs timed out."
+    }
+  ],
+  "sources": [
+    {
+      "id": "perfectcuboid2026",
+      "title": "PerfectCuboid repository snapshot",
+      "authors": "PerfectCuboid contributors",
+      "year": 2026,
+      "used_for": "Supplied archive, mathematical notes, code, data, ledger and review conventions",
+      "url": "https://github.com/AtmanInfinity/PerfectCuboid/tree/02af23758ed75108ab6ff2d6b74379c3e3460a72",
+      "urldate": "2026-12-22",
+      "version": "02af23758ed75108ab6ff2d6b74379c3e3460a72"
+    },
+    {
+      "id": "degrey2024",
+      "title": "Novel required properties of, and efficient algorithms to seek, perfect cuboids",
+      "authors": "Aubrey de Grey; Philip Gibbs; Louie Helm",
+      "year": 2024,
+      "used_for": "Abstract only, overlapping bounded-fiber methods",
+      "arxiv": "2401.06784"
+    },
+    {
+      "id": "peschmann2026",
+      "title": "A torsion-intersection proof of perfect-cuboid nonexistence on 1,072 explicit master-tuple fibers",
+      "authors": "René Peschmann",
+      "year": 2026,
+      "used_for": "Abstract only, prior bounded-fiber torsion and rank methods",
+      "arxiv": "2604.28072"
+    },
+    {
+      "id": "cipollini2026",
+      "title": "Elimination of René Peschmann's 968 Remaining Hard Fibers for the Perfect Cuboid Problem",
+      "authors": "Ricky Cipollini",
+      "year": 2026,
+      "used_for": "Abstract only, prior bounded-fiber covering arguments",
+      "arxiv": "2609.14526"
+    },
+    {
+      "id": "fisher2015",
+      "title": "Higher descents on an elliptic curve with a rational 2-torsion point",
+      "authors": "Tom Fisher",
+      "year": 2015,
+      "used_for": "Abstract only, higher descent with rational 2-torsion",
+      "arxiv": "1509.03234"
+    },
+    {
+      "id": "magma2026",
+      "title": "Mordell-Weil Groups and Descent Methods",
+      "authors": "Magma Computational Algebra Group",
+      "year": 2026,
+      "used_for": "TwoPowerIsogenyDescentRankBound documentation, lines 1023–1046",
+      "url": "https://www.math.uzh.ch/sepp/magma-2.26.5-dm/html/text1513.htm",
+      "urldate": "2026-12-22",
+      "version": "Magma 2.26.5 documentation mirror"
+    },
+    {
+      "id": "magma2026a",
+      "title": "Magma Online Calculator",
+      "authors": "Magma Computational Algebra Group",
+      "year": 2026,
+      "used_for": "Online calculator, rank bounds, root numbers and conductors",
+      "url": "https://magma-maths.org/calc/",
+      "urldate": "2026-12-22",
+      "version": "V2.30-1"
+    },
+    {
+      "id": "python2026",
+      "title": "Python",
+      "authors": "Python Software Foundation",
+      "year": 2026,
+      "used_for": "Local interpreter version observed; arithmetic, file and archive checks",
+      "venue": "Local software",
+      "version": "3.12.16"
+    },
+    {
+      "id": "sympy2025",
+      "title": "SymPy",
+      "authors": "SymPy Development Team",
+      "year": 2025,
+      "used_for": "Exact symbolic identity tests",
+      "venue": "Local software",
+      "version": "1.14.0"
+    },
+    {
+      "id": "gcc2026",
+      "title": "GNU Compiler Collection",
+      "authors": "Free Software Foundation",
+      "year": 2026,
+      "used_for": "Compiled lcert.c for the 2,000-term comparison; year is the observation year",
+      "venue": "Local software",
+      "version": "14.2.0 (Debian 14.2.0-19)"
+    },
+    {
+      "id": "jsonschema2026",
+      "title": "python-jsonschema",
+      "authors": "python-jsonschema contributors",
+      "year": 2026,
+      "used_for": "Response validation with Draft202012Validator; year is the observation year",
+      "venue": "Local software",
+      "version": "4.26.0"
+    }
+  ]
+}

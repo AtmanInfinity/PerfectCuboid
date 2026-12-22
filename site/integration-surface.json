@@ -22,17 +22,17 @@
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "7732e1342c5282e87d333a1244a1ebe2cb1d7c27a738bff0f7f17f4d7ec5ebbf"
+      "sha256": "b8ee7bcaba5dabc62987f9798c365b4df1d3d039dcb42d10cf463fc43042452a"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/provenance/prov.jsonld",
-      "sha256": "07cd175f9c5f6b90c6483697a75ceb7cb11e396da3f3809c2ed4d91434649113"
+      "sha256": "da5234427a4ca13d55bd937726b9d93a22062ec4a90d1017c7c5bf6dbb4b56df"
     },
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "f0e8b95e023d4438b41a2e89c17e90911318cc40473e82a552b8829f3a928705"
+      "sha256": "14dae42940431e5342eb86476cd956dc52c7fdaf0074b52fbfa29bbbcdc41958"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -300,7 +300,7 @@
   ],
   "datasets": {
     "datapackage_path": "data/datapackage.json",
-    "datapackage_sha256": "7868e69e477fe28c9bb460e42992932865d9ad96141fc4f714b618ae914b78b3",
+    "datapackage_sha256": "d5735187a420273c280a8243e4f1ffcd038c5016e1ce57da7f6e46d4c0215cda",
     "count": 50,
     "resources": [
       {
@@ -553,7 +553,7 @@
         "path": "data/census/jobs/magma_descent_c15_jobs.csv",
         "format": "csv",
         "sha256": "b414ce7eac3cb50002f934e05ffb583560664511215c8cb604cad9693503a777",
-        "description": "The 38 curves still at rank 0 or 2 after the point search, plus 3 control curves (input to src/magma_descent.py)."
+        "description": "The 38 curves left undecided after the point search (36 with rank bound 0 or 2, 2 with bound 0 to 4), plus 3 control curves (input to src/magma_descent.py)."
       },
       {
         "name": "magma_descent_m101_150",
@@ -657,7 +657,7 @@
   },
   "ledger_summary": {
     "path": "results/ledger.json",
-    "sha256": "8496b813b4eada93513aead959f2620245be0bc1e8d679d23ed013252a69cdc0",
+    "sha256": "270d20fa224529a674120c9ab8a75d2ca27e493ed0e3d6d65512ed552f1c4436",
     "total_results": 23,
     "latest_id": "R-023",
     "by_status": {

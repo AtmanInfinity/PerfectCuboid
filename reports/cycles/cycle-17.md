@@ -57,7 +57,16 @@ The run on the open fibers of 101 ≤ m ≤ 150 continues (105 of 125 curves at 
 still with no certificate beyond `R-021`. A restart of the cloud machine stopped it and the
 E_2b census once; both resumed from their saved rows.
 
-## 5. Next
+## 5. External review of R-020 to R-023
+
+ChatGPT (model 6 Luna, Extra High) reviewed commit `02af237`
+([response](../reviews/2026-12-22T0003-chatgpt-review-r020-r023/response.md)). It found no error
+in any count. It disputed two sentences, both now corrected: the 80 small L-value sums of `R-021`
+do not prove analytic rank at least 2 (the test simply cannot decide them), and two of the 38
+curves in `R-022` had PARI bound 0 to 4, not 0 or 2. `R-020` and `R-023` are "unclear": the checks
+agree, but parts were replays of this project's own code.
+
+## 6. Next
 
 - Record the isogenous-curve stage for 151 ≤ m ≤ 250, then L-values and the covering sieve there.
 - Continue the (147, 4) audit with the unchecked items above.

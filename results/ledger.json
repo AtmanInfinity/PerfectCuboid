@@ -1597,10 +1597,16 @@
           "by": "Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode)",
           "method": "Independent corrected E_tr and E_tr^(-1) census on 131 fibers (commit f2ca276, data/census/covering_etr_r020_m101_150.csv)",
           "outcome": "confirmed: rank-0 flags agree on all 131 rows"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model Luna 6, reasoning Extra High",
+          "method": "Independent review at commit 02af237: replayed the covering sieve on all 423 fibers, checked 1,692 curve models including twists, regenerated 215 positive-witness certificates and recomputed the counts; did not rederive the global argument or rerun PARI",
+          "outcome": "unclear",
+          "evidence": "reports/reviews/2026-12-22T0003-chatgpt-review-r020-r023/report.md"
         }
       ],
       "first_cycle": 14,
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "novelty_review": {
         "path": "reports/literature/2026-12-21-novelty-review-r020.md",
         "date": "2026-12-21",
@@ -1613,8 +1619,8 @@
       "title": "Certified L-values on the open fibers: 2 further fibers with 101 ≤ m ≤ 150",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
-      "statement": "On the 128 fibers left open by R-020, every test curve was classified by conductor, root number, torsion and 2-descent rank bounds (data/census/open_invariants_m101_150.csv). Of the 125 curves with root number +1, the required torsion, conductor below 2^64 and no earlier L-value run, the 82 with the smallest conductors (up to 3.36 × 10^15) were evaluated with src/lcert. L(E, 1) ≠ 0 is certified for E_- on (109, 84) (torsion 8; the fiber has other_classes = 0) and for the pair curve E_UV on (144, 137) (torsion 4), so both fibers are excluded (docs/math/covering-exclusions.md, docs/math/face-exclusion.md, docs/math/certified-l-values.md). The other 80 sums are numerically zero (|S| < 10^-4), so those curves have even analytic rank at least 2 and cannot exclude their fibers this way. Together with earlier results: 2,416 of 2,542 fibers excluded, 126 undecided (data/census/open_fibers_m101_150.csv).",
-      "plain": "For the 128 bins still open, a certified L-value test was run on 82 of the 125 helper curves where it could work. It closes 2 more bins; for the other 80 curves the test shows it cannot help. That makes 2,416 of 2,542 closed, with 126 open.",
+      "statement": "On the 128 fibers left open by R-020, every test curve was classified by conductor, root number, torsion and 2-descent rank bounds (data/census/open_invariants_m101_150.csv). Of the 125 curves with root number +1, the required torsion, conductor below 2^64 and no earlier L-value run, the 82 with the smallest conductors (up to 3.36 × 10^15) were evaluated with src/lcert. L(E, 1) ≠ 0 is certified for E_- on (109, 84) (torsion 8; the fiber has other_classes = 0) and for the pair curve E_UV on (144, 137) (torsion 4), so both fibers are excluded (docs/math/covering-exclusions.md, docs/math/face-exclusion.md, docs/math/certified-l-values.md). For the other 80 the computed sum is below 10^-4, too small for the certificate to prove L(E, 1) ≠ 0; this does not show that L(E, 1) = 0, and those fibers stay open. Together with earlier results: 2,416 of 2,542 fibers excluded, 126 undecided (data/census/open_fibers_m101_150.csv).",
+      "plain": "For the 128 bins still open, a certified L-value test was run on 82 of the 125 helper curves where it could work. It closes 2 more bins; for the other 80 curves the test could not decide. That makes 2,416 of 2,542 closed, with 126 open.",
       "sources": [
         "Cremona (1997), Algorithms for Modular Elliptic Curves, 2nd ed. [cremona1997]",
         "Breuil, Conrad, Diamond, Taylor (2001), modularity [bcdt2001]",
@@ -1696,10 +1702,16 @@
           "method": "Same agent: Magma higher descent (R-022) independently gives rank bound 0 for both curves; tests/test_r020_counts.py reproduces the counts",
           "outcome": "consistent (not an independent review)",
           "evidence": "data/census/magma_descent_m101_150.csv"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model Luna 6, reasoning Extra High",
+          "method": "Independent review at commit 02af237: confirmed the candidate selection, root numbers and conductors (Magma), the dyadic q floors and tail bounds, and the first 2,000 terms of both sums; the full Magma L-value runs failed with a server error. Disputed the wording that the 80 small sums imply analytic rank at least 2 (corrected)",
+          "outcome": "disputed",
+          "evidence": "reports/reviews/2026-12-22T0003-chatgpt-review-r020-r023/report.md"
         }
       ],
       "first_cycle": 15,
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "novelty_review": {
         "path": "reports/literature/2026-12-21-novelty-review-r021-r022.md",
         "date": "2026-12-21",
@@ -1712,7 +1724,7 @@
       "title": "Higher 2-power isogeny descent (Magma): 16 further fibers with 101 ≤ m ≤ 150, conditional on Magma",
       "status": "CONDITIONAL",
       "novelty": "extension",
-      "statement": "On the open fibers, 38 test curves with the required torsion had rank 0 or 2 after PARI 2.19.1 ellrank (2-descent and the 2-part of the Cassels pairing) at search effort 3 (data/census/open_rank_effort3_m101_150.csv). Magma V2.30-1 TwoPowerIsogenyDescentRankBound [fisher2015], [bosma1997], run from each rational 2-torsion point on the free online calculator (src/magma_descent.py; every input and reply stored in data/census/magma_descent_m101_150.jsonl), gives rank bound 0 for 19 of them: 10 E_tr, 5 E_+, 3 E_-, 1 E_UV, on 18 fibers. With the torsion checked on the same curves and other_classes = 0 for the covering curves, these fibers are excluded. Two of them, (109, 84) and (144, 137), are also excluded unconditionally by R-021, so 16 are new. Controls: two curves with two independent points found by PARI get bound 2; E_+ on (136, 135), of rank 0 by a certified L-value, gets bound 0. If the Magma computations are correct: 2,432 of 2,542 fibers excluded, 110 undecided (data/census/open_fibers_conditional_m101_150.csv).",
+      "statement": "On the open fibers, 38 test curves with the required torsion were left undecided by PARI 2.19.1 ellrank (2-descent and the 2-part of the Cassels pairing) at search effort 3 (data/census/open_rank_effort3_m101_150.csv): 36 with rank bound 0 or 2, and 2 with bound 0 to 4 (E_UV on (140, 137), bound 0 or 2 in the earlier isogeny-class run, and E_tr^(-1) on (129, 80)); Magma gives bound 2 for both, so neither is excluded. Magma V2.30-1 TwoPowerIsogenyDescentRankBound [fisher2015], [bosma1997], run from each rational 2-torsion point on the free online calculator (src/magma_descent.py; every input and reply stored in data/census/magma_descent_m101_150.jsonl), gives rank bound 0 for 19 of them: 10 E_tr, 5 E_+, 3 E_-, 1 E_UV, on 18 fibers. With the torsion checked on the same curves and other_classes = 0 for the covering curves, these fibers are excluded. Two of them, (109, 84) and (144, 137), are also excluded unconditionally by R-021, so 16 are new. Controls: two curves with two independent points found by PARI get bound 2; E_+ on (136, 135), of rank 0 by a certified L-value, gets bound 0. If the Magma computations are correct: 2,432 of 2,542 fibers excluded, 110 undecided (data/census/open_fibers_conditional_m101_150.csv).",
       "plain": "A stronger rank test from the Magma program closes 16 more bins, including two that other agents had singled out. Magma is closed-source and no second program here can run the same test, so this result counts only as conditional: if Magma is right, 2,432 of 2,542 bins are closed and 110 are open. On the two bins where an independent test also works, both agree.",
       "sources": [
         "Fisher (2015), Higher descents on an elliptic curve with a rational 2-torsion point, arXiv:1509.03234 [fisher2015]",
@@ -1841,10 +1853,16 @@
           "method": "Cycle 16: known-answer test of the same Magma method on 32 LMFDB curves of known rank, 20 of them undecidable by PARI (all bounds equal the LMFDB rank); descent on every other curve of each isogeny class (each of the 19 classes has a second curve with bound 0); PARI point search at effort 5 (no point)",
           "outcome": "consistent; still a single closed-source system, so CONDITIONAL",
           "evidence": "data/census/magma_validation_lmfdb.csv"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model Luna 6, reasoning Extra High",
+          "method": "Independent review at commit 02af237: re-ran all 20 archived Magma inputs (all bounds match), checked rational isomorphism of every curve (c4, c6) and its torsion by point counts. Disputed the wording that all 38 curves had PARI bound 0 or 2 (two had bound 4; corrected; no count changes)",
+          "outcome": "disputed",
+          "evidence": "reports/reviews/2026-12-22T0003-chatgpt-review-r020-r023/report.md"
         }
       ],
       "first_cycle": 15,
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "novelty_review": {
         "path": "reports/literature/2026-12-21-novelty-review-r021-r022.md",
         "date": "2026-12-21",
@@ -1918,7 +1936,7 @@
         {
           "kind": "report",
           "path": "reports/cycles/cycle-17.md",
-          "sha256": "7fc88145b88703bb4d1f2539ae4306797644ac7fe91edd2addb3e09c57b5bd7b"
+          "sha256": "2cb7a11444bfb9c89a43a3da3cf892f47e1c7f9b49db58a03d58425a01d8e0a7"
         }
       ],
       "produced_by": [
@@ -1930,10 +1948,16 @@
           "method": "Agreement with R-012: all 127 of its E3 rank-0 certificates appear among the E_VW exclusions; tests/test_r023_counts.py reproduces the counts",
           "outcome": "consistent (not an independent review)",
           "evidence": "data/census/e3_rank0_m151_250_pari_check.csv"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model Luna 6, reasoning Extra High",
+          "method": "Independent review at commit 02af237: recomputed the counts 5,023 / 3,102 and the 127 R-012 fibers; checked torsion on 75 sampled curves and their rank bounds by positive-witness 2-Selmer certificates, with Magma higher descent on the five that method left at 2; did not rerun PARI ellrank",
+          "outcome": "unclear",
+          "evidence": "reports/reviews/2026-12-22T0003-chatgpt-review-r020-r023/report.md"
         }
       ],
       "first_cycle": 17,
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "novelty_review": {
         "path": "reports/literature/2026-12-21-novelty-review-r023.md",
         "date": "2026-12-21",

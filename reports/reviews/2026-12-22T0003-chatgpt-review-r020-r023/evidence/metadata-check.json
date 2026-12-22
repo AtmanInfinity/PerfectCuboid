@@ -1,0 +1,16 @@
+{
+  "eligible_before_prior_runs": 170,
+  "previously_run": 45,
+  "eligible": 125,
+  "evaluated": 82,
+  "certified": 2,
+  "numeric_small_uncertified": 80,
+  "magma_zero_curves": 19,
+  "magma_zero_fibers": 18,
+  "overlap_with_r021": 2,
+  "pair_rows": 8125,
+  "pair_excluded": 3780,
+  "e2_rows": 4345,
+  "e2b_excluded": 1243,
+  "negative_rank_upper_entries": 0
+}

@@ -3739,7 +3739,7 @@
           "doubleQuote": true
         }
       },
-      "description": "The 38 curves still at rank 0 or 2 after the point search, plus 3 control curves (input to src/magma_descent.py).",
+      "description": "The 38 curves left undecided after the point search (36 with rank bound 0 or 2, 2 with bound 0 to 4), plus 3 control curves (input to src/magma_descent.py).",
       "schema": {
         "fields": [
           {

@@ -15,7 +15,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "5ca7ef4af9ad673d01534e0cb2c7031fb346b0c496c7c163a1ed16f1beb6fa10",
+        "sha256": "c8b18036e35df2fa8dea6454345120d67abb42c521a520b8a9b44be3d3f39081",
         "repositoryPath": "site/integration-surface.json",
         "license": "CC-BY-4.0",
         "spec": "PerfectCuboid-Integration-Surface-1.0.0",
@@ -37,7 +37,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "7732e1342c5282e87d333a1244a1ebe2cb1d7c27a738bff0f7f17f4d7ec5ebbf",
+        "sha256": "b8ee7bcaba5dabc62987f9798c365b4df1d3d039dcb42d10cf463fc43042452a",
         "repositoryPath": "site/okf/bundle.json",
         "license": "CC-BY-4.0",
         "spec": "OKF-0.3",
@@ -81,7 +81,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "07cd175f9c5f6b90c6483697a75ceb7cb11e396da3f3809c2ed4d91434649113",
+        "sha256": "da5234427a4ca13d55bd937726b9d93a22062ec4a90d1017c7c5bf6dbb4b56df",
         "repositoryPath": "site/provenance/prov.jsonld",
         "license": "CC-BY-4.0",
         "spec": "W3C-PROV-DM",
@@ -103,7 +103,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "f0e8b95e023d4438b41a2e89c17e90911318cc40473e82a552b8829f3a928705",
+        "sha256": "14dae42940431e5342eb86476cd956dc52c7fdaf0074b52fbfa29bbbcdc41958",
         "repositoryPath": "site/ro-crate-metadata.json",
         "license": "CC-BY-4.0",
         "spec": "RO-Crate-1.1",
@@ -169,7 +169,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "8496b813b4eada93513aead959f2620245be0bc1e8d679d23ed013252a69cdc0",
+        "sha256": "270d20fa224529a674120c9ab8a75d2ca27e493ed0e3d6d65512ed552f1c4436",
         "repositoryPath": "results/ledger.json",
         "license": "CC-BY-4.0",
         "spec": "JSON-Schema-2020-12",
@@ -191,7 +191,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "7868e69e477fe28c9bb460e42992932865d9ad96141fc4f714b618ae914b78b3",
+        "sha256": "d5735187a420273c280a8243e4f1ffcd038c5016e1ce57da7f6e46d4c0215cda",
         "repositoryPath": "data/datapackage.json",
         "license": "CC-BY-4.0",
         "spec": "Frictionless-Data-Package",

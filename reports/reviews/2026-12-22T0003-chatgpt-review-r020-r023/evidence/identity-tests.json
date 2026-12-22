@@ -1,0 +1,9 @@
+{
+  "tests": {
+    "test_covering_curve_roots_distinct": "PASS",
+    "test_exact_algebraic_identities": "PASS",
+    "test_good_prime_image_contains_boundary_signatures": "PASS",
+    "test_symbolic_etr_resultants_optional": "PASS"
+  },
+  "sympy": "1.14.0"
+}

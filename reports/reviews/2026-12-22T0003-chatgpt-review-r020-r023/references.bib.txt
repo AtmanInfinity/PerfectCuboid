@@ -1,0 +1,101 @@
+@misc{perfectcuboid2026,
+  author = {PerfectCuboid contributors},
+  title = {PerfectCuboid repository snapshot},
+  year = {2026},
+  note = {Supplied archive, mathematical notes, code, data, ledger and review conventions},
+  url = {https://github.com/AtmanInfinity/PerfectCuboid/tree/02af23758ed75108ab6ff2d6b74379c3e3460a72},
+  urldate = {2026-12-22},
+  version = {02af23758ed75108ab6ff2d6b74379c3e3460a72}
+}
+
+@misc{degrey2024,
+  author = {Aubrey de Grey and Philip Gibbs and Louie Helm},
+  title = {Novel required properties of, and efficient algorithms to seek, perfect cuboids},
+  year = {2024},
+  note = {Abstract only, overlapping bounded-fiber methods},
+  eprint = {2401.06784},
+  archivePrefix = {arXiv}
+}
+
+@misc{peschmann2026,
+  author = {René Peschmann},
+  title = {A torsion-intersection proof of perfect-cuboid nonexistence on 1,072 explicit master-tuple fibers},
+  year = {2026},
+  note = {Abstract only, prior bounded-fiber torsion and rank methods},
+  eprint = {2604.28072},
+  archivePrefix = {arXiv}
+}
+
+@misc{cipollini2026,
+  author = {Ricky Cipollini},
+  title = {Elimination of René Peschmann's 968 Remaining Hard Fibers for the Perfect Cuboid Problem},
+  year = {2026},
+  note = {Abstract only, prior bounded-fiber covering arguments},
+  eprint = {2609.14526},
+  archivePrefix = {arXiv}
+}
+
+@misc{fisher2015,
+  author = {Tom Fisher},
+  title = {Higher descents on an elliptic curve with a rational 2-torsion point},
+  year = {2015},
+  note = {Abstract only, higher descent with rational 2-torsion},
+  eprint = {1509.03234},
+  archivePrefix = {arXiv}
+}
+
+@misc{magma2026,
+  author = {Magma Computational Algebra Group},
+  title = {Mordell-Weil Groups and Descent Methods},
+  year = {2026},
+  note = {TwoPowerIsogenyDescentRankBound documentation, lines 1023–1046},
+  url = {https://www.math.uzh.ch/sepp/magma-2.26.5-dm/html/text1513.htm},
+  urldate = {2026-12-22},
+  version = {Magma 2.26.5 documentation mirror}
+}
+
+@misc{magma2026a,
+  author = {Magma Computational Algebra Group},
+  title = {Magma Online Calculator},
+  year = {2026},
+  note = {Online calculator, rank bounds, root numbers and conductors},
+  url = {https://magma-maths.org/calc/},
+  urldate = {2026-12-22},
+  version = {V2.30-1}
+}
+
+@misc{python2026,
+  author = {Python Software Foundation},
+  title = {Python},
+  year = {2026},
+  note = {Local interpreter version observed; arithmetic, file and archive checks},
+  version = {3.12.16},
+  howpublished = {Local software}
+}
+
+@misc{sympy2025,
+  author = {SymPy Development Team},
+  title = {SymPy},
+  year = {2025},
+  note = {Exact symbolic identity tests},
+  version = {1.14.0},
+  howpublished = {Local software}
+}
+
+@misc{gcc2026,
+  author = {Free Software Foundation},
+  title = {GNU Compiler Collection},
+  year = {2026},
+  note = {Compiled lcert.c for the 2,000-term comparison; year is the observation year},
+  version = {14.2.0 (Debian 14.2.0-19)},
+  howpublished = {Local software}
+}
+
+@misc{jsonschema2026,
+  author = {python-jsonschema contributors},
+  title = {python-jsonschema},
+  year = {2026},
+  note = {Response validation with Draft202012Validator; year is the observation year},
+  version = {4.26.0},
+  howpublished = {Local software}
+}
