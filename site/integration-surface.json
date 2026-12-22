@@ -22,17 +22,17 @@
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "98eef672054c2b066d52f86ada2932b52c2e9f5c2b24ba06257b0a7ab09c8414"
+      "sha256": "b58b8ca3b40d8181c44718eedccd24193292512c3c240373131a134c0825a648"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/provenance/prov.jsonld",
-      "sha256": "b6dd19d77715d74f18547fa4237f2b0b4df90606253b6d39c70ecd2a29b59a55"
+      "sha256": "8ba83a55b0bc2ff1de3b184a3081961831065bd3f28e75096677f34dd37a6779"
     },
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "39ded295949227aa26ee7574b29e5d812b18839c27028d142803f4b361aad317"
+      "sha256": "ccd08185e14f21b0bf3aaf2f54cacc12dcad6e71f0aba4705f23193d0ead1fd8"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -194,7 +194,7 @@
     {
       "id": "lcert-census",
       "path": "src/lcert_census.py",
-      "sha256": "cf04831576584ea89e8468d7f74dc3c211032f0a3b952217963236663800b1c1",
+      "sha256": "f13a9d7cbf3f7160b8c60bed7c5e7ea5f20377a824ecb8c41fd6682b356576e5",
       "category": "research",
       "invocation": "PYTHONPATH=src python3 src/lcert_census.py JOBS.csv OUT.csv --processes 4",
       "purpose": "Certified central L(E, 1) partial-sum runner with explicit proved tail and rounding bounds."
@@ -706,7 +706,7 @@
   },
   "ledger_summary": {
     "path": "results/ledger.json",
-    "sha256": "4cf48168d4afcce7975c8466432d3c42affacca7ccdffe4ad24bd3b77e4de3e5",
+    "sha256": "2956861ddc6d7c28757bd190de683ec2916f9410df982a172ee4fd1f2ba68731",
     "total_results": 27,
     "latest_id": "R-027",
     "by_status": {

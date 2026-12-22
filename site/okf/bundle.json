@@ -9,7 +9,7 @@
   "index_sha256": "2412e485878fa44310367a3f10b3d7338064bf46b0f4aab506a26aee50d316db",
   "ledger": {
     "path": "results/ledger.json",
-    "sha256": "4cf48168d4afcce7975c8466432d3c42affacca7ccdffe4ad24bd3b77e4de3e5",
+    "sha256": "2956861ddc6d7c28757bd190de683ec2916f9410df982a172ee4fd1f2ba68731",
     "total_results": 27,
     "latest_id": "R-027"
   },
@@ -20,7 +20,7 @@
   },
   "prov_graph": {
     "path": "site/provenance/prov.jsonld",
-    "sha256": "b6dd19d77715d74f18547fa4237f2b0b4df90606253b6d39c70ecd2a29b59a55"
+    "sha256": "8ba83a55b0bc2ff1de3b184a3081961831065bd3f28e75096677f34dd37a6779"
   },
   "codemeta": {
     "path": "codemeta.json",
@@ -44,7 +44,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "MIXED-TAGGED",
-      "sha256": "e56b435eb9055eefbc982a0496fc275983da9bcd0a819239265967a648b441bd"
+      "sha256": "94c76ca4822bb2c99809757332e1d44d08c4367f9f8cc671b3c728df9fb7d7b4"
     },
     {
       "id": "concepts/data-package",
@@ -74,7 +74,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "COMPUTATIONAL",
-      "sha256": "80b564bbd1d60590d32fa101fcf110614ac1274cdfff5a20ba670a0cd351d145"
+      "sha256": "df8803d92070ad79426b4c6b6557adc7a14e93c3bcbc8b75ca76c5823ec1d367"
     },
     {
       "id": "concepts/covering-exclusions",
@@ -114,7 +114,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "GOVERNANCE",
-      "sha256": "d98ddd37c70cb3ee5fa505c05ebd15db5eee0db63c284ea8ced1d472b00b5028"
+      "sha256": "cb512f129b62d2b20a2f1daf8508719a837c72152ee1833449f56311c307aea3"
     },
     {
       "id": "concepts/agent-citizenship",

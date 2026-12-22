@@ -19,8 +19,12 @@ def _compile(name, flags):
 
     The binary's name carries a hash of the source, so a long run never picks up a later edit
     (mistake-proofing: an untested change cannot enter a running census), and two versions never
-    overwrite each other. The compiler is fail-fast; the binary appears only when complete."""
+    overwrite each other. The path is also put in LCERT_BINARY_<NAME>, so child processes use the same
+    build however they are started. The compiler is fail-fast; the binary appears only when complete."""
     import hashlib
+    pinned = os.environ.get(f"LCERT_BINARY_{name.upper()}")   # set by the parent of a census run
+    if pinned and os.path.exists(pinned):
+        return pinned
     if name not in _SOURCES:
         with open(os.path.join(HERE, name + ".c"), "rb") as f:
             _SOURCES[name] = f.read()
@@ -36,6 +40,7 @@ def _compile(name, flags):
                 f.write(code)
             subprocess.run(["gcc", *flags, "-o", part, src, "-lm"], check=True)
             os.replace(part, binary)
+    os.environ[f"LCERT_BINARY_{name.upper()}"] = binary        # child processes reuse this build
     return binary
 
 
@@ -155,12 +160,22 @@ def run_sum(pari, E, N, B, Qd):
     return out if out is not None else run_sum_pari(pari, E, N, B, Qd)
 
 
+def short_model_roots(pari, Em):
+    """['-r', e1, e2, e3] if x^3 - 27 c4 x - 54 c6 has three rational (hence integer) roots, else [].
+
+    With them apgen also knows #E(F_p) and #E~(F_p) modulo 8 (docs/math/certified-l-values.md)."""
+    roots = pari(f"nfroots(,x^3-27*({Em[9]})*x-54*({Em[10]}))")
+    if len(roots) != 3 or any(int(pari.denominator(r)) != 1 for r in roots):
+        return []
+    return ["-r", *(str(int(r)) for r in roots)]
+
+
 def run_sum_apgen(pari, E, N, B, Qd):
     """None if apgen fails (then nothing from this attempt is used)."""
     Em = pari.ellminimalmodel(E)
     t = int(pari.elltors(Em)[0])
     special = sorted({2, 3} | {int(p) for p in pari.factor(abs(int(Em[11])))[0]})
-    args = [build_apgen(), str(Em[9]), str(Em[10]), str(t), "2", str(B)]
+    args = [build_apgen(), *short_model_roots(pari, Em), str(Em[9]), str(Em[10]), str(t), "2", str(B)]
     for p in special:
         if p <= B:
             args += [str(p), str(int(pari.ellap(Em, p)))]

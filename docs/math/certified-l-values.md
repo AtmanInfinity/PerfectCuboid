@@ -49,6 +49,17 @@ counted directly, with A = −27c₄, B = −54c₆, a model isomorphic to E ove
 - #E(F_p) = p + 1 − a with a² ≤ 4p (Hasse), and t | #E(F_p) where t = #E(Q)_tors, because reduction
   modulo a good odd prime is injective on torsion of order prime to p [silverman2009, VII.3.1]. The
   quadratic twist has p + 1 + a points and full 2-torsion, so 4 | p + 1 + a.
+- When the short model's 2-torsion is rational (x³ + Ax + B = (x − e₁)(x − e₂)(x − e₃) with
+  integers eᵢ, true for every curve tested so far), #E(F_p) is also known modulo 8. Over any field
+  of characteristic other than 2, a point P is in 2E(K) exactly when x(P) − e₁, x(P) − e₂ and
+  x(P) − e₃ are all squares [zarhin2016, introduction; there attributed to Knapp, *Elliptic
+  Curves*, Theorem 4.2]. With E[2] rational, 8 divides #E(F_p) exactly when some (eᵢ, 0) is
+  halvable (then there is a point of order 4); otherwise the 2-part is (Z/2)² and #E(F_p) ≡ 4
+  (mod 8). Three quadratic-residue symbols of eᵢ − eⱼ decide this, and the twist by a non-square d
+  has roots d·eᵢ, so its symbols are the opposite ones. Every candidate a then satisfies a
+  congruence modulo 8 on E and on the twist, which halves the search interval for torsion-4 curves.
+  If the inputs ever contradicted the rational torsion (8 | #E with no halvable point), the program
+  reports failure rather than guess.
 - Points need no square root: for a random x₀ with f₀ = x₀³ + Ax₀ + B ≠ 0, the point (x₀f₀, f₀²)
   lies on y² = x³ + Af₀²x + Bf₀³. That curve is E when f₀ is a square mod p and the quadratic twist
   when it is not (all non-square twists are isomorphic over F_p); Euler's criterion tells which.
@@ -63,7 +74,9 @@ from a heuristic. `tests/test_apgen.py` compares it with PARI on all primes up t
 ranges near 10⁸, 2 · 10⁹ and 4 · 10⁹ for several curves; before use it was also compared on all
 primes up to 2 · 10⁶ for nine curves, again after each speed change. The speed changes (mixed
 affine–Jacobian additions, the square-root-free points above, an exact ⌊2√p⌋, c₄ and c₆ reduced from
-base-10⁹ limbs, a search table reused without clearing, signed-digit scalar multiplication, `-O3`)
+base-10⁹ limbs, a search table reused without clearing, signed-digit scalar multiplication,
+the modulo-8 congruence above, preferring the curve whose order is known modulo the larger number,
+`-O3`)
 changed no output. The driver compiles each C program from a snapshot of its source taken when the
 process starts, under a name that carries the source's hash, so a running census never picks up a
 later, untested edit.

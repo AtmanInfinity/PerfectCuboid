@@ -83,7 +83,16 @@ root, an exact ⌊2√p⌋, faster reduction of c₄ and c₆, a search table re
 primes. On one test curve, timed side by side in one run, the old and new programs took 15.4 and 8.0,
 37.6 and 15.9, 71.7 and 32.9 µs per prime near 10⁸, 10⁹ and 3 · 10⁹ before the last two changes,
 which then gave 7.5, 13.8 and 28.1 (other jobs shared the two cores, so the times are rough).
-If it ever cannot settle a prime, the driver recomputes the sum from PARI's a_p. Full certificates
+A third round uses #E(F_p) modulo 8 when the 2-torsion is rational (docs/math/certified-l-values.md,
+after [zarhin2016]), 8–20% faster on torsion-4 curves, again with the same output on those primes.
+Counting a_p is now about 92% of a sum's time (17.4 of 19.0 s for 5 · 10⁷ terms on one curve).
+If it ever cannot settle a prime, the driver recomputes the sum from PARI's a_p.
+
+One mistake to record: during the second round, the counter's source began to need the maths
+library while running census processes still used the old build command, so 176 jobs failed to
+compile one after another (no row was written for them, and no wrong value can come from this). They
+were rerun. Each run now compiles one snapshot of the source in the parent process, and a run stops
+after ten failures in a row. Full certificates
 from both paths were identical on four curves. A `--skip-settled` option also skips curves of
 fibers that already have a certificate.
 

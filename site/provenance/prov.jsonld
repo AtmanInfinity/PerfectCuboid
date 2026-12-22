@@ -527,7 +527,7 @@
       "rdfs:label": "docs/math/certified-l-values.md",
       "pc:kind": "report",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/math/certified-l-values.md",
-      "pc:sha256": "4197bd01df7f0f0749cb540754b40b0358482766d8c05bb59a4a6e56dbce3ccc"
+      "pc:sha256": "bd46b871f6d40cae632c7ea9b340fd6aac726565d56101db4f663b1880d44b35"
     },
     {
       "@id": "pc:file/docs/math/covering-bielliptic-qc.md",
@@ -711,7 +711,7 @@
       "rdfs:label": "reports/cycles/cycle-18.md",
       "pc:kind": "report",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/cycles/cycle-18.md",
-      "pc:sha256": "630624b5a99dc37adfa434f805635572be7e940034626e3216fdf3b9e2b1187f"
+      "pc:sha256": "bd501050b32a2a810e7a8edcb39807d0c7f0dda6ffe15b59be6107803ebae67f"
     },
     {
       "@id": "pc:file/reports/literature/2026-12-17-novelty-review-r012-r014.md",
@@ -999,7 +999,7 @@
       "rdfs:label": "src/fiber_curves.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/fiber_curves.py",
-      "pc:sha256": "86e0997d547fc8a4967fa2c1df3da1eb6ae54d476e0b10452f34604490b4e746"
+      "pc:sha256": "8e9f2236b28cb41f3cfce02e4a4598369a9f122f0e554f6b85df2e9265e2b924"
     },
     {
       "@id": "pc:file/src/fiber_status.py",
@@ -1023,7 +1023,7 @@
       "rdfs:label": "src/lcert/__init__.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/lcert/__init__.py",
-      "pc:sha256": "9872970683e83f18a103800bb9eddd85df0e9bbc614110b2ea71c2ac8cfc356b"
+      "pc:sha256": "072011b22a31c11d90bc82b6b4eeee2031b01b40be8ad2f70f13b8e6544c9966"
     },
     {
       "@id": "pc:file/src/lcert/lcert.c",
@@ -1039,7 +1039,7 @@
       "rdfs:label": "src/lcert_census.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/lcert_census.py",
-      "pc:sha256": "cf04831576584ea89e8468d7f74dc3c211032f0a3b952217963236663800b1c1"
+      "pc:sha256": "f13a9d7cbf3f7160b8c60bed7c5e7ea5f20377a824ecb8c41fd6682b356576e5"
     },
     {
       "@id": "pc:file/src/magma_descent.py",
@@ -1119,7 +1119,7 @@
       "rdfs:label": "tests/test_lcert.py",
       "pc:kind": "verification-evidence",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_lcert.py",
-      "pc:sha256": "469a99d286e4851aaaa5eee20e1284841bbbdc562edb22d70d075732ae2d50e4"
+      "pc:sha256": "73d1baf4a270e17e282b621e5d026e49f3b1bb56ea3c25fb93fa15276bbca9c5"
     },
     {
       "@id": "pc:file/tests/test_lcert_exact_bounds.py",

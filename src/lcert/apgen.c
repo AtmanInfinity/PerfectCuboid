@@ -77,20 +77,6 @@ static pt dbl(pt p) {
     u32 z = mm(ad(p.y, p.y), p.z);
     return (pt){x, y, z};
 }
-static pt add(pt p, pt q) {
-    if (p.z == 0) return q;
-    if (q.z == 0) return p;
-    u32 z1 = mm(p.z, p.z), z2 = mm(q.z, q.z);
-    u32 u1 = mm(p.x, z2), u2 = mm(q.x, z1);
-    u32 s1 = mm(p.y, mm(q.z, z2)), s2 = mm(q.y, mm(p.z, z1));
-    if (u1 == u2) return s1 == s2 ? dbl(p) : (pt){0, ONE, 0};
-    u32 h = sb(u2, u1), r = sb(s2, s1);
-    u32 hh = mm(h, h), hhh = mm(h, hh), v = mm(u1, hh);
-    u32 x = sb(sb(mm(r, r), hhh), ad(v, v));
-    u32 y = sb(mm(r, sb(v, x)), mm(s1, hhh));
-    u32 z = mm(mm(p.z, q.z), h);
-    return (pt){x, y, z};
-}
 /* p + (qx, qy), q affine and not at infinity (8M + 3S instead of 12M + 4S). */
 static pt madd(pt p, u32 qx, u32 qy) {
     if (p.z == 0) return (pt){qx, qy, ONE};
@@ -159,7 +145,8 @@ static int bsgs(pt Pa, u64 N0, u64 step, long K, long *ks, int cap) {
     if (ng > (1 << 15)) return -1;
     u32 qx, qy;                                    /* Q in affine form, for mixed additions */
     { u32 zi = minv(Qj.z), z2 = mm(zi, zi); qx = mm(Qj.x, z2); qy = mm(Qj.y, mm(z2, zi)); }
-    pt R0 = mula(qx, qy, N0 / step);               /* N0 P = (N0 / step) Q, as step | N0 */
+    pt R0 = N0 % step ? mula(Pa.x, Pa.y, N0)      /* N0 P directly, or as (N0 / step) Q */
+                      : mula(qx, qy, N0 / step);
     pt cur = {0, ONE, 0};
     int nb = 0;
     for (long j = 1; j <= m; j++) {
@@ -228,7 +215,44 @@ static int64_t ap_naive(u32 p, u32 A, u32 B) {     /* a_p = -sum_x chi(x^3 + A x
     return -s;
 }
 
-static int64_t ap_good(u32 p, u32 c4p, u32 c6p, u32 t) {
+/* Legendre symbol (a / p) for an odd prime p, by the binary Jacobi algorithm (no exponentiation). */
+static int jacobi(u64 a, u64 n) {
+    int r = 1;
+    a %= n;
+    while (a) {
+        while (!(a & 1)) { a >>= 1; u64 m8 = n & 7; if (m8 == 3 || m8 == 5) r = -r; }
+        u64 tmp = a; a = n; n = tmp;
+        if ((a & 3) == 3 && (n & 3) == 3) r = -r;
+        a %= n;
+    }
+    return n == 1 ? r : 0;
+}
+
+/* Known residues of #E(F_p) and #E~(F_p), from the rational torsion and, when the 2-torsion of the
+ * short model is rational (roots e1, e2, e3, plain residues mod p), from which 2-torsion points are
+ * halvable: P is in 2E(K) iff x(P) - e_i is a square for i = 1, 2, 3 (any field of characteristic
+ * not 2; Knapp, Elliptic Curves, Theorem 4.2). With E[2] rational, 8 | #E iff some (e_i, 0) is
+ * halvable (a point of order 4), and #E = 4 mod 8 otherwise. The twist by a non-square d has roots
+ * d e_i, so every symbol flips. Returns 0 if the inputs contradict each other. */
+static int known_residues(u32 p, u32 t, int roots, const u32 *e, u64 *mE, u64 *rE, u64 *mT, u64 *rT) {
+    *mE = t; *rE = 0; *mT = 4; *rT = 0;
+    if (!roots) return 1;
+    u64 d12 = (e[0] + (u64)p - e[1]) % p, d13 = (e[0] + (u64)p - e[2]) % p, d23 = (e[1] + (u64)p - e[2]) % p;
+    if (!d12 || !d13 || !d23) return 1;           /* bad reduction for the short model: no extra information */
+    int c12 = jacobi(d12, p), c13 = jacobi(d13, p), c23 = jacobi(d23, p), m1 = (p & 3) == 1 ? 1 : -1;
+    int c21 = m1 * c12, c31 = m1 * c13, c32 = m1 * c23;
+    int hE = (c12 == 1 && c13 == 1) || (c21 == 1 && c23 == 1) || (c31 == 1 && c32 == 1);
+    int hT = (c12 == -1 && c13 == -1) || (c21 == -1 && c23 == -1) || (c31 == -1 && c32 == -1);
+    if (t >= 8 && !hE) return 0;                  /* 8 | t | #E needs a halvable 2-torsion point */
+    if (t <= 8) {                                  /* t = 1, 2, 4 or 8, all dividing 8 */
+        *mE = 8; *rE = hE ? 0 : 4;
+        if (*rE % t) return 0;
+    }                                              /* t = 16: keep 16 | #E */
+    *mT = 8; *rT = hT ? 0 : 4;
+    return 1;
+}
+
+static int64_t ap_good(u32 p, u32 c4p, u32 c6p, u32 t, int roots, const u32 *e) {
     if (p < NAIVE)
         return ap_naive(p, (u32)((u64)(p - 27 % p) * c4p % p), (u32)((u64)(p - 54 % p) * c6p % p));
     setmod(p);
@@ -242,6 +266,8 @@ static int64_t ap_good(u32 p, u32 c4p, u32 c6p, u32 t) {
     long ncand = -1;                               /* -1: no information yet */
     static long ks[1 << 16];
     u32 mone = P - ONE;                            /* Montgomery -1 */
+    u64 mE, rE, mT, rT;
+    if (!known_residues(p, t, roots, e, &mE, &rE, &mT, &rT)) return (int64_t)1 << 41;
     for (int tr = 0; tr < MAXTRY && ncand != 1; tr++) {
         /* A random x0 with f0 = f(x0) != 0 gives the point (x0 f0, f0^2) on y^2 = x^3 + A f0^2 x + B f0^3,
          * which is E when f0 is a square and the quadratic twist when it is not: no square root needed. */
@@ -251,12 +277,15 @@ static int64_t ap_good(u32 p, u32 c4p, u32 c6p, u32 t) {
         u32 chi = mpow(f0, (P - 1) / 2);
         if (chi != ONE && chi != mone) return (int64_t)1 << 41;   /* p not prime: impossible */
         int tw = (chi == mone);
+        /* Prefer the curve whose order is known modulo the larger number: its search interval is
+         * shorter. Only the order of the search changes; every value is still proved the same way. */
+        if (tr < MAXTRY / 2 && (tw ? mT < mE : mE < mT)) continue;
         u32 f2 = mm(f0, f0);
         CA = mm(A, f2);
         pt Pa = {mm(x0, f0), f2, ONE};
-        /* E: N = p+1-a, t | N. Twist: N = p+1+a, 4 | N. N ranges over [p+1-r, p+1+r]. */
-        u64 tt = tw ? 4 : t, lo = (u64)p + 1 - (u64)r, hi = (u64)p + 1 + (u64)r;
-        u64 N0 = lo + (tt - lo % tt) % tt;
+        /* E: N = p+1-a, N = rE mod mE. Twist: N = p+1+a, N = rT mod mT. N is in [p+1-r, p+1+r]. */
+        u64 tt = tw ? mT : mE, res = tw ? rT : rE, lo = (u64)p + 1 - (u64)r, hi = (u64)p + 1 + (u64)r;
+        u64 N0 = lo + (res + tt - lo % tt) % tt;
         if (N0 > hi) return (int64_t)1 << 41;
         long K = (long)((hi - N0) / tt);
         int c = bsgs(Pa, N0, tt, K, ks, 1 << 16);
@@ -299,7 +328,15 @@ static u32 decmod(const dec *d, u32 p) {
 }
 
 int main(int argc, char **argv) {
-    if (argc < 6 || (argc - 6) % 2) { fprintf(stderr, "usage: apgen c4 c6 t lo hi [p a_p]...\n"); return 2; }
+    int roots = 0; dec er[3];
+    if (argc > 4 && strcmp(argv[1], "-r") == 0) {  /* -r e1 e2 e3: the three integer roots of the short model */
+        for (int i = 0; i < 3; i++) {
+            if (strlen(argv[2 + i]) > 500) { fprintf(stderr, "apgen: root too long\n"); return 2; }
+            er[i] = todec(argv[2 + i]);
+        }
+        roots = 1; argv += 4; argc -= 4;
+    }
+    if (argc < 6 || (argc - 6) % 2) { fprintf(stderr, "usage: apgen [-r e1 e2 e3] c4 c6 t lo hi [p a_p]...\n"); return 2; }
     dec c4 = todec(argv[1]), c6 = todec(argv[2]);
     if (strlen(argv[1]) > 500 || strlen(argv[2]) > 500) { fprintf(stderr, "apgen: c4, c6 too long\n"); return 2; }
     u32 t = (u32)strtoul(argv[3], 0, 10);
@@ -331,7 +368,9 @@ int main(int argc, char **argv) {
             if (special >= 0) a = sa[special];
             else if (p < 5) { fprintf(stderr, "apgen: a_%" PRIu64 " not supplied\n", p); return 2; }
             else {
-                a = ap_good((u32)p, decmod(&c4, (u32)p), decmod(&c6, (u32)p), t);
+                u32 e[3];
+                if (roots) for (int i = 0; i < 3; i++) e[i] = decmod(&er[i], (u32)p);
+                a = ap_good((u32)p, decmod(&c4, (u32)p), decmod(&c6, (u32)p), t, roots, e);
                 if (a > ((int64_t)1 << 40)) { fprintf(stderr, "apgen: a_p undetermined at p=%" PRIu64 "\n", p); return 3; }
             }
             bl += (size_t)sprintf(buf + bl, "%" PRId64 " ", a);

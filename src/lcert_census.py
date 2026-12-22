@@ -24,7 +24,7 @@ import csv
 
 from covering_census import covering_ell_curve
 from fiber_curves import new_pari, pair_curve, run_resumable
-from lcert import MAX_TERMS, certify, terms_for
+from lcert import MAX_TERMS, build, build_apgen, certify, terms_for
 
 FIELDS = ["m", "n", "curve", "conductor", "terms", "S", "tail_bound", "round_bound", "certified"]
 PAIR_CURVES = ("uv", "uw", "vw")
@@ -135,6 +135,7 @@ def main():
     ap.add_argument("--memory-gb", type=float, default=None,
                     help="start a job only while the running jobs' estimated memory fits")
     args = ap.parse_args()
+    build(), build_apgen()     # read and compile the C sources once, here: every job inherits this snapshot
     jobs = jobs_from(args.jobs_csv)
     if args.skip_settled:
         jobs = skip_settled(jobs, args.out_csv)

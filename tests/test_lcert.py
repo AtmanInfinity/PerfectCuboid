@@ -87,3 +87,15 @@ def test_program_refuses_bad_input():
 def test_cap_matches_c_program():
     from lcert import MAX_TERMS
     assert MAX_TERMS == 4 * 10**9
+
+
+def test_build_is_pinned_for_child_processes(monkeypatch):
+    """A census parent builds once; children reuse that binary instead of reading the source again."""
+    import os
+
+    import lcert
+    monkeypatch.delenv("LCERT_BINARY_APGEN", raising=False)
+    path = lcert.build_apgen()
+    assert os.environ["LCERT_BINARY_APGEN"] == path and os.path.basename(path).startswith("apgen-")
+    monkeypatch.setitem(lcert._SOURCES, "apgen", b"not C at all")   # an edit after the snapshot
+    assert lcert.build_apgen() == path
