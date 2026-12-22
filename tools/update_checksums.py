@@ -20,5 +20,5 @@ for r in ledger["results"]:
         if e["path"] in paths:
             e["sha256"] = hashlib.sha256((ROOT / e["path"]).read_bytes()).hexdigest()
             count += 1
-LEDGER.write_text(json.dumps(ledger, ensure_ascii=False, indent=2), encoding="utf-8")
+LEDGER.write_text(json.dumps(ledger, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")   # keep the final newline
 print(f"updated {count} evidence entries")
