@@ -77,6 +77,12 @@ by the Hasse bound and the injectivity of torsion. On the first test it refused 
 returning a wrong value): a point of order 2 among the multiples made it miss one of two matches.
 After the fix it agreed with PARI on all 1,405,629 primes compared (all p ≤ 2 · 10⁶ for nine curves,
 and ranges near 10⁸, 2 · 10⁹ and 4 · 10⁹), at about 0.1 ms per prime near 2–4 · 10⁹ (PARI: 5–15 ms).
+A second round of small changes (mixed affine–Jacobian additions, random points without a square
+root, an exact ⌊2√p⌋, faster reduction of c₄ and c₆, a search table reused without clearing, and
+`-O3`) made it about 2 to 2.7 times faster again, with the same output on the same 1,405,629
+primes. On one test curve, timed side by side in one run, the old and new programs took 15.4 and 8.0,
+37.6 and 15.9, 71.7 and 32.9 µs per prime near 10⁸, 10⁹ and 3 · 10⁹ before the last two changes,
+which then gave 7.5, 13.8 and 28.1 (other jobs shared the two cores, so the times are rough).
 If it ever cannot settle a prime, the driver recomputes the sum from PARI's a_p. Full certificates
 from both paths were identical on four curves. A `--skip-settled` option also skips curves of
 fibers that already have a certificate.

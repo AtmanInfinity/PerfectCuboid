@@ -15,8 +15,9 @@
  * the program keeps the intersection and stops when one candidate is left, which is then a_p. It
  * exits with status 3 if that does not happen within MAXTRY points (the caller then falls back).
  *
- * Arithmetic: Montgomery multiplication modulo p < 2^32, Jacobian coordinates.
- * Build: gcc -O2 -o apgen apgen.c
+ * Arithmetic: Montgomery multiplication modulo p < 2^32, Jacobian coordinates with mixed additions;
+ * random points (x0 f0, f0^2) on y^2 = x^3 + A f0^2 x + B f0^3 need no square roots.
+ * Build: gcc -O3 -march=native -o apgen apgen.c -lm (integer arithmetic only, so safe to optimise)
  */
 #include <inttypes.h>
 #include <stdint.h>
@@ -33,6 +34,7 @@ typedef uint32_t u32;
 typedef unsigned __int128 u128;
 
 static u32 P, PINV, R2;                            /* modulus, -p^-1 mod 2^32, 2^64 mod p */
+static u32 ONE, THREE, FOUR, EIGHT;                 /* Montgomery constants for the current p */
 
 static inline u32 mred(u64 t) {                    /* t * 2^-32 mod p, for t < p * 2^32 */
     u32 m = (u32)t * PINV;
@@ -53,9 +55,10 @@ static void setmod(u32 p) {
     PINV = (u32)(0u - inv);
     u64 r = ((u64)1 << 32) % p;                    /* 2^32 mod p */
     R2 = (u32)((u128)r * r % p);
+    ONE = tom(1); THREE = tom(3); FOUR = tom(4); EIGHT = tom(8);
 }
 static u32 mpow(u32 a, u64 e) {                    /* Montgomery a^e */
-    u32 r = tom(1);
+    u32 r = ONE;
     while (e) { if (e & 1) r = mm(r, a); a = mm(a, a); e >>= 1; }
     return r;
 }
@@ -65,12 +68,12 @@ typedef struct { u32 x, y, z; } pt;                /* Jacobian, Montgomery form;
 static u32 CA;                                     /* curve coefficient A (Montgomery) */
 
 static pt dbl(pt p) {
-    if (p.z == 0 || p.y == 0) return (pt){0, tom(1), 0};
-    u32 yy = mm(p.y, p.y), s = mm(tom(4), mm(p.x, yy));
+    if (p.z == 0 || p.y == 0) return (pt){0, ONE, 0};
+    u32 yy = mm(p.y, p.y), s = mm(FOUR, mm(p.x, yy));
     u32 zz = mm(p.z, p.z);
-    u32 m = ad(mm(tom(3), mm(p.x, p.x)), mm(CA, mm(zz, zz)));
+    u32 m = ad(mm(THREE, mm(p.x, p.x)), mm(CA, mm(zz, zz)));
     u32 x = sb(mm(m, m), ad(s, s));
-    u32 y = sb(mm(m, sb(s, x)), mm(tom(8), mm(yy, yy)));
+    u32 y = sb(mm(m, sb(s, x)), mm(EIGHT, mm(yy, yy)));
     u32 z = mm(ad(p.y, p.y), p.z);
     return (pt){x, y, z};
 }
@@ -80,7 +83,7 @@ static pt add(pt p, pt q) {
     u32 z1 = mm(p.z, p.z), z2 = mm(q.z, q.z);
     u32 u1 = mm(p.x, z2), u2 = mm(q.x, z1);
     u32 s1 = mm(p.y, mm(q.z, z2)), s2 = mm(q.y, mm(p.z, z1));
-    if (u1 == u2) return s1 == s2 ? dbl(p) : (pt){0, tom(1), 0};
+    if (u1 == u2) return s1 == s2 ? dbl(p) : (pt){0, ONE, 0};
     u32 h = sb(u2, u1), r = sb(s2, s1);
     u32 hh = mm(h, h), hhh = mm(h, hh), v = mm(u1, hh);
     u32 x = sb(sb(mm(r, r), hhh), ad(v, v));
@@ -88,9 +91,22 @@ static pt add(pt p, pt q) {
     u32 z = mm(mm(p.z, q.z), h);
     return (pt){x, y, z};
 }
+/* p + (qx, qy), q affine and not at infinity (8M + 3S instead of 12M + 4S). */
+static pt madd(pt p, u32 qx, u32 qy) {
+    if (p.z == 0) return (pt){qx, qy, ONE};
+    u32 z1 = mm(p.z, p.z);
+    u32 u2 = mm(qx, z1), s2 = mm(qy, mm(p.z, z1));
+    if (p.x == u2) return p.y == s2 ? dbl(p) : (pt){0, ONE, 0};
+    u32 h = sb(u2, p.x), r = sb(s2, p.y);
+    u32 hh = mm(h, h), hhh = mm(h, hh), v = mm(p.x, hh);
+    u32 x = sb(sb(mm(r, r), hhh), ad(v, v));
+    u32 y = sb(mm(r, sb(v, x)), mm(p.y, hhh));
+    u32 z = mm(p.z, h);
+    return (pt){x, y, z};
+}
 static pt neg(pt p) { return (pt){p.x, p.y ? P - p.y : 0, p.z}; }
 static pt mul(pt p, u64 n) {
-    pt r = {0, tom(1), 0};
+    pt r = {0, ONE, 0};
     while (n) { if (n & 1) r = add(r, p); p = dbl(p); n >>= 1; }
     return r;
 }
@@ -112,77 +128,51 @@ static void normalise(pt *pts, int n, u32 *ax, u32 *ay, u32 *tmp) {
 static u64 rng = 0x9E3779B97F4A7C15ull;
 static u32 rnd(void) { rng ^= rng << 13; rng ^= rng >> 7; rng ^= rng << 17; return (u32)rng; }
 
-/* A random affine point on Y^2 = X^3 + A X + B (Montgomery A, B); returns 0 if none was found. */
-static int randpt(u32 A, u32 B, pt *out) {
-    for (int tries = 0; tries < 200; tries++) {
-        u32 x = tom(rnd() % P);
-        u32 f = ad(ad(mm(mm(x, x), x), mm(A, x)), B);
-        if (f == 0) continue;                      /* a 2-torsion point: useless for BSGS */
-        if (fromm(mpow(f, (P - 1) / 2)) != 1) continue;
-        u32 y;
-        if ((P & 3) == 3) y = mpow(f, (P + 1) / 4);
-        else {                                     /* Tonelli-Shanks */
-            u32 q = P - 1; int s = 0;
-            while (!(q & 1)) { q >>= 1; s++; }
-            u32 z = 2;
-            while (fromm(mpow(tom(z), (P - 1) / 2)) != P - 1) z++;
-            u32 c = mpow(tom(z), q), r = mpow(f, (q + 1) / 2), tt = mpow(f, q);
-            int m = s;
-            while (fromm(tt) != 1) {
-                int i = 0; u32 t2 = tt;
-                while (fromm(t2) != 1) { t2 = mm(t2, t2); i++; }
-                u32 b = c;
-                for (int j = 0; j < m - i - 1; j++) b = mm(b, b);
-                r = mm(r, b); c = mm(b, b); tt = mm(tt, c); m = i;
-            }
-            y = r;
-        }
-        if (mm(y, y) != f) continue;
-        *out = (pt){x, y, tom(1)};
-        return 1;
-    }
-    return 0;
-}
-
 static u32 hx[HSIZE]; static int32_t hj[HSIZE]; static u32 hy[HSIZE];
+static u32 hgen[HSIZE], GEN;                       /* hj[h] is valid only when hgen[h] == GEN */
 static pt bpts[1 << 15], gpts[1 << 15];
 static u32 bx[1 << 15], by[1 << 15], gx[1 << 15], gy[1 << 15], tmpv[1 << 15];
 
 /* All k in [0, K] with N0 P + k (step P) = O, written to ks (at most cap); returns the count, or -1. */
 static int bsgs(pt Pa, u64 N0, u64 step, long K, long *ks, int cap) {
-    pt Q = mul(Pa, step);
-    if (Q.z == 0) return -1;                       /* step P = O: no information */
+    pt Qj = mul(Pa, step);
+    if (Qj.z == 0) return -1;                      /* step P = O: no information */
     pt R0 = mul(Pa, N0);
-    long m = 1; while (m * m < K + 1) m++;         /* baby steps j = 1..m, giant step 2m+1 */
+    long m = 1; while (2 * m * m < K + 1) m++;      /* baby steps 1..m, giant step 2m+1: about 2 sqrt(K/2) */
     if (m > (1 << 14)) return -1;
     long s = 2 * m + 1, ng = (K + 1) / s + 2;
     if (ng > (1 << 15)) return -1;
-    /* baby steps j Q, j = 1..m (j Q = O for some j <= m would mean ord(Q) <= m: handled below) */
-    pt cur = {0, tom(1), 0};
+    u32 qx, qy;                                    /* Q in affine form, for mixed additions */
+    { u32 zi = minv(Qj.z), z2 = mm(zi, zi); qx = mm(Qj.x, z2); qy = mm(Qj.y, mm(z2, zi)); }
+    pt cur = {0, ONE, 0};
     int nb = 0;
     for (long j = 1; j <= m; j++) {
-        cur = add(cur, Q);
+        cur = madd(cur, qx, qy);
         if (cur.z == 0) return -1;                 /* small order: ambiguous, try another point */
         bpts[nb++] = cur;
     }
     normalise(bpts, nb, bx, by, tmpv);
-    memset(hj, -1, sizeof hj);
+    if (++GEN == 0) { memset(hgen, 0, sizeof hgen); GEN = 1; }   /* a fresh table without clearing it */
     for (int j = 0; j < nb; j++) {
         u32 h = (bx[j] * 2654435761u) >> (32 - HBITS);
-        while (hj[h] >= 0) h = (h + 1) & (HSIZE - 1);
-        hx[h] = bx[j]; hy[h] = by[j]; hj[h] = j + 1;
+        while (hgen[h] == GEN) h = (h + 1) & (HSIZE - 1);
+        hx[h] = bx[j]; hy[h] = by[j]; hj[h] = j + 1; hgen[h] = GEN;
     }
     /* giant points G_i = -R0 - i s Q, i = 0..ng-1; k = i s + e with e Q = G_i, e in {0, +-1..+-m} */
-    pt mS = neg(mul(Q, (u64)s)), g = neg(R0);
-    int cnt = 0, nz = 0;
-    long zeroi[1 << 15];
+    pt mSj = neg(mul(Qj, (u64)s));
+    if (mSj.z == 0) return -1;
+    u32 sx, sy;
+    { u32 zi = minv(mSj.z), z2 = mm(zi, zi); sx = mm(mSj.x, z2); sy = mm(mSj.y, mm(z2, zi)); }
+    pt g = neg(R0);
+    static long zeroi[1 << 15];
+    int nz = 0;
     for (long i = 0; i < ng; i++) {
         if (g.z == 0) zeroi[nz++] = i; else gpts[i - nz] = g;
-        g = add(g, mS);
+        g = madd(g, sx, sy);
     }
     int ngood = (int)(ng - nz);
     if (ngood) normalise(gpts, ngood, gx, gy, tmpv);
-    int gi = 0, zi = 0;
+    int cnt = 0, gi = 0, zi = 0;
     for (long i = 0; i < ng; i++) {
         if (zi < nz && zeroi[zi] == i) {           /* G_i = O: e = 0 */
             zi++;
@@ -192,7 +182,7 @@ static int bsgs(pt Pa, u64 N0, u64 step, long K, long *ks, int cap) {
         }
         u32 x = gx[gi], y = gy[gi]; gi++;
         u32 h = (x * 2654435761u) >> (32 - HBITS);
-        while (hj[h] >= 0) {
+        while (hgen[h] == GEN) {
             if (hx[h] == x) {                      /* same x: G_i = e Q and/or G_i = -e Q */
                 long e = hj[h];
                 if (hy[h] == y) {                  /* both hold when y = 0 (a point of order 2) */
@@ -210,7 +200,6 @@ static int bsgs(pt Pa, u64 N0, u64 step, long K, long *ks, int cap) {
     return cnt;
 }
 
-/* a_p for a good prime p >= 5, or a value > 2^40 if undetermined. */
 #define NAIVE 10000                                /* below this, count points directly */
 
 static int64_t ap_naive(u32 p, u32 A, u32 B) {     /* a_p = -sum_x chi(x^3 + A x + B), plain integers */
@@ -229,19 +218,26 @@ static int64_t ap_good(u32 p, u32 c4p, u32 c6p, u32 t) {
     setmod(p);
     u32 A = tom((u32)((u64)(P - (u64)27 % P) * c4p % P));
     u32 Bc = tom((u32)((u64)(P - (u64)54 % P) * c6p % P));
-    long r = 0; while ((u64)(r + 1) * (r + 1) <= 4ull * p) r++;   /* r = floor(2 sqrt p) */
+    long r = (long)__builtin_sqrt(4.0 * (double)p);          /* r = floor(2 sqrt p), corrected exactly */
+    while ((u64)r * (u64)r > 4ull * p) r--;
+    while ((u64)(r + 1) * (u64)(r + 1) <= 4ull * p) r++;
     /* candidates for a: the list from the first informative point, then intersected */
     static long cand[1 << 16], nxt[1 << 16];
     long ncand = -1;                               /* -1: no information yet */
-    u32 d = 2; while (fromm(mpow(tom(d), (P - 1) / 2)) == 1) d++;    /* a non-residue */
-    u32 dm = tom(d), d2 = mm(dm, dm), d3 = mm(d2, dm);
-    u32 At = mm(A, d2), Bt = mm(Bc, d3);
     static long ks[1 << 16];
+    u32 mone = P - ONE;                            /* Montgomery -1 */
     for (int tr = 0; tr < MAXTRY && ncand != 1; tr++) {
-        int tw = tr & 1;                           /* alternate E and its twist */
-        CA = tw ? At : A;
-        pt Pa;
-        if (!randpt(tw ? At : A, tw ? Bt : Bc, &Pa)) continue;
+        /* A random x0 with f0 = f(x0) != 0 gives the point (x0 f0, f0^2) on y^2 = x^3 + A f0^2 x + B f0^3,
+         * which is E when f0 is a square and the quadratic twist when it is not: no square root needed. */
+        u32 x0 = tom(rnd() % P);
+        u32 f0 = ad(ad(mm(mm(x0, x0), x0), mm(A, x0)), Bc);
+        if (f0 == 0) continue;
+        u32 chi = mpow(f0, (P - 1) / 2);
+        if (chi != ONE && chi != mone) return (int64_t)1 << 41;   /* p not prime: impossible */
+        int tw = (chi == mone);
+        u32 f2 = mm(f0, f0);
+        CA = mm(A, f2);
+        pt Pa = {mm(x0, f0), f2, ONE};
         /* E: N = p+1-a, t | N. Twist: N = p+1+a, 4 | N. N ranges over [p+1-r, p+1+r]. */
         u64 tt = tw ? 4 : t, lo = (u64)p + 1 - (u64)r, hi = (u64)p + 1 + (u64)r;
         u64 N0 = lo + (tt - lo % tt) % tt;
@@ -265,17 +261,31 @@ static int64_t ap_good(u32 p, u32 c4p, u32 c6p, u32 t) {
     return cand[0];
 }
 
-/* decimal string mod p */
-static u32 strmod(const char *s, u32 p) {
-    int negv = (*s == '-'); if (negv) s++;
+/* A decimal integer split into base-10^9 limbs once, then reduced mod p with a few operations. */
+typedef struct { int neg, n; u32 limb[64]; } dec;
+static dec todec(const char *s) {
+    dec d = {0, 0, {0}};
+    if (*s == '-') { d.neg = 1; s++; }
+    int len = (int)strlen(s), first = len % 9 ? len % 9 : 9;
+    for (int i = 0; i < len && d.n < 64; ) {
+        int w = i == 0 ? first : 9;
+        u32 v = 0;
+        for (int k = 0; k < w; k++) v = v * 10 + (u32)(s[i + k] - '0');
+        d.limb[d.n++] = v;
+        i += w;
+    }
+    return d;
+}
+static u32 decmod(const dec *d, u32 p) {
     u64 r = 0;
-    for (; *s; s++) r = (r * 10 + (u64)(*s - '0')) % p;
-    return negv && r ? (u32)(p - r) : (u32)r;
+    for (int i = 0; i < d->n; i++) r = (r * 1000000000ull % p + d->limb[i]) % p;
+    return d->neg && r ? (u32)(p - r) : (u32)r;
 }
 
 int main(int argc, char **argv) {
     if (argc < 6 || (argc - 6) % 2) { fprintf(stderr, "usage: apgen c4 c6 t lo hi [p a_p]...\n"); return 2; }
-    const char *c4 = argv[1], *c6 = argv[2];
+    dec c4 = todec(argv[1]), c6 = todec(argv[2]);
+    if (strlen(argv[1]) > 500 || strlen(argv[2]) > 500) { fprintf(stderr, "apgen: c4, c6 too long\n"); return 2; }
     u32 t = (u32)strtoul(argv[3], 0, 10);
     u64 lo = strtoull(argv[4], 0, 10), hi = strtoull(argv[5], 0, 10);
     if (hi >= 4294967296ull || lo < 2 || hi < lo || (t != 4 && t != 8 && t != 2 && t != 1 && t != 16)) {
@@ -305,7 +315,7 @@ int main(int argc, char **argv) {
             if (special >= 0) a = sa[special];
             else if (p < 5) { fprintf(stderr, "apgen: a_%" PRIu64 " not supplied\n", p); return 2; }
             else {
-                a = ap_good((u32)p, strmod(c4, (u32)p), strmod(c6, (u32)p), t);
+                a = ap_good((u32)p, decmod(&c4, (u32)p), decmod(&c6, (u32)p), t);
                 if (a > ((int64_t)1 << 40)) { fprintf(stderr, "apgen: a_p undetermined at p=%" PRIu64 "\n", p); return 3; }
             }
             bl += (size_t)sprintf(buf + bl, "%" PRId64 " ", a);

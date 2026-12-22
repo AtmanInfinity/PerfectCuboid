@@ -129,7 +129,7 @@ def build_apgen():
     src = os.path.join(HERE, "apgen.c")
     if not os.path.exists(APGEN) or os.path.getmtime(APGEN) < os.path.getmtime(src):
         os.makedirs(os.path.dirname(APGEN), exist_ok=True)
-        subprocess.run(["gcc", "-O2", "-o", APGEN, src], check=True)
+        subprocess.run(["gcc", "-O3", "-march=native", "-o", APGEN, src, "-lm"], check=True)
     return APGEN
 
 

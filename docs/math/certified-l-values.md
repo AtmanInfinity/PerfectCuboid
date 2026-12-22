@@ -49,7 +49,10 @@ counted directly, with A = −27c₄, B = −54c₆, a model isomorphic to E ove
 - #E(F_p) = p + 1 − a with a² ≤ 4p (Hasse), and t | #E(F_p) where t = #E(Q)_tors, because reduction
   modulo a good odd prime is injective on torsion of order prime to p [silverman2009, VII.3.1]. The
   quadratic twist has p + 1 + a points and full 2-torsion, so 4 | p + 1 + a.
-- For random points on E and on the twist, baby-step giant-step lists **every** a in the Hasse
+- Points need no square root: for a random x₀ with f₀ = x₀³ + Ax₀ + B ≠ 0, the point (x₀f₀, f₀²)
+  lies on y² = x³ + Af₀²x + Bf₀³. That curve is E when f₀ is a square mod p and the quadratic twist
+  when it is not (all non-square twists are isomorphic over F_p); Euler's criterion tells which.
+- For such random points on E and on the twist, baby-step giant-step lists **every** a in the Hasse
   interval that satisfies the congruence and annihilates the point. The true a is in every such
   list, so it is in their intersection; the program stops when exactly one a is left. If that does
   not happen within 64 points it reports failure, and the driver recomputes the whole sum from
@@ -58,7 +61,9 @@ counted directly, with A = −27c₄, B = −54c₆, a model isomorphic to E ove
 So every a_p used is proved by the theorem above together with an exhaustive search, not taken
 from a heuristic. `tests/test_apgen.py` compares it with PARI on all primes up to 2 · 10⁵ and on
 ranges near 10⁸, 2 · 10⁹ and 4 · 10⁹ for several curves; before use it was also compared on all
-primes up to 2 · 10⁶ for nine curves.
+primes up to 2 · 10⁶ for nine curves, again after each speed change. The speed changes (mixed
+affine–Jacobian additions, the square-root-free points above, an exact ⌊2√p⌋, c₄ and c₆ reduced from
+base-10⁹ limbs, a search table reused without clearing, `-O3`) changed no output.
 
 ### Exact bounds for Qd and T
 
