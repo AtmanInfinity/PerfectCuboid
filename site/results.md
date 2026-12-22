@@ -652,6 +652,8 @@ The covering test that closed most of the hard bins in 101 to 150 closes 1,418 m
   
 **Checked by:** Claude (Anthropic), model Claude Opus 5.5: Same code and combiner as R-020 (reviewed 2026-12-21 and 2026-12-22); the trace-curve columns of the two runs agree on all 2,112 fibers; tests/test_r026_counts.py reproduces the counts. Outcome: consistent (not an independent review).
   
+**Checked by:** ChatGPT (OpenAI), model Luna 6, reasoning Extra High: Independent review at commit ebe76c3: covering-class results and counts reproduced by an independent rerun (no timeouts or errors). Unclear only on the original run logs, which are not in the repository. Outcome: unclear.
+  
 **Scope:** Method as in R-020 (covering classes after Cipollini, arXiv:2609.14526, and Stoll; Bruin-Stoll sieve). No per-fiber published list for 151 <= m <= 250 found. See reports/literature/2026-12-22-novelty-review-r026.md.
   
 **Files:** [`data/census/covering_m151_250.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/covering_m151_250.csv), [`data/census/covering_etr_m151_250.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/covering_etr_m151_250.csv), [`data/census/jobs/undecided_after_r024_m151_250.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/jobs/undecided_after_r024_m151_250.csv), [`data/census/jobs/undecided_after_r026_m151_250.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/jobs/undecided_after_r026_m151_250.csv), [`src/covering_census.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/covering_census.py), [`src/descent_cert.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/descent_cert.py), [`src/fiber_status.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_status.py), [`docs/math/covering-exclusions.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/covering-exclusions.md), [`reports/cycles/cycle-18.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/reports/cycles/cycle-18.md)
@@ -671,6 +673,8 @@ Certified L-values on the smaller half of the in-reach curves close 97 more bins
 **Produced by:** Claude (Anthropic), model Claude Opus 5.5
   
 **Checked by:** Claude (Anthropic), model Claude Opus 5.5: tests/test_lcert_exact_bounds.py rechecks every stored certificate with exact bounds (now including this batch); tests/test_r027_counts.py reproduces the counts. Outcome: consistent (not an independent review).
+  
+**Checked by:** ChatGPT (OpenAI), model Luna 6, reasoning Extra High: Independent review at commit ebe76c3: certificates and counts confirmed; new C and Python paths matched the previous program. Stored tail bounds of the batch are nearest-rounded (116 below the exact bound); conservative recomputation leaves all 101 certificates valid. Outcome: confirmed.
   
 **Scope:** Certified central L-values follow [cremona1997], [bcdt2001], [grosszagier1986], [kolyvagin1988]; method as in R-016, R-021 and R-025. No per-fiber results for 151 <= m <= 250 found. See reports/literature/2026-12-22-novelty-review-r027.md.
   

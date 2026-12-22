@@ -930,6 +930,14 @@
       "pc:sha256": "cc516c3ae95a65d797605eebaf6f146652d2a4caa12906df1ab7c9d009bf0cec"
     },
     {
+      "@id": "pc:file/reports/reviews/2026-12-22T1633-chatgpt-review-r026-r027/report.md",
+      "@type": "prov:Entity",
+      "rdfs:label": "reports/reviews/2026-12-22T1633-chatgpt-review-r026-r027/report.md",
+      "pc:kind": "verification-evidence",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/reviews/2026-12-22T1633-chatgpt-review-r026-r027/report.md",
+      "pc:sha256": "d5651dc173bd0cc032ee570537a41358ce456a21edad921fd26c65df86a19fef"
+    },
+    {
       "@id": "pc:file/src/covering_census.py",
       "@type": "prov:Entity",
       "rdfs:label": "src/covering_census.py",
@@ -2902,6 +2910,20 @@
       "pc:outcome": "consistent (not an independent review)"
     },
     {
+      "@id": "pc:activity/check-r-026-02",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #2 of R-026",
+      "prov:wasAssociatedWith": [
+        "pc:agent/chatgpt-openai-model-luna-6-reasoning-extra-high"
+      ],
+      "prov:used": [
+        "pc:result/R-026",
+        "pc:file/reports/reviews/2026-12-22T1633-chatgpt-review-r026-r027/report.md"
+      ],
+      "pc:method": "Independent review at commit ebe76c3: covering-class results and counts reproduced by an independent rerun (no timeouts or errors). Unclear only on the original run logs, which are not in the repository",
+      "pc:outcome": "unclear"
+    },
+    {
       "@id": "pc:activity/check-r-027-01",
       "@type": "prov:Activity",
       "rdfs:label": "Verification #1 of R-027",
@@ -2914,6 +2936,20 @@
       ],
       "pc:method": "tests/test_lcert_exact_bounds.py rechecks every stored certificate with exact bounds (now including this batch); tests/test_r027_counts.py reproduces the counts",
       "pc:outcome": "consistent (not an independent review)"
+    },
+    {
+      "@id": "pc:activity/check-r-027-02",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #2 of R-027",
+      "prov:wasAssociatedWith": [
+        "pc:agent/chatgpt-openai-model-luna-6-reasoning-extra-high"
+      ],
+      "prov:used": [
+        "pc:result/R-027",
+        "pc:file/reports/reviews/2026-12-22T1633-chatgpt-review-r026-r027/report.md"
+      ],
+      "pc:method": "Independent review at commit ebe76c3: certificates and counts confirmed; new C and Python paths matched the previous program. Stored tail bounds of the batch are nearest-rounded (116 below the exact bound); conservative recomputation leaves all 101 certificates valid",
+      "pc:outcome": "confirmed"
     },
     {
       "@id": "pc:activity/cycle-01",

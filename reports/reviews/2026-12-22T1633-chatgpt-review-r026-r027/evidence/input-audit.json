@@ -1,0 +1,174 @@
+{
+  "files": [
+    {
+      "path": "data/census/covering_etr_m151_250.csv",
+      "sha256": "583e88654db8bb30480c7ce4233ac03ed99827d1be5d3c592fb5f8c8df4136f6",
+      "matches": true,
+      "lines": 2113
+    },
+    {
+      "path": "data/census/covering_m151_250.csv",
+      "sha256": "d182e7b792a97426027dc6f174bac887ace5813cdf1de59f6b252753009e735e",
+      "matches": true,
+      "lines": 2113
+    },
+    {
+      "path": "data/census/jobs/undecided_after_r024_m151_250.csv",
+      "sha256": "a7f367d8818c7ed8ad9f9b67beac535f455db1766cceb78b9698f055afba626c",
+      "matches": true,
+      "lines": 2113
+    },
+    {
+      "path": "data/census/jobs/undecided_after_r026_m151_250.csv",
+      "sha256": "fc5af9d48eee30dd7c77ecf6584e628ceac7571ea13c742d852b2d11943d007a",
+      "matches": true,
+      "lines": 695
+    },
+    {
+      "path": "data/census/open_fibers_m151_250.csv",
+      "sha256": "a6eab37ec065039798b5033d8ec3501ba06857a4cad674cdffb145f7aa1824b1",
+      "matches": true,
+      "lines": 598
+    },
+    {
+      "path": "data/lvalues/jobs/lcert_c18_open_jobs_m151_250.csv",
+      "sha256": "b9d96798453c1386946c275f3c54e3623716160f7fc4aa5422ad97ad6ee82f2c",
+      "matches": true,
+      "lines": 497
+    },
+    {
+      "path": "data/lvalues/lcert_c18_batch1_m151_250.csv",
+      "sha256": "5ef610cecc69d5456e0528467889db92965e39fa9911aa0d9b355e63580c5178",
+      "matches": true,
+      "lines": 247
+    },
+    {
+      "path": "docs/conventions/reviews.md",
+      "sha256": "cd562e350ece4ea65f467ac7c329ae3c29afa9a662644bae21d781f704697ae8",
+      "matches": true,
+      "lines": 98
+    },
+    {
+      "path": "docs/conventions/writing.md",
+      "sha256": "3beaa9780d143066243c1e7ee14982db7e3e2469004f9654435514593d73aebd",
+      "matches": true,
+      "lines": 48
+    },
+    {
+      "path": "docs/math/certified-l-values.md",
+      "sha256": "de3f47656d1a69fce89d52d18cd456f2143e4160c1a6cece659ee6316c7a0923",
+      "matches": true,
+      "lines": 94
+    },
+    {
+      "path": "docs/math/covering-exclusions.md",
+      "sha256": "180197017e55e623db5e9bc2b225719f36f36fce0523ff59143f766ead20a12f",
+      "matches": true,
+      "lines": 193
+    },
+    {
+      "path": "docs/math/face-exclusion.md",
+      "sha256": "b2ac86b68558de2238e2aaa78adc0d9a9cca538c5e0458ec9c40133f02a45376",
+      "matches": true,
+      "lines": 87
+    },
+    {
+      "path": "reports/cycles/cycle-18.md",
+      "sha256": "0e11ac11bb8e6a4e36c2a69a0982533976c9a27ed3448676f575e19ee7971114",
+      "matches": true,
+      "lines": 70
+    },
+    {
+      "path": "reports/reviews/2026-12-22T1401-chatgpt-review-r024-r025/response.md",
+      "sha256": "35cb4df5e7f40dfe16c7a7db3c1267b5c0735d3a809cf24b07f76838df94eecf",
+      "matches": true,
+      "lines": 25
+    },
+    {
+      "path": "src/covering_census.py",
+      "sha256": "6609ef78fe7f78d928513c67eafbe6ab621c94e2746abafbc1d1dc576c886d7d",
+      "matches": true,
+      "lines": 571
+    },
+    {
+      "path": "src/descent_cert.py",
+      "sha256": "0e1ad74a052168ab839cfa2efe0dd1ad2042675184efd14503ddf253c010ed16",
+      "matches": true,
+      "lines": 889
+    },
+    {
+      "path": "src/fiber_status.py",
+      "sha256": "e9fc4392ae4463f903ec2cd46f725879db68084a0190dc5cc0e9a79a2fd63df4",
+      "matches": true,
+      "lines": 191
+    },
+    {
+      "path": "src/lcert/__init__.py",
+      "sha256": "eb4f7c293544d921bee7cc0e8f58e6c5f9f4ca59592791307b0ae0ad6792bf54",
+      "matches": true,
+      "lines": 174
+    },
+    {
+      "path": "src/lcert/lcert.c",
+      "sha256": "32a32b571195cb2c6a367e308fe3daf00c85e7339da25a0c6407b173b3fab140",
+      "matches": true,
+      "lines": 150
+    },
+    {
+      "path": "src/lcert_census.py",
+      "sha256": "c333c9d1912e739f1125743bf9559919d9e43a48ad06b2a32f18892190bb2bdb",
+      "matches": true,
+      "lines": 89
+    },
+    {
+      "path": "tests/test_lcert.py",
+      "sha256": "305c1305a20f3bb667c7c54d4014684837b80182f143bd8c24c53297fdfcd579",
+      "matches": true,
+      "lines": 81
+    },
+    {
+      "path": "tests/test_lcert_exact_bounds.py",
+      "sha256": "175ba2b8f8d2ee589f3504043e673cc82d65cec9783282c6973ffbbc3e29cf9b",
+      "matches": true,
+      "lines": 77
+    },
+    {
+      "path": "tests/test_r026_counts.py",
+      "sha256": "0b9aa6b2b6d16fe0d43d5518f3cba944bcf649fcbf02416e86e90f2bbea21949",
+      "matches": true,
+      "lines": 30
+    },
+    {
+      "path": "tests/test_r027_counts.py",
+      "sha256": "832855e4cbb2b1e052a6d061630af397325c056fcff386434be040f83374b7e1",
+      "matches": true,
+      "lines": 24
+    }
+  ],
+  "archive_sha256": "c4a90170ce1e79acc97e2027aa89ad10fb9282cce5dd367f885ae01fd76f4be4",
+  "archive_comment": "ebe76c3f5fcb8c705cdfff3e083d4291f950b07f",
+  "archive_members": 734,
+  "outer_comment": "",
+  "package_sums": [
+    {
+      "name": "PROMPT.txt",
+      "matches": true
+    },
+    {
+      "name": "repository-ebe76c3.zip",
+      "matches": true
+    },
+    {
+      "name": "review-request.json",
+      "matches": true
+    },
+    {
+      "name": "review-request.schema.json",
+      "matches": true
+    },
+    {
+      "name": "review-response.schema.json",
+      "matches": true
+    }
+  ]
+}

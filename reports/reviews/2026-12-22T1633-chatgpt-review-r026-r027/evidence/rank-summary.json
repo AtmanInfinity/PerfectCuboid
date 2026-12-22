@@ -1,0 +1,23 @@
+{
+  "fibers": 2112,
+  "curves": 8448,
+  "missing": [],
+  "errors": [],
+  "returncodes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "rank0_counts": {
+    "e_plus": 669,
+    "e_minus": 640,
+    "e_tr": 673,
+    "e_tr_m1": 0
+  },
+  "excluded": 1418
+}

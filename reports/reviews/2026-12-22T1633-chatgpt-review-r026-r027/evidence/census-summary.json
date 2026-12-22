@@ -1,0 +1,32 @@
+{
+  "coupled_rows": 2112,
+  "gp_rows": 2112,
+  "gp_mismatches": [],
+  "rank_records": 8448,
+  "rank_errors": [],
+  "mismatches": [],
+  "rank0_counts": {
+    "e_plus": 669,
+    "e_minus": 640,
+    "e_tr": 673
+  },
+  "newly_excluded": 1418,
+  "only_trace": 322,
+  "pari_free_fibers": 887,
+  "after_r026_matches": true,
+  "batch_rows": 246,
+  "certificates": 101,
+  "certificates_by_curve": {
+    "uw": 89,
+    "e_minus": 6,
+    "uv": 3,
+    "e_plus": 3
+  },
+  "noncertified": 145,
+  "noncert_small": 145,
+  "newly_excluded_lvalues": 97,
+  "after_r027_matches": true,
+  "open_final": 597,
+  "excluded_r026": 7431,
+  "excluded_r027": 7528
+}

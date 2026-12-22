@@ -2257,6 +2257,12 @@
           "method": "Same code and combiner as R-020 (reviewed 2026-12-21 and 2026-12-22); the trace-curve columns of the two runs agree on all 2,112 fibers; tests/test_r026_counts.py reproduces the counts",
           "outcome": "consistent (not an independent review)",
           "evidence": "tests/test_r026_counts.py"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model Luna 6, reasoning Extra High",
+          "method": "Independent review at commit ebe76c3: covering-class results and counts reproduced by an independent rerun (no timeouts or errors). Unclear only on the original run logs, which are not in the repository",
+          "outcome": "unclear",
+          "evidence": "reports/reviews/2026-12-22T1633-chatgpt-review-r026-r027/report.md"
         }
       ],
       "first_cycle": 18,
@@ -2360,6 +2366,12 @@
           "method": "tests/test_lcert_exact_bounds.py rechecks every stored certificate with exact bounds (now including this batch); tests/test_r027_counts.py reproduces the counts",
           "outcome": "consistent (not an independent review)",
           "evidence": "tests/test_r027_counts.py"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model Luna 6, reasoning Extra High",
+          "method": "Independent review at commit ebe76c3: certificates and counts confirmed; new C and Python paths matched the previous program. Stored tail bounds of the batch are nearest-rounded (116 below the exact bound); conservative recomputation leaves all 101 certificates valid",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-22T1633-chatgpt-review-r026-r027/report.md"
         }
       ],
       "first_cycle": 18,

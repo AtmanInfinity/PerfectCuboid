@@ -1,0 +1,271 @@
+{
+  "reviewer": "ChatGPT (OpenAI)",
+  "model": "6 Luna",
+  "model_version": "6 (as shown in 6 Luna; no separate build version shown)",
+  "reasoning_setting": "Extra High",
+  "interface": "ChatGPT Work Mode, agent",
+  "tools": [
+    "Web search and source reading",
+    "Shell and code execution",
+    "File and archive reading",
+    "PARI/GP",
+    "Python, cypari2, pytest, SymPy, jsonschema",
+    "GCC and Git"
+  ],
+  "date": "2026-12-22",
+  "started": "2026-12-22T16:06:52-05:00",
+  "commit": "ebe76c3f5fcb8c705cdfff3e083d4291f950b07f",
+  "custom_instructions_or_memory": "Project AGENTS.md instructions, application context and conversation memory were active.",
+  "read_all_files": true,
+  "report": "report.md",
+  "verdicts": [
+    {
+      "id": "R-026",
+      "verdict": "unclear",
+      "method": "Independently recomputed all coupled classes, torsion, isogeny rank bounds and positive PARI-free certificates. Numerical and exclusion totals match. The original no-timeout log was not supplied.",
+      "evidence": [
+        "evidence/census-summary.json",
+        "evidence/rank-summary.json",
+        "evidence/coupled.gp",
+        "evidence/coupled-results.jsonl",
+        "evidence/pf-results.jsonl",
+        "evidence/rank.gp",
+        "evidence/rank-run/",
+        "evidence/symbolic-audit.json"
+      ],
+      "prior_work": [
+        "stoll2019",
+        "cipollini2026"
+      ],
+      "notes": "The mathematical and numerical results reproduced. Unclear applies to the historical assertion about the original run logs, which were unavailable. The independent rerun had no rank timeouts or errors."
+    },
+    {
+      "id": "R-027",
+      "verdict": "confirmed",
+      "method": "Reconstructed all 3,470 curve models and eligibility with GP. Independently summed 20 selected certificates, checked all stored certificate margins with a conservative bound, and recomputed fiber counts.",
+      "evidence": [
+        "evidence/job-audit.json",
+        "evidence/lvalue-sample.json",
+        "evidence/bounds-audit.json",
+        "evidence/census-summary.json",
+        "evidence/driver-audit.json",
+        "evidence/differential-results.json",
+        "report.md"
+      ],
+      "prior_work": [
+        "cremona1997",
+        "grosszagier1986",
+        "kolyvagin1989",
+        "edixhoven2002",
+        "ono1996"
+      ],
+      "notes": "The new C and Python paths matched the previous C program in the tests. Stored tail bounds in the batch are nearest-rounded, with 116 below the exact bound. Recomputed conservative bounds leave all 101 certificates valid. Original live status of the remaining 250 jobs was not checked."
+    }
+  ],
+  "sources": [
+    {
+      "id": "atmaninfinity2026",
+      "title": "PerfectCuboid",
+      "authors": "AtmanInfinity",
+      "year": 2026,
+      "used_for": "Supplied archive, R-026 and R-027, source, proofs and census data",
+      "url": "https://github.com/AtmanInfinity/PerfectCuboid",
+      "urldate": "2026-12-22",
+      "version": "ebe76c3f5fcb8c705cdfff3e083d4291f950b07f"
+    },
+    {
+      "id": "atmaninfinity2026a",
+      "title": "PerfectCuboid, previous snapshot",
+      "authors": "AtmanInfinity",
+      "year": 2026,
+      "used_for": "Previous src/lcert/lcert.c for differential tests",
+      "url": "https://github.com/AtmanInfinity/PerfectCuboid",
+      "urldate": "2026-12-22",
+      "version": "1e66470d79235d567037b2c17e70a66ea202ee46"
+    },
+    {
+      "id": "stoll2019",
+      "title": "Diagonal genus 5 curves, elliptic curves over Q(t), and rational diophantine quintuples",
+      "authors": "Michael Stoll",
+      "year": 2019,
+      "used_for": "Section 2, covering collections and elliptic Kummer maps",
+      "doi": "10.4064/aa180416-4-10",
+      "arxiv": "1711.00500"
+    },
+    {
+      "id": "cipollini2026",
+      "title": "Elimination of René Peschmann’s 968 Remaining Hard Fibers for the Perfect Cuboid Problem",
+      "authors": "Ricky Cipollini",
+      "year": 2026,
+      "used_for": "Sections 1–2, fiber reduction, halves, Kummer parity and covering arguments; earlier range m ≤ 100",
+      "arxiv": "2609.14526"
+    },
+    {
+      "id": "cremona1997",
+      "title": "Algorithms for Modular Elliptic Curves, second edition",
+      "authors": "John E. Cremona",
+      "year": 1997,
+      "used_for": "Proposition 2.11.1, equation 2.11.2, central series",
+      "venue": "Cambridge University Press",
+      "url": "https://johncremona.github.io/book/fulltext/chapter2.pdf",
+      "urldate": "2026-12-22"
+    },
+    {
+      "id": "grosszagier1986",
+      "title": "Heegner points and derivatives of L-series",
+      "authors": "Benedict H. Gross and Don B. Zagier",
+      "year": 1986,
+      "used_for": "Section 7, theorem 7.3, derivative and rational points",
+      "doi": "10.1007/BF01388809",
+      "url": "https://wstein.org/papers/bib/Gross-Zagier_Heegner_points_and_derivatives_of_Lseries.pdf",
+      "urldate": "2026-12-22"
+    },
+    {
+      "id": "kolyvagin1989",
+      "title": "Finiteness of E(Q) and Sha(E,Q) for a subclass of Weil curves",
+      "authors": "V. A. Kolyvagin",
+      "year": 1989,
+      "used_for": "Corollary 2, finiteness given nonvanishing conditions",
+      "doi": "10.1070/IM1989v032n03ABEH000779",
+      "url": "https://www.mathnet.ru/php/getFT.phtml?jrnid=im&paperid=1191&what=fullteng",
+      "urldate": "2026-12-22"
+    },
+    {
+      "id": "edixhoven2002",
+      "title": "Rational elliptic curves are modular",
+      "authors": "Bas Edixhoven",
+      "year": 2002,
+      "used_for": "Theorem 1.3, reporting the Breuil–Conrad–Diamond–Taylor modularity theorem",
+      "url": "https://www.numdam.org/article/SB_1999-2000__42__161_0.pdf",
+      "urldate": "2026-12-22"
+    },
+    {
+      "id": "ono1996",
+      "title": "Rank zero quadratic twists of modular elliptic curves",
+      "authors": "Ken Ono",
+      "year": 1996,
+      "used_for": "Theorem 1, nonvanishing implies rank zero for modular curves",
+      "url": "https://uva.theopenscholarship.com/files/ken-ono/files/014_8.pdf",
+      "urldate": "2026-12-22"
+    },
+    {
+      "id": "olver2010",
+      "title": "NIST Digital Library of Mathematical Functions",
+      "authors": "F. W. J. Olver and NIST DLMF editors",
+      "year": 2010,
+      "used_for": "Section 19.8(i), AGM and elliptic integrals",
+      "url": "https://dlmf.nist.gov/19.8",
+      "urldate": "2026-12-22"
+    },
+    {
+      "id": "pari2026",
+      "title": "PARI/GP",
+      "authors": "PARI/GP developers",
+      "year": 2026,
+      "used_for": "ellrank, elltors, ellisomat, ellanQ_zv, ellrootno and source checksum",
+      "url": "https://pari.math.u-bordeaux.fr/dochtml/html-stable/Elliptic_curves.html",
+      "urldate": "2026-12-22",
+      "version": "2.19.1"
+    },
+    {
+      "id": "pari2026a",
+      "title": "PARI/GP downloads",
+      "authors": "PARI/GP developers",
+      "year": 2026,
+      "used_for": "Published SHA-256 for the PARI 2.19.1 source archive",
+      "url": "https://pari.math.u-bordeaux.fr/download.html",
+      "urldate": "2026-12-22",
+      "version": "2.19.1"
+    },
+    {
+      "id": "defeo2025",
+      "title": "cypari2",
+      "authors": "Luca De Feo, Vincent Delecroix, Jeroen Demeyer, Vincent Klein",
+      "year": 2025,
+      "used_for": "Python PARI interface, locally adapted initprimetable signature",
+      "url": "https://pypi.org/project/cypari2/2.2.4/",
+      "urldate": "2026-12-22",
+      "version": "2.2.4 plus local two-line PARI 2.19 compatibility patch"
+    },
+    {
+      "id": "python2026",
+      "title": "Python",
+      "authors": "Python Software Foundation",
+      "year": 2026,
+      "used_for": "Interpreter and standard library exact arithmetic",
+      "url": "https://docs.python.org/3.12/",
+      "urldate": "2026-12-22",
+      "version": "3.12.16"
+    },
+    {
+      "id": "laugher2026",
+      "title": "pytest",
+      "authors": "Brianna Laugher and pytest contributors",
+      "year": 2026,
+      "used_for": "Targeted test execution",
+      "url": "https://pypi.org/project/pytest/9.2.0/",
+      "urldate": "2026-12-22",
+      "version": "9.2.0"
+    },
+    {
+      "id": "sympy2026",
+      "title": "SymPy",
+      "authors": "SymPy development team",
+      "year": 2026,
+      "used_for": "Symbolic polynomial reductions and rational cubic roots",
+      "url": "https://pypi.org/project/sympy/1.14.0/",
+      "urldate": "2026-12-22",
+      "version": "1.14.0"
+    },
+    {
+      "id": "jsonschema2026",
+      "title": "jsonschema",
+      "authors": "Python JSON Schema contributors",
+      "year": 2026,
+      "used_for": "Draft 2020-12 response validation",
+      "url": "https://pypi.org/project/jsonschema/4.26.0/",
+      "urldate": "2026-12-22",
+      "version": "4.26.0"
+    },
+    {
+      "id": "gcc2024",
+      "title": "GNU Compiler Collection",
+      "authors": "GCC developers",
+      "year": 2024,
+      "used_for": "C programs compiled with -O2 and undefined-behavior sanitizer",
+      "url": "https://gcc.gnu.org/gcc-14/",
+      "urldate": "2026-12-22",
+      "version": "14.2.0 (Debian 14.2.0-19)"
+    },
+    {
+      "id": "cysignals2026",
+      "title": "cysignals",
+      "authors": "SageMath contributors",
+      "year": 2026,
+      "used_for": "cypari2 signal-handling dependency",
+      "url": "https://github.com/sagemath/cysignals",
+      "urldate": "2026-12-22",
+      "version": "1.12.6"
+    },
+    {
+      "id": "johansson2026",
+      "title": "mpmath",
+      "authors": "Fredrik Johansson and contributors",
+      "year": 2026,
+      "used_for": "SymPy dependency",
+      "url": "https://mpmath.org/",
+      "urldate": "2026-12-22",
+      "version": "1.3.0"
+    },
+    {
+      "id": "git2026",
+      "title": "Git",
+      "authors": "Git project contributors",
+      "year": 2026,
+      "used_for": "Version and attempted repository identity check",
+      "url": "https://git-scm.com/docs/git",
+      "urldate": "2026-12-22",
+      "version": "2.56.1"
+    }
+  ]
+}

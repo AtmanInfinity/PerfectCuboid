@@ -1,0 +1,6 @@
+{
+  "infinity_identity": true,
+  "identity_cross_cover": true,
+  "trace_root_scaling": true,
+  "ring": "Q(i)[yu,yv,yw,w,t,u,v] modulo four monic quadrics"
+}
