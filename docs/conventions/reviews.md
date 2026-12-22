@@ -64,6 +64,18 @@ review-<YYYY-MM-DD>T<HHMM><zone>-<your product>.zip, for example
 review-2026-12-18T0115-0500-chatgpt.zip. Put the same date and time in your report.
 ```
 
+## Checklist for reviewers
+
+Built from past errors; every review of a fiber result answers each point.
+
+- Is each curve in the code the curve in the written argument, including the quadratic twist?
+  (Compare reduced minimal models, not only j-invariants.)
+- Is each torsion condition checked on the exact curve the argument uses?
+- For p-adic methods: is the root count proved complete for the whole series, and are bad-prime
+  local heights justified at every bad prime, including points that reduce to a singular point?
+- Do the counts follow from the stored data with `src/fiber_status.py`, and do the published
+  known-answer tests pass?
+
 ## What comes back
 
 A response that validates against [`schemas/review-response.schema.json`](../../schemas/review-response.schema.json),

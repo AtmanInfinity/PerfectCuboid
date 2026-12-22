@@ -54,3 +54,29 @@ use a standard test library, turn bugs into tests; and on metamorphic (property)
   ranks agree on isogenous curves, a stated point lies on its curve.
 - **Independent jobs run in separate processes**, so one hung case cannot hide the others' results.
 - Run `PYTHONPATH=src python3 -m pytest tests` before recording a result; CI runs the same suite.
+
+## Gates before a fiber counts as excluded
+
+These are automatic checks, run by CI on every push. A computation may run freely, but its
+exclusions enter `src/fiber_status.py` and a ledger record only when all of them pass. (Outside
+reviews are welcome and recorded in `checked_by`, but they are never a gate; see
+[reviews.md](reviews.md).)
+
+1. **Code = math.** Every curve the code builds is checked against the formula in `docs/math/`
+   (or the cited paper) up to isomorphism over Q, by comparing reduced minimal models
+   (`tests/test_curve_models.py`). A new curve, twist or model gets its check in the same commit.
+   This gate exists because the withdrawn R-017 to R-019 used a twist of the right curve.
+2. **Known answers.** Published counts are reproduced before new ones are trusted
+   (`tests/test_known_answers.py`: Peschmann's 359 and 468 for m ≤ 100), together with
+   negative controls on fibers whose curves have points (`tests/test_covering_census.py`).
+3. **Exact curve, exact torsion.** A torsion condition is checked on the very curve the argument
+   names, not on an isogenous one; rank may be taken from any curve in the isogeny class.
+4. **Completeness for p-adic methods.** A Chabauty or quadratic Chabauty exclusion needs a written
+   lower bound for the valuations of all omitted series coefficients, a root count on the whole
+   series (Newton polygon or Strassmann) in every residue disk, local heights at bad primes from a
+   published algorithm or a provably larger set, and "undecided" kept as open. Before it is used,
+   the code reproduces published examples (positive controls). Checking only the last computed
+   coefficients is not enough.
+5. **One claim, one certificate.** Each exclusion is a data row that names the fiber, the curve,
+   the method and the numbers needed to re-check it (for example an L-value sum with its two error
+   bounds), produced by a script in `src/` whose version is pinned by the ledger checksum.

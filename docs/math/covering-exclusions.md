@@ -26,8 +26,15 @@ quotients of $C_{U,V,W}$:
 2. $E_{UW} : Y^2 = X(X + U^2)(X + W^2)$, half-point $Q_{UW} = ((T + y_U)(T + y_W),\ (T + y_U)(T + y_W)(y_U + y_W))$,
 3. $E_{VW} : Y^2 = X(X + V^2)(X + W^2)$, half-point $Q_{VW} = ((T + y_V)(T + y_W),\ (T + y_V)(T + y_W)(y_V + y_W))$,
 4. $E_A (= E_{2a}) : Y^2 = (X + U^2)(X + V^2)(X + W^2)$, half-point $Q_A = (T^2 + y_U y_V + y_U y_W + y_V y_W,\ (y_U + y_V)(y_U + y_W)(y_V + y_W))$,
-5. $E_B : Y^2 = X(X + U^4)(X + V^4)$ (2-isogenous to $E_{2b}$), half-point $Q_B$ with
+5. $E_B : Y^2 = X(X + U^4)(X + V^4)$ (isomorphic over $\mathbb{Q}$ to $E_{2b}$), half-point $Q_B$ with
    $T^2 X(Q_B) = UV(W y_U + U y_W)(W y_V + V y_W)$.
+
+**Two curves share the names $E_{UV}$, $E_{UW}$, $E_{VW}$.** The curves above are
+$Y^2 = X(X + A^2)(X + B^2)$. The pair curves of [face-exclusion](face-exclusion.md) are the Jacobians of
+$z^2 = (t^2 + A^2)(t^2 + B^2)$, which are $y^2 = x(x - (A - B)^2)(x - (A + B)^2)$: a different curve,
+2-isogenous to the one above. The two have the same rank but can have different torsion, so the
+torsion condition of the face argument applies only to the Jacobian. `tests/test_curve_models.py`
+checks both models, and every other curve the code builds, against these formulas.
 
 Let $\delta(Q_j) = (\delta_1(Q_j), \delta_2(Q_j), \delta_3(Q_j)) \in (\mathbb{Q}^\times / \mathbb{Q}^{\times 2})^3$
 be the full 2-descent coordinates ($\delta_1 \delta_2 \delta_3 = [1]$). Setting $a_i = [T + y_i]$,
