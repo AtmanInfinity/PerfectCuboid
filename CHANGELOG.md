@@ -34,6 +34,10 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
   12, with the same output; curves needing more than 10^9 terms are refused at once; stored bounds
   are rounded upward (external review of 2026-12-22, 14:01). The term cap is raised from 10^9 to
   4 · 10^9, which the rounding proof and the number types allow.
+- `src/lcert/apgen.c`: a_p by baby-step giant-step with the torsion congruence and the quadratic
+  twist, keeping only a value proved unique; it matches PARI on 1.4 million primes and is 50 to 100
+  times faster than PARI's `ellap` above 2^31. `src/lcert_census.py --skip-settled` skips curves of
+  fibers that already have a certificate.
 - A partial audit of an off-repository argument for the fiber (147, 4); the fiber stays open.
 
 ### Fixed

@@ -68,14 +68,34 @@ def jobs_from(path):
     return sorted(jobs, key=lambda j: (COST[j[2]], j[0], j[1]))
 
 
+def skip_settled(jobs, out_csv):
+    """Jobs whose fiber has no certified curve in out_csv yet (finished jobs are kept: run_resumable skips them)."""
+    import os
+    if not os.path.exists(out_csv):
+        return jobs
+    with open(out_csv, newline="") as f:
+        rows = list(csv.DictReader(f))
+    done = {(int(r["m"]), int(r["n"]), r["curve"]) for r in rows}
+    settled = {(int(r["m"]), int(r["n"])) for r in rows if r["certified"] == "True"}
+    kept = [j for j in jobs if j in done or (j[0], j[1]) not in settled]
+    print(f"skip-settled: {len(jobs) - len(kept)} curves of {len(settled)} already certified fibers skipped")
+    return kept
+
+
 def main():
     ap = argparse.ArgumentParser(description="Certified L(E, 1) != 0 census via src/lcert.")
     ap.add_argument("jobs_csv")
     ap.add_argument("out_csv")
     ap.add_argument("--processes", type=int, default=2)
+    ap.add_argument("--skip-settled", action="store_true",
+                    help="skip curves of fibers that already have a certified curve in out_csv "
+                         "(saves time only; src/fiber_status.py decides what is excluded)")
     args = ap.parse_args()
+    jobs = jobs_from(args.jobs_csv)
+    if args.skip_settled:
+        jobs = skip_settled(jobs, args.out_csv)
     run_resumable(
-        jobs_from(args.jobs_csv),
+        jobs,
         ("m", "n", "curve"),
         work,
         args.out_csv,

@@ -67,6 +67,20 @@ alternative to Magma on the 19 curves of `R-022`: it gives 0 ≤ rank ≤ 2 on e
 same as PARI, so it cannot replace Magma's higher descent there. Certified L-values remain the
 project's own independent check of those curves.
 
+## 4a. A faster a_p
+
+Almost all of the L-value time was PARI's `ellap`, one prime at a time, and above 2³¹ it slows to
+5–15 ms per prime. `src/lcert/apgen.c` computes a_p by baby-step giant-step, using that the torsion
+order divides #E(F_p) and that the quadratic twist has full 2-torsion; it lists every candidate for
+each random point and keeps a value only when exactly one candidate survives, which is then proved
+by the Hasse bound and the injectivity of torsion. On the first test it refused some primes (never
+returning a wrong value): a point of order 2 among the multiples made it miss one of two matches.
+After the fix it agreed with PARI on all 1,405,629 primes compared (all p ≤ 2 · 10⁶ for nine curves,
+and ranges near 10⁸, 2 · 10⁹ and 4 · 10⁹), at about 0.1 ms per prime near 2–4 · 10⁹ (PARI: 5–15 ms).
+If it ever cannot settle a prime, the driver recomputes the sum from PARI's a_p. Full certificates
+from both paths were identical on four curves. A `--skip-settled` option also skips curves of
+fibers that already have a certificate.
+
 ## 5. Reviews
 
 ChatGPT (model 6 Luna, Extra High) reviewed `R-024`, `R-025` and the L-value code changes of Cycle 17

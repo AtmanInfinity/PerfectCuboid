@@ -39,6 +39,27 @@ and the curve is certified only when |Ŝ| > T + R.
   print a sum unless q_d^B ≥ 2⁶⁴ · LDBL_MIN; since |2a_n/n| ≥ 2/B, every non-zero term is then
   normal, and a partial sum that cancels into the subnormal range is computed exactly.
 
+### Computing a_p
+
+By default the a_p come from `src/lcert/apgen.c`, which is much faster than PARI's `ellap` above
+2³¹ (PARI switches method there). For p = 2, 3 and the primes dividing the discriminant of the
+minimal model, a_p is taken from PARI. For the other primes below 10⁴, a_p = −Σ_x χ(x³ + Ax + B) is
+counted directly, with A = −27c₄, B = −54c₆, a model isomorphic to E over Q. For larger good p:
+
+- #E(F_p) = p + 1 − a with a² ≤ 4p (Hasse), and t | #E(F_p) where t = #E(Q)_tors, because reduction
+  modulo a good odd prime is injective on torsion of order prime to p [silverman2009, VII.3.1]. The
+  quadratic twist has p + 1 + a points and full 2-torsion, so 4 | p + 1 + a.
+- For random points on E and on the twist, baby-step giant-step lists **every** a in the Hasse
+  interval that satisfies the congruence and annihilates the point. The true a is in every such
+  list, so it is in their intersection; the program stops when exactly one a is left. If that does
+  not happen within 64 points it reports failure, and the driver recomputes the whole sum from
+  PARI's a_p instead (nothing from the failed attempt is used).
+
+So every a_p used is proved by the theorem above together with an exhaustive search, not taken
+from a heuristic. `tests/test_apgen.py` compares it with PARI on all primes up to 2 · 10⁵ and on
+ranges near 10⁸, 2 · 10⁹ and 4 · 10⁹ for several curves; before use it was also compared on all
+primes up to 2 · 10⁶ for nine curves.
+
 ### Exact bounds for Qd and T
 
 `lcert.bounds` uses no floating point and no library transcendental function. π is enclosed by

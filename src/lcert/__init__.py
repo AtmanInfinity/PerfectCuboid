@@ -121,9 +121,55 @@ def float_up(x):
 CHUNK = 2_000_000                # primes are sent to lcert.c in ranges of this many integers
 
 
+APGEN = os.path.join(os.environ.get("TMPDIR", "/tmp"), "lcert_apgen")
+
+
+def build_apgen():
+    """Compile apgen.c once (fails fast if the compiler fails)."""
+    src = os.path.join(HERE, "apgen.c")
+    if not os.path.exists(APGEN) or os.path.getmtime(APGEN) < os.path.getmtime(src):
+        os.makedirs(os.path.dirname(APGEN), exist_ok=True)
+        subprocess.run(["gcc", "-O2", "-o", APGEN, src], check=True)
+    return APGEN
+
+
 def run_sum(pari, E, N, B, Qd):
-    """Run lcert.c, streaming a_p for p <= B range by range so that neither side holds them all as text.
+    """S and ABSUM from lcert.c: a_p from apgen.c (fast; docs/math/certified-l-values.md, 'Computing
+    a_p') piped straight into lcert.c, or from PARI if apgen cannot settle some a_p.
     Returns (stdout, stderr, returncode)."""
+    out = run_sum_apgen(pari, E, N, B, Qd)
+    return out if out is not None else run_sum_pari(pari, E, N, B, Qd)
+
+
+def run_sum_apgen(pari, E, N, B, Qd):
+    """None if apgen fails (then nothing from this attempt is used)."""
+    Em = pari.ellminimalmodel(E)
+    t = int(pari.elltors(Em)[0])
+    special = sorted({2, 3} | {int(p) for p in pari.factor(abs(int(Em[11])))[0]})
+    args = [build_apgen(), str(Em[9]), str(Em[10]), str(t), "2", str(B)]
+    for p in special:
+        if p <= B:
+            args += [str(p), str(int(pari.ellap(Em, p)))]
+    k = int(pari.primepi(B))
+    with tempfile.TemporaryFile("w+") as err, tempfile.TemporaryFile("w+") as aerr:
+        lc = subprocess.Popen([build()], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=err, text=True)
+        lc.stdin.write(f"{N} {B} {k} {Qd}\n")
+        lc.stdin.flush()
+        ap = subprocess.Popen(args, stdout=lc.stdin, stderr=aerr)
+        acode = ap.wait()
+        lc.stdin.close()
+        if acode != 0:                                # apgen could not settle some a_p: discard
+            lc.kill()
+            lc.wait()
+            return None
+        stdout = lc.stdout.read()
+        code = lc.wait()
+        err.seek(0)
+        return stdout, err.read(), code
+
+
+def run_sum_pari(pari, E, N, B, Qd):
+    """Run lcert.c, streaming a_p from PARI's ellap range by range. Returns (stdout, stderr, returncode)."""
     k = int(pari.primepi(B))
     chunk = pari("(E,a,b)->my(v=vectorsmall(primepi(b)-primepi(a-1)),i=0); forprime(p=a,b,v[i++]=ellap(E,p)); v")
     with tempfile.TemporaryFile("w+") as err:

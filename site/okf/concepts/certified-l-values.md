@@ -24,7 +24,7 @@ runtime: python3.13+pari2.19.1+gcc
 executor:
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/lcert_census.py
   command: PYTHONPATH=src python3 src/lcert_census.py JOBS.csv OUT.csv --processes 4
-  x-pc-sha256: c333c9d1912e739f1125743bf9559919d9e43a48ad06b2a32f18892190bb2bdb
+  x-pc-sha256: cf04831576584ea89e8468d7f74dc3c211032f0a3b952217963236663800b1c1
 attester:
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_lcert.py
   command: PYTHONPATH=src python3 -m pytest -q tests/test_lcert.py tests/test_covering_lcert.py
@@ -39,7 +39,7 @@ sources:
   title: Certified L-value error bounds
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/math/certified-l-values.md
   x-pc-path: docs/math/certified-l-values.md
-  x-pc-sha256: dd1eb01d08bbad8e01d3c80547485860f4d612debf73438cbff944afeba50b18
+  x-pc-sha256: 0ec515df6d0cea4cfb0c3c8e63cd50af899b3de8dbe8edaf87dc19d71d98c0a0
 - id: r018-csv
   title: R-018 covering-curve certified L-values
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/covering_lcert_m101_150.csv
