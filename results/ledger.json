@@ -795,7 +795,7 @@
         {
           "kind": "script",
           "path": "src/pair_census.py",
-          "sha256": "c00e1293e5e0ce1dea4ccef2744c92b8e8320884904a28f889039a9842bf286c"
+          "sha256": "eb9394ae07562eac57089271421837a174ef0b9be9b6f9b0d87bc0bfafd14c91"
         },
         {
           "kind": "script",
@@ -1851,6 +1851,95 @@
         "verdict": "extension"
       },
       "scope_note": "Higher 2-isogeny descent is Fisher [fisher2015]; Cipollini [cipollini2026] used it for fibers with m <= 100. No per-fiber results for 101 <= m <= 150 were found in the literature searched (reports/literature/2026-12-21-novelty-review-r021-r022.md). The status is CONDITIONAL because the computation rests on closed-source Magma with no second system able to repeat it here."
+    },
+    {
+      "id": "R-023",
+      "title": "5,023 of 8,125 fibers with 151 ≤ m ≤ 250 excluded by five factor curves",
+      "status": "COMPUTATIONAL",
+      "novelty": "extension",
+      "statement": "For each of the 8,125 admissible fibers with 151 ≤ m ≤ 250, PARI 2.19.1 ellrank (fixed seed, time limit; no timeouts occurred) gives rank upper bound 0 together with rational torsion of order 4 on at least one pair curve E_UV, E_UW or E_VW for 3,780 fibers (data/census/pair_census_m151_250.csv), and on E_2b for 1,243 of the remaining 4,345 (data/census/e2_census_undecided_m151_250.csv). By the argument of docs/math/face-exclusion.md these 5,023 fibers hold no perfect cuboid; 3,102 remain open (data/census/open_fibers_m151_250.csv). The 127 fibers of R-012 are all among those excluded by E_VW.",
+      "plain": "For the next range of bins, m from 151 to 250, the same five-curve test as for 101 to 150 closes 5,023 of the 8,125 bins; 3,102 are still open there.",
+      "sources": [
+        "A. de Grey, P. Gibbs, L. Helm, arXiv:2401.06784",
+        "carrotRakko/perfect-cuboid-playground (GitHub)"
+      ],
+      "depends_on": [
+        {
+          "ref": "docs/math/face-exclusion.md (elementary; compare de Grey, Gibbs, Helm 2024, section 7.1.3)",
+          "status": "PROVED-PEER"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "data",
+          "path": "data/census/pair_census_m151_250.csv",
+          "sha256": "a527179a456e0e0dfb418bd5fd1b4fb41d6ac2c72a092401e2de1d96f6a11872"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/jobs/undecided_after_pairs_m151_250.csv",
+          "sha256": "1f77c2f7df6c2da4c67ff1ec89cdf206b455305ae338d5d067475b0032dc7688"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/e2_census_undecided_m151_250.csv",
+          "sha256": "d0c9891185f2876514e835ce3e0d6016f1ec6643344e356004dcb8cd8c9294d8"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/open_fibers_m151_250.csv",
+          "sha256": "07db91969c1093299d6fde896d14838b8047658a23c658b00093a998906fcfbc"
+        },
+        {
+          "kind": "script",
+          "path": "src/pair_census.py",
+          "sha256": "eb9394ae07562eac57089271421837a174ef0b9be9b6f9b0d87bc0bfafd14c91"
+        },
+        {
+          "kind": "script",
+          "path": "src/e2_census.py",
+          "sha256": "98a7ac35a8fba307a30461c38a0c71dd5e3a823abb65bccef0ba2e1ca2cfeb4f"
+        },
+        {
+          "kind": "script",
+          "path": "src/fiber_curves.py",
+          "sha256": "86e0997d547fc8a4967fa2c1df3da1eb6ae54d476e0b10452f34604490b4e746"
+        },
+        {
+          "kind": "script",
+          "path": "src/fiber_status.py",
+          "sha256": "e9fc4392ae4463f903ec2cd46f725879db68084a0190dc5cc0e9a79a2fd63df4"
+        },
+        {
+          "kind": "report",
+          "path": "docs/math/face-exclusion.md",
+          "sha256": "b2ac86b68558de2238e2aaa78adc0d9a9cca538c5e0458ec9c40133f02a45376"
+        },
+        {
+          "kind": "report",
+          "path": "reports/cycles/cycle-17.md",
+          "sha256": "7fc88145b88703bb4d1f2539ae4306797644ac7fe91edd2addb3e09c57b5bd7b"
+        }
+      ],
+      "produced_by": [
+        "Claude (Anthropic), model Claude Opus 5.5"
+      ],
+      "checked_by": [
+        {
+          "by": "Claude (Anthropic), model Claude Opus 5.5",
+          "method": "Agreement with R-012: all 127 of its E3 rank-0 certificates appear among the E_VW exclusions; tests/test_r023_counts.py reproduces the counts",
+          "outcome": "consistent (not an independent review)",
+          "evidence": "data/census/e3_rank0_m151_250_pari_check.csv"
+        }
+      ],
+      "first_cycle": 17,
+      "updated": "2026-12-21",
+      "novelty_review": {
+        "path": "reports/literature/2026-12-21-novelty-review-r023.md",
+        "date": "2026-12-21",
+        "verdict": "extension"
+      },
+      "scope_note": "Same five factor curves and test as for m <= 100 [drew2apps2026], [peschmann2026b]; aggregate face-ratio counts with p <= 1000 [degrey2024] and p <= 200 [carrotrakko2026]. No per-fiber list for 151 <= m <= 250 was found in the literature searched (reports/literature/2026-12-21-novelty-review-r023.md)."
     }
   ]
 }

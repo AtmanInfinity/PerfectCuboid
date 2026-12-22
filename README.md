@@ -28,7 +28,7 @@ The perfect cuboid problem is **open**. Nothing here claims to solve it.
 | Euler bricks | The 416 primitive Euler bricks with odd edge below 1,000,000 (Rathbun, 2001); none is a perfect cuboid | Reproduction |
 | Fiber census, m ≤ 100 | Reproduces two of Peschmann's counts: 359 fibers by 2-descent and 468 by the L-value test | Reproduction |
 | Fiber census, 101 ≤ m ≤ 150 | A per-fiber table: 2,416 of 2,542 fibers shown to hold no perfect cuboid, using five factor curves and three covering curves per fiber (2-descent, isogenous curves, covering-class 2-Selmer sieve, certified L-values); 126 open, and 16 more excluded if a computation in the closed-source Magma system is correct. The methods are known; closely related tests over this range were run earlier by others (see the results page) | Computed; extends earlier work |
-| Fiber census, 151 ≤ m ≤ 250 | Exact certificates that E3 has rank 0 on 127 fibers (from an external review, checked here) | Computed; partial screen |
+| Fiber census, 151 ≤ m ≤ 250 | 5,023 of 8,125 fibers shown to hold no perfect cuboid by 2-descent on the five factor curves (this includes 127 exact E3 certificates from an external review, checked here); 3,102 open. Later stages (isogenous curves, coverings, L-values) not yet run | Computed; partial screen |
 
 <p align="center">
   <img src="site/assets/img/fibers-101-150.svg" width="640"

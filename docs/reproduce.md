@@ -76,6 +76,18 @@ the `R-017` inputs give 2,414 / 128, the `R-018` inputs 2,436 / 106, and the `R-
 (with `--covering-qc data/census/covering_qc_m101_150.csv --t2-qc data/census/t2_qc_m101_150.csv`)
 2,520 / 22. None of these counts is used.
 
+## Fiber counts for 151 ≤ m ≤ 250 (R-023)
+
+    python3 src/pair_census.py 151 250 data/census/pair_census_m151_250.csv
+    python3 src/e2_census.py data/census/jobs/undecided_after_pairs_m151_250.csv \
+        data/census/e2_census_undecided_m151_250.csv
+    python3 src/fiber_status.py 151 250 r023.csv \
+        --pair-census data/census/pair_census_m151_250.csv \
+        --e2-census data/census/e2_census_undecided_m151_250.csv            # 5,023 settled, 3,102 open
+
+The 3,102 open fibers are listed in `data/census/open_fibers_m151_250.csv`. The full pair census
+took about 50 minutes on two cores.
+
 ## Covering-class exclusions (R-020) and exploratory quadratic Chabauty
 
 `open_423.csv` lists the 423 fibers left open by `R-016` (the `m,n` columns of

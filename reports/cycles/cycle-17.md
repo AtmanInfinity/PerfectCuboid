@@ -1,0 +1,63 @@
+---
+cycle: 17
+title: The range 151 <= m <= 250 by five factor curves (R-023), and a partial audit of (147, 4)
+date: 2026-12-21
+baseline_commit: ad2c819
+agents:
+  - Claude (Anthropic), model Claude Opus 5.5 (census, audit, ledger)
+status: COMPUTATIONAL
+ledger_ids:
+  - R-023
+open_fibers_m101_150: 126
+search_log_updated: true
+prior_cycles_checked: 16
+---
+
+# Cycle 17: the next range, and a partial audit of (147, 4)
+
+- **Date:** 2026-12-21
+- **Baseline commit:** `ad2c819`
+- **Agent:** Claude (Anthropic), model Claude Opus 5.5
+- **Status:** `R-023` `COMPUTATIONAL`, novelty `extension`
+
+## 1. Headline
+
+Perfect cuboid problem: **OPEN**. New range: **5,023 of the 8,125 fibers with 151 ≤ m ≤ 250
+excluded, 3,102 open**. The range 101 ≤ m ≤ 150 is unchanged (2,416 excluded, 126 open; 110 if the
+Magma results of `R-022` are accepted).
+
+## 2. The range 151 ≤ m ≤ 250 (R-023)
+
+A timed sample of 60 random fibers took under a second per fiber and settled 29 by the pair
+curves, so the whole range was run.
+
+- `src/pair_census.py` on all 8,125 fibers (about 50 minutes on 2 cores, no timeouts): 3,780
+  excluded by a pair curve (E_UW 1,905, E_UV 1,656, E_VW 998; a fiber can count under more than
+  one).
+- `src/e2_census.py` on the 4,345 left: 1,243 more excluded by E_2b.
+- Together 5,023 excluded (61.8 %), against 74.8 % for the same test on 101 ≤ m ≤ 150 (`R-013`):
+  the share falls as m grows, as expected.
+- All 127 fibers of `R-012` are among the E_VW exclusions.
+- `src/pair_census.py` gained an optional list of fibers, used for the timing sample.
+
+The next stage, 2-descent on isogenous curves for the 3,102 open fibers (`src/isogeny_rank.py`,
+9,306 curves), was started and will be recorded when it finishes.
+
+## 3. Partial audit of (147, 4)
+
+[2026-12-21-audit-off-repository-147-4](../literature/2026-12-21-audit-off-repository-147-4.md):
+the inputs of the off-repository quadratic Chabauty argument check out (both curves have rank 1,
+19 is good and ordinary, only the residue disks T = 0 and ∞ occur, odd bad primes are
+multiplicative), and its saved computations reproduce. The bad-prime local heights as a set, the
+coefficient bound and the boundary argument are still unchecked, so (147, 4) stays open.
+
+## 4. Certified L-values
+
+The run on the open fibers of 101 ≤ m ≤ 150 continues (105 of 125 curves at the time of writing),
+still with no certificate beyond `R-021`. A restart of the cloud machine stopped it and the
+E_2b census once; both resumed from their saved rows.
+
+## 5. Next
+
+- Record the isogenous-curve stage for 151 ≤ m ≤ 250, then L-values and the covering sieve there.
+- Continue the (147, 4) audit with the unchecked items above.

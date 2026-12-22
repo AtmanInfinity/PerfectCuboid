@@ -9,6 +9,9 @@ flagged for a separate check.
 Output: one CSV row per fiber, written as computed; an interrupted run resumes.
 
     PYTHONPATH=src python3 src/pair_census.py 101 150 data/census/pair_census_m101_150.csv
+
+An optional fourth argument, a CSV with columns m, n, restricts the run to those fibers (for
+example a random sample used to time a new range before running all of it).
 """
 import sys
 
@@ -19,6 +22,7 @@ from fiber_curves import (
     new_pari,
     pair_curve,
     rank_bounds,
+    read_fibers,
     run_resumable,
 )
 
@@ -45,5 +49,8 @@ def work(mn):
 
 
 if __name__ == "__main__":
-    run_resumable(fibers(int(sys.argv[1]), int(sys.argv[2])), ("m", "n"), work, sys.argv[3], FIELDS,
-                  processes=2, progress=250)
+    jobs = fibers(int(sys.argv[1]), int(sys.argv[2]))
+    if len(sys.argv) > 4:
+        keep = set(read_fibers(sys.argv[4]))
+        jobs = [j for j in jobs if j in keep]
+    run_resumable(jobs, ("m", "n"), work, sys.argv[3], FIELDS, processes=2, progress=250)

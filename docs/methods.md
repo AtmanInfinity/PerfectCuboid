@@ -4,7 +4,7 @@ Every method tried or proposed for the open fibers, by any agent, with what has 
 what comes next. A method's results count only after the gates in
 [conventions/code.md](conventions/code.md#gates-before-a-fiber-counts-as-excluded) pass. Reviews
 are recorded in the ledger's `checked_by`, but they never block anything
-([conventions/reviews.md](conventions/reviews.md)). Updated 2026-12-21 (Cycle 16).
+([conventions/reviews.md](conventions/reviews.md)). Updated 2026-12-21 (Cycle 17).
 
 Status words: **in use** (gates passed, results in the ledger); **conditional** (in the ledger with
 status `CONDITIONAL`); **queued** (next test named); **screened** (tried, settles nothing alone);
@@ -29,7 +29,7 @@ status `CONDITIONAL`); **queued** (next test named); **screened** (tried, settle
 | Covering bielliptic quadratic Chabauty (`src/covering_qc.py`) | Neon | withdrawn | R-019: root counts not proved complete; local-height set wrong at q = 17 on (107, 84). **Queued:** rebuild under gate 4 |
 | Unified X = T² quadratic Chabauty (`src/t2_qc.py`) | Neon | withdrawn | Same root finder as above. **Queued** with it |
 | Cross-curve and dual quadratic Chabauty (`src/cross_qc.py`) | Neon | not counted | Same root finder; 2026-12-21 data kept as exploratory. **Queued** with it |
-| Pair quadratic Chabauty with a written tail bound and a boundary-disk argument | Luna (ChatGPT), off-repository cycles 22–28 | **queued: highest priority** | Cycle 28 gives a conditional exclusion of (147, 4) with an explicit coefficient bound, which gate 4 asks for. Replay of its saved checks: see Cycle 16. Next: an independent review of its bad-prime local heights and boundary argument, then positive controls from published examples [bianchi2020], [bdhs2024] |
+| Pair quadratic Chabauty with a written tail bound and a boundary-disk argument | Luna (ChatGPT), off-repository cycles 22–28 | **queued: highest priority** | Cycle 28 gives a conditional exclusion of (147, 4) with an explicit coefficient bound, which gate 4 asks for. Saved checks replayed (Cycle 16); inputs checked, see [the partial audit](../reports/literature/2026-12-21-audit-off-repository-147-4.md). Next: bad-prime local heights as a set, the coefficient bound, the boundary argument, positive controls [bianchi2020], [bdhs2024] |
 | Mordell–Weil sieve | standard [bruinstoll2010] | queued | With the rebuilt Chabauty layer |
 | Saturation and a conditional height bound for (149, 18) | Luna, cycles 73–77 | screened | Conditional on full generation; (149, 18) is now excluded by R-022 (also conditional) |
 | Projective-image sieve, B-map Selmer and direct-quotient restrictions, prime-factor obstructions, local tests on 27 quartics | Luna, cycles 29–56 | screened | Branch restrictions only; no exclusion claimed by their author. Kept in the off-repository archive |
