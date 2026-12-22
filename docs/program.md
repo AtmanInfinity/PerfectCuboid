@@ -56,7 +56,8 @@ Two directions, pursued with equal weight:
 2. **Infinitely many fibers at once.** Look for a theorem that rules out perfect cuboids on an
    infinite family of fibers, guided by patterns in the per-fiber data.
 
-Both use established methods and, where the evidence supports it, new ones. Earlier items:
+Both use established methods and, where the evidence supports it, new ones. Every method tried or
+proposed, with its review status and next test, is in the [methods register](methods.md). Earlier items:
 
 | ID | Item | Status |
 | --- | --- | --- |
