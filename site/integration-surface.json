@@ -17,22 +17,22 @@
     "okf_bundle_index": {
       "path": "site/okf/index.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/site/okf/index.md",
-      "sha256": "fb8faa3717c63ffcf734c390d631e26518b1ea126d170bcda428e2d84204ad42"
+      "sha256": "a0c5a444e15d75fac9ed75cb51d195d0116f78c88ee3e8e5afce067128b343ba"
     },
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "8b9f724d3aa199a93028344c96934fca5ec51d96eeb6ae7c7ae4dca014eeeb6b"
+      "sha256": "37cc81c2b7f98db362a81bb0418b39ac234a3a1d71130e6ac9899bc87cbfd74d"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/provenance/prov.jsonld",
-      "sha256": "950fc5a0a481f8cfdd08d47eb952f96cdbf09391acc73dfcd89950e9b09a9f06"
+      "sha256": "c001a6e151bc71a31d25da619c26f94c83a3524505addc55daba966028d56c3f"
     },
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "f7c50764e814e12ca7783f8231bb89238294d9d6899cdc2543e2926ab17a6c69"
+      "sha256": "a6aca4deed3f91d8e78bce5cad1f14e725ffc882d30ed5b2107cb3803aa6d094"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -101,14 +101,14 @@
       "id": "program",
       "path": "docs/program.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/program.md",
-      "sha256": "c811d00bfa19a6919b9c4abc3b3bb270b6e8c0bc10a174cf24a43878c197e644",
+      "sha256": "d4293eb0c38745577e02a726d5d0b88838c250fad7a8e06aab5d6d39a70b2919",
       "purpose": "Project aim, scientific status tags, work cycles, and open research directions."
     },
     {
       "id": "reproduce",
       "path": "docs/reproduce.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/reproduce.md",
-      "sha256": "2af40cdbe6f75f4a0312e3d02cd676309620252304ad7529efb63a8cba07954f",
+      "sha256": "914e35f1e68ad1d1b1a545ce21b4408e0acc868ed9f4d530fcb7a8e3e0fe34f6",
       "purpose": "Exact software versions and commands to reproduce every recorded result."
     }
   ],
@@ -300,7 +300,7 @@
   ],
   "datasets": {
     "datapackage_path": "data/datapackage.json",
-    "datapackage_sha256": "b4032e7bb13f72598e90a9e640395e170338b00f4dc60640ff565be8d635412f",
+    "datapackage_sha256": "9c5b99a20328346e17934de9a3f8fe8c8e55d906b9dd1a83369d921740405d9e",
     "count": 51,
     "resources": [
       {
@@ -503,7 +503,7 @@
         "name": "open_fibers_m101_150",
         "path": "data/census/open_fibers_m101_150.csv",
         "format": "csv",
-        "sha256": "0aed8d60b8862d0d2bd0842407afa25449d9dd63de3329a65d47fe2e89dec8fa",
+        "sha256": "992abb6eaa94f225751678f9e4589d6f9794f9506de6703eeca6fe72477e406c",
         "description": "The fibers with 101 <= m <= 150 that no unconditional test settles (126 after R-021; output of src/fiber_status.py with the inputs in docs/reproduce.md)."
       },
       {
@@ -566,7 +566,7 @@
         "name": "open_fibers_conditional_m101_150",
         "path": "data/census/open_fibers_conditional_m101_150.csv",
         "format": "csv",
-        "sha256": "b7b6ffef8f46cbeb2f54198b32acb4ae21b1ef851a5fd67e646703a65b86231b",
+        "sha256": "ae3cbf0665e6d276129b6aff7268f9bc2dba93a4ae2c5c9d5b17daa97cc68e53",
         "description": "The 110 fibers with 101 <= m <= 150 left open if the Magma results of R-022 are also accepted."
       },
       {
@@ -580,8 +580,8 @@
         "name": "lcert_c15_open_m101_150",
         "path": "data/lvalues/lcert_c15_open_m101_150.csv",
         "format": "csv",
-        "sha256": "d2c5c0050e70c749e52f05e4131b0ce6a0802287c3d20a7083c910cfeca99085",
-        "description": "Certified L(E,1) runs (src/lcert_census.py) on the first 82 jobs of lcert_c15_open_jobs; 2 certified (R-021); the rest resume later."
+        "sha256": "542c9f21bb3206da0de24a6e25772ec0288804deeea94d2e6643706be9c564c8",
+        "description": "Certified L(E,1) runs (src/lcert_census.py) on lcert_c15_open_jobs: 119 of 125 jobs evaluated (the first 82 are R-021, the rest R-025); 8 certified; the 6 not evaluated need more than 10^9 terms."
       },
       {
         "name": "magma_validation_jobs",
@@ -664,17 +664,17 @@
   },
   "ledger_summary": {
     "path": "results/ledger.json",
-    "sha256": "8cf21d58cc9e12c5c831a0d622e8124e99f528a0491a5d7626f0d551c6446d46",
-    "total_results": 24,
-    "latest_id": "R-024",
+    "sha256": "4db2c4481743195ce35bec2c77b0193164a8173191a51a000efbc0013826d6d8",
+    "total_results": 25,
+    "latest_id": "R-025",
     "by_status": {
-      "COMPUTATIONAL": 14,
+      "COMPUTATIONAL": 15,
       "CONDITIONAL": 1,
       "GAP-FOUND": 3,
       "PROVED-LEAN": 6
     },
     "by_novelty": {
-      "extension": 14,
+      "extension": 15,
       "known": 7,
       "reproduction": 3
     }

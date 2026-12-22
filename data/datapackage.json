@@ -3970,7 +3970,7 @@
           "doubleQuote": true
         }
       },
-      "description": "Certified L(E,1) runs (src/lcert_census.py) on the first 82 jobs of lcert_c15_open_jobs; 2 certified (R-021); the rest resume later.",
+      "description": "Certified L(E,1) runs (src/lcert_census.py) on lcert_c15_open_jobs: 119 of 125 jobs evaluated (the first 82 are R-021, the rest R-025); 8 certified; the 6 not evaluated need more than 10^9 terms.",
       "schema": {
         "fields": [
           {

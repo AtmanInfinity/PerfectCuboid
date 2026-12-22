@@ -284,13 +284,13 @@
       "@id": "results/ledger.json",
       "@type": "File",
       "name": "PerfectCuboid Results Ledger",
-      "description": "Authoritative ledger of 24 verified results (R-001–R-024).",
+      "description": "Authoritative ledger of 25 verified results (R-001–R-025).",
       "encodingFormat": "application/json",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/results/ledger.json",
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "8cf21d58cc9e12c5c831a0d622e8124e99f528a0491a5d7626f0d551c6446d46"
+      "sha256": "4db2c4481743195ce35bec2c77b0193164a8173191a51a000efbc0013826d6d8"
     },
     {
       "@id": "data/datapackage.json",
@@ -305,7 +305,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "b4032e7bb13f72598e90a9e640395e170338b00f4dc60640ff565be8d635412f"
+      "sha256": "9c5b99a20328346e17934de9a3f8fe8c8e55d906b9dd1a83369d921740405d9e"
     },
     {
       "@id": "site/provenance/prov.jsonld",
@@ -320,7 +320,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "950fc5a0a481f8cfdd08d47eb952f96cdbf09391acc73dfcd89950e9b09a9f06"
+      "sha256": "c001a6e151bc71a31d25da619c26f94c83a3524505addc55daba966028d56c3f"
     },
     {
       "@id": "site/okf/bundle.json",
@@ -332,7 +332,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "8b9f724d3aa199a93028344c96934fca5ec51d96eeb6ae7c7ae4dca014eeeb6b"
+      "sha256": "37cc81c2b7f98db362a81bb0418b39ac234a3a1d71130e6ac9899bc87cbfd74d"
     },
     {
       "@id": "codemeta.json",
@@ -719,7 +719,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "0aed8d60b8862d0d2bd0842407afa25449d9dd63de3329a65d47fe2e89dec8fa"
+      "sha256": "992abb6eaa94f225751678f9e4589d6f9794f9506de6703eeca6fe72477e406c"
     },
     {
       "@id": "data/census/covering_qc_r020_m101_150.csv",
@@ -827,7 +827,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "b7b6ffef8f46cbeb2f54198b32acb4ae21b1ef851a5fd67e646703a65b86231b"
+      "sha256": "ae3cbf0665e6d276129b6aff7268f9bc2dba93a4ae2c5c9d5b17daa97cc68e53"
     },
     {
       "@id": "data/lvalues/jobs/lcert_c15_open_jobs.csv",
@@ -845,13 +845,13 @@
       "@id": "data/lvalues/lcert_c15_open_m101_150.csv",
       "@type": "File",
       "name": "lcert_c15_open_m101_150",
-      "description": "Certified L(E,1) runs (src/lcert_census.py) on the first 82 jobs of lcert_c15_open_jobs; 2 certified (R-021); the rest resume later.",
+      "description": "Certified L(E,1) runs (src/lcert_census.py) on lcert_c15_open_jobs: 119 of 125 jobs evaluated (the first 82 are R-021, the rest R-025); 8 certified; the 6 not evaluated need more than 10^9 terms.",
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/lcert_c15_open_m101_150.csv",
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "d2c5c0050e70c749e52f05e4131b0ce6a0802287c3d20a7083c910cfeca99085"
+      "sha256": "542c9f21bb3206da0de24a6e25772ec0288804deeea94d2e6643706be9c564c8"
     },
     {
       "@id": "data/census/jobs/magma_validation_lmfdb.csv",

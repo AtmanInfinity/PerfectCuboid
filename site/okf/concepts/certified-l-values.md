@@ -34,12 +34,12 @@ sources:
   title: C certified L-value evaluator
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/lcert/lcert.c
   x-pc-path: src/lcert/lcert.c
-  x-pc-sha256: f3f297e999d2737e34b8a2d1e793159d4b84468a01c6efc3c3c01dfc5ccc7f9c
+  x-pc-sha256: ae69008ec14b3031ff5f34d6a0d09aaa6f4b37f1aa342b43814827406f74460e
 - id: lcert-math
   title: Certified L-value error bounds
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/math/certified-l-values.md
   x-pc-path: docs/math/certified-l-values.md
-  x-pc-sha256: 243ae947a958affb451a0d395ac4995671521e6edc97a5ac7e8474951a1733a4
+  x-pc-sha256: 580104222a410334844c3b6767b2e282d38aa34ce46b0998fa5d8e81f9709507
 - id: r018-csv
   title: R-018 covering-curve certified L-values
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/covering_lcert_m101_150.csv

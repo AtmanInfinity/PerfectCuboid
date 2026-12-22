@@ -514,17 +514,17 @@
         {
           "kind": "script",
           "path": "src/lcert/lcert.c",
-          "sha256": "f3f297e999d2737e34b8a2d1e793159d4b84468a01c6efc3c3c01dfc5ccc7f9c"
+          "sha256": "ae69008ec14b3031ff5f34d6a0d09aaa6f4b37f1aa342b43814827406f74460e"
         },
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "65e75fd54ba280469451dc1f4820d5e109028b2d677a25691ef42083bbafc802"
+          "sha256": "d4064ac0467b93c680753e446bab6859e6314c8bd5987384202af1fb5c08fcb0"
         },
         {
           "kind": "report",
           "path": "docs/math/certified-l-values.md",
-          "sha256": "243ae947a958affb451a0d395ac4995671521e6edc97a5ac7e8474951a1733a4"
+          "sha256": "580104222a410334844c3b6767b2e282d38aa34ce46b0998fa5d8e81f9709507"
         },
         {
           "kind": "data",
@@ -622,17 +622,17 @@
         {
           "kind": "script",
           "path": "src/lcert/lcert.c",
-          "sha256": "f3f297e999d2737e34b8a2d1e793159d4b84468a01c6efc3c3c01dfc5ccc7f9c"
+          "sha256": "ae69008ec14b3031ff5f34d6a0d09aaa6f4b37f1aa342b43814827406f74460e"
         },
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "65e75fd54ba280469451dc1f4820d5e109028b2d677a25691ef42083bbafc802"
+          "sha256": "d4064ac0467b93c680753e446bab6859e6314c8bd5987384202af1fb5c08fcb0"
         },
         {
           "kind": "report",
           "path": "docs/math/certified-l-values.md",
-          "sha256": "243ae947a958affb451a0d395ac4995671521e6edc97a5ac7e8474951a1733a4"
+          "sha256": "580104222a410334844c3b6767b2e282d38aa34ce46b0998fa5d8e81f9709507"
         },
         {
           "kind": "data",
@@ -1075,12 +1075,12 @@
         {
           "kind": "script",
           "path": "src/lcert/lcert.c",
-          "sha256": "f3f297e999d2737e34b8a2d1e793159d4b84468a01c6efc3c3c01dfc5ccc7f9c"
+          "sha256": "ae69008ec14b3031ff5f34d6a0d09aaa6f4b37f1aa342b43814827406f74460e"
         },
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "65e75fd54ba280469451dc1f4820d5e109028b2d677a25691ef42083bbafc802"
+          "sha256": "d4064ac0467b93c680753e446bab6859e6314c8bd5987384202af1fb5c08fcb0"
         },
         {
           "kind": "script",
@@ -1095,7 +1095,7 @@
         {
           "kind": "report",
           "path": "docs/math/certified-l-values.md",
-          "sha256": "243ae947a958affb451a0d395ac4995671521e6edc97a5ac7e8474951a1733a4"
+          "sha256": "580104222a410334844c3b6767b2e282d38aa34ce46b0998fa5d8e81f9709507"
         },
         {
           "kind": "script",
@@ -1300,12 +1300,12 @@
         {
           "kind": "script",
           "path": "src/lcert/lcert.c",
-          "sha256": "f3f297e999d2737e34b8a2d1e793159d4b84468a01c6efc3c3c01dfc5ccc7f9c"
+          "sha256": "ae69008ec14b3031ff5f34d6a0d09aaa6f4b37f1aa342b43814827406f74460e"
         },
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "65e75fd54ba280469451dc1f4820d5e109028b2d677a25691ef42083bbafc802"
+          "sha256": "d4064ac0467b93c680753e446bab6859e6314c8bd5987384202af1fb5c08fcb0"
         },
         {
           "kind": "script",
@@ -1320,7 +1320,7 @@
         {
           "kind": "report",
           "path": "docs/math/certified-l-values.md",
-          "sha256": "243ae947a958affb451a0d395ac4995671521e6edc97a5ac7e8474951a1733a4"
+          "sha256": "580104222a410334844c3b6767b2e282d38aa34ce46b0998fa5d8e81f9709507"
         },
         {
           "kind": "report",
@@ -1440,7 +1440,7 @@
         {
           "kind": "report",
           "path": "docs/math/certified-l-values.md",
-          "sha256": "243ae947a958affb451a0d395ac4995671521e6edc97a5ac7e8474951a1733a4"
+          "sha256": "580104222a410334844c3b6767b2e282d38aa34ce46b0998fa5d8e81f9709507"
         }
       ],
       "produced_by": [
@@ -1559,7 +1559,7 @@
         {
           "kind": "script",
           "path": "src/lcert/lcert.c",
-          "sha256": "f3f297e999d2737e34b8a2d1e793159d4b84468a01c6efc3c3c01dfc5ccc7f9c"
+          "sha256": "ae69008ec14b3031ff5f34d6a0d09aaa6f4b37f1aa342b43814827406f74460e"
         },
         {
           "kind": "script",
@@ -1574,7 +1574,7 @@
         {
           "kind": "report",
           "path": "docs/math/certified-l-values.md",
-          "sha256": "243ae947a958affb451a0d395ac4995671521e6edc97a5ac7e8474951a1733a4"
+          "sha256": "580104222a410334844c3b6767b2e282d38aa34ce46b0998fa5d8e81f9709507"
         },
         {
           "kind": "report",
@@ -1619,7 +1619,7 @@
       "title": "Certified L-values on the open fibers: 2 further fibers with 101 ≤ m ≤ 150",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
-      "statement": "On the 128 fibers left open by R-020, every test curve was classified by conductor, root number, torsion and 2-descent rank bounds (data/census/open_invariants_m101_150.csv). Of the 125 curves with root number +1, the required torsion, conductor below 2^64 and no earlier L-value run, the 82 with the smallest conductors (up to 3.36 × 10^15) were evaluated with src/lcert. L(E, 1) ≠ 0 is certified for E_- on (109, 84) (torsion 8; the fiber has other_classes = 0) and for the pair curve E_UV on (144, 137) (torsion 4), so both fibers are excluded (docs/math/covering-exclusions.md, docs/math/face-exclusion.md, docs/math/certified-l-values.md). For the other 80 the computed sum is below 10^-4, too small for the certificate to prove L(E, 1) ≠ 0; this does not show that L(E, 1) = 0, and those fibers stay open. Together with earlier results: 2,416 of 2,542 fibers excluded, 126 undecided (data/census/open_fibers_m101_150.csv).",
+      "statement": "On the 128 fibers left open by R-020, every test curve was classified by conductor, root number, torsion and 2-descent rank bounds (data/census/open_invariants_m101_150.csv). Of the 125 curves with root number +1, the required torsion, conductor below 2^64 and no earlier L-value run, the 82 with the smallest conductors (up to 3.36 × 10^15) were evaluated with src/lcert. L(E, 1) ≠ 0 is certified for E_- on (109, 84) (torsion 8; the fiber has other_classes = 0) and for the pair curve E_UV on (144, 137) (torsion 4), so both fibers are excluded (docs/math/covering-exclusions.md, docs/math/face-exclusion.md, docs/math/certified-l-values.md). For the other 80 the computed sum is below 10^-4, too small for the certificate to prove L(E, 1) ≠ 0; this does not show that L(E, 1) = 0, and those fibers stay open. Together with earlier results: 2,416 of 2,542 fibers excluded, 126 undecided (data/census/open_fibers_m101_150.csv). (These are the first 82 rows of data/lvalues/lcert_c15_open_m101_150.csv; the later rows are R-025.)",
       "plain": "For the 128 bins still open, a certified L-value test was run on 82 of the 125 helper curves where it could work. It closes 2 more bins; for the other 80 curves the test could not decide. That makes 2,416 of 2,542 closed, with 126 open.",
       "sources": [
         "Cremona (1997), Algorithms for Modular Elliptic Curves, 2nd ed. [cremona1997]",
@@ -1655,12 +1655,12 @@
         {
           "kind": "data",
           "path": "data/lvalues/lcert_c15_open_m101_150.csv",
-          "sha256": "d2c5c0050e70c749e52f05e4131b0ce6a0802287c3d20a7083c910cfeca99085"
+          "sha256": "542c9f21bb3206da0de24a6e25772ec0288804deeea94d2e6643706be9c564c8"
         },
         {
           "kind": "data",
           "path": "data/census/open_fibers_m101_150.csv",
-          "sha256": "0aed8d60b8862d0d2bd0842407afa25449d9dd63de3329a65d47fe2e89dec8fa"
+          "sha256": "992abb6eaa94f225751678f9e4589d6f9794f9506de6703eeca6fe72477e406c"
         },
         {
           "kind": "script",
@@ -1675,7 +1675,7 @@
         {
           "kind": "script",
           "path": "src/lcert/lcert.c",
-          "sha256": "f3f297e999d2737e34b8a2d1e793159d4b84468a01c6efc3c3c01dfc5ccc7f9c"
+          "sha256": "ae69008ec14b3031ff5f34d6a0d09aaa6f4b37f1aa342b43814827406f74460e"
         },
         {
           "kind": "script",
@@ -1730,7 +1730,7 @@
       "title": "Higher 2-power isogeny descent (Magma): 16 further fibers with 101 ≤ m ≤ 150, conditional on Magma",
       "status": "CONDITIONAL",
       "novelty": "extension",
-      "statement": "On the open fibers, 38 test curves with the required torsion were left undecided by PARI 2.19.1 ellrank (2-descent and the 2-part of the Cassels pairing) at search effort 3 (data/census/open_rank_effort3_m101_150.csv): 36 with rank bound 0 or 2, and 2 with bound 0 to 4 (E_UV on (140, 137), bound 0 or 2 in the earlier isogeny-class run, and E_tr^(-1) on (129, 80)); Magma gives bound 2 for both, so neither is excluded. Magma V2.30-1 TwoPowerIsogenyDescentRankBound [fisher2015], [bosma1997], run from each rational 2-torsion point on the free online calculator (src/magma_descent.py; every input and reply stored in data/census/magma_descent_m101_150.jsonl), gives rank bound 0 for 19 of them: 10 E_tr, 5 E_+, 3 E_-, 1 E_UV, on 18 fibers. With the torsion checked on the same curves and other_classes = 0 for the covering curves, these fibers are excluded. Two of them, (109, 84) and (144, 137), are also excluded unconditionally by R-021, so 16 are new. Controls: two curves with two independent points found by PARI get bound 2; E_+ on (136, 135), of rank 0 by a certified L-value, gets bound 0. If the Magma computations are correct: 2,432 of 2,542 fibers excluded, 110 undecided (data/census/open_fibers_conditional_m101_150.csv).",
+      "statement": "On the open fibers, 38 test curves with the required torsion were left undecided by PARI 2.19.1 ellrank (2-descent and the 2-part of the Cassels pairing) at search effort 3 (data/census/open_rank_effort3_m101_150.csv): 36 with rank bound 0 or 2, and 2 with bound 0 to 4 (E_UV on (140, 137), bound 0 or 2 in the earlier isogeny-class run, and E_tr^(-1) on (129, 80)); Magma gives bound 2 for both, so neither is excluded. Magma V2.30-1 TwoPowerIsogenyDescentRankBound [fisher2015], [bosma1997], run from each rational 2-torsion point on the free online calculator (src/magma_descent.py; every input and reply stored in data/census/magma_descent_m101_150.jsonl), gives rank bound 0 for 19 of them: 10 E_tr, 5 E_+, 3 E_-, 1 E_UV, on 18 fibers. With the torsion checked on the same curves and other_classes = 0 for the covering curves, these fibers are excluded. Two of them, (109, 84) and (144, 137), are also excluded unconditionally by R-021, and four more, (109, 30), (123, 116), (125, 102) and (149, 18), by R-025, so 12 rest on Magma alone. Controls: two curves with two independent points found by PARI get bound 2; E_+ on (136, 135), of rank 0 by a certified L-value, gets bound 0. If the Magma computations are correct: 2,432 of 2,542 fibers excluded at the time (110 undecided); with R-025, 2,433 excluded and 109 undecided (data/census/open_fibers_conditional_m101_150.csv).",
       "plain": "A stronger rank test from the Magma program closes 16 more bins, including two that other agents had singled out. Magma is closed-source and no second program here can run the same test, so this result counts only as conditional: if Magma is right, 2,432 of 2,542 bins are closed and 110 are open. On the two bins where an independent test also works, both agree.",
       "sources": [
         "Fisher (2015), Higher descents on an elliptic curve with a rational 2-torsion point, arXiv:1509.03234 [fisher2015]",
@@ -1781,7 +1781,7 @@
         {
           "kind": "data",
           "path": "data/census/open_fibers_conditional_m101_150.csv",
-          "sha256": "b7b6ffef8f46cbeb2f54198b32acb4ae21b1ef851a5fd67e646703a65b86231b"
+          "sha256": "ae3cbf0665e6d276129b6aff7268f9bc2dba93a4ae2c5c9d5b17daa97cc68e53"
         },
         {
           "kind": "script",
@@ -1942,7 +1942,7 @@
         {
           "kind": "report",
           "path": "reports/cycles/cycle-17.md",
-          "sha256": "d09a346560d2665ab82749205ecb9043e9409695328326ecaee5e5b302c8130b"
+          "sha256": "eb7c4e0536428eab94c685c7cb69898e9f03b079a53fe01cc16d79a2e7b43fb7"
         }
       ],
       "produced_by": [
@@ -2032,7 +2032,7 @@
         {
           "kind": "report",
           "path": "reports/cycles/cycle-17.md",
-          "sha256": "d09a346560d2665ab82749205ecb9043e9409695328326ecaee5e5b302c8130b"
+          "sha256": "eb7c4e0536428eab94c685c7cb69898e9f03b079a53fe01cc16d79a2e7b43fb7"
         }
       ],
       "produced_by": [
@@ -2054,6 +2054,108 @@
         "verdict": "extension"
       },
       "scope_note": "Method known (Cipollini, arXiv:2609.14526, uses higher 2-isogeny descent for m <= 100, which he reports settling completely; this project used the same isogenous-curve 2-descent for 101 <= m <= 150 in R-015). No per-fiber published list for 151 <= m <= 250 found. See reports/literature/2026-12-22-novelty-review-r024.md."
+    },
+    {
+      "id": "R-025",
+      "title": "5 further fibers with 101 ≤ m ≤ 150 excluded by certified L-values",
+      "status": "COMPUTATIONAL",
+      "novelty": "extension",
+      "statement": "Continuing R-021 on the remaining 43 of the 125 candidate curves (data/lvalues/jobs/lcert_c15_open_jobs.csv), src/lcert evaluated 37 more (conductors up to 1.04 × 10^17); the other 6 need more than 10^9 terms, beyond what the certificate covers, and are not evaluated. L(E, 1) ≠ 0 is certified for 6 more curves: E_- and E_+ on (123, 116), E_+ on (125, 102), E_+ on (149, 18) and E_+ on (109, 30) (torsion 8; other_classes = 0), and E_UV on (140, 137) (torsion 4), so 5 more fibers are excluded (docs/math/covering-exclusions.md, docs/math/face-exclusion.md, docs/math/certified-l-values.md). For the other 31 the sum is below 10^-4, too small to certify; this does not show that L(E, 1) = 0. Together with earlier results: 2,421 of 2,542 fibers excluded, 121 undecided (data/census/open_fibers_m101_150.csv). Four of the five, (109, 30), (123, 116), (125, 102) and (149, 18), were already excluded conditionally by Magma in R-022, so the two methods agree there.",
+      "plain": "The rest of the certified L-value run closes 5 more bins in 101 to 150, four of which only Magma had closed before. That makes 2,421 of 2,542 closed, with 121 open; 6 curves were too large for the method.",
+      "sources": [
+        "Cremona (1997), Algorithms for Modular Elliptic Curves, 2nd ed. [cremona1997]",
+        "Breuil, Conrad, Diamond, Taylor (2001), modularity [bcdt2001]",
+        "Gross, Zagier (1986) [grosszagier1986]",
+        "Kolyvagin (1988) [kolyvagin1988]"
+      ],
+      "depends_on": [
+        {
+          "ref": "R-020",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "docs/math/covering-exclusions.md",
+          "status": "PROVED-PREPRINT"
+        },
+        {
+          "ref": "docs/math/certified-l-values.md (Gross-Zagier, Kolyvagin; modularity)",
+          "status": "PROVED-PEER"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "data",
+          "path": "data/lvalues/lcert_c15_open_m101_150.csv",
+          "sha256": "542c9f21bb3206da0de24a6e25772ec0288804deeea94d2e6643706be9c564c8"
+        },
+        {
+          "kind": "data",
+          "path": "data/lvalues/jobs/lcert_c15_open_jobs.csv"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/open_fibers_m101_150.csv",
+          "sha256": "992abb6eaa94f225751678f9e4589d6f9794f9506de6703eeca6fe72477e406c"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/open_fibers_conditional_m101_150.csv",
+          "sha256": "ae3cbf0665e6d276129b6aff7268f9bc2dba93a4ae2c5c9d5b17daa97cc68e53"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert/__init__.py",
+          "sha256": "d4064ac0467b93c680753e446bab6859e6314c8bd5987384202af1fb5c08fcb0"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert/lcert.c",
+          "sha256": "ae69008ec14b3031ff5f34d6a0d09aaa6f4b37f1aa342b43814827406f74460e"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert_census.py"
+        },
+        {
+          "kind": "script",
+          "path": "src/fiber_status.py"
+        },
+        {
+          "kind": "report",
+          "path": "docs/math/certified-l-values.md",
+          "sha256": "580104222a410334844c3b6767b2e282d38aa34ce46b0998fa5d8e81f9709507"
+        },
+        {
+          "kind": "report",
+          "path": "reports/cycles/cycle-17.md",
+          "sha256": "eb7c4e0536428eab94c685c7cb69898e9f03b079a53fe01cc16d79a2e7b43fb7"
+        }
+      ],
+      "produced_by": [
+        "Claude (Anthropic), model Claude Opus 5.5"
+      ],
+      "checked_by": [
+        {
+          "by": "ChatGPT (OpenAI), model Luna 6, reasoning Extra High",
+          "method": "Independent review at commit e4de306 of the first five of these six certificates (independent C sum, enclosures of L(E,1) bounded away from 0, L(E,1)/Omega close to k/t^2); the sixth, (109, 30) E_+, was found later and is not yet independently checked",
+          "outcome": "confirmed (5 of 6 curves)",
+          "evidence": "reports/reviews/2026-12-22T0145-chatgpt-review-r021-lvalues/report.md"
+        },
+        {
+          "by": "Claude (Anthropic), model Claude Opus 5.5",
+          "method": "tests/test_lcert_exact_bounds.py rechecks every stored certificate with exact bounds; tests/test_r020_counts.py reproduces the counts",
+          "outcome": "consistent (not an independent review)",
+          "evidence": "tests/test_lcert_exact_bounds.py"
+        }
+      ],
+      "first_cycle": 17,
+      "updated": "2026-12-22",
+      "novelty_review": {
+        "path": "reports/literature/2026-12-22-novelty-review-r025.md",
+        "date": "2026-12-22",
+        "verdict": "extension"
+      },
+      "scope_note": "Certified central L-values follow [cremona1997], [bcdt2001], [grosszagier1986], [kolyvagin1988]; the covering and pair-curve arguments follow [stoll2019], [cipollini2026], [peschmann2026b]. No per-fiber results for 101 <= m <= 150 were found in the literature searched (reports/literature/2026-12-22-novelty-review-r025.md)."
     }
   ]
 }

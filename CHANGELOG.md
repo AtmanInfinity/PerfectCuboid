@@ -24,6 +24,11 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 - `R-023`: the five factor curves on all 8,125 fibers with 151 ≤ m ≤ 250 (5,023 settled,
   3,102 open); `src/pair_census.py` takes an optional list of fibers.
 - `R-024`: 2-descent on isogenous curves settles 990 more of those fibers (6,013 settled, 2,112 open).
+- `R-025`: certified L-values on the rest of the open-fiber curves exclude 5 more fibers with
+  101 ≤ m ≤ 150 (2,421 settled, 121 open; 109 if the Magma results are accepted). Four of the five
+  were already excluded by Magma, so the methods agree there.
+- `src/lcert`: about 4 bytes per term instead of 12, so curves needing up to 10^9 terms fit in 8 GB;
+  curves needing more are refused at once.
 - A partial audit of an off-repository argument for the fiber (147, 4); the fiber stays open.
 
 ### Fixed

@@ -33,7 +33,7 @@ REUSE licensing, data-package, lint, commit-message and test checks.
 The tests include known answers from published tables (Cremona's curves, a published p-adic
 height, Bianchi's local height sets).
 
-## Fiber counts for 101 ≤ m ≤ 150 (R-013, R-015, R-016, R-020, R-021, R-022)
+## Fiber counts for 101 ≤ m ≤ 150 (R-013, R-015, R-016, R-020, R-021, R-022, R-025)
 
 All counts come from one script, `src/fiber_status.py`. With `PYTHONPATH=src`:
 
@@ -62,8 +62,11 @@ All counts come from one script, `src/fiber_status.py`. With `PYTHONPATH=src`:
     python3 src/fiber_status.py 101 150 r022.csv ... (the R-021 inputs) \
         --magma-descent data/census/magma_descent_m101_150.csv               # 2,432 settled, 110 open
 
-The open fibers are listed in `data/census/open_fibers_m101_150.csv` (126, unconditional) and
-`data/census/open_fibers_conditional_m101_150.csv` (110, if the Magma results of R-022 are accepted).
+With all 119 L-value rows (R-025) the R-021 command gives 2,421 settled and 121 open, and the R-022
+command 2,433 settled and 109 open; these are the current lists.
+
+The open fibers are listed in `data/census/open_fibers_m101_150.csv` (121, unconditional) and
+`data/census/open_fibers_conditional_m101_150.csv` (109, if the Magma results of R-022 are accepted).
 
 These commands reproduce the recorded tables (the initial 519-fiber `isogeny_rank_m101_150.csv`
 gave 1,994 settled / 548 open and was used to build the `R-016` triage input below).
@@ -120,8 +123,8 @@ complete, so no count above uses them.
     python3 src/magma_descent.py data/census/jobs/magma_descent_c15_jobs.csv magma.csv --processes 2
 
 `open_invariants.py` was run on the 128 fibers open after R-020 (the list R-020 left; it is the
-R-020 command's output). The L-value run covers the first 82 jobs so far and resumes where it
-stopped. `magma_descent.py` needs network access to the Magma calculator; the stored replies in
+R-020 command's output). The L-value run evaluated 119 of the 125 jobs (R-021: the first 82; R-025: the rest); the other 6
+need more than 10^9 terms and are refused. Run it with `--processes 1` on an 8 GB machine. `magma_descent.py` needs network access to the Magma calculator; the stored replies in
 `data/census/magma_descent_m101_150.jsonl` let the tests re-check every row without it.
 
 ## Which curves were tested with certified sums (R-016)

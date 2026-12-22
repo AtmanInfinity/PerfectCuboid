@@ -9,7 +9,8 @@ status: COMPUTATIONAL
 ledger_ids:
   - R-023
   - R-024
-open_fibers_m101_150: 126
+  - R-025
+open_fibers_m101_150: 121
 search_log_updated: true
 prior_cycles_checked: 16
 ---
@@ -19,14 +20,14 @@ prior_cycles_checked: 16
 - **Date:** 2026-12-21
 - **Baseline commit:** `ad2c819`
 - **Agent:** Claude (Anthropic), model Claude Opus 5.5
-- **Status:** `R-023`, `R-024` `COMPUTATIONAL`, novelty `extension`
+- **Status:** `R-023`, `R-024`, `R-025` `COMPUTATIONAL`, novelty `extension`
 
 ## 1. Headline
 
 Perfect cuboid problem: **OPEN**. New range: **5,023 of the 8,125 fibers with 151 ≤ m ≤ 250
 excluded, 3,102 open** after the five factor curves, and **6,013 excluded, 2,112 open** after
-isogenous curves (`R-024`). The range 101 ≤ m ≤ 150 is unchanged (2,416 excluded, 126 open; 110 if the
-Magma results of `R-022` are accepted).
+isogenous curves (`R-024`). In 101 ≤ m ≤ 150, certified L-values exclude 5 more fibers (`R-025`): 2,421 excluded, 121 open; 109
+if the Magma results of `R-022` are accepted.
 
 ## 2. The range 151 ≤ m ≤ 250 (R-023)
 
@@ -54,11 +55,19 @@ the inputs of the off-repository quadratic Chabauty argument check out (both cur
 multiplicative), and its saved computations reproduce. The bad-prime local heights as a set, the
 coefficient bound and the boundary argument are still unchecked, so (147, 4) stays open.
 
-## 4. Certified L-values
+## 4. Certified L-values (R-025)
 
-The run on the open fibers of 101 ≤ m ≤ 150 continues (105 of 125 curves at the time of writing),
-still with no certificate beyond `R-021`. A restart of the cloud machine stopped it and the
-E_2b census once; both resumed from their saved rows.
+The run on the open fibers of 101 ≤ m ≤ 150 finished: 119 of the 125 candidate curves were evaluated
+(37 since `R-021`), and 6 need more than 10⁹ terms, beyond what the certificate covers. Six more
+curves are certified, excluding 5 more fibers: (109, 30), (123, 116), (125, 102), (140, 137) and
+(149, 18). Four of them were already excluded by Magma alone in `R-022`, so a second, independent
+method now agrees with Magma on those four. **2,421 of 2,542 excluded, 121 open** (109 with Magma).
+
+Three curves near 10⁹ terms were killed for lack of memory (8 GB). `src/lcert/lcert.c` now uses a
+bit sieve and 32-bit coefficients, about 4 bytes per term instead of 12, and gives the same output
+as before on every test input; curves needing more than 10⁹ terms are now refused before the slow
+preparation. Restarts of the cloud machine stopped the runs several times; each resumed from its
+saved rows.
 
 ## 5. External review of R-020 to R-023
 

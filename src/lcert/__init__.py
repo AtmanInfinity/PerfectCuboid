@@ -126,10 +126,15 @@ def certify(pari, E, tail=1e-3, first_tail=None):
     if N >= 2**64:
         raise ValueError("conductor too large for lcert")
     B = terms_for(N, tail)
+    if B > 10**9:                                     # fail fast: lcert.c's rounding proof covers B <= 10^9
+        raise ValueError(f"needs {B} terms, more than the 10^9 that lcert covers")
     Qd, tail_bound = bounds(pari, N, B)
     aps = pari("(E,B)->my(v=vectorsmall(primepi(B)),i=0); forprime(p=2,B,v[i++]=ellap(E,p)); v")(E, B)
     data = f"{N} {B} {len(aps)} {Qd}\n" + " ".join(str(int(x)) for x in aps) + "\n"
-    out = subprocess.run([build()], input=data, capture_output=True, text=True, check=True).stdout.split("\n")
+    proc = subprocess.run([build()], input=data, capture_output=True, text=True, check=False)
+    if proc.returncode != 0:                          # fail fast, with the program's own reason in the log
+        raise RuntimeError(f"lcert exit {proc.returncode}: {proc.stderr.strip()}")
+    out = proc.stdout.split("\n")
     vals = dict(line.split(" ", 1) for line in out if " " in line)
     S, absum = Fraction(vals["S"]), Fraction(vals["ABSUM"])
     # rounding (with the dyadic q) plus the last printed digit of S and ABSUM

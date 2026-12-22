@@ -82,5 +82,9 @@ seven curves of Cycle 17 independently.
 
 ## Limits
 
+The program stores one bit per n for the prime sieve and one 32-bit integer per n for a_n (|a_n| ≤
+d(n)√n < 2³¹ for n ≤ 10⁹, checked as it goes), about 4.1 bytes per term, so B up to 10⁹ fits in 8 GB.
+The rounding argument covers B ≤ 10⁹, so curves that need more terms are refused before any work.
+
 The a_p come from PARI and are not checked independently. The cost grows like √N: about a minute
 for N ≈ 10¹⁴, out of reach for the curves E_2b (N ≈ 10¹⁷–10¹⁹).

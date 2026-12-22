@@ -33,12 +33,12 @@ def test_r020_counts():
 
 
 def test_current_open_lists():
-    """data/census/open_fibers_m101_150.csv: open after R-020 and R-021 (unconditional);
+    """data/census/open_fibers_m101_150.csv: open after R-020, R-021 and R-025 (unconditional);
     open_fibers_conditional_m101_150.csv: open if the Magma results of R-022 are also accepted."""
     base = _r020_status(extra_lcert=[str(LVALUES / "lcert_c15_open_m101_150.csv")])
     cond = _r020_status(extra_lcert=[str(LVALUES / "lcert_c15_open_m101_150.csv")],
                         magma_descent=[str(CENSUS / "magma_descent_m101_150.csv")])
-    assert summary(base)["open"] == 126 and summary(cond)["open"] == 110
+    assert summary(base)["open"] == 121 and summary(cond)["open"] == 109
     for name, status in (("open_fibers_m101_150.csv", base), ("open_fibers_conditional_m101_150.csv", cond)):
         with open(CENSUS / name, newline="") as f:
             listed = {(int(r["m"]), int(r["n"])) for r in csv.DictReader(f)}
