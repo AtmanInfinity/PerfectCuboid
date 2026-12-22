@@ -1,0 +1,31 @@
+You are reviewing results of an open research project on the perfect cuboid problem.
+Repository: https://github.com/AtmanInfinity/PerfectCuboid at commit 3e73b9ced0092949f380a5e98bfc676c0cc6cbaa. The attached request (JSON) lists the claims, files and
+checksums.
+
+First, declare exactly how you are running, as your product shows it:
+- the product and mode (chat, deep research, agent, API);
+- the model name and version; never write "unknown" (ask first if you cannot see it);
+- the reasoning or effort setting (for example "Extra High"), or "none" if there is no such setting;
+- the tools you used (web search, code execution, file reading, others);
+- whether custom instructions, memory or other outside context were active;
+- the date and time you started, with time zone.
+
+Then, for each claim:
+1. Check it independently: recompute, reprove or find the error. Say what you ran or read.
+2. Give a verdict: "confirmed", "disputed" or "unclear".
+3. Give the evidence: files, commands, outputs, or sources with links.
+4. Name any prior work that already contains the claim.
+
+Cite every source to the project's standard (docs/conventions/writing.md, "Citing sources"):
+list each one in "sources" with a key (first author and year, e.g. bianchi2020), authors, title,
+year, and its DOI and/or arXiv ID; a web page or repository with its URL and the date you read it;
+software with its exact version or commit. Refer to sources in text by key, with the section or
+theorem used. Cite only what you read yourself; mark anything taken second-hand as such.
+
+Say whether you opened and read every file in the request. Answer as JSON that validates
+against review-response.schema.json (attached). Put any longer explanation in a Markdown report
+next to it. State only what you checked; mark guesses as such.
+
+Return everything as one ZIP named with the date and time you finished, with time zone:
+review-<YYYY-MM-DD>T<HHMM><zone>-<your product>.zip, for example
+review-2026-12-18T0115-0500-chatgpt.zip. Put the same date and time in your report.

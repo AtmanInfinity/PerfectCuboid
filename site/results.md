@@ -564,7 +564,7 @@ A stronger rank test from the Magma program closes 16 more bins, including two t
 
 For the next range of bins, m from 151 to 250, the same five-curve test as for 101 to 150 closes 5,023 of the 8,125 bins; 3,102 are still open there.
 
-**Statement.** For each of the 8,125 admissible fibers with 151 ≤ m ≤ 250, PARI 2.19.1 ellrank (fixed seed, time limit; no timeouts occurred) gives rank upper bound 0 together with rational torsion of order 4 on at least one pair curve E_UV, E_UW or E_VW for 3,780 fibers (data/census/pair_census_m151_250.csv), and on E_2b for 1,243 of the remaining 4,345 (data/census/e2_census_undecided_m151_250.csv). By the argument of docs/math/face-exclusion.md these 5,023 fibers hold no perfect cuboid; 3,102 remain open (data/census/open_fibers_m151_250.csv). The 127 fibers of R-012 are all among those excluded by E_VW.
+**Statement.** For each of the 8,125 admissible fibers with 151 ≤ m ≤ 250, PARI 2.19.1 ellrank (fixed seed, time limit; the run log, which is not kept in the repository, records no timeouts) gives rank upper bound 0 together with rational torsion of order 4 on at least one pair curve E_UV, E_UW or E_VW for 3,780 fibers (data/census/pair_census_m151_250.csv), and on E_2b for 1,243 of the remaining 4,345 (data/census/e2_census_undecided_m151_250.csv). By the argument of docs/math/face-exclusion.md these 5,023 fibers hold no perfect cuboid; 3,102 remain open (data/census/open_fibers_m151_250.csv). The 127 fibers of R-012 are all among those excluded by E_VW.
 
 **Status:** `COMPUTATIONAL`
   
@@ -577,6 +577,8 @@ For the next range of bins, m from 151 to 250, the same five-curve test as for 1
 **Checked by:** Claude (Anthropic), model Claude Opus 5.5: Agreement with R-012: all 127 of its E3 rank-0 certificates appear among the E_VW exclusions; tests/test_r023_counts.py reproduces the counts. Outcome: consistent (not an independent review).
   
 **Checked by:** ChatGPT (OpenAI), model Luna 6, reasoning Extra High: Independent review at commit 02af237: recomputed the counts 5,023 / 3,102 and the 127 R-012 fibers; checked torsion on 75 sampled curves and their rank bounds by positive-witness 2-Selmer certificates, with Magma higher descent on the five that method left at 2; did not rerun PARI ellrank. Outcome: unclear.
+  
+**Checked by:** ChatGPT (OpenAI), model Luna 6, reasoning Extra High: Independent review at commit 3e73b9c: own PARI/GP 2.19.1 census of all 24,375 pair curves and 4,345 E_2b curves (zero differences from the stored torsion and rank bounds, no timeouts); Magma V2.30-1 on a 40-curve sample (35 exclusions with bound 0 and required torsion, 5 positive-rank controls with bound at least 1); symbolic check of the E_2b torsion identities. Unclear only on the absence of timeouts in the original run, whose log is not in the repository. Outcome: unclear.
   
 **Scope:** Same five factor curves and test as for m <= 100 [drew2apps2026], [peschmann2026b]; aggregate face-ratio counts with p <= 1000 [degrey2024] and p <= 200 [carrotrakko2026]. No per-fiber list for 151 <= m <= 250 was found in the literature searched (reports/literature/2026-12-21-novelty-review-r023.md).
   

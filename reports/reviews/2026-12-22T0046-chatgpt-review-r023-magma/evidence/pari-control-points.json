@@ -1,0 +1,37 @@
+[
+  {
+    "index": 35,
+    "input": "setrand(1); E=ellinit([0, 1, 0, -744289073040059120, -246934641437666703859895532]); R=ellrank(E,0); print(\"RANK|\",R[1],\"|\",R[2]); print(\"POINTS|\",R[4]); for(i=1,#R[4],print(\"ORDER|\",ellorder(E,R[4][i])));\n",
+    "stdout": "RANK|1|1\nPOINTS|[]\n",
+    "stderr": "",
+    "returncode": 0
+  },
+  {
+    "index": 36,
+    "input": "setrand(1); E=ellinit([1, 1, 1, -33205949534895595190, -73649867338787914935411302545]); R=ellrank(E,0); print(\"RANK|\",R[1],\"|\",R[2]); print(\"POINTS|\",R[4]); for(i=1,#R[4],print(\"ORDER|\",ellorder(E,R[4][i])));\n",
+    "stdout": "RANK|1|3\nPOINTS|[]\n",
+    "stderr": "",
+    "returncode": 0
+  },
+  {
+    "index": 37,
+    "input": "setrand(1); E=ellinit([0, -1, 0, -89953038908555680, 7641114701460153031878400]); R=ellrank(E,0); print(\"RANK|\",R[1],\"|\",R[2]); print(\"POINTS|\",R[4]); for(i=1,#R[4],print(\"ORDER|\",ellorder(E,R[4][i])));\n",
+    "stdout": "RANK|2|2\nPOINTS|[[28502090179171760/115756081, 807401194312067009740800/1245419675479]]\nORDER|0\n",
+    "stderr": "",
+    "returncode": 0
+  },
+  {
+    "index": 38,
+    "input": "setrand(1); E=ellinit([1, 0, 0, -190243949443544045, -7946692963481062942076688]); R=ellrank(E,0); print(\"RANK|\",R[1],\"|\",R[2]); print(\"POINTS|\",R[4]); for(i=1,#R[4],print(\"ORDER|\",ellorder(E,R[4][i])));\n",
+    "stdout": "RANK|1|1\nPOINTS|[]\n",
+    "stderr": "",
+    "returncode": 0
+  },
+  {
+    "index": 39,
+    "input": "setrand(1); E=ellinit([1, 0, 0, -247325669974088685, 45789704660774461570020072]); R=ellrank(E,0); print(\"RANK|\",R[1],\"|\",R[2]); print(\"POINTS|\",R[4]); for(i=1,#R[4],print(\"ORDER|\",ellorder(E,R[4][i])));\n",
+    "stdout": "RANK|1|1\nPOINTS|[]\n",
+    "stderr": "",
+    "returncode": 0
+  }
+]

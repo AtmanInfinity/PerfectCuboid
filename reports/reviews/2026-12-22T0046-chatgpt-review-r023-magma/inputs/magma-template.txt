@@ -1,0 +1,9 @@
+// One curve per calculator run. Replace the list with the row's a_invariants.
+SetColumns(0); SetSeed(1);
+E := EllipticCurve([0, 1, 0, -3247049492080443680, 152017943361512537543677428]);
+print "torsion", #TorsionSubgroup(E);
+print "rankbounds", RankBounds(E);          // full 2-descent bounds; may time out on large curves
+A, f := TwoTorsionSubgroup(E);
+for g in A do if g ne A!0 then
+  P := f(g); print "point", P, "bound", TwoPowerIsogenyDescentRankBound(E, P);
+end if; end for;

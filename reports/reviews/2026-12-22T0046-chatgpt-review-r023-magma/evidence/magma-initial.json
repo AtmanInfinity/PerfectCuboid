@@ -1,0 +1,682 @@
+[
+  {
+    "index": 0,
+    "row": {
+      "m": "245",
+      "n": "208",
+      "curve": "uw",
+      "role": "excluded",
+      "a_invariants": "[0, 1, 0, -3247049492080443680, 152017943361512537543677428]",
+      "torsion": "4",
+      "required_torsion": "4",
+      "stored_rank_lower": "0",
+      "stored_rank_upper": "0",
+      "conductor": "12603332043120"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([0, 1, 0, -3247049492080443680, 152017943361512537543677428]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "\n  - button \"Copy session\":\n    - generic: Copy\n  - button \"Copy input\":\n    - generic: Copy Input\n  - button \"Clear session\":\n    - text: Clear\n  - generic: new session\n  - button \"Copy this run\":\n  - button \"Copy just the input\":\n    - generic: in\n  - button \"Delete\":\n  - generic: torsion 4\n  - generic: rankbounds 0 0\n  - generic: \"point (46848922 : 0 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 6, 4, 4, 2 ]\"\n  - generic: \"point (1778075851 : 0 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 4, 4, 4, 2 ]\"\n  - generic: \"point (-1824924774 : 0 : 1) bound 0 [ 3, 3, 2 ]\"\n  - generic: \"[ 1, 1 ]\"\n  - generic: 7.6s · Magma V2.30-1 | 7.16s | 85.16MB | seed 1781205327\n  - separator \"Resize output\"\n  - button \"Previous command\":\n  - button \"Next command\":\n  - textbox \"Magma code input\" [active]:\n    - generic: \"1\"\n    - text: SetColumns(0); SetSeed(1);\n    - generic: \"2\"\n    - text: E:=EllipticCurve([0, 1, 0, -3247049492080443680, 152017943361512537543677428]);\n    - generic: \"3\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"4\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"5\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"6\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;\n  - "
+  },
+  {
+    "index": 1,
+    "row": {
+      "m": "208",
+      "n": "167",
+      "curve": "uv",
+      "role": "excluded",
+      "a_invariants": "[1, 0, 0, -819214650237871860, -90480140962156809835255728]",
+      "torsion": "4",
+      "required_torsion": "4",
+      "stored_rank_lower": "0",
+      "stored_rank_upper": "0",
+      "conductor": "12256729674022470"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([1, 0, 0, -819214650237871860, -90480140962156809835255728]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "\n  - button \"Copy session\":\n    - generic: Copy\n  - button \"Copy input\":\n    - generic: Copy Input\n  - button \"Clear session\":\n    - text: Clear\n  - generic: new session\n  - button \"Copy this run\":\n  - button \"Copy just the input\":\n    - generic: in\n  - button \"Delete\":\n  - generic: torsion 4\n  - generic: rankbounds 0 0\n  - generic: \"point (955961784 : -477980892 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 8, 6, 6, 2 ]\"\n  - generic: \"point (-3375166273/4 : 3375166273/8 : 1) bound 0 [ 6, 2 ]\"\n  - generic: \"[ 0 ]\"\n  - generic: \"point (-112170216 : 56085108 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 6, 6, 6, 2 ]\"\n  - generic: 8.5s · Magma V2.30-1 | 8.14s | 85.16MB | seed 1781205327\n  - separator \"Resize output\"\n  - button \"Previous command\":\n  - button \"Next command\":\n  - textbox \"Magma code input\" [active]:\n    - generic: \"1\"\n    - text: SetColumns(0); SetSeed(1);\n    - generic: \"2\"\n    - text: E:=EllipticCurve([1, 0, 0, -819214650237871860, -90480140962156809835255728]);\n    - generic: \"3\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"4\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"5\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"6\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;\n  - "
+  },
+  {
+    "index": 2,
+    "row": {
+      "m": "193",
+      "n": "136",
+      "curve": "uw",
+      "role": "excluded",
+      "a_invariants": "[0, 1, 0, -522498099984110080, -109604841684174233680180300]",
+      "torsion": "4",
+      "required_torsion": "4",
+      "stored_rank_lower": "0",
+      "stored_rank_upper": "0",
+      "conductor": "54878582668560"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([0, 1, 0, -522498099984110080, -109604841684174233680180300]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "\n  - button \"Copy session\":\n    - generic: Copy\n  - button \"Copy input\":\n    - generic: Copy Input\n  - button \"Clear session\":\n    - text: Clear\n  - generic: new session\n  - button \"Copy this run\":\n  - button \"Copy just the input\":\n    - generic: in\n  - button \"Delete\":\n  - generic: torsion 4\n  - generic: rankbounds 0 0\n  - generic: \"point (-234427990 : 0 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 8, 4, 4, 2 ]\"\n  - generic: \"point (810957995 : 0 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 6, 4, 4, 2 ]\"\n  - generic: \"point (-576530006 : 0 : 1) bound 0 [ 4, 2 ]\"\n  - generic: \"[ 0 ]\"\n  - generic: 7.1s · Magma V2.30-1 | 6.71s | 85.16MB | seed 2497050544\n  - separator \"Resize output\"\n  - button \"Previous command\":\n  - button \"Next command\":\n  - textbox \"Magma code input\" [active]:\n    - generic: \"1\"\n    - text: SetColumns(0); SetSeed(1);\n    - generic: \"2\"\n    - text: E:=EllipticCurve([0, 1, 0, -522498099984110080, -109604841684174233680180300]);\n    - generic: \"3\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"4\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"5\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"6\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;\n  - "
+  },
+  {
+    "index": 3,
+    "row": {
+      "m": "153",
+      "n": "112",
+      "curve": "uw",
+      "role": "excluded",
+      "a_invariants": "[0, -1, 0, -79605733544079680, -5719903743070047858582528]",
+      "torsion": "4",
+      "required_torsion": "4",
+      "stored_rank_lower": "0",
+      "stored_rank_upper": "0",
+      "conductor": "2231274818640"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([0, -1, 0, -79605733544079680, -5719903743070047858582528]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "\n  - button \"Copy session\":\n    - generic: Copy\n  - button \"Copy input\":\n    - generic: Copy Input\n  - button \"Clear session\":\n    - text: Clear\n  - generic: new session\n  - button \"Copy this run\":\n  - button \"Copy just the input\":\n    - generic: in\n  - button \"Delete\":\n  - generic: torsion 4\n  - generic: rankbounds 0 0\n  - generic: \"point (46848922 : 0 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 6, 4, 4, 2 ]\"\n  - generic: \"point (1778075851 : 0 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 4, 4, 4, 2 ]\"\n  - generic: \"point (-1824924774 : 0 : 1) bound 0 [ 3, 3, 2 ]\"\n  - generic: \"[ 1, 1 ]\"\n  - generic: torsion 4\n  - generic: rankbounds 0 0\n  - generic: \"point (-77759136 : 0 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 6, 4, 4, 2 ]\"\n  - generic: \"point (-235111072 : 0 : 1) bound 0 [ 4, 2 ]\"\n  - generic: \"[ 0 ]\"\n  - generic: \"point (312870209 : 0 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 6, 4, 4, 2 ]\"\n  - generic: 13.2s · Magma V2.30-1 | 12.79s | 117.19MB | seed 1781205339\n  - separator \"Resize output\"\n  - button \"Previous command\":\n  - button \"Next command\":\n  - textbox \"Magma code input\" [active]:\n    - generic: \"1\"\n    - text: SetColumns(0); SetSeed(1);\n    - generic: \"2\"\n    - text: E:=EllipticCurve([0, 1, 0, -3247049492080443680, 152017943361512537543677428]);\n    - generic: \"3\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"4\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"5\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"6\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;SetColumns(0); SetSeed(1);\n    - generic: \"7\"\n    - text: E:=EllipticCurve([0, -1, 0, -79605733544079680, -5719903743070047858582528]);\n    - generic: \"8\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"9\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"10\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"11\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;\n  - "
+  },
+  {
+    "index": 4,
+    "row": {
+      "m": "151",
+      "n": "28",
+      "curve": "uw",
+      "role": "excluded",
+      "a_invariants": "[0, 1, 0, -89987288375053760, -10390054160696557837994700]",
+      "torsion": "4",
+      "required_torsion": "4",
+      "stored_rank_lower": "0",
+      "stored_rank_upper": "0",
+      "conductor": "8781910221840"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([0, 1, 0, -89987288375053760, -10390054160696557837994700]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "Error: Playwright selector deadline exceeded\nlocator.waitFor(hidden) timed out for selector internal:role=button[name=\"Cancel\"i]\nLocator diagnostics: {\"kind\":\"action_failed\",\"action\":\"waitFor\",\"locator\":\"internal:role=button[name=\\\"Cancel\\\"i]\",\"matchCount\":1,\"matches\":[{\"ariaLabel\":null,\"disabled\":false,\"role\":null,\"tag\":\"button\",\"text\":\"Cancel\",\"type\":\"button\",\"visible\":true}],\"visibleCount\":1,\"truncated\":false}"
+  },
+  {
+    "index": 5,
+    "row": {
+      "m": "219",
+      "n": "76",
+      "curve": "vw",
+      "role": "excluded",
+      "a_invariants": "[1, 0, 0, -1132575299821967150, -458894902513751727103603968]",
+      "torsion": "4",
+      "required_torsion": "4",
+      "stored_rank_lower": "0",
+      "stored_rank_upper": "0",
+      "conductor": "18865103061090"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([1, 0, 0, -1132575299821967150, -458894902513751727103603968]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "\n  - button \"Copy session\":\n    - generic: Copy\n  - button \"Copy input\":\n    - generic: Copy Input\n  - button \"Clear session\":\n    - text: Clear\n  - generic: new session\n  - button \"Copy this run\":\n  - button \"Copy just the input\":\n    - generic: in\n  - button \"Delete\":\n  - generic: torsion 4\n  - generic: rankbounds 0 0\n  - generic: \"point (1227378304 : -613689152 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 8, 6, 6, 2 ]\"\n  - generic: \"point (-2663837409/4 : 2663837409/8 : 1) bound 0 [ 6, 2 ]\"\n  - generic: \"[ 0 ]\"\n  - generic: \"point (-561418952 : 280709476 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 8, 6, 6, 2 ]\"\n  - generic: 9.7s · Magma V2.30-1 | 9.28s | 85.16MB | seed 1781205339\n  - separator \"Resize output\"\n  - button \"Previous command\":\n  - button \"Next command\":\n  - textbox \"Magma code input\" [active]:\n    - generic: \"1\"\n    - text: SetColumns(0); SetSeed(1);\n    - generic: \"2\"\n    - text: E:=EllipticCurve([1, 0, 0, -1132575299821967150, -458894902513751727103603968]);\n    - generic: \"3\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"4\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"5\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"6\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;\n  - "
+  },
+  {
+    "index": 6,
+    "row": {
+      "m": "177",
+      "n": "22",
+      "curve": "uv",
+      "role": "excluded",
+      "a_invariants": "[1, 0, 0, -35765672681052545, -1233619052467595814026688]",
+      "torsion": "4",
+      "required_torsion": "4",
+      "stored_rank_lower": "0",
+      "stored_rank_upper": "0",
+      "conductor": "53494848233087415"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([1, 0, 0, -35765672681052545, -1233619052467595814026688]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "Error: Playwright selector deadline exceeded\nlocator.waitFor(hidden) timed out for selector internal:role=button[name=\"Cancel\"i]\nLocator diagnostics: {\"kind\":\"action_failed\",\"action\":\"waitFor\",\"locator\":\"internal:role=button[name=\\\"Cancel\\\"i]\",\"matchCount\":1,\"matches\":[{\"ariaLabel\":null,\"disabled\":false,\"role\":null,\"tag\":\"button\",\"text\":\"Cancel\",\"type\":\"button\",\"visible\":true}],\"visibleCount\":1,\"truncated\":false}"
+  },
+  {
+    "index": 7,
+    "row": {
+      "m": "212",
+      "n": "177",
+      "curve": "uw",
+      "role": "excluded",
+      "a_invariants": "[0, -1, 0, -1020333049115657600, -19362703273361199081934848]",
+      "torsion": "4",
+      "required_torsion": "4",
+      "stored_rank_lower": "0",
+      "stored_rank_upper": "0",
+      "conductor": "155868226111920"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([0, -1, 0, -1020333049115657600, -19362703273361199081934848]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "\n  - button \"Copy session\":\n    - generic: Copy\n  - button \"Copy input\":\n    - generic: Copy Input\n  - button \"Clear session\":\n    - text: Clear\n  - generic: new session\n  - button \"Copy this run\":\n  - button \"Copy just the input\":\n    - generic: in\n  - button \"Delete\":\n  - generic: torsion 4\n  - generic: rankbounds 0 0\n  - generic: \"point (1019473344 : 0 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 8, 6, 6, 2 ]\"\n  - generic: \"point (-1000489792 : 0 : 1) bound 0 [ 5, 3, 2 ]\"\n  - generic: \"[ 1, 1 ]\"\n  - generic: \"point (-18983551 : 0 : 1) bound 0 [ 1, 1, 0, 0 ]\"\n  - generic: \"[ 5, 5, 4, 2 ]\"\n  - generic: 9.8s · Magma V2.30-1 | 9.33s | 96.16MB | seed 2497050514\n  - separator \"Resize output\"\n  - button \"Previous command\":\n  - button \"Next command\":\n  - textbox \"Magma code input\" [active]:\n    - generic: \"1\"\n    - text: SetColumns(0); SetSeed(1);\n    - generic: \"2\"\n    - text: E:=EllipticCurve([0, -1, 0, -1020333049115657600, -19362703273361199081934848]);\n    - generic: \"3\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"4\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"5\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"6\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;\n  - "
+  },
+  {
+    "index": 8,
+    "row": {
+      "m": "153",
+      "n": "56",
+      "curve": "uw",
+      "role": "excluded",
+      "a_invariants": "[0, -1, 0, -98330360640635200, -11854924083348438201525248]",
+      "torsion": "4",
+      "required_torsion": "4",
+      "stored_rank_lower": "0",
+      "stored_rank_upper": "0",
+      "conductor": "3073894435920"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([0, -1, 0, -98330360640635200, -11854924083348438201525248]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "\n  - button \"Copy session\":\n    - generic: Copy\n  - button \"Copy input\":\n    - generic: Copy Input\n  - button \"Clear session\":\n    - text: Clear\n  - generic: new session\n  - button \"Copy this run\":\n  - button \"Copy just the input\":\n    - generic: in\n  - button \"Delete\":\n  - generic: torsion 4\n  - generic: rankbounds 0 0\n  - generic: \"point (362042689 : 0 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 6, 4, 4, 2 ]\"\n  - generic: \"point (-176104096 : 0 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 6, 4, 4, 2 ]\"\n  - generic: \"point (-185938592 : 0 : 1) bound 0 [ 4, 2 ]\"\n  - generic: \"[ 0 ]\"\n  - generic: 7.4s · Magma V2.30-1 | 6.96s | 85.16MB | seed 1781205358\n  - separator \"Resize output\"\n  - button \"Previous command\":\n  - button \"Next command\":\n  - textbox \"Magma code input\" [active]:\n    - generic: \"1\"\n    - text: SetColumns(0); SetSeed(1);\n    - generic: \"2\"\n    - text: E:=EllipticCurve([0, -1, 0, -98330360640635200, -11854924083348438201525248]);\n    - generic: \"3\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"4\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"5\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"6\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;\n  - "
+  },
+  {
+    "index": 9,
+    "row": {
+      "m": "223",
+      "n": "22",
+      "curve": "vw",
+      "role": "excluded",
+      "a_invariants": "[1, 1, 1, -203434560625958575, -5716423037772471139585108]",
+      "torsion": "4",
+      "required_torsion": "4",
+      "stored_rank_lower": "0",
+      "stored_rank_upper": "0",
+      "conductor": "866518460115"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([1, 1, 1, -203434560625958575, -5716423037772471139585108]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "\n  - button \"Copy session\":\n    - generic: Copy\n  - button \"Copy input\":\n    - generic: Copy Input\n  - button \"Clear session\":\n    - text: Clear\n  - generic: new session\n  - button \"Copy this run\":\n  - button \"Copy just the input\":\n    - generic: in\n  - button \"Delete\":\n  - generic: torsion 4\n  - generic: rankbounds 0 0\n  - generic: \"point (464480037 : -232240019 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 6, 4, 4, 2 ]\"\n  - generic: \"point (-28209919 : 14104959 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 4, 4, 4, 2 ]\"\n  - generic: \"point (-1745080477/4 : 1745080473/8 : 1) bound 0 [ 4, 2 ]\"\n  - generic: \"[ 0 ]\"\n  - generic: 6.4s · Magma V2.30-1 | 5.61s | 85.16MB | seed 1781205375\n  - separator \"Resize output\"\n  - button \"Previous command\":\n  - button \"Next command\":\n  - textbox \"Magma code input\" [active]:\n    - generic: \"1\"\n    - text: SetColumns(0); SetSeed(1);\n    - generic: \"2\"\n    - text: E:=EllipticCurve([1, 1, 1, -203434560625958575, -5716423037772471139585108]);\n    - generic: \"3\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"4\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"5\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"6\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;\n  - "
+  },
+  {
+    "index": 10,
+    "row": {
+      "m": "172",
+      "n": "37",
+      "curve": "uv",
+      "role": "excluded",
+      "a_invariants": "[1, 0, 0, -51365491475951510, -4130534184265440321229728]",
+      "torsion": "4",
+      "required_torsion": "4",
+      "stored_rank_lower": "0",
+      "stored_rank_upper": "0",
+      "conductor": "6325351731992370"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([1, 0, 0, -51365491475951510, -4130534184265440321229728]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "Error: Playwright selector deadline exceeded\nlocator.waitFor(hidden) timed out for selector internal:role=button[name=\"Cancel\"i]\nLocator diagnostics: {\"kind\":\"action_failed\",\"action\":\"waitFor\",\"locator\":\"internal:role=button[name=\\\"Cancel\\\"i]\",\"matchCount\":1,\"matches\":[{\"ariaLabel\":null,\"disabled\":false,\"role\":null,\"tag\":\"button\",\"text\":\"Cancel\",\"type\":\"button\",\"visible\":true}],\"visibleCount\":1,\"truncated\":false}"
+  },
+  {
+    "index": 11,
+    "row": {
+      "m": "172",
+      "n": "101",
+      "curve": "vw",
+      "role": "excluded",
+      "a_invariants": "[1, 1, 1, -639849230888464590, -196985279746361441370396345]",
+      "torsion": "4",
+      "required_torsion": "4",
+      "stored_rank_lower": "0",
+      "stored_rank_upper": "0",
+      "conductor": "6698231961330"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([1, 1, 1, -639849230888464590, -196985279746361441370396345]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "\n  - button \"Copy session\":\n    - generic: Copy\n  - button \"Copy input\":\n    - generic: Copy Input\n  - button \"Clear session\":\n    - text: Clear\n  - generic: new session\n  - button \"Copy this run\":\n  - button \"Copy just the input\":\n    - generic: in\n  - button \"Delete\":\n  - generic: torsion 4\n  - generic: rankbounds 0 0\n  - generic: \"point (-458645707 : 229322853 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 6, 6, 6, 2 ]\"\n  - generic: \"point (-1859994509/4 : 1859994505/8 : 1) bound 0 [ 6, 2 ]\"\n  - generic: \"[ 0 ]\"\n  - generic: \"point (923644333 : -461822167 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 8, 6, 6, 2 ]\"\n  - generic: 10.2s · Magma V2.30-1 | 9.5s | 85.16MB | seed 1781205375\n  - separator \"Resize output\"\n  - button \"Previous command\":\n  - button \"Next command\":\n  - textbox \"Magma code input\" [active]:\n    - generic: \"1\"\n    - text: SetColumns(0); SetSeed(1);\n    - generic: \"2\"\n    - text: E:=EllipticCurve([1, 1, 1, -639849230888464590, -196985279746361441370396345]);\n    - generic: \"3\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"4\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"5\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"6\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;\n  - "
+  },
+  {
+    "index": 12,
+    "row": {
+      "m": "188",
+      "n": "123",
+      "curve": "uv",
+      "role": "excluded",
+      "a_invariants": "[1, 0, 0, -353716828391298630, -73641465097939087143234048]",
+      "torsion": "4",
+      "required_torsion": "4",
+      "stored_rank_lower": "0",
+      "stored_rank_upper": "0",
+      "conductor": "404399741776236570"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([1, 0, 0, -353716828391298630, -73641465097939087143234048]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "Error: Playwright selector deadline exceeded\nlocator.waitFor(hidden) timed out for selector internal:role=button[name=\"Cancel\"i]\nLocator diagnostics: {\"kind\":\"action_failed\",\"action\":\"waitFor\",\"locator\":\"internal:role=button[name=\\\"Cancel\\\"i]\",\"matchCount\":1,\"matches\":[{\"ariaLabel\":null,\"disabled\":false,\"role\":null,\"tag\":\"button\",\"text\":\"Cancel\",\"type\":\"button\",\"visible\":true}],\"visibleCount\":1,\"truncated\":false}"
+  },
+  {
+    "index": 13,
+    "row": {
+      "m": "225",
+      "n": "22",
+      "curve": "uv",
+      "role": "excluded",
+      "a_invariants": "[1, 0, 0, -203752691451141545, -6190196107503255904827600]",
+      "torsion": "4",
+      "required_torsion": "4",
+      "stored_rank_lower": "0",
+      "stored_rank_upper": "0",
+      "conductor": "19989117314631465"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([1, 0, 0, -203752691451141545, -6190196107503255904827600]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "\n  - button \"Copy session\":\n    - generic: Copy\n  - button \"Copy input\":\n    - generic: Copy Input\n  - button \"Clear session\":\n    - text: Clear\n  - generic: new session\n  - button \"Copy this run\":\n  - button \"Copy just the input\":\n    - generic: in\n  - button \"Delete\":\n  - generic: torsion 4\n  - generic: rankbounds 0 0\n  - generic: \"point (-30520460 : 15260230 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 8, 6, 6, 2 ]\"\n  - generic: \"point (465875440 : -232937720 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 8, 6, 6, 2 ]\"\n  - generic: \"point (-1741419921/4 : 1741419921/8 : 1) bound 0 [ 6, 2 ]\"\n  - generic: \"[ 0 ]\"\n  - generic: 8.6s · Magma V2.30-1 | 8.21s | 85.16MB | seed 1781205393\n  - separator \"Resize output\"\n  - button \"Previous command\":\n  - button \"Next command\":\n  - textbox \"Magma code input\" [active]:\n    - generic: \"1\"\n    - text: SetColumns(0); SetSeed(1);\n    - generic: \"2\"\n    - text: E:=EllipticCurve([1, 0, 0, -203752691451141545, -6190196107503255904827600]);\n    - generic: \"3\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"4\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"5\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"6\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;\n  - "
+  },
+  {
+    "index": 14,
+    "row": {
+      "m": "198",
+      "n": "59",
+      "curve": "uw",
+      "role": "excluded",
+      "a_invariants": "[0, -1, 0, -781249808789250800, -265730353886806004469762048]",
+      "torsion": "4",
+      "required_torsion": "4",
+      "stored_rank_lower": "0",
+      "stored_rank_upper": "0",
+      "conductor": "47501699015760"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([0, -1, 0, -781249808789250800, -265730353886806004469762048]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "\n  - button \"Copy session\":\n    - generic: Copy\n  - button \"Copy input\":\n    - generic: Copy Input\n  - button \"Clear session\":\n    - text: Clear\n  - generic: new session\n  - button \"Copy this run\":\n  - button \"Copy just the input\":\n    - generic: in\n  - button \"Delete\":\n  - generic: torsion 4\n  - generic: rankbounds 0 0\n  - generic: \"point (1020596624 : 0 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 6, 4, 4, 2 ]\"\n  - generic: \"point (-504239631 : 0 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 4, 4, 4, 2 ]\"\n  - generic: \"point (-516356992 : 0 : 1) bound 0 [ 4, 2 ]\"\n  - generic: \"[ 0 ]\"\n  - generic: 6.2s · Magma V2.30-1 | 5.81s | 85.16MB | seed 1781205394\n  - separator \"Resize output\"\n  - button \"Previous command\":\n  - button \"Next command\":\n  - textbox \"Magma code input\" [active]:\n    - generic: \"1\"\n    - text: SetColumns(0); SetSeed(1);\n    - generic: \"2\"\n    - text: E:=EllipticCurve([0, -1, 0, -781249808789250800, -265730353886806004469762048]);\n    - generic: \"3\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"4\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"5\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"6\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;\n  - "
+  },
+  {
+    "index": 15,
+    "row": {
+      "m": "236",
+      "n": "57",
+      "curve": "uw",
+      "role": "excluded",
+      "a_invariants": "[0, -1, 0, -3196681934678850880, -2199784929218345636591510528]",
+      "torsion": "4",
+      "required_torsion": "4",
+      "stored_rank_lower": "0",
+      "stored_rank_upper": "0",
+      "conductor": "166346808634320"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([0, -1, 0, -3196681934678850880, -2199784929218345636591510528]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "Error: Playwright selector deadline exceeded\nlocator.waitFor(hidden) timed out for selector internal:role=button[name=\"Cancel\"i]\nLocator diagnostics: {\"kind\":\"action_failed\",\"action\":\"waitFor\",\"locator\":\"internal:role=button[name=\\\"Cancel\\\"i]\",\"matchCount\":1,\"matches\":[{\"ariaLabel\":null,\"disabled\":false,\"role\":null,\"tag\":\"button\",\"text\":\"Cancel\",\"type\":\"button\",\"visible\":true}],\"visibleCount\":1,\"truncated\":false}"
+  },
+  {
+    "index": 16,
+    "row": {
+      "m": "216",
+      "n": "107",
+      "curve": "vw",
+      "role": "excluded",
+      "a_invariants": "[1, 0, 0, -2436597920846149650, -1463100449947473575439621900]",
+      "torsion": "4",
+      "required_torsion": "4",
+      "stored_rank_lower": "0",
+      "stored_rank_upper": "0",
+      "conductor": "1313341155870"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([1, 0, 0, -2436597920846149650, -1463100449947473575439621900]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "\n  - button \"Copy session\":\n    - generic: Copy\n  - button \"Copy input\":\n    - generic: Copy Input\n  - button \"Clear session\":\n    - text: Clear\n  - generic: new session\n  - button \"Copy this run\":\n  - button \"Copy just the input\":\n    - generic: in\n  - button \"Delete\":\n  - generic: torsion 4\n  - generic: rankbounds 0 0\n  - generic: \"point (1802326860 : -901163430 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 6, 4, 4, 2 ]\"\n  - generic: \"point (-3675232801/4 : 3675232801/8 : 1) bound 0 [ 4, 2 ]\"\n  - generic: \"[ 0 ]\"\n  - generic: \"point (-883518660 : 441759330 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 6, 4, 4, 2 ]\"\n  - generic: 5.0s · Magma V2.30-1 | 4.66s | 85.16MB | seed 2497050460\n  - separator \"Resize output\"\n  - button \"Previous command\":\n  - button \"Next command\":\n  - textbox \"Magma code input\" [active]:\n    - generic: \"1\"\n    - text: SetColumns(0); SetSeed(1);\n    - generic: \"2\"\n    - text: E:=EllipticCurve([1, 0, 0, -2436597920846149650, -1463100449947473575439621900]);\n    - generic: \"3\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"4\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"5\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"6\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;\n  - "
+  },
+  {
+    "index": 17,
+    "row": {
+      "m": "182",
+      "n": "93",
+      "curve": "uw",
+      "role": "excluded",
+      "a_invariants": "[0, -1, 0, -375788689644228400, -87184269114561294235970048]",
+      "torsion": "4",
+      "required_torsion": "4",
+      "stored_rank_lower": "0",
+      "stored_rank_upper": "0",
+      "conductor": "27688070089680"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([0, -1, 0, -375788689644228400, -87184269114561294235970048]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "\n  - button \"Copy session\":\n    - generic: Copy\n  - button \"Copy input\":\n    - generic: Copy Input\n  - button \"Clear session\":\n    - text: Clear\n  - generic: new session\n  - button \"Copy this run\":\n  - button \"Copy just the input\":\n    - generic: in\n  - button \"Delete\":\n  - generic: torsion 4\n  - generic: rankbounds 0 0\n  - generic: \"point (706531184 : 0 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 8, 4, 4, 2 ]\"\n  - generic: \"point (-315862991 : 0 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 4, 4, 4, 2 ]\"\n  - generic: \"point (-390668192 : 0 : 1) bound 0 [ 4, 2 ]\"\n  - generic: \"[ 0 ]\"\n  - generic: 6.7s · Magma V2.30-1 | 6.4s | 85.16MB | seed 1781205411\n  - separator \"Resize output\"\n  - button \"Previous command\":\n  - button \"Next command\":\n  - textbox \"Magma code input\" [active]:\n    - generic: \"1\"\n    - text: SetColumns(0); SetSeed(1);\n    - generic: \"2\"\n    - text: E:=EllipticCurve([0, -1, 0, -375788689644228400, -87184269114561294235970048]);\n    - generic: \"3\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"4\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"5\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"6\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;\n  - "
+  },
+  {
+    "index": 18,
+    "row": {
+      "m": "217",
+      "n": "6",
+      "curve": "uv",
+      "role": "excluded",
+      "a_invariants": "[1, 0, 0, -106498988428773549, 11287209665071249910628264]",
+      "torsion": "4",
+      "required_torsion": "4",
+      "stored_rank_lower": "0",
+      "stored_rank_upper": "0",
+      "conductor": "67609975733191479"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([1, 0, 0, -106498988428773549, 11287209665071249910628264]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "\n  - button \"Copy session\":\n    - generic: Copy\n  - button \"Copy input\":\n    - generic: Copy Input\n  - button \"Clear session\":\n    - text: Clear\n  - generic: new session\n  - button \"Copy this run\":\n  - button \"Copy just the input\":\n    - generic: in\n  - button \"Delete\":\n  - generic: torsion 4\n  - generic: rankbounds 0 0\n  - generic: \"point (123800796 : -61900398 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 6, 4, 4, 2 ]\"\n  - generic: \"point (246326808 : -123163404 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 6, 4, 4, 2 ]\"\n  - generic: \"point (-1480510417/4 : 1480510417/8 : 1) bound 0 [ 4, 2 ]\"\n  - generic: \"[ 0 ]\"\n  - generic: 6.7s · Magma V2.30-1 | 6.209s | 85.16MB | seed 1781205429\n  - separator \"Resize output\"\n  - button \"Previous command\":\n  - button \"Next command\":\n  - textbox \"Magma code input\" [active]:\n    - generic: \"1\"\n    - text: SetColumns(0); SetSeed(1);\n    - generic: \"2\"\n    - text: E:=EllipticCurve([1, 0, 0, -106498988428773549, 11287209665071249910628264]);\n    - generic: \"3\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"4\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"5\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"6\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;\n  - "
+  },
+  {
+    "index": 19,
+    "row": {
+      "m": "226",
+      "n": "189",
+      "curve": "uv",
+      "role": "excluded",
+      "a_invariants": "[1, 0, 0, -1612605948650998935, -45233323317956710092605328]",
+      "torsion": "4",
+      "required_torsion": "4",
+      "stored_rank_lower": "0",
+      "stored_rank_upper": "0",
+      "conductor": "257327115571853985"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([1, 0, 0, -1612605948650998935, -45233323317956710092605328]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "\n  - button \"Copy session\":\n    - generic: Copy\n  - button \"Copy input\":\n    - generic: Copy Input\n  - button \"Clear session\":\n    - text: Clear\n  - generic: new session\n  - button \"Copy this run\":\n  - button \"Copy just the input\":\n    - generic: in\n  - button \"Delete\":\n  - generic: torsion 4\n  - generic: rankbounds 0 0\n  - generic: \"point (1802326860 : -901163430 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 6, 4, 4, 2 ]\"\n  - generic: \"point (-3675232801/4 : 3675232801/8 : 1) bound 0 [ 4, 2 ]\"\n  - generic: \"[ 0 ]\"\n  - generic: \"point (-883518660 : 441759330 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 6, 4, 4, 2 ]\"\n  - generic: torsion 4\n  - generic: rankbounds 0 0\n  - generic: \"point (-28063536 : 14031768 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 6, 6, 6, 2 ]\"\n  - generic: \"point (-5022479473/4 : 5022479473/8 : 1) bound 0 [ 6, 2 ]\"\n  - generic: \"[ 0 ]\"\n  - generic: \"point (1283683404 : -641841702 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 8, 6, 6, 2 ]\"\n  - generic: 11.5s · Magma V2.30-1 | 11.04s | 96.16MB | seed 1781205429\n  - separator \"Resize output\"\n  - button \"Previous command\":\n  - button \"Next command\":\n  - textbox \"Magma code input\" [active]:\n    - generic: \"1\"\n    - text: SetColumns(0); SetSeed(1);\n    - generic: \"2\"\n    - text: E:=EllipticCurve([1, 0, 0, -2436597920846149650, -1463100449947473575439621900]);\n    - generic: \"3\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"4\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"5\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"6\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;SetColumns(0); SetSeed(1);\n    - generic: \"7\"\n    - text: E:=EllipticCurve([1, 0, 0, -1612605948650998935, -45233323317956710092605328]);\n    - generic: \"8\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"9\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"10\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"11\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;\n  - "
+  },
+  {
+    "index": 20,
+    "row": {
+      "m": "217",
+      "n": "74",
+      "curve": "e2b",
+      "role": "excluded",
+      "a_invariants": "[0, 9420686984547300289, 0, 27272039802159606831918475353799380000, 24355024891958876420762578344879502523961885144704160000]",
+      "torsion": "16",
+      "required_torsion": "16",
+      "stored_rank_lower": "0",
+      "stored_rank_upper": "0",
+      "conductor": "24594722697813799661130"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([0, 9420686984547300289, 0, 27272039802159606831918475353799380000, 24355024891958876420762578344879502523961885144704160000]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "\n  - button \"Copy session\":\n    - generic: Copy\n  - button \"Copy input\":\n    - generic: Copy Input\n  - button \"Clear session\":\n    - text: Clear\n  - generic: new session\n  - button \"Copy this run\":\n  - button \"Copy just the input\":\n    - generic: in\n  - button \"Delete\":\n  - generic: torsion 16\n  - generic: rankbounds 0 0\n  - generic: \"point (-1786080180920699664 : 0 : 1) bound 0 [ 0, 0 ]\"\n  - generic: \"[ 4, 2 ]\"\n  - generic: \"point (-4784663397066149025 : 0 : 1) bound 0 [ 0, 0 ]\"\n  - generic: \"[ 4, 2 ]\"\n  - generic: \"point (-2849943406560451600 : 0 : 1) bound 0 [ 0, 0 ]\"\n  - generic: \"[ 6, 2 ]\"\n  - generic: 965ms · Magma V2.30-1 | 0.57s | 32.09MB | seed 1781205430\n  - separator \"Resize output\"\n  - button \"Previous command\":\n  - button \"Next command\":\n  - textbox \"Magma code input\" [active]:\n    - generic: \"1\"\n    - text: SetColumns(0); SetSeed(1);\n    - generic: \"2\"\n    - text: E:=EllipticCurve([0, 9420686984547300289, 0, 27272039802159606831918475353799380000, 24355024891958876420762578344879502523961885144704160000]);\n    - generic: \"3\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"4\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"5\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"6\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;\n  - "
+  },
+  {
+    "index": 21,
+    "row": {
+      "m": "171",
+      "n": "68",
+      "curve": "e2b",
+      "role": "excluded",
+      "a_invariants": "[0, 1642986094410824929, 0, 862133665607392194821546629552080000, 141281369948431311408639482473241516711514302876160000]",
+      "torsion": "16",
+      "required_torsion": "16",
+      "stored_rank_lower": "0",
+      "stored_rank_upper": "0",
+      "conductor": "15038021702282306910"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([0, 1642986094410824929, 0, 862133665607392194821546629552080000, 141281369948431311408639482473241516711514302876160000]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "\n  - button \"Copy session\":\n    - generic: Copy\n  - button \"Copy input\":\n    - generic: Copy Input\n  - button \"Clear session\":\n    - text: Clear\n  - generic: new session\n  - button \"Copy this run\":\n  - button \"Copy just the input\":\n    - generic: in\n  - button \"Delete\":\n  - generic: torsion 16\n  - generic: rankbounds 0 0\n  - generic: \"point (-327748180089674304 : 0 : 1) bound 0 [ 1, 1, 0 ]\"\n  - generic: \"[ 3, 3 ]\"\n  - generic: \"point (-620257747152513600 : 0 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 8, 4, 4, 2 ]\"\n  - generic: \"point (-694980167168637025 : 0 : 1) bound 0 [ 1, 1, 0 ]\"\n  - generic: \"[ 3, 3 ]\"\n  - generic: 4.6s · Magma V2.30-1 | 4.17s | 85.16MB | seed 1781205444\n  - separator \"Resize output\"\n  - button \"Previous command\":\n  - button \"Next command\":\n  - textbox \"Magma code input\" [active]:\n    - generic: \"1\"\n    - text: SetColumns(0); SetSeed(1);\n    - generic: \"2\"\n    - text: E:=EllipticCurve([0, 1642986094410824929, 0, 862133665607392194821546629552080000, 141281369948431311408639482473241516711514302876160000]);\n    - generic: \"3\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"4\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"5\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"6\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;\n  - "
+  },
+  {
+    "index": 22,
+    "row": {
+      "m": "169",
+      "n": "108",
+      "curve": "e2b",
+      "role": "excluded",
+      "a_invariants": "[0, 2998540042485106369, 0, 1992114636902565603252071674050000000, 378952215484416630149149834960553065125173121600000000]",
+      "torsion": "16",
+      "required_torsion": "16",
+      "stored_rank_lower": "0",
+      "stored_rank_upper": "0",
+      "conductor": "11101733399729353290"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([0, 2998540042485106369, 0, 1992114636902565603252071674050000000, 378952215484416630149149834960553065125173121600000000]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "\n  - button \"Copy session\":\n    - generic: Copy\n  - button \"Copy input\":\n    - generic: Copy Input\n  - button \"Clear session\":\n    - text: Clear\n  - generic: new session\n  - button \"Copy this run\":\n  - button \"Copy just the input\":\n    - generic: in\n  - button \"Delete\":\n  - generic: torsion 4\n  - generic: rankbounds 0 0\n  - generic: \"point (1802326860 : -901163430 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 6, 4, 4, 2 ]\"\n  - generic: \"point (-3675232801/4 : 3675232801/8 : 1) bound 0 [ 4, 2 ]\"\n  - generic: \"[ 0 ]\"\n  - generic: \"point (-883518660 : 441759330 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 6, 4, 4, 2 ]\"\n  - generic: torsion 4\n  - generic: rankbounds 0 0\n  - generic: \"point (-28063536 : 14031768 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 6, 6, 6, 2 ]\"\n  - generic: \"point (-5022479473/4 : 5022479473/8 : 1) bound 0 [ 6, 2 ]\"\n  - generic: \"[ 0 ]\"\n  - generic: \"point (1283683404 : -641841702 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 8, 6, 6, 2 ]\"\n  - generic: torsion 16\n  - generic: rankbounds 0 0\n  - generic: \"point (-380452217422215744 : 0 : 1) bound 0 [ 1, 1, 0 ]\"\n  - generic: \"[ 3, 3 ]\"\n  - generic: \"point (-2156120441827560000 : 0 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 6, 4, 4, 2 ]\"\n  - generic: \"point (-461967383235330625 : 0 : 1) bound 0 [ 1, 1, 0 ]\"\n  - generic: \"[ 5, 3 ]\"\n  - generic: 12.1s · Magma V2.30-1 | 11.669s | 96.16MB | seed 1781205443\n  - separator \"Resize output\"\n  - button \"Previous command\":\n  - button \"Next command\":\n  - textbox \"Magma code input\" [active]:\n    - generic: \"1\"\n    - text: SetColumns(0); SetSeed(1);\n    - generic: \"2\"\n    - text: E:=EllipticCurve([1, 0, 0, -2436597920846149650, -1463100449947473575439621900]);\n    - generic: \"3\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"4\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"5\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"6\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;SetColumns(0); SetSeed(1);\n    - generic: \"7\"\n    - text: E:=EllipticCurve([1, 0, 0, -1612605948650998935, -45233323317956710092605328]);\n    - generic: \"8\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"9\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"10\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"11\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;SetColumns(0); SetSeed(1);\n    - generic: \"12\"\n    - text: E:=EllipticCurve([0, 2998540042485106369, 0, 1992114636902565603252071674050000000, 378952215484416630149149834960553065125173121600000000]);\n    - generic: \"13\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"14\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"15\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"16\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;\n  - "
+  },
+  {
+    "index": 23,
+    "row": {
+      "m": "225",
+      "n": "94",
+      "curve": "e2b",
+      "role": "excluded",
+      "a_invariants": "[0, 15625215601225981441, 0, 78120231748396102608968474008099380000, 122050122455560678989002665432042313744769408272100000000]",
+      "torsion": "16",
+      "required_torsion": "16",
+      "stored_rank_lower": "0",
+      "stored_rank_upper": "0",
+      "conductor": "150547444573450619310"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([0, 15625215601225981441, 0, 78120231748396102608968474008099380000, 122050122455560678989002665432042313744769408272100000000]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "\n  - button \"Copy session\":\n    - generic: Copy\n  - button \"Copy input\":\n    - generic: Copy Input\n  - button \"Clear session\":\n    - text: Clear\n  - generic: new session\n  - button \"Copy this run\":\n  - button \"Copy just the input\":\n    - generic: in\n  - button \"Delete\":\n  - generic: torsion 16\n  - generic: rankbounds 0 0\n  - generic: \"point (-3124673845020090000 : 0 : 1) bound 0 [ 0, 0 ]\"\n  - generic: \"[ 4, 2 ]\"\n  - generic: \"point (-6326232549120090000 : 0 : 1) bound 0 [ 0, 0 ]\"\n  - generic: \"[ 6, 2 ]\"\n  - generic: \"point (-6174309207085801441 : 0 : 1) bound 0 [ 0, 0 ]\"\n  - generic: \"[ 4, 2 ]\"\n  - generic: 894ms · Magma V2.30-1 | 0.53s | 32.09MB | seed 1781205443\n  - separator \"Resize output\"\n  - button \"Previous command\":\n  - button \"Next command\":\n  - textbox \"Magma code input\" [active]:\n    - generic: \"1\"\n    - text: SetColumns(0); SetSeed(1);\n    - generic: \"2\"\n    - text: E:=EllipticCurve([0, 15625215601225981441, 0, 78120231748396102608968474008099380000, 122050122455560678989002665432042313744769408272100000000]);\n    - generic: \"3\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"4\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"5\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"6\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;\n  - "
+  },
+  {
+    "index": 24,
+    "row": {
+      "m": "247",
+      "n": "212",
+      "curve": "e2b",
+      "role": "excluded",
+      "a_invariants": "[0, 128854589773724230081, 0, 713460784857092567345689295164813468800, 1009780991391436311231043456680861309373337843578882560000]",
+      "torsion": "16",
+      "required_torsion": "16",
+      "stored_rank_lower": "0",
+      "stored_rank_upper": "0",
+      "conductor": "53032058670369932552490"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([0, 128854589773724230081, 0, 713460784857092567345689295164813468800, 1009780991391436311231043456680861309373337843578882560000]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "\n  - button \"Copy session\":\n    - generic: Copy\n  - button \"Copy input\":\n    - generic: Copy Input\n  - button \"Clear session\":\n    - text: Clear\n  - generic: new session\n  - button \"Copy this run\":\n  - button \"Copy just the input\":\n    - generic: in\n  - button \"Delete\":\n  - generic: torsion 16\n  - generic: rankbounds 0 0\n  - generic: \"point (-327748180089674304 : 0 : 1) bound 0 [ 1, 1, 0 ]\"\n  - generic: \"[ 3, 3 ]\"\n  - generic: \"point (-620257747152513600 : 0 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 8, 4, 4, 2 ]\"\n  - generic: \"point (-694980167168637025 : 0 : 1) bound 0 [ 1, 1, 0 ]\"\n  - generic: \"[ 3, 3 ]\"\n  - generic: torsion 16\n  - generic: rankbounds 0 0\n  - generic: \"point (-2830655903796302400 : 0 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 8, 4, 4, 2 ]\"\n  - generic: \"point (-2897263370990153025 : 0 : 1) bound 0 [ 1, 1, 0 ]\"\n  - generic: \"[ 5, 3 ]\"\n  - generic: \"point (-123126670498937774656 : 0 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 4, 4, 4, 2 ]\"\n  - generic: 8.7s · Magma V2.30-1 | 8.31s | 85.16MB | seed 1781205458\n  - separator \"Resize output\"\n  - button \"Previous command\":\n  - button \"Next command\":\n  - textbox \"Magma code input\" [active]:\n    - generic: \"1\"\n    - text: SetColumns(0); SetSeed(1);\n    - generic: \"2\"\n    - text: E:=EllipticCurve([0, 1642986094410824929, 0, 862133665607392194821546629552080000, 141281369948431311408639482473241516711514302876160000]);\n    - generic: \"3\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"4\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"5\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"6\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;SetColumns(0); SetSeed(1);\n    - generic: \"7\"\n    - text: E:=EllipticCurve([0, 128854589773724230081, 0, 713460784857092567345689295164813468800, 1009780991391436311231043456680861309373337843578882560000]);\n    - generic: \"8\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"9\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"10\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"11\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;\n  - "
+  },
+  {
+    "index": 25,
+    "row": {
+      "m": "237",
+      "n": "16",
+      "curve": "e2b",
+      "role": "excluded",
+      "a_invariants": "[0, 10316272544894323489, 0, 3645343894331207588422980448800000000, 327740979829047926342461144161691814355894681600000000]",
+      "torsion": "16",
+      "required_torsion": "16",
+      "stored_rank_lower": "0",
+      "stored_rank_upper": "0",
+      "conductor": "917811966860683104210"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([0, 10316272544894323489, 0, 3645343894331207588422980448800000000, 327740979829047926342461144161691814355894681600000000]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "\n  - button \"Copy session\":\n    - generic: Copy\n  - button \"Copy input\":\n    - generic: Copy Input\n  - button \"Clear session\":\n    - text: Clear\n  - generic: new session\n  - button \"Copy this run\":\n  - button \"Copy just the input\":\n    - generic: in\n  - button \"Delete\":\n  - generic: torsion 16\n  - generic: rankbounds 0 0\n  - generic: \"point (-179813476768932864 : 0 : 1) bound 0 [ 0, 0 ]\"\n  - generic: \"[ 4, 2 ]\"\n  - generic: \"point (-9953337379625550625 : 0 : 1) bound 0 [ 0, 0 ]\"\n  - generic: \"[ 8, 2 ]\"\n  - generic: \"point (-183121688499840000 : 0 : 1) bound 0 [ 0, 0 ]\"\n  - generic: \"[ 8, 2 ]\"\n  - generic: 1.0s · Magma V2.30-1 | 0.62s | 32.09MB | seed 2497050412\n  - separator \"Resize output\"\n  - button \"Previous command\":\n  - button \"Next command\":\n  - textbox \"Magma code input\" [active]:\n    - generic: \"1\"\n    - text: SetColumns(0); SetSeed(1);\n    - generic: \"2\"\n    - text: E:=EllipticCurve([0, 10316272544894323489, 0, 3645343894331207588422980448800000000, 327740979829047926342461144161691814355894681600000000]);\n    - generic: \"3\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"4\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"5\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"6\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;\n  - "
+  },
+  {
+    "index": 26,
+    "row": {
+      "m": "155",
+      "n": "74",
+      "curve": "e2b",
+      "role": "excluded",
+      "a_invariants": "[0, 938499972479301601, 0, 274286716484715378403449478644967200, 24831480251239384297126264963208036954853134988960000]",
+      "torsion": "16",
+      "required_torsion": "16",
+      "stored_rank_lower": "0",
+      "stored_rank_upper": "0",
+      "conductor": "42349988515452763110"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([0, 938499972479301601, 0, 274286716484715378403449478644967200, 24831480251239384297126264963208036954853134988960000]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "\n  - button \"Copy session\":\n    - generic: Copy\n  - button \"Copy input\":\n    - generic: Copy Input\n  - button \"Clear session\":\n    - text: Clear\n  - generic: new session\n  - button \"Copy this run\":\n  - button \"Copy just the input\":\n    - generic: in\n  - button \"Delete\":\n  - generic: torsion 16\n  - generic: rankbounds 0 0\n  - generic: \"point (-181062215257683600 : 0 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 6, 4, 4, 2 ]\"\n  - generic: \"point (-457994541798643600 : 0 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 6, 4, 4, 2 ]\"\n  - generic: \"point (-299443215422974401 : 0 : 1) bound 0 [ 1, 1, 0 ]\"\n  - generic: \"[ 3, 3 ]\"\n  - generic: 6.5s · Magma V2.30-1 | 6.14s | 85.16MB | seed 1781205459\n  - separator \"Resize output\"\n  - button \"Previous command\":\n  - button \"Next command\":\n  - textbox \"Magma code input\" [active]:\n    - generic: \"1\"\n    - text: SetColumns(0); SetSeed(1);\n    - generic: \"2\"\n    - text: E:=EllipticCurve([0, 938499972479301601, 0, 274286716484715378403449478644967200, 24831480251239384297126264963208036954853134988960000]);\n    - generic: \"3\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"4\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"5\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"6\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;\n  - "
+  },
+  {
+    "index": 27,
+    "row": {
+      "m": "152",
+      "n": "79",
+      "curve": "e2b",
+      "role": "excluded",
+      "a_invariants": "[0, 905553462508399489, 0, 243241392446233365825780000079680000, 19947042594045335508372942457150525407028202741760000]",
+      "torsion": "16",
+      "required_torsion": "16",
+      "stored_rank_lower": "0",
+      "stored_rank_upper": "0",
+      "conductor": "434378308860425896890"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([0, 905553462508399489, 0, 243241392446233365825780000079680000, 19947042594045335508372942457150525407028202741760000]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "Error: Playwright selector deadline exceeded\nlocator.waitFor(hidden) timed out for selector internal:role=button[name=\"Cancel\"i]\nLocator diagnostics: {\"kind\":\"action_failed\",\"action\":\"waitFor\",\"locator\":\"internal:role=button[name=\\\"Cancel\\\"i]\",\"matchCount\":1,\"matches\":[{\"ariaLabel\":null,\"disabled\":false,\"role\":null,\"tag\":\"button\",\"text\":\"Cancel\",\"type\":\"button\",\"visible\":true}],\"visibleCount\":1,\"truncated\":false}"
+  },
+  {
+    "index": 28,
+    "row": {
+      "m": "237",
+      "n": "88",
+      "curve": "e2b",
+      "role": "excluded",
+      "a_invariants": "[0, 20766186288517481761, 0, 136159546187633929305299039456205120000, 277766192688563325158802637865680338765860605977600000000]",
+      "torsion": "16",
+      "required_torsion": "16",
+      "stored_rank_lower": "0",
+      "stored_rank_upper": "0",
+      "conductor": "278985455045040353610"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([0, 20766186288517481761, 0, 136159546187633929305299039456205120000, 277766192688563325158802637865680338765860605977600000000]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "\n  - button \"Copy session\":\n    - generic: Copy\n  - button \"Copy input\":\n    - generic: Copy Input\n  - button \"Clear session\":\n    - text: Clear\n  - generic: new session\n  - button \"Copy this run\":\n  - button \"Copy just the input\":\n    - generic: in\n  - button \"Delete\":\n  - generic: torsion 16\n  - generic: rankbounds 0 0\n  - generic: \"point (-4080010553292960000 : 0 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 6, 4, 4, 2 ]\"\n  - generic: \"point (-9578944684918350625 : 0 : 1) bound 0 [ 1, 1, 0 ]\"\n  - generic: \"[ 3, 3 ]\"\n  - generic: \"point (-7107231050306171136 : 0 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 6, 4, 4, 2 ]\"\n  - generic: 7.4s · Magma V2.30-1 | 7.06s | 85.16MB | seed 1781205469\n  - separator \"Resize output\"\n  - button \"Previous command\":\n  - button \"Next command\":\n  - textbox \"Magma code input\" [active]:\n    - generic: \"1\"\n    - text: SetColumns(0); SetSeed(1);\n    - generic: \"2\"\n    - text: E:=EllipticCurve([0, 20766186288517481761, 0, 136159546187633929305299039456205120000, 277766192688563325158802637865680338765860605977600000000]);\n    - generic: \"3\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"4\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"5\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"6\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;\n  - "
+  },
+  {
+    "index": 29,
+    "row": {
+      "m": "203",
+      "n": "26",
+      "curve": "e2b",
+      "role": "excluded",
+      "a_invariants": "[0, 3260824849818757729, 0, 1126886912994514687763802587294580000, 103149374824513846524633532938302674866047766848160000]",
+      "torsion": "16",
+      "required_torsion": "16",
+      "stored_rank_lower": "0",
+      "stored_rank_upper": "0",
+      "conductor": "13723099881661443379470"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([0, 3260824849818757729, 0, 1126886912994514687763802587294580000, 103149374824513846524633532938302674866047766848160000]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "\n  - button \"Copy session\":\n    - generic: Copy\n  - button \"Copy input\":\n    - generic: Copy Input\n  - button \"Clear session\":\n    - text: Clear\n  - generic: new session\n  - button \"Copy this run\":\n  - button \"Copy just the input\":\n    - generic: in\n  - button \"Delete\":\n  - generic: torsion 16\n  - generic: rankbounds 0 0\n  - generic: \"point (-183069611750857104 : 0 : 1) bound 0 [ 0, 0 ]\"\n  - generic: \"[ 6, 2 ]\"\n  - generic: \"point (-195486064100563600 : 0 : 1) bound 0 [ 0, 0 ]\"\n  - generic: \"[ 8, 2 ]\"\n  - generic: \"point (-2882269173967337025 : 0 : 1) bound 0 [ 0, 0 ]\"\n  - generic: \"[ 4, 2 ]\"\n  - generic: 907ms · Magma V2.30-1 | 0.559s | 32.09MB | seed 2497050401\n  - separator \"Resize output\"\n  - button \"Previous command\":\n  - button \"Next command\":\n  - textbox \"Magma code input\" [active]:\n    - generic: \"1\"\n    - text: SetColumns(0); SetSeed(1);\n    - generic: \"2\"\n    - text: E:=EllipticCurve([0, 3260824849818757729, 0, 1126886912994514687763802587294580000, 103149374824513846524633532938302674866047766848160000]);\n    - generic: \"3\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"4\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"5\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"6\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;\n  - "
+  },
+  {
+    "index": 30,
+    "row": {
+      "m": "162",
+      "n": "1",
+      "curve": "e2b",
+      "role": "excluded",
+      "a_invariants": "[0, 474517770891464449, 0, 68601448430164910723881449780000, 2479820643389721303370639657711160171379360000]",
+      "torsion": "16",
+      "required_torsion": "16",
+      "stored_rank_lower": "0",
+      "stored_rank_upper": "0",
+      "conductor": "2845588292425320330"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([0, 474517770891464449, 0, 68601448430164910723881449780000, 2479820643389721303370639657711160171379360000]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "\n  - button \"Copy session\":\n    - generic: Copy\n  - button \"Copy input\":\n    - generic: Copy Input\n  - button \"Clear session\":\n    - text: Clear\n  - generic: new session\n  - button \"Copy this run\":\n  - button \"Copy just the input\":\n    - generic: in\n  - button \"Delete\":\n  - generic: torsion 16\n  - generic: rankbounds 0 0\n  - generic: \"point (-72296451463824 : 0 : 1) bound 0 [ 0 ]\"\n  - generic: \"[ 2 ]\"\n  - generic: \"point (-72307471424400 : 0 : 1) bound 0 [ 0, 0 ]\"\n  - generic: \"[ 6, 2 ]\"\n  - generic: \"point (-474373166968576225 : 0 : 1) bound 0 [ 0, 0 ]\"\n  - generic: \"[ 6, 2 ]\"\n  - generic: 790ms · Magma V2.30-1 | 0.48s | 32.09MB | seed 1781205488\n  - separator \"Resize output\"\n  - button \"Previous command\":\n  - button \"Next command\":\n  - textbox \"Magma code input\" [active]:\n    - generic: \"1\"\n    - text: SetColumns(0); SetSeed(1);\n    - generic: \"2\"\n    - text: E:=EllipticCurve([0, 474517770891464449, 0, 68601448430164910723881449780000, 2479820643389721303370639657711160171379360000]);\n    - generic: \"3\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"4\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"5\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"6\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;\n  - "
+  },
+  {
+    "index": 31,
+    "row": {
+      "m": "222",
+      "n": "95",
+      "curve": "e2b",
+      "role": "excluded",
+      "a_invariants": "[0, 14443215699512693761, 0, 66667088070672146417169586170355456800, 96121515087702953294393719250810800876276076083980960000]",
+      "torsion": "16",
+      "required_torsion": "16",
+      "stored_rank_lower": "0",
+      "stored_rank_upper": "0",
+      "conductor": "7840346132577933929010"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([0, 14443215699512693761, 0, 66667088070672146417169586170355456800, 96121515087702953294393719250810800876276076083980960000]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "\n  - button \"Copy session\":\n    - generic: Copy\n  - button \"Copy input\":\n    - generic: Copy Input\n  - button \"Clear session\":\n    - text: Clear\n  - generic: new session\n  - button \"Copy this run\":\n  - button \"Copy just the input\":\n    - generic: in\n  - button \"Delete\":\n  - generic: torsion 16\n  - generic: rankbounds 0 0\n  - generic: \"point (-2883627225050144400 : 0 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 4, 4, 4, 2 ]\"\n  - generic: \"point (-6049010487475904400 : 0 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 8, 4, 4, 2 ]\"\n  - generic: \"point (-5510577986986644961 : 0 : 1) bound 0 [ 1, 1, 0 ]\"\n  - generic: \"[ 3, 3 ]\"\n  - generic: 7.0s · Magma V2.30-1 | 6.549s | 85.16MB | seed 1781205487\n  - separator \"Resize output\"\n  - button \"Previous command\":\n  - button \"Next command\":\n  - textbox \"Magma code input\" [active]:\n    - generic: \"1\"\n    - text: SetColumns(0); SetSeed(1);\n    - generic: \"2\"\n    - text: E:=EllipticCurve([0, 14443215699512693761, 0, 66667088070672146417169586170355456800, 96121515087702953294393719250810800876276076083980960000]);\n    - generic: \"3\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"4\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"5\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"6\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;\n  - "
+  },
+  {
+    "index": 32,
+    "row": {
+      "m": "152",
+      "n": "89",
+      "curve": "e2b",
+      "role": "excluded",
+      "a_invariants": "[0, 1095253155121288129, 0, 312693980465668204865796049800000000, 26383468522359531818783780015561611578189849600000000]",
+      "torsion": "16",
+      "required_torsion": "16",
+      "stored_rank_lower": "0",
+      "stored_rank_upper": "0",
+      "conductor": "53263024271531809770"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([0, 1095253155121288129, 0, 312693980465668204865796049800000000, 26383468522359531818783780015561611578189849600000000]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "\n  - button \"Copy session\":\n    - generic: Copy\n  - button \"Copy input\":\n    - generic: Copy Input\n  - button \"Clear session\":\n    - text: Clear\n  - generic: new session\n  - button \"Copy this run\":\n  - button \"Copy just the input\":\n    - generic: in\n  - button \"Delete\":\n  - generic: torsion 16\n  - generic: rankbounds 0 0\n  - generic: \"point (-183069611750857104 : 0 : 1) bound 0 [ 0, 0 ]\"\n  - generic: \"[ 6, 2 ]\"\n  - generic: \"point (-195486064100563600 : 0 : 1) bound 0 [ 0, 0 ]\"\n  - generic: \"[ 8, 2 ]\"\n  - generic: \"point (-2882269173967337025 : 0 : 1) bound 0 [ 0, 0 ]\"\n  - generic: \"[ 4, 2 ]\"\n  - generic: torsion 16\n  - generic: rankbounds 0 0\n  - generic: \"point (-168749449433397504 : 0 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 4, 4, 4, 2 ]\"\n  - generic: \"point (-704613177273760000 : 0 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 6, 4, 4, 2 ]\"\n  - generic: \"point (-221890528414130625 : 0 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 6, 4, 4, 2 ]\"\n  - generic: 10.5s · Magma V2.30-1 | 10.12s | 96.16MB | seed 1781205487\n  - separator \"Resize output\"\n  - button \"Previous command\":\n  - button \"Next command\":\n  - textbox \"Magma code input\" [active]:\n    - generic: \"1\"\n    - text: SetColumns(0); SetSeed(1);\n    - generic: \"2\"\n    - text: E:=EllipticCurve([0, 3260824849818757729, 0, 1126886912994514687763802587294580000, 103149374824513846524633532938302674866047766848160000]);\n    - generic: \"3\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"4\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"5\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"6\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;SetColumns(0); SetSeed(1);\n    - generic: \"7\"\n    - text: E:=EllipticCurve([0, 1095253155121288129, 0, 312693980465668204865796049800000000, 26383468522359531818783780015561611578189849600000000]);\n    - generic: \"8\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"9\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"10\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"11\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;\n  - "
+  },
+  {
+    "index": 33,
+    "row": {
+      "m": "189",
+      "n": "74",
+      "curve": "e2b",
+      "role": "excluded",
+      "a_invariants": "[0, 3596201663973970081, 0, 4123315612840840755604527828810535200, 1475607315526573811748361566423005574743166429708960000]",
+      "torsion": "16",
+      "required_torsion": "16",
+      "stored_rank_lower": "0",
+      "stored_rank_upper": "0",
+      "conductor": "256223790915722658210"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([0, 3596201663973970081, 0, 4123315612840840755604527828810535200, 1475607315526573811748361566423005574743166429708960000]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "\n  - button \"Copy session\":\n    - generic: Copy\n  - button \"Copy input\":\n    - generic: Copy Input\n  - button \"Clear session\":\n    - text: Clear\n  - generic: new session\n  - button \"Copy this run\":\n  - button \"Copy just the input\":\n    - generic: in\n  - button \"Delete\":\n  - generic: torsion 16\n  - generic: rankbounds 0 0\n  - generic: \"point (-715738233052659600 : 0 : 1) bound 0 [ 0, 0 ]\"\n  - generic: \"[ 4, 2 ]\"\n  - generic: \"point (-1552524136390660225 : 0 : 1) bound 0 [ 0 ]\"\n  - generic: \"[ 2 ]\"\n  - generic: \"point (-1327939294530650256 : 0 : 1) bound 0 [ 0, 0 ]\"\n  - generic: \"[ 6, 2 ]\"\n  - generic: 839ms · Magma V2.30-1 | 0.48s | 32.09MB | seed 1781205501\n  - separator \"Resize output\"\n  - button \"Previous command\":\n  - button \"Next command\":\n  - textbox \"Magma code input\" [active]:\n    - generic: \"1\"\n    - text: SetColumns(0); SetSeed(1);\n    - generic: \"2\"\n    - text: E:=EllipticCurve([0, 3596201663973970081, 0, 4123315612840840755604527828810535200, 1475607315526573811748361566423005574743166429708960000]);\n    - generic: \"3\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"4\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"5\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"6\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;\n  - "
+  },
+  {
+    "index": 34,
+    "row": {
+      "m": "202",
+      "n": "153",
+      "curve": "e2b",
+      "role": "excluded",
+      "a_invariants": "[0, 18157777641768845761, 0, 39311199475847537103598482549250567200, 22723789507417694899845581214847414722616026065331360000]",
+      "torsion": "16",
+      "required_torsion": "16",
+      "stored_rank_lower": "0",
+      "stored_rank_upper": "0",
+      "conductor": "5783406060393925725090"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([0, 18157777641768845761, 0, 39311199475847537103598482549250567200, 22723789507417694899845581214847414722616026065331360000]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "\n  - button \"Copy session\":\n    - generic: Copy\n  - button \"Copy input\":\n    - generic: Copy Input\n  - button \"Clear session\":\n    - text: Clear\n  - generic: new session\n  - button \"Copy this run\":\n  - button \"Copy just the input\":\n    - generic: in\n  - button \"Delete\":\n  - generic: torsion 16\n  - generic: rankbounds 0 0\n  - generic: \"point (-2883627225050144400 : 0 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 4, 4, 4, 2 ]\"\n  - generic: \"point (-6049010487475904400 : 0 : 1) bound 0 [ 0, 0, 0, 0 ]\"\n  - generic: \"[ 8, 4, 4, 2 ]\"\n  - generic: \"point (-5510577986986644961 : 0 : 1) bound 0 [ 1, 1, 0 ]\"\n  - generic: \"[ 3, 3 ]\"\n  - generic: torsion 16\n  - generic: rankbounds 0 0\n  - generic: \"point (-1156097489285667600 : 0 : 1) bound 0 [ 0, 0 ]\"\n  - generic: \"[ 4, 2 ]\"\n  - generic: \"point (-1247655791810968225 : 0 : 1) bound 0 [ 0, 0 ]\"\n  - generic: \"[ 4, 2 ]\"\n  - generic: \"point (-15754024360672209936 : 0 : 1) bound 0 [ 0, 0 ]\"\n  - generic: \"[ 6, 2 ]\"\n  - generic: 6.9s · Magma V2.30-1 | 6.36s | 85.16MB | seed 2497050370\n  - separator \"Resize output\"\n  - button \"Previous command\":\n  - button \"Next command\":\n  - textbox \"Magma code input\" [active]:\n    - generic: \"1\"\n    - text: SetColumns(0); SetSeed(1);\n    - generic: \"2\"\n    - text: E:=EllipticCurve([0, 14443215699512693761, 0, 66667088070672146417169586170355456800, 96121515087702953294393719250810800876276076083980960000]);\n    - generic: \"3\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"4\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"5\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"6\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;SetColumns(0); SetSeed(1);\n    - generic: \"7\"\n    - text: E:=EllipticCurve([0, 18157777641768845761, 0, 39311199475847537103598482549250567200, 22723789507417694899845581214847414722616026065331360000]);\n    - generic: \"8\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"9\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"10\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"11\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;\n  - "
+  },
+  {
+    "index": 35,
+    "row": {
+      "m": "197",
+      "n": "70",
+      "curve": "uw",
+      "role": "control_positive_rank",
+      "a_invariants": "[0, 1, 0, -744289073040059120, -246934641437666703859895532]",
+      "torsion": "4",
+      "required_torsion": "4",
+      "stored_rank_lower": "1",
+      "stored_rank_upper": "1",
+      "conductor": "163508414023920"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([0, 1, 0, -744289073040059120, -246934641437666703859895532]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "\n  - button \"Copy session\":\n    - generic: Copy\n  - button \"Copy input\":\n    - generic: Copy Input\n  - button \"Clear session\":\n    - text: Clear\n  - generic: new session\n  - button \"Copy this run\":\n  - button \"Copy just the input\":\n    - generic: in\n  - button \"Delete\":\n  - generic: torsion 4\n  - generic: rankbounds 1 1\n  - generic: \"point (-486039494 : 0 : 1) bound 1 [ 0, 0 ]\"\n  - generic: \"[ 7, 3 ]\"\n  - generic: \"point (-510049494 : 0 : 1) bound 1 [ 3 ]\"\n  - generic: \"[ 0 ]\"\n  - generic: \"point (996088987 : 0 : 1) bound 1 [ 0, 0 ]\"\n  - generic: \"[ 5, 3 ]\"\n  - generic: 8.6s · Magma V2.30-1 | 8.06s | 85.16MB | seed 1781205502\n  - separator \"Resize output\"\n  - button \"Previous command\":\n  - button \"Next command\":\n  - textbox \"Magma code input\" [active]:\n    - generic: \"1\"\n    - text: SetColumns(0); SetSeed(1);\n    - generic: \"2\"\n    - text: E:=EllipticCurve([0, 1, 0, -744289073040059120, -246934641437666703859895532]);\n    - generic: \"3\"\n    - text: \"print \\\"torsion\\\", #TorsionSubgroup(E);\"\n    - generic: \"4\"\n    - text: print \"rankbounds\", RankBounds(E);\n    - generic: \"5\"\n    - text: A,f:=TwoTorsionSubgroup(E);\n    - generic: \"6\"\n    - text: for g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;\n  - "
+  },
+  {
+    "index": 36,
+    "row": {
+      "m": "235",
+      "n": "212",
+      "curve": "vw",
+      "role": "control_positive_rank",
+      "a_invariants": "[1, 1, 1, -33205949534895595190, -73649867338787914935411302545]",
+      "torsion": "4",
+      "required_torsion": "4",
+      "stored_rank_lower": "1",
+      "stored_rank_upper": "3",
+      "conductor": "25653251850990"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([1, 1, 1, -33205949534895595190, -73649867338787914935411302545]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "Error: Playwright selector deadline exceeded\nlocator.waitFor(hidden) timed out for selector internal:role=button[name=\"Cancel\"i]\nLocator diagnostics: {\"kind\":\"action_failed\",\"action\":\"waitFor\",\"locator\":\"internal:role=button[name=\\\"Cancel\\\"i]\",\"matchCount\":1,\"matches\":[{\"ariaLabel\":null,\"disabled\":false,\"role\":null,\"tag\":\"button\",\"text\":\"Cancel\",\"type\":\"button\",\"visible\":true}],\"visibleCount\":1,\"truncated\":false}"
+  },
+  {
+    "index": 37,
+    "row": {
+      "m": "155",
+      "n": "144",
+      "curve": "uw",
+      "role": "control_positive_rank",
+      "a_invariants": "[0, -1, 0, -89953038908555680, 7641114701460153031878400]",
+      "torsion": "4",
+      "required_torsion": "4",
+      "stored_rank_lower": "2",
+      "stored_rank_upper": "2",
+      "conductor": "1095308831760"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([0, -1, 0, -89953038908555680, 7641114701460153031878400]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "Error: Playwright selector deadline exceeded\nlocator.waitFor(hidden) timed out for selector internal:role=button[name=\"Cancel\"i]\nLocator diagnostics: {\"kind\":\"action_failed\",\"action\":\"waitFor\",\"locator\":\"internal:role=button[name=\\\"Cancel\\\"i]\",\"matchCount\":1,\"matches\":[{\"ariaLabel\":null,\"disabled\":false,\"role\":null,\"tag\":\"button\",\"text\":\"Cancel\",\"type\":\"button\",\"visible\":true}],\"visibleCount\":1,\"truncated\":false}"
+  },
+  {
+    "index": 38,
+    "row": {
+      "m": "222",
+      "n": "23",
+      "curve": "uv",
+      "role": "control_positive_rank",
+      "a_invariants": "[1, 0, 0, -190243949443544045, -7946692963481062942076688]",
+      "torsion": "4",
+      "required_torsion": "4",
+      "stored_rank_lower": "1",
+      "stored_rank_upper": "1",
+      "conductor": "40413501838738245"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([1, 0, 0, -190243949443544045, -7946692963481062942076688]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "Error: Playwright selector deadline exceeded\nlocator.waitFor(hidden) timed out for selector internal:role=button[name=\"Cancel\"i]\nLocator diagnostics: {\"kind\":\"action_failed\",\"action\":\"waitFor\",\"locator\":\"internal:role=button[name=\\\"Cancel\\\"i]\",\"matchCount\":1,\"matches\":[{\"ariaLabel\":null,\"disabled\":false,\"role\":null,\"tag\":\"button\",\"text\":\"Cancel\",\"type\":\"button\",\"visible\":true}],\"visibleCount\":1,\"truncated\":false}"
+  },
+  {
+    "index": 39,
+    "row": {
+      "m": "242",
+      "n": "3",
+      "curve": "vw",
+      "role": "control_positive_rank",
+      "a_invariants": "[1, 0, 0, -247325669974088685, 45789704660774461570020072]",
+      "torsion": "4",
+      "required_torsion": "4",
+      "stored_rank_lower": "1",
+      "stored_rank_upper": "1",
+      "conductor": "16168783785"
+    },
+    "input": "SetColumns(0); SetSeed(1);\nE:=EllipticCurve([1, 0, 0, -247325669974088685, 45789704660774461570020072]);\nprint \"torsion\", #TorsionSubgroup(E);\nprint \"rankbounds\", RankBounds(E);\nA,f:=TwoTorsionSubgroup(E);\nfor g in A do if g ne A!0 then P:=f(g); print \"point\", P, \"bound\", TwoPowerIsogenyDescentRankBound(E,P); end if; end for;",
+    "snapshot": "Error: Timed out after 15000ms waiting for selector internal:role=button[name=\"Cancel\"i]: Browser Use encountered an error interacting with this webpage: Error: Element is not hidden\n    at <anonymous>:14:445\n    at <anonymous>:14:483\n    at <anonymous>:15:11\n    at <anonymous>:16:11\nlocator.waitFor(hidden) timed out for selector internal:role=button[name=\"Cancel\"i]\nLocator diagnostics: {\"kind\":\"action_failed\",\"action\":\"waitFor\",\"locator\":\"internal:role=button[name=\\\"Cancel\\\"i]\",\"matchCount\":1,\"matches\":[{\"ariaLabel\":null,\"disabled\":false,\"role\":null,\"tag\":\"button\",\"text\":\"Cancel\",\"type\":\"button\",\"visible\":true}],\"visibleCount\":1,\"truncated\":false}"
+  }
+]

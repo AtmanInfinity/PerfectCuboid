@@ -1,0 +1,137 @@
+% Sources for the R-023 review. Software years are access years.
+
+@misc{perfectcuboid2026,
+  author = {AtmanInfinity},
+  title = {Does a Perfect Cuboid Exist? Results, data and machine-checked proofs},
+  year = {2026},
+  url = {https://github.com/AtmanInfinity/PerfectCuboid/tree/3e73b9ced0092949f380a5e98bfc676c0cc6cbaa},
+  urldate = {2026-12-22},
+  version = {3e73b9ced0092949f380a5e98bfc676c0cc6cbaa},
+  note = {Supplied git archive, R-023 and R-012 ledger entries, face-exclusion.md, census scripts and data. The archive comment matches the requested commit.}
+}
+
+@article{degrey2024,
+  author = {Aubrey de Grey and Philip Gibbs and Louie Helm},
+  title = {Novel required properties of, and efficient algorithms to seek, perfect cuboids},
+  year = {2024},
+  journal = {Geombinatorics 33(3)},
+  eprint = {2401.06784},
+  note = {Sections 7.1.2 and 7.1.3, elliptic reductions and face ratios.},
+  archivePrefix = {arXiv}
+}
+
+@article{peschmann2026b,
+  author = {René Peschmann},
+  title = {A torsion-intersection proof of perfect-cuboid nonexistence on 1,072 explicit master-tuple fibers},
+  year = {2026},
+  eprint = {2604.28072},
+  url = {https://arxiv.org/abs/2604.28072},
+  urldate = {2026-12-22},
+  note = {Abstract only, related torsion-intersection approach for max(m,n) <= 100; no verification of the full proof.},
+  archivePrefix = {arXiv}
+}
+
+@article{mazur1977,
+  author = {Barry Mazur},
+  title = {Modular curves and the Eisenstein ideal},
+  year = {1977},
+  journal = {Publications mathématiques de l’IHÉS 47, 33–186},
+  url = {https://www.numdam.org/item/PMIHES_1977__47__33_0.pdf},
+  urldate = {2026-12-22},
+  note = {Theorem 8, classification of rational elliptic-curve torsion.}
+}
+
+@article{bosma1997,
+  author = {Wieb Bosma and John Cannon and Catherine Playoust},
+  title = {The Magma algebra system I: the user language},
+  year = {1997},
+  journal = {Journal of Symbolic Computation 24, 235–265},
+  doi = {10.1006/jsco.1996.0125},
+  url = {https://www.math.ru.nl/~bosma/pubs/JSC1997Magma.pdf},
+  urldate = {2026-12-22},
+  note = {Section 1, Magma system background.}
+}
+
+@article{fisher2015,
+  author = {Tom Fisher},
+  title = {Higher descents on an elliptic curve with a rational 2-torsion point},
+  year = {2015},
+  eprint = {1509.03234},
+  note = {Section 1, descent bounds and higher descent background; the Magma manual identifies Fisher for the implementation.},
+  archivePrefix = {arXiv}
+}
+
+@misc{magma2026,
+  author = {Computational Algebra Group, University of Sydney},
+  title = {Magma Handbook: Mordell-Weil Groups and Descent Methods},
+  year = {2026},
+  url = {https://www.math.uzh.ch/sepp/magma-2.26.5-dm/html/text1513.htm},
+  urldate = {2026-12-22},
+  version = {Calculator V2.30-1; reference manual 2.26.5},
+  note = {TwoPowerIsogenyDescentRankBound documentation, mirrored manual 2.26.5; calculator outputs identify V2.30-1.}
+}
+
+@misc{pari2026,
+  author = {The PARI Group},
+  title = {PARI/GP elliptic curve functions},
+  year = {2026},
+  url = {https://pari.math.u-bordeaux.fr/dochtml/html-stable/Elliptic_curves.html},
+  urldate = {2026-12-22},
+  version = {2.19.1},
+  note = {ellrank, elltors and ellminimalmodel documentation and local GP computations.}
+}
+
+@misc{lean2026,
+  author = {Lean FRO and contributors},
+  title = {Lean 4},
+  year = {2026},
+  url = {https://github.com/leanprover/lean4},
+  urldate = {2026-12-22},
+  version = {4.37.0, 8ace68f13a4e75a6379035dc8cb6366221ca8c1d},
+  note = {Local lean --version and smoke test only.}
+}
+
+@misc{python2026,
+  author = {Python Software Foundation},
+  title = {Python},
+  year = {2026},
+  journal = {Local software distribution},
+  version = {3.12.16},
+  note = {Review scripts and CSV/JSON processing.}
+}
+
+@misc{sympy2026,
+  author = {SymPy Development Team},
+  title = {SymPy},
+  year = {2026},
+  journal = {Local software distribution},
+  version = {1.14.0},
+  note = {Symbolic polynomial identity check.}
+}
+
+@misc{pytest2026,
+  author = {pytest contributors},
+  title = {pytest},
+  year = {2026},
+  journal = {Local software distribution},
+  version = {9.2.0},
+  note = {Project unit tests.}
+}
+
+@misc{cypari2026,
+  author = {cypari2 contributors},
+  title = {cypari2},
+  year = {2026},
+  journal = {Local software distribution},
+  version = {2.2.4; linked PARI 2.17.2},
+  note = {Project unit test environment only.}
+}
+
+@misc{jsonschema2026,
+  author = {python-jsonschema contributors},
+  title = {python-jsonschema},
+  year = {2026},
+  journal = {Local software distribution},
+  version = {4.26.0},
+  note = {Response schema validation.}
+}

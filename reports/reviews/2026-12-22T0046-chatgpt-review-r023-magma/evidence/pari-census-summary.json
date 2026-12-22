@@ -1,0 +1,12 @@
+{
+  "fibers": 8125,
+  "pairs_completed": 8125,
+  "pair_excluded": 3780,
+  "remaining": 4345,
+  "e2_completed": 4345,
+  "e2_excluded": 1243,
+  "settled": 5023,
+  "open": 3102,
+  "incomplete_pairs": 0,
+  "incomplete_e2": 0
+}

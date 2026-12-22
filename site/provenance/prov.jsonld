@@ -639,7 +639,7 @@
       "rdfs:label": "reports/cycles/cycle-17.md",
       "pc:kind": "report",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/cycles/cycle-17.md",
-      "pc:sha256": "2cb7a11444bfb9c89a43a3da3cf892f47e1c7f9b49db58a03d58425a01d8e0a7"
+      "pc:sha256": "6ee30018773e233ced11a1377da5f93a2eb3dffd68bc3308a2e7ce066449c421"
     },
     {
       "@id": "pc:file/reports/literature/2026-12-17-novelty-review-r012-r014.md",
@@ -800,6 +800,14 @@
       "pc:kind": "verification-evidence",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/reviews/2026-12-22T0003-chatgpt-review-r020-r023/report.md",
       "pc:sha256": "f2786d8a8b55600acb1dd388410c5203e35b936da68967c17f1bb9cc270d0d1e"
+    },
+    {
+      "@id": "pc:file/reports/reviews/2026-12-22T0046-chatgpt-review-r023-magma/report.md",
+      "@type": "prov:Entity",
+      "rdfs:label": "reports/reviews/2026-12-22T0046-chatgpt-review-r023-magma/report.md",
+      "pc:kind": "verification-evidence",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/reviews/2026-12-22T0046-chatgpt-review-r023-magma/report.md",
+      "pc:sha256": "2c73ae530ab351b4295dc7745ad761a65617eefd00e6c19c4faa2bf563f63a45"
     },
     {
       "@id": "pc:file/src/covering_census.py",
@@ -2521,6 +2529,20 @@
         "pc:file/reports/reviews/2026-12-22T0003-chatgpt-review-r020-r023/report.md"
       ],
       "pc:method": "Independent review at commit 02af237: recomputed the counts 5,023 / 3,102 and the 127 R-012 fibers; checked torsion on 75 sampled curves and their rank bounds by positive-witness 2-Selmer certificates, with Magma higher descent on the five that method left at 2; did not rerun PARI ellrank",
+      "pc:outcome": "unclear"
+    },
+    {
+      "@id": "pc:activity/check-r-023-03",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #3 of R-023",
+      "prov:wasAssociatedWith": [
+        "pc:agent/chatgpt-openai-model-luna-6-reasoning-extra-high"
+      ],
+      "prov:used": [
+        "pc:result/R-023",
+        "pc:file/reports/reviews/2026-12-22T0046-chatgpt-review-r023-magma/report.md"
+      ],
+      "pc:method": "Independent review at commit 3e73b9c: own PARI/GP 2.19.1 census of all 24,375 pair curves and 4,345 E_2b curves (zero differences from the stored torsion and rank bounds, no timeouts); Magma V2.30-1 on a 40-curve sample (35 exclusions with bound 0 and required torsion, 5 positive-rank controls with bound at least 1); symbolic check of the E_2b torsion identities. Unclear only on the absence of timeouts in the original run, whose log is not in the repository",
       "pc:outcome": "unclear"
     },
     {

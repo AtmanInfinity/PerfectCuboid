@@ -1,0 +1,11 @@
+{
+  "fibers": 8125,
+  "settled": 5023,
+  "open": 3102,
+  "pair_excluded": 3780,
+  "e2_rows": 4345,
+  "e2b_excluded": 1243,
+  "open_list_matches": true,
+  "r012_count": 127,
+  "r012_all_vw": true
+}

@@ -1,0 +1,182 @@
+{
+  "reviewer": "ChatGPT (OpenAI)",
+  "model": "6 Luna",
+  "model_version": "6 Luna as displayed; separate build not shown",
+  "reasoning_setting": "Extra High",
+  "interface": "ChatGPT Work Mode, agent",
+  "tools": [
+    "Web search and page reading",
+    "Local shell and file reading",
+    "Browser control of Magma online calculator",
+    "PARI/GP 2.19.1",
+    "Lean 4.37.0",
+    "Python, SymPy, pytest, cypari2 and jsonschema"
+  ],
+  "custom_instructions_or_memory": "Custom instructions and supplied project context and memory were active.",
+  "started": "2026-12-22T00:17:07-05:00",
+  "date": "2026-12-22",
+  "commit": "3e73b9ced0092949f380a5e98bfc676c0cc6cbaa",
+  "read_all_files": false,
+  "verdicts": [
+    {
+      "id": "R-023",
+      "verdict": "unclear",
+      "method": "Recomputed all 28,720 pair and E2b curves with standalone PARI/GP 2.19.1, checked all stored counts and exclusions, verified curve isomorphisms on 40 samples and ran Magma descent on each. Original run history is not available.",
+      "evidence": [
+        "report.md",
+        "evidence/pari-census-summary.json",
+        "evidence/pari-table-differences.json",
+        "evidence/sample-summary.json",
+        "evidence/magma-results.json",
+        "evidence/magma-initial.json",
+        "evidence/magma-descent-retries.json",
+        "evidence/magma-rank-retries.json",
+        "evidence/torsion-identity.txt",
+        "evidence/input-check.json",
+        "evidence/pytest.txt"
+      ],
+      "prior_work": [
+        "perfectcuboid2026",
+        "degrey2024",
+        "peschmann2026b"
+      ],
+      "notes": "All numerical exclusions, counts and requested Magma sample verdicts agree. The historical assertion that no timeout occurred in the original run cannot be independently established from the supplied final CSVs. No original event log was present."
+    }
+  ],
+  "sources": [
+    {
+      "id": "perfectcuboid2026",
+      "authors": "AtmanInfinity",
+      "title": "Does a Perfect Cuboid Exist? Results, data and machine-checked proofs",
+      "year": 2026,
+      "used_for": "Supplied git archive, R-023 and R-012 ledger entries, face-exclusion.md, census scripts and data. The archive comment matches the requested commit.",
+      "url": "https://github.com/AtmanInfinity/PerfectCuboid/tree/3e73b9ced0092949f380a5e98bfc676c0cc6cbaa",
+      "urldate": "2026-12-22",
+      "version": "3e73b9ced0092949f380a5e98bfc676c0cc6cbaa"
+    },
+    {
+      "id": "degrey2024",
+      "authors": "Aubrey de Grey, Philip Gibbs, Louie Helm",
+      "title": "Novel required properties of, and efficient algorithms to seek, perfect cuboids",
+      "year": 2024,
+      "used_for": "Sections 7.1.2 and 7.1.3, elliptic reductions and face ratios.",
+      "arxiv": "2401.06784",
+      "venue": "Geombinatorics 33(3)"
+    },
+    {
+      "id": "peschmann2026b",
+      "authors": "René Peschmann",
+      "title": "A torsion-intersection proof of perfect-cuboid nonexistence on 1,072 explicit master-tuple fibers",
+      "year": 2026,
+      "used_for": "Abstract only, related torsion-intersection approach for max(m,n) <= 100; no verification of the full proof.",
+      "arxiv": "2604.28072",
+      "url": "https://arxiv.org/abs/2604.28072",
+      "urldate": "2026-12-22"
+    },
+    {
+      "id": "mazur1977",
+      "authors": "Barry Mazur",
+      "title": "Modular curves and the Eisenstein ideal",
+      "year": 1977,
+      "used_for": "Theorem 8, classification of rational elliptic-curve torsion.",
+      "venue": "Publications mathématiques de l’IHÉS 47, 33–186",
+      "url": "https://www.numdam.org/item/PMIHES_1977__47__33_0.pdf",
+      "urldate": "2026-12-22"
+    },
+    {
+      "id": "bosma1997",
+      "authors": "Wieb Bosma, John Cannon, Catherine Playoust",
+      "title": "The Magma algebra system I: the user language",
+      "year": 1997,
+      "used_for": "Section 1, Magma system background.",
+      "doi": "10.1006/jsco.1996.0125",
+      "venue": "Journal of Symbolic Computation 24, 235–265",
+      "url": "https://www.math.ru.nl/~bosma/pubs/JSC1997Magma.pdf",
+      "urldate": "2026-12-22"
+    },
+    {
+      "id": "fisher2015",
+      "authors": "Tom Fisher",
+      "title": "Higher descents on an elliptic curve with a rational 2-torsion point",
+      "year": 2015,
+      "used_for": "Section 1, descent bounds and higher descent background; the Magma manual identifies Fisher for the implementation.",
+      "arxiv": "1509.03234"
+    },
+    {
+      "id": "magma2026",
+      "authors": "Computational Algebra Group, University of Sydney",
+      "title": "Magma Handbook: Mordell-Weil Groups and Descent Methods",
+      "year": 2026,
+      "used_for": "TwoPowerIsogenyDescentRankBound documentation, mirrored manual 2.26.5; calculator outputs identify V2.30-1.",
+      "url": "https://www.math.uzh.ch/sepp/magma-2.26.5-dm/html/text1513.htm",
+      "urldate": "2026-12-22",
+      "version": "Calculator V2.30-1; reference manual 2.26.5"
+    },
+    {
+      "id": "pari2026",
+      "authors": "The PARI Group",
+      "title": "PARI/GP elliptic curve functions",
+      "year": 2026,
+      "used_for": "ellrank, elltors and ellminimalmodel documentation and local GP computations.",
+      "url": "https://pari.math.u-bordeaux.fr/dochtml/html-stable/Elliptic_curves.html",
+      "urldate": "2026-12-22",
+      "version": "2.19.1"
+    },
+    {
+      "id": "lean2026",
+      "authors": "Lean FRO and contributors",
+      "title": "Lean 4",
+      "year": 2026,
+      "used_for": "Local lean --version and smoke test only.",
+      "url": "https://github.com/leanprover/lean4",
+      "urldate": "2026-12-22",
+      "version": "4.37.0, 8ace68f13a4e75a6379035dc8cb6366221ca8c1d"
+    },
+    {
+      "id": "python2026",
+      "authors": "Python Software Foundation",
+      "title": "Python",
+      "year": 2026,
+      "used_for": "Review scripts and CSV/JSON processing.",
+      "venue": "Local software distribution",
+      "version": "3.12.16"
+    },
+    {
+      "id": "sympy2026",
+      "authors": "SymPy Development Team",
+      "title": "SymPy",
+      "year": 2026,
+      "used_for": "Symbolic polynomial identity check.",
+      "venue": "Local software distribution",
+      "version": "1.14.0"
+    },
+    {
+      "id": "pytest2026",
+      "authors": "pytest contributors",
+      "title": "pytest",
+      "year": 2026,
+      "used_for": "Project unit tests.",
+      "venue": "Local software distribution",
+      "version": "9.2.0"
+    },
+    {
+      "id": "cypari2026",
+      "authors": "cypari2 contributors",
+      "title": "cypari2",
+      "year": 2026,
+      "used_for": "Project unit test environment only.",
+      "venue": "Local software distribution",
+      "version": "2.2.4; linked PARI 2.17.2"
+    },
+    {
+      "id": "jsonschema2026",
+      "authors": "python-jsonschema contributors",
+      "title": "python-jsonschema",
+      "year": 2026,
+      "used_for": "Response schema validation.",
+      "venue": "Local software distribution",
+      "version": "4.26.0"
+    }
+  ],
+  "report": "report.md"
+}

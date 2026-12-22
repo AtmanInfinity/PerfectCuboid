@@ -1,0 +1,98 @@
+{
+  "repository": "https://github.com/AtmanInfinity/PerfectCuboid",
+  "commit": "3e73b9ced0092949f380a5e98bfc676c0cc6cbaa",
+  "date": "2026-12-22",
+  "claims": [
+    {
+      "id": "R-023",
+      "statement": "For each of the 8,125 admissible fibers with 151 ≤ m ≤ 250, PARI 2.19.1 ellrank (fixed seed, time limit; no timeouts occurred) gives rank upper bound 0 together with rational torsion of order 4 on at least one pair curve E_UV, E_UW or E_VW for 3,780 fibers (data/census/pair_census_m151_250.csv), and on E_2b for 1,243 of the remaining 4,345 (data/census/e2_census_undecided_m151_250.csv). By the argument of docs/math/face-exclusion.md these 5,023 fibers hold no perfect cuboid; 3,102 remain open (data/census/open_fibers_m151_250.csv). The 127 fibers of R-012 are all among those excluded by E_VW.",
+      "status": "COMPUTATIONAL",
+      "evidence": [
+        "data/census/pair_census_m151_250.csv",
+        "data/census/jobs/undecided_after_pairs_m151_250.csv",
+        "data/census/e2_census_undecided_m151_250.csv",
+        "data/census/open_fibers_m151_250.csv",
+        "src/pair_census.py",
+        "src/e2_census.py",
+        "src/fiber_curves.py",
+        "src/fiber_status.py",
+        "docs/math/face-exclusion.md",
+        "reports/cycles/cycle-17.md"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "data/census/e2_census_undecided_m151_250.csv",
+      "sha256": "d0c9891185f2876514e835ce3e0d6016f1ec6643344e356004dcb8cd8c9294d8"
+    },
+    {
+      "path": "data/census/jobs/undecided_after_pairs_m151_250.csv",
+      "sha256": "1f77c2f7df6c2da4c67ff1ec89cdf206b455305ae338d5d067475b0032dc7688"
+    },
+    {
+      "path": "data/census/open_fibers_m151_250.csv",
+      "sha256": "07db91969c1093299d6fde896d14838b8047658a23c658b00093a998906fcfbc"
+    },
+    {
+      "path": "data/census/pair_census_m151_250.csv",
+      "sha256": "a527179a456e0e0dfb418bd5fd1b4fb41d6ac2c72a092401e2de1d96f6a11872"
+    },
+    {
+      "path": "docs/conventions/reviews.md",
+      "sha256": "b2da580100add2681c9abbfc516d84e349e545070dfc2c558a58c0cd6bae26cf"
+    },
+    {
+      "path": "docs/conventions/writing.md",
+      "sha256": "3beaa9780d143066243c1e7ee14982db7e3e2469004f9654435514593d73aebd"
+    },
+    {
+      "path": "docs/math/face-exclusion.md",
+      "sha256": "b2ac86b68558de2238e2aaa78adc0d9a9cca538c5e0458ec9c40133f02a45376"
+    },
+    {
+      "path": "reports/cycles/cycle-17.md",
+      "sha256": "2cb7a11444bfb9c89a43a3da3cf892f47e1c7f9b49db58a03d58425a01d8e0a7"
+    },
+    {
+      "path": "src/e2_census.py",
+      "sha256": "98a7ac35a8fba307a30461c38a0c71dd5e3a823abb65bccef0ba2e1ca2cfeb4f"
+    },
+    {
+      "path": "src/fiber_curves.py",
+      "sha256": "86e0997d547fc8a4967fa2c1df3da1eb6ae54d476e0b10452f34604490b4e746"
+    },
+    {
+      "path": "src/fiber_status.py",
+      "sha256": "e9fc4392ae4463f903ec2cd46f725879db68084a0190dc5cc0e9a79a2fd63df4"
+    },
+    {
+      "path": "src/magma_descent.py",
+      "sha256": "e32d1c1788b78f0a4c0552fa01fc6687c86fbbf21427f49e5d778ba08403f327"
+    },
+    {
+      "path": "src/pair_census.py",
+      "sha256": "eb9394ae07562eac57089271421837a174ef0b9be9b6f9b0d87bc0bfafd14c91"
+    },
+    {
+      "path": "tests/test_r023_counts.py",
+      "sha256": "b44a7411680df71b297718dca0cfd677e02673ffeb155f99dedd69910d1d969c"
+    },
+    {
+      "path": "r023-magma-sample.csv",
+      "sha256": "1bd3245bc9a323e38dd6734adc38de990e546bf2e5c62c9eb1822062018c0ecb"
+    },
+    {
+      "path": "magma-template.txt",
+      "sha256": "5aecf292ec647170867924dca9e4dce7b17c586172b69fa1788bbecdc4ee19d4"
+    }
+  ],
+  "questions": [
+    "This is a follow-up to your review of 2026-12-22 (review-2026-12-22T0003-0500-chatgpt.zip), which could not rerun PARI on R-023. Here a second system, Magma, is asked to check a sample instead. The commit is not yet public on GitHub; repository-<sha>.zip is a full snapshot (git archive).",
+    "r023-magma-sample.csv lists 40 curves chosen with seed 2026122201 (src/ code at this commit): 20 fibers excluded by a pair curve (E_UV, E_UW or E_VW), 15 excluded by E_2b, and 5 positive-rank controls (PARI found a point of infinite order). For each row, first rebuild the curve yourself from m and n and the formulas in docs/math/face-exclusion.md and src/fiber_curves.py, and check that it is rationally isomorphic to the listed a_invariants.",
+    "For each curve, run the free Magma online calculator (magma-template.txt shows one way): record #TorsionSubgroup(E), RankBounds(E) where it finishes within the time limit, and TwoPowerIsogenyDescentRankBound(E, P) from each rational 2-torsion point. Report the exact input and output of every run, the Magma version, and any run that timed out or failed (a timeout is not a result).",
+    "Verdicts to give: (a) every 'excluded' row has torsion equal to required_torsion and a Magma rank bound of 0; (b) every control has a Magma bound of at least 1 (a bound of 0 there would show an error). Say for each row which bound settled it.",
+    "Cite Magma as bosma1997 (W. Bosma, J. Cannon, C. Playoust, The Magma algebra system I: the user language, J. Symbolic Comput. 24 (1997) 235-265, doi:10.1006/jsco.1996.0125) and the descent as fisher2015 if you use it; Magma is closed source, so say that agreement here is a cross-check between two systems, not a proof of Magma's correctness.",
+    "Out of scope: R-020 to R-022 (already reviewed) and the fiber (147, 4)."
+  ]
+}

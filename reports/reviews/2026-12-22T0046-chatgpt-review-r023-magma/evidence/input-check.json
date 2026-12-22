@@ -1,0 +1,102 @@
+{
+  "commit_comment": "3e73b9ced0092949f380a5e98bfc676c0cc6cbaa",
+  "commit_matches": true,
+  "file_checks": [
+    {
+      "path": "data/census/e2_census_undecided_m151_250.csv",
+      "match": true
+    },
+    {
+      "path": "data/census/jobs/undecided_after_pairs_m151_250.csv",
+      "match": true
+    },
+    {
+      "path": "data/census/open_fibers_m151_250.csv",
+      "match": true
+    },
+    {
+      "path": "data/census/pair_census_m151_250.csv",
+      "match": true
+    },
+    {
+      "path": "docs/conventions/reviews.md",
+      "match": true
+    },
+    {
+      "path": "docs/conventions/writing.md",
+      "match": true
+    },
+    {
+      "path": "docs/math/face-exclusion.md",
+      "match": true
+    },
+    {
+      "path": "reports/cycles/cycle-17.md",
+      "match": true
+    },
+    {
+      "path": "src/e2_census.py",
+      "match": true
+    },
+    {
+      "path": "src/fiber_curves.py",
+      "match": true
+    },
+    {
+      "path": "src/fiber_status.py",
+      "match": true
+    },
+    {
+      "path": "src/magma_descent.py",
+      "match": true
+    },
+    {
+      "path": "src/pair_census.py",
+      "match": true
+    },
+    {
+      "path": "tests/test_r023_counts.py",
+      "match": true
+    },
+    {
+      "path": "r023-magma-sample.csv",
+      "match": true
+    },
+    {
+      "path": "magma-template.txt",
+      "match": true
+    }
+  ],
+  "package_checks": [
+    {
+      "path": "PROMPT.txt",
+      "match": true
+    },
+    {
+      "path": "magma-template.txt",
+      "match": true
+    },
+    {
+      "path": "r023-magma-sample.csv",
+      "match": true
+    },
+    {
+      "path": "repository-3e73b9c.zip",
+      "match": true
+    },
+    {
+      "path": "review-request.json",
+      "match": true
+    },
+    {
+      "path": "review-request.schema.json",
+      "match": true
+    },
+    {
+      "path": "review-response.schema.json",
+      "match": true
+    }
+  ],
+  "seed": 2026122201,
+  "seeded_sample_matches": true
+}

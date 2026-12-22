@@ -66,6 +66,11 @@ do not prove analytic rank at least 2 (the test simply cannot decide them), and 
 curves in `R-022` had PARI bound 0 to 4, not 0 or 2. `R-020` and `R-023` are "unclear": the checks
 agree, but parts were replays of this project's own code.
 
+A follow-up review of `R-023` (same reviewer, commit `3e73b9c`;
+[response](../reviews/2026-12-22T0046-chatgpt-review-r023-magma/response.md)) reran the whole
+census with its own PARI/GP code: all 28,720 curves agree with the stored tables. Magma agreed on
+a 40-curve sample, controls included.
+
 ## 6. Next
 
 - Record the isogenous-curve stage for 151 ≤ m ≤ 250, then L-values and the covering sieve there.

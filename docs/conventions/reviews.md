@@ -43,6 +43,15 @@ First, declare exactly how you are running, as your product shows it:
 - whether custom instructions, memory or other outside context were active;
 - the date and time you started, with time zone.
 
+Before checking anything, make sure these tools are installed in your environment, and install
+any that are missing (from their official sources, checking the published SHA-256 where there is
+one); record the exact version of each in your report:
+- PARI/GP 2.19.1 (https://pari.math.u-bordeaux.fr/), and cypari2 for the repository's Python code;
+- Lean 4 with the toolchain in the repository's lean/lean-toolchain, and the Mathlib revision
+  pinned in lean/lakefile.toml, if any claim or check involves Lean;
+- Python 3 with pytest, SymPy and jsonschema.
+If something cannot be installed, say so and say what you used instead.
+
 Then, for each claim:
 1. Check it independently: recompute, reprove or find the error. Say what you ran or read.
 2. Give a verdict: "confirmed", "disputed" or "unclear".

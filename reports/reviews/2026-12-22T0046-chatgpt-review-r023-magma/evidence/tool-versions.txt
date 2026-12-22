@@ -1,0 +1,16 @@
+Local tools and observed versions
+PARI/GP 2.19.1, installed from source; GP version() = [2,19,1]
+Lean 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release
+Lake 5.0.0-src+8ace68f (Lean 4.37.0)
+Python 3.12.16
+SymPy 1.14.0
+pytest 9.2.0
+jsonschema 4.26.0
+cypari2 2.2.4; its wheel uses PARI 2.17.2
+Magma online calculator V2.30-1 (as displayed in captured completed runs)
+
+Downloaded PARI source SHA-256
+419553b11ff8c3ecb8e9031b7d91d7cee003a5d721e685fcb499565c96fe2943  pari-2.19.1.tar.gz
+Downloaded Lean release SHA-256
+7b808df6098591a7f3ce1d473e7a6d55043683fc9fb35242db744ce871f25a43  lean-4.37.0-linux.tar.zst
+These hashes were computed locally. No independent signature verification was performed.
