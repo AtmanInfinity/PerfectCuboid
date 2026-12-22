@@ -5,6 +5,7 @@ Qd = floor(q 2^63), that the directed power is an upper bound, and that every ce
 in data/lvalues still certifies when its tail bound is recomputed this way.
 """
 import csv
+import math
 from fractions import Fraction
 from pathlib import Path
 
@@ -66,4 +67,11 @@ def test_stored_certificates_survive_exact_bounds(pari):
     for name, r in rows:
         _, tail = bounds(pari, int(r["conductor"]), int(r["terms"]))
         assert tail <= Fraction(r["tail_bound"]) * (1 + Fraction(1, 10**6)), (name, r["m"], r["n"], r["curve"])
-        assert abs(Fraction(r["S"])) > tail + Fraction(r["round_bound"]), (name, r["m"], r["n"], r["curve"])
+        s = abs(Fraction(r["S"])) - Fraction(math.ulp(float(r["S"])))      # allow for the stored S's rounding
+        assert s > tail + Fraction(r["round_bound"]), (name, r["m"], r["n"], r["curve"])
+
+
+def test_stored_bounds_round_outward():
+    from lcert import float_up
+    for x in (Fraction(1, 3), Fraction(2, 7) * Fraction(1, 10**20), Fraction(5, 1), Fraction(1, 2**80)):
+        assert Fraction(float_up(x)) >= x

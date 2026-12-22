@@ -1,0 +1,669 @@
+{
+  "jobs": 125,
+  "evaluated": 119,
+  "new": 37,
+  "missing": [
+    {
+      "key": [
+        122,
+        83,
+        "e_plus"
+      ],
+      "N": 199162232104325880,
+      "root": 1,
+      "torsion": 8,
+      "model": "[0, 1, 0, -128268690456095220, 17664881842991533326533568]",
+      "tail_at_cap_lower": "218.26661006538478"
+    },
+    {
+      "key": [
+        127,
+        106,
+        "e_minus"
+      ],
+      "N": 158845331839445160,
+      "root": 1,
+      "torsion": 8,
+      "model": "[0, 1, 0, -122600354140755860, 16515207694466282622216000]",
+      "tail_at_cap_lower": "36.119013861973684"
+    },
+    {
+      "key": [
+        129,
+        58,
+        "e_plus"
+      ],
+      "N": 224489626289397480,
+      "root": 1,
+      "torsion": 8,
+      "model": "[0, 1, 0, -109683101172926740, 13940397960001913959908800]",
+      "tail_at_cap_lower": "525.0815967865434"
+    },
+    {
+      "key": [
+        130,
+        71,
+        "e_plus"
+      ],
+      "N": 291260138622456120,
+      "root": 1,
+      "torsion": 8,
+      "model": "[0, 1, 0, -151503679713152980, 22645866596806122744953600]",
+      "tail_at_cap_lower": "3018.7525999940685"
+    },
+    {
+      "key": [
+        137,
+        30,
+        "e_plus"
+      ],
+      "N": 150744603963440760,
+      "root": 1,
+      "torsion": 8,
+      "model": "[0, 1, 0, -89570329033276260, 10304214708657352486082400]",
+      "tail_at_cap_lower": "23.16403804499094"
+    },
+    {
+      "key": [
+        149,
+        142,
+        "e_plus"
+      ],
+      "N": 323933485745475480,
+      "root": 1,
+      "torsion": 8,
+      "model": "[0, 1, 0, -1177518099418968580, 491811970584352601185048928]",
+      "tail_at_cap_lower": "5816.8256026011495"
+    }
+  ],
+  "certificates": [
+    [
+      123,
+      116,
+      "e_minus"
+    ],
+    [
+      123,
+      116,
+      "e_plus"
+    ],
+    [
+      125,
+      102,
+      "e_plus"
+    ],
+    [
+      149,
+      18,
+      "e_plus"
+    ],
+    [
+      140,
+      137,
+      "uv"
+    ],
+    [
+      109,
+      30,
+      "e_plus"
+    ]
+  ],
+  "new_fibers": [
+    [
+      109,
+      30
+    ],
+    [
+      123,
+      116
+    ],
+    [
+      125,
+      102
+    ],
+    [
+      140,
+      137
+    ],
+    [
+      149,
+      18
+    ]
+  ],
+  "small": 31,
+  "previous": {
+    "fibers": 2542,
+    "settled": 2416,
+    "open": 126
+  },
+  "unconditional": {
+    "fibers": 2542,
+    "settled": 2421,
+    "open": 121
+  },
+  "conditional": {
+    "fibers": 2542,
+    "settled": 2433,
+    "open": 109
+  },
+  "magma_overlap": [
+    [
+      109,
+      30
+    ],
+    [
+      123,
+      116
+    ],
+    [
+      125,
+      102
+    ],
+    [
+      149,
+      18
+    ]
+  ],
+  "covering_other_classes": {
+    "(109, 30)": 0,
+    "(123, 116)": 0,
+    "(125, 102)": 0,
+    "(140, 137)": null,
+    "(149, 18)": 0
+  },
+  "covering_replay_109_30": 0,
+  "prior_review_sums": [
+    {
+      "key": [
+        123,
+        116,
+        "e_minus"
+      ],
+      "difference": 1.0688e-16,
+      "source": "reports/reviews/2026-12-22T0145-chatgpt-review-r021-lvalues/evidence/sums-rest/123-116-e_minus.json"
+    },
+    {
+      "key": [
+        123,
+        116,
+        "e_plus"
+      ],
+      "difference": 2.0071e-17,
+      "source": "reports/reviews/2026-12-22T0145-chatgpt-review-r021-lvalues/evidence/sums-rest/123-116-e_plus.json"
+    },
+    {
+      "key": [
+        125,
+        102,
+        "e_plus"
+      ],
+      "difference": 5.5238e-16,
+      "source": "reports/reviews/2026-12-22T0145-chatgpt-review-r021-lvalues/evidence/sums-rest/125-102-e_plus.json"
+    },
+    {
+      "key": [
+        149,
+        18,
+        "e_plus"
+      ],
+      "difference": 4.646e-16,
+      "source": "reports/reviews/2026-12-22T0145-chatgpt-review-r021-lvalues/evidence/sums-rest/149-18-e_plus.json"
+    },
+    {
+      "key": [
+        140,
+        137,
+        "uv"
+      ],
+      "difference": 2.01829e-15,
+      "source": "reports/reviews/2026-12-22T0145-chatgpt-review-r021-lvalues/evidence/sums-rest/140-137-uv.json"
+    }
+  ],
+  "checks": [
+    {
+      "key": [
+        135,
+        118,
+        "uv"
+      ],
+      "N": 3793294838178615,
+      "B": 171387735,
+      "certified": false,
+      "small": true,
+      "stored_tail_below_exact_upper": false
+    },
+    {
+      "key": [
+        136,
+        37,
+        "e_plus"
+      ],
+      "N": 3879309530491230,
+      "B": 173431124,
+      "certified": false,
+      "small": true,
+      "stored_tail_below_exact_upper": true
+    },
+    {
+      "key": [
+        140,
+        37,
+        "e_minus"
+      ],
+      "N": 3896618531205855,
+      "B": 173839722,
+      "certified": false,
+      "small": true,
+      "stored_tail_below_exact_upper": false
+    },
+    {
+      "key": [
+        107,
+        60,
+        "e_plus"
+      ],
+      "N": 3922261162267845,
+      "B": 174443470,
+      "certified": false,
+      "small": true,
+      "stored_tail_below_exact_upper": false
+    },
+    {
+      "key": [
+        116,
+        105,
+        "e_minus"
+      ],
+      "N": 3973930223618355,
+      "B": 175654360,
+      "certified": false,
+      "small": true,
+      "stored_tail_below_exact_upper": false
+    },
+    {
+      "key": [
+        127,
+        96,
+        "e_plus"
+      ],
+      "N": 4178462738215290,
+      "B": 180376151,
+      "certified": false,
+      "small": true,
+      "stored_tail_below_exact_upper": true
+    },
+    {
+      "key": [
+        144,
+        97,
+        "uv"
+      ],
+      "N": 4298974314282438,
+      "B": 183107140,
+      "certified": false,
+      "small": true,
+      "stored_tail_below_exact_upper": true
+    },
+    {
+      "key": [
+        124,
+        79,
+        "uv"
+      ],
+      "N": 4480262499723990,
+      "B": 187148109,
+      "certified": false,
+      "small": true,
+      "stored_tail_below_exact_upper": true
+    },
+    {
+      "key": [
+        123,
+        116,
+        "e_minus"
+      ],
+      "N": 4582386944188305,
+      "B": 189390457,
+      "certified": true,
+      "small": false,
+      "stored_tail_below_exact_upper": true
+    },
+    {
+      "key": [
+        116,
+        105,
+        "e_plus"
+      ],
+      "N": 4855012295178045,
+      "B": 195263323,
+      "certified": false,
+      "small": true,
+      "stored_tail_below_exact_upper": false
+    },
+    {
+      "key": [
+        133,
+        44,
+        "uv"
+      ],
+      "N": 5124346109752254,
+      "B": 200913940,
+      "certified": false,
+      "small": true,
+      "stored_tail_below_exact_upper": true
+    },
+    {
+      "key": [
+        130,
+        77,
+        "uv"
+      ],
+      "N": 5132928567081315,
+      "B": 201091660,
+      "certified": false,
+      "small": true,
+      "stored_tail_below_exact_upper": false
+    },
+    {
+      "key": [
+        123,
+        116,
+        "e_plus"
+      ],
+      "N": 5153159632095615,
+      "B": 201510036,
+      "certified": true,
+      "small": false,
+      "stored_tail_below_exact_upper": true
+    },
+    {
+      "key": [
+        118,
+        27,
+        "e_plus"
+      ],
+      "N": 5357022155514120,
+      "B": 205683289,
+      "certified": false,
+      "small": true,
+      "stored_tail_below_exact_upper": false
+    },
+    {
+      "key": [
+        140,
+        137,
+        "e_minus"
+      ],
+      "N": 5737690368663645,
+      "B": 213279575,
+      "certified": false,
+      "small": true,
+      "stored_tail_below_exact_upper": false
+    },
+    {
+      "key": [
+        105,
+        26,
+        "e_minus"
+      ],
+      "N": 6464933201574120,
+      "B": 227156424,
+      "certified": false,
+      "small": true,
+      "stored_tail_below_exact_upper": true
+    },
+    {
+      "key": [
+        119,
+        104,
+        "e_plus"
+      ],
+      "N": 7263010245251670,
+      "B": 241558842,
+      "certified": false,
+      "small": true,
+      "stored_tail_below_exact_upper": true
+    },
+    {
+      "key": [
+        120,
+        97,
+        "uv"
+      ],
+      "N": 7509511545975390,
+      "B": 245853965,
+      "certified": false,
+      "small": true,
+      "stored_tail_below_exact_upper": true
+    },
+    {
+      "key": [
+        136,
+        79,
+        "e_minus"
+      ],
+      "N": 7518118877386530,
+      "B": 246002727,
+      "certified": false,
+      "small": true,
+      "stored_tail_below_exact_upper": true
+    },
+    {
+      "key": [
+        144,
+        97,
+        "e_plus"
+      ],
+      "N": 7802551671024390,
+      "B": 250874064,
+      "certified": false,
+      "small": true,
+      "stored_tail_below_exact_upper": true
+    },
+    {
+      "key": [
+        125,
+        102,
+        "e_plus"
+      ],
+      "N": 8516804775853560,
+      "B": 262748546,
+      "certified": true,
+      "small": false,
+      "stored_tail_below_exact_upper": false
+    },
+    {
+      "key": [
+        138,
+        113,
+        "uv"
+      ],
+      "N": 9132713639608965,
+      "B": 272614288,
+      "certified": false,
+      "small": true,
+      "stored_tail_below_exact_upper": false
+    },
+    {
+      "key": [
+        149,
+        18,
+        "e_plus"
+      ],
+      "N": 9600704847107160,
+      "B": 279901526,
+      "certified": true,
+      "small": false,
+      "stored_tail_below_exact_upper": false
+    },
+    {
+      "key": [
+        130,
+        71,
+        "uv"
+      ],
+      "N": 10953284803830915,
+      "B": 300066528,
+      "certified": false,
+      "small": true,
+      "stored_tail_below_exact_upper": false
+    },
+    {
+      "key": [
+        140,
+        137,
+        "uv"
+      ],
+      "N": 11721224073512310,
+      "B": 310991041,
+      "certified": true,
+      "small": false,
+      "stored_tail_below_exact_upper": true
+    },
+    {
+      "key": [
+        110,
+        43,
+        "e_plus"
+      ],
+      "N": 17775336994803960,
+      "B": 387392855,
+      "certified": false,
+      "small": true,
+      "stored_tail_below_exact_upper": true
+    },
+    {
+      "key": [
+        136,
+        105,
+        "uv"
+      ],
+      "N": 20266523423435730,
+      "B": 415135172,
+      "certified": false,
+      "small": true,
+      "stored_tail_below_exact_upper": false
+    },
+    {
+      "key": [
+        149,
+        104,
+        "e_plus"
+      ],
+      "N": 20570233177678470,
+      "B": 418403935,
+      "certified": false,
+      "small": true,
+      "stored_tail_below_exact_upper": false
+    },
+    {
+      "key": [
+        105,
+        26,
+        "e_plus"
+      ],
+      "N": 20904914907687720,
+      "B": 421979653,
+      "certified": false,
+      "small": true,
+      "stored_tail_below_exact_upper": true
+    },
+    {
+      "key": [
+        123,
+        26,
+        "e_minus"
+      ],
+      "N": 23543136317096760,
+      "B": 449267037,
+      "certified": false,
+      "small": true,
+      "stored_tail_below_exact_upper": false
+    },
+    {
+      "key": [
+        148,
+        137,
+        "e_minus"
+      ],
+      "N": 24184382723547915,
+      "B": 455676856,
+      "certified": false,
+      "small": true,
+      "stored_tail_below_exact_upper": true
+    },
+    {
+      "key": [
+        135,
+        118,
+        "e_minus"
+      ],
+      "N": 26979483034784280,
+      "B": 482718945,
+      "certified": false,
+      "small": true,
+      "stored_tail_below_exact_upper": true
+    },
+    {
+      "key": [
+        130,
+        77,
+        "e_minus"
+      ],
+      "N": 30248685426839880,
+      "B": 512712299,
+      "certified": false,
+      "small": true,
+      "stored_tail_below_exact_upper": false
+    },
+    {
+      "key": [
+        109,
+        30,
+        "e_plus"
+      ],
+      "N": 32164244885763480,
+      "B": 529573709,
+      "certified": true,
+      "small": false,
+      "stored_tail_below_exact_upper": true
+    },
+    {
+      "key": [
+        127,
+        66,
+        "e_minus"
+      ],
+      "N": 40356949373026440,
+      "B": 596824372,
+      "certified": false,
+      "small": true,
+      "stored_tail_below_exact_upper": false
+    },
+    {
+      "key": [
+        122,
+        83,
+        "e_minus"
+      ],
+      "N": 86420911208366280,
+      "B": 891180589,
+      "certified": false,
+      "small": true,
+      "stored_tail_below_exact_upper": true
+    },
+    {
+      "key": [
+        130,
+        77,
+        "e_plus"
+      ],
+      "N": 103595647039804920,
+      "B": 980366905,
+      "certified": false,
+      "small": true,
+      "stored_tail_below_exact_upper": true
+    }
+  ],
+  "gp_stderr": ""
+}

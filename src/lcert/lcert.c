@@ -13,6 +13,11 @@
  * long double has a 64-bit significand, the rounding mode is round-to-nearest, 1/8 <= qd < 1
  * and B <= 10^9, and q^B stays well inside the normal range. The program refuses to run otherwise.
  *
+ * Memory: the a_n are built segment by segment. Only a_p for the primes p coprime to 30 are kept,
+ * as int32 in a mod-30 wheel (8 slots per 30 integers, about 1.07 bytes per n), plus the small
+ * primes up to max(sqrt B, 30) with their prime-power values. The terms are added in the same
+ * order with the same operations as a full table would give, so S and ABSUM are unchanged.
+ *
  * Build: gcc -O2 -o lcert lcert.c -lm
  */
 #include <fenv.h>
@@ -21,8 +26,20 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+
+#define SEG 262144L                                   /* integers per segment */
 
 static int fail(const char *msg) { fprintf(stderr, "lcert: %s\n", msg); return 2; }
+
+static const int8_t WHEEL[30] = {-1, 0, -1, -1, -1, -1, -1, 1, -1, -1, -1, 2, -1, 3, -1, -1,
+                                 -1, 4, -1, 5, -1, -1, -1, 6, -1, -1, -1, -1, -1, 7};
+
+static long isqrt_l(long x) {
+    long r = 0;
+    while ((r + 1) * (r + 1) <= x) r++;
+    return r;
+}
 
 int main(void) {
     if (LDBL_MANT_DIG != 64) return fail("long double must have a 64-bit significand");
@@ -34,47 +51,93 @@ int main(void) {
     long double qd = (long double)Qd / 9223372036854775808.0L;      /* exact: Qd < 2^64, divisor 2^63 */
     if (qd < 0.125L || qd >= 1.0L) return fail("q must lie in [1/8, 1)");
 
-    /* Memory (review of the Cycle 17 run, where B near 10^9 was killed for lack of memory): a bit
-     * sieve for the primes and one int32 per n for a_n, about 4.1 bytes per n in all. */
-    uint8_t *comp = calloc((size_t)B / 8 + 1, 1);                  /* bit n set: n composite */
-    int32_t *a = malloc(((size_t)B + 1) * sizeof(int32_t));        /* |a_n| <= d(n) sqrt(n) < 2^31 for n <= 10^9 */
-    if (!comp || !a) return fail("out of memory");
-    for (long i = 2; (int64_t)i * i <= B; i++)
-        if (!(comp[i >> 3] & (1u << (i & 7))))
-            for (long j = i * i; j <= B; j += i) comp[j >> 3] |= (uint8_t)(1u << (j & 7));
-    for (long n = 0; n <= B; n++) a[n] = 1;
-    long got = 0;
-    int64_t pv[64];                                                 /* pv[e] = a_{p^e} */
-    for (long p = 2; p <= B; p++) {
-        if (comp[p >> 3] & (1u << (p & 7))) continue;
-        long ap;
-        if (scanf("%ld", &ap) != 1) return fail("missing a_p");
-        got++;
-        if ((long double)ap * ap > 4.0L * (long double)p) return fail("Hasse bound fails");
-        int bad = (N % (uint64_t)p == 0);
-        pv[0] = 1; pv[1] = ap;
-        int emax = 1;
-        for (int64_t q = p; q <= B / p; q *= p, emax++) {           /* prime powers */
-            pv[emax + 1] = bad ? pv[emax] * ap : ap * pv[emax] - (int64_t)p * pv[emax - 1];
-            if (pv[emax + 1] > INT32_MAX || pv[emax + 1] < -INT32_MAX) return fail("a_n out of range");
+    /* Small primes: all primes up to R = max(isqrt(B), 30), by a plain sieve. */
+    long R = isqrt_l(B);
+    if (R < 30) R = 30;
+    uint8_t *sc = calloc((size_t)R + 1, 1);
+    long *sp = malloc(((size_t)R + 1) * sizeof(long));
+    if (!sc || !sp) return fail("out of memory");
+    long ns = 0;
+    for (long i = 2; i <= R; i++) {
+        if (sc[i]) continue;
+        sp[ns++] = i;
+        for (long j = i * i; j <= R; j += i) sc[j] = 1;
+    }
+    int64_t (*pv)[32] = malloc((size_t)ns * sizeof *pv);          /* pv[i][e] = a_{p_i^e}, p_i^e <= B */
+    int32_t *wheel = calloc((size_t)(B / 30 + 1) * 8, sizeof(int32_t));
+    uint8_t *seg = malloc(SEG);
+    int64_t *val = malloc(SEG * sizeof(int64_t));
+    uint32_t *rem = malloc(SEG * sizeof(uint32_t));
+    if (!pv || !wheel || !seg || !val || !rem) return fail("out of memory");
+
+    /* Pass 1: read a_p for the primes p <= B in increasing order (segmented sieve of Eratosthenes). */
+    long got = 0, si = 0;
+    for (long L = 2; L <= B; L += SEG) {
+        long H = L + SEG - 1 < B ? L + SEG - 1 : B;
+        memset(seg, 0, (size_t)(H - L + 1));
+        for (long i = 0; i < ns && sp[i] * sp[i] <= H; i++) {
+            long p = sp[i], j = (L + p - 1) / p * p;
+            if (j < p * p) j = p * p;
+            for (; j <= H; j += p) seg[j - L] = 1;
         }
-        for (long j = p; j <= B; j += p) {                          /* a_n = prod a_{p^e}, multiplicative */
-            long t = j / p;
-            int e = 1;
-            while (t % p == 0) { t /= p; e++; }
-            int64_t v = (int64_t)a[j] * pv[e];
-            if (v > INT32_MAX || v < -INT32_MAX) return fail("a_n out of range");
-            a[j] = (int32_t)v;
+        for (long p = L; p <= H; p++) {
+            if (seg[p - L]) continue;
+            long ap;
+            if (scanf("%ld", &ap) != 1) return fail("missing a_p");
+            got++;
+            if ((long double)ap * ap > 4.0L * (long double)p) return fail("Hasse bound fails");
+            if (si < ns && sp[si] == p) {                          /* small prime: prime powers */
+                int bad = (N % (uint64_t)p == 0);
+                int64_t *v = pv[si++];
+                v[0] = 1; v[1] = ap;
+                int emax = 1;
+                for (int64_t q = p; q <= B / p; q *= p, emax++) {
+                    v[emax + 1] = bad ? v[emax] * ap : ap * v[emax] - (int64_t)p * v[emax - 1];
+                    if (v[emax + 1] > INT32_MAX || v[emax + 1] < -INT32_MAX) return fail("a_n out of range");
+                }
+            } else {                                               /* p > R >= 30: coprime to 30 */
+                wheel[(p / 30) * 8 + WHEEL[p % 30]] = (int32_t)ap;
+            }
         }
     }
     if (got != k) return fail("wrong number of a_p");
+    long ns_b = 0;                                                 /* small primes that are <= B */
+    while (ns_b < ns && sp[ns_b] <= B) ns_b++;
+    if (si != ns_b) return fail("small primes incomplete");
+    if (scanf("%ld", &(long){0}) == 1) return fail("too many a_p");
+
+    /* Pass 2: a_n segment by segment (multiplicative), and the sum in increasing n. */
     long double power = 1.0L, S = 0.0L, absum = 0.0L;
-    for (long n = 1; n <= B; n++) {
-        power *= qd;
-        if (!a[n]) continue;
-        long double t = (2.0L * (long double)a[n] / (long double)n) * power;
-        S += t;
-        absum += (t < 0 ? -t : t);
+    for (long L = 1; L <= B; L += SEG) {
+        long H = L + SEG - 1 < B ? L + SEG - 1 : B, len = H - L + 1;
+        for (long i = 0; i < len; i++) { val[i] = 1; rem[i] = (uint32_t)(L + i); }
+        for (long t = 0; t < ns && sp[t] <= H; t++) {
+            long p = sp[t];
+            for (long j = (L + p - 1) / p * p; j <= H; j += p) {
+                uint32_t r = rem[j - L] / (uint32_t)p;
+                int e = 1;
+                while (r % (uint32_t)p == 0) { r /= (uint32_t)p; e++; }
+                rem[j - L] = r;
+                int64_t v = val[j - L] * pv[t][e];
+                if (v > INT32_MAX || v < -INT32_MAX) return fail("a_n out of range");
+                val[j - L] = v;
+            }
+        }
+        for (long i = 0; i < len; i++) {
+            uint32_t r = rem[i];
+            if (r > 1) {                                           /* one prime factor > R remains */
+                if (r <= (uint32_t)R || WHEEL[r % 30] < 0) return fail("factorisation error");
+                int64_t v = val[i] * wheel[(r / 30) * 8 + WHEEL[r % 30]];
+                if (v > INT32_MAX || v < -INT32_MAX) return fail("a_n out of range");
+                val[i] = v;
+            }
+            long n = L + i;
+            power *= qd;
+            if (!val[i]) continue;
+            long double t = (2.0L * (long double)(int32_t)val[i] / (long double)n) * power;
+            S += t;
+            absum += (t < 0 ? -t : t);
+        }
     }
     /* Underflow guard (review of 2026-12-22): power is non-increasing, so if the last one is at least
      * 2^64 LDBL_MIN, every power and every non-zero term (|2 a_n / n| >= 2 / B > 2^-30) is a normal
@@ -82,6 +145,6 @@ int main(void) {
      * computed exactly. Otherwise the bound is not proved, so refuse. */
     if (power < LDBL_MIN * 0x1p64L) return fail("q^B too small: possible underflow");
     printf("S %.21Le\nABSUM %.21Le\n", S, absum);
-    free(comp); free(a);
+    free(sc); free(sp); free(pv); free(wheel); free(seg); free(val); free(rem);
     return 0;
 }

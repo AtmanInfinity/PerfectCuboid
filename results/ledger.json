@@ -514,17 +514,17 @@
         {
           "kind": "script",
           "path": "src/lcert/lcert.c",
-          "sha256": "ae69008ec14b3031ff5f34d6a0d09aaa6f4b37f1aa342b43814827406f74460e"
+          "sha256": "32a32b571195cb2c6a367e308fe3daf00c85e7339da25a0c6407b173b3fab140"
         },
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "d4064ac0467b93c680753e446bab6859e6314c8bd5987384202af1fb5c08fcb0"
+          "sha256": "eb4f7c293544d921bee7cc0e8f58e6c5f9f4ca59592791307b0ae0ad6792bf54"
         },
         {
           "kind": "report",
           "path": "docs/math/certified-l-values.md",
-          "sha256": "580104222a410334844c3b6767b2e282d38aa34ce46b0998fa5d8e81f9709507"
+          "sha256": "de3f47656d1a69fce89d52d18cd456f2143e4160c1a6cece659ee6316c7a0923"
         },
         {
           "kind": "data",
@@ -622,17 +622,17 @@
         {
           "kind": "script",
           "path": "src/lcert/lcert.c",
-          "sha256": "ae69008ec14b3031ff5f34d6a0d09aaa6f4b37f1aa342b43814827406f74460e"
+          "sha256": "32a32b571195cb2c6a367e308fe3daf00c85e7339da25a0c6407b173b3fab140"
         },
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "d4064ac0467b93c680753e446bab6859e6314c8bd5987384202af1fb5c08fcb0"
+          "sha256": "eb4f7c293544d921bee7cc0e8f58e6c5f9f4ca59592791307b0ae0ad6792bf54"
         },
         {
           "kind": "report",
           "path": "docs/math/certified-l-values.md",
-          "sha256": "580104222a410334844c3b6767b2e282d38aa34ce46b0998fa5d8e81f9709507"
+          "sha256": "de3f47656d1a69fce89d52d18cd456f2143e4160c1a6cece659ee6316c7a0923"
         },
         {
           "kind": "data",
@@ -1075,12 +1075,12 @@
         {
           "kind": "script",
           "path": "src/lcert/lcert.c",
-          "sha256": "ae69008ec14b3031ff5f34d6a0d09aaa6f4b37f1aa342b43814827406f74460e"
+          "sha256": "32a32b571195cb2c6a367e308fe3daf00c85e7339da25a0c6407b173b3fab140"
         },
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "d4064ac0467b93c680753e446bab6859e6314c8bd5987384202af1fb5c08fcb0"
+          "sha256": "eb4f7c293544d921bee7cc0e8f58e6c5f9f4ca59592791307b0ae0ad6792bf54"
         },
         {
           "kind": "script",
@@ -1095,7 +1095,7 @@
         {
           "kind": "report",
           "path": "docs/math/certified-l-values.md",
-          "sha256": "580104222a410334844c3b6767b2e282d38aa34ce46b0998fa5d8e81f9709507"
+          "sha256": "de3f47656d1a69fce89d52d18cd456f2143e4160c1a6cece659ee6316c7a0923"
         },
         {
           "kind": "script",
@@ -1300,12 +1300,12 @@
         {
           "kind": "script",
           "path": "src/lcert/lcert.c",
-          "sha256": "ae69008ec14b3031ff5f34d6a0d09aaa6f4b37f1aa342b43814827406f74460e"
+          "sha256": "32a32b571195cb2c6a367e308fe3daf00c85e7339da25a0c6407b173b3fab140"
         },
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "d4064ac0467b93c680753e446bab6859e6314c8bd5987384202af1fb5c08fcb0"
+          "sha256": "eb4f7c293544d921bee7cc0e8f58e6c5f9f4ca59592791307b0ae0ad6792bf54"
         },
         {
           "kind": "script",
@@ -1320,7 +1320,7 @@
         {
           "kind": "report",
           "path": "docs/math/certified-l-values.md",
-          "sha256": "580104222a410334844c3b6767b2e282d38aa34ce46b0998fa5d8e81f9709507"
+          "sha256": "de3f47656d1a69fce89d52d18cd456f2143e4160c1a6cece659ee6316c7a0923"
         },
         {
           "kind": "report",
@@ -1440,7 +1440,7 @@
         {
           "kind": "report",
           "path": "docs/math/certified-l-values.md",
-          "sha256": "580104222a410334844c3b6767b2e282d38aa34ce46b0998fa5d8e81f9709507"
+          "sha256": "de3f47656d1a69fce89d52d18cd456f2143e4160c1a6cece659ee6316c7a0923"
         }
       ],
       "produced_by": [
@@ -1559,7 +1559,7 @@
         {
           "kind": "script",
           "path": "src/lcert/lcert.c",
-          "sha256": "ae69008ec14b3031ff5f34d6a0d09aaa6f4b37f1aa342b43814827406f74460e"
+          "sha256": "32a32b571195cb2c6a367e308fe3daf00c85e7339da25a0c6407b173b3fab140"
         },
         {
           "kind": "script",
@@ -1574,7 +1574,7 @@
         {
           "kind": "report",
           "path": "docs/math/certified-l-values.md",
-          "sha256": "580104222a410334844c3b6767b2e282d38aa34ce46b0998fa5d8e81f9709507"
+          "sha256": "de3f47656d1a69fce89d52d18cd456f2143e4160c1a6cece659ee6316c7a0923"
         },
         {
           "kind": "report",
@@ -1675,7 +1675,7 @@
         {
           "kind": "script",
           "path": "src/lcert/lcert.c",
-          "sha256": "ae69008ec14b3031ff5f34d6a0d09aaa6f4b37f1aa342b43814827406f74460e"
+          "sha256": "32a32b571195cb2c6a367e308fe3daf00c85e7339da25a0c6407b173b3fab140"
         },
         {
           "kind": "script",
@@ -2044,6 +2044,12 @@
           "method": "Same code and combiner as R-015 (reviewed); tests/test_r024_counts.py reproduces the counts from the stored tables",
           "outcome": "consistent (not an independent review)",
           "evidence": "tests/test_r024_counts.py"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model Luna 6, reasoning Extra High",
+          "method": "Independent review at commit 1e66470: own PARI/GP 2.19.1 rerun of all 9,306 isogeny-class records (all match, totals match, no timeouts). Unclear only on the absence of timeouts in the original run, whose log is not in the repository",
+          "outcome": "unclear",
+          "evidence": "reports/reviews/2026-12-22T1401-chatgpt-review-r024-r025/report.md"
         }
       ],
       "first_cycle": 17,
@@ -2105,12 +2111,12 @@
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "d4064ac0467b93c680753e446bab6859e6314c8bd5987384202af1fb5c08fcb0"
+          "sha256": "eb4f7c293544d921bee7cc0e8f58e6c5f9f4ca59592791307b0ae0ad6792bf54"
         },
         {
           "kind": "script",
           "path": "src/lcert/lcert.c",
-          "sha256": "ae69008ec14b3031ff5f34d6a0d09aaa6f4b37f1aa342b43814827406f74460e"
+          "sha256": "32a32b571195cb2c6a367e308fe3daf00c85e7339da25a0c6407b173b3fab140"
         },
         {
           "kind": "script",
@@ -2125,7 +2131,7 @@
         {
           "kind": "report",
           "path": "docs/math/certified-l-values.md",
-          "sha256": "580104222a410334844c3b6767b2e282d38aa34ce46b0998fa5d8e81f9709507"
+          "sha256": "de3f47656d1a69fce89d52d18cd456f2143e4160c1a6cece659ee6316c7a0923"
         },
         {
           "kind": "report",
@@ -2148,6 +2154,12 @@
           "method": "tests/test_lcert_exact_bounds.py rechecks every stored certificate with exact bounds; tests/test_r020_counts.py reproduces the counts",
           "outcome": "consistent (not an independent review)",
           "evidence": "tests/test_lcert_exact_bounds.py"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model Luna 6, reasoning Extra High",
+          "method": "Independent review at commit 1e66470: the sixth certificate (E_+ on (109, 30)) and the counts confirmed; exact bounds, underflow guard and coefficient sieve checked. Found that stored binary64 bounds could round below the exact bound (fixed: stored bounds now round upward)",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-22T1401-chatgpt-review-r024-r025/report.md"
         }
       ],
       "first_cycle": 17,
@@ -2233,7 +2245,7 @@
         {
           "kind": "report",
           "path": "reports/cycles/cycle-18.md",
-          "sha256": "8c07a209a1734e6544d080e6360e11e7e4c3a5122f5c3329998773391ab7c6ab"
+          "sha256": "0e11ac11bb8e6a4e36c2a69a0982533976c9a27ed3448676f575e19ee7971114"
         }
       ],
       "produced_by": [
@@ -2311,12 +2323,12 @@
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "d4064ac0467b93c680753e446bab6859e6314c8bd5987384202af1fb5c08fcb0"
+          "sha256": "eb4f7c293544d921bee7cc0e8f58e6c5f9f4ca59592791307b0ae0ad6792bf54"
         },
         {
           "kind": "script",
           "path": "src/lcert/lcert.c",
-          "sha256": "ae69008ec14b3031ff5f34d6a0d09aaa6f4b37f1aa342b43814827406f74460e"
+          "sha256": "32a32b571195cb2c6a367e308fe3daf00c85e7339da25a0c6407b173b3fab140"
         },
         {
           "kind": "script",
@@ -2331,12 +2343,12 @@
         {
           "kind": "report",
           "path": "docs/math/certified-l-values.md",
-          "sha256": "580104222a410334844c3b6767b2e282d38aa34ce46b0998fa5d8e81f9709507"
+          "sha256": "de3f47656d1a69fce89d52d18cd456f2143e4160c1a6cece659ee6316c7a0923"
         },
         {
           "kind": "report",
           "path": "reports/cycles/cycle-18.md",
-          "sha256": "8c07a209a1734e6544d080e6360e11e7e4c3a5122f5c3329998773391ab7c6ab"
+          "sha256": "0e11ac11bb8e6a4e36c2a69a0982533976c9a27ed3448676f575e19ee7971114"
         }
       ],
       "produced_by": [

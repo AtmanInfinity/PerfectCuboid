@@ -82,8 +82,12 @@ seven curves of Cycle 17 independently.
 
 ## Limits
 
-The program stores one bit per n for the prime sieve and one 32-bit integer per n for a_n (|a_n| ≤
-d(n)√n < 2³¹ for n ≤ 10⁹, checked as it goes), about 4.1 bytes per term, so B up to 10⁹ fits in 8 GB.
+The program builds a_n segment by segment (2¹⁸ integers at a time) from the small primes up to
+max(√B, 30) and their prime-power values, and keeps a_p only for the larger primes, in a mod-30
+wheel of 32-bit integers (about 1.07 bytes per term); |a_n| ≤ d(n)√n < 2³¹ for n ≤ 10⁹ is checked as
+it goes. The terms are added in the same order with the same operations as before, so the output is
+unchanged; the driver streams the a_p range by range. B = 10⁹ needs about 1.1 GB in all, so two
+curves fit in 8 GB at once. Stored tail and rounding bounds are rounded upward to binary64.
 The rounding argument covers B ≤ 10⁹, so curves that need more terms are refused before any work.
 
 The a_p come from PARI and are not checked independently. The cost grows like √N: about a minute

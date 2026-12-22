@@ -1,0 +1,78 @@
+{
+  "guard": [
+    {
+      "B": 5439,
+      "code": 0,
+      "stdout": "S 2.497558544079480450788e-01\nABSUM 2.502441455920555076484e-01\n",
+      "stderr": ""
+    },
+    {
+      "B": 5440,
+      "code": 2,
+      "stdout": "",
+      "stderr": "lcert: q^B too small: possible underflow\n"
+    },
+    {
+      "B": 1000000001,
+      "code": 2,
+      "stdout": "",
+      "stderr": "lcert: header out of range\n"
+    }
+  ],
+  "refused": [
+    {
+      "key": [
+        122,
+        83,
+        "e_plus"
+      ],
+      "terms": 1382531478,
+      "error": "needs 1382531478 terms, more than the 10^9 that lcert covers"
+    },
+    {
+      "key": [
+        127,
+        106,
+        "e_minus"
+      ],
+      "terms": 1227518584,
+      "error": "needs 1227518584 terms, more than the 10^9 that lcert covers"
+    },
+    {
+      "key": [
+        129,
+        58,
+        "e_plus"
+      ],
+      "terms": 1472322979,
+      "error": "needs 1472322979 terms, more than the 10^9 that lcert covers"
+    },
+    {
+      "key": [
+        130,
+        71,
+        "e_plus"
+      ],
+      "terms": 1688230739,
+      "error": "needs 1688230739 terms, more than the 10^9 that lcert covers"
+    },
+    {
+      "key": [
+        137,
+        30,
+        "e_plus"
+      ],
+      "terms": 1194191522,
+      "error": "needs 1194191522 terms, more than the 10^9 that lcert covers"
+    },
+    {
+      "key": [
+        149,
+        142,
+        "e_plus"
+      ],
+      "terms": 1785222087,
+      "error": "needs 1785222087 terms, more than the 10^9 that lcert covers"
+    }
+  ]
+}

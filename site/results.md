@@ -606,6 +606,8 @@ A second test, on curves related to the ones R-023 used, closes 990 more bins in
   
 **Checked by:** Claude (Anthropic), model Claude Opus 5.5: Same code and combiner as R-015 (reviewed); tests/test_r024_counts.py reproduces the counts from the stored tables. Outcome: consistent (not an independent review).
   
+**Checked by:** ChatGPT (OpenAI), model Luna 6, reasoning Extra High: Independent review at commit 1e66470: own PARI/GP 2.19.1 rerun of all 9,306 isogeny-class records (all match, totals match, no timeouts). Unclear only on the absence of timeouts in the original run, whose log is not in the repository. Outcome: unclear.
+  
 **Scope:** Method known (Cipollini, arXiv:2609.14526, uses higher 2-isogeny descent for m <= 100, which he reports settling completely; this project used the same isogenous-curve 2-descent for 101 <= m <= 150 in R-015). No per-fiber published list for 151 <= m <= 250 found. See reports/literature/2026-12-22-novelty-review-r024.md.
   
 **Files:** [`data/census/isogeny_rank_m151_250.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/isogeny_rank_m151_250.csv), [`data/census/jobs/undecided_after_r023_m151_250.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/jobs/undecided_after_r023_m151_250.csv), [`data/census/jobs/undecided_after_r024_m151_250.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/jobs/undecided_after_r024_m151_250.csv), [`src/isogeny_rank.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/isogeny_rank.py), [`src/fiber_status.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_status.py), [`src/fiber_curves.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_curves.py), [`reports/cycles/cycle-17.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/reports/cycles/cycle-17.md)
@@ -627,6 +629,8 @@ The rest of the certified L-value run closes 5 more bins in 101 to 150, four of 
 **Checked by:** ChatGPT (OpenAI), model Luna 6, reasoning Extra High: Independent review at commit e4de306 of the first five of these six certificates (independent C sum, enclosures of L(E,1) bounded away from 0, L(E,1)/Omega close to k/t^2); the sixth, (109, 30) E_+, was found later and is not yet independently checked. Outcome: confirmed (5 of 6 curves).
   
 **Checked by:** Claude (Anthropic), model Claude Opus 5.5: tests/test_lcert_exact_bounds.py rechecks every stored certificate with exact bounds; tests/test_r020_counts.py reproduces the counts. Outcome: consistent (not an independent review).
+  
+**Checked by:** ChatGPT (OpenAI), model Luna 6, reasoning Extra High: Independent review at commit 1e66470: the sixth certificate (E_+ on (109, 30)) and the counts confirmed; exact bounds, underflow guard and coefficient sieve checked. Found that stored binary64 bounds could round below the exact bound (fixed: stored bounds now round upward). Outcome: confirmed.
   
 **Scope:** Certified central L-values follow [cremona1997], [bcdt2001], [grosszagier1986], [kolyvagin1988]; the covering and pair-curve arguments follow [stoll2019], [cipollini2026], [peschmann2026b]. No per-fiber results for 101 <= m <= 150 were found in the literature searched (reports/literature/2026-12-22-novelty-review-r025.md).
   

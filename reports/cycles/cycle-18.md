@@ -48,12 +48,23 @@ test cannot help. The run goes smallest conductor first with two processes. The 
 sums are below 10⁻⁴. The batch is frozen in `data/lvalues/lcert_c18_batch1_m151_250.csv`; the
 remaining 250 curves are larger and still running, and will be recorded as a second batch.
 
-## 4. Reviews
+## 4. Lower memory for certified L-values
 
-A package for an external review of `R-024`, `R-025` and the L-value code changes of Cycle 17 was
-prepared (`review-package-2026-12-22T1437Z.zip`); no reply yet. Reviews are not gates.
+The program that sums the L-series now builds the coefficients a_n segment by segment and keeps
+a_p only for the large primes, and the driver sends a_p in ranges instead of one block of text. A
+sum of 10⁹ terms needs about 1.1 GB instead of about 6 GB, so two large curves run at once, and the
+program is about 40% faster. On 63 test inputs, and end to end on six curves, the output is
+byte-for-byte the same as before.
 
-## 5. Next
+## 5. Reviews
+
+ChatGPT (model 6 Luna, Extra High) reviewed `R-024`, `R-025` and the L-value code changes of Cycle 17
+at commit `1e66470` ([response](../reviews/2026-12-22T1401-chatgpt-review-r024-r025/response.md)):
+`R-025` confirmed; `R-024` reproduced in full, "unclear" only because run logs are not stored. It
+found that stored bounds could round below the exact bound by about 10⁻¹⁶; they now round upward.
+Reviews are not gates.
+
+## 6. Next
 
 - Record the second L-value batch for 151 ≤ m ≤ 250 when the run finishes.
 - For 101 ≤ m ≤ 150: the queued methods in `docs/methods.md`.

@@ -1,0 +1,25 @@
+=== check_reports ===
+PROBLEM: reports/cycles/cycle-12.md: baseline_commit '135c1b9' not found in git history
+PROBLEM: reports/cycles/cycle-13.md: baseline_commit '5c51348' not found in git history
+PROBLEM: reports/cycles/cycle-14.md: baseline_commit 'f2ca276' not found in git history
+PROBLEM: reports/cycles/cycle-15.md: baseline_commit '0ccbced' not found in git history
+PROBLEM: reports/cycles/cycle-16.md: baseline_commit '226732c' not found in git history
+PROBLEM: reports/cycles/cycle-17.md: baseline_commit 'ad2c819' not found in git history
+PROBLEM: reports/literature/2026-12-19-exploratory-reconciliation-and-cipollini-audit.md: baseline_commit '4f31b26' not found in git history
+PROBLEM: reports/literature/2026-12-19-novelty-review-r018.md: baseline_commit '135c1b9' not found in git history
+PROBLEM: reports/literature/2026-12-19-novelty-review-r019.md: baseline_commit '5c51348' not found in git history
+PROBLEM: reports/literature/2026-12-21-audit-off-repository-147-4.md: baseline_commit 'ad2c819' not found in git history
+PROBLEM: reports/literature/2026-12-21-literature-update-methods.md: baseline_commit '0ccbced' not found in git history
+PROBLEM: reports/literature/2026-12-21-novelty-review-r020.md: baseline_commit 'f2ca276' not found in git history
+PROBLEM: reports/literature/2026-12-21-novelty-review-r021-r022.md: baseline_commit '0ccbced' not found in git history
+PROBLEM: reports/literature/2026-12-21-novelty-review-r023.md: baseline_commit 'ad2c819' not found in git history
+PROBLEM: reports/literature/2026-12-22-novelty-review-r024.md: baseline_commit 'fb4f8ca' not found in git history
+PROBLEM: reports/literature/2026-12-22-novelty-review-r025.md: baseline_commit 'ea91af8' not found in git history
+report and citation checks: 16 problem(s)
+exit=1
+=== check_ledger ===
+checked 25 results: OK
+exit=0
+=== check_novelty_gate ===
+novelty gate: OK
+exit=0

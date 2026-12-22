@@ -30,8 +30,9 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 - `R-025`: certified L-values on the rest of the open-fiber curves exclude 5 more fibers with
   101 ≤ m ≤ 150 (2,421 settled, 121 open; 109 if the Magma results are accepted). Four of the five
   were already excluded by Magma, so the methods agree there.
-- `src/lcert`: about 4 bytes per term instead of 12, so curves needing up to 10^9 terms fit in 8 GB;
-  curves needing more are refused at once.
+- `src/lcert`: a segmented coefficient sieve and streamed input, about 1.1 bytes per term instead of
+  12, with the same output; curves needing more than 10^9 terms are refused at once; stored bounds
+  are rounded upward (external review of 2026-12-22, 14:01).
 - A partial audit of an off-repository argument for the fiber (147, 4); the fiber stays open.
 
 ### Fixed

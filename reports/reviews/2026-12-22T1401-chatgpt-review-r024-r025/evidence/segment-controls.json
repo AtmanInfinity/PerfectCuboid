@@ -1,0 +1,62 @@
+[
+  {
+    "model": [
+      0,
+      -1,
+      1,
+      -10,
+      -20
+    ],
+    "conductor": 11,
+    "matched": 10000,
+    "stderr": "processed 0/10000 cached 0\n"
+  },
+  {
+    "model": [
+      1,
+      0,
+      1,
+      4,
+      -6
+    ],
+    "conductor": 14,
+    "matched": 10000,
+    "stderr": "processed 0/10000 cached 0\n"
+  },
+  {
+    "model": [
+      0,
+      0,
+      1,
+      -1,
+      0
+    ],
+    "conductor": 37,
+    "matched": 10000,
+    "stderr": "processed 0/10000 cached 0\n"
+  },
+  {
+    "model": [
+      0,
+      1,
+      1,
+      -2,
+      0
+    ],
+    "conductor": 389,
+    "matched": 10000,
+    "stderr": "processed 0/10000 cached 0\n"
+  },
+  {
+    "model": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "conductor": 36,
+    "matched": 10000,
+    "stderr": "processed 0/10000 cached 0\n"
+  }
+]

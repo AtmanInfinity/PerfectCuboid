@@ -7,6 +7,7 @@ then E has rank 0 (modularity; Gross-Zagier and Kolyvagin).
 import math
 import os
 import subprocess
+import tempfile
 from fractions import Fraction
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -17,6 +18,7 @@ def build():
     """Compile lcert.c once (fails fast if the compiler fails)."""
     src = os.path.join(HERE, "lcert.c")
     if not os.path.exists(BINARY) or os.path.getmtime(BINARY) < os.path.getmtime(src):
+        os.makedirs(os.path.dirname(BINARY), exist_ok=True)
         subprocess.run(["gcc", "-O2", "-o", BINARY, src, "-lm"], check=True)
     return BINARY
 
@@ -109,6 +111,36 @@ def bounds(pari, N, B):
     return Qd, tail
 
 
+def float_up(x):
+    """The least binary64 number >= x (x a non-negative Fraction): a stored upper bound never rounds down."""
+    f = float(x)
+    return math.nextafter(f, math.inf) if Fraction(f) < x else f
+
+
+CHUNK = 2_000_000                # primes are sent to lcert.c in ranges of this many integers
+
+
+def run_sum(pari, E, N, B, Qd):
+    """Run lcert.c, streaming a_p for p <= B range by range so that neither side holds them all as text.
+    Returns (stdout, stderr, returncode)."""
+    k = int(pari.primepi(B))
+    chunk = pari("(E,a,b)->my(v=vectorsmall(primepi(b)-primepi(a-1)),i=0); forprime(p=a,b,v[i++]=ellap(E,p)); v")
+    with tempfile.TemporaryFile("w+") as err:
+        proc = subprocess.Popen([build()], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=err, text=True)
+        try:
+            proc.stdin.write(f"{N} {B} {k} {Qd}\n")
+            for a in range(2, B + 1, CHUNK):
+                v = chunk(E, a, min(a + CHUNK - 1, B))
+                proc.stdin.write(" ".join(str(int(x)) for x in v) + "\n")
+            proc.stdin.close()
+        except BrokenPipeError:                       # lcert.c refused early; its reason is in stderr
+            pass
+        stdout = proc.stdout.read()
+        code = proc.wait()
+        err.seek(0)
+        return stdout, err.read(), code
+
+
 def certify(pari, E, tail=1e-3, first_tail=None):
     """{'S', 'tail_bound', 'round_bound', 'certified', 'N', 'B'} for L(E,1); E must have root number +1.
 
@@ -129,15 +161,14 @@ def certify(pari, E, tail=1e-3, first_tail=None):
     if B > 10**9:                                     # fail fast: lcert.c's rounding proof covers B <= 10^9
         raise ValueError(f"needs {B} terms, more than the 10^9 that lcert covers")
     Qd, tail_bound = bounds(pari, N, B)
-    aps = pari("(E,B)->my(v=vectorsmall(primepi(B)),i=0); forprime(p=2,B,v[i++]=ellap(E,p)); v")(E, B)
-    data = f"{N} {B} {len(aps)} {Qd}\n" + " ".join(str(int(x)) for x in aps) + "\n"
-    proc = subprocess.run([build()], input=data, capture_output=True, text=True, check=False)
-    if proc.returncode != 0:                          # fail fast, with the program's own reason in the log
-        raise RuntimeError(f"lcert exit {proc.returncode}: {proc.stderr.strip()}")
-    out = proc.stdout.split("\n")
+    stdout, stderr, code = run_sum(pari, E, N, B, Qd)
+    if code != 0:                                     # fail fast, with the program's own reason in the log
+        raise RuntimeError(f"lcert exit {code}: {stderr.strip()}")
+    out = stdout.split("\n")
     vals = dict(line.split(" ", 1) for line in out if " " in line)
     S, absum = Fraction(vals["S"]), Fraction(vals["ABSUM"])
     # rounding (with the dyadic q) plus the last printed digit of S and ABSUM
     round_bound = ALLOWANCE * (B + 2) * U * absum * (1 + Fraction(1, 10**18)) + abs(S) / 10**20
-    return {"S": float(S), "tail_bound": float(tail_bound), "round_bound": float(round_bound),
+    # stored bounds are rounded outward (review of 2026-12-22, 14:01); the decision uses the exact values
+    return {"S": float(S), "tail_bound": float_up(tail_bound), "round_bound": float_up(round_bound),
             "certified": abs(S) > tail_bound + round_bound, "N": N, "B": B}
