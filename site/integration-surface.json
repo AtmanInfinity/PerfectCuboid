@@ -17,22 +17,22 @@
     "okf_bundle_index": {
       "path": "site/okf/index.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/site/okf/index.md",
-      "sha256": "e70c90b9e8deecbc7dd210b24b9658b351df408c3f77314f039ed9643aa2f3c5"
+      "sha256": "2bb3db34594b858e87d9d2234a31a231c404f3a7bfcbe0dab741998ce4b4e1e1"
     },
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "6e98b57add4e6efa697b6277479bc9ace9575bdee80213575b0f18977fab2c71"
+      "sha256": "6adf4188914b3befd0ef01b703d1be8901eb4ebe2b68595862e38ce74474f62d"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/provenance/prov.jsonld",
-      "sha256": "53721955d9b1acc0f099d7d13da7badc75ef4007b4c6e466f20775c8cf5f8f27"
+      "sha256": "4c5e0239316d2990f9fb6f6ee466ada948bd01b19473c628df58bce2932b6343"
     },
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "f643345fa4aa207d2b0e045e304bcea8e1f2ab4420f9e8b245294094a4837085"
+      "sha256": "090bc91889a084fba39b3d7bb74fa45981b05391d30c6504a5e92e91b10e1140"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -94,21 +94,21 @@
       "id": "reviews",
       "path": "docs/conventions/reviews.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/reviews.md",
-      "sha256": "45036b4f1192274060864742a8a1457997c4a360abbed0856fc5444fd9a36bab",
+      "sha256": "b2da580100add2681c9abbfc516d84e349e545070dfc2c558a58c0cd6bae26cf",
       "purpose": "Static file-based external review request/response contract and archival rules."
     },
     {
       "id": "program",
       "path": "docs/program.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/program.md",
-      "sha256": "501730fbc3063220567b2879c32e4eec615e55f9bc0dea3f3d38a770d93e5d4f",
+      "sha256": "ef1cac4ed85fd09fcd323c3ab620b090130064da40c110e9cf8f474fc8ad5b23",
       "purpose": "Project aim, scientific status tags, work cycles, and open research directions."
     },
     {
       "id": "reproduce",
       "path": "docs/reproduce.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/reproduce.md",
-      "sha256": "d429531ef772d6dbdc51f5b9def7f820a2f07877c12761087bf35ab415a42c28",
+      "sha256": "db912dc7071b5013634f900b57a7726e88c81a8954313f831147a352d85cc285",
       "purpose": "Exact software versions and commands to reproduce every recorded result."
     }
   ],
@@ -170,7 +170,7 @@
     {
       "id": "fiber-status",
       "path": "src/fiber_status.py",
-      "sha256": "44236ac7bff738b4ffaba72dd3f65a5e715b2753c87ab3e9c3f19d926eebb8ae",
+      "sha256": "e9fc4392ae4463f903ec2cd46f725879db68084a0190dc5cc0e9a79a2fd63df4",
       "category": "research",
       "invocation": "PYTHONPATH=src python3 src/fiber_status.py M1 M2 OUT.csv --e3-census ... --covering ... --lcert ...",
       "purpose": "Canonical combiner that computes per-fiber settled/open counts across all census and L-value tables."
@@ -300,8 +300,8 @@
   ],
   "datasets": {
     "datapackage_path": "data/datapackage.json",
-    "datapackage_sha256": "b0dd554de54bb1fffe8876c9487be7bb55d541fcabdbffc3aaaaf5d71b81c356",
-    "count": 32,
+    "datapackage_sha256": "bce5c5bc83f6366709dc65587bd14827a2361c21ce15ce71d7dc0623df0d29e9",
+    "count": 40,
     "resources": [
       {
         "name": "excluded_fibers_m101_150",
@@ -503,8 +503,8 @@
         "name": "open_fibers_m101_150",
         "path": "data/census/open_fibers_m101_150.csv",
         "format": "csv",
-        "sha256": "657ffb5419f1db84575181989b1a82ad2ecfcfe19e4bae5ffdc87dc716693ce3",
-        "description": "The 128 fibers with 101 <= m <= 150 that no test in R-020 settles (output of src/fiber_status.py with the R-020 inputs in docs/reproduce.md)."
+        "sha256": "0aed8d60b8862d0d2bd0842407afa25449d9dd63de3329a65d47fe2e89dec8fa",
+        "description": "The fibers with 101 <= m <= 150 that no unconditional test settles (126 after R-021; output of src/fiber_status.py with the inputs in docs/reproduce.md)."
       },
       {
         "name": "covering_qc_r020_m101_150",
@@ -526,21 +526,78 @@
         "format": "csv",
         "sha256": "a30f33741e7bbe4fb4cd615190f6113c1acdf992f8cd2146cc1a02030f32d164",
         "description": "Exploratory X = T^2 quadratic Chabauty (src/t2_qc.py) runs from 2026-12-21. Not used in any count: p-adic root counts are not proved complete (reports/cycles/cycle-14.md)."
+      },
+      {
+        "name": "open_invariants_m101_150",
+        "path": "data/census/open_invariants_m101_150.csv",
+        "format": "csv",
+        "sha256": "128fb82ac2120c74f153efc3195b5af5e304cf2eb6c9f8461bf4053629f186ab",
+        "description": "Conductor, root number, torsion (and the torsion each exclusion argument needs), isogeny-class 2-descent rank bounds and L-value candidacy for 7 curves on each of the 128 fibers open after R-020 (src/open_invariants.py; R-021)."
+      },
+      {
+        "name": "open_rank0or2_jobs",
+        "path": "data/census/jobs/open_rank0or2_m101_150.csv",
+        "format": "csv",
+        "sha256": "e6ab46430e28a7c35d67689b5c2abb7e501c731fee578d5f75029e0c4c450e3c",
+        "description": "The 91 curves left at rank 0 or 2 by the invariants table (input to the effort-3 point search)."
+      },
+      {
+        "name": "open_rank_effort3_m101_150",
+        "path": "data/census/open_rank_effort3_m101_150.csv",
+        "format": "csv",
+        "sha256": "f6403f58e0bb679082889089f4dfaca8d459dbf58ce015e1fcf97aed91ffb9a6",
+        "description": "PARI ellrank at search effort 3 (seed 1, 120 s) on the rank-0-or-2 curves (src/open_invariants.py --jobs; R-022)."
+      },
+      {
+        "name": "magma_descent_c15_jobs",
+        "path": "data/census/jobs/magma_descent_c15_jobs.csv",
+        "format": "csv",
+        "sha256": "b414ce7eac3cb50002f934e05ffb583560664511215c8cb604cad9693503a777",
+        "description": "The 38 curves still at rank 0 or 2 after the point search, plus 3 control curves (input to src/magma_descent.py)."
+      },
+      {
+        "name": "magma_descent_m101_150",
+        "path": "data/census/magma_descent_m101_150.csv",
+        "format": "csv",
+        "sha256": "a9880ded2f81c57384123e513a7d044f97deedb1d1ab348100ec2108b3e60f56",
+        "description": "Magma V2.30-1 TwoPowerIsogenyDescentRankBound from each rational 2-torsion point (online calculator; src/magma_descent.py); full inputs and replies in magma_descent_m101_150.jsonl, matched by reply_sha256 (R-022, CONDITIONAL)."
+      },
+      {
+        "name": "open_fibers_conditional_m101_150",
+        "path": "data/census/open_fibers_conditional_m101_150.csv",
+        "format": "csv",
+        "sha256": "b7b6ffef8f46cbeb2f54198b32acb4ae21b1ef851a5fd67e646703a65b86231b",
+        "description": "The 110 fibers with 101 <= m <= 150 left open if the Magma results of R-022 are also accepted."
+      },
+      {
+        "name": "lcert_c15_open_jobs",
+        "path": "data/lvalues/jobs/lcert_c15_open_jobs.csv",
+        "format": "csv",
+        "sha256": "618884fb1f5091bcc1a23323ba4a8a084169087b0e79e0bfe816d7f302605c50",
+        "description": "The 125 curves on open fibers with root number +1, required torsion, conductor below 2^64 and no earlier L-value run, smallest conductor first (R-021)."
+      },
+      {
+        "name": "lcert_c15_open_m101_150",
+        "path": "data/lvalues/lcert_c15_open_m101_150.csv",
+        "format": "csv",
+        "sha256": "a05d840e733e0c3f1ba1507f92b71f0cb9d3db1d02cab66e867e6dc0f1672975",
+        "description": "Certified L(E,1) runs (src/lcert_census.py) on the first 79 jobs of lcert_c15_open_jobs; 2 certified (R-021); the rest resume next cycle."
       }
     ]
   },
   "ledger_summary": {
     "path": "results/ledger.json",
-    "sha256": "74dea74fc4e577f60a43d2c81137b8f6272e0f2186876a994d62d7862df1ba70",
-    "total_results": 20,
-    "latest_id": "R-020",
+    "sha256": "2862a1f7f1753701684b2d04be88ccc1011f1ede94f76e45f65a08c383d55dae",
+    "total_results": 22,
+    "latest_id": "R-022",
     "by_status": {
-      "COMPUTATIONAL": 11,
+      "COMPUTATIONAL": 12,
+      "CONDITIONAL": 1,
       "GAP-FOUND": 3,
       "PROVED-LEAN": 6
     },
     "by_novelty": {
-      "extension": 10,
+      "extension": 12,
       "known": 7,
       "reproduction": 3
     }
@@ -560,7 +617,7 @@
     "convention": {
       "path": "docs/conventions/reviews.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/reviews.md",
-      "sha256": "45036b4f1192274060864742a8a1457997c4a360abbed0856fc5444fd9a36bab"
+      "sha256": "b2da580100add2681c9abbfc516d84e349e545070dfc2c558a58c0cd6bae26cf"
     },
     "a2a_runtime": {
       "status": "deferred",

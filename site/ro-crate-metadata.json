@@ -176,6 +176,30 @@
           "@id": "data/census/t2_qc_r020_m101_150.csv"
         },
         {
+          "@id": "data/census/open_invariants_m101_150.csv"
+        },
+        {
+          "@id": "data/census/jobs/open_rank0or2_m101_150.csv"
+        },
+        {
+          "@id": "data/census/open_rank_effort3_m101_150.csv"
+        },
+        {
+          "@id": "data/census/jobs/magma_descent_c15_jobs.csv"
+        },
+        {
+          "@id": "data/census/magma_descent_m101_150.csv"
+        },
+        {
+          "@id": "data/census/open_fibers_conditional_m101_150.csv"
+        },
+        {
+          "@id": "data/lvalues/jobs/lcert_c15_open_jobs.csv"
+        },
+        {
+          "@id": "data/lvalues/lcert_c15_open_m101_150.csv"
+        },
+        {
           "@id": "src/fiber_status.py"
         },
         {
@@ -227,19 +251,19 @@
       "@id": "results/ledger.json",
       "@type": "File",
       "name": "PerfectCuboid Results Ledger",
-      "description": "Authoritative ledger of 20 verified results (R-001–R-020).",
+      "description": "Authoritative ledger of 22 verified results (R-001–R-022).",
       "encodingFormat": "application/json",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/results/ledger.json",
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "74dea74fc4e577f60a43d2c81137b8f6272e0f2186876a994d62d7862df1ba70"
+      "sha256": "2862a1f7f1753701684b2d04be88ccc1011f1ede94f76e45f65a08c383d55dae"
     },
     {
       "@id": "data/datapackage.json",
       "@type": "File",
       "name": "Frictionless Data Package Descriptor",
-      "description": "Column schemas, keys, and constraints for 32 tabular datasets.",
+      "description": "Column schemas, keys, and constraints for 40 tabular datasets.",
       "encodingFormat": "application/json",
       "conformsTo": {
         "@id": "https://datapackage.org/"
@@ -248,7 +272,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "b0dd554de54bb1fffe8876c9487be7bb55d541fcabdbffc3aaaaf5d71b81c356"
+      "sha256": "bce5c5bc83f6366709dc65587bd14827a2361c21ce15ce71d7dc0623df0d29e9"
     },
     {
       "@id": "site/provenance/prov.jsonld",
@@ -263,7 +287,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "53721955d9b1acc0f099d7d13da7badc75ef4007b4c6e466f20775c8cf5f8f27"
+      "sha256": "4c5e0239316d2990f9fb6f6ee466ada948bd01b19473c628df58bce2932b6343"
     },
     {
       "@id": "site/okf/bundle.json",
@@ -275,7 +299,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "6e98b57add4e6efa697b6277479bc9ace9575bdee80213575b0f18977fab2c71"
+      "sha256": "6adf4188914b3befd0ef01b703d1be8901eb4ebe2b68595862e38ce74474f62d"
     },
     {
       "@id": "codemeta.json",
@@ -656,13 +680,13 @@
       "@id": "data/census/open_fibers_m101_150.csv",
       "@type": "File",
       "name": "open_fibers_m101_150",
-      "description": "The 128 fibers with 101 <= m <= 150 that no test in R-020 settles (output of src/fiber_status.py with the R-020 inputs in docs/reproduce.md).",
+      "description": "The fibers with 101 <= m <= 150 that no unconditional test settles (126 after R-021; output of src/fiber_status.py with the inputs in docs/reproduce.md).",
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/open_fibers_m101_150.csv",
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "657ffb5419f1db84575181989b1a82ad2ecfcfe19e4bae5ffdc87dc716693ce3"
+      "sha256": "0aed8d60b8862d0d2bd0842407afa25449d9dd63de3329a65d47fe2e89dec8fa"
     },
     {
       "@id": "data/census/covering_qc_r020_m101_150.csv",
@@ -701,6 +725,102 @@
       "sha256": "a30f33741e7bbe4fb4cd615190f6113c1acdf992f8cd2146cc1a02030f32d164"
     },
     {
+      "@id": "data/census/open_invariants_m101_150.csv",
+      "@type": "File",
+      "name": "open_invariants_m101_150",
+      "description": "Conductor, root number, torsion (and the torsion each exclusion argument needs), isogeny-class 2-descent rank bounds and L-value candidacy for 7 curves on each of the 128 fibers open after R-020 (src/open_invariants.py; R-021).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/open_invariants_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "128fb82ac2120c74f153efc3195b5af5e304cf2eb6c9f8461bf4053629f186ab"
+    },
+    {
+      "@id": "data/census/jobs/open_rank0or2_m101_150.csv",
+      "@type": "File",
+      "name": "open_rank0or2_jobs",
+      "description": "The 91 curves left at rank 0 or 2 by the invariants table (input to the effort-3 point search).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/open_rank0or2_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "e6ab46430e28a7c35d67689b5c2abb7e501c731fee578d5f75029e0c4c450e3c"
+    },
+    {
+      "@id": "data/census/open_rank_effort3_m101_150.csv",
+      "@type": "File",
+      "name": "open_rank_effort3_m101_150",
+      "description": "PARI ellrank at search effort 3 (seed 1, 120 s) on the rank-0-or-2 curves (src/open_invariants.py --jobs; R-022).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/open_rank_effort3_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "f6403f58e0bb679082889089f4dfaca8d459dbf58ce015e1fcf97aed91ffb9a6"
+    },
+    {
+      "@id": "data/census/jobs/magma_descent_c15_jobs.csv",
+      "@type": "File",
+      "name": "magma_descent_c15_jobs",
+      "description": "The 38 curves still at rank 0 or 2 after the point search, plus 3 control curves (input to src/magma_descent.py).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/magma_descent_c15_jobs.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "b414ce7eac3cb50002f934e05ffb583560664511215c8cb604cad9693503a777"
+    },
+    {
+      "@id": "data/census/magma_descent_m101_150.csv",
+      "@type": "File",
+      "name": "magma_descent_m101_150",
+      "description": "Magma V2.30-1 TwoPowerIsogenyDescentRankBound from each rational 2-torsion point (online calculator; src/magma_descent.py); full inputs and replies in magma_descent_m101_150.jsonl, matched by reply_sha256 (R-022, CONDITIONAL).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/magma_descent_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "a9880ded2f81c57384123e513a7d044f97deedb1d1ab348100ec2108b3e60f56"
+    },
+    {
+      "@id": "data/census/open_fibers_conditional_m101_150.csv",
+      "@type": "File",
+      "name": "open_fibers_conditional_m101_150",
+      "description": "The 110 fibers with 101 <= m <= 150 left open if the Magma results of R-022 are also accepted.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/open_fibers_conditional_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "b7b6ffef8f46cbeb2f54198b32acb4ae21b1ef851a5fd67e646703a65b86231b"
+    },
+    {
+      "@id": "data/lvalues/jobs/lcert_c15_open_jobs.csv",
+      "@type": "File",
+      "name": "lcert_c15_open_jobs",
+      "description": "The 125 curves on open fibers with root number +1, required torsion, conductor below 2^64 and no earlier L-value run, smallest conductor first (R-021).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/jobs/lcert_c15_open_jobs.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "618884fb1f5091bcc1a23323ba4a8a084169087b0e79e0bfe816d7f302605c50"
+    },
+    {
+      "@id": "data/lvalues/lcert_c15_open_m101_150.csv",
+      "@type": "File",
+      "name": "lcert_c15_open_m101_150",
+      "description": "Certified L(E,1) runs (src/lcert_census.py) on the first 79 jobs of lcert_c15_open_jobs; 2 certified (R-021); the rest resume next cycle.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/lcert_c15_open_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "a05d840e733e0c3f1ba1507f92b71f0cb9d3db1d02cab66e867e6dc0f1672975"
+    },
+    {
       "@id": "src/fiber_status.py",
       "@type": [
         "File",
@@ -714,7 +834,7 @@
       "license": {
         "@id": "https://spdx.org/licenses/Apache-2.0"
       },
-      "sha256": "44236ac7bff738b4ffaba72dd3f65a5e715b2753c87ab3e9c3f19d926eebb8ae"
+      "sha256": "e9fc4392ae4463f903ec2cd46f725879db68084a0190dc5cc0e9a79a2fd63df4"
     },
     {
       "@id": "src/covering_census.py",

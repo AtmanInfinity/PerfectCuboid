@@ -33,7 +33,7 @@ REUSE licensing, data-package, lint, commit-message and test checks.
 The tests include known answers from published tables (Cremona's curves, a published p-adic
 height, Bianchi's local height sets).
 
-## Fiber counts for 101 ≤ m ≤ 150 (R-013, R-015, R-016, R-020)
+## Fiber counts for 101 ≤ m ≤ 150 (R-013, R-015, R-016, R-020, R-021, R-022)
 
 All counts come from one script, `src/fiber_status.py`. With `PYTHONPATH=src`:
 
@@ -53,8 +53,17 @@ All counts come from one script, `src/fiber_status.py`. With `PYTHONPATH=src`:
                 data/lvalues/covering_lcert_r019_m101_150.csv \
         --covering data/census/covering_m101_150.csv \
                    data/census/covering_etr_m101_150.csv                      # 2,414 settled, 128 open
+    python3 src/fiber_status.py 101 150 r021.csv $C \
+        --isogeny-rank data/census/isogeny_rank_m101_150_complete.csv \
+        --lcert data/lvalues/lcert_m101_150.csv data/lvalues/covering_lcert_m101_150.csv \
+                data/lvalues/covering_lcert_r019_m101_150.csv data/lvalues/lcert_c15_open_m101_150.csv \
+        --covering data/census/covering_m101_150.csv \
+                   data/census/covering_etr_m101_150.csv                      # 2,416 settled, 126 open
+    python3 src/fiber_status.py 101 150 r022.csv ... (the R-021 inputs) \
+        --magma-descent data/census/magma_descent_m101_150.csv               # 2,432 settled, 110 open
 
-The 128 open fibers are listed in `data/census/open_fibers_m101_150.csv`.
+The open fibers are listed in `data/census/open_fibers_m101_150.csv` (126, unconditional) and
+`data/census/open_fibers_conditional_m101_150.csv` (110, if the Magma results of R-022 are accepted).
 
 These commands reproduce the recorded tables (the initial 519-fiber `isogeny_rank_m101_150.csv`
 gave 1,994 settled / 548 open and was used to build the `R-016` triage input below).
@@ -83,6 +92,19 @@ the `R-017` inputs give 2,414 / 128, the `R-018` inputs 2,436 / 106, and the `R-
 The quadratic Chabauty scripts (`src/covering_qc.py`, `src/t2_qc.py`, `src/cross_qc.py`) and their
 outputs (`data/census/*qc*.csv`) are exploratory. Their p-adic root counts are not yet proved
 complete, so no count above uses them.
+
+## Open-fiber invariants, L-values and higher descent (R-021, R-022)
+
+    python3 src/open_invariants.py data/census/open_fibers_m101_150.csv open_invariants.csv --processes 2
+    python3 src/open_invariants.py data/census/open_fibers_m101_150.csv effort3.csv \
+        --jobs data/census/jobs/open_rank0or2_m101_150.csv --effort 3 --seconds 120 --processes 1
+    python3 src/lcert_census.py data/lvalues/jobs/lcert_c15_open_jobs.csv lcert_c15.csv --processes 2
+    python3 src/magma_descent.py data/census/jobs/magma_descent_c15_jobs.csv magma.csv --processes 2
+
+`open_invariants.py` was run on the 128 fibers open after R-020 (the list R-020 left; it is the
+R-020 command's output). The L-value run covers the first 79 jobs so far and resumes where it
+stopped. `magma_descent.py` needs network access to the Magma calculator; the stored replies in
+`data/census/magma_descent_m101_150.jsonl` let the tests re-check every row without it.
 
 ## Which curves were tested with certified sums (R-016)
 

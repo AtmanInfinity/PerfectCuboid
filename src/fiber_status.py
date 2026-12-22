@@ -29,13 +29,17 @@ Tests (arguments in docs/math/face-exclusion.md; curves in src/fiber_curves.py):
                    E_ij (or E_2b) (src/cross_qc.py, guarded by other_classes == 0)
   dual_t2_qc_<p>   unconditional pole-at-T=0 quadratic Chabauty pairing E_ij with E_2b
                    (src/cross_qc.py, unconditional on C_{U,V,W})
+  pair_<p>_magma, covering_<c>_magma   rank 0 from Magma's 2-power isogeny descent [fisher2015]
+               (src/magma_descent.py), with the required torsion on the curve itself (covering
+               curves also need other_classes == 0). Magma is closed source: results that rest
+               on these tests are CONDITIONAL until a second system confirms them.
 
 Inputs are passed as file paths; a missing file simply contributes nothing.
 
     PYTHONPATH=src python3 src/fiber_status.py M1 M2 OUT.csv --e3-census F --e3-lvalues F \\
         --pair-census F --e2-census F --pair-lvalues F [F ...] --isogeny-rank F [F ...] \\
         --lcert F [F ...] --covering F [F ...] --covering-qc F [F ...] --t2-qc F [F ...] \\
-        --cross-qc F [F ...]
+        --cross-qc F [F ...] --magma-descent F [F ...]
 """
 import argparse
 import csv
@@ -60,7 +64,7 @@ def _rows(path):
 
 def collect(m1, m2, e3_census=None, e3_lvalues=None, pair_census=None, e2_census=None, pair_lvalues=(),
             isogeny_rank=(), lcert=(), covering=(), covering_qc=(), t2_qc=(), cross_qc=(),
-            ignore_legacy_etr=True):
+            magma_descent=(), ignore_legacy_etr=True):
     """Map (m, n) -> sorted list of test names that settle the fiber."""
     tests = {mn: set() for mn in fibers(m1, m2)}
 
@@ -135,6 +139,15 @@ def collect(m1, m2, e3_census=None, e3_lvalues=None, pair_census=None, e2_census
                 elif mode in ("cross", "cross_2b") and (m, n) in covering_ok:
                     prefix = "cross_qc" if mode == "cross" else "cross_2b_qc"
                     add(m, n, f"{prefix}_{pair}")
+    for path in magma_descent:
+        for r in _rows(path):
+            if r.get("status") != "ok" or r["rank_bound"] != "0" or r["torsion"] != r["required_torsion"]:
+                continue
+            m, n, c = int(r["m"]), int(r["n"]), r["curve"]
+            if c in ("uv", "uw", "vw"):
+                add(m, n, f"pair_{c}_magma")
+            elif (m, n) in covering_ok:
+                add(m, n, f"covering_{c}_magma")
     return {mn: sorted(t) for mn, t in tests.items()}
 
 
@@ -159,12 +172,13 @@ def main():
     a.add_argument("--covering-qc", nargs="*", default=[])
     a.add_argument("--t2-qc", nargs="*", default=[])
     a.add_argument("--cross-qc", nargs="*", default=[])
+    a.add_argument("--magma-descent", nargs="*", default=[])
     a.add_argument("--include-legacy-etr", action="store_true",
                    help="Include retracted pre-Cycle-14 untwisted e_tr rows (for historical reproduction only)")
     x = a.parse_args()
     status = collect(x.m1, x.m2, x.e3_census, x.e3_lvalues, x.pair_census, x.e2_census, x.pair_lvalues,
                      x.isogeny_rank, x.lcert, x.covering, x.covering_qc, x.t2_qc, x.cross_qc,
-                     ignore_legacy_etr=not x.include_legacy_etr)
+                     magma_descent=x.magma_descent, ignore_legacy_etr=not x.include_legacy_etr)
     with open(x.out, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["m", "n", "settled_by"])

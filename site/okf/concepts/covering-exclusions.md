@@ -32,7 +32,7 @@ sources:
   title: Covering-class exclusion note
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/math/covering-exclusions.md
   x-pc-path: docs/math/covering-exclusions.md
-  x-pc-sha256: 85da4f35a0e17ba60ef6dffa674640360a1fcdf0c3e9d9f00ca3d637bf4a7eb2
+  x-pc-sha256: 180197017e55e623db5e9bc2b225719f36f36fce0523ff59143f766ead20a12f
 - id: covering-csv
   title: R-017 covering-class table
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_m101_150.csv

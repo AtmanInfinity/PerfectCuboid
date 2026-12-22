@@ -3153,7 +3153,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "The 128 fibers with 101 <= m <= 150 that no test in R-020 settles (output of src/fiber_status.py with the R-020 inputs in docs/reproduce.md).",
+      "description": "The fibers with 101 <= m <= 150 that no unconditional test settles (126 after R-021; output of src/fiber_status.py with the inputs in docs/reproduce.md).",
       "schema": {
         "fields": [
           {
@@ -3523,6 +3523,509 @@
           "quoteChar": "\"",
           "doubleQuote": true
         }
+      }
+    },
+    {
+      "name": "open_invariants_m101_150",
+      "type": "table",
+      "path": "census/open_invariants_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Conductor, root number, torsion (and the torsion each exclusion argument needs), isogeny-class 2-descent rank bounds and L-value candidacy for 7 curves on each of the 128 fibers open after R-020 (src/open_invariants.py; R-021).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "required_torsion",
+            "type": "integer"
+          },
+          {
+            "name": "torsion",
+            "type": "integer"
+          },
+          {
+            "name": "conductor",
+            "type": "integer"
+          },
+          {
+            "name": "root_number",
+            "type": "integer"
+          },
+          {
+            "name": "iso_size",
+            "type": "integer"
+          },
+          {
+            "name": "rank_lower",
+            "type": "integer"
+          },
+          {
+            "name": "rank_upper",
+            "type": "integer"
+          },
+          {
+            "name": "lcert_candidate",
+            "type": "boolean"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ]
+      }
+    },
+    {
+      "name": "open_rank0or2_jobs",
+      "type": "table",
+      "path": "census/jobs/open_rank0or2_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "The 91 curves left at rank 0 or 2 by the invariants table (input to the effort-3 point search).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ]
+      }
+    },
+    {
+      "name": "open_rank_effort3_m101_150",
+      "type": "table",
+      "path": "census/open_rank_effort3_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "PARI ellrank at search effort 3 (seed 1, 120 s) on the rank-0-or-2 curves (src/open_invariants.py --jobs; R-022).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "seconds_limit",
+            "type": "integer"
+          },
+          {
+            "name": "rank_lower",
+            "type": "integer"
+          },
+          {
+            "name": "rank_upper",
+            "type": "integer"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ]
+      }
+    },
+    {
+      "name": "magma_descent_c15_jobs",
+      "type": "table",
+      "path": "census/jobs/magma_descent_c15_jobs.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "The 38 curves still at rank 0 or 2 after the point search, plus 3 control curves (input to src/magma_descent.py).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ]
+      }
+    },
+    {
+      "name": "magma_descent_m101_150",
+      "type": "table",
+      "path": "census/magma_descent_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Magma V2.30-1 TwoPowerIsogenyDescentRankBound from each rational 2-torsion point (online calculator; src/magma_descent.py); full inputs and replies in magma_descent_m101_150.jsonl, matched by reply_sha256 (R-022, CONDITIONAL).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "a_invariants",
+            "type": "string"
+          },
+          {
+            "name": "torsion",
+            "type": "integer"
+          },
+          {
+            "name": "required_torsion",
+            "type": "integer"
+          },
+          {
+            "name": "magma_version",
+            "type": "string"
+          },
+          {
+            "name": "bounds",
+            "type": "string"
+          },
+          {
+            "name": "rank_bound",
+            "type": "integer"
+          },
+          {
+            "name": "magma_seconds",
+            "type": "number"
+          },
+          {
+            "name": "reply_sha256",
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ]
+      }
+    },
+    {
+      "name": "open_fibers_conditional_m101_150",
+      "type": "table",
+      "path": "census/open_fibers_conditional_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "The 110 fibers with 101 <= m <= 150 left open if the Magma results of R-022 are also accepted.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "lcert_c15_open_jobs",
+      "type": "table",
+      "path": "lvalues/jobs/lcert_c15_open_jobs.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "The 125 curves on open fibers with root number +1, required torsion, conductor below 2^64 and no earlier L-value run, smallest conductor first (R-021).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ]
+      }
+    },
+    {
+      "name": "lcert_c15_open_m101_150",
+      "type": "table",
+      "path": "lvalues/lcert_c15_open_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Certified L(E,1) runs (src/lcert_census.py) on the first 79 jobs of lcert_c15_open_jobs; 2 certified (R-021); the rest resume next cycle.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "conductor",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "S",
+            "type": "number"
+          },
+          {
+            "name": "tail_bound",
+            "type": "number"
+          },
+          {
+            "name": "round_bound",
+            "type": "number"
+          },
+          {
+            "name": "certified",
+            "type": "boolean"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ]
       }
     }
   ],

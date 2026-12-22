@@ -70,33 +70,33 @@ z
    </g>
    <g id="patch_7">
     <path d="M 366.542149 197.446594 
-L 372.877271 197.446594 
-L 372.877271 156.663145 
+L 373.048491 197.446594 
+L 373.048491 156.663145 
 L 366.542149 156.663145 
 z
 " clip-path="url(#p0a24380319)" style="fill: #9dc0dc; stroke: #1d2433; stroke-width: 0.6; stroke-linejoin: miter"/>
    </g>
    <g id="patch_8">
-    <path d="M 372.877271 197.446594 
-L 422.873369 197.446594 
-L 422.873369 156.663145 
-L 372.877271 156.663145 
+    <path d="M 373.048491 197.446594 
+L 423.044588 197.446594 
+L 423.044588 156.663145 
+L 373.048491 156.663145 
 z
 " clip-path="url(#p0a24380319)" style="fill: #2b6f9e; stroke: #1d2433; stroke-width: 0.6; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
-    <path d="M 422.873369 197.446594 
-L 423.387027 197.446594 
-L 423.387027 156.663145 
-L 422.873369 156.663145 
+    <path d="M 423.044588 197.446594 
+L 423.729466 197.446594 
+L 423.729466 156.663145 
+L 423.044588 156.663145 
 z
 " clip-path="url(#p0a24380319)" style="fill: #b9d4e8; stroke: #1d2433; stroke-width: 0.6; stroke-linejoin: miter"/>
    </g>
    <g id="patch_10">
-    <path d="M 423.387027 197.446594 
+    <path d="M 423.729466 197.446594 
 L 445.303125 197.446594 
 L 445.303125 156.663145 
-L 423.387027 156.663145 
+L 423.729466 156.663145 
 z
 " clip-path="url(#p0a24380319)" style="fill: url(#h6c1c657626); stroke: #1d2433; stroke-width: 0.6; stroke-linejoin: miter"/>
    </g>
@@ -177,13 +177,13 @@ L 351.132393 104.052497
 " clip-path="url(#p0a24380319)" style="fill: none; stroke: #6b6b6b; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="line2d_8">
-    <path d="M 369.70971 156.663145 
-L 369.70971 63.269049 
+    <path d="M 369.79532 156.663145 
+L 369.79532 63.269049 
 " clip-path="url(#p0a24380319)" style="fill: none; stroke: #6b6b6b; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="line2d_9">
-    <path d="M 423.130198 156.663145 
-L 423.130198 104.052497 
+    <path d="M 423.387027 156.663145 
+L 423.387027 104.052497 
 " clip-path="url(#p0a24380319)" style="fill: none; stroke: #6b6b6b; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="patch_11">
@@ -204,27 +204,27 @@ L 445.303125 197.446594
     <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(305.045945 146.259137)">258</text>
    </g>
    <g id="text_11">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(378.406492 124.654918)">covering</text>
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(380.046179 135.457379)">descent</text>
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(389.285945 146.259137)">292</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(378.577712 124.654918)">covering</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(380.217399 135.457379)">descent</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(389.457165 146.259137)">292</text>
    </g>
    <g id="text_12">
     <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(270.248632 87.740744)">isogenous curves</text>
     <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(331.385351 98.542502)">180</text>
    </g>
    <g id="text_13">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1d2433" x="369.70971" y="58.659933" transform="rotate(-0 369.70971 58.659933)">pair L-values (37)</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1d2433" x="369.79532" y="58.659933" transform="rotate(-0 369.79532 58.659933)">pair L-values (38)</text>
    </g>
    <g id="text_14">
     <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(406.365469 87.740041)">covering</text>
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(392.558906 98.542502)">L-values (3)</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(392.558906 98.542502)">L-values (4)</text>
    </g>
    <g id="text_15">
     <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #a25d14" transform="translate(447.871418 135.457379)">open</text>
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #a25d14" transform="translate(447.871418 146.259137)">128</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #a25d14" transform="translate(447.871418 146.259137)">126</text>
    </g>
    <g id="text_16">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1d2433" x="10.063125" y="14.038594" transform="rotate(-0 10.063125 14.038594)">2,414 of 2,542 bins are shown to hold no perfect cuboid; 128 are open</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1d2433" x="10.063125" y="14.038594" transform="rotate(-0 10.063125 14.038594)">2,416 of 2,542 bins are shown to hold no perfect cuboid; 126 are open</text>
    </g>
   </g>
  </g>

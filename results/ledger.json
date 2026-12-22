@@ -977,7 +977,7 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "44236ac7bff738b4ffaba72dd3f65a5e715b2753c87ab3e9c3f19d926eebb8ae"
+          "sha256": "e9fc4392ae4463f903ec2cd46f725879db68084a0190dc5cc0e9a79a2fd63df4"
         },
         {
           "kind": "script",
@@ -1090,7 +1090,7 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "44236ac7bff738b4ffaba72dd3f65a5e715b2753c87ab3e9c3f19d926eebb8ae"
+          "sha256": "e9fc4392ae4463f903ec2cd46f725879db68084a0190dc5cc0e9a79a2fd63df4"
         },
         {
           "kind": "report",
@@ -1214,12 +1214,12 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "44236ac7bff738b4ffaba72dd3f65a5e715b2753c87ab3e9c3f19d926eebb8ae"
+          "sha256": "e9fc4392ae4463f903ec2cd46f725879db68084a0190dc5cc0e9a79a2fd63df4"
         },
         {
           "kind": "report",
           "path": "docs/math/covering-exclusions.md",
-          "sha256": "85da4f35a0e17ba60ef6dffa674640360a1fcdf0c3e9d9f00ca3d637bf4a7eb2"
+          "sha256": "180197017e55e623db5e9bc2b225719f36f36fce0523ff59143f766ead20a12f"
         }
       ],
       "produced_by": [
@@ -1315,7 +1315,7 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "44236ac7bff738b4ffaba72dd3f65a5e715b2753c87ab3e9c3f19d926eebb8ae"
+          "sha256": "e9fc4392ae4463f903ec2cd46f725879db68084a0190dc5cc0e9a79a2fd63df4"
         },
         {
           "kind": "report",
@@ -1325,7 +1325,7 @@
         {
           "kind": "report",
           "path": "docs/math/covering-exclusions.md",
-          "sha256": "85da4f35a0e17ba60ef6dffa674640360a1fcdf0c3e9d9f00ca3d637bf4a7eb2"
+          "sha256": "180197017e55e623db5e9bc2b225719f36f36fce0523ff59143f766ead20a12f"
         }
       ],
       "produced_by": [
@@ -1425,17 +1425,17 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "44236ac7bff738b4ffaba72dd3f65a5e715b2753c87ab3e9c3f19d926eebb8ae"
+          "sha256": "e9fc4392ae4463f903ec2cd46f725879db68084a0190dc5cc0e9a79a2fd63df4"
         },
         {
           "kind": "report",
           "path": "docs/math/covering-bielliptic-qc.md",
-          "sha256": "7621676414815ad447f0de5b0e238c934fa72ff2d934abaf68237f40819053c9"
+          "sha256": "8f914ec99687bbb38139c60a5c34424443e7df1034262b53e04c9225b7b4ce51"
         },
         {
           "kind": "report",
           "path": "docs/math/covering-exclusions.md",
-          "sha256": "85da4f35a0e17ba60ef6dffa674640360a1fcdf0c3e9d9f00ca3d637bf4a7eb2"
+          "sha256": "180197017e55e623db5e9bc2b225719f36f36fce0523ff59143f766ead20a12f"
         },
         {
           "kind": "report",
@@ -1473,10 +1473,10 @@
         "date": "2026-12-19",
         "verdict": "extension"
       },
-      "scope_note": "Bielliptic quadratic Chabauty with p-adic sigma functions and minimal-model local-height tables is Bianchi [bianchi2020], Mordell-Weil sieving is Bruin-Stoll [bruinstoll2009], covering curves are Stoll [stoll2019] and Cipollini [cipollini2026] (m <= 100 only; unlicensed archive cite-only), and central L-values follow Cremona [cremona1997], [bcdt2001], [grosszagier1986], [kolyvagin1988]. No per-fiber quadratic Chabauty or covering L-value exclusions in 101 <= m <= 150 were found in the literature searched (see reports/literature/2026-12-19-novelty-review-r019.md).",
+      "scope_note": "Bielliptic quadratic Chabauty with p-adic sigma functions and minimal-model local-height tables is Bianchi [bianchi2020], Mordell-Weil sieving is Bruin-Stoll [bruinstoll2010], covering curves are Stoll [stoll2019] and Cipollini [cipollini2026] (m <= 100 only; unlicensed archive cite-only), and central L-values follow Cremona [cremona1997], [bcdt2001], [grosszagier1986], [kolyvagin1988]. No per-fiber quadratic Chabauty or covering L-value exclusions in 101 <= m <= 150 were found in the literature searched (see reports/literature/2026-12-19-novelty-review-r019.md).",
       "sources": [
         "Bianchi (2020), Quadratic Chabauty for (bi)elliptic curves and Kim's conjecture, Algebra Number Theory 14, 2369-2416 [bianchi2020]",
-        "Bruin and Stoll (2009), The Mordell-Weil sieve: proving non-existence of rational points on curves, LMS J. Comput. Math. 13, 272-306 [bruinstoll2009]",
+        "Bruin and Stoll (2010), The Mordell-Weil sieve: proving non-existence of rational points on curves, LMS J. Comput. Math. 13, 272-306 [bruinstoll2010]",
         "Stoll (2019), Diagonal genus 5 curves, elliptic curves over Q(t), and rational diophantine quintuples, Acta Arith. 190, 239-261 [stoll2019]",
         "Cipollini (2026), Elimination of René Peschmann's 968 remaining hard fibers for the perfect cuboid problem, arXiv:2609.14526 [cipollini2026]",
         "Cremona (1997), Algorithms for Modular Elliptic Curves, 2nd ed., Sec. 2.11 [cremona1997]"
@@ -1487,7 +1487,7 @@
       "title": "Covering-class exclusions with corrected trace curves: 295 further fibers with 101 ≤ m ≤ 150",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
-      "statement": "On the 423 fibers with 101 ≤ m ≤ 150 left undecided by R-013, R-015 and R-016, the 5-curve coupled 2-Selmer computation with good-prime local images leaves only the identity and infinity covering classes on every fiber (other_classes = 0), and the infinity class is excluded uniformly via E_0(Q(i)) (docs/math/covering-exclusions.md). A fiber is then excluded when one of these curves has rank 0 over Q with the stated torsion: E_+ or E_- (torsion 8), or the trace curve E_tr : Y^2 = X(X + d(U-V)^2)(X - d(U+V)^2), d = sqfree(2UV) (torsion 4). Rank 0 is proved by 2-descent over the Q-isogeny class (PARI 2.19.1) on 292 fibers (139 via E_+, 117 via E_-, 153 via E_tr; 82 only via E_tr; 178 also certified PARI-free by src/descent_cert.py), and by certified L(E, 1) ≠ 0 with modularity, Gross–Zagier and Kolyvagin on 3 more: E_+ on (136,135), E_- on (101,92) and (145,48). The (-1)-twist of E_tr settles none. Together with R-013, R-015 and R-016: 2,414 of 2,542 fibers excluded, 128 undecided (data/census/open_fibers_m101_150.csv).",
+      "statement": "On the 423 fibers with 101 ≤ m ≤ 150 left undecided by R-013, R-015 and R-016, the 5-curve coupled 2-Selmer computation with good-prime local images leaves only the identity and infinity covering classes on every fiber (other_classes = 0), and the infinity class is excluded uniformly via E_0(Q(i)) (docs/math/covering-exclusions.md). A fiber is then excluded when one of these curves has rank 0 over Q with the stated torsion: E_+ or E_- (torsion 8), or the trace curve E_tr : Y^2 = X(X + d(U-V)^2)(X - d(U+V)^2), d = sqfree(2UV) (torsion 4). Rank 0 is proved by 2-descent over the Q-isogeny class (PARI 2.19.1) on 292 fibers (139 via E_+, 117 via E_-, 153 via E_tr; 82 only via E_tr; 178 also certified PARI-free by src/descent_cert.py), and by certified L(E, 1) ≠ 0 with modularity, Gross–Zagier and Kolyvagin on 3 more: E_+ on (136,135), E_- on (101,92) and (145,48). The (-1)-twist of E_tr settles none. Together with R-013, R-015 and R-016: 2,414 of 2,542 fibers excluded, 128 undecided.",
       "plain": "Linking the five elliptic curves of each remaining bin leaves two cases; one is ruled out once and for all, and the other is ruled out whenever one of three helper curves has no infinite family of points. With the third helper curve now built correctly, this closes 295 more bins from 101 to 150. That makes 2,414 of 2,542 closed, with 128 still open. It replaces the withdrawn R-017, R-018 and R-019.",
       "sources": [
         "Stoll (2019), Diagonal genus 5 curves, elliptic curves over Q(t), and rational diophantine quintuples, Acta Arith. 190, 239-261 [stoll2019]",
@@ -1533,11 +1533,6 @@
         },
         {
           "kind": "data",
-          "path": "data/census/open_fibers_m101_150.csv",
-          "sha256": "657ffb5419f1db84575181989b1a82ad2ecfcfe19e4bae5ffdc87dc716693ce3"
-        },
-        {
-          "kind": "data",
           "path": "data/lvalues/covering_lcert_m101_150.csv",
           "sha256": "096410127d66952ba9b8ca9c0dff0dc56bf6004eeb1ccb42f2e904a07916f03e"
         },
@@ -1569,12 +1564,12 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "44236ac7bff738b4ffaba72dd3f65a5e715b2753c87ab3e9c3f19d926eebb8ae"
+          "sha256": "e9fc4392ae4463f903ec2cd46f725879db68084a0190dc5cc0e9a79a2fd63df4"
         },
         {
           "kind": "report",
           "path": "docs/math/covering-exclusions.md",
-          "sha256": "85da4f35a0e17ba60ef6dffa674640360a1fcdf0c3e9d9f00ca3d637bf4a7eb2"
+          "sha256": "180197017e55e623db5e9bc2b225719f36f36fce0523ff59143f766ead20a12f"
         },
         {
           "kind": "report",
@@ -1612,6 +1607,198 @@
         "verdict": "extension"
       },
       "scope_note": "Methods follow Stoll [stoll2019] and Cipollini [cipollini2026], who applied covering curves and certified L-values to all fibers with m <= 100; certified L-values follow [cremona1997], [bcdt2001], [grosszagier1986], [kolyvagin1988]. No per-fiber covering-class exclusions for 101 <= m <= 150 were found in the literature searched (reports/literature/2026-12-21-novelty-review-r020.md)."
+    },
+    {
+      "id": "R-021",
+      "title": "Certified L-values on the open fibers: 2 further fibers with 101 ≤ m ≤ 150",
+      "status": "COMPUTATIONAL",
+      "novelty": "extension",
+      "statement": "On the 128 fibers left open by R-020, every test curve was classified by conductor, root number, torsion and 2-descent rank bounds (data/census/open_invariants_m101_150.csv). Of the 125 curves with root number +1, the required torsion, conductor below 2^64 and no earlier L-value run, the 79 with the smallest conductors (up to 2.51 × 10^15) were evaluated with src/lcert. L(E, 1) ≠ 0 is certified for E_- on (109, 84) (torsion 8; the fiber has other_classes = 0) and for the pair curve E_UV on (144, 137) (torsion 4), so both fibers are excluded (docs/math/covering-exclusions.md, docs/math/face-exclusion.md, docs/math/certified-l-values.md). The other 77 sums are numerically zero (|S| < 10^-4), so those curves have even analytic rank at least 2 and cannot exclude their fibers this way. Together with earlier results: 2,416 of 2,542 fibers excluded, 126 undecided (data/census/open_fibers_m101_150.csv).",
+      "plain": "For the 128 bins still open, a certified L-value test was run on 79 of the 125 helper curves where it could work. It closes 2 more bins; for the other 77 curves the test shows it cannot help. That makes 2,416 of 2,542 closed, with 126 open.",
+      "sources": [
+        "Cremona (1997), Algorithms for Modular Elliptic Curves, 2nd ed. [cremona1997]",
+        "Breuil, Conrad, Diamond, Taylor (2001), modularity [bcdt2001]",
+        "Gross, Zagier (1986) [grosszagier1986]",
+        "Kolyvagin (1988) [kolyvagin1988]"
+      ],
+      "depends_on": [
+        {
+          "ref": "R-020",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "docs/math/covering-exclusions.md",
+          "status": "PROVED-PREPRINT"
+        },
+        {
+          "ref": "docs/math/certified-l-values.md (Gross-Zagier, Kolyvagin; modularity)",
+          "status": "PROVED-PEER"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "data",
+          "path": "data/census/open_invariants_m101_150.csv",
+          "sha256": "128fb82ac2120c74f153efc3195b5af5e304cf2eb6c9f8461bf4053629f186ab"
+        },
+        {
+          "kind": "data",
+          "path": "data/lvalues/jobs/lcert_c15_open_jobs.csv",
+          "sha256": "618884fb1f5091bcc1a23323ba4a8a084169087b0e79e0bfe816d7f302605c50"
+        },
+        {
+          "kind": "data",
+          "path": "data/lvalues/lcert_c15_open_m101_150.csv",
+          "sha256": "a05d840e733e0c3f1ba1507f92b71f0cb9d3db1d02cab66e867e6dc0f1672975"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/open_fibers_m101_150.csv",
+          "sha256": "0aed8d60b8862d0d2bd0842407afa25449d9dd63de3329a65d47fe2e89dec8fa"
+        },
+        {
+          "kind": "script",
+          "path": "src/open_invariants.py",
+          "sha256": "902037fd0fdadafdd2695363f8f61987729b9e71bcbe4d75ea6a0b2eb6b5140f"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert_census.py",
+          "sha256": "c333c9d1912e739f1125743bf9559919d9e43a48ad06b2a32f18892190bb2bdb"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert/lcert.c",
+          "sha256": "4c1a5405bba8cc85c7bede5726bdb96dd92f26e635122d13d74af4375ceef4f3"
+        },
+        {
+          "kind": "script",
+          "path": "src/fiber_status.py",
+          "sha256": "e9fc4392ae4463f903ec2cd46f725879db68084a0190dc5cc0e9a79a2fd63df4"
+        },
+        {
+          "kind": "report",
+          "path": "reports/cycles/cycle-15.md",
+          "sha256": "b065cc815b5f940d8771cc46062717768a26880f353550616b5a81396acb9efa"
+        }
+      ],
+      "produced_by": [
+        "Claude (Anthropic), model Claude Opus 5.5"
+      ],
+      "checked_by": [
+        {
+          "by": "Claude (Anthropic), model Claude Opus 5.5",
+          "method": "Same agent: Magma higher descent (R-022) independently gives rank bound 0 for both curves; tests/test_r020_counts.py reproduces the counts",
+          "outcome": "consistent (not an independent review)",
+          "evidence": "data/census/magma_descent_m101_150.csv"
+        }
+      ],
+      "first_cycle": 15,
+      "updated": "2026-12-21",
+      "novelty_review": {
+        "path": "reports/literature/2026-12-21-novelty-review-r021-r022.md",
+        "date": "2026-12-21",
+        "verdict": "extension"
+      },
+      "scope_note": "Certified central L-values follow [cremona1997], [bcdt2001], [grosszagier1986], [kolyvagin1988]; the covering and pair-curve arguments follow [stoll2019], [cipollini2026], [peschmann2026b]. No per-fiber results for 101 <= m <= 150 were found in the literature searched (reports/literature/2026-12-21-novelty-review-r021-r022.md)."
+    },
+    {
+      "id": "R-022",
+      "title": "Higher 2-power isogeny descent (Magma): 16 further fibers with 101 ≤ m ≤ 150, conditional on Magma",
+      "status": "CONDITIONAL",
+      "novelty": "extension",
+      "statement": "On the open fibers, 38 test curves with the required torsion had rank 0 or 2 after PARI 2.19.1 ellrank (2-descent and the 2-part of the Cassels pairing) at search effort 3 (data/census/open_rank_effort3_m101_150.csv). Magma V2.30-1 TwoPowerIsogenyDescentRankBound [fisher2015], [bosma1997], run from each rational 2-torsion point on the free online calculator (src/magma_descent.py; every input and reply stored in data/census/magma_descent_m101_150.jsonl), gives rank bound 0 for 19 of them: 10 E_tr, 5 E_+, 3 E_-, 1 E_UV, on 18 fibers. With the torsion checked on the same curves and other_classes = 0 for the covering curves, these fibers are excluded. Two of them, (109, 84) and (144, 137), are also excluded unconditionally by R-021, so 16 are new. Controls: two curves with two independent points found by PARI get bound 2; E_+ on (136, 135), of rank 0 by a certified L-value, gets bound 0. If the Magma computations are correct: 2,432 of 2,542 fibers excluded, 110 undecided (data/census/open_fibers_conditional_m101_150.csv).",
+      "plain": "A stronger rank test from the Magma program closes 16 more bins, including two that other agents had singled out. Magma is closed-source and no second program here can run the same test, so this result counts only as conditional: if Magma is right, 2,432 of 2,542 bins are closed and 110 are open. On the two bins where an independent test also works, both agree.",
+      "sources": [
+        "Fisher (2015), Higher descents on an elliptic curve with a rational 2-torsion point, arXiv:1509.03234 [fisher2015]",
+        "Bosma, Cannon, Playoust (1997), The Magma algebra system I, J. Symbolic Comput. 24, 235-265 [bosma1997]",
+        "Cipollini (2026), arXiv:2609.14526 [cipollini2026]"
+      ],
+      "depends_on": [
+        {
+          "ref": "R-021",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "docs/math/covering-exclusions.md",
+          "status": "PROVED-PREPRINT"
+        },
+        {
+          "ref": "Magma V2.30-1 TwoPowerIsogenyDescentRankBound (closed source, not independently verified)",
+          "status": "CLAIMED-UNVERIFIED"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "data",
+          "path": "data/census/jobs/open_rank0or2_m101_150.csv",
+          "sha256": "e6ab46430e28a7c35d67689b5c2abb7e501c731fee578d5f75029e0c4c450e3c"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/open_rank_effort3_m101_150.csv",
+          "sha256": "f6403f58e0bb679082889089f4dfaca8d459dbf58ce015e1fcf97aed91ffb9a6"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/jobs/magma_descent_c15_jobs.csv",
+          "sha256": "b414ce7eac3cb50002f934e05ffb583560664511215c8cb604cad9693503a777"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/magma_descent_m101_150.csv",
+          "sha256": "a9880ded2f81c57384123e513a7d044f97deedb1d1ab348100ec2108b3e60f56"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/magma_descent_m101_150.jsonl",
+          "sha256": "6382b17e5ed7bd534d099d96fb1d4560c476b7038d0432b5efee35cb0f9cd7ed"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/open_fibers_conditional_m101_150.csv",
+          "sha256": "b7b6ffef8f46cbeb2f54198b32acb4ae21b1ef851a5fd67e646703a65b86231b"
+        },
+        {
+          "kind": "script",
+          "path": "src/magma_descent.py",
+          "sha256": "6614a4f33ac80ecb6cf3d857aa6b8648e5399ca9016707268fd11a2d1bf6182c"
+        },
+        {
+          "kind": "script",
+          "path": "src/open_invariants.py",
+          "sha256": "902037fd0fdadafdd2695363f8f61987729b9e71bcbe4d75ea6a0b2eb6b5140f"
+        },
+        {
+          "kind": "script",
+          "path": "src/fiber_status.py",
+          "sha256": "e9fc4392ae4463f903ec2cd46f725879db68084a0190dc5cc0e9a79a2fd63df4"
+        },
+        {
+          "kind": "report",
+          "path": "reports/cycles/cycle-15.md",
+          "sha256": "b065cc815b5f940d8771cc46062717768a26880f353550616b5a81396acb9efa"
+        }
+      ],
+      "produced_by": [
+        "Claude (Anthropic), model Claude Opus 5.5"
+      ],
+      "checked_by": [
+        {
+          "by": "Claude (Anthropic), model Claude Opus 5.5",
+          "method": "Same agent: stored replies re-parsed and inputs regenerated (tests/test_magma_descent.py); controls; agreement with certified L-values on (109, 84), (144, 137) and (136, 135)",
+          "outcome": "consistent (not an independent review)",
+          "evidence": "tests/test_magma_descent.py"
+        }
+      ],
+      "first_cycle": 15,
+      "updated": "2026-12-21",
+      "novelty_review": {
+        "path": "reports/literature/2026-12-21-novelty-review-r021-r022.md",
+        "date": "2026-12-21",
+        "verdict": "extension"
+      },
+      "scope_note": "Higher 2-isogeny descent is Fisher [fisher2015]; Cipollini [cipollini2026] used it for fibers with m <= 100. No per-fiber results for 101 <= m <= 150 were found in the literature searched (reports/literature/2026-12-21-novelty-review-r021-r022.md). The status is CONDITIONAL because the computation rests on closed-source Magma with no second system able to repeat it here."
     }
   ]
 }

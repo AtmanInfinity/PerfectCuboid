@@ -11,6 +11,21 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 ### Added
 
 - Zenodo DOI for v0.1.0 in `CITATION.cff`, `codemeta.json` and the README.
+- `R-021`: certified L-values exclude 2 more fibers (2,416 of 2,542 settled, 126 open).
+- `R-022` (conditional on Magma): higher 2-power isogeny descent excludes 16 more fibers
+  (110 open if accepted).
+- Verification gates: every curve the code builds is checked against its formula
+  (`tests/test_curve_models.py`), and published counts are reproduced
+  (`tests/test_known_answers.py`); rules in `docs/conventions/code.md`, reviewer checklist in
+  `docs/conventions/reviews.md`.
+- Invariants of every test curve on the open fibers (`src/open_invariants.py`) and the Magma
+  descent client (`src/magma_descent.py`).
+- A correction post on the withdrawal of `R-017`–`R-019`.
+
+### Fixed
+
+- Mordell–Weil sieve citations now point to Bruin–Stoll 2010 (`bruinstoll2010`); two notes on
+  curve names and the E_B/E_2b relation corrected.
 
 ## [0.1.0] - 2026-12-22
 
