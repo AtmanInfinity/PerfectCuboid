@@ -23,6 +23,7 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 - A correction post on the withdrawal of `R-017`–`R-019`.
 - `R-023`: the five factor curves on all 8,125 fibers with 151 ≤ m ≤ 250 (5,023 settled,
   3,102 open); `src/pair_census.py` takes an optional list of fibers.
+- `R-024`: 2-descent on isogenous curves settles 990 more of those fibers (6,013 settled, 2,112 open).
 - A partial audit of an off-repository argument for the fiber (147, 4); the fiber stays open.
 
 ### Fixed

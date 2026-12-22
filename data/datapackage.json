@@ -4596,7 +4596,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "The 3,102 fibers with 151 <= m <= 250 left open by R-023.",
+      "description": "The 2,112 fibers with 151 <= m <= 250 left open by R-024 (current open list).",
       "schema": {
         "fields": [
           {
@@ -4716,7 +4716,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Job list for the isogenous-curve stage on 151 <= m <= 250: the 3,102 fibers left open by R-023 (same rows as open_fibers_m151_250).",
+      "description": "The 3,102 fibers with 151 <= m <= 250 left open by R-023 (input to the isogenous-curve stage, R-024).",
       "schema": {
         "fields": [
           {
@@ -4742,6 +4742,99 @@
         "primaryKey": [
           "m",
           "n"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m151_250",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "isogeny_rank_m151_250",
+      "type": "table",
+      "path": "census/isogeny_rank_m151_250.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Isogeny-class 2-descent (src/isogeny_rank.py) on E_UV, E_UW and E_2b for the 3,102 fibers with 151 <= m <= 250 left open by R-023 (9,306 rows; R-024).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 151,
+              "maximum": 250
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "uv",
+                "uw",
+                "e2b"
+              ]
+            }
+          },
+          {
+            "name": "class_size",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "upper_bounds",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "rank0",
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
         ],
         "foreignKeys": [
           {

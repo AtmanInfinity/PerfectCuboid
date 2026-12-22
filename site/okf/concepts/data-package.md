@@ -1,7 +1,7 @@
 ---
 type: DatasetCatalog
 title: Perfect Cuboid Frictionless Data Package
-description: Frictionless Data Package indexing 50 tabular census, Euler-brick, and certified L-value
+description: Frictionless Data Package indexing 51 tabular census, Euler-brick, and certified L-value
   CSV files with column schemas.
 resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json
 status: stable
@@ -16,20 +16,20 @@ generated:
 verified:
 - by: process:frictionless-validate
   at: '2026-12-21'
-  x-pc-outcome: validated 50 resources
+  x-pc-outcome: validated 51 resources
 sources:
 - id: datapackage
   title: Frictionless Data Package
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json
   x-pc-path: data/datapackage.json
-  x-pc-sha256: d5735187a420273c280a8243e4f1ffcd038c5016e1ce57da7f6e46d4c0215cda
+  x-pc-sha256: b4032e7bb13f72598e90a9e640395e170338b00f4dc60640ff565be8d635412f
 x-pc-scientific-status: COMPUTATIONAL
-x-pc-resource-count: 50
+x-pc-resource-count: 51
 ---
 
 # Perfect Cuboid Frictionless Data Package
 
-Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/datapackage.json) (SHA-256 `d5735187a420273c...`, license `CC-BY-4.0`).
+Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/datapackage.json) (SHA-256 `b4032e7bb13f7259...`, license `CC-BY-4.0`).
 
 | Resource | Path | Format |
 | --- | --- | --- |
@@ -83,5 +83,6 @@ Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity
 | `open_fibers_m151_250` | `data/census/open_fibers_m151_250.csv` | `csv` |
 | `undecided_after_pairs_m151_250` | `data/census/jobs/undecided_after_pairs_m151_250.csv` | `csv` |
 | `undecided_after_r023_m151_250` | `data/census/jobs/undecided_after_r023_m151_250.csv` | `csv` |
+| `isogeny_rank_m151_250` | `data/census/isogeny_rank_m151_250.csv` | `csv` |
 
 See also [Results Ledger](results-ledger.md) and [Bundle Index](../index.md).

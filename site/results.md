@@ -33,6 +33,7 @@ Status tags are explained in [docs/program.md](https://github.com/AtmanInfinity/
 | R-021 | Certified L-values on the open fibers: 2 further fibers with 101 ≤ m ≤ 150 | `COMPUTATIONAL` | extension |
 | R-022 | Higher 2-power isogeny descent (Magma): 16 further fibers with 101 ≤ m ≤ 150, conditional on Magma | `CONDITIONAL` | extension |
 | R-023 | 5,023 of 8,125 fibers with 151 ≤ m ≤ 250 excluded by five factor curves | `COMPUTATIONAL` | extension |
+| R-024 | 990 further fibers with 151 ≤ m ≤ 250 excluded by 2-descent on isogenous curves | `COMPUTATIONAL` | extension |
 
 ## R-001: The Halcke brick is an Euler brick but not a perfect cuboid
 
@@ -566,7 +567,7 @@ A stronger rank test from the Magma program closes 16 more bins, including two t
 
 For the next range of bins, m from 151 to 250, the same five-curve test as for 101 to 150 closes 5,023 of the 8,125 bins; 3,102 are still open there.
 
-**Statement.** For each of the 8,125 admissible fibers with 151 ≤ m ≤ 250, PARI 2.19.1 ellrank (fixed seed, time limit; the run log, which is not kept in the repository, records no timeouts) gives rank upper bound 0 together with rational torsion of order 4 on at least one pair curve E_UV, E_UW or E_VW for 3,780 fibers (data/census/pair_census_m151_250.csv), and on E_2b for 1,243 of the remaining 4,345 (data/census/e2_census_undecided_m151_250.csv). By the argument of docs/math/face-exclusion.md these 5,023 fibers hold no perfect cuboid; 3,102 remain open (data/census/open_fibers_m151_250.csv). The 127 fibers of R-012 are all among those excluded by E_VW.
+**Statement.** For each of the 8,125 admissible fibers with 151 ≤ m ≤ 250, PARI 2.19.1 ellrank (fixed seed, time limit; the run log, which is not kept in the repository, records no timeouts) gives rank upper bound 0 together with rational torsion of order 4 on at least one pair curve E_UV, E_UW or E_VW for 3,780 fibers (data/census/pair_census_m151_250.csv), and on E_2b for 1,243 of the remaining 4,345 (data/census/e2_census_undecided_m151_250.csv). By the argument of docs/math/face-exclusion.md these 5,023 fibers hold no perfect cuboid; 3,102 remain open (data/census/jobs/undecided_after_r023_m151_250.csv). The 127 fibers of R-012 are all among those excluded by E_VW.
 
 **Status:** `COMPUTATIONAL`
   
@@ -584,4 +585,24 @@ For the next range of bins, m from 151 to 250, the same five-curve test as for 1
   
 **Scope:** Same five factor curves and test as for m <= 100 [drew2apps2026], [peschmann2026b]; aggregate face-ratio counts with p <= 1000 [degrey2024] and p <= 200 [carrotrakko2026]. No per-fiber list for 151 <= m <= 250 was found in the literature searched (reports/literature/2026-12-21-novelty-review-r023.md).
   
-**Files:** [`data/census/pair_census_m151_250.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/pair_census_m151_250.csv), [`data/census/jobs/undecided_after_pairs_m151_250.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/jobs/undecided_after_pairs_m151_250.csv), [`data/census/e2_census_undecided_m151_250.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/e2_census_undecided_m151_250.csv), [`data/census/open_fibers_m151_250.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/open_fibers_m151_250.csv), [`src/pair_census.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/pair_census.py), [`src/e2_census.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/e2_census.py), [`src/fiber_curves.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_curves.py), [`src/fiber_status.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_status.py), [`docs/math/face-exclusion.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/face-exclusion.md), [`reports/cycles/cycle-17.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/reports/cycles/cycle-17.md)
+**Files:** [`data/census/pair_census_m151_250.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/pair_census_m151_250.csv), [`data/census/jobs/undecided_after_pairs_m151_250.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/jobs/undecided_after_pairs_m151_250.csv), [`data/census/e2_census_undecided_m151_250.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/e2_census_undecided_m151_250.csv), [`data/census/jobs/undecided_after_r023_m151_250.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/jobs/undecided_after_r023_m151_250.csv), [`src/pair_census.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/pair_census.py), [`src/e2_census.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/e2_census.py), [`src/fiber_curves.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_curves.py), [`src/fiber_status.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_status.py), [`docs/math/face-exclusion.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/face-exclusion.md), [`reports/cycles/cycle-17.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/reports/cycles/cycle-17.md)
+
+## R-024: 990 further fibers with 151 ≤ m ≤ 250 excluded by 2-descent on isogenous curves
+
+A second test, on curves related to the ones R-023 used, closes 990 more bins in the range 151 to 250: 6,013 of 8,125 closed, 2,112 open.
+
+**Statement.** Rank is the same on isogenous curves. For each of the 3,102 fibers with 151 ≤ m ≤ 250 left undecided by R-023, PARI 2.19.1 ellrank (setrand(1), 60 s limit; the run log records no timeouts) was run on every curve isogenous to the pair curves E_UV and E_UW with torsion of order 4, and to E_2b with no torsion point whose X is a nonzero square (9,306 candidate curves, data/census/isogeny_rank_m151_250.csv). On 990 fibers some isogenous curve has rank upper bound 0 (1,074 positive curves: 562 E_UV, 493 E_UW, 19 E_2b), so the factor curve has rank 0 and the fiber is excluded by the argument of R-023. Together with R-023: 6,013 of 8,125 fibers excluded, 2,112 undecided by these tests (data/census/open_fibers_m151_250.csv).
+
+**Status:** `COMPUTATIONAL`
+  
+**Depends on:** R-023 (COMPUTATIONAL); docs/math/face-exclusion.md (elementary; compare de Grey, Gibbs, Helm 2024, section 7.1.3) (PROVED-PEER)
+  
+**Sources:** R. Cipollini, arXiv:2609.14526; R. Peschmann, arXiv:2604.28072
+  
+**Produced by:** Claude (Anthropic), model Claude Opus 5.5
+  
+**Checked by:** Claude (Anthropic), model Claude Opus 5.5: Same code and combiner as R-015 (reviewed); tests/test_r024_counts.py reproduces the counts from the stored tables. Outcome: consistent (not an independent review).
+  
+**Scope:** Method known (Cipollini, arXiv:2609.14526, uses higher 2-isogeny descent for m <= 100, which he reports settling completely; this project used the same isogenous-curve 2-descent for 101 <= m <= 150 in R-015). No per-fiber published list for 151 <= m <= 250 found. See reports/literature/2026-12-22-novelty-review-r024.md.
+  
+**Files:** [`data/census/isogeny_rank_m151_250.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/isogeny_rank_m151_250.csv), [`data/census/jobs/undecided_after_r023_m151_250.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/jobs/undecided_after_r023_m151_250.csv), [`data/census/open_fibers_m151_250.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/open_fibers_m151_250.csv), [`src/isogeny_rank.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/isogeny_rank.py), [`src/fiber_status.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_status.py), [`src/fiber_curves.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_curves.py), [`reports/cycles/cycle-17.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/reports/cycles/cycle-17.md)

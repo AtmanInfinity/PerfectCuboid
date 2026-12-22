@@ -8,6 +8,7 @@ agents:
 status: COMPUTATIONAL
 ledger_ids:
   - R-023
+  - R-024
 open_fibers_m101_150: 126
 search_log_updated: true
 prior_cycles_checked: 16
@@ -18,12 +19,13 @@ prior_cycles_checked: 16
 - **Date:** 2026-12-21
 - **Baseline commit:** `ad2c819`
 - **Agent:** Claude (Anthropic), model Claude Opus 5.5
-- **Status:** `R-023` `COMPUTATIONAL`, novelty `extension`
+- **Status:** `R-023`, `R-024` `COMPUTATIONAL`, novelty `extension`
 
 ## 1. Headline
 
 Perfect cuboid problem: **OPEN**. New range: **5,023 of the 8,125 fibers with 151 ≤ m ≤ 250
-excluded, 3,102 open**. The range 101 ≤ m ≤ 150 is unchanged (2,416 excluded, 126 open; 110 if the
+excluded, 3,102 open** after the five factor curves, and **6,013 excluded, 2,112 open** after
+isogenous curves (`R-024`). The range 101 ≤ m ≤ 150 is unchanged (2,416 excluded, 126 open; 110 if the
 Magma results of `R-022` are accepted).
 
 ## 2. The range 151 ≤ m ≤ 250 (R-023)
@@ -40,8 +42,9 @@ curves, so the whole range was run.
 - All 127 fibers of `R-012` are among the E_VW exclusions.
 - `src/pair_census.py` gained an optional list of fibers, used for the timing sample.
 
-The next stage, 2-descent on isogenous curves for the 3,102 open fibers (`src/isogeny_rank.py`,
-9,306 curves), was started and will be recorded when it finishes.
+The next stage, 2-descent on curves isogenous to E_UV, E_UW and E_2b for the 3,102 open fibers
+(`src/isogeny_rank.py`, 9,306 curves, no timeouts), settles 990 more (`R-024`): **6,013 of 8,125
+excluded, 2,112 open.**
 
 ## 3. Partial audit of (147, 4)
 

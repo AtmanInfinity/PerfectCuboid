@@ -230,6 +230,9 @@
           "@id": "data/census/jobs/undecided_after_r023_m151_250.csv"
         },
         {
+          "@id": "data/census/isogeny_rank_m151_250.csv"
+        },
+        {
           "@id": "src/fiber_status.py"
         },
         {
@@ -281,19 +284,19 @@
       "@id": "results/ledger.json",
       "@type": "File",
       "name": "PerfectCuboid Results Ledger",
-      "description": "Authoritative ledger of 23 verified results (R-001–R-023).",
+      "description": "Authoritative ledger of 24 verified results (R-001–R-024).",
       "encodingFormat": "application/json",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/results/ledger.json",
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "ce8dcf90a3cbadfdf33548381a7aa7a203ee090340f12246ee4432ae5dd1171e"
+      "sha256": "8cf21d58cc9e12c5c831a0d622e8124e99f528a0491a5d7626f0d551c6446d46"
     },
     {
       "@id": "data/datapackage.json",
       "@type": "File",
       "name": "Frictionless Data Package Descriptor",
-      "description": "Column schemas, keys, and constraints for 50 tabular datasets.",
+      "description": "Column schemas, keys, and constraints for 51 tabular datasets.",
       "encodingFormat": "application/json",
       "conformsTo": {
         "@id": "https://datapackage.org/"
@@ -302,7 +305,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "d5735187a420273c280a8243e4f1ffcd038c5016e1ce57da7f6e46d4c0215cda"
+      "sha256": "b4032e7bb13f72598e90a9e640395e170338b00f4dc60640ff565be8d635412f"
     },
     {
       "@id": "site/provenance/prov.jsonld",
@@ -317,7 +320,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "aa2a0367b657995d400e2fc68734f59f10f88eb4637a21ee2e3b6e833c555d43"
+      "sha256": "950fc5a0a481f8cfdd08d47eb952f96cdbf09391acc73dfcd89950e9b09a9f06"
     },
     {
       "@id": "site/okf/bundle.json",
@@ -329,7 +332,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "30864906508745ce454c6353ddd386d7454cdb4383b9a04062248930c0849817"
+      "sha256": "8b9f724d3aa199a93028344c96934fca5ec51d96eeb6ae7c7ae4dca014eeeb6b"
     },
     {
       "@id": "codemeta.json",
@@ -938,13 +941,13 @@
       "@id": "data/census/open_fibers_m151_250.csv",
       "@type": "File",
       "name": "open_fibers_m151_250",
-      "description": "The 3,102 fibers with 151 <= m <= 250 left open by R-023.",
+      "description": "The 2,112 fibers with 151 <= m <= 250 left open by R-024 (current open list).",
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/open_fibers_m151_250.csv",
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "07db91969c1093299d6fde896d14838b8047658a23c658b00093a998906fcfbc"
+      "sha256": "a7f367d8818c7ed8ad9f9b67beac535f455db1766cceb78b9698f055afba626c"
     },
     {
       "@id": "data/census/jobs/undecided_after_pairs_m151_250.csv",
@@ -962,13 +965,25 @@
       "@id": "data/census/jobs/undecided_after_r023_m151_250.csv",
       "@type": "File",
       "name": "undecided_after_r023_m151_250",
-      "description": "Job list for the isogenous-curve stage on 151 <= m <= 250: the 3,102 fibers left open by R-023 (same rows as open_fibers_m151_250).",
+      "description": "The 3,102 fibers with 151 <= m <= 250 left open by R-023 (input to the isogenous-curve stage, R-024).",
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/undecided_after_r023_m151_250.csv",
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
       "sha256": "07db91969c1093299d6fde896d14838b8047658a23c658b00093a998906fcfbc"
+    },
+    {
+      "@id": "data/census/isogeny_rank_m151_250.csv",
+      "@type": "File",
+      "name": "isogeny_rank_m151_250",
+      "description": "Isogeny-class 2-descent (src/isogeny_rank.py) on E_UV, E_UW and E_2b for the 3,102 fibers with 151 <= m <= 250 left open by R-023 (9,306 rows; R-024).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/isogeny_rank_m151_250.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "cb6933f2eb96026e31f44fbf5c8789df37a49a45b65a9d46b3bda0451fb54a7f"
     },
     {
       "@id": "src/fiber_status.py",

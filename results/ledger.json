@@ -1881,7 +1881,7 @@
       "title": "5,023 of 8,125 fibers with 151 ≤ m ≤ 250 excluded by five factor curves",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
-      "statement": "For each of the 8,125 admissible fibers with 151 ≤ m ≤ 250, PARI 2.19.1 ellrank (fixed seed, time limit; the run log, which is not kept in the repository, records no timeouts) gives rank upper bound 0 together with rational torsion of order 4 on at least one pair curve E_UV, E_UW or E_VW for 3,780 fibers (data/census/pair_census_m151_250.csv), and on E_2b for 1,243 of the remaining 4,345 (data/census/e2_census_undecided_m151_250.csv). By the argument of docs/math/face-exclusion.md these 5,023 fibers hold no perfect cuboid; 3,102 remain open (data/census/open_fibers_m151_250.csv). The 127 fibers of R-012 are all among those excluded by E_VW.",
+      "statement": "For each of the 8,125 admissible fibers with 151 ≤ m ≤ 250, PARI 2.19.1 ellrank (fixed seed, time limit; the run log, which is not kept in the repository, records no timeouts) gives rank upper bound 0 together with rational torsion of order 4 on at least one pair curve E_UV, E_UW or E_VW for 3,780 fibers (data/census/pair_census_m151_250.csv), and on E_2b for 1,243 of the remaining 4,345 (data/census/e2_census_undecided_m151_250.csv). By the argument of docs/math/face-exclusion.md these 5,023 fibers hold no perfect cuboid; 3,102 remain open (data/census/jobs/undecided_after_r023_m151_250.csv). The 127 fibers of R-012 are all among those excluded by E_VW.",
       "plain": "For the next range of bins, m from 151 to 250, the same five-curve test as for 101 to 150 closes 5,023 of the 8,125 bins; 3,102 are still open there.",
       "sources": [
         "A. de Grey, P. Gibbs, L. Helm, arXiv:2401.06784",
@@ -1911,7 +1911,7 @@
         },
         {
           "kind": "data",
-          "path": "data/census/open_fibers_m151_250.csv",
+          "path": "data/census/jobs/undecided_after_r023_m151_250.csv",
           "sha256": "07db91969c1093299d6fde896d14838b8047658a23c658b00093a998906fcfbc"
         },
         {
@@ -1942,7 +1942,7 @@
         {
           "kind": "report",
           "path": "reports/cycles/cycle-17.md",
-          "sha256": "1b3581fdd6483bc741514fce05b4dac2a8d09ed68402d99678f04c95665f7d44"
+          "sha256": "d09a346560d2665ab82749205ecb9043e9409695328326ecaee5e5b302c8130b"
         }
       ],
       "produced_by": [
@@ -1976,6 +1976,84 @@
         "verdict": "extension"
       },
       "scope_note": "Same five factor curves and test as for m <= 100 [drew2apps2026], [peschmann2026b]; aggregate face-ratio counts with p <= 1000 [degrey2024] and p <= 200 [carrotrakko2026]. No per-fiber list for 151 <= m <= 250 was found in the literature searched (reports/literature/2026-12-21-novelty-review-r023.md)."
+    },
+    {
+      "id": "R-024",
+      "title": "990 further fibers with 151 ≤ m ≤ 250 excluded by 2-descent on isogenous curves",
+      "status": "COMPUTATIONAL",
+      "novelty": "extension",
+      "statement": "Rank is the same on isogenous curves. For each of the 3,102 fibers with 151 ≤ m ≤ 250 left undecided by R-023, PARI 2.19.1 ellrank (setrand(1), 60 s limit; the run log records no timeouts) was run on every curve isogenous to the pair curves E_UV and E_UW with torsion of order 4, and to E_2b with no torsion point whose X is a nonzero square (9,306 candidate curves, data/census/isogeny_rank_m151_250.csv). On 990 fibers some isogenous curve has rank upper bound 0 (1,074 positive curves: 562 E_UV, 493 E_UW, 19 E_2b), so the factor curve has rank 0 and the fiber is excluded by the argument of R-023. Together with R-023: 6,013 of 8,125 fibers excluded, 2,112 undecided by these tests (data/census/open_fibers_m151_250.csv).",
+      "plain": "A second test, on curves related to the ones R-023 used, closes 990 more bins in the range 151 to 250: 6,013 of 8,125 closed, 2,112 open.",
+      "sources": [
+        "R. Cipollini, arXiv:2609.14526",
+        "R. Peschmann, arXiv:2604.28072"
+      ],
+      "depends_on": [
+        {
+          "ref": "R-023",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "docs/math/face-exclusion.md (elementary; compare de Grey, Gibbs, Helm 2024, section 7.1.3)",
+          "status": "PROVED-PEER"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "data",
+          "path": "data/census/isogeny_rank_m151_250.csv",
+          "sha256": "cb6933f2eb96026e31f44fbf5c8789df37a49a45b65a9d46b3bda0451fb54a7f"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/jobs/undecided_after_r023_m151_250.csv",
+          "sha256": "07db91969c1093299d6fde896d14838b8047658a23c658b00093a998906fcfbc"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/open_fibers_m151_250.csv",
+          "sha256": "a7f367d8818c7ed8ad9f9b67beac535f455db1766cceb78b9698f055afba626c"
+        },
+        {
+          "kind": "script",
+          "path": "src/isogeny_rank.py",
+          "sha256": "14d24d22d1e66ec14cc93950826e93f11bddde920dd94e8d11833f2b630906ac"
+        },
+        {
+          "kind": "script",
+          "path": "src/fiber_status.py",
+          "sha256": "e9fc4392ae4463f903ec2cd46f725879db68084a0190dc5cc0e9a79a2fd63df4"
+        },
+        {
+          "kind": "script",
+          "path": "src/fiber_curves.py",
+          "sha256": "86e0997d547fc8a4967fa2c1df3da1eb6ae54d476e0b10452f34604490b4e746"
+        },
+        {
+          "kind": "report",
+          "path": "reports/cycles/cycle-17.md",
+          "sha256": "d09a346560d2665ab82749205ecb9043e9409695328326ecaee5e5b302c8130b"
+        }
+      ],
+      "produced_by": [
+        "Claude (Anthropic), model Claude Opus 5.5"
+      ],
+      "checked_by": [
+        {
+          "by": "Claude (Anthropic), model Claude Opus 5.5",
+          "method": "Same code and combiner as R-015 (reviewed); tests/test_r024_counts.py reproduces the counts from the stored tables",
+          "outcome": "consistent (not an independent review)",
+          "evidence": "tests/test_r024_counts.py"
+        }
+      ],
+      "first_cycle": 17,
+      "updated": "2026-12-22",
+      "novelty_review": {
+        "path": "reports/literature/2026-12-22-novelty-review-r024.md",
+        "date": "2026-12-22",
+        "verdict": "extension"
+      },
+      "scope_note": "Method known (Cipollini, arXiv:2609.14526, uses higher 2-isogeny descent for m <= 100, which he reports settling completely; this project used the same isogenous-curve 2-descent for 101 <= m <= 150 in R-015). No per-fiber published list for 151 <= m <= 250 found. See reports/literature/2026-12-22-novelty-review-r024.md."
     }
   ]
 }
