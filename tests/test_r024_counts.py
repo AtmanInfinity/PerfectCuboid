@@ -13,7 +13,7 @@ def test_r024_counts_and_open_list():
                      e2_census=str(CENSUS / "e2_census_undecided_m151_250.csv"),
                      isogeny_rank=[str(CENSUS / "isogeny_rank_m151_250.csv")])
     assert summary(status) == {"fibers": 8125, "settled": 6013, "open": 2112}
-    with open(CENSUS / "open_fibers_m151_250.csv", newline="") as f:
+    with open(CENSUS / "jobs/undecided_after_r024_m151_250.csv", newline="") as f:
         listed = {(int(r["m"]), int(r["n"])) for r in csv.DictReader(f)}
     assert listed == {k for k, t in status.items() if not t}
     with open(CENSUS / "isogeny_rank_m151_250.csv", newline="") as f:

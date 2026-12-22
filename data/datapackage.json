@@ -4596,7 +4596,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "The 2,112 fibers with 151 <= m <= 250 left open by R-024 (current open list).",
+      "description": "The 694 fibers with 151 <= m <= 250 left open by R-026 (current open list).",
       "schema": {
         "fields": [
           {
@@ -4835,6 +4835,462 @@
           "m",
           "n",
           "curve"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m151_250",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "covering_m151_250",
+      "type": "table",
+      "path": "census/covering_m151_250.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Covering-class census (src/covering_census.py) on the 2,112 fibers with 151 <= m <= 250 left open by R-024: Selmer classes, torsion and isogeny-class rank bounds of E_+, E_-, E_tr and E_tr^(-1) (R-026).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 151,
+              "maximum": 250
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "selmer_dim",
+            "type": "integer",
+            "description": "F_2 dimension of coupled 5-curve affine 2-Selmer space before good-prime sieving",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "good_primes_used",
+            "type": "string",
+            "description": "space-separated good odd primes used to sieve the 5-curve Selmer space"
+          },
+          {
+            "name": "survivors",
+            "type": "integer",
+            "description": "number of surviving global covering classes after good-prime sieving",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "id_classes",
+            "type": "integer",
+            "description": "surviving classes with d_+ = 1 and delta_1(Q_B) = 1",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "inf_classes",
+            "type": "integer",
+            "description": "surviving classes with d_inf = 1 (eliminated uniformly by E_0(Q(i)))",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "other_classes",
+            "type": "integer",
+            "description": "surviving classes outside {id, inf} (must be 0 to exclude)",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "e_plus_torsion",
+            "type": "integer",
+            "description": "rational torsion order of E_+",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "e_plus_pf_rank0",
+            "type": "boolean",
+            "description": "True if PARI-free isogeny-graph 2-Selmer certifies rk E_+(Q) = 0",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "e_plus_iso_size",
+            "type": "integer",
+            "description": "size of the Q-isogeny class of E_+",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "e_plus_iso_upper",
+            "type": "string",
+            "description": "space-separated PARI ellrank upper bounds across the Q-isogeny class of E_+",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "e_plus_rank0",
+            "type": "boolean",
+            "description": "True if rk E_+(Q) = 0 proved",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "e_minus_torsion",
+            "type": "integer",
+            "description": "rational torsion order of E_-",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "e_minus_pf_rank0",
+            "type": "boolean",
+            "description": "True if PARI-free isogeny-graph 2-Selmer certifies rk E_-(Q) = 0",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "e_minus_iso_size",
+            "type": "integer",
+            "description": "size of the Q-isogeny class of E_-",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "e_minus_iso_upper",
+            "type": "string",
+            "description": "space-separated PARI ellrank upper bounds across the Q-isogeny class of E_-",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "e_minus_rank0",
+            "type": "boolean",
+            "description": "True if rk E_-(Q) = 0 proved",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "e_tr_torsion",
+            "type": "integer",
+            "description": "rational torsion order of E_tr",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "e_tr_pf_rank0",
+            "type": "boolean",
+            "description": "True if PARI-free isogeny-graph 2-Selmer certifies rk E_tr(Q) = 0",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "e_tr_iso_size",
+            "type": "integer",
+            "description": "size of the Q-isogeny class of E_tr",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "e_tr_iso_upper",
+            "type": "string",
+            "description": "space-separated PARI ellrank upper bounds across the Q-isogeny class of E_tr",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "e_tr_rank0",
+            "type": "boolean",
+            "description": "True if rk E_tr(Q) = 0 proved",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "e_tr_m1_torsion",
+            "type": "integer",
+            "description": "rational torsion order of the (-1)-twist E_tr^(-1) : Y^2 = X(X - d(U-V)^2)(X + d(U+V)^2)"
+          },
+          {
+            "name": "e_tr_m1_pf_rank0",
+            "type": "boolean",
+            "description": "True if PARI-free isogeny-graph 2-Selmer certifies rk E_tr^(-1)(Q) = 0"
+          },
+          {
+            "name": "e_tr_m1_iso_size",
+            "type": "integer",
+            "description": "size of the Q-isogeny class of E_tr^(-1)"
+          },
+          {
+            "name": "e_tr_m1_iso_upper",
+            "type": "string",
+            "description": "least 2-descent rank upper bound over the isogeny class of E_tr^(-1)"
+          },
+          {
+            "name": "e_tr_m1_rank0",
+            "type": "boolean",
+            "description": "True if rk E_tr^(-1)(Q) = 0 is proved by 2-descent over the isogeny class"
+          },
+          {
+            "name": "excluded_by",
+            "type": "string",
+            "description": "space-separated covering curves (e_plus, e_minus, e_tr) excluding the fiber"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean",
+            "description": "True if the fiber is excluded by covering-class descent",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m151_250",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "covering_etr_m151_250",
+      "type": "table",
+      "path": "census/covering_etr_m151_250.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Second run, trace curves only (E_tr and its (-1)-twist), on the same 2,112 fibers (R-026).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 151,
+              "maximum": 250
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "other_classes",
+            "type": "integer",
+            "description": "surviving covering classes outside {id, inf}; must be 0 to exclude (copied from covering_m101_150.csv)"
+          },
+          {
+            "name": "e_tr_torsion",
+            "type": "integer",
+            "description": "rational torsion order of E_tr : Y^2 = X(X + d(U-V)^2)(X - d(U+V)^2), d = sqfree(2UV)"
+          },
+          {
+            "name": "e_tr_pf_rank0",
+            "type": "boolean",
+            "description": "True if PARI-free isogeny-graph 2-Selmer certifies rk E_tr(Q) = 0"
+          },
+          {
+            "name": "e_tr_iso_size",
+            "type": "integer",
+            "description": "size of the Q-isogeny class of E_tr"
+          },
+          {
+            "name": "e_tr_iso_upper",
+            "type": "string",
+            "description": "least 2-descent rank upper bound over the isogeny class of E_tr"
+          },
+          {
+            "name": "e_tr_rank0",
+            "type": "boolean",
+            "description": "True if rk E_tr(Q) = 0 is proved by 2-descent over the isogeny class"
+          },
+          {
+            "name": "e_tr_m1_torsion",
+            "type": "integer",
+            "description": "rational torsion order of the (-1)-twist E_tr^(-1) : Y^2 = X(X - d(U-V)^2)(X + d(U+V)^2)"
+          },
+          {
+            "name": "e_tr_m1_pf_rank0",
+            "type": "boolean",
+            "description": "True if PARI-free isogeny-graph 2-Selmer certifies rk E_tr^(-1)(Q) = 0"
+          },
+          {
+            "name": "e_tr_m1_iso_size",
+            "type": "integer",
+            "description": "size of the Q-isogeny class of E_tr^(-1)"
+          },
+          {
+            "name": "e_tr_m1_iso_upper",
+            "type": "string",
+            "description": "least 2-descent rank upper bound over the isogeny class of E_tr^(-1)"
+          },
+          {
+            "name": "e_tr_m1_rank0",
+            "type": "boolean",
+            "description": "True if rk E_tr^(-1)(Q) = 0 is proved by 2-descent over the isogeny class"
+          },
+          {
+            "name": "excluded_by",
+            "type": "string",
+            "description": "space-separated curves (e_tr, e_tr_m1) that exclude the fiber"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean",
+            "description": "True if other_classes = 0 and E_tr or E_tr^(-1) has rank 0 with torsion 4"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m151_250",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "undecided_after_r024_m151_250",
+      "type": "table",
+      "path": "census/jobs/undecided_after_r024_m151_250.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "The 2,112 fibers with 151 <= m <= 250 left open by R-024 (input to the covering stage, R-026).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 151,
+              "maximum": 250
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
         ],
         "foreignKeys": [
           {

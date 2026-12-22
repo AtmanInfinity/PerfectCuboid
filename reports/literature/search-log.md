@@ -6,6 +6,7 @@ and the review or note that uses it. Sources go in `references.bib`.
 
 | Date | Object searched | Where | Outcome | Used in |
 | --- | --- | --- | --- | --- |
+| 2026-12-22 | Per-fiber covering-class exclusions for 151 <= m <= 250 (`R-026`) | Prior entries for R-020 (2026-12-21) and R-023, R-024 (`cipollini2026`, `bruinstoll2010`) | No per-fiber list found for 151 <= m <= 250 (verdict: `extension`) | 2026-12-22-novelty-review-r026.md, cycle-18.md |
 | 2026-12-22 | Per-fiber certified L-values for 101 <= m <= 150 (`R-025`) | Prior entries for R-021 and R-022 (2026-12-21) (`cremona1997`, `peschmann2026b`, `cipollini2026`) | No per-fiber results found for 101 <= m <= 150 (verdict: `extension`) | 2026-12-22-novelty-review-r025.md, cycle-17.md |
 | 2026-12-22 | Per-fiber exclusions by isogenous curves for 151 <= m <= 250 (`R-024`) | Prior entries for R-015 (2026-12-17) and R-023 (2026-12-21) (`cipollini2026`, `degrey2024`, `carrotrakko2026`) | No per-fiber list found for 151 <= m <= 250 (verdict: `extension`) | 2026-12-22-novelty-review-r024.md, cycle-17.md |
 | 2026-12-21 | Per-fiber rank-zero results on the five factor curves for 151 <= m <= 250 (`R-023`) | Prior entries of 2026-12-17 and 2026-12-21 (`drew2apps2026`, `degrey2024`, `carrotrakko2026`, `peschmann2026b`) | Aggregate face-ratio counts only; no per-fiber list found for 151 <= m <= 250 (verdict: `extension`) | 2026-12-21-novelty-review-r023.md, cycle-17.md |

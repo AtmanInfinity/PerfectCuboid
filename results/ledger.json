@@ -1982,7 +1982,7 @@
       "title": "990 further fibers with 151 ≤ m ≤ 250 excluded by 2-descent on isogenous curves",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
-      "statement": "Rank is the same on isogenous curves. For each of the 3,102 fibers with 151 ≤ m ≤ 250 left undecided by R-023, PARI 2.19.1 ellrank (setrand(1), 60 s limit; the run log records no timeouts) was run on every curve isogenous to the pair curves E_UV and E_UW with torsion of order 4, and to E_2b with no torsion point whose X is a nonzero square (9,306 candidate curves, data/census/isogeny_rank_m151_250.csv). On 990 fibers some isogenous curve has rank upper bound 0 (1,074 positive curves: 562 E_UV, 493 E_UW, 19 E_2b), so the factor curve has rank 0 and the fiber is excluded by the argument of R-023. Together with R-023: 6,013 of 8,125 fibers excluded, 2,112 undecided by these tests (data/census/open_fibers_m151_250.csv).",
+      "statement": "Rank is the same on isogenous curves. For each of the 3,102 fibers with 151 ≤ m ≤ 250 left undecided by R-023, PARI 2.19.1 ellrank (setrand(1), 60 s limit; the run log records no timeouts) was run on every curve isogenous to the pair curves E_UV and E_UW with torsion of order 4, and to E_2b with no torsion point whose X is a nonzero square (9,306 candidate curves, data/census/isogeny_rank_m151_250.csv). On 990 fibers some isogenous curve has rank upper bound 0 (1,074 positive curves: 562 E_UV, 493 E_UW, 19 E_2b), so the factor curve has rank 0 and the fiber is excluded by the argument of R-023. Together with R-023: 6,013 of 8,125 fibers excluded, 2,112 undecided by these tests (data/census/jobs/undecided_after_r024_m151_250.csv).",
       "plain": "A second test, on curves related to the ones R-023 used, closes 990 more bins in the range 151 to 250: 6,013 of 8,125 closed, 2,112 open.",
       "sources": [
         "R. Cipollini, arXiv:2609.14526",
@@ -2011,7 +2011,7 @@
         },
         {
           "kind": "data",
-          "path": "data/census/open_fibers_m151_250.csv",
+          "path": "data/census/jobs/undecided_after_r024_m151_250.csv",
           "sha256": "a7f367d8818c7ed8ad9f9b67beac535f455db1766cceb78b9698f055afba626c"
         },
         {
@@ -2118,7 +2118,8 @@
         },
         {
           "kind": "script",
-          "path": "src/fiber_status.py"
+          "path": "src/fiber_status.py",
+          "sha256": "e9fc4392ae4463f903ec2cd46f725879db68084a0190dc5cc0e9a79a2fd63df4"
         },
         {
           "kind": "report",
@@ -2156,6 +2157,103 @@
         "verdict": "extension"
       },
       "scope_note": "Certified central L-values follow [cremona1997], [bcdt2001], [grosszagier1986], [kolyvagin1988]; the covering and pair-curve arguments follow [stoll2019], [cipollini2026], [peschmann2026b]. No per-fiber results for 101 <= m <= 150 were found in the literature searched (reports/literature/2026-12-22-novelty-review-r025.md)."
+    },
+    {
+      "id": "R-026",
+      "title": "1,418 further fibers with 151 ≤ m ≤ 250 excluded by covering classes",
+      "status": "COMPUTATIONAL",
+      "novelty": "extension",
+      "statement": "On the 2,112 fibers with 151 ≤ m ≤ 250 left undecided by R-023 and R-024 (data/census/jobs/undecided_after_r024_m151_250.csv), the 5-curve coupled 2-Selmer computation with good-prime local images leaves only the identity and infinity covering classes on every fiber (other_classes = 0), and the infinity class is excluded uniformly via E_0(Q(i)) (docs/math/covering-exclusions.md). A fiber is then excluded when one of these curves has rank 0 over Q with the stated torsion: E_+ or E_- (torsion 8), or the trace curve E_tr : Y^2 = X(X + d(U-V)^2)(X - d(U+V)^2), d = sqfree(2UV) (torsion 4). Rank 0 is proved by 2-descent over the Q-isogeny class (PARI 2.19.1; 30 s limit; the run logs record no timeouts or errors) on 1,418 fibers (669 via E_+, 640 via E_-, 673 via E_tr; 322 only via E_tr; 887 also certified PARI-free by src/descent_cert.py). The (-1)-twist of E_tr settles none. A second run of the trace curves alone (data/census/covering_etr_m151_250.csv) gives the same values on every fiber. Together with R-023 and R-024: 7,431 of 8,125 fibers excluded, 694 undecided (data/census/open_fibers_m151_250.csv).",
+      "plain": "The covering test that closed most of the hard bins in 101 to 150 closes 1,418 more in 151 to 250: 7,431 of 8,125 closed, 694 open.",
+      "sources": [
+        "Stoll (2019), Diagonal genus 5 curves, elliptic curves over Q(t), and rational diophantine quintuples, Acta Arith. 190, 239-261 [stoll2019]",
+        "Cipollini (2026), Elimination of René Peschmann's 968 remaining hard fibers for the perfect cuboid problem, arXiv:2609.14526, Sec. 2 [cipollini2026]",
+        "Silverman (2009), The Arithmetic of Elliptic Curves, 2nd ed., Ch. VII & X [silverman2009]",
+        "Cremona (1997), Algorithms for Modular Elliptic Curves, 2nd ed. [cremona1997]",
+        "Breuil, Conrad, Diamond, Taylor (2001), modularity [bcdt2001]",
+        "Gross, Zagier (1986) [grosszagier1986]",
+        "Kolyvagin (1988) [kolyvagin1988]"
+      ],
+      "depends_on": [
+        {
+          "ref": "R-023",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "R-024",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "docs/math/covering-exclusions.md",
+          "status": "PROVED-PREPRINT"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "data",
+          "path": "data/census/covering_m151_250.csv",
+          "sha256": "d182e7b792a97426027dc6f174bac887ace5813cdf1de59f6b252753009e735e"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_etr_m151_250.csv",
+          "sha256": "583e88654db8bb30480c7ce4233ac03ed99827d1be5d3c592fb5f8c8df4136f6"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/jobs/undecided_after_r024_m151_250.csv",
+          "sha256": "a7f367d8818c7ed8ad9f9b67beac535f455db1766cceb78b9698f055afba626c"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/open_fibers_m151_250.csv",
+          "sha256": "fc5af9d48eee30dd7c77ecf6584e628ceac7571ea13c742d852b2d11943d007a"
+        },
+        {
+          "kind": "script",
+          "path": "src/covering_census.py",
+          "sha256": "6609ef78fe7f78d928513c67eafbe6ab621c94e2746abafbc1d1dc576c886d7d"
+        },
+        {
+          "kind": "script",
+          "path": "src/descent_cert.py",
+          "sha256": "0e1ad74a052168ab839cfa2efe0dd1ad2042675184efd14503ddf253c010ed16"
+        },
+        {
+          "kind": "script",
+          "path": "src/fiber_status.py",
+          "sha256": "e9fc4392ae4463f903ec2cd46f725879db68084a0190dc5cc0e9a79a2fd63df4"
+        },
+        {
+          "kind": "report",
+          "path": "docs/math/covering-exclusions.md",
+          "sha256": "180197017e55e623db5e9bc2b225719f36f36fce0523ff59143f766ead20a12f"
+        },
+        {
+          "kind": "report",
+          "path": "reports/cycles/cycle-18.md",
+          "sha256": "6e096396619503a0ddfa0b1908d192522795c82b17199f4c501642d2099a5db1"
+        }
+      ],
+      "produced_by": [
+        "Claude (Anthropic), model Claude Opus 5.5"
+      ],
+      "checked_by": [
+        {
+          "by": "Claude (Anthropic), model Claude Opus 5.5",
+          "method": "Same code and combiner as R-020 (reviewed 2026-12-21 and 2026-12-22); the trace-curve columns of the two runs agree on all 2,112 fibers; tests/test_r026_counts.py reproduces the counts",
+          "outcome": "consistent (not an independent review)",
+          "evidence": "tests/test_r026_counts.py"
+        }
+      ],
+      "first_cycle": 18,
+      "updated": "2026-12-22",
+      "novelty_review": {
+        "path": "reports/literature/2026-12-22-novelty-review-r026.md",
+        "date": "2026-12-22",
+        "verdict": "extension"
+      },
+      "scope_note": "Method as in R-020 (covering classes after Cipollini, arXiv:2609.14526, and Stoll; Bruin-Stoll sieve). No per-fiber published list for 151 <= m <= 250 found. See reports/literature/2026-12-22-novelty-review-r026.md."
     }
   ]
 }

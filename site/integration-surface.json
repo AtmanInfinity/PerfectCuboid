@@ -17,22 +17,22 @@
     "okf_bundle_index": {
       "path": "site/okf/index.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/site/okf/index.md",
-      "sha256": "a0c5a444e15d75fac9ed75cb51d195d0116f78c88ee3e8e5afce067128b343ba"
+      "sha256": "02405340b6bb346836936aa709b888169e4a429c71c8b639e1bb355e562eec52"
     },
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "37cc81c2b7f98db362a81bb0418b39ac234a3a1d71130e6ac9899bc87cbfd74d"
+      "sha256": "ee1f3082611ce013442e27b8fd54114795879b48fa0d6ed63dbbb38047354456"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/provenance/prov.jsonld",
-      "sha256": "c001a6e151bc71a31d25da619c26f94c83a3524505addc55daba966028d56c3f"
+      "sha256": "dfd6d6b0756c3f1894834cfcc543532cf2d2b669fa410af3f239a5ca0c8772b3"
     },
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "a6aca4deed3f91d8e78bce5cad1f14e725ffc882d30ed5b2107cb3803aa6d094"
+      "sha256": "f4dbf70ad7a76207793d6a3808294528c8f50e76e288da9b0083de90230c4fdf"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -108,7 +108,7 @@
       "id": "reproduce",
       "path": "docs/reproduce.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/reproduce.md",
-      "sha256": "914e35f1e68ad1d1b1a545ce21b4408e0acc868ed9f4d530fcb7a8e3e0fe34f6",
+      "sha256": "e5b5e97b2c8ca29168dab343946fce687b3d72b02b3f692221beb954510e6088",
       "purpose": "Exact software versions and commands to reproduce every recorded result."
     }
   ],
@@ -300,8 +300,8 @@
   ],
   "datasets": {
     "datapackage_path": "data/datapackage.json",
-    "datapackage_sha256": "9c5b99a20328346e17934de9a3f8fe8c8e55d906b9dd1a83369d921740405d9e",
-    "count": 51,
+    "datapackage_sha256": "48b0f6a9febc906d2ed8cd2d9e9378a3b1a666b7873e761d4c166ab4f53dd6b0",
+    "count": 54,
     "resources": [
       {
         "name": "excluded_fibers_m101_150",
@@ -636,8 +636,8 @@
         "name": "open_fibers_m151_250",
         "path": "data/census/open_fibers_m151_250.csv",
         "format": "csv",
-        "sha256": "a7f367d8818c7ed8ad9f9b67beac535f455db1766cceb78b9698f055afba626c",
-        "description": "The 2,112 fibers with 151 <= m <= 250 left open by R-024 (current open list)."
+        "sha256": "fc5af9d48eee30dd7c77ecf6584e628ceac7571ea13c742d852b2d11943d007a",
+        "description": "The 694 fibers with 151 <= m <= 250 left open by R-026 (current open list)."
       },
       {
         "name": "undecided_after_pairs_m151_250",
@@ -659,22 +659,43 @@
         "format": "csv",
         "sha256": "cb6933f2eb96026e31f44fbf5c8789df37a49a45b65a9d46b3bda0451fb54a7f",
         "description": "Isogeny-class 2-descent (src/isogeny_rank.py) on E_UV, E_UW and E_2b for the 3,102 fibers with 151 <= m <= 250 left open by R-023 (9,306 rows; R-024)."
+      },
+      {
+        "name": "covering_m151_250",
+        "path": "data/census/covering_m151_250.csv",
+        "format": "csv",
+        "sha256": "d182e7b792a97426027dc6f174bac887ace5813cdf1de59f6b252753009e735e",
+        "description": "Covering-class census (src/covering_census.py) on the 2,112 fibers with 151 <= m <= 250 left open by R-024: Selmer classes, torsion and isogeny-class rank bounds of E_+, E_-, E_tr and E_tr^(-1) (R-026)."
+      },
+      {
+        "name": "covering_etr_m151_250",
+        "path": "data/census/covering_etr_m151_250.csv",
+        "format": "csv",
+        "sha256": "583e88654db8bb30480c7ce4233ac03ed99827d1be5d3c592fb5f8c8df4136f6",
+        "description": "Second run, trace curves only (E_tr and its (-1)-twist), on the same 2,112 fibers (R-026)."
+      },
+      {
+        "name": "undecided_after_r024_m151_250",
+        "path": "data/census/jobs/undecided_after_r024_m151_250.csv",
+        "format": "csv",
+        "sha256": "a7f367d8818c7ed8ad9f9b67beac535f455db1766cceb78b9698f055afba626c",
+        "description": "The 2,112 fibers with 151 <= m <= 250 left open by R-024 (input to the covering stage, R-026)."
       }
     ]
   },
   "ledger_summary": {
     "path": "results/ledger.json",
-    "sha256": "4db2c4481743195ce35bec2c77b0193164a8173191a51a000efbc0013826d6d8",
-    "total_results": 25,
-    "latest_id": "R-025",
+    "sha256": "5d24c810047636093834d2d38fd46795b995576bf17a1707c17a096cde167c5a",
+    "total_results": 26,
+    "latest_id": "R-026",
     "by_status": {
-      "COMPUTATIONAL": 15,
+      "COMPUTATIONAL": 16,
       "CONDITIONAL": 1,
       "GAP-FOUND": 3,
       "PROVED-LEAN": 6
     },
     "by_novelty": {
-      "extension": 15,
+      "extension": 16,
       "known": 7,
       "reproduction": 3
     }
