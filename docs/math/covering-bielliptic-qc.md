@@ -6,7 +6,7 @@ This note proves the clean-room $p$-adic height / quadratic Chabauty methods imp
 [`tests/test_covering_qc.py`](../../tests/test_covering_qc.py) and
 [`tests/test_cross_qc.py`](../../tests/test_cross_qc.py). All build on Bianchi's
 bielliptic quadratic Chabauty framework [bianchi2020], Mazur–Stein–Tate $p$-adic heights
-[mazursteintate2006], [harvey2008], and the Bruin–Stoll Mordell–Weil sieve [bruinstoll2009],
+[mazursteintate2006], [harvey2008], and the Bruin–Stoll Mordell–Weil sieve [bruinstoll2010],
 adapted to the Pythagorean fiber curve $C_{U,V,W}$ and its covering curves $E_+$, $E_-$
 ([`docs/math/covering-exclusions.md`](covering-exclusions.md)).
 

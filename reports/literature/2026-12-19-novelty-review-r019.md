@@ -23,12 +23,12 @@ L-values, `2026-12-18` covering-class exclusions, and `2026-12-19` Cipollini pac
 
 | Result | Verdict | Closest prior work |
 | --- | --- | --- |
-| R-019 (84 further exclusions in `101 <= m <= 150`: 5 covering `lcert`, 53 2-torsion translated covering bielliptic QC on `X_pm`/`X_puv`/`X_muv`, 26 unified `X = T^2` QC on `{E_UV, E_UW, E_VW, E_2a}`, bringing `101 <= m <= 150` to 2,520/2,542 settled and 22 open) | **Extension of known range** (`extension`) | Bielliptic quadratic Chabauty via $p$-adic sigma functions: Bianchi [bianchi2020], Bianchi–Padurariu [bianchipadurariu2022], Betts–Duque-Rosero–Hashimoto–Spelier [bdhs2024]. Mordell–Weil sieving: Bruin–Stoll [bruinstoll2009]. Diagonal genus-5 coverings and $p$-adic height / Kummer / bielliptic exclusions on cuboid fibers for `m <= 100`: Stoll [stoll2019], Cipollini [cipollini2026], [cipollinipkg2026] (which covers `m <= 100` only; unlicensed archive, cite-only, zero code/data imported). Central $L$-values: Cremona [cremona1997], [bcdt2001], [grosszagier1986], [kolyvagin1988]. |
+| R-019 (84 further exclusions in `101 <= m <= 150`: 5 covering `lcert`, 53 2-torsion translated covering bielliptic QC on `X_pm`/`X_puv`/`X_muv`, 26 unified `X = T^2` QC on `{E_UV, E_UW, E_VW, E_2a}`, bringing `101 <= m <= 150` to 2,520/2,542 settled and 22 open) | **Extension of known range** (`extension`) | Bielliptic quadratic Chabauty via $p$-adic sigma functions: Bianchi [bianchi2020], Bianchi–Padurariu [bianchipadurariu2022], Betts–Duque-Rosero–Hashimoto–Spelier [bdhs2024]. Mordell–Weil sieving: Bruin–Stoll [bruinstoll2010]. Diagonal genus-5 coverings and $p$-adic height / Kummer / bielliptic exclusions on cuboid fibers for `m <= 100`: Stoll [stoll2019], Cipollini [cipollini2026], [cipollinipkg2026] (which covers `m <= 100` only; unlicensed archive, cite-only, zero code/data imported). Central $L$-values: Cremona [cremona1997], [bcdt2001], [grosszagier1986], [kolyvagin1988]. |
 
 ## Method vs data
 
 - **Method (`known`):** Bielliptic quadratic Chabauty using $p$-adic sigma functions and minimal-model
-  local height tables [bianchi2020], combined with Bruin–Stoll Mordell–Weil sieving [bruinstoll2009]
+  local height tables [bianchi2020], combined with Bruin–Stoll Mordell–Weil sieving [bruinstoll2010]
   and central $L$-value certification [cremona1997], are established techniques. Our clean-room
   2-torsion translated formulation on $X_\pm, X_{+,uv}, X_{-,uv}$ and unified common-$X$ ($X = T^2$)
   formulation on $C_{U,V,W}$ avoid $q$-adic sampling via closed-form bad-prime cancellation

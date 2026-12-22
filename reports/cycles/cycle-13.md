@@ -58,7 +58,7 @@ the 106 fibers left open after `R-018` excludes **84 further fibers**:
    [bianchi2020, Prop. 2.4 & Table 1] without $q$-adic sampling. At good ordinary primes
    $p \equiv 3 \pmod 8$, $X(\mathbb{Q}_p)$ has no $x = 0$, $x = \infty$, or non-rational
    Weierstrass disks. Combining the $p$-adic roots modulo $p^2$ with reduction modulo $p$ in
-   $E_{im}(\mathbb{F}_p)$ and a Bruin–Stoll Mordell–Weil sieve [bruinstoll2009] over the
+   $E_{im}(\mathbb{F}_p)$ and a Bruin–Stoll Mordell–Weil sieve [bruinstoll2010] over the
    $B$-saturated Mordell–Weil group $E_{im}(\mathbb{Q}) = \mathbb{Z} G_i \oplus E_{im}(\mathbb{Q})_{\mathrm{tors}}$
    (`ellsaturation`, $B = 500$) via homomorphisms factoring through $E_{im}(\mathbb{F}_\ell) / M_i$
    rigorously proves $X(\mathbb{Q})$ consists solely of the four trivial Weierstrass points on
@@ -125,7 +125,7 @@ to higher-height generator search or Heegner-point computation.
 - The 53 covering QC exclusions depend on the PARI-free `other_classes == 0` certificate from
   `R-017`, PARI 2.19.1 `ellrank` / `ellisomat` / `ellsaturation` / $p$-adic height and formal-group
   routines [pari2191], Bianchi's minimal-model local-height tables [bianchi2020], and the
-  Bruin–Stoll Mordell–Weil sieve [bruinstoll2009].
+  Bruin–Stoll Mordell–Weil sieve [bruinstoll2010].
 - The 26 unified $X = T^2$ QC exclusions are unconditional on $C_{U,V,W}$ (independent of `R-017`)
   and depend on PARI 2.19.1 `ellrank` / `ellisomat` / `ellsaturation` / $p$-adic routines,
   Bianchi's local-height tables, and the Bruin–Stoll Mordell–Weil sieve.
