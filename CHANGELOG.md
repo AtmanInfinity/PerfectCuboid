@@ -18,6 +18,9 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 - Checkpoints for long certified sums: a_p counted in chunks kept on disk until the sum ends.
 - The Lean check of a_p certificates as its own package with its own pins, `lean/apcheck/`.
 - Property tests of the a_p counter and known-answer tests with a nontrivial Tate–Shafarevich group.
+- A complete enumeration check of the covering-curve bad-prime sets (`src/covering_qc_localsets.py`)
+  and a conditional Theorem 2.1′ in `docs/math/covering-qc-local-sets.md`. Not yet a proof: no
+  fiber is counted on it.
 
 ### Changed
 

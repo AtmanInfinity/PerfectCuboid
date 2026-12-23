@@ -1,0 +1,248 @@
+"""Bad-prime target sets of the covering-curve quadratic Chabauty, checked by complete enumeration.
+
+For a fiber (m, n) and a covering family (X_pm, X_puv, X_muv), at every bad prime q and both 2-torsion
+targets k, enumerate s = x^2 = z + q^t u (z in {0, r1, r2, r3}), keep the s that a point of X(Q_q) can
+have (Hensel: s and c prod(s - r_i) squares), and compute Delta_q = (lambda_q(Q1) - lambda_q(Q2)) / log q
+exactly from x-coordinates, with n = c_q(E) (x(nQ) = A/B from ellxn, B = psi_n^2). Report every value
+outside covering_qc.exact_local_W_q's set, patterns of valuations on which Delta is not constant, and
+whether each family of s is constant at its ends.
+
+This is a check of the target sets, not yet a proof: see the conditional Theorem 2.1' in
+docs/math/covering-qc-local-sets.md (it rests on Silverman's local-height algorithm and two lemmas
+still to be written).
+
+usage: python3 src/covering_qc_localsets.py out.jsonl m,n,family [m,n,family ...]
+       [--q2-depth K]   (only q = 2, every odd u mod 2^K)
+"""
+import argparse
+import itertools
+import json
+import math
+import sys
+from fractions import Fraction
+
+from covering_qc import build_quotients, curve_spec, exact_local_W_q
+from fiber_curves import new_pari, sides
+
+sys.set_int_max_str_digits(0)
+
+TAMAGAWA_N = True  # n = c_q(E): valid for points of E(Q_q), the only ones evaluated
+Q2K = 0  # > 0: only q = 2, every odd u mod 2^K (set by --q2-depth)
+
+
+def vq(x, q):
+    x = Fraction(x)
+    if x == 0:
+        return 10**9
+    v, a, b = 0, x.numerator, x.denominator
+    while a % q == 0:
+        a //= q
+        v += 1
+    while b % q == 0:
+        b //= q
+        v -= 1
+    return v
+
+
+def is_sq(a, q):
+    """a in Q, nonzero, is a square in Q_q."""
+    v = vq(a, q)
+    if v % 2:
+        return False
+    a = Fraction(a) / Fraction(q) ** v
+    if q == 2:
+        return (a.numerator * a.denominator) % 8 == 1
+    return pow(a.numerator % q * pow(a.denominator % q, -1, q) % q, (q - 1) // 2, q) == 1
+
+
+def leg(a, q):
+    return pow(a % q, (q - 1) // 2, q) == 1
+
+
+def realised_reps(q, z, t, pts, cc):
+    """Exhaustive over u mod q (q odd): one u for each V(s) of s = z + q^t u that a point of X(Q_q) can
+    have (s and c prod(s - r_i) squares; leading unit residues decide, by Hensel). u with a cancellation
+    (v(s - r) > t) is skipped: those s are enumerated around r itself."""
+    cl = []
+    for r in pts:  # pts = (0, r1, r2, r3)
+        d = z - r
+        if d == 0:
+            cl.append(None)
+        else:
+            vd = vq(d, q)
+            du = d / Fraction(q) ** vd
+            cl.append((vd, du.numerator % q * pow(du.denominator % q, -1, q) % q))
+    vc = vq(cc, q)
+    cu = cc / Fraction(q) ** vc
+    cres = cu.numerator % q * pow(cu.denominator % q, -1, q) % q
+    reps = {}
+    for u in range(1, q):
+        V, R, ok = [], [], True
+        for c_ in cl:
+            if c_ is None or c_[0] > t:
+                V.append(t)
+                R.append(u)
+            elif c_[0] < t:
+                V.append(c_[0])
+                R.append(c_[1])
+            else:
+                w = (c_[1] + u) % q
+                if w == 0:
+                    ok = False
+                    break
+                V.append(t)
+                R.append(w)
+        if not ok:
+            continue
+        if V[0] % 2 or (vc + sum(V[1:])) % 2 or not leg(R[0], q) or not leg(cres * R[1] * R[2] * R[3], q):
+            continue
+        reps.setdefault(tuple(V), u)
+    return sorted(reps.values())
+
+
+def enum(pari, m, n, fam):
+    c, roots, (kA, kB), _ = curve_spec(m, n, fam)
+    _E1, E1m, ch1, _E2, E2m, ch2 = build_quotients(pari, c, roots)
+    U, V, W = sides(m, n)
+    primes = [int(q) for q in pari.factor(abs(2 * U * V * W * (U + V) * (U - V)))[0]]
+    rts = tuple(Fraction(int(r)) for r in roots)
+    r1, r2, r3 = rts
+    cc = Fraction(c)
+    Fr = lambda x: Fraction(str(x))
+    u1, rr1, u2, rr2 = Fr(ch1[0]), Fr(ch1[1]), Fr(ch2[0]), Fr(ch2[1])
+    e1 = [cc * r for r in rts]
+    cache = {}
+
+    def lam_x(Em, key, X, q, nl):
+        if (key, nl) not in cache:
+            A, B = pari.ellxn(Em, nl)
+            if int(pari.pollead(B)) != nl * nl:
+                raise RuntimeError("ellxn denominator is not psi_n^2")
+            cache[(key, nl)] = (A, B)
+        A, B = cache[(key, nl)]
+        Xp = pari(f"{X.numerator}/{X.denominator}")
+        a, b = Fr(pari.subst(A, "x", Xp)), Fr(pari.subst(B, "x", Xp))
+        if b == 0:
+            return None
+        return Fraction(max(0, -vq(a / b, q)) - vq(b, q), nl * nl)
+
+    def X1m(s, k):
+        e = e1[k]
+        o = [e1[j] for j in range(3) if j != k]
+        xt = e + (e - o[0]) * (e - o[1]) / (cc * s - e)
+        return (xt - rr1) / (u1 * u1)
+
+    def X2m(s, k):
+        i, j = [a for a in range(3) if a != k]
+        e = -cc * rts[i] * rts[j]
+        o = [-cc * rts[k] * rts[i], -cc * rts[k] * rts[j]]
+        xt = e + (e - o[0]) * (e - o[1]) / (-cc * r1 * r2 * r3 / s - e)
+        return (xt - rr2) / (u2 * u2)
+
+    pts = (Fraction(0),) + rts
+
+    def u_list(q, z, t):
+        if q == 2 and Q2K:
+            return range(1, 2 ** Q2K, 2)  # every odd residue mod 2^K
+        if q < 60:
+            return range(1, q)
+        return sorted(set(range(1, 60)) | set(realised_reps(q, z, t, pts, cc)))
+
+    rows = []
+    if Q2K:
+        primes = [2]
+    for q in primes:
+        # n kills the component group of each curve, also over a ramified quadratic extension
+        ex = 1
+        for Em in (E1m, E2m):
+            kod = int(pari.elllocalred(Em, q)[1])
+            g = kod - 4 if kod >= 5 else (1 if kod == 1 else 12)  # I_N: N; additive: 12 (safe bound)
+            ex = ex * g // math.gcd(ex, g)
+        nl = max(2, 2 * ex * (2 if q == 2 else 1))
+        # for points of E(Q_q) the Tamagawa number c_q = |E(Q_q)/E_0(Q_q)| suffices (Bianchi Lemma 2.1)
+        n1, n2 = (int(pari.elllocalred(Em, q)[3]) for Em in (E1m, E2m))
+        vdiff = [vq(a - b, q) for a, b in itertools.combinations((Fraction(0),) + rts, 2)]
+        nmax = max([int(pari.elllocalred(Em, q)[1]) - 4 for Em in (E1m, E2m)] + [0])
+        thi = max(v for v in vdiff if v < 10**8) + max(7, (nmax + 1) // 2 + 3)  # affine-tail margin
+        for k in (kA, kB):
+            claimed = set(exact_local_W_q(pari, E1m, ch1, E2m, ch2, c, roots, k, q))
+            seen, byV, tails, unconf = set(), {}, {}, {}
+            tail_bad = []
+            for zi, z in enumerate((Fraction(0),) + rts):
+                last, by_t = [], {}
+                for t in range(-7, thi + 1):
+                    vt = set()
+                    for uu in u_list(q, z, t):
+                        s = z + Fraction(q) ** t * uu
+                        if s == 0 or s in rts:
+                            continue
+                        Vs = (vq(s, q),) + tuple(vq(s - r, q) for r in rts)
+                        if Vs[0] % 2 or (vq(cc, q) + sum(Vs[1:])) % 2:
+                            continue
+                        real = (is_sq(s, q) and is_sq(cc * (s - r1) * (s - r2) * (s - r3), q))
+                        if TAMAGAWA_N and not real:
+                            continue  # n = c_q is valid only for points over Q_q itself
+                        a = lam_x(E1m, 1, X1m(s, k), q, n1 if TAMAGAWA_N else nl)
+                        b = lam_x(E2m, 2, X2m(s, k), q, n2 if TAMAGAWA_N else nl)
+                        if a is None or b is None:
+                            continue
+                        d = a - b
+                        if not real:
+                            unconf.setdefault(Vs, set()).add(d)
+                            continue
+                        byV.setdefault(Vs, set()).add(d)
+                        seen.add(d)
+                        vt.add(d)
+                        shape = tuple("*" if x == t else x for x in Vs)
+                        by_t.setdefault(t, {}).setdefault(shape, set()).add(d)
+                    if vt:
+                        last.append(sorted(vt))
+                tails[zi] = [[str(x) for x in v] for v in last[-3:]]
+                vfin = [v for v in vdiff if v < 10**8]
+                ts_hi = sorted(t for t in by_t if t > max(vfin))           # only coordinate t moves
+                ts_lo = sorted(t for t in by_t if t < min(0, min(vfin)))   # s -> infinity (z = 0)
+                ends = [ts_hi[-2:]] + ([ts_lo[:2]] if zi == 0 else [])
+                for pair in ends:
+                    if len(pair) < 2:
+                        continue
+                    a_, b_ = by_t[pair[0]], by_t[pair[1]]
+                    for sh in set(a_) & set(b_):
+                        if not (a_[sh] == b_[sh] and len(a_[sh]) == 1):
+                            tail_bad.append([zi, pair, str(sh), sorted(map(str, a_[sh])), sorted(map(str, b_[sh]))])
+            const_end = not tail_bad
+            rows.append({"m": m, "n": n, "family": fam, "q": q, "k": k,
+                             "n_lambda": [n1, n2] if TAMAGAWA_N else nl, "patterns": len(byV),
+                             "seen": [str(x) for x in sorted(seen)],
+                             "claimed": [str(x) for x in sorted(claimed)],
+                             "outside": [str(x) for x in sorted(seen - claimed)],
+                             "unrealised_in_sample": sorted({str(x) for ds in unconf.values() for x in ds}),
+                             "patterns_never_realised": len(set(unconf) - set(byV)),
+                             "full_residues": True,  # q < 60 all u; q >= 60 one u per realised V
+                             "V_not_determining": sum(1 for d in byV.values() if len(d) > 1),
+                             "families_constant_at_end": const_end, "tail_bad": tail_bad[:6]})
+    return rows
+
+
+def main(argv=None):
+    global Q2K
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("out")
+    ap.add_argument("specs", nargs="+", help="m,n,family")
+    ap.add_argument("--q2-depth", type=int, default=0)
+    a = ap.parse_args(argv)
+    Q2K = a.q2_depth
+    pari = new_pari(10**9, 38)
+    with open(a.out, "a") as fh:
+        for spec in a.specs:
+            m, n, fam = spec.split(",")
+            try:
+                rows = enum(pari, int(m), int(n), fam)
+            except Exception as exc:  # noqa: BLE001 -- record and go on: one failure must not stop the batch
+                rows = [{"m": int(m), "n": int(n), "family": fam, "error": repr(exc)}]
+            fh.writelines(json.dumps(r) + "\n" for r in rows)
+            bad = sum(len(r.get("outside", [])) for r in rows)
+            print(spec, "rows", len(rows), "outside", bad, "errors", sum("error" in r for r in rows), flush=True)
+
+
+if __name__ == "__main__":
+    main()
