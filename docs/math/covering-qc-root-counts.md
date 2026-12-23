@@ -72,20 +72,24 @@ $\rho(P) = -\sum_{q \ne p} F_q(P)$ with $F_v(P) = \lambda_v(Q_1) - \lambda_v(Q_2
 that defines the targets. At a rational Weierstrass point $W$ ($s = r_k$) both $Q_i$ are $O$, so the
 identity does not apply directly. It still holds there in the following sense.
 
-*Near $O$ every local term has the same leading part.* In the normalisation of the $p$-adic height,
-for $Q$ in the kernel of reduction at $v$ on a model minimal at $v$, with $t = -x/y$:
-at $q \ne p$, $\lambda_q(Q) = -\max(0, -v_q(x(Q))) \log_p q = -2 v_q(t(Q)) \log_p q$ exactly (since
-$v_q(x) = -2 v_q(t)$ there); at $p$, $\lambda_p(Q) = -2 \log_p t(Q) + O(t)$, from
-$\lambda_p = -2 \log_p \sigma(t)$ up to the terms that vanish at $t = 0$ and $\sigma(t) = t + O(t^2)$
-[mazursteintate2006]. (A change of model at $v$ changes each $\lambda_v$ by a constant, the same on
-both sides of the identity for each $Q_i$; it is fixed once and for all by the models used.)
+*Near $O$ every local term has the same leading part.* In the normalisation used for the targets
+(Lemma A of [`covering-qc-local-sets.md`](covering-qc-local-sets.md), with
+$h_p(Q) = \lambda_p(Q) + \sum_{q \ne p} \lambda_q(Q)$ and $\lambda_q(Q)$ equal to Lemma A's value times
+$\log_p q$), for $Q$ in the kernel of reduction at $v$ on a model minimal at $v$, with $t = -x/y$: at
+$q \ne p$, $\lambda_q(Q) = \max(0, -v_q(x(Q))) \log_p q = 2 v_q(t(Q)) \log_p q$ exactly (since
+$v_q(x) = -2 v_q(t)$ there); at $p$, $\lambda_p(Q) = -2 \log_p t(Q) + O(t)$, since
+$\lambda_p = -\tfrac{2}{m^2}\bigl(\log(t(mQ)/\psi_m(Q)) + \log S(t(mQ))\bigr)$ with
+$t(mQ) = m t + O(t^2)$, $\psi_m(Q) = m\, t^{1 - m^2}(1 + O(t))$ and $S = 1 + O(t)$ [mazursteintate2006].
+The two leading parts cancel for rational $t$ by the product formula, as they must. (A change of model
+at $v$ changes each $\lambda_v$ by a constant, the same for every point; it is fixed once and for all
+by the models used.)
 
 *The ratio of the local parameters has a limit.* By Part 1 of
 [`covering-bielliptic-qc.md`](covering-bielliptic-qc.md), $x(Q_1)$ and $x(Q_2)$ both have a simple pole in
 $s - r_k$, so $t(Q_1)/t(Q_2)$ tends to a nonzero rational number $\kappa$ as $P \to W$ (in every
 $v$-adic topology at once, $\kappa$ being a value of a rational function on $X$).
 
-*Conclusion.* Hence each $F_v$ extends continuously to $W$, with $F_q(W) = -2 v_q(\kappa) \log_p q$ for
+*Conclusion.* Hence each $F_v$ extends continuously to $W$, with $F_q(W) = 2 v_q(\kappa) \log_p q$ for
 $q \ne p$ and $F_p(W) = -2 \log_p \kappa$, and $L_i(W) = 0$. Since $\kappa \in \mathbb{Q}^\times$,
 $\log_p \kappa = \sum_{q \ne p} v_q(\kappa) \log_p q$ (with $\log_p p = 0$ and $\log_p(-1) = 0$), so
 $$\rho(W) = F_p(W) = -\sum_{q \ne p} F_q(W).$$
