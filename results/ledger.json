@@ -519,7 +519,7 @@
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "d534720ef1e8a5d37fa248c324b51d6f7f7a589dcdeb853b63392b6053597944"
+          "sha256": "4340640cade54c7d17602ebcbb47d09cd089a1ebda9d000888e6354ab47f1794"
         },
         {
           "kind": "report",
@@ -627,7 +627,7 @@
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "d534720ef1e8a5d37fa248c324b51d6f7f7a589dcdeb853b63392b6053597944"
+          "sha256": "4340640cade54c7d17602ebcbb47d09cd089a1ebda9d000888e6354ab47f1794"
         },
         {
           "kind": "report",
@@ -1080,7 +1080,7 @@
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "d534720ef1e8a5d37fa248c324b51d6f7f7a589dcdeb853b63392b6053597944"
+          "sha256": "4340640cade54c7d17602ebcbb47d09cd089a1ebda9d000888e6354ab47f1794"
         },
         {
           "kind": "script",
@@ -1305,7 +1305,7 @@
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "d534720ef1e8a5d37fa248c324b51d6f7f7a589dcdeb853b63392b6053597944"
+          "sha256": "4340640cade54c7d17602ebcbb47d09cd089a1ebda9d000888e6354ab47f1794"
         },
         {
           "kind": "script",
@@ -2129,7 +2129,7 @@
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "d534720ef1e8a5d37fa248c324b51d6f7f7a589dcdeb853b63392b6053597944"
+          "sha256": "4340640cade54c7d17602ebcbb47d09cd089a1ebda9d000888e6354ab47f1794"
         },
         {
           "kind": "script",
@@ -2347,7 +2347,7 @@
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "d534720ef1e8a5d37fa248c324b51d6f7f7a589dcdeb853b63392b6053597944"
+          "sha256": "4340640cade54c7d17602ebcbb47d09cd089a1ebda9d000888e6354ab47f1794"
         },
         {
           "kind": "script",
@@ -2461,7 +2461,7 @@
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "d534720ef1e8a5d37fa248c324b51d6f7f7a589dcdeb853b63392b6053597944"
+          "sha256": "4340640cade54c7d17602ebcbb47d09cd089a1ebda9d000888e6354ab47f1794"
         },
         {
           "kind": "script",
@@ -2591,7 +2591,7 @@
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "d534720ef1e8a5d37fa248c324b51d6f7f7a589dcdeb853b63392b6053597944"
+          "sha256": "4340640cade54c7d17602ebcbb47d09cd089a1ebda9d000888e6354ab47f1794"
         },
         {
           "kind": "script",
@@ -2720,7 +2720,7 @@
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "d534720ef1e8a5d37fa248c324b51d6f7f7a589dcdeb853b63392b6053597944"
+          "sha256": "4340640cade54c7d17602ebcbb47d09cd089a1ebda9d000888e6354ab47f1794"
         },
         {
           "kind": "script",
@@ -2854,7 +2854,7 @@
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "d534720ef1e8a5d37fa248c324b51d6f7f7a589dcdeb853b63392b6053597944"
+          "sha256": "4340640cade54c7d17602ebcbb47d09cd089a1ebda9d000888e6354ab47f1794"
         },
         {
           "kind": "script",
@@ -2896,6 +2896,12 @@
           "method": "tests/test_lcert_exact_bounds.py rechecks every stored certificate with exact bounds (now including this batch); tests/test_r031_counts.py reproduces the counts",
           "outcome": "consistent (not an independent review)",
           "evidence": "tests/test_r031_counts.py"
+        },
+        {
+          "by": "ChatGPT (OpenAI), Work Mode agent, selector \"6 Luna\", effort \"Extra High\" as declared",
+          "method": "Independent review at commit b885938: the 81 models, conductors, root numbers and torsion recomputed; the 22 certificates re-summed with an independent C summation (a_p from apgen, 12,067 checked against PARI); census and open list reproduced",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-23T1103-chatgpt-review-r031/REPORT.md"
         }
       ],
       "first_cycle": 18,
