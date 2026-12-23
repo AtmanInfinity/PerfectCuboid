@@ -141,6 +141,19 @@ holds on every disk with points of three more fibers at $p = 11$: (101, 56) $X_{
 1,944 targets), (101, 84) $X_\pm$ (8 disks, 396 targets) and (104, 53) $X_\pm$ (8 disks, 528 targets),
 with no target left unproved.
 
+**Where the old root finder went wrong.** On (113, 58) $X_\pm$ at $p = 43$ the old code and the
+proved one give 9,568 candidates each, but 752 differ on each side (both sieve to none). The
+difference comes from one ordinary disk, $x \equiv 21$: on 47 roots the old code records
+$k_1 \equiv 0 \bmod 43^2$ where the proved count gives other values. Its series $L_1(T)$ is stored to
+the absolute precision $18 - k$ at $T^k$, so its value at a root that is a unit is known only to
+$O(43)$; divided by $\log G_1$ (valuation 1) this is "zero to precision", and the old code then
+returns $k_1 = 0$ after checking the precision of the root, not of the value. Raising the old code's
+precision to 24 digits does not help (the value comes out as $O(43^{-1})$). The proved count narrows
+the class first, so that every coefficient beyond the constant is small, and reads $k_1$ from the
+constant term. This is the kind of failure for which `R-019` was withdrawn: the old candidate set for
+this fiber was not a valid input to the sieve, although its sieve happened to end with no survivors.
+(Found on 2026-12-23 by comparing the $(k_1, k_2)$ pairs of the two codes disk by disk.)
+
 **The sieve on proved input.** `run_qc_proved` in
 [`src/covering_qc_series.py`](../../src/covering_qc_series.py) is `CoveringQC.run_qc` with only the root
 handling replaced by the proved counts ([`src/covering_qc.py`](../../src/covering_qc.py) stays as the
