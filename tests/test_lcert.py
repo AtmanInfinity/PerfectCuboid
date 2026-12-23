@@ -103,9 +103,10 @@ def test_build_is_pinned_for_child_processes(monkeypatch):
     assert lcert.build_apgen() == path
 
 
-def test_chunked_counting_gives_the_same_sum(monkeypatch):
+def test_chunked_counting_gives_the_same_sum(monkeypatch, tmp_path):
     """Chunks, two counting processes, and a resume from a partial cache change nothing in lcert.c's
     output; a leftover .part file is ignored and the cache is removed after a finished sum."""
+    monkeypatch.setenv("TMPDIR", str(tmp_path))  # a private cache: a running census shares the default one
     import lcert
     from fiber_curves import new_pari
     from open_invariants import curve
@@ -125,6 +126,7 @@ def test_chunked_counting_gives_the_same_sum(monkeypatch):
     monkeypatch.setattr(shutil, "rmtree", lambda *a, **k: None)
     assert lcert.run_sum_apgen(pari, E, N, B, Qd, workers=1) == whole
     monkeypatch.undo()
+    monkeypatch.setenv("TMPDIR", str(tmp_path))
     monkeypatch.setattr(lcert, "CHUNK_PRIMES_SPAN", 500_000)
     head_dirs = os.listdir(os.path.join(os.environ.get("TMPDIR", "/tmp"), "lcert_ap_cache"))
     cache = [os.path.join(os.environ.get("TMPDIR", "/tmp"), "lcert_ap_cache", d) for d in head_dirs]
