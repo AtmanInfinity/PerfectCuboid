@@ -1,0 +1,200 @@
+[
+  {
+    "file": "lcert_c18_batch2_m151_250.csv",
+    "m": 151,
+    "n": 142,
+    "curve": "e_plus",
+    "B": 423670755,
+    "conservative_margin": 6.30129432563985,
+    "positive": true
+  },
+  {
+    "file": "lcert_c18_batch2_m151_250.csv",
+    "m": 153,
+    "n": 46,
+    "curve": "uv",
+    "B": 225491274,
+    "conservative_margin": 4.881817000587776,
+    "positive": true
+  },
+  {
+    "file": "lcert_c18_batch2_m151_250.csv",
+    "m": 156,
+    "n": 67,
+    "curve": "e_plus",
+    "B": 317404045,
+    "conservative_margin": 1.9798381722998994,
+    "positive": true
+  },
+  {
+    "file": "lcert_c18_batch2_m151_250.csv",
+    "m": 156,
+    "n": 125,
+    "curve": "e_plus",
+    "B": 157645761,
+    "conservative_margin": 3.279899940325477,
+    "positive": true
+  },
+  {
+    "file": "lcert_c18_batch2_m151_250.csv",
+    "m": 173,
+    "n": 24,
+    "curve": "uv",
+    "B": 455340702,
+    "conservative_margin": 4.987040997443469,
+    "positive": true
+  },
+  {
+    "file": "lcert_c18_batch2_m151_250.csv",
+    "m": 177,
+    "n": 16,
+    "curve": "e_minus",
+    "B": 267771669,
+    "conservative_margin": 15.63129953798616,
+    "positive": true
+  },
+  {
+    "file": "lcert_c18_batch2_m151_250.csv",
+    "m": 179,
+    "n": 108,
+    "curve": "e_minus",
+    "B": 266451191,
+    "conservative_margin": 13.81882075939159,
+    "positive": true
+  },
+  {
+    "file": "lcert_c18_batch2_m151_250.csv",
+    "m": 181,
+    "n": 44,
+    "curve": "uv",
+    "B": 212524494,
+    "conservative_margin": 17.088238153404163,
+    "positive": true
+  },
+  {
+    "file": "lcert_c18_batch2_m151_250.csv",
+    "m": 182,
+    "n": 73,
+    "curve": "uv",
+    "B": 318687329,
+    "conservative_margin": 6.572574764626104,
+    "positive": true
+  },
+  {
+    "file": "lcert_c18_batch2_m151_250.csv",
+    "m": 196,
+    "n": 41,
+    "curve": "uv",
+    "B": 443853118,
+    "conservative_margin": 63.99622936088827,
+    "positive": true
+  },
+  {
+    "file": "lcert_c18_batch2_m151_250.csv",
+    "m": 200,
+    "n": 153,
+    "curve": "e_minus",
+    "B": 453184233,
+    "conservative_margin": 14.290802608635175,
+    "positive": true
+  },
+  {
+    "file": "lcert_c18_batch2_m151_250.csv",
+    "m": 200,
+    "n": 197,
+    "curve": "e_plus",
+    "B": 351599707,
+    "conservative_margin": 1.591789697259097,
+    "positive": true
+  },
+  {
+    "file": "lcert_c18_batch2_m151_250.csv",
+    "m": 211,
+    "n": 120,
+    "curve": "e_minus",
+    "B": 335842835,
+    "conservative_margin": 27.86253699406486,
+    "positive": true
+  },
+  {
+    "file": "lcert_c18_batch2_m151_250.csv",
+    "m": 212,
+    "n": 105,
+    "curve": "e_minus",
+    "B": 1021416660,
+    "conservative_margin": 13.83504860221217,
+    "positive": true
+  },
+  {
+    "file": "lcert_c18_batch2_m151_250.csv",
+    "m": 216,
+    "n": 137,
+    "curve": "e_plus",
+    "B": 474521242,
+    "conservative_margin": 3.3154067642485066,
+    "positive": true
+  },
+  {
+    "file": "lcert_c18_batch2_m151_250.csv",
+    "m": 218,
+    "n": 43,
+    "curve": "uv",
+    "B": 461340231,
+    "conservative_margin": 12.40022683578837,
+    "positive": true
+  },
+  {
+    "file": "lcert_c18_batch2_m151_250.csv",
+    "m": 225,
+    "n": 208,
+    "curve": "e_minus",
+    "B": 446253472,
+    "conservative_margin": 12.230343933149713,
+    "positive": true
+  },
+  {
+    "file": "lcert_c18_batch2_m151_250.csv",
+    "m": 229,
+    "n": 150,
+    "curve": "uv",
+    "B": 254619910,
+    "conservative_margin": 0.08619109990033273,
+    "positive": true
+  },
+  {
+    "file": "lcert_c18_batch2_m151_250.csv",
+    "m": 237,
+    "n": 106,
+    "curve": "uv",
+    "B": 214937152,
+    "conservative_margin": 0.6224012285927635,
+    "positive": true
+  },
+  {
+    "file": "lcert_c18_batch2_m151_250.csv",
+    "m": 243,
+    "n": 20,
+    "curve": "uv",
+    "B": 216170880,
+    "conservative_margin": 7.93504514567145,
+    "positive": true
+  },
+  {
+    "file": "lcert_c18_large_m101_150.csv",
+    "m": 127,
+    "n": 106,
+    "curve": "e_minus",
+    "B": 1227518584,
+    "conservative_margin": 8.585817857817055,
+    "positive": true
+  },
+  {
+    "file": "lcert_c18_large_m101_150.csv",
+    "m": 149,
+    "n": 142,
+    "curve": "e_plus",
+    "B": 1785222087,
+    "conservative_margin": 14.572089675866886,
+    "positive": true
+  }
+]

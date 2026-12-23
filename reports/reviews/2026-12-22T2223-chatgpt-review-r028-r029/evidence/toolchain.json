@@ -1,0 +1,27 @@
+{
+  "python": "3.12.16",
+  "pytest": "9.2.0",
+  "sympy": "1.14.0",
+  "jsonschema": "4.26.0",
+  "mpmath": "1.3.0",
+  "cypari2": "2.2.4",
+  "cysignals": "1.12.6",
+  "pari_gp": "2.19.1",
+  "gmp": "6.3.0",
+  "gcc": "14.2.0 (Debian 14.2.0-19)",
+  "git": "2.56.1",
+  "lean_project": "4.37.0",
+  "lean_project_commit": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+  "mathlib_project": "863b4fa6ef1ceaa4cc239a10006b71955bb73dcd",
+  "lean_optional": "4.37.0-rc1",
+  "lean_optional_commit": "0b77e12952ad39077d80d8bd6b66d601f225c321",
+  "mathlib_optional": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "tauceti_optional": "e0e414ce57522ba17560057ad0d7f2edab91bf0c",
+  "verified_lcalc_optional": "38ab3f34f4b680d801b9f9ce926fafcecc5c38bd",
+  "verified_sha256": {
+    "pari-2.19.1.tar.gz": "419553b11ff8c3ecb8e9031b7d91d7cee003a5d721e685fcb499565c96fe2943",
+    "cypari2-2.2.4.tar.gz": "f9f0e994a9a0b064619320411e1d9c303158847e055b58082efdade5ac97f613",
+    "lean-4.37.0-linux.tar.zst": "7b808df6098591a7f3ce1d473e7a6d55043683fc9fb35242db744ce871f25a43",
+    "lean-4.37.0-rc1-linux.tar.zst": "2e1bbb832870bb81b7131cb70b13aec2cc7ed9f22e2bdbb236b86076ae20382d"
+  }
+}

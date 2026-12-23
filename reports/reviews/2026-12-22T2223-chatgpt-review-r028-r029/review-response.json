@@ -1,0 +1,308 @@
+{
+  "reviewer": "ChatGPT (OpenAI)",
+  "model": "6 Luna",
+  "model_version": "6 (selector label 6 Luna; no separate build version shown)",
+  "reasoning_setting": "Extra High",
+  "interface": "ChatGPT Work Mode, agent",
+  "tools": [
+    "Web search and source reading",
+    "Shell and code execution",
+    "File and archive reading",
+    "Python, pytest, SymPy and jsonschema",
+    "PARI/GP and cypari2",
+    "GCC and Git",
+    "Lean and Lake"
+  ],
+  "date": "2026-12-22",
+  "started": "2026-12-22T22:23:30-05:00",
+  "commit": "4078237889061f5a1bfb58ecdc35dad3bb23f2cd",
+  "custom_instructions_or_memory": "Project instructions, application context and conversation memory were active.",
+  "read_all_files": true,
+  "report": "report.md",
+  "verdicts": [
+    {
+      "id": "R-028",
+      "verdict": "disputed",
+      "method": "Compared full curve keys, reconstructed models and checked 10 independent sums, all 20 stored positive margins, and fiber set counts. The selected large jobs are the first and third in the supplied list.",
+      "evidence": [
+        "evidence/counts.json",
+        "evidence/jobs.json",
+        "evidence/combined-lvalues.json",
+        "evidence/margin-audit.json",
+        "evidence/certificate-audit.json",
+        "report.md"
+      ],
+      "prior_work": [
+        "atmaninfinity2026",
+        "cremona1997",
+        "breuil2001",
+        "ono1996",
+        "stoll2019",
+        "cipollini2026"
+      ],
+      "notes": "Numerical counts agree. The literal first-two assertion conflicts with the file and independent term sort. Execution chronology was not available."
+    },
+    {
+      "id": "R-029",
+      "verdict": "confirmed",
+      "method": "Reconstructed all six models with PARI, independently summed both positive cases, checked the two open lists and recomputed unconditional and conditional counts.",
+      "evidence": [
+        "evidence/counts.json",
+        "evidence/certificate-audit.json",
+        "evidence/combined-lvalues.json",
+        "evidence/margin-audit.json",
+        "report.md"
+      ],
+      "prior_work": [
+        "atmaninfinity2026",
+        "cremona1997",
+        "breuil2001",
+        "ono1996"
+      ],
+      "notes": "The removal of the Magma condition uses the earlier covering results. No vanishing is inferred for the other four curves."
+    }
+  ],
+  "sources": [
+    {
+      "id": "atmaninfinity2026",
+      "title": "PerfectCuboid supplied repository snapshot",
+      "authors": "AtmanInfinity",
+      "year": 2026,
+      "used_for": "R-022, R-025, R-027–R-029, cycle 18 and the files audited in input-audit.json. Read the supplied archive.",
+      "url": "https://github.com/AtmanInfinity/PerfectCuboid",
+      "urldate": "2026-12-22",
+      "version": "4078237889061f5a1bfb58ecdc35dad3bb23f2cd"
+    },
+    {
+      "id": "breuil2001",
+      "title": "On the modularity of elliptic curves over Q: Wild 3-adic exercises",
+      "authors": "Christophe Breuil, Brian Conrad, Fred Diamond, Richard Taylor",
+      "year": 2001,
+      "used_for": "Theorem A, modularity of elliptic curves over Q",
+      "url": "https://math.stanford.edu/~conrad/papers/tswfinal.pdf",
+      "urldate": "2026-12-22",
+      "doi": "10.1090/S0894-0347-01-00370-8",
+      "venue": "Journal of the American Mathematical Society 14, 843–939"
+    },
+    {
+      "id": "ono1996",
+      "title": "Rank zero quadratic twists of modular elliptic curves",
+      "authors": "Ken Ono",
+      "year": 1996,
+      "used_for": "Theorem 1, nonzero central value implies rank zero for a modular elliptic curve",
+      "url": "https://numdam.org/article/CM_1996__104_3_293_0.pdf",
+      "urldate": "2026-12-22",
+      "venue": "Compositio Mathematica 104, 293–304"
+    },
+    {
+      "id": "cremona1997",
+      "title": "Algorithms for Modular Elliptic Curves",
+      "authors": "John E. Cremona",
+      "year": 1997,
+      "used_for": "Second edition, Proposition 2.11.1 and equation 2.11.2, central-value series",
+      "url": "https://johncremona.github.io/book/fulltext/chapter2.pdf",
+      "urldate": "2026-12-22",
+      "venue": "Cambridge University Press, second edition"
+    },
+    {
+      "id": "zarhin2016",
+      "title": "Division by 2 on elliptic curves",
+      "authors": "Yuri G. Zarhin",
+      "year": 2016,
+      "used_for": "Introduction, halving criterion and its attribution",
+      "arxiv": "1605.09279"
+    },
+    {
+      "id": "stoll2019",
+      "title": "Diagonal genus 5 curves, elliptic curves over Q(t), and rational diophantine quintuples",
+      "authors": "Michael Stoll",
+      "year": 2019,
+      "used_for": "Section 2, covering methods",
+      "doi": "10.4064/aa180416-4-10",
+      "arxiv": "1711.00500",
+      "venue": "Acta Arithmetica 190, 239–261"
+    },
+    {
+      "id": "peschmann2026",
+      "title": "A torsion-intersection proof of perfect-cuboid nonexistence on 1072 explicit master-tuple fibers",
+      "authors": "René Peschmann",
+      "year": 2026,
+      "used_for": "Theorem 4.5, bounded master-tuple fibers",
+      "arxiv": "2604.28072"
+    },
+    {
+      "id": "cipollini2026",
+      "title": "Elimination of René Peschmann’s 968 Remaining Hard Fibers for the Perfect Cuboid Problem",
+      "authors": "Ricky Cipollini",
+      "year": 2026,
+      "used_for": "Sections 1–2, bounded fibers and prior methods",
+      "arxiv": "2609.14526"
+    },
+    {
+      "id": "wilson2026",
+      "title": "verified-lcalc",
+      "authors": "Kevin Wilson",
+      "year": 2026,
+      "used_for": "SparsePointCount.lean, isolatesHasseCount and pointOrderTraceCheck_sound",
+      "url": "https://github.com/khwilson/verified-lcalc/tree/38ab3f34f4b680d801b9f9ce926fafcecc5c38bd",
+      "urldate": "2026-12-22",
+      "version": "38ab3f34f4b680d801b9f9ce926fafcecc5c38bd"
+    },
+    {
+      "id": "tauceti2026",
+      "title": "TauCeti",
+      "authors": "TauCeti contributors",
+      "year": 2026,
+      "used_for": "HasseBound.lean, WeierstrassCurve.hasse_bound",
+      "url": "https://github.com/TauCetiProject/TauCeti/tree/e0e414ce57522ba17560057ad0d7f2edab91bf0c",
+      "urldate": "2026-12-22",
+      "version": "e0e414ce57522ba17560057ad0d7f2edab91bf0c"
+    },
+    {
+      "id": "mathlib2026a",
+      "title": "Mathlib",
+      "authors": "Lean community",
+      "year": 2026,
+      "used_for": "GroupTheory.OrderOfElement, addOrderOf_dvd_natCard and elliptic-curve definitions",
+      "url": "https://github.com/leanprover-community/mathlib4/tree/863b4fa6ef1ceaa4cc239a10006b71955bb73dcd",
+      "urldate": "2026-12-22",
+      "version": "863b4fa6ef1ceaa4cc239a10006b71955bb73dcd"
+    },
+    {
+      "id": "mathlib2026b",
+      "title": "Mathlib",
+      "authors": "Lean community",
+      "year": 2026,
+      "used_for": "Pinned dependency of verified-lcalc, group-order and elliptic-curve interfaces",
+      "url": "https://github.com/leanprover-community/mathlib4/tree/31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+      "urldate": "2026-12-22",
+      "version": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+    },
+    {
+      "id": "pari2026",
+      "title": "PARI/GP",
+      "authors": "The PARI Group",
+      "year": 2026,
+      "used_for": "Version and elliptic-curve operations ellap, ellgroup, elltors, ellrootno and ellglobalred",
+      "url": "https://pari.math.u-bordeaux.fr/",
+      "urldate": "2026-12-22",
+      "version": "2.19.1"
+    },
+    {
+      "id": "defeo2025",
+      "title": "cypari2",
+      "authors": "Luca De Feo, Vincent Delecroix, Jeroen Demeyer, Vincent Klein",
+      "year": 2025,
+      "used_for": "Python bindings to PARI, installed source and package metadata",
+      "url": "https://pypi.org/pypi/cypari2/2.2.4/json",
+      "urldate": "2026-12-22",
+      "version": "2.2.4 with local compatibility patch"
+    },
+    {
+      "id": "sage2025",
+      "title": "cysignals",
+      "authors": "The Sage Developers",
+      "year": 2025,
+      "used_for": "Installed dependency metadata",
+      "url": "https://pypi.org/pypi/cysignals/1.12.6/json",
+      "urldate": "2026-12-22",
+      "version": "1.12.6"
+    },
+    {
+      "id": "krekel2026",
+      "title": "pytest",
+      "authors": "Brianna Laugher, Bruno Oliveira, Floris Bruynooghe, Freya Bruhin, Holger Krekel, Ronny Pfannschmidt and contributors",
+      "year": 2026,
+      "used_for": "Selected test runs",
+      "url": "https://pypi.org/pypi/pytest/9.2.0/json",
+      "urldate": "2026-12-22",
+      "version": "9.2.0"
+    },
+    {
+      "id": "sympy2025",
+      "title": "SymPy",
+      "authors": "SymPy development team",
+      "year": 2025,
+      "used_for": "Polynomial roots, factorization and prime enumeration in audit scripts",
+      "url": "https://pypi.org/pypi/sympy/1.14.0/json",
+      "urldate": "2026-12-22",
+      "version": "1.14.0"
+    },
+    {
+      "id": "berman2026",
+      "title": "jsonschema",
+      "authors": "Julian Berman and contributors",
+      "year": 2026,
+      "used_for": "Response schema validation",
+      "url": "https://pypi.org/pypi/jsonschema/4.26.0/json",
+      "urldate": "2026-12-22",
+      "version": "4.26.0"
+    },
+    {
+      "id": "johansson2023",
+      "title": "mpmath",
+      "authors": "Fredrik Johansson and contributors",
+      "year": 2023,
+      "used_for": "Installed dependency metadata",
+      "url": "https://pypi.org/pypi/mpmath/1.3.0/json",
+      "urldate": "2026-12-22",
+      "version": "1.3.0"
+    },
+    {
+      "id": "python2026",
+      "title": "Python",
+      "authors": "Python Software Foundation",
+      "year": 2026,
+      "used_for": "Audit scripts and tests",
+      "version": "3.12.16",
+      "venue": "Software"
+    },
+    {
+      "id": "gcc2024",
+      "title": "GNU Compiler Collection",
+      "authors": "GCC contributors",
+      "year": 2024,
+      "used_for": "C compilation",
+      "version": "14.2.0 (Debian 14.2.0-19)",
+      "venue": "Software"
+    },
+    {
+      "id": "git2026",
+      "title": "Git",
+      "authors": "Git contributors",
+      "year": 2026,
+      "used_for": "Archive metadata and Git availability checks",
+      "version": "2.56.1",
+      "venue": "Software"
+    },
+    {
+      "id": "gmp2023",
+      "title": "GNU Multiple Precision Arithmetic Library",
+      "authors": "GMP developers",
+      "year": 2023,
+      "used_for": "PARI arithmetic backend",
+      "version": "6.3.0",
+      "venue": "Software"
+    },
+    {
+      "id": "lean2026a",
+      "title": "Lean 4",
+      "authors": "Lean contributors",
+      "year": 2026,
+      "used_for": "Project toolchain and CheckPin.lean",
+      "url": "https://github.com/leanprover/lean4/releases/tag/v4.37.0",
+      "urldate": "2026-12-22",
+      "version": "4.37.0, 8ace68f13a4e75a6379035dc8cb6366221ca8c1d"
+    },
+    {
+      "id": "lean2026b",
+      "title": "Lean 4",
+      "authors": "Lean contributors",
+      "year": 2026,
+      "used_for": "Optional upstream toolchain version check",
+      "url": "https://github.com/leanprover/lean4/releases/tag/v4.37.0-rc1",
+      "urldate": "2026-12-22",
+      "version": "4.37.0-rc1, 0b77e12952ad39077d80d8bd6b66d601f225c321"
+    }
+  ]
+}

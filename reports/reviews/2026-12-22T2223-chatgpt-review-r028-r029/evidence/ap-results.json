@@ -1,0 +1,351 @@
+[
+  {
+    "m": 210,
+    "n": 193,
+    "curve": "uw",
+    "ranges": [
+      {
+        "lo": 10000,
+        "hi": 19999,
+        "primes": 1033,
+        "matches": true,
+        "first": 10007,
+        "last": 19997
+      },
+      {
+        "lo": 100000000,
+        "hi": 100009999,
+        "primes": 551,
+        "matches": true,
+        "first": 100000007,
+        "last": 100009979
+      },
+      {
+        "lo": 2000000000,
+        "hi": 2000009999,
+        "primes": 474,
+        "matches": true,
+        "first": 2000000011,
+        "last": 2000009987
+      },
+      {
+        "lo": 4294957296,
+        "hi": 4294967295,
+        "primes": 447,
+        "matches": true,
+        "first": 4294957307,
+        "last": 4294967291
+      }
+    ],
+    "small_exponents": [
+      {
+        "p": 11369,
+        "type": "E",
+        "group": [
+          1400,
+          8
+        ],
+        "check": {
+          "lo": 11369,
+          "hi": 11369,
+          "primes": 1,
+          "matches": true,
+          "first": 11369,
+          "last": 11369
+        }
+      }
+    ]
+  },
+  {
+    "m": 109,
+    "n": 84,
+    "curve": "e_minus",
+    "ranges": [
+      {
+        "lo": 10000,
+        "hi": 19999,
+        "primes": 1033,
+        "matches": true,
+        "first": 10007,
+        "last": 19997
+      },
+      {
+        "lo": 100000000,
+        "hi": 100009999,
+        "primes": 551,
+        "matches": true,
+        "first": 100000007,
+        "last": 100009979
+      },
+      {
+        "lo": 2000000000,
+        "hi": 2000009999,
+        "primes": 474,
+        "matches": true,
+        "first": 2000000011,
+        "last": 2000009987
+      },
+      {
+        "lo": 4294957296,
+        "hi": 4294967295,
+        "primes": 447,
+        "matches": true,
+        "first": 4294957307,
+        "last": 4294967291
+      }
+    ],
+    "small_exponents": [
+      {
+        "p": 12041,
+        "type": "E",
+        "group": [
+          1488,
+          8
+        ],
+        "check": {
+          "lo": 12041,
+          "hi": 12041,
+          "primes": 1,
+          "matches": true,
+          "first": 12041,
+          "last": 12041
+        }
+      },
+      {
+        "p": 27271,
+        "type": "twist",
+        "group": [
+          2720,
+          10
+        ],
+        "check": {
+          "lo": 27271,
+          "hi": 27271,
+          "primes": 1,
+          "matches": true,
+          "first": 27271,
+          "last": 27271
+        }
+      }
+    ]
+  },
+  {
+    "m": 101,
+    "n": 4,
+    "curve": "e_tr",
+    "ranges": [
+      {
+        "lo": 10000,
+        "hi": 19999,
+        "primes": 1033,
+        "matches": true,
+        "first": 10007,
+        "last": 19997
+      },
+      {
+        "lo": 100000000,
+        "hi": 100009999,
+        "primes": 551,
+        "matches": true,
+        "first": 100000007,
+        "last": 100009979
+      },
+      {
+        "lo": 2000000000,
+        "hi": 2000009999,
+        "primes": 474,
+        "matches": true,
+        "first": 2000000011,
+        "last": 2000009987
+      },
+      {
+        "lo": 4294957296,
+        "hi": 4294967295,
+        "primes": 447,
+        "matches": true,
+        "first": 4294957307,
+        "last": 4294967291
+      }
+    ],
+    "small_exponents": [
+      {
+        "p": 10313,
+        "type": "twist",
+        "group": [
+          1280,
+          8
+        ],
+        "check": {
+          "lo": 10313,
+          "hi": 10313,
+          "primes": 1,
+          "matches": true,
+          "first": 10313,
+          "last": 10313
+        }
+      },
+      {
+        "p": 10321,
+        "type": "E",
+        "group": [
+          640,
+          16
+        ],
+        "check": {
+          "lo": 10321,
+          "hi": 10321,
+          "primes": 1,
+          "matches": true,
+          "first": 10321,
+          "last": 10321
+        }
+      }
+    ]
+  },
+  {
+    "m": 144,
+    "n": 137,
+    "curve": "uv",
+    "ranges": [
+      {
+        "lo": 10000,
+        "hi": 19999,
+        "primes": 1033,
+        "matches": true,
+        "first": 10007,
+        "last": 19997
+      },
+      {
+        "lo": 100000000,
+        "hi": 100009999,
+        "primes": 551,
+        "matches": true,
+        "first": 100000007,
+        "last": 100009979
+      },
+      {
+        "lo": 2000000000,
+        "hi": 2000009999,
+        "primes": 474,
+        "matches": true,
+        "first": 2000000011,
+        "last": 2000009987
+      },
+      {
+        "lo": 4294957296,
+        "hi": 4294967295,
+        "primes": 447,
+        "matches": true,
+        "first": 4294957307,
+        "last": 4294967291
+      }
+    ],
+    "small_exponents": [
+      {
+        "p": 10169,
+        "type": "E",
+        "group": [
+          1256,
+          8
+        ],
+        "check": {
+          "lo": 10169,
+          "hi": 10169,
+          "primes": 1,
+          "matches": true,
+          "first": 10169,
+          "last": 10169
+        }
+      },
+      {
+        "p": 31771,
+        "type": "twist",
+        "group": [
+          3200,
+          10
+        ],
+        "check": {
+          "lo": 31771,
+          "hi": 31771,
+          "primes": 1,
+          "matches": true,
+          "first": 31771,
+          "last": 31771
+        }
+      }
+    ]
+  },
+  {
+    "m": 136,
+    "n": 135,
+    "curve": "e_plus",
+    "ranges": [
+      {
+        "lo": 10000,
+        "hi": 19999,
+        "primes": 1033,
+        "matches": true,
+        "first": 10007,
+        "last": 19997
+      },
+      {
+        "lo": 100000000,
+        "hi": 100009999,
+        "primes": 551,
+        "matches": true,
+        "first": 100000007,
+        "last": 100009979
+      },
+      {
+        "lo": 2000000000,
+        "hi": 2000009999,
+        "primes": 474,
+        "matches": true,
+        "first": 2000000011,
+        "last": 2000009987
+      },
+      {
+        "lo": 4294957296,
+        "hi": 4294967295,
+        "primes": 447,
+        "matches": true,
+        "first": 4294957307,
+        "last": 4294967291
+      }
+    ],
+    "small_exponents": [
+      {
+        "p": 10453,
+        "type": "E",
+        "group": [
+          864,
+          12
+        ],
+        "check": {
+          "lo": 10453,
+          "hi": 10453,
+          "primes": 1,
+          "matches": true,
+          "first": 10453,
+          "last": 10453
+        }
+      },
+      {
+        "p": 48311,
+        "type": "twist",
+        "group": [
+          4800,
+          10
+        ],
+        "check": {
+          "lo": 48311,
+          "hi": 48311,
+          "primes": 1,
+          "matches": true,
+          "first": 48311,
+          "last": 48311
+        }
+      }
+    ]
+  }
+]

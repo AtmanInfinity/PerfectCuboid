@@ -1,0 +1,12 @@
+ERROR RuntimeError("  ***   at top-level: ...3894666740971775]);print(ellL1(E))\n  ***                                             ^---------\n  *** ellL1: the PARI stack overflows !\n  current stack size: 8000000 (7.629 Mbytes)\n  [hint] set 'parisizemax' to a nonzero value in your GPRC\n\n")
+ERROR RuntimeError("  ***   at top-level: ...0377637876280128]);print(ellL1(E))\n  ***                                             ^---------\n  *** ellL1: the PARI stack overflows !\n  current stack size: 8000000 (7.629 Mbytes)\n  [hint] set 'parisizemax' to a nonzero value in your GPRC\n\n")
+ERROR RuntimeError("  ***   at top-level: ...2555433643239656]);print(ellL1(E))\n  ***                                             ^---------\n  *** ellL1: the PARI stack overflows !\n  current stack size: 8000000 (7.629 Mbytes)\n  [hint] set 'parisizemax' to a nonzero value in your GPRC\n\n")
+DONE 243 20 uv True [582024, 728696] 210.4
+DONE 153 46 uv True [217586, 306702] 198.0
+DONE 229 150 uv True [10582, 251562] 239.5
+DONE 179 108 e_minus True [1466737, 1678991] 410.0
+DONE 177 16 e_minus True [985535, 1111617] 416.7
+DONE 156 67 e_plus True [174241, 350047] 496.4
+DONE 182 73 uv True [455075, 593501] 350.4
+DONE 127 106 e_minus True [939403, 1157749] 1298.5
+DONE 149 142 e_plus True [1962761, 2231543] 1841.1
