@@ -711,7 +711,7 @@
       "rdfs:label": "reports/cycles/cycle-18.md",
       "pc:kind": "report",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/cycles/cycle-18.md",
-      "pc:sha256": "0f9ead9472be63784bc325d73220553ea33ce07c9ec86d825f0fb1c89fc79c37"
+      "pc:sha256": "775bc23e18e3b5357df95593ea95a714873a4cec01861a37249490a119170864"
     },
     {
       "@id": "pc:file/reports/literature/2026-12-17-novelty-review-r012-r014.md",

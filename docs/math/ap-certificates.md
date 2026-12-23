@@ -1,0 +1,60 @@
+# Checked a_p: certificates for the coefficients of the L-value sums
+
+Status: **specification; not yet implemented.** Nothing here changes a result. Today every a_p
+used by `src/lcert` comes from `src/lcert/apgen.c` (proved by the argument in
+[certified-l-values.md](certified-l-values.md#computing-a_p), tested against PARI) or from PARI.
+This note specifies how to have a machine-checked proof of each a_p instead.
+
+## Idea
+
+Keep the fast C program as the *finder*. For each prime p it also writes a short certificate.
+A small checker, proved correct once in Lean 4, accepts a certificate only if it proves the
+claimed a_p. This needs no proof about the C program.
+
+For a prime p of good reduction, the certificate is a point P on the reduction E mod p and the
+claimed count N = p + 1 − a_p, with the prime factors of N. The checker confirms that:
+
+1. P is on the curve, and N · P = O;
+2. (N/q) · P ≠ O for each prime q | N after the factors of N that P does not need are removed, so
+   the remaining divisor m is the exact order of P;
+3. m divides N, and N − m and N + m both lie outside the Hasse interval
+   (x − p − 1)² ≤ 4p.
+
+Lagrange's theorem (m divides #E(F_p)) and Hasse's bound then leave N as the only possible count.
+
+## What already exists
+
+- **The soundness theorem.** verified-lcalc [wilson2026] proves exactly this check sound:
+  `pointOrderTraceCheck_sound` (file `VerifiedLmfdb/Verification/EllipticCurve/SparsePointCount.lean`)
+  concludes that the L-series coefficient of the curve over Q at p equals the claimed a_p. Its
+  `frobeniusTrace_of_point_order` combines the order of a point with Hasse's bound, which it imports
+  from TauCeti (`TauCeti.AlgebraicGeometry.EllipticCurve.HasseBound`, `WeierstrassCurve.hasse_bound`).
+  MIT licence. Pinned versions: Lean v4.37.0-rc1, TauCeti `e0e414ce57522ba17560057ad0d7f2edab91bf0c`,
+  Mathlib `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`.
+- **Fast arithmetic tied to Mathlib's group law.** hex-ecpp-theory [hexecpp2026] proves that its
+  executable affine point arithmetic represents Mathlib's points (`add_rep` in
+  `HexECPPTheory/Reduction.lean`, `replayBits_rep` in `HexECPPTheory/Soundness.lean`). Apache 2.0.
+- **Coverage.** On 46,568 sample primes for each of three test curves ((172, 143) uw, (109, 84) e₋,
+  (101, 4) e_tr; ranges starting at 10⁵, 10⁸ and 10⁹), the group exponent of E(F_p) was always
+  above 4√p. So one point on E itself suffices there, and no twist is needed. Small primes, where
+  this can fail, are counted directly.
+
+## Work to do
+
+1. **Certificates from apgen** (C): for each p, print a point of full order and the factors of N.
+   Cheap: the search already finds such a point.
+2. **Lean environment**: install Lean v4.37.0-rc1 and build the pinned TauCeti and Mathlib modules
+   that verified-lcalc imports. Building from source is heavy; prebuilt caches need their hosts to
+   be reachable.
+3. **First measurement**: run verified-lcalc's checker, compiled, on 10⁵ certificates. If it is fast
+   enough (a few microseconds per prime), steps 4 and 5 shrink.
+4. **Fast checker**: 64-bit modular arithmetic and point operations, proved equal to Mathlib's
+   (following hex-ecpp-theory), and primality of the factors q of N (Hex's verified certificates,
+   or trial division by a checked table of primes up to 65,536).
+5. **The prime list**: a checked sieve, so that the primes up to B are exactly the ones certified.
+6. **Runs and spot checks**: check every certificate of each curve that excludes a fiber; replay a
+   random sample in the Lean kernel (slow, but trusts no compiler).
+
+Trusted base of the compiled checker: the Lean kernel and compiler, Lean's standard axioms, and the
+statements of the imported theorems (to be read). Scope: this checks a_p only; the sum in
+`src/lcert/lcert.c` remains proved on paper and tested.

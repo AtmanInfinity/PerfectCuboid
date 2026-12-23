@@ -108,5 +108,9 @@ Reviews are not gates.
 
 ## 6. Next
 
+- A secondary task while long runs go on: machine-checked a_p, specified in
+  [`docs/math/ap-certificates.md`](../../docs/math/ap-certificates.md). An existing Lean proof
+  [wilson2026] already covers the core check; the work is speed, coverage and the prime list.
+
 - Record the second L-value batch for 151 ≤ m ≤ 250 when the run finishes.
 - For 101 ≤ m ≤ 150: the queued methods in `docs/methods.md`.
