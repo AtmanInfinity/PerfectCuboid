@@ -239,7 +239,14 @@ def compose_small(u, a_coeffs, a_e=1, n_max_check=10**6, drop_constant=False, n_
     if beta <= 0:
         raise ValueError("compose_small: b + a_s must be positive")
     a_b = Fraction(a_b)
-    nb_min = min(n * beta + a_b - a_e * flog(p, n) for n in range(1, 4 * p * (1 + math.ceil(1 / beta)) + 2))
+    # min over all n >= 1 of n beta + a_b - a_e flog(n): on each block p^r <= n < p^(r+1) the minimum is at
+    # n = p^r, and once beta p^r (p - 1) >= a_e every later block is larger (as in BSeries.env_min_from)
+    nb_min, r = beta + a_b, 1
+    while True:
+        nb_min = min(nb_min, p**r * beta + a_b - a_e * r)
+        if beta * p**r * (p - 1) >= a_e:
+            break
+        r += 1
     out = [pari(0)] * N
     un = BSeries(pari, p, [pari(1)] + [pari(0)] * (N - 1), 0, 0, 0)
     n = 0
