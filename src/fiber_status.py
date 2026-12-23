@@ -12,6 +12,7 @@ Tests (arguments in docs/math/face-exclusion.md; curves in src/fiber_curves.py):
   pair_<p>_iso, e2b_iso   rank 0 by 2-descent on a curve isogenous to E_<p> or E_2b,
                with the torsion condition on the curve itself (isogeny-rank files, src/isogeny_rank.py)
   pair_<p>_Lcert   L(E_<p>, 1) != 0 certified by an explicit error bound (lcert files, src/lcert_census.py)
+  e2b_Lcert        L(E_2b, 1) != 0 certified the same way; rank 0 of E_2b alone excludes the fiber
   covering_<c>     covering-class exclusion via 5-curve Selmer + good-prime sieve and rank-0
                    E_+, E_- (torsion 8), or 2UV-twisted E_tr / Galois anti-trace E_tr^{(-1)}
                    (torsion 4; docs/math/covering-exclusions.md). Legacy R-017/R-018/R-019
@@ -118,6 +119,8 @@ def collect(m1, m2, e3_census=None, e3_lvalues=None, pair_census=None, e2_census
                 if c in ("e_plus", "e_minus", "e_tr", "e_tr_m1"):
                     if (m, n) in covering_ok:
                         add(m, n, f"covering_{c}_Lcert")
+                elif c == "e2b":
+                    add(m, n, "e2b_Lcert")
                 else:
                     add(m, n, f"pair_{c}_Lcert")
     for path in covering_qc:

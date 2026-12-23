@@ -2,11 +2,12 @@
 
 Input: a triage CSV with columns m, n and one column per pair curve (uv, uw, vw) whose value starts
 with LIVE, OR a jobs CSV with columns m, n, curve where curve is one of uv, uw, vw, e_plus,
-e_minus, e_tr. For each curve the certified sum is computed; certified = True means L(E, 1) != 0
-(hence rank 0 by modularity and Kolyvagin) AND the required rational torsion order holds (4 on
-uv/uw/vw/e_tr; 8 on e_plus/e_minus). For covering curves (e_plus, e_minus, e_tr), excluding the
-entire fiber also requires other_classes == 0 from src/covering_census.py
-(docs/math/covering-exclusions.md).
+e_minus, e_tr, e_tr_m1, e2b. For each curve the certified sum is computed; certified = True means
+L(E, 1) != 0 (hence rank 0 by modularity and Kolyvagin) AND the required rational torsion order
+holds (4 on uv/uw/vw/e_tr/e_tr_m1; 8 on e_plus/e_minus; 16 on e2b, whose torsion is always
+Z/2 x Z/8, docs/math/face-exclusion.md). For covering curves (e_plus, e_minus, e_tr, e_tr_m1),
+excluding the entire fiber also requires other_classes == 0 from src/covering_census.py
+(docs/math/covering-exclusions.md); for e2b, rank 0 alone excludes the fiber.
 
 Output: one CSV row per curve, written as computed; an interrupted run resumes.
 
@@ -23,15 +24,17 @@ import argparse
 import csv
 
 from covering_census import covering_ell_curve
-from fiber_curves import new_pari, pair_curve, run_resumable
+from fiber_curves import e2_curve, new_pari, pair_curve, run_resumable
 from lcert import MAX_TERMS, build, build_apgen, certify, terms_for
 
 FIELDS = ["m", "n", "curve", "conductor", "terms", "S", "tail_bound", "round_bound", "certified"]
 PAIR_CURVES = ("uv", "uw", "vw")
 COVERING_CURVES = ("e_plus", "e_minus", "e_tr", "e_tr_m1")
-CURVES = PAIR_CURVES + COVERING_CURVES
-EXPECTED_TORSION = {"uv": 4, "uw": 4, "vw": 4, "e_tr": 4, "e_tr_m1": 4, "e_plus": 8, "e_minus": 8}
-COST = {"vw": 0, "uw": 1, "e_tr": 2, "e_tr_m1": 2, "e_minus": 3, "e_plus": 4, "uv": 5}
+E2_CURVES = ("e2b",)
+CURVES = PAIR_CURVES + COVERING_CURVES + E2_CURVES
+EXPECTED_TORSION = {"uv": 4, "uw": 4, "vw": 4, "e_tr": 4, "e_tr_m1": 4, "e_plus": 8, "e_minus": 8,
+                    "e2b": 16}
+COST = {"vw": 0, "uw": 1, "e_tr": 2, "e_tr_m1": 2, "e_minus": 3, "e_plus": 4, "uv": 5, "e2b": 6}
 
 
 def curve_for(pari, m, n, curve):
@@ -39,6 +42,8 @@ def curve_for(pari, m, n, curve):
         return pair_curve(pari, m, n, curve)
     if curve in COVERING_CURVES:
         return covering_ell_curve(pari, m, n, curve)
+    if curve in E2_CURVES:
+        return e2_curve(pari, m, n, curve)
     raise ValueError(f"unknown curve: {curve!r}")
 
 

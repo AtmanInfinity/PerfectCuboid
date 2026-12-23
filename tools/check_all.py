@@ -23,7 +23,7 @@ CHECKS = [
     ("semantic validation", ["python3", "tools/check_semantics.py"]),
     ("REUSE licensing", ["reuse", "lint"]),
     ("data package", ["frictionless", "validate", "data/datapackage.json"]),
-    ("code style", ["ruff", "check", "src", "tests", "tools"]),
+    ("code style", ["ruff", "check", "--target-version", "py313", "src", "tests", "tools"]),
     ("commit messages", ["python3", "tools/check_commits.py"]),
     ("tests", ["sh", "-c", "PYTHONPATH=src python3 -m pytest -q tests"]),
 ]

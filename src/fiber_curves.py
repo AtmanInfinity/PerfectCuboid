@@ -217,7 +217,7 @@ def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadl
         event("start", argv=sys.argv, out=out, jobs=len(jobs), done=len(jobs) - len(todo), todo=len(todo),
               processes=processes, deadline=deadline, retries=retries, versions=_versions())
         print(f"{len(jobs)} jobs, {len(jobs) - len(todo)} done, {len(todo)} to do (log: {log})", flush=True)
-        new = not os.path.exists(out)
+        new = not os.path.exists(out) or os.path.getsize(out) == 0   # an empty file left by a run killed at once
         t0 = last_beat = time.time()
         running, attempts = {}, {}
         counts = {"ok": 0, "timeout": 0, "error": 0, "retried": 0, "skipped": 0}

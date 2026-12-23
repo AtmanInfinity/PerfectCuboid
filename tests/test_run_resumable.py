@@ -60,3 +60,13 @@ def test_census_refuses_a_second_run(tmp_path, monkeypatch):
         lcert_census.hold_machine_lock()
     first.close()
     lcert_census.hold_machine_lock().close()
+
+
+def test_empty_output_file_gets_a_header(tmp_path):
+    """A run killed before its first row can leave an empty CSV; the next run must still write the
+    header (Cycle 18: lcert_c18_e2b_m101_150.csv was written without one)."""
+    out = tmp_path / "out.csv"
+    out.write_text("")
+    run_resumable([(1,), (2,)], ("k",), square, str(out), FIELDS)
+    assert out.read_text().splitlines()[0] == "k,v"
+    assert {r["k"] for r in rows(out)} == {"1", "2"}

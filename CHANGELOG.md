@@ -8,6 +8,20 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 
 ## [Unreleased]
 
+### Added
+
+- Parity triage of the 119 open fibers with 101 ≤ m ≤ 150 (`src/parity_triage.py`,
+  `docs/math/parity-triage.md`): 8 have no curve with root number +1, so no rank-0 argument can
+  close them.
+- Certified L-values on E_2b (`src/lcert_census.py`, `src/fiber_status.py`).
+- Checkpoints for long certified sums: a_p counted in chunks kept on disk until the sum ends.
+- The Lean check of a_p certificates as its own package with its own pins, `lean/apcheck/`.
+- Property tests of the a_p counter and known-answer tests with a nontrivial Tate–Shafarevich group.
+
+### Changed
+
+- The code-style check names its Python version (`ruff check --target-version py313`).
+
 ## [0.2.0] - 2026-12-23
 
 Release notes: [`docs/releases/v0.2.0.md`](docs/releases/v0.2.0.md).

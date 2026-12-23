@@ -686,7 +686,7 @@ Certified L-values on the smaller half of the in-reach curves close 97 more bins
 
 More certified L-values close 20 more bins in 151 to 250: 7,548 of 8,125 closed, 577 open.
 
-**Statement.** Continuing R-027 on the 597 fibers with 151 ≤ m ≤ 250 it left open (data/census/jobs/undecided_after_r027_m151_250.csv): the remaining curves of data/lvalues/jobs/lcert_c18_open_jobs_m151_250.csv evaluated since, and the first two of the 142 curves that need more than 10^9 terms (data/lvalues/jobs/lcert_c18_large_jobs_m151_250.csv), 132 curves in all (conductors up to 1.13 × 10^17, up to 1.02 × 10^9 terms; data/lvalues/lcert_c18_batch2_m151_250.csv). L(E, 1) ≠ 0 is certified for 20 of them (9 E_UV, 6 E_-, 5 E_+), so by modularity, Gross–Zagier and Kolyvagin they have rank 0 and 20 more fibers are excluded (docs/math/face-exclusion.md, docs/math/covering-exclusions.md with other_classes = 0, docs/math/certified-l-values.md). For the other 112 the sum is too small to certify; this does not show that L(E, 1) = 0. The a_p came from src/lcert/apgen.c (proved by the Hasse bound, torsion congruences and an exhaustive search; several faster versions, each with the same output as PARI on the 1,405,629 test primes). Together with earlier results: 7,548 of 8,125 fibers excluded, 577 undecided (data/census/open_fibers_m151_250.csv). The rest of the 142 large curves is still running.
+**Statement.** Continuing R-027 on the 597 fibers with 151 ≤ m ≤ 250 it left open (data/census/jobs/undecided_after_r027_m151_250.csv): the remaining curves of data/lvalues/jobs/lcert_c18_open_jobs_m151_250.csv evaluated since, and two of the 142 curves that need more than 10^9 terms (data/lvalues/jobs/lcert_c18_large_jobs_m151_250.csv), the first and the third in that list (the second stopped on a build error before its sum began, so it has no row and is run again later), 132 curves in all (conductors up to 1.13 × 10^17, up to 1.02 × 10^9 terms; data/lvalues/lcert_c18_batch2_m151_250.csv). L(E, 1) ≠ 0 is certified for 20 of them (9 E_UV, 6 E_-, 5 E_+), so by modularity, Gross–Zagier and Kolyvagin they have rank 0 and 20 more fibers are excluded (docs/math/face-exclusion.md, docs/math/covering-exclusions.md with other_classes = 0, docs/math/certified-l-values.md). For the other 112 the sum is too small to certify; this does not show that L(E, 1) = 0. The a_p came from src/lcert/apgen.c (proved by the Hasse bound, torsion congruences and an exhaustive search; several faster versions, each with the same output as PARI on the 1,405,629 test primes). Together with earlier results: 7,548 of 8,125 fibers excluded, 577 undecided (data/census/open_fibers_m151_250.csv). The rest of the 142 large curves is still running.
 
 **Status:** `COMPUTATIONAL`
   
@@ -697,6 +697,8 @@ More certified L-values close 20 more bins in 151 to 250: 7,548 of 8,125 closed,
 **Produced by:** Claude (Anthropic), model Claude Opus 5.5
   
 **Checked by:** Claude (Anthropic), model Claude Opus 5.5: tests/test_lcert_exact_bounds.py rechecks every stored certificate with exact bounds (now including this batch); tests/test_r028_counts.py reproduces the counts. Outcome: consistent (not an independent review).
+  
+**Checked by:** ChatGPT (OpenAI), model Luna 6, reasoning Extra High: Independent review at commit 4078237: counts reproduced; 10 of the 20 certificates resummed with an independent C sum; all 22 stored margins survive larger rounding and tail allowances. Disputed for the statement's 'first two of the 142 curves' (they were the first and the third), since corrected. Outcome: disputed.
   
 **Scope:** Certified central L-values follow [cremona1997], [bcdt2001], [grosszagier1986], [kolyvagin1988]; method as in R-016, R-021, R-025 and R-027. No per-fiber results for 151 <= m <= 250 found. See reports/literature/2026-12-22-novelty-review-r028.md.
   
@@ -717,6 +719,8 @@ The six biggest L-value sums in 101 to 150 close 2 more bins without Magma: 2,42
 **Produced by:** Claude (Anthropic), model Claude Opus 5.5
   
 **Checked by:** Claude (Anthropic), model Claude Opus 5.5: tests/test_lcert_exact_bounds.py rechecks every stored certificate with exact bounds (now including these rows); tests/test_r029_counts.py reproduces the counts. Outcome: consistent (not an independent review).
+  
+**Checked by:** ChatGPT (OpenAI), model Luna 6, reasoning Extra High: Independent review at commit 4078237: both certificates resummed independently; 2,423 of 2,542 excluded, 119 open, 109 with Magma reproduced; (127, 106) and (149, 142) no longer depend on Magma. Outcome: confirmed.
   
 **Scope:** Certified central L-values follow [cremona1997], [bcdt2001], [grosszagier1986], [kolyvagin1988]; method as in R-016, R-021 and R-025. No per-fiber results for 101 <= m <= 150 found beyond this project's. See reports/literature/2026-12-22-novelty-review-r029.md.
   

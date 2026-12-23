@@ -1,4 +1,6 @@
 """Known answers for the certified L-value sum (compared with PARI's ellL1 and with Cremona's tables)."""
+import os
+
 import pytest
 
 from fiber_curves import new_pari, pair_curve
@@ -101,8 +103,9 @@ def test_build_is_pinned_for_child_processes(monkeypatch):
     assert lcert.build_apgen() == path
 
 
-def test_two_counting_processes_give_the_same_sum():
-    """Splitting the primes between two apgen processes changes nothing in lcert.c's output."""
+def test_chunked_counting_gives_the_same_sum(monkeypatch):
+    """Chunks, two counting processes, and a resume from a partial cache change nothing in lcert.c's
+    output; a leftover .part file is ignored and the cache is removed after a finished sum."""
     import lcert
     from fiber_curves import new_pari
     from open_invariants import curve
@@ -111,7 +114,46 @@ def test_two_counting_processes_give_the_same_sum():
     N = int(pari.ellglobalred(E)[0])
     B = 3_000_000
     Qd, _ = lcert.bounds(pari, N, B)
-    one = lcert.run_sum_apgen(pari, E, N, B, Qd, workers=1)
-    two = lcert.run_sum_apgen(pari, E, N, B, Qd, workers=2)
-    assert one is not None and one[2] == 0 and one == two
-    assert 2 < lcert.balanced_split(B) < B
+    whole = lcert.run_sum_apgen(pari, E, N, B, Qd, workers=1)           # one chunk: a single apgen
+    assert whole is not None and whole[2] == 0
+    monkeypatch.setattr(lcert, "CHUNK_PRIMES_SPAN", 500_000)
+    assert len(lcert.ap_chunks(B)) == 6 and lcert.ap_chunks(B)[-1][1] == B
+    assert lcert.run_sum_apgen(pari, E, N, B, Qd, workers=1) == whole
+    assert lcert.run_sum_apgen(pari, E, N, B, Qd, workers=2) == whole
+    # a run killed part way: four chunk files missing, one half-written .part file left behind
+    import shutil
+    monkeypatch.setattr(shutil, "rmtree", lambda *a, **k: None)
+    assert lcert.run_sum_apgen(pari, E, N, B, Qd, workers=1) == whole
+    monkeypatch.undo()
+    monkeypatch.setattr(lcert, "CHUNK_PRIMES_SPAN", 500_000)
+    head_dirs = os.listdir(os.path.join(os.environ.get("TMPDIR", "/tmp"), "lcert_ap_cache"))
+    cache = [os.path.join(os.environ.get("TMPDIR", "/tmp"), "lcert_ap_cache", d) for d in head_dirs]
+    cache = next(d for d in cache if len(os.listdir(d)) == 6)
+    files = sorted(os.listdir(cache), key=lambda f: int(f.split("_")[0]))
+    for f in files[2:]:
+        os.remove(os.path.join(cache, f))
+    with open(os.path.join(cache, files[2] + ".part"), "w") as f:
+        f.write("1 2 3")
+    real_call, calls = lcert.subprocess.call, []
+    monkeypatch.setattr(lcert.subprocess, "call", lambda *a, **k: calls.append(1) or real_call(*a, **k))
+    assert lcert.run_sum_apgen(pari, E, N, B, Qd, workers=2) == whole
+    assert len(calls) == 4 and not os.path.exists(cache)
+
+
+@pytest.mark.parametrize("label,a", [("571a1", [0, -1, 1, -929, -10595]), ("960d1", [0, -1, 0, -900, -10098])])
+def test_nontrivial_sha_known_answer(pari, label, a):
+    """Rank-0 curves whose Tate-Shafarevich group has order 4 (Cremona's tables): the sum certifies,
+    agrees with PARI, and L(E, 1) / (Omega prod c_p / |T|^2) comes out as the square 4 (BSD)."""
+    E = pari.ellinit(a)
+    r = certify(pari, E, tail=1e-15)
+    assert r["certified"] and abs(r["S"] - float(pari.ellL1(E))) < 1e-12
+    assert abs(r["S"] / float(pari.ellbsd(E)) - 4) < 1e-12
+
+
+def test_e2b_curve_agrees_with_pari(pari):
+    """E_2b of a small fiber (torsion Z/2 x Z/8, so apgen's congruence mod 16 is used)."""
+    from lcert_census import curve_for
+    E = pari.ellminimalmodel(curve_for(pari, 6, 1, "e2b"))
+    assert int(pari.ellrootno(E)) == 1 and int(pari.elltors(E)[0]) == 16
+    r = certify(pari, E, tail=1e-9)
+    assert r["certified"] and abs(r["S"] - float(pari.ellL1(E))) < 1e-7

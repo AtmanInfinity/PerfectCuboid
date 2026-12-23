@@ -272,6 +272,18 @@
           "@id": "data/census/jobs/undecided_after_r025_conditional_m101_150.csv"
         },
         {
+          "@id": "data/census/parity_triage_m101_150.csv"
+        },
+        {
+          "@id": "data/lvalues/jobs/lcert_c18_e2b_jobs_m101_150.csv"
+        },
+        {
+          "@id": "data/census/jobs/undecided_after_r029_m101_150.csv"
+        },
+        {
+          "@id": "data/census/jobs/undecided_after_r029_conditional_m101_150.csv"
+        },
+        {
           "@id": "src/fiber_status.py"
         },
         {
@@ -329,13 +341,13 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "4677b6c88cdb0b5c8869f176d6d15c7de25fd9f5568ad7003fdc2a60dd842491"
+      "sha256": "371942ac1dab0ccfff0703b13fa8950c82df332ccb75591b1391122148cc79a0"
     },
     {
       "@id": "data/datapackage.json",
       "@type": "File",
       "name": "Frictionless Data Package Descriptor",
-      "description": "Column schemas, keys, and constraints for 64 tabular datasets.",
+      "description": "Column schemas, keys, and constraints for 68 tabular datasets.",
       "encodingFormat": "application/json",
       "conformsTo": {
         "@id": "https://datapackage.org/"
@@ -344,7 +356,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "c69bee47c35b2df2ae8f0cc4a22c41f39417835fb89debd3135812133fc45bff"
+      "sha256": "34fff545a963b72d1607f54ce82e16f99772d2275bf3c4976b56b7dacd642b8a"
     },
     {
       "@id": "site/provenance/prov.jsonld",
@@ -359,7 +371,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "79c9543ae52e38af99e85436423a835c9f234a706c74d9859500106120f31217"
+      "sha256": "c927f0b2a06584ef3df5b7ed336d22ca016d25b889176314e35c2d4416069894"
     },
     {
       "@id": "site/okf/bundle.json",
@@ -371,7 +383,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "578169cb20e793cade36e641bc0d0eb65b4c13b859b5b72ea98f08659ea1a2e9"
+      "sha256": "9f51fcaa4a59528719b48a2001f4a93cf7ce0bacbdad93babde3d4b18a6e95e4"
     },
     {
       "@id": "codemeta.json",
@@ -1181,6 +1193,54 @@
       "sha256": "ae3cbf0665e6d276129b6aff7268f9bc2dba93a4ae2c5c9d5b17daa97cc68e53"
     },
     {
+      "@id": "data/census/parity_triage_m101_150.csv",
+      "@type": "File",
+      "name": "parity_triage_m101_150",
+      "description": "For each of the 119 fibers with 101 <= m <= 150 open after R-029 and each curve whose rank 0 would exclude it: root number, torsion, conductor, terms a certified L-value needs, the BSD floor Omega prod c_p / |T|^2, and the best certified-sum estimate so far (src/parity_triage.py, docs/math/parity-triage.md). A triage table: no fiber is settled or abandoned by it.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/parity_triage_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "86939768168f63532f80142b0c4612cb42a543654c34082343681a2d81eb4919"
+    },
+    {
+      "@id": "data/lvalues/jobs/lcert_c18_e2b_jobs_m101_150.csv",
+      "@type": "File",
+      "name": "lcert_c18_e2b_jobs_m101_150",
+      "description": "The 6 curves E_2b with root number +1 and at most 4 x 10^9 terms on the 119 fibers with 101 <= m <= 150 open after R-029 (src/parity_triage.py).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/jobs/lcert_c18_e2b_jobs_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "60e619868b5bdac49e59a4a164db84fa58909bc15e8e23167d304977643195f4"
+    },
+    {
+      "@id": "data/census/jobs/undecided_after_r029_m101_150.csv",
+      "@type": "File",
+      "name": "undecided_after_r029_m101_150",
+      "description": "The 119 fibers with 101 <= m <= 150 left open by R-029 (input to the parity triage and R-030).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/undecided_after_r029_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "52e0f2668144f42f924f35d31fdc5edc8f99fcb0d5f9eaa9b50a2fba08e0a324"
+    },
+    {
+      "@id": "data/census/jobs/undecided_after_r029_conditional_m101_150.csv",
+      "@type": "File",
+      "name": "undecided_after_r029_conditional_m101_150",
+      "description": "The 109 fibers with 101 <= m <= 150 left open by R-029 if the Magma results of R-022 are accepted.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/undecided_after_r029_conditional_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "ae3cbf0665e6d276129b6aff7268f9bc2dba93a4ae2c5c9d5b17daa97cc68e53"
+    },
+    {
       "@id": "src/fiber_status.py",
       "@type": [
         "File",
@@ -1194,7 +1254,7 @@
       "license": {
         "@id": "https://spdx.org/licenses/Apache-2.0"
       },
-      "sha256": "e9fc4392ae4463f903ec2cd46f725879db68084a0190dc5cc0e9a79a2fd63df4"
+      "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
     },
     {
       "@id": "src/covering_census.py",
@@ -1242,7 +1302,7 @@
       "license": {
         "@id": "https://spdx.org/licenses/Apache-2.0"
       },
-      "sha256": "42fd9b5ed4e4039c157a579bfb75615eb58ac6f827477a74d81f22c18929c3de"
+      "sha256": "3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530"
     },
     {
       "@id": "tools/check_all.py",
@@ -1258,7 +1318,7 @@
       "license": {
         "@id": "https://spdx.org/licenses/Apache-2.0"
       },
-      "sha256": "43ca30c3db3dd81fad065b7305ab32a1cf41f9e1b8214405a5cb37f5007b580d"
+      "sha256": "2fe7500d660f36bc053efc8446882c641713648d1de4e86bb10d0738f638ba0c"
     },
     {
       "@id": "tools/check_reports.py",

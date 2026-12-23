@@ -77,6 +77,35 @@ certify; the other four sums are too small. Both fibers were excluded before onl
 higher descent is correct (`R-022`), so the open count falls from 121 to 119 while the count with
 Magma stays 109; the two methods agree on these fibers.
 
+## 3c. Which open fibers a rank-0 argument can still close
+
+`src/parity_triage.py` lists the eight test curves of each of the 119 open fibers with
+101 ≤ m ≤ 150 ([`docs/math/parity-triage.md`](../../docs/math/parity-triage.md);
+`data/census/parity_triage_m101_150.csv`). 673 of the 952 curves have root number −1. For such a
+curve L(E, 1) = 0, and by the p-parity theorem [dokchitser2010] every descent bound is at least 1,
+so neither method used so far can ever give it rank 0.
+
+- **8 fibers**: every curve has root number −1, so no rank-0 argument of any kind can close them:
+  (101, 4), (107, 28), (113, 58), (113, 80), (116, 37), (127, 46), (134, 49), (139, 28).
+  They need another method (for example quadratic Chabauty, `docs/math/covering-bielliptic-qc.md`).
+- **24 fibers**: they have curves with root number +1 and the right torsion, but every such curve
+  needs more than 4 · 10⁹ terms.
+- **87 fibers**: at least one such curve is within reach. All 154 of these curves that have been
+  summed gave |S| ≤ 7.5 · 10⁻⁶, at most 0.04% of the smallest value BSD allows for a rank-0 curve
+  (its "floor" Ω ∏c_p / |T|², at least 0.005 here). So, if the BSD conjecture holds and the short
+  sums are as accurate as measured, these curves have rank at least 2, and longer sums will not
+  certify them. This is a hint for ordering the work, not a proof. PARI's numerical
+  `ellanalyticrank` gave rank 2 on the 14 smallest-conductor ones checked. The accuracy of the
+  short sum was measured on eight other pair curves (conductor 10⁸ to 10¹⁰): it was within
+  3 · 10⁻⁷ to 3 · 10⁻⁵ of a sum with tail bound 10⁻⁹.
+- **The exception: E_2b.** Rank 0 of E_2b alone excludes a fiber (`docs/math/face-exclusion.md`), but
+  no certified L-value had been tried on it. Six open fibers have an E_2b with root number +1 that
+  needs at most 4 · 10⁹ terms. They are now running (`src/lcert_census.py` and `src/fiber_status.py`
+  accept E_2b; required torsion Z/2 × Z/8).
+
+A check of Magma's results against parity: all 20 curves to which Magma's higher descent gave rank
+bound 0 (`R-022`) have root number +1, as the theorem requires.
+
 ## 4. Lower memory for certified L-values
 
 The program that sums the L-series now builds the coefficients a_n segment by segment and keeps
@@ -131,6 +160,13 @@ started, and the two together exhausted the machine's memory; the machine restar
 damaged (checked: no malformed rows, no duplicate keys). The census now takes a machine-wide lock
 and refuses to start while another run holds it.
 
+A third mistake: a census started from a shell that ended at once left an empty results file. The
+next run took the empty file as already started and wrote no header line, so its rows had no
+column names; after two rows its `--skip-settled` check failed and the run stopped starting new
+jobs. No value was lost or changed: the header was added to the two rows (both certified) and the
+run resumed. `run_resumable` now writes the header to an empty file too
+(`tests/test_run_resumable.py`).
+
 One mistake to record: during the second round, the counter's source began to need the maths
 library while running census processes still used the old build command, so 176 jobs failed to
 compile one after another (no row was written for them, and no wrong value can come from this). They
@@ -139,12 +175,42 @@ after ten failures in a row. Full certificates
 from both paths were identical on four curves. A `--skip-settled` option also skips curves of
 fibers that already have a certificate.
 
+## 4b. Checkpoints and cross-checks
+
+- **Checkpoints.** apgen now counts the primes in chunks of 1.25 · 10⁸ integers, and each finished
+  chunk is kept on disk until the sum is done, so a sum that is stopped (the machine sleeps or
+  restarts) resumes from its finished chunks. The same a_p reach `lcert.c` in the same order, so
+  the output is unchanged (`tests/test_lcert.py` compares one chunk, six chunks, two counting
+  processes and a resumed run). This replaces the two-way split of section 4a.
+- **An independent a_p program.** Sagebrush's `sagebrush-ap` [sagebrush2026], a separate
+  implementation of smalljac's method in Rust (MIT or Apache licence), was built in a scratch
+  folder outside the repository and run through its baby-step giant-step path on the 21 curves
+  certified in R-028 and R-029 (primes 10³ to 2 · 10⁵, and 3,000 primes from 10⁸, 10⁹ and
+  4.2 · 10⁹). It agreed with apgen on all 589,920 primes compared. On these curves it was much
+  slower than apgen (about 3.7 ms against 23 µs per prime near 10⁹, with other runs on the machine).
+  Like the Lean spot check of section 3a, this is a check of a sample, recorded here and not as
+  evidence of a result.
+- **Property tests** (`tests/test_apgen_properties.py`): the Hasse bound, |T| dividing #E(F_p), equal
+  a_p on isogenous curves, and the twist rule a_p(E^d) = (d/p) a_p(E), on curves chosen with a fixed
+  seed, near 10⁶ and 10⁹.
+- **Known answers** (`tests/test_lcert.py`): 571a1 and 960d1, rank 0 with a Tate–Shafarevich group of
+  order 4. The certified sums agree with PARI and L(E, 1) divided by the BSD floor is 4.
+- **The Lean check** of a_p certificates is now in the repository as its own package with its own
+  pins, `lean/apcheck/` (`docs/conventions/lean.md`).
+
 ## 5. Reviews
 
 ChatGPT (model 6 Luna, Extra High) reviewed `R-024`, `R-025` and the L-value code changes of Cycle 17
 at commit `1e66470` ([response](../reviews/2026-12-22T1401-chatgpt-review-r024-r025/response.md)):
 `R-025` confirmed; `R-024` reproduced in full, "unclear" only because run logs are not stored. It
 found that stored bounds could round below the exact bound by about 10⁻¹⁶; they now round upward.
+ChatGPT (model 6 Luna, Extra High) then reviewed `R-028`, `R-029`, the congruence modulo 8, the
+two-process sum and the hashed build at commit `4078237`
+([response](../reviews/2026-12-22T2223-chatgpt-review-r028-r029/response.md)): `R-029` confirmed;
+`R-028` disputed only because its statement said "the first two" of the large curves where it was
+the first and the third (the second stopped on a build error before its sum began); the statement
+is corrected and the counts are unchanged.
+
 Reviews are not gates.
 
 ## 6. Next
@@ -154,4 +220,8 @@ Reviews are not gates.
   [wilson2026] already covers the core check; the work is speed, coverage and the prime list.
 
 - Record the rest of the large-curve run for 151 ≤ m ≤ 250 as a further batch.
-- For 101 ≤ m ≤ 150: the queued methods in `docs/methods.md`.
+- For 101 ≤ m ≤ 150: finish the six E_2b sums (section 3c). The 8 fibers with no root-number +1
+  curve, and probably most of the 87 whose summed curves look like rank 2, need a method other than
+  rank 0, such as quadratic Chabauty on the covering curves (`docs/math/covering-bielliptic-qc.md`).
+- Lean checker: point operations on 64-bit words without the generic ring layer, and the shorter
+  standard formulas, each proved equal to the current ones.

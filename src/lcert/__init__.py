@@ -4,7 +4,6 @@ The C program lcert.c does the sum; this module gets the conductor and the a_p f
 number of terms B so that the tail bound is at most `tail`, and parses the answer. If L(E, 1) != 0
 then E has rank 0 (modularity; Gross-Zagier and Kolyvagin).
 """
-import itertools
 import math
 import os
 import subprocess
@@ -21,7 +20,9 @@ def _compile(name, flags):
     The binary's name carries a hash of the source, so a long run never picks up a later edit
     (mistake-proofing: an untested change cannot enter a running census), and two versions never
     overwrite each other. The path is also put in LCERT_BINARY_<NAME>, so child processes use the same
-    build however they are started. The compiler is fail-fast; the binary appears only when complete."""
+    build however they are started. The compiler is fail-fast; the binary appears only when complete.
+    This guards against later edits of the sources, not against deliberate tampering (setting the
+    variables, or rewriting the binaries in TMPDIR)."""
     import hashlib
     pinned = os.environ.get(f"LCERT_BINARY_{name.upper()}")   # set by the parent of a census run
     if pinned and os.path.exists(pinned):
@@ -160,49 +161,13 @@ def build_apgen():
 
 SPLIT_TERMS = int(float(os.environ.get("LCERT_SPLIT_TERMS", "2.6e9")))   # two counting processes from here:
 # with --memory-gb 6.5 such sums run one at a time, so the second core would otherwise be idle
-# apgen's time per prime (microseconds) measured at these p on this project's 2-core machine; only the
-# balance of a split depends on it, never a result.
-COST_POINTS = ((1e6, 3.2), (1e8, 7.5), (1e9, 13.5), (3e9, 26.0))
-
-
-def _cost(p):
-    if p <= COST_POINTS[0][0]:
-        return COST_POINTS[0][1]
-    for (x0, c0), (x1, c1) in itertools.pairwise(COST_POINTS):
-        if p <= x1 or (x1, c1) == COST_POINTS[-1]:   # log-log interpolation, extrapolated past the end
-            f = math.log(p / x0) / math.log(x1 / x0)
-            return c0 * (c1 / c0) ** f
-
-
-def _work(x, steps=400):
-    """Approximate counting time for the primes up to x: the integral of cost(p) / log(p)."""
-    if x <= 3:
-        return 0.0
-    total, a = 0.0, 3.0
-    r = (x / a) ** (1 / steps)
-    for _ in range(steps):
-        b = a * r
-        m = (a * b) ** 0.5
-        total += _cost(m) / math.log(m) * (b - a)
-        a = b
-    return total
-
-
-def balanced_split(B):
-    """M with about equal counting work on the primes in [2, M] and in (M, B] (only speed depends on it)."""
-    half = _work(B) / 2
-    lo, hi = 3, B
-    while hi - lo > max(1, B // 10**6):
-        mid = (lo + hi) // 2
-        lo, hi = (mid, hi) if _work(mid) < half else (lo, mid)
-    return lo
 
 
 def run_sum(pari, E, N, B, Qd):
     """S and ABSUM from lcert.c: a_p from apgen.c (fast; docs/math/certified-l-values.md, 'Computing
-    a_p') piped straight into lcert.c, or from PARI if apgen cannot settle some a_p. From SPLIT_TERMS
-    terms on, two apgen processes count the lower and the upper primes at the same time; lcert.c
-    reads the same a_p in the same order either way, so the output is the same.
+    a_p') fed into lcert.c, or from PARI if apgen cannot settle some a_p. From SPLIT_TERMS terms on,
+    two apgen processes count chunks of primes at the same time; lcert.c reads the same a_p in the
+    same order either way, so the output is the same.
     Returns (stdout, stderr, returncode)."""
     out = run_sum_apgen(pari, E, N, B, Qd, workers=2 if B >= SPLIT_TERMS else 1)
     return out if out is not None else run_sum_pari(pari, E, N, B, Qd)
@@ -218,9 +183,34 @@ def short_model_roots(pari, Em):
     return ["-r", *(str(int(r)) for r in roots)]
 
 
+CHUNK_PRIMES_SPAN = 125_000_000     # integers per apgen chunk: a killed sum loses at most this much counting
+
+
+def ap_cache_dir(args):
+    """Folder for the a_p of one curve and bound: TMPDIR/lcert_ap_cache/<sha256 of the apgen arguments>.
+
+    The key includes the apgen binary's hashed name, so a cache made by another apgen is never used."""
+    import hashlib
+    key = hashlib.sha256("\0".join(args).encode()).hexdigest()[:24]
+    return os.path.join(os.environ.get("TMPDIR", "/tmp"), "lcert_ap_cache", key)
+
+
+def ap_chunks(B, span=None):
+    """[(lo, hi), ...] covering [2, B] in order."""
+    span = span or CHUNK_PRIMES_SPAN
+    return [(lo, min(lo + span - 1, B)) for lo in range(2, B + 1, span)]
+
+
 def run_sum_apgen(pari, E, N, B, Qd, workers=1):
-    """None if apgen fails (then nothing from this attempt is used). With workers=2 the primes above
-    balanced_split(B) are counted at the same time into a temporary file, appended after the rest."""
+    """None if apgen fails (then nothing from this attempt is used).
+
+    Checkpointing: apgen counts the primes in chunks of CHUNK_PRIMES_SPAN integers, up to `workers`
+    chunks at a time, and each finished chunk is kept in ap_cache_dir (written to a .part file and
+    renamed when apgen exits with 0). A sum that is killed and started again reuses the finished
+    chunks. lcert.c reads the chunks in order while later ones are counted, so it sees exactly the
+    a_p stream of one apgen over [2, B]. The cache is removed once lcert.c has finished."""
+    import shutil
+    import threading
     Em = pari.ellminimalmodel(E)
     t = int(pari.elltors(Em)[0])
     special = sorted({2, 3} | {int(p) for p in pari.factor(abs(int(Em[11])))[0]})
@@ -229,36 +219,75 @@ def run_sum_apgen(pari, E, N, B, Qd, workers=1):
     for p in special:
         if p <= B:
             tail += [str(p), str(int(pari.ellap(Em, p)))]
-    M = balanced_split(B) if workers == 2 else B
     k = int(pari.primepi(B))
-    with tempfile.TemporaryFile("w+") as err, tempfile.TemporaryFile("w+") as aerr, \
-            tempfile.TemporaryFile("w+b", dir=os.environ.get("TMPDIR")) as upper:
+    cache = ap_cache_dir(head + [str(B)] + tail)
+    os.makedirs(cache, exist_ok=True)
+    chunks = ap_chunks(B)
+    done = [threading.Event() for _ in chunks]
+    codes = [None] * len(chunks)
+    lock, nxt = threading.Lock(), [0]
+
+    def path(i):
+        return os.path.join(cache, f"{chunks[i][0]}_{chunks[i][1]}.ap")
+
+    def worker(aerr):
+        while True:
+            with lock:
+                i = nxt[0]
+                nxt[0] += 1
+            if i >= len(chunks):
+                return
+            try:
+                if os.path.exists(path(i)):
+                    codes[i] = 0
+                elif any(c not in (None, 0) for c in codes):
+                    codes[i] = -1                     # an earlier chunk failed: stop counting
+                else:
+                    with open(path(i) + ".part", "wb") as f:
+                        codes[i] = subprocess.call(head + [str(chunks[i][0]), str(chunks[i][1])] + tail,
+                                                   stdout=f, stderr=aerr)
+                    if codes[i] == 0:
+                        os.replace(path(i) + ".part", path(i))
+            except (OSError, subprocess.SubprocessError):   # fail, never hang: the reader waits on done[i]
+                codes[i] = -2
+            finally:
+                done[i].set()
+
+    with tempfile.TemporaryFile("w+") as err, tempfile.TemporaryFile("w+") as aerr:
+        threads = [threading.Thread(target=worker, args=(aerr,), daemon=True) for _ in range(max(1, workers))]
+        for th in threads:
+            th.start()
         lc = subprocess.Popen([build()], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=err, text=True)
         lc.stdin.write(f"{N} {B} {k} {Qd}\n")
         lc.stdin.flush()
-        ap = subprocess.Popen(head + ["2", str(M)] + tail, stdout=lc.stdin, stderr=aerr)
-        ap2 = subprocess.Popen(head + [str(M + 1), str(B)] + tail, stdout=upper, stderr=aerr) if M < B else None
-        acode = ap.wait()
-        acode2 = ap2.wait() if ap2 else 0
-        if acode == 0 and acode2 == 0 and ap2:        # the upper primes follow the lower ones
-            lc.stdin.flush()
-            upper.seek(0)
+        failed = False
+        for i in range(len(chunks)):
+            done[i].wait()
+            if codes[i] != 0:
+                failed = True
+                break
             try:
-                while chunk := upper.read(1 << 20):
-                    lc.stdin.buffer.write(chunk)
+                with open(path(i), "rb") as f:
+                    while block := f.read(1 << 20):
+                        lc.stdin.buffer.write(block)
             except BrokenPipeError:                   # lcert.c stopped early: its exit code says why
-                pass
+                break
+        for th in threads:
+            th.join()
         try:
             lc.stdin.close()
         except BrokenPipeError:
             pass
-        if acode != 0 or acode2 != 0:                 # apgen could not settle some a_p: discard
+        if failed:                                    # apgen could not settle some a_p: discard
             lc.kill()
             lc.wait()
+            shutil.rmtree(cache, ignore_errors=True)
             return None
         stdout = lc.stdout.read()
         code = lc.wait()
         err.seek(0)
+        if code == 0:
+            shutil.rmtree(cache, ignore_errors=True)
         return stdout, err.read(), code
 
 

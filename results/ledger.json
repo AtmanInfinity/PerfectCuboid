@@ -331,7 +331,7 @@
         {
           "kind": "script",
           "path": "src/fiber_curves.py",
-          "sha256": "8e9f2236b28cb41f3cfce02e4a4598369a9f122f0e554f6b85df2e9265e2b924"
+          "sha256": "85c60dfd57dd67f9b4d0eddce03f8b25baf9bc3d8f944a88ae08b94dac133edf"
         }
       ],
       "first_cycle": 5,
@@ -412,7 +412,7 @@
         {
           "kind": "script",
           "path": "src/fiber_curves.py",
-          "sha256": "8e9f2236b28cb41f3cfce02e4a4598369a9f122f0e554f6b85df2e9265e2b924"
+          "sha256": "85c60dfd57dd67f9b4d0eddce03f8b25baf9bc3d8f944a88ae08b94dac133edf"
         }
       ],
       "first_cycle": 5,
@@ -504,7 +504,7 @@
         {
           "kind": "script",
           "path": "src/fiber_curves.py",
-          "sha256": "8e9f2236b28cb41f3cfce02e4a4598369a9f122f0e554f6b85df2e9265e2b924"
+          "sha256": "85c60dfd57dd67f9b4d0eddce03f8b25baf9bc3d8f944a88ae08b94dac133edf"
         },
         {
           "kind": "data",
@@ -519,7 +519,7 @@
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "06d441c411f0012935de20ebd8d8f692c91279a53c63c59ed085bced5ecce8a8"
+          "sha256": "72f12be32d8cc0434e800bf36c04ead086930f081a166fcdea034100c9faf916"
         },
         {
           "kind": "report",
@@ -612,7 +612,7 @@
         {
           "kind": "script",
           "path": "src/fiber_curves.py",
-          "sha256": "8e9f2236b28cb41f3cfce02e4a4598369a9f122f0e554f6b85df2e9265e2b924"
+          "sha256": "85c60dfd57dd67f9b4d0eddce03f8b25baf9bc3d8f944a88ae08b94dac133edf"
         },
         {
           "kind": "data",
@@ -627,7 +627,7 @@
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "06d441c411f0012935de20ebd8d8f692c91279a53c63c59ed085bced5ecce8a8"
+          "sha256": "72f12be32d8cc0434e800bf36c04ead086930f081a166fcdea034100c9faf916"
         },
         {
           "kind": "report",
@@ -815,7 +815,7 @@
         {
           "kind": "script",
           "path": "src/fiber_curves.py",
-          "sha256": "8e9f2236b28cb41f3cfce02e4a4598369a9f122f0e554f6b85df2e9265e2b924"
+          "sha256": "85c60dfd57dd67f9b4d0eddce03f8b25baf9bc3d8f944a88ae08b94dac133edf"
         }
       ],
       "produced_by": [
@@ -977,12 +977,12 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "e9fc4392ae4463f903ec2cd46f725879db68084a0190dc5cc0e9a79a2fd63df4"
+          "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
         },
         {
           "kind": "script",
           "path": "src/fiber_curves.py",
-          "sha256": "8e9f2236b28cb41f3cfce02e4a4598369a9f122f0e554f6b85df2e9265e2b924"
+          "sha256": "85c60dfd57dd67f9b4d0eddce03f8b25baf9bc3d8f944a88ae08b94dac133edf"
         }
       ],
       "produced_by": [
@@ -1080,17 +1080,17 @@
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "06d441c411f0012935de20ebd8d8f692c91279a53c63c59ed085bced5ecce8a8"
+          "sha256": "72f12be32d8cc0434e800bf36c04ead086930f081a166fcdea034100c9faf916"
         },
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "42fd9b5ed4e4039c157a579bfb75615eb58ac6f827477a74d81f22c18929c3de"
+          "sha256": "3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530"
         },
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "e9fc4392ae4463f903ec2cd46f725879db68084a0190dc5cc0e9a79a2fd63df4"
+          "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
         },
         {
           "kind": "report",
@@ -1214,7 +1214,7 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "e9fc4392ae4463f903ec2cd46f725879db68084a0190dc5cc0e9a79a2fd63df4"
+          "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
         },
         {
           "kind": "report",
@@ -1305,17 +1305,17 @@
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "06d441c411f0012935de20ebd8d8f692c91279a53c63c59ed085bced5ecce8a8"
+          "sha256": "72f12be32d8cc0434e800bf36c04ead086930f081a166fcdea034100c9faf916"
         },
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "42fd9b5ed4e4039c157a579bfb75615eb58ac6f827477a74d81f22c18929c3de"
+          "sha256": "3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530"
         },
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "e9fc4392ae4463f903ec2cd46f725879db68084a0190dc5cc0e9a79a2fd63df4"
+          "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
         },
         {
           "kind": "report",
@@ -1420,12 +1420,12 @@
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "42fd9b5ed4e4039c157a579bfb75615eb58ac6f827477a74d81f22c18929c3de"
+          "sha256": "3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530"
         },
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "e9fc4392ae4463f903ec2cd46f725879db68084a0190dc5cc0e9a79a2fd63df4"
+          "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
         },
         {
           "kind": "report",
@@ -1554,7 +1554,7 @@
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "42fd9b5ed4e4039c157a579bfb75615eb58ac6f827477a74d81f22c18929c3de"
+          "sha256": "3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530"
         },
         {
           "kind": "script",
@@ -1564,7 +1564,7 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "e9fc4392ae4463f903ec2cd46f725879db68084a0190dc5cc0e9a79a2fd63df4"
+          "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
         },
         {
           "kind": "report",
@@ -1670,7 +1670,7 @@
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "42fd9b5ed4e4039c157a579bfb75615eb58ac6f827477a74d81f22c18929c3de"
+          "sha256": "3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530"
         },
         {
           "kind": "script",
@@ -1680,7 +1680,7 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "e9fc4392ae4463f903ec2cd46f725879db68084a0190dc5cc0e9a79a2fd63df4"
+          "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
         },
         {
           "kind": "report",
@@ -1796,7 +1796,7 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "e9fc4392ae4463f903ec2cd46f725879db68084a0190dc5cc0e9a79a2fd63df4"
+          "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
         },
         {
           "kind": "report",
@@ -1927,12 +1927,12 @@
         {
           "kind": "script",
           "path": "src/fiber_curves.py",
-          "sha256": "8e9f2236b28cb41f3cfce02e4a4598369a9f122f0e554f6b85df2e9265e2b924"
+          "sha256": "85c60dfd57dd67f9b4d0eddce03f8b25baf9bc3d8f944a88ae08b94dac133edf"
         },
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "e9fc4392ae4463f903ec2cd46f725879db68084a0190dc5cc0e9a79a2fd63df4"
+          "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
         },
         {
           "kind": "report",
@@ -2022,12 +2022,12 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "e9fc4392ae4463f903ec2cd46f725879db68084a0190dc5cc0e9a79a2fd63df4"
+          "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
         },
         {
           "kind": "script",
           "path": "src/fiber_curves.py",
-          "sha256": "8e9f2236b28cb41f3cfce02e4a4598369a9f122f0e554f6b85df2e9265e2b924"
+          "sha256": "85c60dfd57dd67f9b4d0eddce03f8b25baf9bc3d8f944a88ae08b94dac133edf"
         },
         {
           "kind": "report",
@@ -2111,7 +2111,7 @@
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "06d441c411f0012935de20ebd8d8f692c91279a53c63c59ed085bced5ecce8a8"
+          "sha256": "72f12be32d8cc0434e800bf36c04ead086930f081a166fcdea034100c9faf916"
         },
         {
           "kind": "script",
@@ -2121,12 +2121,12 @@
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "42fd9b5ed4e4039c157a579bfb75615eb58ac6f827477a74d81f22c18929c3de"
+          "sha256": "3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530"
         },
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "e9fc4392ae4463f903ec2cd46f725879db68084a0190dc5cc0e9a79a2fd63df4"
+          "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
         },
         {
           "kind": "report",
@@ -2235,7 +2235,7 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "e9fc4392ae4463f903ec2cd46f725879db68084a0190dc5cc0e9a79a2fd63df4"
+          "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
         },
         {
           "kind": "report",
@@ -2245,7 +2245,7 @@
         {
           "kind": "report",
           "path": "reports/cycles/cycle-18.md",
-          "sha256": "1dacaebad719e10f9e1cdddde17be61a7f43c3e4aba9a35aa4a069bdc3a469e9"
+          "sha256": "50ef73aa49cfe078f15cc0d33bc8f8e7e918d4e46e70af8078576b6e6100e220"
         }
       ],
       "produced_by": [
@@ -2329,7 +2329,7 @@
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "06d441c411f0012935de20ebd8d8f692c91279a53c63c59ed085bced5ecce8a8"
+          "sha256": "72f12be32d8cc0434e800bf36c04ead086930f081a166fcdea034100c9faf916"
         },
         {
           "kind": "script",
@@ -2339,12 +2339,12 @@
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "42fd9b5ed4e4039c157a579bfb75615eb58ac6f827477a74d81f22c18929c3de"
+          "sha256": "3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530"
         },
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "e9fc4392ae4463f903ec2cd46f725879db68084a0190dc5cc0e9a79a2fd63df4"
+          "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
         },
         {
           "kind": "report",
@@ -2354,7 +2354,7 @@
         {
           "kind": "report",
           "path": "reports/cycles/cycle-18.md",
-          "sha256": "1dacaebad719e10f9e1cdddde17be61a7f43c3e4aba9a35aa4a069bdc3a469e9"
+          "sha256": "50ef73aa49cfe078f15cc0d33bc8f8e7e918d4e46e70af8078576b6e6100e220"
         }
       ],
       "produced_by": [
@@ -2388,7 +2388,7 @@
       "title": "20 further fibers with 151 ≤ m ≤ 250 excluded by certified L-values (second batch)",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
-      "statement": "Continuing R-027 on the 597 fibers with 151 ≤ m ≤ 250 it left open (data/census/jobs/undecided_after_r027_m151_250.csv): the remaining curves of data/lvalues/jobs/lcert_c18_open_jobs_m151_250.csv evaluated since, and the first two of the 142 curves that need more than 10^9 terms (data/lvalues/jobs/lcert_c18_large_jobs_m151_250.csv), 132 curves in all (conductors up to 1.13 × 10^17, up to 1.02 × 10^9 terms; data/lvalues/lcert_c18_batch2_m151_250.csv). L(E, 1) ≠ 0 is certified for 20 of them (9 E_UV, 6 E_-, 5 E_+), so by modularity, Gross–Zagier and Kolyvagin they have rank 0 and 20 more fibers are excluded (docs/math/face-exclusion.md, docs/math/covering-exclusions.md with other_classes = 0, docs/math/certified-l-values.md). For the other 112 the sum is too small to certify; this does not show that L(E, 1) = 0. The a_p came from src/lcert/apgen.c (proved by the Hasse bound, torsion congruences and an exhaustive search; several faster versions, each with the same output as PARI on the 1,405,629 test primes). Together with earlier results: 7,548 of 8,125 fibers excluded, 577 undecided (data/census/open_fibers_m151_250.csv). The rest of the 142 large curves is still running.",
+      "statement": "Continuing R-027 on the 597 fibers with 151 ≤ m ≤ 250 it left open (data/census/jobs/undecided_after_r027_m151_250.csv): the remaining curves of data/lvalues/jobs/lcert_c18_open_jobs_m151_250.csv evaluated since, and two of the 142 curves that need more than 10^9 terms (data/lvalues/jobs/lcert_c18_large_jobs_m151_250.csv), the first and the third in that list (the second stopped on a build error before its sum began, so it has no row and is run again later), 132 curves in all (conductors up to 1.13 × 10^17, up to 1.02 × 10^9 terms; data/lvalues/lcert_c18_batch2_m151_250.csv). L(E, 1) ≠ 0 is certified for 20 of them (9 E_UV, 6 E_-, 5 E_+), so by modularity, Gross–Zagier and Kolyvagin they have rank 0 and 20 more fibers are excluded (docs/math/face-exclusion.md, docs/math/covering-exclusions.md with other_classes = 0, docs/math/certified-l-values.md). For the other 112 the sum is too small to certify; this does not show that L(E, 1) = 0. The a_p came from src/lcert/apgen.c (proved by the Hasse bound, torsion congruences and an exhaustive search; several faster versions, each with the same output as PARI on the 1,405,629 test primes). Together with earlier results: 7,548 of 8,125 fibers excluded, 577 undecided (data/census/open_fibers_m151_250.csv). The rest of the 142 large curves is still running.",
       "plain": "More certified L-values close 20 more bins in 151 to 250: 7,548 of 8,125 closed, 577 open.",
       "sources": [
         "Cremona (1997), Algorithms for Modular Elliptic Curves, 2nd ed. [cremona1997]",
@@ -2443,7 +2443,7 @@
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "06d441c411f0012935de20ebd8d8f692c91279a53c63c59ed085bced5ecce8a8"
+          "sha256": "72f12be32d8cc0434e800bf36c04ead086930f081a166fcdea034100c9faf916"
         },
         {
           "kind": "script",
@@ -2453,12 +2453,12 @@
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "42fd9b5ed4e4039c157a579bfb75615eb58ac6f827477a74d81f22c18929c3de"
+          "sha256": "3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530"
         },
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "e9fc4392ae4463f903ec2cd46f725879db68084a0190dc5cc0e9a79a2fd63df4"
+          "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
         },
         {
           "kind": "report",
@@ -2468,7 +2468,7 @@
         {
           "kind": "report",
           "path": "reports/cycles/cycle-18.md",
-          "sha256": "1dacaebad719e10f9e1cdddde17be61a7f43c3e4aba9a35aa4a069bdc3a469e9"
+          "sha256": "50ef73aa49cfe078f15cc0d33bc8f8e7e918d4e46e70af8078576b6e6100e220"
         },
         {
           "kind": "script",
@@ -2485,6 +2485,12 @@
           "method": "tests/test_lcert_exact_bounds.py rechecks every stored certificate with exact bounds (now including this batch); tests/test_r028_counts.py reproduces the counts",
           "outcome": "consistent (not an independent review)",
           "evidence": "tests/test_r028_counts.py"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model Luna 6, reasoning Extra High",
+          "method": "Independent review at commit 4078237: counts reproduced; 10 of the 20 certificates resummed with an independent C sum; all 22 stored margins survive larger rounding and tail allowances. Disputed for the statement's 'first two of the 142 curves' (they were the first and the third), since corrected",
+          "outcome": "disputed",
+          "evidence": "reports/reviews/2026-12-22T2223-chatgpt-review-r028-r029/report.md"
         }
       ],
       "first_cycle": 18,
@@ -2561,7 +2567,7 @@
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "06d441c411f0012935de20ebd8d8f692c91279a53c63c59ed085bced5ecce8a8"
+          "sha256": "72f12be32d8cc0434e800bf36c04ead086930f081a166fcdea034100c9faf916"
         },
         {
           "kind": "script",
@@ -2571,12 +2577,12 @@
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "42fd9b5ed4e4039c157a579bfb75615eb58ac6f827477a74d81f22c18929c3de"
+          "sha256": "3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530"
         },
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "e9fc4392ae4463f903ec2cd46f725879db68084a0190dc5cc0e9a79a2fd63df4"
+          "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
         },
         {
           "kind": "report",
@@ -2586,7 +2592,7 @@
         {
           "kind": "report",
           "path": "reports/cycles/cycle-18.md",
-          "sha256": "1dacaebad719e10f9e1cdddde17be61a7f43c3e4aba9a35aa4a069bdc3a469e9"
+          "sha256": "50ef73aa49cfe078f15cc0d33bc8f8e7e918d4e46e70af8078576b6e6100e220"
         },
         {
           "kind": "script",
@@ -2603,6 +2609,12 @@
           "method": "tests/test_lcert_exact_bounds.py rechecks every stored certificate with exact bounds (now including these rows); tests/test_r029_counts.py reproduces the counts",
           "outcome": "consistent (not an independent review)",
           "evidence": "tests/test_r029_counts.py"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model Luna 6, reasoning Extra High",
+          "method": "Independent review at commit 4078237: both certificates resummed independently; 2,423 of 2,542 excluded, 119 open, 109 with Magma reproduced; (127, 106) and (149, 142) no longer depend on Magma",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-22T2223-chatgpt-review-r028-r029/report.md"
         }
       ],
       "first_cycle": 18,

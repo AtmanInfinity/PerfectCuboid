@@ -45,7 +45,7 @@ jobs:
       - name: data package
         run: frictionless validate data/datapackage.json
       - name: code style
-        run: ruff check src tests tools
+        run: ruff check --target-version py313 src tests tools   # CI runs Python 3.13
       - name: Tests
         run: PYTHONPATH=src python3 -m pytest -q tests
   commits:

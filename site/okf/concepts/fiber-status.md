@@ -20,17 +20,17 @@ runtime: python3.13
 executor:
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/fiber_status.py
   command: PYTHONPATH=src python3 src/fiber_status.py 101 150 out.csv ...
-  x-pc-sha256: e9fc4392ae4463f903ec2cd46f725879db68084a0190dc5cc0e9a79a2fd63df4
+  x-pc-sha256: f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61
 attester:
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_covering_lcert.py
   command: PYTHONPATH=src python3 -m pytest -q tests/test_covering_lcert.py
-  x-pc-sha256: c5abbc20af3f7ee0d02f5f09b483900be0d27fc21663a5d076acdfacb6a3f8e9
+  x-pc-sha256: b34091e912e6eccc8f046b3d8c1128c856919c84f7058ee041144d3e00d9d99f
 sources:
 - id: fiber-status-py
   title: Canonical fiber status combiner
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/fiber_status.py
   x-pc-path: src/fiber_status.py
-  x-pc-sha256: e9fc4392ae4463f903ec2cd46f725879db68084a0190dc5cc0e9a79a2fd63df4
+  x-pc-sha256: f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61
 - id: reproduce
   title: Reproduction commands
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/reproduce.md

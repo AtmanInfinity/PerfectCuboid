@@ -14,6 +14,8 @@ A correct build prints only `propext`, `Classical.choice` and `Quot.sound`
 | `Korec.lean` | Primitive perfect cuboids: no prime 4k+3 divides the space diagonal | R-006 |
 | `E2bTorsion.lean` | Polynomial identities for a point of order 8 on E_2b (the deduction is in the math note) | R-014 |
 
+The checked a_p certificates are a separate package with its own pins: [`apcheck/`](apcheck/README.md).
+
 Toolchain: Lean 4.37.0; Mathlib pinned in `lakefile.toml` (only `Korec.lean` and `E2bTorsion.lean` use Mathlib).
 
 ```bash

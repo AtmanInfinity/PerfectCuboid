@@ -46,7 +46,7 @@ Lagrange's theorem (m divides #E(F_p)) and Hasse's bound then leave N as the onl
    input of verified-lcalc's check. Tested against PARI (`tests/test_apcert.py`); on three curves
    and nine ranges up to 4 · 10⁹ every certificate passed, and only 14 to 22 primes below 3 · 10⁵
    per curve had none (those go to direct counting). Not yet tuned: 20 to 120 µs per prime.
-2. **Lean environment** (done, outside the repository so far): Lean v4.37.0-rc1 with verified-lcalc
+2. **Lean environment** (done; the package is `lean/apcheck/`, with its own pins): Lean v4.37.0-rc1 with verified-lcalc
    at commit `38ab3f3` as a Lake dependency, using the prebuilt Mathlib and TauCeti files; about
    10 GB, and 4.6 minutes to build the imported modules. Native code for a runnable checker took
    about 10 more minutes.
@@ -61,7 +61,7 @@ Lagrange's theorem (m divides #E(F_p)) and Hasse's bound then leave N as the onl
    proved to agree with Mathlib's Jacobian formulas, whose agreement with the group law Mathlib
    already proves.
 
-   Progress (scratch project, not yet in the repository): runnable Jacobian doubling, addition and
+   Progress (`lean/apcheck/`): runnable Jacobian doubling, addition and
    scalar multiplication over any field, proved to give the group law (`toAffine_add'`,
    `smul'_spec`), and a checker `fastCheck` proved to return exactly what `pointOrderTraceCheck`
    returns (`fastCheck_eq`), so verified-lcalc's soundness theorem applies to it. Only Lean's three

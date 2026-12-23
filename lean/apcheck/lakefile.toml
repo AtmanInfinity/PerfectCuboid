@@ -1,0 +1,14 @@
+name = "APCheck"
+defaultTargets = ["APCheck"]
+
+[[require]]
+name = "VerifiedLmfdb"
+git = "https://github.com/khwilson/verified-lcalc"
+rev = "38ab3f34f4b680d801b9f9ce926fafcecc5c38bd"
+
+[[lean_lib]]
+name = "APCheck"
+
+[[lean_exe]]
+name = "bench"
+root = "APCheck.Bench"

@@ -84,3 +84,17 @@ def test_fiber_status_guards_covering_lcert(tmp_path: Path) -> None:
     assert st_bad[(5, 2)] == []
     st_ok = fiber_status.collect(5, 5, lcert=[str(lcert_csv)], covering=[str(cov_ok)])
     assert st_ok[(5, 2)] == ["covering_e_tr_Lcert"]
+
+
+def test_fiber_status_e2b_lcert_needs_no_covering_data(tmp_path: Path) -> None:
+    """A certified L(E_2b, 1) != 0 settles its fiber on its own (rank 0 of E_2b is enough,
+    docs/math/face-exclusion.md); an uncertified row does not."""
+    lcert_csv = tmp_path / "lcert.csv"
+    lcert_csv.write_text(
+        "m,n,curve,conductor,terms,S,tail_bound,round_bound,certified\n"
+        "5,2,e2b,100,10,3.0,1.0,0.001,True\n"
+        "5,4,e2b,100,10,0.0,1.0,0.001,False\n",
+        encoding="utf-8",
+    )
+    st = fiber_status.collect(5, 5, lcert=[str(lcert_csv)])
+    assert st[(5, 2)] == ["e2b_Lcert"] and st[(5, 4)] == []

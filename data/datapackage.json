@@ -5973,6 +5973,320 @@
           "doubleQuote": true
         }
       }
+    },
+    {
+      "name": "parity_triage_m101_150",
+      "type": "table",
+      "path": "census/parity_triage_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "For each of the 119 fibers with 101 <= m <= 150 open after R-029 and each curve whose rank 0 would exclude it: root number, torsion, conductor, terms a certified L-value needs, the BSD floor Omega prod c_p / |T|^2, and the best certified-sum estimate so far (src/parity_triage.py, docs/math/parity-triage.md). A triage table: no fiber is settled or abandoned by it.",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string",
+            "description": "test curve (src/lcert_census.py CURVES)",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "uv",
+                "uw",
+                "vw",
+                "e_plus",
+                "e_minus",
+                "e_tr",
+                "e_tr_m1",
+                "e2b"
+              ]
+            }
+          },
+          {
+            "name": "root_number",
+            "type": "integer",
+            "description": "PARI ellrootno",
+            "constraints": {
+              "required": true,
+              "enum": [
+                -1,
+                1
+              ]
+            }
+          },
+          {
+            "name": "torsion",
+            "type": "integer",
+            "description": "order of the rational torsion (PARI elltors)",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "required_torsion",
+            "type": "integer",
+            "description": "order the exclusion argument needs",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "conductor",
+            "type": "integer",
+            "description": "PARI ellglobalred",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "terms_needed",
+            "type": "integer",
+            "description": "terms for a certified sum with tail bound 10^-3 (src/lcert terms_for)",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "bsd_floor",
+            "type": "number",
+            "description": "PARI ellbsd: Omega prod c_p / |T|^2",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "best_abs_S",
+            "type": "number",
+            "description": "|S| of the longest certified sum already run, blank if none"
+          },
+          {
+            "name": "rank0_route",
+            "type": "boolean",
+            "description": "root number +1 and the required torsion",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m101_150",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "lcert_c18_e2b_jobs_m101_150",
+      "type": "table",
+      "path": "lvalues/jobs/lcert_c18_e2b_jobs_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "The 6 curves E_2b with root number +1 and at most 4 x 10^9 terms on the 119 fibers with 101 <= m <= 150 open after R-029 (src/parity_triage.py).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ]
+      }
+    },
+    {
+      "name": "undecided_after_r029_m101_150",
+      "type": "table",
+      "path": "census/jobs/undecided_after_r029_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "The 119 fibers with 101 <= m <= 150 left open by R-029 (input to the parity triage and R-030).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m101_150",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "undecided_after_r029_conditional_m101_150",
+      "type": "table",
+      "path": "census/jobs/undecided_after_r029_conditional_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "The 109 fibers with 101 <= m <= 150 left open by R-029 if the Magma results of R-022 are accepted.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m101_150",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
     }
   ],
   "name": "perfect-cuboid-data",
