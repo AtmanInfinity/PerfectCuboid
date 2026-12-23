@@ -73,10 +73,26 @@ of $V(s)$ in the enumeration gave two values. At $q = 2$ with additive reduction
 [cremonaprickettsiksek2005, Prop. 5(e)] gives a value that is not a function of $V(s)$ alone, so
 $q = 2$ relies on Claim E.
 
-**Claim D (tails) [W].** Along $s = z + q^t u$, for $t > v_{\max}$ only one coordinate of $V(s)$
-moves, and once $t \ge v_{\max} + \lceil N/2 \rceil + 1$ ($I_N$ the worse of the two reductions)
-$\Delta_q$ is affine in $t$; equal values at two such $t$ make it constant. The same holds as
-$s \to \infty$.
+**Claim D (tails), odd $q$.** Along a tail $s = z + q^t u$ ($z$ a root, $0$, or $s \to \infty$)
+that contains points of $X(\mathbb{Q}_q)$, $\Delta_q$ is constant from some $t_0$ on, and $t_0$ lies
+inside the enumeration's range of $t$.
+
+*Proof and check.* For $t > v_{\max}$ only $v(s - z) = t$ moves. By Part 1,
+$$x(Q_1) - c r_k = \frac{c (r_k - r_i)(r_k - r_j)}{s - r_k}, \qquad
+x(Q_1) - c r_i = \frac{c (r_k - r_i)(s - r_j)}{s - r_k}$$
+(and the same with $i, j$ exchanged), with the analogous formulas on $E_2$; the minimal-model change
+divides these by $u_i^2$. So each $w_j = v(X(Q_i) - e_j)$ is exactly affine in $t$ along the tail,
+$w_j = \alpha_j + \beta_j t$ with $\beta_j \in \{-1, 0, 1\}$, and since points of $X(\mathbb{Q}_q)$ need
+even valuations, a tail of such points moves $t$ in steps of 2. By Claim C, $\Delta_q$ is then an
+explicit piecewise-affine function of $t$, whose pieces change only where some $w_j$ crosses $0$ or
+$\tfrac12 \sum_j w_j$ crosses $m/2$. `tail_check` in
+[`src/covering_qc_localsets.py`](../../src/covering_qc_localsets.py) reads off $\alpha_j, \beta_j$ from
+three points of each tail (both parities of $t$), evaluates this function for 200 steps, and records
+where it becomes constant. The code stops unless every starting $|w_j|$ is at most 100, so after 200
+steps the last piece has been reached. On the 59 fibers: 4,466 tails with points of $X(\mathbb{Q}_q)$, every one constant from a
+$t_0$ inside the enumeration's range. As $s \to r_k$ both $Q_1$ and $Q_2$ tend to $O$ with pole
+orders that differ by a constant (the cancellation that the 2-torsion translation was chosen for);
+along the other tails both tend to points other than $O$. ∎
 
 **Claim E (2-adic local constancy) [W].** At $q = 2$ (including additive reduction), $\Delta_2$ is
 constant on classes $s \bmod 2^{t+K}$ for $K$ beyond an explicit bound.
@@ -93,8 +109,7 @@ every tail was constant; the $q = 2$ sets did not change from $K = 6$ to $K = 12
 earlier outside the sets ((101, 4) and (104, 5)) came only from patterns with no point of
 $X(\mathbb{Q}_q)$ (Lemma B).
 
-**Still needed before use:** write D and E; points with
-$Q_1 = O$ or $Q_2 = O$ (the rational Weierstrass and pole points) handled as in gap (a)'s
-item (3); an independent review. Points where $n_i Q_i = O$ with $Q_i \neq O$ are
+**Still needed before use:** write E; points with
+$Q_1 = O$ or $Q_2 = O$ (the rational Weierstrass and pole points) handled separately; an independent review. Points where $n_i Q_i = O$ with $Q_i \neq O$ are
 skipped by Lemma A; $\lambda_q$ is continuous there, so their values are those of nearby $s$ with
 the same $V(s)$ [W].

@@ -223,6 +223,107 @@ def enum(pari, m, n, fam):
     return rows
 
 
+def lam_formula(w, pair, m):
+    """lambda/log q from the valuations w_j = v(X - e_j) (Lemma C; m = 0 for good reduction)."""
+    if min(w) < 0:
+        return Fraction(-min(w))
+    if m == 0 or min(w[pair[0]], w[pair[1]]) <= 0:
+        return Fraction(0)
+    M = min(Fraction(sum(w), 2), Fraction(m, 2))
+    return -M * (m - M) / m
+
+
+
+def tail_check(pari, mm, nn, fam):
+    """Claim D at odd primes, by formula: for every tail of points of X(Q_q) (s tending to a root, to 0 or
+    to infinity, t moving in steps of 2), the valuations w_j = v(X - e_j) are affine in t, Lemma C gives
+    lambda_1 - lambda_2 as a function of t, and the result reports any tail where that function is not
+    eventually constant (bad_slope) or becomes constant only beyond the enumeration's t range (t0_over)."""
+    spec = f"{mm},{nn},{fam}"
+    c, roots, (kA, kB), _ = curve_spec(mm, nn, fam)
+    _, E1m, ch1, _, E2m, ch2 = build_quotients(pari, c, roots)
+    U, V, W = sides(mm, nn)
+    primes = [int(q) for q in pari.factor(abs(2 * U * V * W * (U + V) * (U - V)))[0] if int(q) != 2]
+    rts = tuple(Fraction(int(r)) for r in roots)
+    cc = Fraction(c)
+    F = lambda x: Fraction(str(x))
+    u1, rr1, u2, rr2 = F(ch1[0]), F(ch1[1]), F(ch2[0]), F(ch2[1])
+    e1 = [(cc * r - rr1) / (u1 * u1) for r in rts]           # 2-torsion x on E1m, index = root
+    e2 = [(-cc * rts[(i + 1) % 3] * rts[(i + 2) % 3] - rr2) / (u2 * u2) for i in range(3)]
+    worst = {"spec": spec, "rows": 0, "bad_slope": [], "t0_over": []}
+    for q in primes:
+        kods = [int(pari.elllocalred(E, q)[1]) for E in (E1m, E2m)]
+        if min(kods) < 1:
+            raise RuntimeError(f"additive reduction at odd q={q}")
+        ms = [k - 4 if k >= 5 else 0 for k in kods]
+        pairs = []
+        for es in (e1, e2):
+            pr = [(a, b) for a, b in itertools.combinations(range(3), 2) if vq(es[a] - es[b], q) > 0]
+            pairs.append(pr[0] if pr else (0, 1))
+        vdiff = [vq(a - b, q) for a, b in itertools.combinations((Fraction(0),) + rts, 2)]
+        vmax = max(v for v in vdiff if v < 10**8)
+        thi = vmax + max(7, (max(ms) + 1) // 2 + 3)
+        for k in (kA, kB):
+            def ws(s, k=k, q=q):
+                x1 = cc * s
+                e = cc * rts[k]
+                o = [cc * rts[j] for j in range(3) if j != k]
+                X1 = (e + (e - o[0]) * (e - o[1]) / (x1 - e) - rr1) / (u1 * u1)
+                i, j = [a for a in range(3) if a != k]
+                x2 = -cc * rts[0] * rts[1] * rts[2] / s
+                e_ = -cc * rts[i] * rts[j]
+                o_ = [-cc * rts[k] * rts[i], -cc * rts[k] * rts[j]]
+                X2 = (e_ + (e_ - o_[0]) * (e_ - o_[1]) / (x2 - e_) - rr2) / (u2 * u2)
+                return [vq(X1 - e1[j], q) for j in range(3)], [vq(X2 - e2[j], q) for j in range(3)]
+
+            for zi, z in enumerate((Fraction(0),) + rts):
+                # steps of 2 in t: square conditions need even valuations, so a tail of points of
+                # X(Q_q) moves t by 2 (both parities of the start are tried)
+                ends = [(2, vmax + 1), (2, vmax + 2)] + ([(-2, -vmax - 1), (-2, -vmax - 2)] if zi == 0 else [])
+                for sign, t1 in ends:
+                    # a unit u giving a point of X(Q_q) with no cancellation at t1 and t1 + sign
+                    u_ok = None
+                    for u in range(1, min(q, 400)):
+                        ok = True
+                        for t in (t1, t1 + sign, t1 + 2 * sign):
+                            s = z + Fraction(q) ** t * u
+                            if s == 0 or s in rts or not (is_sq(s, q) and is_sq(cc * (s - rts[0]) * (s - rts[1]) * (s - rts[2]), q)):
+                                ok = False
+                                break
+                        if ok:
+                            u_ok = u
+                            break
+                    if u_ok is None:
+                        continue  # no point of X(Q_q) on this tail
+                    W0 = ws(z + Fraction(q) ** t1 * u_ok)
+                    W1 = ws(z + Fraction(q) ** (t1 + sign) * u_ok)
+                    W2 = ws(z + Fraction(q) ** (t1 + 2 * sign) * u_ok)
+                    # affine check and coefficients per step
+                    lin = all(W2[c_][j] - W1[c_][j] == W1[c_][j] - W0[c_][j] for c_ in (0, 1) for j in range(3))
+                    beta = [[W1[c_][j] - W0[c_][j] for j in range(3)] for c_ in (0, 1)]
+
+                    if max(abs(x) for x in W0[0] + W0[1]) > 100:
+                        raise RuntimeError("tail start valuations too large for the 200-step scan")
+
+                    def delta_at(step, W0=W0, beta=beta, pairs=pairs, ms=ms):
+                        w1 = [W0[0][j] + beta[0][j] * step for j in range(3)]
+                        w2 = [W0[1][j] + beta[1][j] * step for j in range(3)]
+                        return lam_formula(w1, pairs[0], ms[0]) - lam_formula(w2, pairs[1], ms[1])
+
+                    # beyond a large step the regime is fixed; find the first step from which delta is constant
+                    vals = [delta_at(st) for st in range(200)]
+                    last = vals[-1]
+                    t0_step = max([i for i, v_ in enumerate(vals) if v_ != last] + [-1]) + 1
+                    slope_tail = vals[-1] - vals[-2]
+                    t0 = t1 + sign * t0_step
+                    worst["rows"] += 1
+                    if not lin or slope_tail != 0:
+                        worst["bad_slope"].append([q, k, zi, sign, lin, str(slope_tail)])
+                    if (sign > 0 and t0 > thi) or (sign < 0 and t0 < -7):
+                        worst["t0_over"].append([q, k, zi, sign, t0, thi])
+    return worst
+
+
 def main(argv=None):
     global Q2K
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])

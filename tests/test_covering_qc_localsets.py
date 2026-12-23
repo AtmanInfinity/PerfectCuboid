@@ -95,3 +95,12 @@ def test_node_points_follow_the_multiplicative_formula(pari):
             M = min(Fraction(cl.vq(rhs, q) // 2), Fraction(m, 2))
             assert lam == -M * (m - M) / m
     assert off > 20
+
+
+def test_tails_are_constant_by_formula(pari):
+    """Claim D at odd primes: on (101, 4) X_pm every realised tail is eventually constant by the
+    formula of Claim C, from a t inside the enumeration's range."""
+    r = cl.tail_check(pari, 101, 4, "X_pm")
+    assert r["rows"] > 0
+    assert not r["bad_slope"]
+    assert not r["t0_over"]
