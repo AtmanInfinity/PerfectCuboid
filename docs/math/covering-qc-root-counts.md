@@ -99,7 +99,10 @@ the working precision, as this predicts.
 
 On (101, 4) $X_\pm$ at $p = 11$, all eight disks with points (126 targets): every target has a proved Strassmann
 bound and proved root classes, and the pairs $(k_1, k_2) \bmod 121$ equal those of the old code, target
-by target (`tests/test_covering_qc_series.py` runs one ordinary and one Weierstrass disk).
+by target (`tests/test_covering_qc_series.py` runs one ordinary and one Weierstrass disk). The same
+holds on every disk with points of three more fibers at $p = 11$: (101, 56) $X_{+,uv}$ (4 disks,
+1,944 targets), (101, 84) $X_\pm$ (8 disks, 396 targets) and (104, 53) $X_\pm$ (8 disks, 528 targets),
+with no target left unproved.
 
-**Still needed before use:** the same runs on the other fibers and families, and an independent
-review.
+**Still needed before use:** the same runs on the remaining fibers and families, and an
+independent review.
