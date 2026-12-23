@@ -49,4 +49,10 @@ Measured results behind these points are in [`docs/performance.md`](docs/perform
     output-identical (rule 2), keep the upstream licence and attribution, vendor licensed code under
     `src/vendor/<name>/` (cite-only code is run as an outside oracle and never copied), and record
     improvements worth offering upstream as side developments (`docs/side-developments.md`).
+12. **Know what the project already has before searching or building.** Before any literature
+    search, research brief, novelty review or new tool, read `reports/literature/search-log.md`,
+    `reports/literature/references.bib`, the latest novelty reviews and `results/ledger.json`.
+    A research brief lists what is already known (for example `peschmann2026b` and `cipollini2026`
+    settle m ≤ 100; the project works on m > 100) and asks only for what is new since the last
+    search, so a report does not spend its effort rediscovering the project's own sources.
 
