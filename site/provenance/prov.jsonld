@@ -36,6 +36,11 @@
       "rdfs:label": "ChatGPT (OpenAI), Codex agent, model 6 Luna, reasoning Extra high"
     },
     {
+      "@id": "pc:agent/chatgpt-openai-model-6-luna-reasoning-extra-high",
+      "@type": "prov:SoftwareAgent",
+      "rdfs:label": "ChatGPT (OpenAI), model 6 Luna, reasoning Extra High"
+    },
+    {
       "@id": "pc:agent/chatgpt-openai-model-luna-6-reasoning-extra-high",
       "@type": "prov:SoftwareAgent",
       "rdfs:label": "ChatGPT (OpenAI), model Luna 6, reasoning Extra High"
@@ -1109,6 +1114,14 @@
       "pc:kind": "verification-evidence",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/reviews/2026-12-23T0024-chatgpt-review-r028-r030/report.md",
       "pc:sha256": "2fbbb4a5f9988b4e75f0781ead1db3913ba50e90bb12b94cc1726c2d7fabba22"
+    },
+    {
+      "@id": "pc:file/reports/reviews/2026-12-23T0903-chatgpt-review-r019-local-sets/REPORT.md",
+      "@type": "prov:Entity",
+      "rdfs:label": "reports/reviews/2026-12-23T0903-chatgpt-review-r019-local-sets/REPORT.md",
+      "pc:kind": "verification-evidence",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/reviews/2026-12-23T0903-chatgpt-review-r019-local-sets/REPORT.md",
+      "pc:sha256": "4179a396873debf03b15b4933b0bf24f0b3e25d31b20db0267b888180b561be1"
     },
     {
       "@id": "pc:file/src/covering_census.py",
@@ -3004,6 +3017,20 @@
       ],
       "pc:method": "Confirmed the q = 17 counterexample in PARI 2.19.1 (E_UV type I_4, c = 4, point reduces to the singular point); read the root finder; rebuilt E_- (145,48) and reran src/lcert",
       "pc:outcome": "disputed: 1 L-value stands; 79 Chabauty exclusions not established"
+    },
+    {
+      "@id": "pc:activity/check-r-019-04",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #4 of R-019",
+      "prov:wasAssociatedWith": [
+        "pc:agent/chatgpt-openai-model-6-luna-reasoning-extra-high"
+      ],
+      "prov:used": [
+        "pc:result/R-019",
+        "pc:file/reports/reviews/2026-12-23T0903-chatgpt-review-r019-local-sets/REPORT.md"
+      ],
+      "pc:method": "Independent review at commit 70dd96c of the repair of gap (b) (docs/math/covering-qc-local-sets.md): Lemma A, Claim C and Claim E reproved; target inclusion on the 59 fibers confirmed independently (odd primes by a root-trie enumeration and breakpoint audit, q = 2 by class splitting and from Bianchi's tables). Disputed as written for Lemma B at branch values and the tail scan's missing bound, both since corrected. Gap (a) not reviewed here; R-019 stays withdrawn",
+      "pc:outcome": "disputed"
     },
     {
       "@id": "pc:activity/check-r-020-01",
