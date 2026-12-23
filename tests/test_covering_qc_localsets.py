@@ -64,3 +64,34 @@ def test_unrealised_values_are_not_reported(pari):
     assert "7/2" not in rows[(7, 2)]["seen"]
     assert not rows[(7, 0)]["outside"]
     assert not rows[(7, 2)]["outside"]
+
+
+def test_node_points_follow_the_multiplicative_formula(pari):
+    """Off E_0 on an I_m curve, lambda from n = c_q (Lemma A) equals -M(m - M)/m with
+    M = min(v(2y + a1 x + a3), m/2) (docs/math/covering-qc-local-sets.md, Claim C)."""
+    import random
+
+    from covering_qc import build_quotients
+
+    c, roots, _, _ = curve_spec(101, 64, "X_puv")
+    E = build_quotients(pari, c, roots)[1]
+    q = 29
+    m = int(pari.elllocalred(E, q)[1]) - 4
+    cq = int(pari.elllocalred(E, q)[3])
+    assert (m, cq) == (8, 8)
+    A, B = pari.ellxn(E, cq)
+    b2, b4, b6 = (Fraction(str(E[i])) for i in (5, 6, 7))
+    rng, off = random.Random(7), 0
+    for _ in range(600):
+        X = Fraction(rng.randrange(q**4))
+        rhs = 4 * X**3 + b2 * X**2 + 2 * b4 * X + b6  # (2y + a1 x + a3)^2
+        if rhs == 0 or not cl.is_sq(rhs, q):
+            continue
+        Xp = pari(X.numerator)
+        a_, b_ = Fraction(str(pari.subst(A, "x", Xp))), Fraction(str(pari.subst(B, "x", Xp)))
+        lam = Fraction(max(0, -cl.vq(a_ / b_, q)) - cl.vq(b_, q), cq * cq)
+        if lam:
+            off += 1
+            M = min(Fraction(cl.vq(rhs, q) // 2), Fraction(m, 2))
+            assert lam == -M * (m - M) / m
+    assert off > 20

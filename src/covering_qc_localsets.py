@@ -8,8 +8,8 @@ outside covering_qc.exact_local_W_q's set, patterns of valuations on which Delta
 whether each family of s is constant at its ends.
 
 This is a check of the target sets, not yet a proof: see the conditional Theorem 2.1' in
-docs/math/covering-qc-local-sets.md (it rests on Silverman's local-height algorithm and two lemmas
-still to be written).
+docs/math/covering-qc-local-sets.md (it rests on local-height formulas from the literature and on
+lemmas still to be written).
 
 usage: python3 src/covering_qc_localsets.py out.jsonl m,n,family [m,n,family ...]
        [--q2-depth K]   (only q = 2, every odd u mod 2^K)
