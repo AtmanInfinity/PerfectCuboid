@@ -1,0 +1,3 @@
+PARI stack size set to 1000000000 bytes, maximum size set to 3000000512
+moduli 484 121 match old True candidates 84 equal old True
+sieve final moduli 484 121 survivors 0 metadata [(929, 84, 36), (947, 36, 12), (167, 12, 8), (2909, 8, 4), (2963, 4, 0)]

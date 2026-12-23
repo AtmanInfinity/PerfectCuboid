@@ -1,0 +1,2 @@
+PARI stack size set to 100000000 bytes, maximum size set to 3000000512
+fibers 59 tails 4466 max_first_final_piece_step 6 max_t0_step 0 max_least_nonresidue 13 failures [] total_failures 0

@@ -1,0 +1,34 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________________ test_shift_tail_error_is_attained _______________________
+
+    def test_shift_tail_error_is_attained():
+        """f = 11^3 T^3 with only c_0..c_2 stored: shifting to a = 1, j = 1 leaves an omitted constant of
+        ord exactly 3, so the claimed tail error must not exceed 3 (a bound one larger was not caught before)."""
+        from bseries import shift
+        pari = new_pari(10**8, 38)
+        p = 11
+        f = BSeries(pari, p, [pari(0)] * 3, 1, 0)
+        h = shift(f, 1, 1)
+>       assert h.err[0] <= int(pari.valuation(pari(p) ** 3, p))
+E       assert Fraction(4, 1) <= 3
+E        +  where 3 = int(3)
+E        +    where 3 = valuation((11 ** 3), 11)
+E        +      where valuation = Interface to the PARI C library.valuation
+E        +      and   11 = Interface to the PARI C library(11)
+
+tests/test_bseries.py:125: AssertionError
+----------------------------- Captured stdout call -----------------------------
+PARI stack size set to 100000000 bytes, maximum size set to 3000000512
+=============================== warnings summary ===============================
+../../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_bseries.py::test_shift_tail_error_is_attained - assert Frac...
+1 failed, 1 warning in 0.14s

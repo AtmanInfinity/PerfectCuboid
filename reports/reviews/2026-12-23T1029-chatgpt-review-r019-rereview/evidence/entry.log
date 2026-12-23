@@ -1,0 +1,4 @@
+PARI stack size set to 1000000000 bytes, maximum size set to 3000000512
+initial module pari: None
+AttributeError 'NoneType' object has no attribute 'ellinit'
+module pari afterwards: None

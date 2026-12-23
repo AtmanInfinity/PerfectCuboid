@@ -1,0 +1,191 @@
+{
+  "reviewer": "ChatGPT (OpenAI)",
+  "model": "6 Luna",
+  "model_version": "6 (as reported by the selector)",
+  "reasoning_setting": "Extra High",
+  "interface": "ChatGPT Work Mode, agent",
+  "tools": [
+    "Web search and primary-paper reading",
+    "GitHub connector, pinned-ref lookup (404)",
+    "Shell, Python, PARI/GP, cypari2 and pytest",
+    "File reading, JSON Schema validation, SHA-256 and ZIP tools",
+    "Lean and Lake version checks"
+  ],
+  "date": "2026-12-23",
+  "started": "2026-12-23T10:29:56-05:00",
+  "commit": "b885938bb7aceeb1b9db4ddb48bad686e907d424",
+  "read_all_files": true,
+  "custom_instructions_or_memory": "Custom and project instructions and supplied conversation memory were active.",
+  "verdicts": [
+    {
+      "id": "R-019",
+      "verdict": "disputed",
+      "method": "Read and hashed all 26 requested files, checked local tail arguments independently, derived the sigma and height estimates, ran targeted tests, mutation tests and the example sieve, and reproduced entry-point and precision defects.",
+      "evidence": [
+        "REPORT.md, Parts 1–5",
+        "evidence/inventory.json",
+        "evidence/independent_tails.py and independent-tails.log",
+        "evidence/diagnostics.py and entry.log, quotient.log, sigma.log, model.log",
+        "evidence/pytest.log, mutation-*.log and pipeline.log",
+        "evidence/sigma_default.py and sigma-default.log",
+        "evidence/disks.jsonl and generator-forwarding.log"
+      ],
+      "prior_work": [
+        "bianchi2020",
+        "cremonaprickettsiksek2005",
+        "blakestad2023",
+        "bianchipadurariu2022"
+      ],
+      "notes": "The withdrawal is appropriate. The repair is not ready as a complete implementation. No exclusions were counted. The short-series counterexample uses configurable parameters and is not a demonstrated failure of the default (101,4) result."
+    }
+  ],
+  "report": "REPORT.md",
+  "sources": [
+    {
+      "id": "atmaninfinity2026",
+      "title": "PerfectCuboid",
+      "authors": "PerfectCuboid contributors",
+      "year": 2026,
+      "used_for": "Supplied archive, ledger R-019, local-set and root-count notes, implementation and tests. Public commit lookup returned 404.",
+      "url": "https://github.com/AtmanInfinity/PerfectCuboid",
+      "urldate": "2026-12-23",
+      "version": "b885938bb7aceeb1b9db4ddb48bad686e907d424 (archive comment)"
+    },
+    {
+      "id": "bianchi2020",
+      "title": "Quadratic Chabauty for (bi)elliptic curves and Kim’s conjecture",
+      "authors": "Francesca Bianchi",
+      "year": 2020,
+      "used_for": "Lemma 2.1, Proposition 2.4 and Table 1 on local heights",
+      "doi": "10.2140/ant.2020.14.2369",
+      "arxiv": "1904.04622"
+    },
+    {
+      "id": "cremonaprickettsiksek2005",
+      "title": "Height Difference Bounds for Elliptic Curves over Number Fields",
+      "authors": "J. E. Cremona, M. Prickett, Samir Siksek",
+      "year": 2005,
+      "used_for": "Proposition 5 in the 2005 preprint on local heights",
+      "url": "https://samirsiksek.github.io/siksek.github.io/papers/cps7.pdf",
+      "urldate": "2026-12-23"
+    },
+    {
+      "id": "blakestad2023",
+      "title": "On the universal p-adic sigma and Weierstrass zeta functions",
+      "authors": "Clifford Blakestad and David Grant",
+      "year": 2023,
+      "used_for": "Section 3, integral sigma function and its characterization",
+      "doi": "10.1016/j.jnt.2023.01.013",
+      "arxiv": "1903.02480"
+    },
+    {
+      "id": "bianchipadurariu2022",
+      "title": "Rational points on rank 2 genus 2 bielliptic curves in the LMFDB",
+      "authors": "Francesca Bianchi and Oana Padurariu",
+      "year": 2022,
+      "used_for": "Sections 3.3–3.5, precision of logarithms and local-height terms",
+      "arxiv": "2212.11635"
+    },
+    {
+      "id": "parigp2026",
+      "title": "PARI/GP download",
+      "authors": "PARI/GP development team",
+      "year": 2026,
+      "used_for": "Official indexed download listing for source SHA-256; local gp and cypari2 runtime checks",
+      "url": "https://pari.math.u-bordeaux.fr/download.html",
+      "urldate": "2026-12-23",
+      "version": "2.19.1"
+    },
+    {
+      "id": "cypari22026",
+      "title": "cypari2",
+      "authors": "Luca De Feo, Vincent Delecroix, Jeroen Demeyer, Vincent Klein",
+      "year": 2026,
+      "used_for": "PyPI release checksum and locally patched runtime",
+      "url": "https://pypi.org/project/cypari2/2.2.4/",
+      "urldate": "2026-12-23",
+      "version": "2.2.4, locally patched for PARI 2.19.1"
+    },
+    {
+      "id": "python2026",
+      "title": "Python",
+      "authors": "Python Software Foundation",
+      "year": 2026,
+      "used_for": "Local runtime or command version; software accessed in 2026",
+      "venue": "Software",
+      "version": "3.12.16"
+    },
+    {
+      "id": "pytest2026",
+      "title": "pytest",
+      "authors": "pytest contributors",
+      "year": 2026,
+      "used_for": "Local runtime or command version; software accessed in 2026",
+      "venue": "Software",
+      "version": "9.2.0"
+    },
+    {
+      "id": "sympy2026",
+      "title": "SymPy",
+      "authors": "SymPy development team",
+      "year": 2026,
+      "used_for": "Local runtime or command version; software accessed in 2026",
+      "venue": "Software",
+      "version": "1.14.0"
+    },
+    {
+      "id": "jsonschema2026",
+      "title": "jsonschema",
+      "authors": "Julian Berman and contributors",
+      "year": 2026,
+      "used_for": "Local runtime or command version; software accessed in 2026",
+      "venue": "Software",
+      "version": "4.26.0"
+    },
+    {
+      "id": "lean2026",
+      "title": "Lean and Lake",
+      "authors": "Lean FRO and contributors",
+      "year": 2026,
+      "used_for": "Local runtime or command version; software accessed in 2026",
+      "venue": "Software",
+      "version": "Lean 4.37.0 8ace68f13a4e75a6379035dc8cb6366221ca8c1d; Lake 5.0.0-src+8ace68f"
+    },
+    {
+      "id": "git2026",
+      "title": "Git",
+      "authors": "Git contributors",
+      "year": 2026,
+      "used_for": "Local runtime or command version; software accessed in 2026",
+      "venue": "Software",
+      "version": "2.56.1"
+    },
+    {
+      "id": "bash2026",
+      "title": "GNU Bash",
+      "authors": "GNU Project",
+      "year": 2026,
+      "used_for": "Local runtime or command version; software accessed in 2026",
+      "venue": "Software",
+      "version": "5.2.37(1)-release"
+    },
+    {
+      "id": "infozip2026",
+      "title": "Info-ZIP UnZip",
+      "authors": "Info-ZIP contributors",
+      "year": 2026,
+      "used_for": "Local runtime or command version; software accessed in 2026",
+      "venue": "Software",
+      "version": "6.00"
+    },
+    {
+      "id": "coreutils2026",
+      "title": "GNU coreutils",
+      "authors": "GNU Project",
+      "year": 2026,
+      "used_for": "Local runtime or command version; software accessed in 2026",
+      "venue": "Software",
+      "version": "9.7"
+    }
+  ]
+}

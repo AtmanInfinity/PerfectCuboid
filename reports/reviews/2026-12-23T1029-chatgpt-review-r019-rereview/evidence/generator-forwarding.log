@@ -1,0 +1,4 @@
+PARI stack size set to 100000000 bytes, maximum size set to 3000000512
+11 calls and caller-generator identity [('Weierstrass', True), ('Weierstrass', True)]
+19 calls and caller-generator identity [('Weierstrass', True), ('Weierstrass', True)]
+43 calls and caller-generator identity [('Weierstrass', True), ('Weierstrass', True), ('ordinary', True)]

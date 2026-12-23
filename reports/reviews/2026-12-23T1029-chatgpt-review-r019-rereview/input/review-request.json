@@ -1,0 +1,139 @@
+{
+  "repository": "https://github.com/AtmanInfinity/PerfectCuboid",
+  "commit": "b885938bb7aceeb1b9db4ddb48bad686e907d424",
+  "date": "2026-12-23",
+  "claims": [
+    {
+      "id": "R-019",
+      "statement": "Withdrawn 2026-12-21 (GAP-FOUND). The four E_tr L-values are on the wrongly twisted curve; the E_- L-value on (145,48) is correct and is carried into R-020. The 79 quadratic Chabauty exclusions are not established: the p-adic root counts are not proved complete (roots_of_series checks only the last three computed coefficients, which does not bound the series tail), and the closed-form local height set fails at q = 17 on (107,84), where E_UV has type I_4 and the point reduces to the singular point. Original statement, kept for the record: On the 106 fibers with 101 ≤ m ≤ 150 left undecided by R-018, three clean-room methods exclude 84 further fibers: (1) certified central L-values (src/lcert, N ≤ 1.83 × 10^15) exclude 5 fibers (4 E_tr, 1 E_-); (2) 2-torsion translated covering bielliptic quadratic Chabauty on X_pm, X_puv, X_muv with closed-form minimal-model local-height sets and full-group B-saturated Bruin-Stoll Mordell-Weil sieving (src/covering_qc.py, guarded by R-017 other_classes = 0) excludes 53 fibers (29 X_pm, 14 X_muv, 10 X_puv); (3) unified X = T^2 quadratic Chabauty on pairs in {E_UV, E_UW, E_VW, E_2a} with C_{U,V,W}(F_ell) Mordell-Weil sieving (src/t2_qc.py, unconditional on C_{U,V,W}) excludes 26 fibers (12 uw_vw, 5 vw_e2a, 4 uv_vw, 2 uv_uw, 2 uw_e2a, 1 uv_e2a). Together with R-013, R-015, R-016, R-017, and R-018: 2,520 of 2,542 fibers excluded (99.13%), 22 undecided.",
+      "status": "GAP-FOUND",
+      "evidence": [
+        "data/lvalues/covering_lcert_r019_m101_150.csv",
+        "data/lvalues/jobs/covering_lcert_r019_m101_150_jobs.csv",
+        "data/census/covering_qc_m101_150.csv",
+        "data/census/t2_qc_m101_150.csv",
+        "src/covering_qc.py",
+        "src/t2_qc.py",
+        "src/lcert_census.py",
+        "src/fiber_status.py",
+        "docs/math/covering-bielliptic-qc.md",
+        "docs/math/covering-exclusions.md",
+        "docs/math/certified-l-values.md"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "data/census/covering_qc_m101_150.csv",
+      "sha256": "ec03fcfea2d8d511196c1d5e124ba5af9f89b1bc7d9c748cece5b8c7f594556e"
+    },
+    {
+      "path": "data/census/t2_qc_m101_150.csv",
+      "sha256": "59ab64d99ba6133db7c6f95241268deacfe5853f40c571ba1256e182f5788507"
+    },
+    {
+      "path": "data/lvalues/covering_lcert_r019_m101_150.csv",
+      "sha256": "cebf2be467d96c42e57020368baf629331db0c55d441f893e0288a8107bfa8e9"
+    },
+    {
+      "path": "data/lvalues/jobs/covering_lcert_r019_m101_150_jobs.csv",
+      "sha256": "92575cd86acbeab89a00df04c323e9d7d6331e3f2c9469ba60b4d03b1d152346"
+    },
+    {
+      "path": "docs/math/certified-l-values.md",
+      "sha256": "54ecd2bb7e849ef4cfaab7f154a350ac9cabd768a054f5e56be8e59011000469"
+    },
+    {
+      "path": "docs/math/covering-bielliptic-qc.md",
+      "sha256": "8f914ec99687bbb38139c60a5c34424443e7df1034262b53e04c9225b7b4ce51"
+    },
+    {
+      "path": "docs/math/covering-exclusions.md",
+      "sha256": "180197017e55e623db5e9bc2b225719f36f36fce0523ff59143f766ead20a12f"
+    },
+    {
+      "path": "docs/math/covering-qc-local-sets.md",
+      "sha256": "a9ff04b5af829213305dc13aa5a41d539b831a480f2248c792df960219e144de"
+    },
+    {
+      "path": "docs/math/covering-qc-root-counts.md",
+      "sha256": "7cab8ef8eea10b4b58ba24d9fb81d5a32e0e8bbb30822de88919b659b7abe387"
+    },
+    {
+      "path": "reports/literature/references.bib",
+      "sha256": "054062de0363fc00be01885e305fc15f5f8babec0e92551812fa00aa0e4b3dcc"
+    },
+    {
+      "path": "reports/reviews/2026-12-23T0903-chatgpt-review-r019-local-sets/response.md",
+      "sha256": "3e82f497e861e316b5d27f3b2bfdf5f7c14ca34a7a7e608ac89bc4207c258c8a"
+    },
+    {
+      "path": "reports/reviews/2026-12-23T0939-chatgpt-review-r019-root-counts/response.md",
+      "sha256": "316377f96dece592bcdce6001f47cb0824f140cb5e08268d4e30c791f15b8c62"
+    },
+    {
+      "path": "src/bseries.py",
+      "sha256": "242095e39122deb786573a44aaf0f9b16cf448d11808ba758abd35d68654af5d"
+    },
+    {
+      "path": "src/covering_qc.py",
+      "sha256": "a1cb83aa20770116b7b1aaf43ce2a4136b7605c28b80bd2e142544d2fec9298c"
+    },
+    {
+      "path": "src/covering_qc_localsets.py",
+      "sha256": "ed7d3cc1273af82e1aa4d9064419f188477cfdc930737ab70c975c1cc7cacc36"
+    },
+    {
+      "path": "src/covering_qc_q2.py",
+      "sha256": "d9b8865474df43e88b3f55596d0d8eb1dc483ccbd53cbc6b1abeb2daaaf781cf"
+    },
+    {
+      "path": "src/covering_qc_series.py",
+      "sha256": "3bf74b975f450c4e4690490693b2618bb66fdf4c1fd92848f8f8cad1aff19bdd"
+    },
+    {
+      "path": "src/fiber_curves.py",
+      "sha256": "85c60dfd57dd67f9b4d0eddce03f8b25baf9bc3d8f944a88ae08b94dac133edf"
+    },
+    {
+      "path": "src/fiber_status.py",
+      "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
+    },
+    {
+      "path": "src/lcert_census.py",
+      "sha256": "3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530"
+    },
+    {
+      "path": "src/local_heights.py",
+      "sha256": "3cf9d7663e15b712cf1fb0ef110fd2dc39d359d93d1350b69b7be4eefb8beec2"
+    },
+    {
+      "path": "src/t2_qc.py",
+      "sha256": "02fc45f072ee01d429dc515197eccd81896edfff531882adf451b6ba1a6345c1"
+    },
+    {
+      "path": "tests/test_bseries.py",
+      "sha256": "27401ef83d807d7300003905994fa2819d417d235685b8b5e5e9dd3f8fbe7795"
+    },
+    {
+      "path": "tests/test_covering_qc_localsets.py",
+      "sha256": "039eeb65ada0ba92367cdfdeb81684f1d32f24aa6835787035d7889b5544d042"
+    },
+    {
+      "path": "tests/test_covering_qc_q2.py",
+      "sha256": "73a0c254491ed58ce1d8f2d5be9a19287a68e5bdaec5cca54ff098e99dccf693"
+    },
+    {
+      "path": "tests/test_covering_qc_series.py",
+      "sha256": "8732c3efc33b8cf2aed20e3bd99f1bcbbeeacbfbce04e78e87e2038dc4a3e6f2"
+    }
+  ],
+  "questions": [
+    "Follow-up to your three reviews of 2026-12-23 (gap (b), 09:03; gap (a), 09:39; R-028/R-030, 00:24). This package asks you to check the corrections only. R-019 (ledger status GAP-FOUND; its exclusions are withdrawn from the counts) stays withdrawn: nothing here is counted and no exclusion is claimed. The commit is not yet public on GitHub; repository-<sha>.zip is a full git-archive snapshot without the .git folder, so the Git layout check will not run (run the tests directly). Install PARI/GP 2.19.1 and cypari2 if they are not installed. Lean is not needed. Each of your reviews is filed under reports/reviews/ with a response.md listing what was changed.",
+    "Part 1, gap (b), docs/math/covering-qc-local-sets.md (commit 4d4ba24). (a) Lemma B now excludes s in {0, r_1, r_2, r_3}; check the statement and where those values are treated. (b) Claim D: tail_check in src/covering_qc_localsets.py now computes every breakpoint (w_j = 0, w_j = w_k, sum_j w_j = m) of both curves exactly and evaluates to three steps past the last one, in place of the fixed 200-step scan. Is 'three equal values past the last breakpoint make the function constant' correct for lam_formula (degree at most 2 in the step on the final piece), including the branch min(w) < 0 and the condition min(w at the node pair) <= 0? Rerun it if you can: the project finds 4,466 tails, all constant inside the range.",
+    "Part 2, gap (a), the sigma bound (docs/math/covering-qc-root-counts.md, 'Local heights'; sigma_envelope in src/covering_qc_series.py; commit 28a912c). The note replaces the integrality claim by: every coefficient of the code's sigma/t has order at least -eps k with eps = 1/(e ln p p^(A/2)), A = D - 1/(p - 1), D the absolute precision of PARI's c. Check the proof (the bound on the t^k coefficient of (delta L^2/2)^j / j!, the AM-GM step, the minimisation), the hypothesis that sigma_can/t is integral (Mazur-Tate, p > 3, good ordinary), and that compose_small uses the envelope correctly (a_s = -eps, n_avail = NT - 1).",
+    "Part 3, gap (a), c cancels from rho ('The value of c cancels from rho'; c_error). Check that changing c by delta changes lambda_p(Q) by delta z(Q)^2 and c_i = h_p(G_i)/log(G_i)^2 by delta, so that rho is unchanged; and that the error added for the two values of c the code uses (short model at precision PREC - 6 for lambda_p, PARI's height on the minimal model at prec + 4 for c_i) is right, including the model change (PARI's c on the two models differs by exactly the translation r).",
+    "Part 4, gap (a), the other repairs (commits 19a269e, 28a912c, 58a6856): compose_small's omitted-term bound n_stop (b + a_s) + a_b - a_e (floor(log_p n_stop) + 1) and the condition (b + a_s) n_stop ln p >= a_e; BSeries.env_min_from (exact minimum of the envelope over all k >= K); the precision checks in refine_for_k; the generators passed to every disk; run_qc_proved using the caller's PARI instance. Do the tests added from your examples (tests/test_bseries.py, tests/test_covering_qc_series.py) now fail on the defects you found? Is anything still missing for the root counts to be a proof?",
+    "Part 5 (optional): rerun tests/test_covering_qc_series.py (the (101, 4) X_pm pipeline at p = 11: 84 candidates, 0 after mw_sieve) on this commit, or any other disk with your independent code, and report any difference."
+  ]
+}

@@ -1,0 +1,197 @@
+"""Certified L(E, 1) != 0 for pair and covering curves of undecided fibers (src/lcert).
+
+Input: a triage CSV with columns m, n and one column per pair curve (uv, uw, vw) whose value starts
+with LIVE, OR a jobs CSV with columns m, n, curve where curve is one of uv, uw, vw, e_plus,
+e_minus, e_tr, e_tr_m1, e2b. For each curve the certified sum is computed; certified = True means
+L(E, 1) != 0 (hence rank 0 by modularity and Kolyvagin) AND the required rational torsion order
+holds (4 on uv/uw/vw/e_tr/e_tr_m1; 8 on e_plus/e_minus; 16 on e2b, whose torsion is always
+Z/2 x Z/8, docs/math/face-exclusion.md). For covering curves (e_plus, e_minus, e_tr, e_tr_m1),
+excluding the entire fiber also requires other_classes == 0 from src/covering_census.py
+(docs/math/covering-exclusions.md); for e2b, rank 0 alone excludes the fiber.
+
+Output: one CSV row per curve, written as computed; an interrupted run resumes.
+
+    PYTHONPATH=src python3 src/lcert_census.py jobs.csv out.csv [--processes 4]
+        [--skip-settled] [--cheapest-first] [--memory-gb 6.5]
+
+The three options only change the order and the work done, never a result: --skip-settled drops
+curves of fibers that already have a certified curve in out.csv, both at the start and while the
+run goes on; --cheapest-first runs the curves needing the fewest terms first (so fibers close
+sooner and their other curves are skipped); --memory-gb starts a job only while the estimated
+memory of the running jobs (about 1.1 bytes per term, src/lcert/lcert.c) fits.
+"""
+import argparse
+import csv
+
+from covering_census import covering_ell_curve
+from fiber_curves import e2_curve, new_pari, pair_curve, run_resumable
+from lcert import MAX_TERMS, build, build_apgen, certify, terms_for
+
+FIELDS = ["m", "n", "curve", "conductor", "terms", "S", "tail_bound", "round_bound", "certified"]
+PAIR_CURVES = ("uv", "uw", "vw")
+COVERING_CURVES = ("e_plus", "e_minus", "e_tr", "e_tr_m1")
+E2_CURVES = ("e2b",)
+CURVES = PAIR_CURVES + COVERING_CURVES + E2_CURVES
+EXPECTED_TORSION = {"uv": 4, "uw": 4, "vw": 4, "e_tr": 4, "e_tr_m1": 4, "e_plus": 8, "e_minus": 8,
+                    "e2b": 16}
+COST = {"vw": 0, "uw": 1, "e_tr": 2, "e_tr_m1": 2, "e_minus": 3, "e_plus": 4, "uv": 5, "e2b": 6}
+
+
+def curve_for(pari, m, n, curve):
+    if curve in PAIR_CURVES:
+        return pair_curve(pari, m, n, curve)
+    if curve in COVERING_CURVES:
+        return covering_ell_curve(pari, m, n, curve)
+    if curve in E2_CURVES:
+        return e2_curve(pari, m, n, curve)
+    raise ValueError(f"unknown curve: {curve!r}")
+
+
+def work(job):
+    m, n, curve = job
+    pari = new_pari()
+    E = pari.ellminimalmodel(curve_for(pari, m, n, curve))
+    tors = int(pari.elltors(E)[0])
+    r = certify(pari, E, first_tail=1.0)
+    certified = bool(r["certified"] and tors == EXPECTED_TORSION[curve])
+    return {
+        "m": m,
+        "n": n,
+        "curve": curve,
+        "conductor": r["N"],
+        "terms": r["B"],
+        "S": repr(r["S"]),
+        "tail_bound": repr(r["tail_bound"]),
+        "round_bound": repr(r["round_bound"]),
+        "certified": certified,
+    }
+
+
+def jobs_from(path):
+    with open(path, newline="") as f:
+        rows = list(csv.DictReader(f))
+    if rows and "curve" in rows[0]:
+        jobs = [(int(r["m"]), int(r["n"]), r["curve"]) for r in rows]
+        bad = [j for j in jobs if j[2] not in CURVES]
+        if bad:
+            raise ValueError(f"unknown curve in jobs list: {bad[:3]}")
+        return jobs
+    jobs = [(int(r["m"]), int(r["n"]), c) for r in rows for c in PAIR_CURVES if r[c].startswith("LIVE")]
+    return sorted(jobs, key=lambda j: (COST[j[2]], j[0], j[1]))
+
+
+def settled_fibers(out_csv):
+    """Fibers with a certified curve in out_csv (empty if it does not exist yet)."""
+    import os
+    if not os.path.exists(out_csv):
+        return set()
+    with open(out_csv, newline="") as f:
+        return {(int(r["m"]), int(r["n"])) for r in csv.DictReader(f) if r["certified"] == "True"}
+
+
+def terms_needed(jobs, cache_path):
+    """{job: B} for the second (longer) stage of certify, with conductors cached in cache_path."""
+    import os
+    known = {}
+    if os.path.exists(cache_path):
+        with open(cache_path, newline="") as f:
+            known = {(int(r["m"]), int(r["n"]), r["curve"]): int(r["conductor"]) for r in csv.DictReader(f)}
+    pari, new = None, []
+    for job in jobs:
+        if job not in known:
+            pari = pari or new_pari()
+            E = pari.ellminimalmodel(curve_for(pari, *job))
+            known[job] = int(pari.ellglobalred(E)[0])
+            new.append(job)
+    if new:
+        os.makedirs(os.path.dirname(os.path.abspath(cache_path)), exist_ok=True)
+        with open(cache_path, "w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["m", "n", "curve", "conductor"])
+            for j, N in sorted(known.items()):
+                w.writerow([*j, N])
+    return {j: terms_for(known[j], 1e-3) for j in jobs}
+
+
+def skip_settled(jobs, out_csv):
+    """Jobs whose fiber has no certified curve in out_csv yet (finished jobs are kept: run_resumable skips them)."""
+    import os
+    if not os.path.exists(out_csv):
+        return jobs
+    with open(out_csv, newline="") as f:
+        rows = list(csv.DictReader(f))
+    done = {(int(r["m"]), int(r["n"]), r["curve"]) for r in rows}
+    settled = {(int(r["m"]), int(r["n"])) for r in rows if r["certified"] == "True"}
+    kept = [j for j in jobs if j in done or (j[0], j[1]) not in settled]
+    print(f"skip-settled: {len(jobs) - len(kept)} curves of {len(settled)} already certified fibers skipped")
+    return kept
+
+
+def hold_machine_lock():
+    """Refuse to start while another census run is active on this machine (fail fast).
+
+    Two runs at once share the cores and the memory budget of neither knows about the other; on
+    2026-12-23 that exhausted the machine's memory. The lock is released when the process ends."""
+    import fcntl
+    import os
+    import tempfile
+    path = os.path.join(os.environ.get("TMPDIR", tempfile.gettempdir()), "lcert_census.lock")
+    f = open(path, "w")  # noqa: SIM115 - kept open for the life of the process
+    try:
+        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        raise SystemExit(f"another census run holds {path}; stop it first") from None
+    f.write(str(os.getpid()))
+    f.flush()
+    return f
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Certified L(E, 1) != 0 census via src/lcert.")
+    ap.add_argument("jobs_csv")
+    ap.add_argument("out_csv")
+    ap.add_argument("--processes", type=int, default=2)
+    ap.add_argument("--skip-settled", action="store_true",
+                    help="skip curves of fibers that already have a certified curve in out_csv "
+                         "(saves time only; src/fiber_status.py decides what is excluded)")
+    ap.add_argument("--cheapest-first", action="store_true",
+                    help="run the curves needing the fewest terms first (order only)")
+    ap.add_argument("--memory-gb", type=float, default=None,
+                    help="start a job only while the running jobs' estimated memory fits")
+    args = ap.parse_args()
+    lock = hold_machine_lock()  # noqa: F841 - held until the process ends
+    build(), build_apgen()     # read and compile the C sources once, here: every job inherits this snapshot
+    jobs = jobs_from(args.jobs_csv)
+    if args.skip_settled:
+        jobs = skip_settled(jobs, args.out_csv)
+    weight = None
+    if args.cheapest_first or args.memory_gb:
+        import os
+        import tempfile
+        cache = os.path.join(os.environ.get("TMPDIR", tempfile.gettempdir()), "lcert_conductors.csv")
+        terms = terms_needed(jobs, cache)
+        if args.cheapest_first:
+            jobs = sorted(jobs, key=lambda j: (terms[j], j))
+        weight = lambda j: 0.4 + 1.1e-9 * min(terms[j], MAX_TERMS)   # GB: lcert.c tables + PARI
+
+    def skip(job):
+        if args.skip_settled and (job[0], job[1]) in settled_fibers(args.out_csv):
+            return "fiber already has a certified curve"
+        return None
+
+    run_resumable(
+        jobs,
+        ("m", "n", "curve"),
+        work,
+        args.out_csv,
+        FIELDS,
+        processes=args.processes,
+        progress=10,
+        skip=skip,
+        weight=weight,
+        capacity=args.memory_gb,
+    )
+
+
+if __name__ == "__main__":
+    main()

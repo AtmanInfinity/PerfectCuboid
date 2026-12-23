@@ -1,0 +1,32 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________ test_k_needs_two_digits_of_the_quotient ____________________
+
+pari = Interface to the PARI C library
+
+    def test_k_needs_two_digits_of_the_quotient(pari):
+        """Review of 2026-12-23: L(0) = 11 + O(11^2) and logG = 11 leave k mod 121 undetermined (1 or 12);
+        refine_for_k must refuse rather than return one of them."""
+        from bseries import BSeries
+        cs.configure(pari)
+        g = BSeries(pari, 11, [pari(0), pari(1)], 1, 0)
+        L = BSeries(pari, 11, [pari(11) + pari("O(11^2)"), pari(0)], 10, 1)
+>       with pytest.raises(ValueError, match="not known mod p"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_covering_qc_series.py:60: Failed
+---------------------------- Captured stdout setup -----------------------------
+PARI stack size set to 1000000000 bytes, maximum size set to 3000000512
+=============================== warnings summary ===============================
+../../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_covering_qc_series.py::test_k_needs_two_digits_of_the_quotient
+1 failed, 1 warning in 0.12s

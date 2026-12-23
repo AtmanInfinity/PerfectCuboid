@@ -1476,6 +1476,12 @@
           "method": "Independent review at commit d057c06 of the repair of gap (a) (docs/math/covering-qc-root-counts.md, src/bseries.py, src/covering_qc_series.py): Strassmann and Hensel reasoning, disk coordinates and the limit at W confirmed; (101, 4) reproduced (84 candidates, 0 after the sieve). Disputed for the integrality of sigma/t, the unchecked precision of k mod p^2, the error omitted by compose_small, the windowed tail bound and the generators on each disk, since corrected. R-019 stays withdrawn",
           "outcome": "disputed",
           "evidence": "reports/reviews/2026-12-23T0939-chatgpt-review-r019-root-counts/REPORT.md"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model 6 Luna, reasoning Extra High",
+          "method": "Independent re-review at commit b885938 of both corrected repairs: Lemma B, Claim D (rerun and an independent tail implementation, 4,466 tails), the sigma bound and the cancellation of c confirmed; (101, 4) reproduced. Disputed for a fresh-start failure of run_qc_proved, a padded sigma series, an unchecked precision of log G, a two-of-three test in tail_check and floating-point rounding in sigma_envelope, since corrected. R-019 stays withdrawn",
+          "outcome": "disputed",
+          "evidence": "reports/reviews/2026-12-23T1029-chatgpt-review-r019-rereview/REPORT.md"
         }
       ],
       "first_cycle": 13,

@@ -1,0 +1,31 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________ test_compose_small_carries_the_omitted_error _________________
+
+    def test_compose_small_carries_the_omitted_error():
+        """u = 11 + O(11^200): the first version returned 1/(1 + u) to 200 digits after summing about 60
+        terms; the result must now carry the omitted terms' error, and agree with 1/12 to that precision."""
+        pari = new_pari(10**8, 38)
+        p = 11
+        u = BSeries(pari, p, [pari(11) + pari("O(11^200)")] + [pari(0)] * 6, 1, 1)
+        v = compose_small(u, recip_coeff(pari), a_e=0)
+        known = int(pari.padicprec(v.c[0], p))
+>       assert known <= v.omitted_ord + 1
+E       assert 200 <= (Fraction(68, 1) + 1)
+E        +  where Fraction(68, 1) = <bseries.BSeries object at 0x7f1170c85910>.omitted_ord
+
+tests/test_bseries.py:136: AssertionError
+----------------------------- Captured stdout call -----------------------------
+PARI stack size set to 100000000 bytes, maximum size set to 3000000512
+=============================== warnings summary ===============================
+../../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_bseries.py::test_compose_small_carries_the_omitted_error - ...
+1 failed, 1 warning in 0.12s
