@@ -4,9 +4,9 @@ This note restates the bad-prime part of Theorem 2.1 of
 [`covering-bielliptic-qc.md`](covering-bielliptic-qc.md) (whose Parts 3–4 were withdrawn in `R-019`)
 and records how [`src/covering_qc_localsets.py`](../../src/covering_qc_localsets.py) and
 [`tests/test_covering_qc_localsets.py`](../../tests/test_covering_qc_localsets.py) check it. The
-statement below is conditional, and no fiber is counted on it.
+statement below has not been independently reviewed, and no fiber is counted on it.
 
-## Theorem 2.1′ (bad-prime target sets by complete enumeration), conditional
+## Theorem 2.1′ (bad-prime target sets by complete enumeration)
 
 
 **Setting.** $X : Y^2 = c(x^2 - r_1)(x^2 - r_2)(x^2 - r_3)$ is one of $X_\pm, X_{+,uv}, X_{-,uv}$,
@@ -119,7 +119,8 @@ odd $u \bmod 2^{12}$.
 **Theorem (given Claims C, D and E).** Enumerate $s = z + q^t u$ for $z \in \{0, r_1, r_2, r_3\}$,
 $t \in [-7, v_{\max} + \max(7, \lceil N/2 \rceil + 3)]$, and one $u$ for every realised $V(s)$
 (all $u \bmod q$ for odd $q$), and at $q = 2$ take the values of Claim E. Then the set of values
-$\Delta_q$ found contains $\{\Delta_q(P) : P \in X(\mathbb{Q}_q),\ Q_1, Q_2 \neq O\}$.
+$\Delta_q$ found contains $\{\Delta_q(P) : P \in X(\mathbb{Q}_q),\ Q_1, Q_2 \neq O\}$, which holds every
+value at the points that a perfect cuboid would give.
 
 **Computation (2026-12-23).** [`src/covering_qc_localsets.py`](../../src/covering_qc_localsets.py) on the 59 withdrawn covering-QC exclusions whose
 fibers are still open: odd primes, 1,366 (fiber, $q$, $k$) rows; $q = 2$, 118 rows at each of
@@ -134,5 +135,11 @@ classes or discs on which $\Delta_2$ is constant, and $\lambda_2$ is continuous 
 $E(\mathbb{Q}_2) \setminus \{O\}$ (locally constant off $E_0$, which is open, and
 $\log\max(1, |x|)$ on $E_0$ [cremonaprickettsiksek2005, Prop. 5(a), (b)]), so they take the same value.
 
-**Still needed before use:** the points with $Q_1 = O$ or $Q_2 = O$ (the rational Weierstrass and
-pole points) are handled separately; and an independent review.
+**The points with $Q_1 = O$ or $Q_2 = O$.** $Q_1 = O$ exactly when $\phi_1(P) = T_{1,k}$, that is
+$c s = c r_k$, and $Q_2 = O$ exactly when $x(\phi_2(P)) = -c r_i r_j$, that is again $s = r_k$; then
+$Y = 0$. The target sets are used only at the rational points that a perfect cuboid would give, and
+by [Proposition 1.1](covering-bielliptic-qc.md) these are non-Weierstrass points ($Y \neq 0$), so
+$Q_1, Q_2 \neq O$ for every point that matters. (The rational Weierstrass points themselves are
+handled by the sieve, not by these sets.)
+
+**Still needed before use:** an independent review.
