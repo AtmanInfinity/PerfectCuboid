@@ -28,10 +28,34 @@ MAX_EXTRA_DEPTH = 40
 CAP = 60
 
 
+_CLASS_VALS = {}
+LB_OK = (3, 4, 6, 7)   # A(X) and B(X): a lower bound of the valuation may suffice
+
+
+def _class_vals(pari, polys, s0, L):
+    """[(v(c_0), min_{j>=1} v(c_j), min_j v(c_j)) for P in polys, in order], c_j the coefficients of
+    P(s0 + 2^L h) in h, v = ord_2 with 10^9 for 0 (and for an empty minimum). Stops after the first P
+    that is neither of constant valuation (v(c_0) + need <= every other v(c_j); need = 3 for the first
+    two, 1 after) nor in LB_OK, as the loop it replaced did; fails on a zero P."""
+    f = _CLASS_VALS.get(id(pari))
+    if f is None:
+        f = _CLASS_VALS[id(pari)] = pari(
+            "(PP,s0,L,need,lbok)->my(out=List());"
+            " for(i=1,#PP, my(Q=Pol(subst(PP[i],'s,s0+2^L*'h),'h),d,v,r);"
+            "  if(Q==0,error(\"q2: zero polynomial\")); d=poldegree(Q,'h);"
+            "  v=vector(d+1,j,my(c=polcoef(Q,j-1,'h)); if(c==0,10^9,valuation(c,2)));"
+            "  r=[v[1], if(d>=1,vecmin(v[2..d+1]),10^9), vecmin(v)]; listput(out,r);"
+            "  if(!(r[1]<10^9 && r[2]>=r[1]+need[i]) && !lbok[i], break));"
+            " Vec(out)")
+    need = [3 if i < 2 else 1 for i in range(len(polys))]
+    lbok = [1 if i in LB_OK else 0 for i in range(len(polys))]
+    return [(int(a), int(b), int(c)) for a, b, c in f(polys, s0, L, need, lbok)]
+
+
 def q2_classes(pari, mm, nn, fam):
     """Claim E at q = 2: exhaustive class splitting of the bounded region (see module docstring)."""
     spec = f"{mm},{nn},{fam}"
-    P = lambda fr: pari(f"{fr.numerator}/{fr.denominator}")
+    P = lambda fr: pari(fr.numerator) / pari(fr.denominator)
     F = lambda x: Fraction(str(x))
 
     def v2p(x):
@@ -71,6 +95,7 @@ def q2_classes(pari, mm, nn, fam):
             At, Bt = pari.simplify(At), pari.simplify(Bt)
             parts.append((At, Bt, Dq, dA, dB, n_))
             polys += [Dq, At, Bt]  # X = N/D itself does not enter lambda
+        polys_gp = pari(polys)
         claimed = set(exact_local_W_q(pari, E1m, ch1, E2m, ch2, c, roots, k, 2))
         seen, outside, unresolved, leaves, tail_discs = set(), [], 0, 0, 0
         unres_list = []
@@ -93,17 +118,17 @@ def q2_classes(pari, mm, nn, fam):
                 continue
             ok = True
             vals = []
-            for idx, Pp in enumerate(polys):
-                Q = pari.Pol(pari.subst(Pp, "s", P(s0) + pari(2) ** L * pari("h")), "h")
-                c0 = pari.polcoef(Q, 0, "h")
-                v0 = v2p(c0)
+            # per polynomial, in one GP call: [v(c_0), min_{j>=1} v(c_j), min_j v(c_j)] of P(s0 + 2^L h),
+            # with 10^9 for a zero coefficient or an empty minimum (the values the loop over
+            # coefficients used to compute one call at a time; tests/test_covering_qc_q2.py)
+            got = _class_vals(pari, polys_gp, P(s0), L)
+            for idx, (v0, m1, mall) in enumerate(got):
                 need = 3 if idx < 2 else 1
-                cs = [v2p(pari.polcoef(Q, jj, "h")) for jj in range(int(pari.poldegree(Q, "h")) + 1)]
-                const = v0 < 10**9 and all(cj >= v0 + need for cj in cs[1:])
+                const = v0 < 10**9 and m1 >= v0 + need
                 if const:
                     vals.append(v0)
-                elif idx in (3, 4, 6, 7):
-                    vals.append(("lb", min(cs)))  # A(X) or B(X): a lower bound may suffice, see below
+                elif idx in LB_OK:
+                    vals.append(("lb", mall))  # A(X) or B(X): a lower bound may suffice, see below
                 else:
                     ok = False
                     break
@@ -148,7 +173,7 @@ def q2_classes(pari, mm, nn, fam):
 def q2_tails(pari, mm, nn, fam):
     """Claim E at q = 2: the tail discs around 0, the roots and infinity (see module docstring)."""
     spec = f"{mm},{nn},{fam}"
-    P = lambda fr: pari(f"{fr.numerator}/{fr.denominator}")
+    P = lambda fr: pari(fr.numerator) / pari(fr.denominator)
     F = lambda x: Fraction(str(x))
 
     def v2p(x):

@@ -46,6 +46,7 @@ from fiber_curves import (
     sides,
 )
 from local_heights import plog, psi, sigma_series, w_table_minimal
+from qc_common import mw_tables, reduce_point
 
 LOG = logging.getLogger(__name__)
 
@@ -694,27 +695,7 @@ class _BasePoleQC:
         pari, p = self.pari, self.p
         Ep = {i: pari.ellinit(self.Em[i], p) for i in (1, 2)}
 
-        def red_pt(i, P):
-            if list(P) == [0]:
-                return pari("[0]")
-            if (P[0] != 0 and int(pari.valuation(P[0], p)) < 0) or (P[1] != 0 and int(pari.valuation(P[1], p)) < 0):
-                return pari("[0]")
-            return [
-                pari(f"Mod({int(pari.lift(P[0] + pari(f'O({p})'))) % p},{p})"),
-                pari(f"Mod({int(pari.lift(P[1] + pari(f'O({p})'))) % p},{p})"),
-            ]
-
-        Gp = {i: red_pt(i, self.G[i]) for i in (1, 2)}
-        ord_Gp = {i: int(pari.ellorder(Ep[i], Gp[i])) for i in (1, 2)}
-        tors_p = {i: [red_pt(i, T) for T in self.tors[i]] for i in (1, 2)}
-        pt_to_kt = {1: {}, 2: {}}
-        for i in (1, 2):
-            cur = pari("[0]")
-            for k in range(ord_Gp[i]):
-                for ti, tp in enumerate(tors_p[i]):
-                    Q = pari.elladd(Ep[i], cur, tp)
-                    pt_to_kt[i].setdefault(str(Q), []).append((k, ti))
-                cur = pari.elladd(Ep[i], cur, Gp[i])
+        red_pt, ord_Gp, pt_to_kt = mw_tables(pari, Ep, self.G, self.tors, p)
         return Ep, red_pt, ord_Gp, pt_to_kt
 
     def _sieve_loop(self, M1: int, M2: int, surv: set[tuple[int, int, int, int]],
@@ -731,34 +712,14 @@ class _BasePoleQC:
                 continue
             El = {i: pari.ellinit(self.Em[i], ell) for i in (1, 2)}
 
-            def red_l(i, P, ell=ell):
-                if list(P) == [0]:
-                    return pari("[0]")
-                if (P[0] != 0 and int(pari.valuation(P[0], ell)) < 0) or (P[1] != 0 and int(pari.valuation(P[1], ell)) < 0):
-                    return pari("[0]")
-                return [
-                    pari(f"Mod({int(pari.lift(P[0] + pari(f'O({ell})'))) % ell},{ell})"),
-                    pari(f"Mod({int(pari.lift(P[1] + pari(f'O({ell})'))) % ell},{ell})"),
-                ]
-
-            Gl = {i: red_l(i, self.G[i]) for i in (1, 2)}
-            ord_l = {i: int(pari.ellorder(El[i], Gl[i])) for i in (1, 2)}
+            ord_l = {i: int(pari.ellorder(El[i], reduce_point(pari, self.G[i], ell))) for i in (1, 2)}
             g1, g2 = math.gcd(M1, ord_l[1]), math.gcd(M2, ord_l[2])
             if g1 == 1 and g2 == 1:
                 ell += 2
                 continue
 
-            # Precompute k -> k*G_l + T_l mod ell
-            tors_l = {i: [red_l(i, T) for T in self.tors[i]] for i in (1, 2)}
-            # Map F_ell curve points to all (k mod ord_l, ti) pairs
-            pt_to_kt = {1: {}, 2: {}}
-            for i in (1, 2):
-                cur = pari("[0]")
-                for k in range(ord_l[i]):
-                    for ti, tl in enumerate(tors_l[i]):
-                        Q = pari.elladd(El[i], cur, tl)
-                        pt_to_kt[i].setdefault(str(Q), []).append((k, ti))
-                    cur = pari.elladd(El[i], cur, Gl[i])
+            # Map F_ell curve points to all (k mod ord_l, ti) pairs: k G_l + T_l
+            _red_l, _ord, pt_to_kt = mw_tables(pari, El, self.G, self.tors, ell)
 
             img_pts = image_fn(ell, El)
             allowed_g: set[tuple[int, int, int, int]] = set()

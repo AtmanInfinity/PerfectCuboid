@@ -21,19 +21,20 @@ from fractions import Fraction
 from bseries import (
     BSeries,
     add_const_point,
-    clear_shift_memo,
     change_point,
+    clear_shift_memo,
     compose_small,
     const,
+    head_vals,
     inv,
     log1p_coeff,
+    padic_zero,
     refit,
     refit_pos,
     shift,
     sqrt1p_coeff,
 )
 from covering_qc import CoveringQC, build_W_targets
-from local_heights import sigma_series
 
 pari = None
 N, PREC, NT = 18, 30, 120
@@ -67,6 +68,19 @@ def _sigma(Es, p, n, terms):
     return _SIGMA[key]
 
 
+def _sigma_over_t(Es, p):
+    """sigma(t)/t = (L/t) exp(-G(L)) to O(t^NT), with L, G from _sigma at precision PREC - 6 and NT + 4
+    terms (enough true terms for n_avail = NT - 1; checked in the tests). It depends only on the curve and
+    the settings, so it is computed once per curve, not once per disk."""
+    key = ("sigma/t", id(pari), str([Es[i] for i in range(5)]), p, PREC, NT)
+    if key not in _SIGMA:
+        L, G = _sigma(Es, p, PREC - 6, NT + 4)
+        S = pari("(L,G,N)->my(z=truncate(L)+O('t^N)); z/'t*exp(-subst(truncate(G),'z,z))")(L, G, NT)
+        assert S.polcoef(0) == 1
+        _SIGMA[key] = S
+    return _SIGMA[key]
+
+
 def _disk_qc(m, n, family, p, gens):
     """The CoveringQC for the disks of one kind (same settings and generators), built once."""
     key = (id(pari), m, n, family, p, PREC, N, COMPARE, None if gens is None else tuple(str(gens[i]) for i in (1, 2)))
@@ -87,14 +101,14 @@ def disk_coords(pari, f, p, x0):
     T = pari("T")
     fx = pari.subst(f, "x", x0 + p * T)                       # exact polynomial in T
     f0 = pari.subst(f, "x", x0)
-    y0 = pari.sqrt(pari(f0) + pari(f"O({p}^{PREC})"))
+    y0 = pari.sqrt(pari(f0) + padic_zero(pari, p, PREC))
     deg = int(pari.poldegree(fx, "T"))
-    wc = [pari(0)] + [pari(fx.polcoef(k)) / f0 + pari(f"O({p}^{PREC})") for k in range(1, N)]
+    wc = [pari(0)] + [pari(fx.polcoef(k)) / f0 + padic_zero(pari, p, PREC) for k in range(1, N)]
     # w_k = coefficient of T^k in f(x0 + pT)/f(x0): divisible by p^k (f has integer coefficients, f0 a unit)
     assert all(int(pari.valuation(pari(fx.polcoef(k)), p)) >= k for k in range(1, deg + 1))
     w = BSeries(pari, p, wc, 1, 0)
     Y = w.compose_unit_series(sqrt1p_coeff(pari, p), a_e=0).scale(y0)
-    Xc = [pari(x0) + pari(f"O({p}^{PREC})"), pari(p) + pari(f"O({p}^{PREC})")] + [pari(0)] * (N - 2)
+    Xc = [pari(x0) + padic_zero(pari, p, PREC), pari(p) + padic_zero(pari, p, PREC)] + [pari(0)] * (N - 2)
     X = BSeries(pari, p, Xc, 1, 0)
     return X, Y, y0
 
@@ -171,7 +185,7 @@ def c_error(L, D):
     (lambda_p and c_ht log^2 shift by the same delta z^2), so only the difference enters."""
     LL = L * L
     pari, p = L.pari, L.p
-    coeffs = [pari(f"O({p}^{math.floor(D + LL.vlow(k))})") for k in range(LL.N)]
+    coeffs = [padic_zero(pari, p, math.floor(D + LL.vlow(k))) for k in range(LL.N)]
     return BSeries(pari, p, coeffs, LL.s, LL.b + D, LL.e)
 
 
@@ -189,9 +203,7 @@ def lam_and_log(p, Em, qx, qy):
     ratio = -((sx * psis[mm] * psis[mm] - psis[mm - 1] * psis[mm + 1]) * inv(omega))
     tR = ratio * psis[mm]
     check_c_models(p, Em, Es, ch, PREC - 6)
-    L, G = _sigma(Es, p, PREC - 6, NT + 4)      # enough true terms for n_avail = NT - 1 (checked)
-    Sser = pari("(L,G,N)->my(z=truncate(L)+O('t^N)); z/'t*exp(-subst(truncate(G),'z,z))")(L, G, NT)
-    assert Sser.polcoef(0) == 1
+    Sser = _sigma_over_t(Es, p)
     tsmall = refit(tR, Fraction(1, 2))
     eps = sigma_envelope(p, PREC - 6)
     S1 = compose_small(tsmall, lambda n: Sser.polcoef(n), a_e=0, drop_constant=True, n_avail=NT - 1, a_s=-eps)
@@ -204,17 +216,12 @@ def lam_and_log(p, Em, qx, qy):
 def strassmann(p, g):
     """Proved bound on the number of zeros of g in Z_p: the largest index attaining the minimum valuation,
     provided every coefficient beyond the head is proved larger (envelope) and the head valuations are exact."""
-    vals = []
-    for k, a in enumerate(g.c):
-        if a == 0:
-            vals.append(None)
-        else:
-            vals.append(int(pari.valuation(a, p)))
+    vals = head_vals(pari, g.c, p)
     known = [v for v in vals if v is not None]
     vmin = min(known)
     # a head zero must be proved above vmin by its precision
-    for k, a in enumerate(g.c):
-        if a == 0 and int(pari.padicprec(a, p)) <= vmin:
+    for k, v in enumerate(vals):
+        if v is None and int(pari.padicprec(g.c[k], p)) <= vmin:
             return None, f"coefficient {k} not known to valuation > {vmin}"
     tail_min = g.env_min_from(g.N)
     if tail_min <= vmin:
@@ -225,15 +232,15 @@ def strassmann(p, g):
 def strassmann_err(p, h):
     """As strassmann, also requiring the head coefficients that decide the bound to be known beyond
     the error h.err[n] left by the omitted tail of the series h was shifted from."""
-    vals = [None if a == 0 else int(pari.valuation(a, p)) for a in h.c]
+    vals = head_vals(pari, h.c, p)
     known = [v for v in vals if v is not None]
     if not known:
         return None, "all zero"
     vmin = min(known)
     if h.err[0] <= vmin:                       # err[n] increases with n: err[0] is the smallest
         return None, f"tail error not above {vmin}"
-    for n, a in enumerate(h.c):
-        if a == 0 and int(pari.padicprec(a, p)) <= vmin:
+    for n, v in enumerate(vals):
+        if v is None and int(pari.padicprec(h.c[n], p)) <= vmin:
             return None, f"coefficient {n} not known above {vmin}"
     if h.env_min_from(h.N) <= vmin:
         return None, "tail envelope"
@@ -302,11 +309,11 @@ def refine_for_k(p, g, Ls, logGs, a, j, j_max=12):
             elif known - vlg < 2:
                 raise ValueError(f"k not known mod p^2: constant term known to p^{known}, ord(logG) = {vlg}")
             else:
-                kv = (c0 + pari(f"O({p}^{known})")) / lg
+                kv = (c0 + padic_zero(pari, p, known)) / lg
                 # the quotient's own precision covers that of logG too (second review of 2026-12-23)
                 if int(pari.padicprec(kv, p)) < 2:
                     raise ValueError("k not known mod p^2: quotient (or logG) not known to two digits")
-                ks.append(int(pari.lift(kv + pari(f"O({p}^2)"))) % p**2)
+                ks.append(int(pari.lift(kv + padic_zero(pari, p, 2))) % p**2)
         if ok:
             return a, j, ks
         if j >= j_max:
@@ -350,8 +357,7 @@ def lam_and_log_w(p, Em, qx, qy):
     ratio = -((sx * psi[2] * psi[2] - psi[1] * psi[3]) * inv(omega))
     tR = ratio * psi[2]
     check_c_models(p, Em, Es, ch, PREC - 6)
-    L, G = _sigma(Es, p, PREC - 6, NT + 4)      # enough true terms for n_avail = NT - 1 (checked)
-    Sser = pari("(L,G,N)->my(z=truncate(L)+O('t^N)); z/'t*exp(-subst(truncate(G),'z,z))")(L, G, NT)
+    Sser = _sigma_over_t(Es, p)
     tsmall = refit_pos(tR)
     eps = sigma_envelope(p, PREC - 6)
     S1 = compose_small(tsmall, lambda n: Sser.polcoef(n), a_e=0, drop_constant=True, n_avail=NT - 1, a_s=-eps)
@@ -376,9 +382,9 @@ def ordinary_disk(m, n, family, p, x0, ys=None, gens=None):
     c, roots = qc.c, qc.roots
     r1, r2, r3 = roots
     X, Y, y0 = disk_coords(pari, qc.f, p, x0)
-    if ys is not None and int(pari.lift(y0 + pari(f"O({p})"))) % p != ys % p:
+    if ys is not None and int(pari.lift(y0 + padic_zero(pari, p, 1))) % p != ys % p:
         Y, y0 = Y.scale(-1), -y0
-        assert int(pari.lift(y0 + pari(f"O({p})"))) % p == ys % p
+        assert int(pari.lift(y0 + padic_zero(pari, p, 1))) % p == ys % p
     kA = qc.k_pair[0]
     T1m, T2m = qc._T_pts(kA)
     R = r1 * r2 * r3
@@ -394,7 +400,7 @@ def ordinary_disk(m, n, family, p, x0, ys=None, gens=None):
     rho = rho + c_error(L1, D_c) + c_error(L2, D_c)
     if COMPARE:      # reference rho from covering_qc on the same disk
         T_var = pari("T") + pari(f"O(T^{N})")
-        Xp = pari(x0) + pari(f"O({p}^{PREC})") + (pari(p) + pari(f"O({p}^{PREC})")) * T_var
+        Xp = pari(x0) + padic_zero(pari, p, PREC) + (pari(p) + padic_zero(pari, p, PREC)) * T_var
         Yp = pari.sqrt(pari.subst(qc.f, "x", Xp))
         if int(pari.valuation(Yp.polcoef(0) - y0, p)) < 1:
             Yp = -Yp
@@ -417,7 +423,7 @@ def ordinary_disk(m, n, family, p, x0, ys=None, gens=None):
                 kk = []
                 for Lser, i in ((L1ref, 1), (L2ref, 2)):
                     kv = pari.subst(pari.truncate(Lser), "T", rt) / qc.logG[i]
-                    kk.append(None if int(pari.valuation(kv, p)) < 0 else int(pari.lift(kv + pari(f"O({p}^2)"))) % p**2)
+                    kk.append(None if int(pari.valuation(kv, p)) < 0 else int(pari.lift(kv + padic_zero(pari, p, 2))) % p**2)
                 olds.append(tuple(kk))
         out["targets"].append({"k_pairs": list(mine), "bound": bound, "classes": rts, "message": msg, "k_proved": sorted(map(str, mine)),
                                "k_old": None if olds is None else sorted(map(str, olds)),
@@ -446,8 +452,12 @@ def weierstrass_disk(m, n, family, p, x0, gens=None):
     h = pari("h")
     F = pari.subst(qc.f, "x", x_w + h)
     assert F.polcoef(0, "h") == 0 and int(pari.valuation(F.polcoef(1, "h"), p)) == 0
-    g = pari.serreverse(F + pari(f"O(h^{NT})"))       # g(w), integral: F'(0) is a unit
-    Yc = [pari(0), pari(p) + pari(f"O({p}^{PREC})")] + [pari(0)] * (N - 2)
+    # g(w) = F^-1, integral since F'(0) is a unit. F has integer coefficients; reversing it over Z_p with
+    # relative precision PREC + 4 (PARI tracks every loss) gives g to absolute precision >= PREC + 4,
+    # beyond the PREC that Y carries, so nothing is lost, and avoids exact rationals that grow with NT.
+    assert all(pari.denominator(F.polcoef(k, "h")) == 1 for k in range(int(pari.poldegree(F, "h")) + 1))
+    g = pari.serreverse(F * (1 + padic_zero(pari, p, PREC + 4)) + pari(f"O(h^{NT})"))
+    Yc = [pari(0), pari(p) + padic_zero(pari, p, PREC)] + [pari(0)] * (N - 2)
     Y = BSeries(pari, p, Yc, 1, 0)
     Y2 = refit(Y * Y, Fraction(1, 2))
     Gx = compose_small(Y2, lambda k: pari.polcoef(g, k, "h"), a_e=0, n_avail=NT - 1)
@@ -466,7 +476,7 @@ def weierstrass_disk(m, n, family, p, x0, gens=None):
     rho = rho + c_error(L1, D_c) + c_error(L2, D_c)
     if COMPARE:      # reference, as covering_qc.run_qc does on this disk
         T_var = pari("T") + pari(f"O(T^{N})")
-        pp = pari(p) + pari(f"O({p}^{qc.prec + 5})")
+        pp = pari(p) + padic_zero(pari, p, qc.prec + 5)
         Yp = pp * T_var
         Xp = pari(x_w) + 0 * T_var
         fprime = pari.deriv(qc.f, "x")
@@ -507,7 +517,7 @@ def weierstrass_disk(m, n, family, p, x0, gens=None):
                 kk = []
                 for Lser, i in ((L1ref, 1), (L2ref, 2)):
                     kv = pari.subst(pari.truncate(Lser), "T", rt) / qc.logG[i]
-                    kk.append(None if int(pari.valuation(kv, p)) < 0 else int(pari.lift(kv + pari(f"O({p}^2)"))) % p**2)
+                    kk.append(None if int(pari.valuation(kv, p)) < 0 else int(pari.lift(kv + padic_zero(pari, p, 2))) % p**2)
                 olds.append(tuple(kk))
         out["targets"].append({"k_pairs": list(mine), "bound": bound, "classes": rts, "message": msg, "k_proved": sorted(map(str, mine)),
                                "k_old": None if olds is None else sorted(map(str, olds)),
@@ -547,29 +557,13 @@ def _run_qc_proved(qc, use_symmetry=True):
     _DISK_QC.clear()                 # caches hold one fiber's disk settings at a time
     clear_shift_memo()
     from covering_qc import _crt_combine
+    from qc_common import mw_tables
 
     p = qc.p
     kA, kB = qc.k_pair
     Ep = {i: pari.ellinit(qc.Em[i], p) for i in (1, 2)}
 
-    def red_pt(i, P):
-        if list(P) == [0]:
-            return pari("[0]")
-        if (P[0] != 0 and int(pari.valuation(P[0], p)) < 0) or (P[1] != 0 and int(pari.valuation(P[1], p)) < 0):
-            return pari("[0]")
-        return [pari(f"Mod({int(pari.lift(P[0] + pari(f'O({p})'))) % p},{p})"),
-                pari(f"Mod({int(pari.lift(P[1] + pari(f'O({p})'))) % p},{p})")]
-
-    Gp = {i: red_pt(i, qc.G[i]) for i in (1, 2)}
-    ord_Gp = {i: int(pari.ellorder(Ep[i], Gp[i])) for i in (1, 2)}
-    tors_p = {i: [red_pt(i, T) for T in qc.tors[i]] for i in (1, 2)}
-    pt_to_kt = {1: {}, 2: {}}
-    for i in (1, 2):
-        cur = pari("[0]")
-        for k in range(ord_Gp[i]):
-            for ti, tp in enumerate(tors_p[i]):
-                pt_to_kt[i].setdefault(str(pari.elladd(Ep[i], cur, tp)), []).append((k, ti))
-            cur = pari.elladd(Ep[i], cur, Gp[i])
+    red_pt, ord_Gp, pt_to_kt = mw_tables(pari, Ep, qc.G, qc.tors, p)
     f0 = int(pari.subst(qc.f, "x", 0)) % p
     if f0 == 0 or pari.kronecker(f0, p) != -1:
         raise ValueError("x=0 has Q_p points")
@@ -603,12 +597,12 @@ def _run_qc_proved(qc, use_symmetry=True):
             if not kt1 or not kt2:
                 continue
             res = _with_tiers(run_qc_proved.n_w_tiers,
-                              lambda: weierstrass_disk(qc.m, qc.n, qc.family, p, x0, gens=qc.G), qc.pari)
+                              lambda x0=x0: weierstrass_disk(qc.m, qc.n, qc.family, p, x0, gens=qc.G), qc.pari)
             sym = (use_symmetry, False)
         else:
             if pari.kronecker(fx, p) != 1:
                 continue
-            ys = int(pari.sqrt(pari(f"Mod({fx},{p})")).lift())
+            ys = int(pari.sqrt(pari.Mod(fx, p)).lift())
             if not use_symmetry:
                 raise NotImplementedError("use_symmetry=False is not ported")
             P1_0 = red_pt(1, pari.ellchangepoint([qc.c * x0**2, qc.c * ys], qc.ch1))
@@ -617,7 +611,7 @@ def _run_qc_proved(qc, use_symmetry=True):
             if not kt1 or not kt2:
                 continue
             res = _with_tiers(run_qc_proved.n_ord_tiers,
-                              lambda: ordinary_disk(qc.m, qc.n, qc.family, p, x0, ys=ys, gens=qc.G), qc.pari)
+                              lambda x0=x0, ys=ys: ordinary_disk(qc.m, qc.n, qc.family, p, x0, ys=ys, gens=qc.G), qc.pari)
             sym = (use_symmetry, use_symmetry)
         for t in res["targets"]:
             if t["classes"] is None or t["bound"] is None:

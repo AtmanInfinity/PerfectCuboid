@@ -12,7 +12,10 @@ import pytest
 
 from bseries import (
     BSeries,
+    _env_min_from,
     compose_small,
+    flog,
+    head_vals,
     inv,
     log1p_coeff,
     recip_coeff,
@@ -144,3 +147,23 @@ def test_env_min_from_looks_past_any_window():
     windowed = min(f.env(k) for k in range(1, 401))
     assert f.env_min_from(1) <= f.env(1331) < windowed
     assert f.env_min_from(1) == min(f.env(k) for k in [1, 11, 121, 1331, 14641, 161051])
+
+
+def test_head_vals_match_term_by_term(env):
+    """head_vals (one GP call) gives int(valuation) for every nonzero entry and None for zeros, p-adic
+    zeros O(p^k) and negative valuations included."""
+    pari, rng, padic, _, _ = env
+    c = [padic(0), pari(0), pari("1/49"), padic(P**3 * 2), pari(f"O({P}^5)"), pari("-14/3"), padic(P**200)]
+    c += [padic(rng.randrange(1, 10**30)) for _ in range(30)]
+    want = [None if a == 0 else int(pari.valuation(a, P)) for a in c]
+    assert head_vals(pari, c, P) == want
+    assert head_vals(pari, [], P) == []
+
+
+def test_cached_env_min_from_matches_a_direct_scan():
+    """_env_min_from against the minimum over k = K .. 20000 (the envelope only grows past that)."""
+    for p in (5, 7, 11):
+        for s, b, e in ((Fraction(1, 3), Fraction(-2), 1), (Fraction(1, 50), Fraction(0), 3), (Fraction(2), Fraction(1, 2), 0)):
+            for K in (0, 1, 7, 30, 121):
+                direct = min(s * k + b - e * flog(p, k) for k in range(K, 20000))
+                assert _env_min_from(p, s, b, e, K) == direct, (p, s, b, e, K)

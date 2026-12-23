@@ -12,12 +12,14 @@ docstrings; each lemma is elementary and tested against long exact expansions in
 Used for proved root counts in the covering-curve quadratic Chabauty (gap (a) of R-019's withdrawal);
 tests: tests/test_bseries.py.
 """
+import functools
 import math
 from fractions import Fraction
 
 
+@functools.lru_cache(maxsize=1 << 16)
 def flog(p, k):
-    """floor(log_p k) for k >= 1 (0 for k <= 1)."""
+    """floor(log_p k) for k >= 1 (0 for k <= 1). Cached: called millions of times on a few small k."""
     k, r = max(int(k), 1), 0
     while k >= p:
         k //= p
@@ -40,9 +42,48 @@ def _gp(pari, name):
             "shift": "(g,a,j,p,N)->my(c=g); for(k=1,N-1, forstep(i=N-1,k,-1, c[i]=c[i]+a*c[i+1]));"
                      " vector(N,n,c[n]*p^(j*(n-1)))",
             "vals": "(c,p)->vector(#c,k,if(c[k]==0,-1,valuation(c[k],p)))",
+            # [nz, v]: nz[k] = 1 if c[k] != 0, and then v[k] = ord_p(c[k]) (v[k] = 0 for a zero)
+            "nzvals": "(c,p)->my(nz=vectorsmall(#c,k,c[k]!=0)); [nz, vectorsmall(#c,k,if(nz[k],valuation(c[k],p),0))]",
         }[name]
         _GP[key] = pari(src)
     return _GP[key]
+
+
+@functools.lru_cache(maxsize=1 << 16)
+def _env_min_from(p, s, b, e, K):
+    """BSeries.env_min_from for the envelope (s, b, e); cached, since shifted series share envelopes."""
+    def env(k):
+        return s * k + b - e * flog(p, k)
+    best = env(K)
+    r = flog(p, max(K, 1)) + 1
+    while True:
+        best = min(best, env(p**r))
+        # env(p^(r+1)) - env(p^r) = s p^r (p - 1) - e >= 0 from here on: later blocks only grow
+        if s * p**r * (p - 1) >= e:
+            return best
+        r += 1
+
+
+_PZ = {}
+
+
+def padic_zero(pari, p, k):
+    """The p-adic zero O(p^k), built once per (instance, p, k): parsing "O(p^k)" costs about 5 us,
+    a lookup well under 1 us. PARI numbers are immutable, so sharing the object is safe."""
+    key = (id(pari), int(p), int(k))
+    z = _PZ.get(key)
+    if z is None:
+        z = _PZ[key] = pari(f"O({int(p)}^{int(k)})")
+    return z
+
+
+def head_vals(pari, c, p):
+    """[ord_p(c_k), or None where c_k == 0] for a list of PARI numbers, in one GP call (the same values
+    as int(pari.valuation(c_k, p)) term by term; tests/test_bseries.py compares them)."""
+    if not c:
+        return []
+    nz, v = _gp(pari, "nzvals")(pari(c), p)
+    return [int(b) if a else None for a, b in zip(nz, v)]
 
 
 class BSeries:
@@ -62,16 +103,7 @@ class BSeries:
         decreasing every later block is larger (review of 2026-12-23: a fixed window of k is not enough
         when e > 0)."""
         assert self.s > 0
-        p, K = self.p, max(int(K), 0)
-        best = self.env(K)
-        r = flog(p, max(K, 1)) + 1
-        while True:
-            v = self.env(p**r)
-            best = min(best, v)
-            # env(p^(r+1)) - env(p^r) = s p^r (p - 1) - e >= 0 from here on: later blocks only grow
-            if self.s * p**r * (p - 1) >= self.e:
-                return best
-            r += 1
+        return _env_min_from(self.p, self.s, self.b, self.e, max(int(K), 0))
 
     def vlow(self, k):
         """A proved lower bound for ord_p(c_k)."""
@@ -92,12 +124,11 @@ class BSeries:
         max_k (env(k) - ord(c_k)) over the nonzero stored coefficients (integer arithmetic: s = sn/sd)."""
         if not self.c:
             return
-        vals = _gp(self.pari, "vals")(self.pari(self.c), self.p)
+        vals = head_vals(self.pari, self.c, self.p)
         sn, sd, e, p = self.s.numerator, self.s.denominator, self.e, self.p
         worst = None
         for k, v in enumerate(vals):
-            v = int(v)
-            if v < 0 and self.c[k] == 0:
+            if v is None:
                 continue
             t = sn * k - sd * (e * flog(p, k) + v)          # sd * (env(k) - b - v)
             if worst is None or t > worst:
@@ -216,7 +247,7 @@ def inv(g):
 
 def const(pari, p, a, N, prec):
     """The constant series a (exact rational or p-adic)."""
-    a = pari(a) + pari(f"O({p}^{prec})")
+    a = pari(a) + padic_zero(pari, p, prec)
     return BSeries(pari, p, [a] + [pari(0)] * (N - 1), 1, 0 if a == 0 else min(0, int(pari.valuation(a, p))))
 
 
@@ -302,7 +333,7 @@ def compose_small(u, a_coeffs, a_e=1, n_max_check=10**6, drop_constant=False, n_
     if a_e and beta * n_stop * math.log(p) < a_e:
         raise ValueError("compose_small: too few terms for the omitted-term bound")
     omit = n_stop * beta + a_b - a_e * (flog(p, n_stop) + 1)
-    err = pari(f"O({p}^{math.floor(omit)})")
+    err = padic_zero(pari, p, math.floor(omit))
     out = [x + err for x in out]
     a0 = a_coeffs(0)
     if drop_constant:              # F(u) - a_0: every remaining term has n >= 1, so b = nb_min for all k
