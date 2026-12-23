@@ -148,6 +148,11 @@ def float_up(x):
 CHUNK = 2_000_000                # primes are sent to lcert.c in ranges of this many integers
 
 
+def build_apcert():
+    """Compile apcert.c (certificates for a_p, docs/math/ap-certificates.md)."""
+    return _compile("apcert", ["-O2"])
+
+
 def build_apgen():
     """Compile apgen.c once (fails fast if the compiler fails); integer arithmetic only, so -O3 is safe."""
     return _compile("apgen", ["-O3", "-march=native"])

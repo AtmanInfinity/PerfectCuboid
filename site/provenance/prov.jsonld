@@ -1023,7 +1023,7 @@
       "rdfs:label": "src/lcert/__init__.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/lcert/__init__.py",
-      "pc:sha256": "ead8248e3d59676fc3ebdbd25c5a5839a9bd6d1b9166401d5e48b06d0bc645ad"
+      "pc:sha256": "06d441c411f0012935de20ebd8d8f692c91279a53c63c59ed085bced5ecce8a8"
     },
     {
       "@id": "pc:file/src/lcert/lcert.c",

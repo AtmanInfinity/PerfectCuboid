@@ -41,8 +41,11 @@ Lagrange's theorem (m divides #E(F_p)) and Hasse's bound then leave N as the onl
 
 ## Work to do
 
-1. **Certificates from apgen** (C): for each p, print a point of full order and the factors of N.
-   Cheap: the search already finds such a point.
+1. **Certificates** (C, done): `src/lcert/apcert.c` reads apgen's a_p and writes `p x y a` per
+   prime, with (x, y) a point on the integral model mod p whose order isolates p + 1 − a, the
+   input of verified-lcalc's check. Tested against PARI (`tests/test_apcert.py`); on three curves
+   and nine ranges up to 4 · 10⁹ every certificate passed, and only 14 to 22 primes below 3 · 10⁵
+   per curve had none (those go to direct counting). Not yet tuned: 20 to 120 µs per prime.
 2. **Lean environment**: install Lean v4.37.0-rc1 and build the pinned TauCeti and Mathlib modules
    that verified-lcalc imports. Building from source is heavy; prebuilt caches need their hosts to
    be reachable.
