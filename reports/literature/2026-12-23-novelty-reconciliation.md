@@ -53,7 +53,28 @@ December). What they would change here:
 
 None is used as a premise, and no ledger entry changes.
 
-## Open
+## Anthropic's crypto-notes
 
-A link that was shared earlier, said to concern items 218 and 219, was not found in the
-repository; its relevance review waits until it is located.
+The link with items 218 and 219 is [anthropic2026cryptonotes] (commit a9d52cd, 222 numbered notes,
+all written by Claude, released 22 December 2026; MIT or CC0-1.0). The whole repository was reviewed
+for relevance. No note treats elliptic curves over Q, L-values, descent, Chabauty, genus-2
+Jacobians, perfect cuboids or Euler bricks, so nothing changes a fiber or the method.
+
+- **218 and 219** (read here): the smallest essential hyperplane cover of the Boolean cube {0,1}^n,
+  and the diameter of polyhedra. "Cube" means the hypercube; neither bears on cuboids.
+- **000014** (read here): Lean statements of cryptographic standards. Its file
+  `theorems/Theorems/Curve/Count.lean` proves, over Mathlib's Weierstrass curves, that
+  #E(F_q) ≤ 2q + 1, that a prime killing a non-zero point divides #E(F_q), and that a curve and its
+  quadratic twist have 2q + 2 points together. The project's a_p check
+  ([`lean/apcheck/`](../../lean/apcheck/README.md)) uses verified-lcalc's point-order check instead
+  [wilson2026]; the twist identity is a candidate for a cheaper check of a_p against the twist's
+  count, recorded as an idea.
+- **Its checking tools** (`tools/lean`, `tools/mutate`): each run plants false proofs and changed
+  definitions and requires the checks to catch them. The project adopts the idea: mutation tests
+  of the a_p counter (`tools/mutate_apgen.py`) and planted false certificates for the Lean check.
+- Notes 000001–000016 and 000222 (post-quantum and elliptic-curve cryptography on fixed primes,
+  processor models) and 000017–000221 (encryption foundations, symmetric tools, complexity,
+  combinatorics) are background at most.
+
+Status: the notes are AI-written and not peer reviewed; their Lean checks confirm proofs of the
+stated theorems, not that the statements match the prose. Context only; no ledger entry changes.
