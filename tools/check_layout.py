@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ROOT_FILES = {
     "README.md",
+    "AGENTS.md",
     "LICENSE",
     "CITATION.cff",
     ".zenodo.json",

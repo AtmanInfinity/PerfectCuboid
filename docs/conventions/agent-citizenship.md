@@ -99,3 +99,26 @@ in `x-pc-scientific-status` extension fields rather than collapsing them:
   and [`schemas/review-response.schema.json`](../../schemas/review-response.schema.json)
   ([`reviews.md`](reviews.md)). If a hosted verification service is ever added, `site/integration-surface.json`
   and the review schemas provide the exact capability metadata needed to project an A2A Agent Card.
+
+## 3. Tool access: other documented interfaces to the same service
+
+When a tool's usual web page (the "front door") is slow, unavailable or awkward for the job, an agent
+may use another interface to the same service (the "back door") that the service or its software
+ecosystem documents, such as a library interface, a command-line client, an API or an MCP server,
+when it is faster or more reliable. For example, the free Magma calculator at
+<https://magma-maths.org/calc/> also answers requests at `https://calculator.magma-maths.org/execute`
+(used by `src/magma_descent.py`; 300 s per run), and Sagebrush offers `sagebrush` (Python) and
+`sagebrush-mcp` (MCP). Older pages, including SageMath's `magma_free` documentation, point to an
+earlier calculator address at the University of Sydney; this project uses magma-maths.org.
+
+1. **Allowed unless prohibited.** Read the service's terms first. Use the interface only if nothing
+   in them forbids it, and record in the work which interface was used and that the terms were
+   checked.
+2. **Same limits, same load.** Keep the service's stated limits (time, input size, request rates)
+   whichever door is used: one job at a time, no parallel floods, no retries in a loop.
+3. **No way round a refusal.** A back door is another documented entrance, not a way past a block.
+   If a network policy, a sign-in, a rate limit or the service itself refuses a request, do not
+   switch hosts, proxies, identities or tools to get through; report the refusal instead.
+4. **Same status rules.** Results keep the status they would have had through the front door (for
+   example, Magma results stay CONDITIONAL and cite the Magma paper), and an independent check still
+   needs an independent method.

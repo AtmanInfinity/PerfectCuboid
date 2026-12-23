@@ -7,6 +7,7 @@ The root holds only files that tools require to be there, and the top-level fold
 | Allowed in the root | Why it must be there |
 | --- | --- |
 | `README.md` | Shown on the repository's front page |
+| `AGENTS.md` | Read first by coding agents ([AGENTS.md](https://agents.md/) convention) |
 | `LICENSE` | Detected by GitHub as the code license |
 | `CITATION.cff` | Detected by GitHub for "Cite this repository" |
 | `codemeta.json` | CodeMeta 2.0 software metadata crosswalk (generated from `CITATION.cff`) |

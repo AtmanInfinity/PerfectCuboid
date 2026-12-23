@@ -1,0 +1,36 @@
+# Notes for AI agents
+
+Read [`docs/conventions/agent-citizenship.md`](docs/conventions/agent-citizenship.md) first: its rules
+(baseline, authorship, licensing, owner authority) apply to every agent and every machine. The other
+conventions are listed in [`docs/conventions/README.md`](docs/conventions/README.md).
+
+## Working efficiently
+
+Measured results behind these points are in [`docs/performance.md`](docs/performance.md).
+
+1. **Measure before rewriting.** Profile line by line (`cProfile`, or a `sys.settrace` line timer)
+   and rewrite only what the numbers show. Twice the slow part was not where it was expected.
+2. **Keep the old code as the reference.** A faster version must give identical output (the same
+   candidate sets, rows or bytes) on fixed inputs, checked by a test or a before/after run, and its
+   docstring states measured speed only.
+3. **One call into PARI, not hundreds.** cypari2's cost is the crossing between Python and PARI.
+   Move loops into one GP closure (`pari("(a,b)->...")`, built once and cached), get valuations of a
+   whole vector in one call (`bseries.head_vals`), and avoid building GP text in hot code: use
+   `pari.Mod(a, p)`, `pari(n) / pari(d)` and `bseries.padic_zero(pari, p, k)` (cached `O(p^k)`).
+4. **Compute once what depends only on the curve.** Per-curve series (σ/t, formal logs) are cached;
+   per-disk work reuses them.
+5. **Exact arithmetic over one denominator.** A Taylor sum of Fractions is far faster as one integer
+   numerator over a common denominator (the same rationals; `lcert._exp_neg`).
+6. **Long runs** stay in the foreground of their own process and at lower priority (`nice`) when
+   they share the machine; a process sent to the background of a session that ends is killed.
+   Resumable batch scripts append one JSON line per finished item.
+7. **Tests that need PARI** need cypari2 in the Python that runs pytest
+   (`pip install cypari2`; it ships PARI 2.19.1). Run targeted tests while working and
+   `python3 tools/check_all.py` once per finished batch.
+8. **External tools**: check the licence first ([`agent-citizenship.md`](docs/conventions/agent-citizenship.md),
+   rule 5). When a tool's web page is slow or unavailable, see "Tool access" in the same file.
+9. **Magma** is used only through the free calculator at <https://magma-maths.org/calc/> (requests to
+   `https://calculator.magma-maths.org/execute`, as `src/magma_descent.py` sends them; 300 s per run),
+   not the older University of Sydney address (on 2026-12-23 its page answered 403 and its
+   `xml/calculator.xml` endpoint, which SageMath's `magma_free` uses, replied that the calculator is
+   unavailable). Its results are CONDITIONAL; cite `bosma1997`.

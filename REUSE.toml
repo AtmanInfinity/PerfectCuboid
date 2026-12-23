@@ -46,6 +46,7 @@ SPDX-License-Identifier = "CC-BY-4.0"
 [[annotations]]
 path = [
   "README.md",
+  "AGENTS.md",
   "CHANGELOG.md",
   ".github/**/*.md",
   "data/**",
