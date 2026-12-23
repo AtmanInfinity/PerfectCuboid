@@ -2491,6 +2491,12 @@
           "method": "Independent review at commit 4078237: counts reproduced; 10 of the 20 certificates resummed with an independent C sum; all 22 stored margins survive larger rounding and tail allowances. Disputed for the statement's 'first two of the 142 curves' (they were the first and the third), since corrected",
           "outcome": "disputed",
           "evidence": "reports/reviews/2026-12-22T2223-chatgpt-review-r028-r029/report.md"
+        },
+        {
+          "by": "ChatGPT (OpenAI), Work Mode agent, base model GPT-6 as declared (model selector and reasoning setting not shown to the reviewer)",
+          "method": "Independent review at commit 2f012c0: counts and the 20 certificates reproduced; all 20 resummed with an independent C summation (largest difference 1.91e-13); the 'first and third' correction confirmed from the data. Unclear only because the run log for the second large curve was not in the package (logs are not committed; its entries are quoted in the response)",
+          "outcome": "unclear",
+          "evidence": "reports/reviews/2026-12-23T0024-chatgpt-review-r028-r030/report.md"
         }
       ],
       "first_cycle": 18,
@@ -2753,6 +2759,12 @@
           "method": "tests/test_lcert_exact_bounds.py rechecks every stored certificate with exact bounds (now including these rows); tests/test_r030_counts.py reproduces the counts",
           "outcome": "consistent (not an independent review)",
           "evidence": "tests/test_r030_counts.py"
+        },
+        {
+          "by": "ChatGPT (OpenAI), Work Mode agent, base model GPT-6 as declared (model selector and reasoning setting not shown to the reviewer)",
+          "method": "Independent review at commit 2f012c0: the six E2b models, conductors, root numbers and torsion recomputed; all six sums resummed with an independent C summation; the exclusion argument and both census lists (2,428 / 114, and 2,438 / 104 with R-022) reproduced",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-23T0024-chatgpt-review-r028-r030/report.md"
         }
       ],
       "first_cycle": 18,

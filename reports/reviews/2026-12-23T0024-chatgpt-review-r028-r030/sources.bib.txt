@@ -1,0 +1,158 @@
+@misc{degrey2024,
+  author = {Aubrey de Grey, Philip Gibbs, Louie Helm},
+  title = {Novel required properties of, and efficient algorithms to seek, perfect cuboids},
+  year = {2024},
+  eprint = {2401.06784},
+  url = {https://arxiv.org/abs/2401.06784},
+  urldate = {2026-12-23},
+  note = {Theorem 1 and §7.1.3, EF2 and face-ratio exclusion},
+  archivePrefix = {arXiv},
+}
+
+@misc{dokchitser2010,
+  author = {Tim Dokchitser, Vladimir Dokchitser},
+  title = {On the Birch–Swinnerton-Dyer quotients modulo squares},
+  year = {2010},
+  doi = {10.4007/annals.2010.172.567},
+  eprint = {math/0610290},
+  url = {https://annals.math.princeton.edu/2010/172-1/p11},
+  urldate = {2026-12-23},
+  note = {Annals of Mathematics 172, 567–596 Theorem 1.4 and §1, p-parity and Selmer corank},
+  archivePrefix = {arXiv},
+}
+
+@misc{mazur1977,
+  author = {Barry Mazur},
+  title = {Modular curves and the Eisenstein ideal},
+  year = {1977},
+  url = {https://www.numdam.org/item/PMIHES_1977__47__33_0/},
+  urldate = {2026-12-23},
+  note = {Publications mathématiques de l’IHÉS 47, 33–186 Theorem (8), rational torsion classification},
+}
+
+@misc{darmon2004,
+  author = {Henri Darmon},
+  title = {Rational Points on Modular Elliptic Curves},
+  year = {2004},
+  url = {https://math.mcgill.ca/darmon/pub/Articles/Research/36.NSF-CBMS/chapter.pdf},
+  urldate = {2026-12-23},
+  note = {American Mathematical Society, CBMS Regional Conference Series in Mathematics 101 Theorem 1.14, secondary statement of Gross–Zagier–Kolyvagin},
+}
+
+@misc{perfectcuboid2026,
+  author = {AtmanInfinity and contributors},
+  title = {PerfectCuboid},
+  year = {2026},
+  url = {https://github.com/AtmanInfinity/PerfectCuboid},
+  urldate = {2026-12-23},
+  note = {2f012c04a54c4f1896abdbdb5c6e4324fa3e0fa9 Supplied git archive, all listed code, data and documentation},
+}
+
+@misc{pari2026,
+  author = {The PARI Group},
+  title = {PARI/GP},
+  year = {2026},
+  url = {https://pari.math.u-bordeaux.fr/},
+  urldate = {2026-12-23},
+  note = {2.19.1 ellap, ellglobalred, ellrootno, elltors, ellrank and numerical L-values},
+}
+
+@misc{cypari2025,
+  author = {Luca De Feo, Vincent Delecroix, Jeroen Demeyer, Vincent Klein},
+  title = {cypari2},
+  year = {2025},
+  url = {https://github.com/sagemath/cypari2},
+  urldate = {2026-12-23},
+  note = {2.2.4 with local PARI 2.19.1 compatibility patch Python interface to PARI},
+}
+
+@misc{python2026,
+  author = {Python Software Foundation and contributors},
+  title = {Python},
+  year = {2026},
+  url = {https://www.python.org/},
+  urldate = {2026-12-23},
+  note = {3.12.16 Review scripts and standard library},
+}
+
+@misc{pytest2026,
+  author = {pytest contributors},
+  title = {pytest},
+  year = {2026},
+  url = {https://github.com/pytest-dev/pytest},
+  urldate = {2026-12-23},
+  note = {9.2.0 Targeted repository test runs},
+}
+
+@misc{sympy2025,
+  author = {SymPy development team},
+  title = {SymPy},
+  year = {2025},
+  url = {https://github.com/sympy/sympy},
+  urldate = {2026-12-23},
+  note = {1.14.0 Installed Python symbolic mathematics dependency},
+}
+
+@misc{jsonschema2026,
+  author = {Julian Berman and contributors},
+  title = {jsonschema},
+  year = {2026},
+  url = {https://github.com/python-jsonschema/jsonschema},
+  urldate = {2026-12-23},
+  note = {4.26.0 Response schema validation},
+}
+
+@misc{lean2026,
+  author = {Leonardo de Moura, Sebastian Ullrich and contributors},
+  title = {Lean 4},
+  year = {2026},
+  url = {https://github.com/leanprover/lean4},
+  urldate = {2026-12-23},
+  note = {4.37.0 8ace68f13a4e75a6379035dc8cb6366221ca8c1d and 4.37.0-rc1 0b77e12952ad39077d80d8bd6b66d601f225c321 Toolchain versions and Lean proof checking},
+}
+
+@misc{mathlib2026,
+  author = {Mathlib contributors},
+  title = {Mathlib},
+  year = {2026},
+  url = {https://github.com/leanprover-community/mathlib4},
+  urldate = {2026-12-23},
+  note = {863b4fa6ef1ceaa4cc239a10006b71955bb73dcd and 31ce06eaadf4a200c0e1407c5f10953cf606b8f8 Main project and apcheck pins, respectively},
+}
+
+@misc{verifiedlcalc2026,
+  author = {Kevin Wilson},
+  title = {verified-lmfdb (verified-lcalc)},
+  year = {2026},
+  url = {https://github.com/khwilson/verified-lcalc},
+  urldate = {2026-12-23},
+  note = {38ab3f34f4b680d801b9f9ce926fafcecc5c38bd SparsePointCount, pointOrderTraceCheck_sound},
+}
+
+@misc{tauceti2026,
+  author = {Tau Ceti contributors},
+  title = {Tau Ceti},
+  year = {2026},
+  url = {https://github.com/TauCetiProject/TauCeti},
+  urldate = {2026-12-23},
+  note = {e0e414ce57522ba17560057ad0d7f2edab91bf0c Pinned Lean dependency and Hasse theorem},
+}
+
+@misc{gcc2024,
+  author = {Free Software Foundation and GCC contributors},
+  title = {GNU Compiler Collection},
+  year = {2024},
+  url = {https://gcc.gnu.org/},
+  urldate = {2026-12-23},
+  note = {14.2.0 (Debian 14.2.0-19) Compiled PARI and C summation programs},
+}
+
+@misc{git2026,
+  author = {Git contributors},
+  title = {Git},
+  year = {2026},
+  url = {https://git-scm.com/},
+  urldate = {2026-12-23},
+  note = {2.56.1 Inspected available dependency checkouts and archive limitations},
+}
+

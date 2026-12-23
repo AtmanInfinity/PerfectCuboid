@@ -1,0 +1,10 @@
+PARI stack size set to 400000000 bytes, maximum size set to 1500000256
+{"m": 151, "n": 142, "curve": "e_plus", "primes": 148933, "mismatches": 0}
+{"m": 153, "n": 46, "curve": "uv", "primes": 148933, "mismatches": 0}
+{"m": 156, "n": 67, "curve": "e_plus", "primes": 148933, "mismatches": 0}
+{"m": 156, "n": 125, "curve": "e_plus", "primes": 148933, "mismatches": 0}
+{"m": 173, "n": 24, "curve": "uv", "primes": 148933, "mismatches": 0}
+{"m": 177, "n": 16, "curve": "e_minus", "primes": 148933, "mismatches": 0}
+{"m": 179, "n": 108, "curve": "e_minus", "primes": 148933, "mismatches": 0}
+{"m": 181, "n": 44, "curve": "uv", "primes": 148933, "mismatches": 0}
+{"m": 182, "n": 73, "curve": "uv", "primes": 148933, "mismatches": 0}

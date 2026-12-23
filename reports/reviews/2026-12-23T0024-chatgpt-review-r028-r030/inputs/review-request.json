@@ -1,0 +1,176 @@
+{
+  "repository": "https://github.com/AtmanInfinity/PerfectCuboid",
+  "commit": "2f012c04a54c4f1896abdbdb5c6e4324fa3e0fa9",
+  "date": "2026-12-23",
+  "claims": [
+    {
+      "id": "R-028",
+      "statement": "Continuing R-027 on the 597 fibers with 151 ≤ m ≤ 250 it left open (data/census/jobs/undecided_after_r027_m151_250.csv): the remaining curves of data/lvalues/jobs/lcert_c18_open_jobs_m151_250.csv evaluated since, and two of the 142 curves that need more than 10^9 terms (data/lvalues/jobs/lcert_c18_large_jobs_m151_250.csv), the first and the third in that list (the second stopped on a build error before its sum began, so it has no row and is run again later), 132 curves in all (conductors up to 1.13 × 10^17, up to 1.02 × 10^9 terms; data/lvalues/lcert_c18_batch2_m151_250.csv). L(E, 1) ≠ 0 is certified for 20 of them (9 E_UV, 6 E_-, 5 E_+), so by modularity, Gross–Zagier and Kolyvagin they have rank 0 and 20 more fibers are excluded (docs/math/face-exclusion.md, docs/math/covering-exclusions.md with other_classes = 0, docs/math/certified-l-values.md). For the other 112 the sum is too small to certify; this does not show that L(E, 1) = 0. The a_p came from src/lcert/apgen.c (proved by the Hasse bound, torsion congruences and an exhaustive search; several faster versions, each with the same output as PARI on the 1,405,629 test primes). Together with earlier results: 7,548 of 8,125 fibers excluded, 577 undecided (data/census/open_fibers_m151_250.csv). The rest of the 142 large curves is still running.",
+      "status": "COMPUTATIONAL",
+      "evidence": [
+        "data/lvalues/lcert_c18_batch2_m151_250.csv",
+        "data/lvalues/jobs/lcert_c18_large_jobs_m151_250.csv",
+        "data/census/jobs/undecided_after_r027_m151_250.csv",
+        "data/lvalues/jobs/lcert_c18_open_jobs_m151_250.csv",
+        "data/census/open_fibers_m151_250.csv",
+        "src/lcert/__init__.py",
+        "src/lcert/lcert.c",
+        "src/lcert_census.py",
+        "src/fiber_status.py",
+        "docs/math/certified-l-values.md",
+        "reports/cycles/cycle-18.md",
+        "src/lcert/apgen.c"
+      ]
+    },
+    {
+      "id": "R-030",
+      "statement": "On the 119 fibers with 101 ≤ m ≤ 150 left open by R-029 (data/census/jobs/undecided_after_r029_m101_150.csv), the curve E_2b has root number +1 and needs at most 4 × 10^9 terms on six (data/lvalues/jobs/lcert_c18_e2b_jobs_m101_150.csv, from data/census/parity_triage_m101_150.csv). All six were evaluated with src/lcert (conductors up to 6.9 × 10^17, up to 2.66 × 10^9 terms; data/lvalues/lcert_c18_e2b_m101_150.csv). L(E_2b, 1) ≠ 0 is certified for 5 of them, with torsion Z/2 × Z/8, so by modularity, Gross–Zagier and Kolyvagin E_2b has rank 0 there, and rank 0 of E_2b alone excludes the fiber (docs/math/face-exclusion.md, docs/math/certified-l-values.md): (104, 31), (104, 81), (108, 37), (142, 65), (147, 4). For the sixth, (112, 57), the sum is too small to certify; this does not show that L(E_2b, 1) = 0. Together with earlier results: 2,428 of 2,542 fibers excluded, 114 undecided (data/census/open_fibers_m101_150.csv); 104 undecided if the Magma results of R-022 are accepted (data/census/open_fibers_conditional_m101_150.csv).",
+      "status": "COMPUTATIONAL",
+      "evidence": [
+        "data/lvalues/lcert_c18_e2b_m101_150.csv",
+        "data/lvalues/jobs/lcert_c18_e2b_jobs_m101_150.csv",
+        "data/census/parity_triage_m101_150.csv",
+        "data/census/jobs/undecided_after_r029_m101_150.csv",
+        "data/census/jobs/undecided_after_r029_conditional_m101_150.csv",
+        "data/census/open_fibers_m101_150.csv",
+        "data/census/open_fibers_conditional_m101_150.csv",
+        "src/lcert/__init__.py",
+        "src/lcert/lcert.c",
+        "src/lcert_census.py",
+        "src/fiber_status.py",
+        "docs/math/certified-l-values.md",
+        "reports/cycles/cycle-18.md",
+        "src/lcert/apgen.c",
+        "docs/math/face-exclusion.md",
+        "src/parity_triage.py",
+        "docs/math/parity-triage.md"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "data/census/jobs/undecided_after_r027_m151_250.csv",
+      "sha256": "a6eab37ec065039798b5033d8ec3501ba06857a4cad674cdffb145f7aa1824b1"
+    },
+    {
+      "path": "data/census/jobs/undecided_after_r029_conditional_m101_150.csv",
+      "sha256": "ae3cbf0665e6d276129b6aff7268f9bc2dba93a4ae2c5c9d5b17daa97cc68e53"
+    },
+    {
+      "path": "data/census/jobs/undecided_after_r029_m101_150.csv",
+      "sha256": "52e0f2668144f42f924f35d31fdc5edc8f99fcb0d5f9eaa9b50a2fba08e0a324"
+    },
+    {
+      "path": "data/census/open_fibers_conditional_m101_150.csv",
+      "sha256": "dfac7fc49ff3c0029af57e00d9bc232cf22749d33176829a689dafea8f9190d2"
+    },
+    {
+      "path": "data/census/open_fibers_m101_150.csv",
+      "sha256": "ec2419630b846922a0b2b892dfccfdbece072e6ab691f37d98302256afd13335"
+    },
+    {
+      "path": "data/census/open_fibers_m151_250.csv",
+      "sha256": "f71cb15133ecb4626698b90014c9d8578f1c375cf47f321d37fdfdae988f716d"
+    },
+    {
+      "path": "data/census/parity_triage_m101_150.csv",
+      "sha256": "86939768168f63532f80142b0c4612cb42a543654c34082343681a2d81eb4919"
+    },
+    {
+      "path": "data/lvalues/jobs/lcert_c18_e2b_jobs_m101_150.csv",
+      "sha256": "60e619868b5bdac49e59a4a164db84fa58909bc15e8e23167d304977643195f4"
+    },
+    {
+      "path": "data/lvalues/jobs/lcert_c18_large_jobs_m151_250.csv",
+      "sha256": "c987898ec66210f7b613a6bd7c6dfff9408c7479cb4b4c57a7ba44fbbd754b3d"
+    },
+    {
+      "path": "data/lvalues/jobs/lcert_c18_open_jobs_m151_250.csv",
+      "sha256": "b9d96798453c1386946c275f3c54e3623716160f7fc4aa5422ad97ad6ee82f2c"
+    },
+    {
+      "path": "data/lvalues/lcert_c18_batch2_m151_250.csv",
+      "sha256": "b682dfa8f3f41e0e820e085a618b76178ed4486dd96265c4a53ce98eb6a4af0e"
+    },
+    {
+      "path": "data/lvalues/lcert_c18_e2b_m101_150.csv",
+      "sha256": "5366e851c235c396aae42f7cd31192e5e3e70dd3fa91927c36d70fed7d91bf86"
+    },
+    {
+      "path": "docs/math/certified-l-values.md",
+      "sha256": "c283c7faa3f9f9b8c88a7cd460a0759691b12770df6c9475e0241ce03f30035c"
+    },
+    {
+      "path": "docs/math/face-exclusion.md",
+      "sha256": "b2ac86b68558de2238e2aaa78adc0d9a9cca538c5e0458ec9c40133f02a45376"
+    },
+    {
+      "path": "docs/math/parity-triage.md",
+      "sha256": "860330ab42247d516696e0d6cffdd760ff8d75268f5eb54cd891b8a658f4ef61"
+    },
+    {
+      "path": "lean/apcheck/APCheck/Check.lean",
+      "sha256": "87614f72561c2c6d050c333e65d866f52f94a0636cd4f62abb45e119b6185ff8"
+    },
+    {
+      "path": "lean/apcheck/README.md",
+      "sha256": "496d29d63a206f9944f92bd5adeff13f6d9cef16df0ce273481182f077cdafdf"
+    },
+    {
+      "path": "reports/cycles/cycle-18.md",
+      "sha256": "45817c7b9d9645ccc984c8b7c2bd17a6385901657bf1506965bc70a0839717f0"
+    },
+    {
+      "path": "reports/reviews/2026-12-22T2223-chatgpt-review-r028-r029/response.md",
+      "sha256": "6f2ebc75167c807a5ff7e7eba149326e6906c56de30f85daa6e4d8f909896ec0"
+    },
+    {
+      "path": "src/fiber_curves.py",
+      "sha256": "85c60dfd57dd67f9b4d0eddce03f8b25baf9bc3d8f944a88ae08b94dac133edf"
+    },
+    {
+      "path": "src/fiber_status.py",
+      "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
+    },
+    {
+      "path": "src/lcert/__init__.py",
+      "sha256": "72f12be32d8cc0434e800bf36c04ead086930f081a166fcdea034100c9faf916"
+    },
+    {
+      "path": "src/lcert/apgen.c",
+      "sha256": "396198fdfdb0be884024d4a6cade11cb58032fe91f4238329d3879fc002d2daf"
+    },
+    {
+      "path": "src/lcert/lcert.c",
+      "sha256": "79dbe96d1474aeda8cab2fce95f500bd2a36bec8a51df809092720a4da8fa46f"
+    },
+    {
+      "path": "src/lcert_census.py",
+      "sha256": "3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530"
+    },
+    {
+      "path": "src/parity_triage.py",
+      "sha256": "2c0a8e6edccb3e279ad17f30a43ef50f10475dc86f379261371291878c6a0916"
+    },
+    {
+      "path": "tests/test_apgen_properties.py",
+      "sha256": "77fee1ae67a1d4d53bd489005c6b0406583ddec2dc3f9993d7d7e1fe9d5e1c40"
+    },
+    {
+      "path": "tests/test_lcert.py",
+      "sha256": "70cf6df59233c6d6ee51832a236609e80fa771f959bddb63bb5b5f28bd9602a3"
+    },
+    {
+      "path": "tests/test_run_resumable.py",
+      "sha256": "88b2fc62b3913a1cfdb65c9f076c21e46f092c0c7ce4d64a5a38501285ae6483"
+    }
+  ],
+  "questions": [
+    "Follow-up to your review of 2026-12-22 23:17 (R-028, R-029). The commit is not yet public on GitHub; repository-<sha>.zip is a full snapshot (git archive). Install PARI/GP 2.19.1 and cypari2 if they are not installed (each time). Lean is needed only for Part 5, which is optional. Your R-028 point (first and third, not first two) has been corrected in the ledger; say whether the correction is accurate (see data/lvalues/lcert_c18_large_m151_250.csv.log.jsonl, 2026-12-22T22:58Z).",
+    "Part 1, R-030: certified L(E_2b, 1) != 0 on fibers with 101 <= m <= 150. E_2b (de Grey-Gibbs-Helm EF2) has torsion Z/2 x Z/8 and its rank 0 alone excludes the fiber (docs/math/face-exclusion.md). Check that argument, then recheck every certified row of data/lvalues/lcert_c18_e2b_m101_150.csv with an independent sum (model, conductor, root number, torsion 16; enclosure of L(E,1) away from 0), and recompute the counts and both open lists with src/fiber_status.py (which now has the test e2b_Lcert) and independently.",
+    "Part 2, the parity triage (docs/math/parity-triage.md, src/parity_triage.py, data/census/parity_triage_m101_150.csv): check the argument that for root number -1 every p^k-descent bound is at least 1, citing Dokchitser-Dokchitser, Ann. of Math. 172 (2010), Theorem 1.4 (p-parity for every E/Q and every p). Check that the eight fibers listed in reports/cycles/cycle-18.md section 3c have root number -1 on all eight curves, recompute a sample of rows, and say whether the BSD-floor comparison is described honestly as a heuristic.",
+    "Part 3, checkpoints in src/lcert/__init__.py (run_sum_apgen, ap_chunks, ap_cache_dir): check that counting the primes in chunks kept on disk, with one or two counting processes and after a restart from a partial cache, gives lcert.c exactly the stream of one apgen over [2, B]; look for any way a stale, partial or foreign cache file could be used. Also check the fix in src/fiber_curves.py run_resumable (an empty output file now gets a header) and tests/test_run_resumable.py.",
+    "Part 4, new tests: tests/test_apgen_properties.py (Hasse bound, torsion dividing p + 1 - a_p, isogeny invariance, quadratic twist rule) and the Sha-4 known answers in tests/test_lcert.py (571a1, 960d1). Say whether each property is a theorem as stated (good primes, p >= 5, the twist's own bad primes) and whether the tests would catch a wrong a_p.",
+    "Part 5 (optional; Lean 4 v4.37.0-rc1, the pins in lean/apcheck/lake-manifest.json): build lean/apcheck as its README says, report the #print axioms output of APCheck/Check.lean, and read the statements of fastCheck_eq, fastCheck_sound, wordCheck_eq and wordCheck_sound against verified-lcalc's pointOrderTraceCheck_sound. Say what they do and do not prove."
+  ]
+}

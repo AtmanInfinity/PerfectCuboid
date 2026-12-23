@@ -1,0 +1,176 @@
+[
+  {
+    "path": "data/census/jobs/undecided_after_r027_m151_250.csv",
+    "expected": "a6eab37ec065039798b5033d8ec3501ba06857a4cad674cdffb145f7aa1824b1",
+    "actual": "a6eab37ec065039798b5033d8ec3501ba06857a4cad674cdffb145f7aa1824b1",
+    "bytes": 4471
+  },
+  {
+    "path": "data/census/jobs/undecided_after_r029_conditional_m101_150.csv",
+    "expected": "ae3cbf0665e6d276129b6aff7268f9bc2dba93a4ae2c5c9d5b17daa97cc68e53",
+    "actual": "ae3cbf0665e6d276129b6aff7268f9bc2dba93a4ae2c5c9d5b17daa97cc68e53",
+    "bytes": 775
+  },
+  {
+    "path": "data/census/jobs/undecided_after_r029_m101_150.csv",
+    "expected": "52e0f2668144f42f924f35d31fdc5edc8f99fcb0d5f9eaa9b50a2fba08e0a324",
+    "actual": "52e0f2668144f42f924f35d31fdc5edc8f99fcb0d5f9eaa9b50a2fba08e0a324",
+    "bytes": 845
+  },
+  {
+    "path": "data/census/open_fibers_conditional_m101_150.csv",
+    "expected": "dfac7fc49ff3c0029af57e00d9bc232cf22749d33176829a689dafea8f9190d2",
+    "actual": "dfac7fc49ff3c0029af57e00d9bc232cf22749d33176829a689dafea8f9190d2",
+    "bytes": 741
+  },
+  {
+    "path": "data/census/open_fibers_m101_150.csv",
+    "expected": "ec2419630b846922a0b2b892dfccfdbece072e6ab691f37d98302256afd13335",
+    "actual": "ec2419630b846922a0b2b892dfccfdbece072e6ab691f37d98302256afd13335",
+    "bytes": 811
+  },
+  {
+    "path": "data/census/open_fibers_m151_250.csv",
+    "expected": "f71cb15133ecb4626698b90014c9d8578f1c375cf47f321d37fdfdae988f716d",
+    "actual": "f71cb15133ecb4626698b90014c9d8578f1c375cf47f321d37fdfdae988f716d",
+    "bytes": 4320
+  },
+  {
+    "path": "data/census/parity_triage_m101_150.csv",
+    "expected": "86939768168f63532f80142b0c4612cb42a543654c34082343681a2d81eb4919",
+    "actual": "86939768168f63532f80142b0c4612cb42a543654c34082343681a2d81eb4919",
+    "bytes": 75966
+  },
+  {
+    "path": "data/lvalues/jobs/lcert_c18_e2b_jobs_m101_150.csv",
+    "expected": "60e619868b5bdac49e59a4a164db84fa58909bc15e8e23167d304977643195f4",
+    "actual": "60e619868b5bdac49e59a4a164db84fa58909bc15e8e23167d304977643195f4",
+    "bytes": 75
+  },
+  {
+    "path": "data/lvalues/jobs/lcert_c18_large_jobs_m151_250.csv",
+    "expected": "c987898ec66210f7b613a6bd7c6dfff9408c7479cb4b4c57a7ba44fbbd754b3d",
+    "actual": "c987898ec66210f7b613a6bd7c6dfff9408c7479cb4b4c57a7ba44fbbd754b3d",
+    "bytes": 1947
+  },
+  {
+    "path": "data/lvalues/jobs/lcert_c18_open_jobs_m151_250.csv",
+    "expected": "b9d96798453c1386946c275f3c54e3623716160f7fc4aa5422ad97ad6ee82f2c",
+    "actual": "b9d96798453c1386946c275f3c54e3623716160f7fc4aa5422ad97ad6ee82f2c",
+    "bytes": 6050
+  },
+  {
+    "path": "data/lvalues/lcert_c18_batch2_m151_250.csv",
+    "expected": "b682dfa8f3f41e0e820e085a618b76178ed4486dd96265c4a53ce98eb6a4af0e",
+    "actual": "b682dfa8f3f41e0e820e085a618b76178ed4486dd96265c4a53ce98eb6a4af0e",
+    "bytes": 14583
+  },
+  {
+    "path": "data/lvalues/lcert_c18_e2b_m101_150.csv",
+    "expected": "5366e851c235c396aae42f7cd31192e5e3e70dd3fa91927c36d70fed7d91bf86",
+    "actual": "5366e851c235c396aae42f7cd31192e5e3e70dd3fa91927c36d70fed7d91bf86",
+    "bytes": 704
+  },
+  {
+    "path": "docs/math/certified-l-values.md",
+    "expected": "c283c7faa3f9f9b8c88a7cd460a0759691b12770df6c9475e0241ce03f30035c",
+    "actual": "c283c7faa3f9f9b8c88a7cd460a0759691b12770df6c9475e0241ce03f30035c",
+    "bytes": 10209
+  },
+  {
+    "path": "docs/math/face-exclusion.md",
+    "expected": "b2ac86b68558de2238e2aaa78adc0d9a9cca538c5e0458ec9c40133f02a45376",
+    "actual": "b2ac86b68558de2238e2aaa78adc0d9a9cca538c5e0458ec9c40133f02a45376",
+    "bytes": 5038
+  },
+  {
+    "path": "docs/math/parity-triage.md",
+    "expected": "860330ab42247d516696e0d6cffdd760ff8d75268f5eb54cd891b8a658f4ef61",
+    "actual": "860330ab42247d516696e0d6cffdd760ff8d75268f5eb54cd891b8a658f4ef61",
+    "bytes": 3030
+  },
+  {
+    "path": "lean/apcheck/APCheck/Check.lean",
+    "expected": "87614f72561c2c6d050c333e65d866f52f94a0636cd4f62abb45e119b6185ff8",
+    "actual": "87614f72561c2c6d050c333e65d866f52f94a0636cd4f62abb45e119b6185ff8",
+    "bytes": 6505
+  },
+  {
+    "path": "lean/apcheck/README.md",
+    "expected": "496d29d63a206f9944f92bd5adeff13f6d9cef16df0ce273481182f077cdafdf",
+    "actual": "496d29d63a206f9944f92bd5adeff13f6d9cef16df0ce273481182f077cdafdf",
+    "bytes": 2072
+  },
+  {
+    "path": "reports/cycles/cycle-18.md",
+    "expected": "45817c7b9d9645ccc984c8b7c2bd17a6385901657bf1506965bc70a0839717f0",
+    "actual": "45817c7b9d9645ccc984c8b7c2bd17a6385901657bf1506965bc70a0839717f0",
+    "bytes": 16169
+  },
+  {
+    "path": "reports/reviews/2026-12-22T2223-chatgpt-review-r028-r029/response.md",
+    "expected": "6f2ebc75167c807a5ff7e7eba149326e6906c56de30f85daa6e4d8f909896ec0",
+    "actual": "6f2ebc75167c807a5ff7e7eba149326e6906c56de30f85daa6e4d8f909896ec0",
+    "bytes": 2371
+  },
+  {
+    "path": "src/fiber_curves.py",
+    "expected": "85c60dfd57dd67f9b4d0eddce03f8b25baf9bc3d8f944a88ae08b94dac133edf",
+    "actual": "85c60dfd57dd67f9b4d0eddce03f8b25baf9bc3d8f944a88ae08b94dac133edf",
+    "bytes": 14278
+  },
+  {
+    "path": "src/fiber_status.py",
+    "expected": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61",
+    "actual": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61",
+    "bytes": 9627
+  },
+  {
+    "path": "src/lcert/__init__.py",
+    "expected": "72f12be32d8cc0434e800bf36c04ead086930f081a166fcdea034100c9faf916",
+    "actual": "72f12be32d8cc0434e800bf36c04ead086930f081a166fcdea034100c9faf916",
+    "bytes": 15148
+  },
+  {
+    "path": "src/lcert/apgen.c",
+    "expected": "396198fdfdb0be884024d4a6cade11cb58032fe91f4238329d3879fc002d2daf",
+    "actual": "396198fdfdb0be884024d4a6cade11cb58032fe91f4238329d3879fc002d2daf",
+    "bytes": 18588
+  },
+  {
+    "path": "src/lcert/lcert.c",
+    "expected": "79dbe96d1474aeda8cab2fce95f500bd2a36bec8a51df809092720a4da8fa46f",
+    "actual": "79dbe96d1474aeda8cab2fce95f500bd2a36bec8a51df809092720a4da8fa46f",
+    "bytes": 7606
+  },
+  {
+    "path": "src/lcert_census.py",
+    "expected": "3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530",
+    "actual": "3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530",
+    "bytes": 8360
+  },
+  {
+    "path": "src/parity_triage.py",
+    "expected": "2c0a8e6edccb3e279ad17f30a43ef50f10475dc86f379261371291878c6a0916",
+    "actual": "2c0a8e6edccb3e279ad17f30a43ef50f10475dc86f379261371291878c6a0916",
+    "bytes": 3883
+  },
+  {
+    "path": "tests/test_apgen_properties.py",
+    "expected": "77fee1ae67a1d4d53bd489005c6b0406583ddec2dc3f9993d7d7e1fe9d5e1c40",
+    "actual": "77fee1ae67a1d4d53bd489005c6b0406583ddec2dc3f9993d7d7e1fe9d5e1c40",
+    "bytes": 2036
+  },
+  {
+    "path": "tests/test_lcert.py",
+    "expected": "70cf6df59233c6d6ee51832a236609e80fa771f959bddb63bb5b5f28bd9602a3",
+    "actual": "70cf6df59233c6d6ee51832a236609e80fa771f959bddb63bb5b5f28bd9602a3",
+    "bytes": 6905
+  },
+  {
+    "path": "tests/test_run_resumable.py",
+    "expected": "88b2fc62b3913a1cfdb65c9f076c21e46f092c0c7ce4d64a5a38501285ae6483",
+    "actual": "88b2fc62b3913a1cfdb65c9f076c21e46f092c0c7ce4d64a5a38501285ae6483",
+    "bytes": 2455
+  }
+]

@@ -1,0 +1,28 @@
+PARI stack size set to 400000000 bytes, maximum size set to 1500000256
+{"m": 142, "n": 65, "curve": "e2b", "checked": 353, "mismatches": []}
+{"m": 108, "n": 37, "curve": "e2b", "checked": 381, "mismatches": []}
+{"m": 104, "n": 81, "curve": "e2b", "checked": 393, "mismatches": []}
+{"m": 147, "n": 4, "curve": "e2b", "checked": 361, "mismatches": []}
+{"m": 104, "n": 31, "curve": "e2b", "checked": 357, "mismatches": []}
+{"m": 112, "n": 57, "curve": "e2b", "checked": 357, "mismatches": []}
+{"m": 151, "n": 142, "curve": "e_plus", "checked": 369, "mismatches": []}
+{"m": 153, "n": 46, "curve": "uv", "checked": 383, "mismatches": []}
+{"m": 156, "n": 67, "curve": "e_plus", "checked": 389, "mismatches": []}
+{"m": 156, "n": 125, "curve": "e_plus", "checked": 404, "mismatches": []}
+{"m": 173, "n": 24, "curve": "uv", "checked": 376, "mismatches": []}
+{"m": 177, "n": 16, "curve": "e_minus", "checked": 386, "mismatches": []}
+{"m": 179, "n": 108, "curve": "e_minus", "checked": 371, "mismatches": []}
+{"m": 181, "n": 44, "curve": "uv", "checked": 390, "mismatches": []}
+{"m": 182, "n": 73, "curve": "uv", "checked": 359, "mismatches": []}
+{"m": 196, "n": 41, "curve": "uv", "checked": 373, "mismatches": []}
+{"m": 200, "n": 153, "curve": "e_minus", "checked": 362, "mismatches": []}
+{"m": 200, "n": 197, "curve": "e_plus", "checked": 373, "mismatches": []}
+{"m": 211, "n": 120, "curve": "e_minus", "checked": 377, "mismatches": []}
+{"m": 212, "n": 105, "curve": "e_minus", "checked": 371, "mismatches": []}
+{"m": 216, "n": 137, "curve": "e_plus", "checked": 372, "mismatches": []}
+{"m": 218, "n": 43, "curve": "uv", "checked": 382, "mismatches": []}
+{"m": 225, "n": 208, "curve": "e_minus", "checked": 380, "mismatches": []}
+{"m": 229, "n": 150, "curve": "uv", "checked": 391, "mismatches": []}
+{"m": 237, "n": 106, "curve": "uv", "checked": 394, "mismatches": []}
+{"m": 243, "n": 20, "curve": "uv", "checked": 391, "mismatches": []}
+total 9795
