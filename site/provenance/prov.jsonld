@@ -1225,7 +1225,7 @@
       "rdfs:label": "src/lcert/__init__.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/lcert/__init__.py",
-      "pc:sha256": "cec6fecbda7e15bd8ef9691bae56798e23aff40239f7fe92f5c5a1b67c25b091"
+      "pc:sha256": "d534720ef1e8a5d37fa248c324b51d6f7f7a589dcdeb853b63392b6053597944"
     },
     {
       "@id": "pc:file/src/lcert/apgen.c",
@@ -1345,7 +1345,7 @@
       "rdfs:label": "tests/test_lcert_exact_bounds.py",
       "pc:kind": "verification-evidence",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_lcert_exact_bounds.py",
-      "pc:sha256": "e7e6cd3b0e07fadfbecd715e3dbb69d9feb2c724066079a220fb17d5157f2546"
+      "pc:sha256": "4ec805ad66077844171d73a6c4ce4ef814785b68e4284a295fd5e28da8885541"
     },
     {
       "@id": "pc:file/tests/test_magma_descent.py",

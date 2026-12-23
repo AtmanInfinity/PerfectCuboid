@@ -22,17 +22,17 @@
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "8c695e57d37bf9de232769b4111da2cb322ae90ebd0c32e2b94c702d1fe02ae4"
+      "sha256": "5597a86f2f7b04c95cf62f33c005f7acf1d3b7a89e4fd3e7ac3128515ebf4ee5"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/provenance/prov.jsonld",
-      "sha256": "1da1bab525316e29f1c61a5b18e1ec48d24453dc3bd3f440a4b5f6d0e6fd966f"
+      "sha256": "4ed322ebe6abbf06c9b74b012ec446aa0cdeb1163c296da3ec5e763a3f4fdc59"
     },
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "8d6692eeda3c0890e5ebc14ff25855928cfe3d8852a0ff2723e4d4ae1e7f1576"
+      "sha256": "b4be8fb77b991459863cb47d5e6e77547975aeac529231523381c1c6b2b335f6"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -73,7 +73,7 @@
       "id": "agent-citizenship",
       "path": "docs/conventions/agent-citizenship.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/agent-citizenship.md",
-      "sha256": "56fdcb7a8337c2cb0003a8f239c74098d20092c0571d0651de51856b7382ffc0",
+      "sha256": "1c4fe2d34defbd9596bfb162f9c091e6a5d3a80f0ea40360f157fdd8c280500d",
       "purpose": "Multi-agent stewardship rules, discovery surfaces, OKF/PROV/RO-Crate/FAIR alignment, and A2A deferral policy."
     },
     {
@@ -87,7 +87,7 @@
       "id": "layout",
       "path": "docs/conventions/layout.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/layout.md",
-      "sha256": "4a49f412358574ddee6ae8492f4afc5e15f47705a843ef284bbd5baadba13fb2",
+      "sha256": "f2ec2b849ad862cb4b717f6cd09991c7844f96b4562efc0f679b128353b0800a",
       "purpose": "Research-compendium folder allowlist, file naming rules, and excluded artifact policy."
     },
     {
@@ -804,7 +804,7 @@
   },
   "ledger_summary": {
     "path": "results/ledger.json",
-    "sha256": "e92640140b0c2c5327a0e29ff98c98459aec90762a8efd7f3a5d52ebffdb45fd",
+    "sha256": "084e2b28b799a77233f0a4ecc5aa33616c62eb66d9be24c64f77ee1f88b18919",
     "total_results": 31,
     "latest_id": "R-031",
     "by_status": {
