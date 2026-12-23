@@ -1,0 +1,11 @@
+--- snapshot/src/bseries.py	2026-12-23 07:37:17.000000000 -0500
++++ review-new/mutation/bseries.py	2026-12-23 09:46:43.634522012 -0500
+@@ -267,7 +267,7 @@
+         for k in range(n, N):
+             acc += g.c[k] * pari.binomial(k, n) * a ** (k - n)
+         h.append(acc * pari(p) ** (j * n))
+-    tail_err = [g.s * N + g.b + j * n for n in range(N)]
++    tail_err = [g.s * N + g.b + j * n + 1 for n in range(N)]
+     out = BSeries(pari, p, h, g.s + j, g.b, 0)
+     out.err = tail_err
+     return out

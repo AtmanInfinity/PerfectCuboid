@@ -1470,6 +1470,12 @@
           "method": "Independent review at commit 70dd96c of the repair of gap (b) (docs/math/covering-qc-local-sets.md): Lemma A, Claim C and Claim E reproved; target inclusion on the 59 fibers confirmed independently (odd primes by a root-trie enumeration and breakpoint audit, q = 2 by class splitting and from Bianchi's tables). Disputed as written for Lemma B at branch values and the tail scan's missing bound, both since corrected. Gap (a) not reviewed here; R-019 stays withdrawn",
           "outcome": "disputed",
           "evidence": "reports/reviews/2026-12-23T0903-chatgpt-review-r019-local-sets/REPORT.md"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model 6 Luna, reasoning Extra High",
+          "method": "Independent review at commit d057c06 of the repair of gap (a) (docs/math/covering-qc-root-counts.md, src/bseries.py, src/covering_qc_series.py): Strassmann and Hensel reasoning, disk coordinates and the limit at W confirmed; (101, 4) reproduced (84 candidates, 0 after the sieve). Disputed for the integrality of sigma/t, the unchecked precision of k mod p^2, the error omitted by compose_small, the windowed tail bound and the generators on each disk, since corrected. R-019 stays withdrawn",
+          "outcome": "disputed",
+          "evidence": "reports/reviews/2026-12-23T0939-chatgpt-review-r019-root-counts/REPORT.md"
         }
       ],
       "first_cycle": 13,

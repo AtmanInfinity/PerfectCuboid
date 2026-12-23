@@ -1,0 +1,28 @@
+sum p 5 checked 38 coefficients envelope 1/2 -1/2 0
+product p 5 checked 38 coefficients envelope 1/2 -1 0
+sum p 5 checked 38 coefficients envelope 1/2 -1/2 1
+product p 5 checked 38 coefficients envelope 1/2 -1 2
+sum p 5 checked 38 coefficients envelope 1/2 -1/2 2
+product p 5 checked 38 coefficients envelope 1/2 -1 4
+inverse p 5 checked 38 coefficients envelope 1 0 0
+refit p 5 checked 38 coefficients envelope 1/2 0 0
+log p 5 checked 38 coefficients envelope 1 0 1
+reciprocal p 5 checked 38 coefficients envelope 1 0 0
+sqrt p 5 checked 38 coefficients envelope 1 0 0
+shift 5 all 7 omitted-tail errors bounded
+compose_small reciprocal p 5 checked 38 coefficients envelope 1 0 0
+compose_small log minus constant p 5 checked 38 coefficients envelope 1 1 0
+sum p 11 checked 38 coefficients envelope 1/2 -1/2 0
+product p 11 checked 38 coefficients envelope 1/2 -1 0
+sum p 11 checked 38 coefficients envelope 1/2 -1/2 1
+product p 11 checked 38 coefficients envelope 1/2 -1 2
+sum p 11 checked 38 coefficients envelope 1/2 -1/2 2
+product p 11 checked 38 coefficients envelope 1/2 -1 4
+inverse p 11 checked 38 coefficients envelope 1 0 0
+refit p 11 checked 38 coefficients envelope 1/2 0 0
+log p 11 checked 38 coefficients envelope 1 0 1
+reciprocal p 11 checked 38 coefficients envelope 1 0 0
+sqrt p 11 checked 38 coefficients envelope 1 0 0
+shift 11 all 7 omitted-tail errors bounded
+compose_small reciprocal p 11 checked 38 coefficients envelope 1 0 0
+compose_small log minus constant p 11 checked 38 coefficients envelope 1 1 0

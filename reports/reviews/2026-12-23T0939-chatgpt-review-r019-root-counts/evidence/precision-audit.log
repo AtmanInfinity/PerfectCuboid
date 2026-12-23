@@ -1,0 +1,3 @@
+PARI stack size set to 1000000000 bytes, maximum size set to 3000000512
+ordinary quotient precision histogram {'28': 16}
+weierstrass quotient precision histogram {'39': 34, '38': 34}

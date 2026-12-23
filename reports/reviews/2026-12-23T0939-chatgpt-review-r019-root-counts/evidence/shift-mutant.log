@@ -1,0 +1,29 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________________ test_shift_tail_bound _____________________________
+
+    def test_shift_tail_bound():
+        p=11
+        P=Pari()
+        # Exact polynomial f(T)=11^3 T^3, with only coefficients 0..2 stored.
+        f=BSeries(P,p,[P(0)]*3,1,0)
+        h=shift(f,1,1)
+        true_constant=P(p)**3
+        observed=int(P.valuation(true_constant-h.c[0],p))
+>       assert observed >= h.err[0], (observed,h.err[0])
+E       AssertionError: (3, Fraction(4, 1))
+E       assert 3 >= Fraction(4, 1)
+
+review-new/evidence/test_shift_tail.py:12: AssertionError
+=============================== warnings summary ===============================
+../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED review-new/evidence/test_shift_tail.py::test_shift_tail_bound - Assert...
+1 failed, 1 warning in 0.07s

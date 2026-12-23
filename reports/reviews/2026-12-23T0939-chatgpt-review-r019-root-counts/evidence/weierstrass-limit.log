@@ -1,0 +1,5 @@
+ratio of leading parameters r/z at z^2=r: z
+PARI stack size set to 1000000000 bytes, maximum size set to 3000000512
+roots (120846049, -120846049, 87928129) change scales u1,u2 4 43972
+xw 10993 kappa+ 1 kappa- -1
+xw 9377 kappa+ 9377/10993 kappa- -9377/10993

@@ -1,0 +1,117 @@
+{
+  "repository": "https://github.com/AtmanInfinity/PerfectCuboid",
+  "commit": "d057c061e720fca6e7f0fec4c42450fe9bafadcd",
+  "date": "2026-12-23",
+  "claims": [
+    {
+      "id": "R-019",
+      "statement": "Withdrawn 2026-12-21 (GAP-FOUND). The four E_tr L-values are on the wrongly twisted curve; the E_- L-value on (145,48) is correct and is carried into R-020. The 79 quadratic Chabauty exclusions are not established: the p-adic root counts are not proved complete (roots_of_series checks only the last three computed coefficients, which does not bound the series tail), and the closed-form local height set fails at q = 17 on (107,84), where E_UV has type I_4 and the point reduces to the singular point. Original statement, kept for the record: On the 106 fibers with 101 ≤ m ≤ 150 left undecided by R-018, three clean-room methods exclude 84 further fibers: (1) certified central L-values (src/lcert, N ≤ 1.83 × 10^15) exclude 5 fibers (4 E_tr, 1 E_-); (2) 2-torsion translated covering bielliptic quadratic Chabauty on X_pm, X_puv, X_muv with closed-form minimal-model local-height sets and full-group B-saturated Bruin-Stoll Mordell-Weil sieving (src/covering_qc.py, guarded by R-017 other_classes = 0) excludes 53 fibers (29 X_pm, 14 X_muv, 10 X_puv); (3) unified X = T^2 quadratic Chabauty on pairs in {E_UV, E_UW, E_VW, E_2a} with C_{U,V,W}(F_ell) Mordell-Weil sieving (src/t2_qc.py, unconditional on C_{U,V,W}) excludes 26 fibers (12 uw_vw, 5 vw_e2a, 4 uv_vw, 2 uv_uw, 2 uw_e2a, 1 uv_e2a). Together with R-013, R-015, R-016, R-017, and R-018: 2,520 of 2,542 fibers excluded (99.13%), 22 undecided.",
+      "status": "GAP-FOUND",
+      "evidence": [
+        "data/lvalues/covering_lcert_r019_m101_150.csv",
+        "data/lvalues/jobs/covering_lcert_r019_m101_150_jobs.csv",
+        "data/census/covering_qc_m101_150.csv",
+        "data/census/t2_qc_m101_150.csv",
+        "src/covering_qc.py",
+        "src/t2_qc.py",
+        "src/lcert_census.py",
+        "src/fiber_status.py",
+        "docs/math/covering-bielliptic-qc.md",
+        "docs/math/covering-exclusions.md",
+        "docs/math/certified-l-values.md"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "data/census/covering_qc_m101_150.csv",
+      "sha256": "ec03fcfea2d8d511196c1d5e124ba5af9f89b1bc7d9c748cece5b8c7f594556e"
+    },
+    {
+      "path": "data/census/t2_qc_m101_150.csv",
+      "sha256": "59ab64d99ba6133db7c6f95241268deacfe5853f40c571ba1256e182f5788507"
+    },
+    {
+      "path": "data/lvalues/covering_lcert_r019_m101_150.csv",
+      "sha256": "cebf2be467d96c42e57020368baf629331db0c55d441f893e0288a8107bfa8e9"
+    },
+    {
+      "path": "data/lvalues/jobs/covering_lcert_r019_m101_150_jobs.csv",
+      "sha256": "92575cd86acbeab89a00df04c323e9d7d6331e3f2c9469ba60b4d03b1d152346"
+    },
+    {
+      "path": "docs/math/certified-l-values.md",
+      "sha256": "c283c7faa3f9f9b8c88a7cd460a0759691b12770df6c9475e0241ce03f30035c"
+    },
+    {
+      "path": "docs/math/covering-bielliptic-qc.md",
+      "sha256": "8f914ec99687bbb38139c60a5c34424443e7df1034262b53e04c9225b7b4ce51"
+    },
+    {
+      "path": "docs/math/covering-exclusions.md",
+      "sha256": "180197017e55e623db5e9bc2b225719f36f36fce0523ff59143f766ead20a12f"
+    },
+    {
+      "path": "docs/math/covering-qc-local-sets.md",
+      "sha256": "d96703f6ecfd3a04263ef258a1c6a0c758438c1090735442ab7dd7041fad0dfa"
+    },
+    {
+      "path": "docs/math/covering-qc-root-counts.md",
+      "sha256": "39c55fd83a638bc21a6c1c77e09b0dd0223d6f477ccc0a312774d60b77d57a0b"
+    },
+    {
+      "path": "docs/math/parity-triage.md",
+      "sha256": "860330ab42247d516696e0d6cffdd760ff8d75268f5eb54cd891b8a658f4ef61"
+    },
+    {
+      "path": "reports/literature/references.bib",
+      "sha256": "054062de0363fc00be01885e305fc15f5f8babec0e92551812fa00aa0e4b3dcc"
+    },
+    {
+      "path": "src/bseries.py",
+      "sha256": "5e296412808e343770a5e598d1c24bc701f449735daa2453fdb8e1e3b735cb39"
+    },
+    {
+      "path": "src/covering_qc.py",
+      "sha256": "a1cb83aa20770116b7b1aaf43ce2a4136b7605c28b80bd2e142544d2fec9298c"
+    },
+    {
+      "path": "src/covering_qc_series.py",
+      "sha256": "047b3aa3d5e9b564b182690075efdb57cdb03b36121024b83cdb40e53c7ab71d"
+    },
+    {
+      "path": "src/fiber_status.py",
+      "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
+    },
+    {
+      "path": "src/lcert_census.py",
+      "sha256": "3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530"
+    },
+    {
+      "path": "src/local_heights.py",
+      "sha256": "3cf9d7663e15b712cf1fb0ef110fd2dc39d359d93d1350b69b7be4eefb8beec2"
+    },
+    {
+      "path": "src/t2_qc.py",
+      "sha256": "02fc45f072ee01d429dc515197eccd81896edfff531882adf451b6ba1a6345c1"
+    },
+    {
+      "path": "tests/test_bseries.py",
+      "sha256": "6c7b288965854aa1e0e01abec64b835141ea3b3e1b1664c62069febb0a92a208"
+    },
+    {
+      "path": "tests/test_covering_qc_series.py",
+      "sha256": "204bee52651d48def54bdf2efa2b993202a210d319878cc9024fd5fe4d710625"
+    }
+  ],
+  "questions": [
+    "Review of a repair, not of a counted result. R-019 (ledger status GAP-FOUND; its exclusions are withdrawn from the counts) has two gaps in its covering-curve quadratic Chabauty: (a) the old roots_of_series truncates rho - target with no bound on the omitted tail; (b) the bad-prime local height sets were not proved. This package is gap (a) only, at the commit named in the prompt; gap (b) is a separate package. It replaces the earlier gap-(a) package (review-package-2026-12-23T1112Z), which predates a sign correction in 'rho(W) is a target' (local commit d057c06); please review this version only. No fiber is counted on either repair, and nothing here claims any exclusion. The commit is not yet public on GitHub; repository-<sha>.zip is a full git-archive snapshot of it, without the .git folder, so the repository's Git layout check will not run (run the tests directly). Install PARI/GP 2.19.1 and cypari2 if they are not installed. Lean is not needed for this review. The main documents are docs/math/covering-qc-root-counts.md and src/bseries.py and src/covering_qc_series.py; src/covering_qc.py is the R-019 code, pinned by its ledger checksums and deliberately unchanged.",
+    "Part 1, series with proved bounds (src/bseries.py, tests/test_bseries.py). Each BSeries keeps N coefficients and a bound ord_p(c_k) >= s k + b - e floor(log_p k) for every k. Check each rule independently: sums, products, inverses, refit to a smaller slope, compose_unit_series (log(1+u), 1/(1+u), sqrt(1+u) at odd p), compose_small with drop_constant, and shift with its omitted-tail error. Is any rule stated or implemented too strongly, or used outside its hypotheses (for example on a series whose constant term is not a unit, or at p = 2 or 3)? Please also try at least one deliberate mutation (weaken or strengthen one rule by one unit) and say whether the tests catch it.",
+    "Part 2, building rho ('Building rho' in the root-counts doc, and covering_qc_series.ordinary_disk and weierstrass_disk). The doc uses the Mazur-Tate sigma function (mazurtate1991, as recalled in blakestad2023, Section 3): on a short Weierstrass model at p > 3, sigma is odd in t with p-integral coefficients. It then argues that the code's sigma, built from PARI's ellpadics2, differs from it by exp(delta z^2 / 2) with delta p-integral, so the integrality bounds carry over. Is that argument correct, including the model change to the short model? On Weierstrass disks, are the coordinates X = x_w + g(Y^2) with g = T^2 H, and the cancellation of log t against log psi_2, handled correctly?",
+    "Part 3, counting roots ('Counting roots'; strassmann, strassmann_err, verify_roots, refine_for_k). Strassmann's theorem is applied to the truncated series with the proved tail bound. verify_roots returns 0 roots, 1 root, or a split into smaller classes; a single root is claimed to lie in Z_p. refine_for_k claims that the pair (k_1, k_2) mod p^2 is constant on each final class. Is anything missing for the count of zeros of rho - target on each disk to be a proof (for example: the Newton-polygon edge cases, roots on the boundary of a class, or the precision of the target itself)?",
+    "Part 4, 'rho(W) is a target' (corrected in d057c06). At a rational Weierstrass point W both Q_i are the origin, so the identity rho(P) = -sum_q F_q(P) is extended by continuity. The corrected text uses the normalisation of Lemma A in docs/math/covering-qc-local-sets.md: near O, lambda_q(Q) = +max(0, -v_q(x)) log_p q = +2 v_q(t) log_p q at q != p, and lambda_p(Q) = -2 log_p t + O(t), derived from the formula the code uses for lambda_p. With kappa = lim t(Q_1)/t(Q_2), which is rational, it gets F_q(W) = 2 v_q(kappa) log_p q and F_p(W) = -2 log_p kappa, and the product formula gives rho(W) = -sum_q F_q(W). Check the signs, the leading terms, the claim that kappa is a nonzero rational, and the handling of model constants. Also check the Weierstrass double root: the code asserts H(0) != 0 and counts every other root of H; is that enough?",
+    "Part 5, the sieve on proved input ('The sieve on proved input'; run_qc_proved in src/covering_qc_series.py, and tests/test_covering_qc_series.py). run_qc_proved is meant to equal CoveringQC.run_qc with only the root handling replaced by the proved counts. Check that nothing else differs, and that passing its candidate set to the unchanged mw_sieve is sound. The doc reports, on (101, 4) X_pm at p = 11, 84 candidates equal to the old code's and no survivors after the sieve (primes 929, 947, 167, 2909, 2963). Please recompute this, or say how far you got. The doc states that this would exclude (101, 4) only if both repairs and the rest of the R-019 pipeline hold up; is that conditional statement correct and complete? Name anything else the exclusion would still depend on.",
+    "Part 6 (optional): recompute the root counts on one or more disks independently of src/covering_qc_series.py (for example with your own series code, or a different working precision), for (101, 4) X_pm at p = 11 or another fiber listed in the 'Check' section. Report the model, settings and code you used, and any difference from the stored results.",
+    "Part 7: prior work. Name any published or public work that already contains these bounds or this root-counting method for covering-curve quadratic Chabauty (for example in bianchi2020, the Balakrishnan-Dogra papers, or the Magma or Sage QC code), so that the project credits it."
+  ]
+}

@@ -1,0 +1,9 @@
+PARI stack size set to 1000000000 bytes, maximum size set to 3000000512
+ordinary targets 9 unproved 0 different 0 envelope ('1/2', '-2', 0)
+weierstrass targets 36 unproved 0 different 0 envelope ('1/4', '-3/2', 0)
+('1/2', '1', 0, False, 101, 40, 40) 1
+('1/2', '1/2', 0, True, 157, 18, 30) 2
+('1/2', '1/2', 1, False, 161, 18, 30) 6
+('1/4', '3/2', 1, False, 68, 40, 40) 2
+('1/4', '3/4', 0, True, 134, 40, 40) 2
+('1/4', '3/4', 1, False, 137, 40, 40) 4
