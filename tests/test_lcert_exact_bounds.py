@@ -68,7 +68,10 @@ def test_stored_certificates_survive_exact_bounds(pari):
         _, tail = bounds(pari, int(r["conductor"]), int(r["terms"]))
         assert tail <= Fraction(r["tail_bound"]) * (1 + Fraction(1, 10**6)), (name, r["m"], r["n"], r["curve"])
         s = abs(Fraction(r["S"])) - Fraction(math.ulp(float(r["S"])))      # allow for the stored S's rounding
-        assert s > tail + Fraction(r["round_bound"]), (name, r["m"], r["n"], r["curve"])
+        # rows summed before 2026-12-22 store the bounds rounded to nearest, not upward (review of
+        # 2026-12-23): one unit in the last place above the stored value covers either rounding
+        rb = Fraction(r["round_bound"]) + Fraction(math.ulp(float(r["round_bound"])))
+        assert s > tail + rb, (name, r["m"], r["n"], r["curve"])
 
 
 def test_stored_bounds_round_outward():

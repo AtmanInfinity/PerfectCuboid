@@ -138,7 +138,12 @@ wheel of 32-bit integers (about 1.07 bytes per term); |a_n| ≤ d(n)√n < 1.3 �
 (d(n) ≤ 1,920 there, the most being at the highly composite 3,491,888,400) is checked as
 it goes. The terms are added in the same order with the same operations as before, so the output is
 unchanged; the driver streams the a_p range by range. B = 10⁹ needs about 1.1 GB in all, so two
-curves fit in 8 GB at once. Stored tail and rounding bounds are rounded upward to binary64.
+curves fit in 8 GB at once. Since 2026-12-22 (commit `ebe76c3`) stored tail and rounding bounds are
+rounded upward to binary64; rows summed before that store them rounded to nearest, so a stored bound can
+be one unit in the last place below the exact one (438 of the 1,329 rows of `data/lvalues/lcert*.csv`,
+found by the review of 2026-12-23). So the certificates do not rest on the stored bounds:
+`tests/test_lcert_exact_bounds.py` rechecks every stored certificate against the exact tail bound,
+recomputed by `lcert.bounds`, and the stored rounding bound plus one unit in the last place.
 The rounding argument covers B ≤ 4 · 10⁹ (raised from 10⁹ in Cycle 18, when the memory allowed it;
 n then still fits in an unsigned 32-bit integer), so curves that need more terms are refused before
 any work. B = 4 · 10⁹ needs about 4.3 GB.
