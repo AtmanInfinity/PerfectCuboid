@@ -65,8 +65,11 @@ $s p^r (p - 1) \ge e$ the blocks only increase), not a window of indices.
   the precisions used $\varepsilon < 10^{-10}$. (The first version claimed the factor integral because
   $\operatorname{ord}(\delta) \ge 1$; that holds in $z$ but not after substituting $z = L(t)$: the
   review of 2026-12-23 gave a counterexample at $p = 5$.) Correctness of $c$ to its stated precision
-  is the input of the $p$-adic height itself [mazursteintate2006], not a new dependency; PARI's values
-  on the minimal and the short model differ by exactly the translation of $x$, as they should.
+  is also the input of the $p$-adic height itself [mazursteintate2006], and the bound depends on it:
+  PARI's `ellpadics2` must be the constant of the canonical sigma in this normalisation, $(\log\sigma)'' = -(x + c)$; `tests/test_fiber_curves.py` checks the resulting height
+  against a published value [harvey2008]. PARI's values on the minimal and the short model differ by
+  exactly the translation of $x$, as they should; the code checks this on every disk
+  (`check_c_models`) and stops otherwise.
 - **The value of $c$ cancels from $\rho$.** Changing $c$ by $\delta$ changes $\lambda_p(Q)$ by
   $\delta z(Q)^2$ and the height constant $c_i = h_p(G_i)/\log(G_i)^2$ by $\delta$, so
   $\lambda_p(Q_i) - c_i \log(Q_i)^2$ does not change. The code takes $\lambda_p$ (short model,

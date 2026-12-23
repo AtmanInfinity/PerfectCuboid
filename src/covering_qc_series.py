@@ -63,6 +63,7 @@ def disk_coords(pari, f, p, x0):
 
 
 def short_model(Em):
+    """y^2 = x^3 + a4 x + a6 by a change with u = 1 (denominators 2 and 3 only: p-integral at p > 3)."""
     b2 = Em[0] ** 2 + 4 * Em[1]
     r, s = -b2 / 12, -Em[0] / 2
     t = -(Em[2] + r * Em[0]) / 2
@@ -88,6 +89,18 @@ def log_unit(p, g):
     out = compose_small(refit_pos(h), log1p_coeff(pari, p))
     out.c[0] = out.c[0] + pari.log(g0)
     return out
+
+
+def check_c_models(p, Em, Es, ch, D):
+    """Fail closed unless PARI's c on the short model equals its c on the minimal model plus the
+    translation r of x (x_min = x_short + r, u = 1), to absolute precision D. The error term c_error
+    rests on both values being the canonical constant up to their precision on their own model."""
+    if int(pari(ch[0])) != 1:
+        raise ValueError("short model change with u != 1")
+    cm, cs = pari.ellpadics2(Em, p, D), pari.ellpadics2(Es, p, D)
+    d = cs - (cm + pari(ch[1]))
+    if d != 0 and int(pari.valuation(d, p)) < D:
+        raise ValueError("PARI's c is not consistent between the minimal and the short model")
 
 
 def sigma_envelope(p, D):
@@ -135,6 +148,7 @@ def lam_and_log(p, Em, qx, qy):
     omega = (psis[mm + 2] * psis[mm - 1] * psis[mm - 1] - psis[mm - 2] * psis[mm + 1] * psis[mm + 1]) * two_y_inv.scale(pari("1/2"))
     ratio = -((sx * psis[mm] * psis[mm] - psis[mm - 1] * psis[mm + 1]) * inv(omega))
     tR = ratio * psis[mm]
+    check_c_models(p, Em, Es, ch, PREC - 6)
     L, G = sigma_series(pari, Es, p, PREC - 6, 4 * N + 20)
     Sser = pari("(L,G,N)->my(z=truncate(L)+O('t^N)); z/'t*exp(-subst(truncate(G),'z,z))")(L, G, NT)
     assert Sser.polcoef(0) == 1
@@ -292,6 +306,7 @@ def lam_and_log_w(p, Em, qx, qy):
     omega = poly_at(p, B4, sx).scale(pari("1/4"))          # omega_2 = psi_4 psi_1^2 / (4y) = B_4 / 4
     ratio = -((sx * psi[2] * psi[2] - psi[1] * psi[3]) * inv(omega))
     tR = ratio * psi[2]
+    check_c_models(p, Em, Es, ch, PREC - 6)
     L, G = sigma_series(pari, Es, p, PREC - 6, 4 * N + 20)
     Sser = pari("(L,G,N)->my(z=truncate(L)+O('t^N)); z/'t*exp(-subst(truncate(G),'z,z))")(L, G, NT)
     tsmall = refit_pos(tR)
@@ -310,7 +325,11 @@ def ordinary_disk(m, n, family, p, x0, ys=None, gens=None):
     gens: the Mordell-Weil generators to use (run_qc_proved passes the sieve's, so that k counts
     multiples of the same generators); None finds them as CoveringQC does."""
     out = {"targets": []}
+    if p <= 3:
+        raise ValueError("p must be > 3 (short model, Mazur-Tate sigma)")
     qc = CoveringQC(pari, m, n, family, p, prec=PREC - 6, terms=N, gens=gens)
+    if gens is not None and any(str(qc.G[i]) != str(gens[i]) for i in (1, 2)):
+        raise ValueError("the disk does not use the caller's generators")
     c, roots = qc.c, qc.roots
     r1, r2, r3 = roots
     X, Y, y0 = disk_coords(pari, qc.f, p, x0)
@@ -364,7 +383,11 @@ def weierstrass_disk(m, n, family, p, x0, gens=None):
     """Proved root classes and k pairs on the residue disk of a rational Weierstrass point, with the old code's.
     gens: as for ordinary_disk."""
     out = {"targets": []}
+    if p <= 3:
+        raise ValueError("p must be > 3 (short model, Mazur-Tate sigma)")
     qc = CoveringQC(pari, m, n, family, p, prec=PREC - 6, terms=N, gens=gens)
+    if gens is not None and any(str(qc.G[i]) != str(gens[i]) for i in (1, 2)):
+        raise ValueError("the disk does not use the caller's generators")
     c, roots = qc.c, qc.roots
     r1, r2, r3 = roots
     w_a, w_b = qc.w_xs
@@ -419,6 +442,8 @@ def weierstrass_disk(m, n, family, p, x0, gens=None):
             # the disk and rho), so g = T^2 H with H's coefficients g_{k+2}; count the roots of H instead.
             assert all(g.c[k] == 0 for k in range(1, g.N, 2)), "rho not even to precision"
             assert sum(1 for t2 in targets if (rho.c[0] - t2) == 0) == 1, "targets not distinct at T = 0"
+            if g.e != 0:
+                raise ValueError("dividing by T^2 needs e = 0 (flog(k + 2) > flog(k) otherwise)")
             g = BSeries(pari, p, g.c[2:], g.s, g.b + 2 * g.s, g.e)   # head shortened by 2; tail by the envelope
             # W is an exact double root only if H(0) = g_2 != 0: a p-adic number known to its precision
             assert g.c[0] != 0, "H(0) not provably nonzero: W may not be a simple double root"
