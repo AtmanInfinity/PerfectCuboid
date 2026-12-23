@@ -236,8 +236,17 @@ Reviews are not gates.
   [wilson2026] already covers the core check; the work is speed, coverage and the prime list.
 
 - Record the rest of the large-curve run for 151 ≤ m ≤ 250 as a further batch.
-- For 101 ≤ m ≤ 150: finish the six E_2b sums (section 3c). The 8 fibers with no root-number +1
-  curve, and probably most of the 87 whose summed curves look like rank 2, need a method other than
-  rank 0, such as quadratic Chabauty on the covering curves (`docs/math/covering-bielliptic-qc.md`).
+- For 101 ≤ m ≤ 150: the 8 fibers with no root-number +1 curve, and probably most of the 87 whose
+  summed curves look like rank 2, need a method other than rank 0: quadratic Chabauty on the
+  covering curves (`docs/math/covering-bielliptic-qc.md`). The withdrawn runs of `R-019` had reached a
+  conclusion on 7 of the 8 ((127, 46) has no pair of rank-1 quotients), so the code exists; what it
+  lacks is proof of its two weak steps, found when `R-019` was withdrawn:
+  1. the number of p-adic roots: the series is cut after a fixed number of terms with no bound on
+     the rest. Needed: a proved lower bound on the valuations of all later coefficients (from a
+     proved radius of convergence), so that Strassmann's theorem counts the roots exactly;
+  2. local heights at bad primes where the point reduces to the singular point (as at q = 17 on
+     (107, 84)). The standard repair is to work with a multiple of the point that lies in the
+     identity component at every bad prime, where the closed formula holds, and divide by its square.
+  Then rerun those 7 fibers first, with known-answer tests on curves with known rational points.
 - Lean checker: point operations on 64-bit words without the generic ring layer, and the shorter
   standard formulas, each proved equal to the current ones.
