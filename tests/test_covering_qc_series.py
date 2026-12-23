@@ -106,3 +106,22 @@ def test_sigma_series_has_every_coefficient_compose_small_uses(pari):
 def test_sigma_envelope_is_exact_rational():
     eps = cs.sigma_envelope(11, 24)
     assert isinstance(eps, Fraction) and eps.numerator == 1
+
+
+@pytest.mark.parametrize("m,n,family,p", [(101, 4, "X_pm", 11), (101, 56, "X_puv", 11), (113, 58, "X_pm", 43)])
+def test_sigma_series_short_matches_sigma_series(pari, m, n, family, p):
+    """The recursion for the Weierstrass function gives the same L and G as local_heights.sigma_series,
+    coefficient by coefficient to their precision, on both quotients' short models."""
+    from covering_qc import CoveringQC
+    from local_heights import sigma_series
+    cs.configure(pari)
+    qc = CoveringQC(pari, m, n, family, p, prec=14, terms=1)
+    for Em in (qc.E1m, qc.E2m):
+        Es, _ = cs.short_model(Em)
+        La, Ga = sigma_series(pari, Es, p, 24, 60)
+        Lb, Gb = cs.sigma_series_short(Es, p, 24, 60)
+        for A, B, var in ((La, Lb, "t"), (Ga, Gb, "z")):
+            for k in range(58):
+                a, b = pari.polcoef(A, k, var), pari.polcoef(B, k, var)
+                d = a - b
+                assert d == 0, (k, var, a, b)

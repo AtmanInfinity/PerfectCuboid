@@ -35,7 +35,11 @@ def _gp(pari, name):
     if key not in _GP:
         src = {
             "mul": "(a,b,N)->vector(N,k,sum(i=0,k-1,a[i+1]*b[k-i],0))",
-            "shift": "(g,a,j,p,N)->vector(N,n,sum(k=n-1,N-1,g[k+1]*binomial(k,n-1)*a^(k-n+1),0)*p^(j*(n-1)))",
+            # Taylor shift g(x + a) by repeated synthetic division (O(N^2) additions and products by the
+            # integer a), then scale the n-th coefficient by p^(j n)
+            "shift": "(g,a,j,p,N)->my(c=g); for(k=1,N-1, forstep(i=N-1,k,-1, c[i]=c[i]+a*c[i+1]));"
+                     " vector(N,n,c[n]*p^(j*(n-1)))",
+            "vals": "(c,p)->vector(#c,k,if(c[k]==0,-1,valuation(c[k],p)))",
         }[name]
         _GP[key] = pari(src)
     return _GP[key]
@@ -84,10 +88,24 @@ class BSeries:
         return Fraction(int(pari.valuation(a, self.p)))
 
     def _check_head(self):
-        for k, a in enumerate(self.c):
-            if a != 0 and self._v(a) < self.env(k):
-                # the head may be better than the envelope, never worse: lower the envelope's b
-                self.b -= self.env(k) - self._v(a)
+        """The head may be better than the envelope, never worse: lower b by the largest deficit
+        max_k (env(k) - ord(c_k)) over the nonzero stored coefficients (integer arithmetic: s = sn/sd)."""
+        if not self.c:
+            return
+        vals = _gp(self.pari, "vals")(self.pari(self.c), self.p)
+        sn, sd, e, p = self.s.numerator, self.s.denominator, self.e, self.p
+        worst = None
+        for k, v in enumerate(vals):
+            v = int(v)
+            if v < 0 and self.c[k] == 0:
+                continue
+            t = sn * k - sd * (e * flog(p, k) + v)          # sd * (env(k) - b - v)
+            if worst is None or t > worst:
+                worst = t
+        if worst is not None:
+            deficit = Fraction(worst, sd) + self.b
+            if deficit > 0:
+                self.b -= deficit
 
     @property
     def N(self):
@@ -307,6 +325,35 @@ def refit_pos(f):
     raise ValueError("no positive envelope: series not small enough on the disk")
 
 
+class _TailErr:
+    """err[n] = base + j n: the proved bound s N + b + j n on the omitted tail's contribution to h_n.
+    It increases with n (j >= 0), so its minimum is err[0]."""
+    __slots__ = ("base", "j")
+
+    def __init__(self, base, j):
+        self.base, self.j = base, j
+
+    def __getitem__(self, n):
+        return self.base + self.j * n
+
+
+_SHIFT_MEMO = {}
+
+
+def clear_shift_memo():
+    _SHIFT_MEMO.clear()
+
+
+def _shifted(g, a, j):
+    """The coefficients of g(a + p^j U), remembered per series object (the object is kept with them)."""
+    key = (id(g), a, j)
+    hit = _SHIFT_MEMO.get(key)
+    if hit is None or hit[0] is not g:
+        hit = (g, _gp(g.pari, "shift")(g.pari(g.c), g.pari(a), j, g.pari(g.p), g.N))
+        _SHIFT_MEMO[key] = hit
+    return hit[1]
+
+
 def shift(g, a, j):
     """h(U) = g(a + p^j U) for ord(a) >= 0, j >= 0, with g's envelope s k + b - e flog(k) (s > 0).
     h_n = sum_{k >= n} g_k C(k, n) a^{k-n} p^{j n}. Head: the sum over the stored k < N; the omitted k >= N
@@ -318,9 +365,15 @@ def shift(g, a, j):
     assert g.e == 0 and g.s > 0 and int(j) == j and j >= 0
     assert int(a) == a, "shift: the centre must be an integer (ord(a) >= 0 is used)"
     pari, p, N = g.pari, g.p, g.N
-    a = pari(int(a))
-    h = list(_gp(pari, "shift")(pari(g.c), a, int(j), pari(p), N))
-    tail_err = [g.s * N + g.b + j * n for n in range(N)]
+    base = getattr(g, "shift_base", None)
+    if base is not None:
+        # g = base - delta0 (constant): by linearity g(a + p^j U) = base(a + p^j U) - delta0, and only
+        # the constant coefficient changes; base's shifts are shared by every target on a disk
+        h = list(_shifted(base, int(a), int(j)))
+        h[0] = h[0] - g.shift_delta0
+    else:
+        h = list(_shifted(g, int(a), int(j)))
+    tail_err = _TailErr(g.s * N + g.b, int(j))
     out = BSeries(pari, p, h, g.s + j, g.b, 0)
     out.err = tail_err
     return out

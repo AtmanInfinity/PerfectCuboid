@@ -21,6 +21,7 @@ from fractions import Fraction
 from bseries import (
     BSeries,
     add_const_point,
+    clear_shift_memo,
     change_point,
     compose_small,
     const,
@@ -42,12 +43,27 @@ _SIGMA, _DISK_QC = {}, {}
 COMPARE = True      # also run the old code's root finder on each disk, for comparison only (not used in the proof)
 
 
+def sigma_series_short(Es, p, n, terms):
+    """[L(t), G(z)] as local_heights.sigma_series returns them, for a short model y^2 = x^3 + a4 x + a6,
+    without its two series compositions. On such a model x(z) = P(z), the Weierstrass function with
+    g2 = -4 a4, g3 = -4 a6 (y = P'/2), and P'' = 6 P^2 - g2/2. With P = z^-2 + sum_{k>=1} c_k z^(2k),
+    the coefficient of z^(2k-2) gives 2 (2k + 3)(k - 2) c_k = 6 sum_{i+j=k-1} c_i c_j - (g2/2)[k = 1]:
+    c_1 = g2/20, c_k = 3/((2k + 3)(k - 2)) sum_{m=1}^{k-2} c_m c_(k-1-m) for k >= 3, and c_2 = g3/28
+    (from P'^2 = 4 P^3 - g2 P - g3 at z^0). So G = c z^2/2 + sum c_k z^(2k+2)/((2k+1)(2k+2)) exactly
+    (c = ellpadics2). Checked coefficient by coefficient against sigma_series in the tests."""
+    assert Es[0] == 0 and Es[1] == 0 and Es[2] == 0
+    f = pari("(E,c,N)->my(g2=-4*E[4], g3=-4*E[5], K=N\\2+1, ck=vector(K)); if(K>=1, ck[1]=g2/20); if(K>=2, ck[2]=g3/28);"
+             " for(k=3,K, ck[k]=3/((2*k+3)*(k-2))*sum(m=1,k-2,ck[m]*ck[k-1-m]));"
+             " [ellformallog(E,N,'t), c*'z^2/2 + sum(k=1,K, ck[k]*'z^(2*k+2)/((2*k+1)*(2*k+2))) + O('z^(N+2))]")
+    return f(Es, pari.ellpadics2(Es, p, n), terms)
+
+
 def _sigma(Es, p, n, terms):
-    """sigma_series, computed once per curve and settings (it is the most expensive step, and every disk
-    of one kind uses the same curves and settings; the result is the same either way)."""
+    """sigma_series_short, computed once per curve and settings (every disk of one kind uses the same
+    curves and settings; the result is the same either way)."""
     key = (id(pari), str([Es[i] for i in range(5)]), p, n, terms)
     if key not in _SIGMA:
-        _SIGMA[key] = sigma_series(pari, Es, p, n, terms)
+        _SIGMA[key] = sigma_series_short(Es, p, n, terms)
     return _SIGMA[key]
 
 
@@ -214,9 +230,9 @@ def strassmann_err(p, h):
     if not known:
         return None, "all zero"
     vmin = min(known)
+    if h.err[0] <= vmin:                       # err[n] increases with n: err[0] is the smallest
+        return None, f"tail error not above {vmin}"
     for n, a in enumerate(h.c):
-        if h.err[n] <= vmin:
-            return None, f"tail error at {n} not above {vmin}"
         if a == 0 and int(pari.padicprec(a, p)) <= vmin:
             return None, f"coefficient {n} not known above {vmin}"
     if h.env_min_from(h.N) <= vmin:
@@ -269,7 +285,7 @@ def refine_for_k(p, g, Ls, logGs, a, j, j_max=12):
         for L, lg in zip(Ls, logGs):
             h = shift(L, a, j)
             need = int(pari.valuation(lg, p)) + 2
-            if min(h.err) < need or any(h.vlow(n) < need for n in range(1, h.N)) or \
+            if h.err[0] < need or any(h.vlow(n) < need for n in range(1, h.N)) or \
                     h.env_min_from(h.N) < need:
                 ok = False
                 break
@@ -388,9 +404,8 @@ def ordinary_disk(m, n, family, p, x0, ys=None, gens=None):
     out["envelope"] = (str(rho.s), str(rho.b), rho.e)
     targets, _ = build_W_targets(pari, m, n, qc.E1m, qc.ch1, qc.E2m, qc.ch2, c, roots, kA, p, qc.prec)
     for targ in targets:
-        g = rho - const(pari, p, targ, N, PREC)
+        g = target_series(rho, targ)
         bound, _why = strassmann(p, g)
-        g = rho - const(pari, p, targ, N, PREC)
         rts, msg = verify_roots(p, g)
         mine = sorted(tuple(refine_for_k(p, g, (L1, L2), (qc.logG[1], qc.logG[2]), a, j)[2]) for a, j in (rts or []))
         # the old code's k values, from its approximate roots
@@ -464,8 +479,8 @@ def weierstrass_disk(m, n, family, p, x0, gens=None):
     out["envelope"] = (str(rho.s), str(rho.b), rho.e)
     targets, _ = build_W_targets(pari, m, n, qc.E1m, qc.ch1, qc.E2m, qc.ch2, c, roots, k_use, p, qc.prec)
     for targ in targets:
-        bound, _why = strassmann(p, rho - const(pari, p, targ, N, PREC))
-        g = rho - const(pari, p, targ, N, PREC)
+        g = target_series(rho, targ)
+        bound, _why = strassmann(p, g)
         if g.c[0] == 0:
             # T = 0 is the rational Weierstrass point W; rho(W) is one of the targets exactly (each local term
             # extends continuously to W and the product formula holds there; to be written in docs/math), and the computed targets are distinct to working precision,
@@ -510,6 +525,14 @@ def run_qc_proved(qc, use_symmetry=True, compare=False):
         COMPARE = previous
 
 
+def target_series(rho, targ):
+    """rho - targ as a BSeries that shares rho's shifted coefficients (see bseries.shift)."""
+    t = const(pari, rho.p, targ, rho.N, PREC)
+    g = rho - t
+    g.shift_base, g.shift_delta0 = rho, t.c[0]
+    return g
+
+
 def _run_qc_proved(qc, use_symmetry=True):
     """covering_qc.CoveringQC.run_qc with the root handling replaced by proved counts.
 
@@ -517,11 +540,12 @@ def _run_qc_proved(qc, use_symmetry=True):
     run_qc (src/covering_qc.py is kept unchanged: the R-019 record pins it); only the pairs
     (k1, k2) mod p^2 come from verify_roots and refine_for_k instead of approximate roots. Returns
     (M1, M2, candidates, meta) for covering_qc.mw_sieve. It uses the caller's PARI instance and sets
-    the disk settings itself (n_ord and n_w: terms, prec)."""
+    the disk settings itself (n_ord_tiers and n_w_tiers: (terms, prec), cheapest first)."""
     global pari
     pari = qc.pari                   # the caller's PARI instance (review of 2026-12-23: no hidden setup)
     _SIGMA.clear()
     _DISK_QC.clear()                 # caches hold one fiber's disk settings at a time
+    clear_shift_memo()
     from covering_qc import _crt_combine
 
     p = qc.p
@@ -578,8 +602,8 @@ def _run_qc_proved(qc, use_symmetry=True):
             kt1, kt2 = pt_to_kt[1].get(str(P1_0), []), pt_to_kt[2].get(str(P2_0), [])
             if not kt1 or not kt2:
                 continue
-            configure(qc.pari, *run_qc_proved.n_w)
-            res = weierstrass_disk(qc.m, qc.n, qc.family, p, x0, gens=qc.G)
+            res = _with_tiers(run_qc_proved.n_w_tiers,
+                              lambda: weierstrass_disk(qc.m, qc.n, qc.family, p, x0, gens=qc.G), qc.pari)
             sym = (use_symmetry, False)
         else:
             if pari.kronecker(fx, p) != 1:
@@ -592,8 +616,8 @@ def _run_qc_proved(qc, use_symmetry=True):
             kt1, kt2 = pt_to_kt[1].get(str(P1_0), []), pt_to_kt[2].get(str(P2_0), [])
             if not kt1 or not kt2:
                 continue
-            configure(qc.pari, *run_qc_proved.n_ord)
-            res = ordinary_disk(qc.m, qc.n, qc.family, p, x0, ys=ys, gens=qc.G)
+            res = _with_tiers(run_qc_proved.n_ord_tiers,
+                              lambda: ordinary_disk(qc.m, qc.n, qc.family, p, x0, ys=ys, gens=qc.G), qc.pari)
             sym = (use_symmetry, use_symmetry)
         for t in res["targets"]:
             if t["classes"] is None or t["bound"] is None:
@@ -610,5 +634,25 @@ def _run_qc_proved(qc, use_symmetry=True):
     return M1, M2, candidates, {"ord_Gp": ord_Gp}
 
 
-run_qc_proved.n_ord = (18, 30)
-run_qc_proved.n_w = (40, 40)
+def _with_tiers(tiers, disk, pari_):
+    """Run a disk at the cheapest (terms, prec) first and at the next only if some target is left
+    without a proved count or the disk fails its checks. Every tier gives proved counts or none, so
+    the first one that proves every target is as good as the largest."""
+    last = None
+    for n_terms, prec in tiers:
+        configure(pari_, n_terms, prec)
+        try:
+            res = disk()
+        except (ValueError, AssertionError) as e:   # a check failed at this precision: try the next tier
+            last = e
+            continue
+        if all(t["classes"] is not None and t["bound"] is not None for t in res["targets"]):
+            return res
+        last = res
+    if isinstance(last, Exception):
+        raise last
+    return last
+
+
+run_qc_proved.n_ord_tiers = ((12, 24), (18, 30))
+run_qc_proved.n_w_tiers = ((24, 30), (40, 40))
