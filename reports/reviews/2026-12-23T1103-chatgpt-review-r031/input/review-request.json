@@ -1,0 +1,107 @@
+{
+  "repository": "https://github.com/AtmanInfinity/PerfectCuboid",
+  "commit": "b885938bb7aceeb1b9db4ddb48bad686e907d424",
+  "date": "2026-12-23",
+  "claims": [
+    {
+      "id": "R-031",
+      "statement": "Continuing R-028 on the 577 fibers with 151 ≤ m ≤ 250 it left open (data/census/jobs/undecided_after_r028_m151_250.csv): the rest of data/lvalues/jobs/lcert_c18_open_jobs_m151_250.csv and 4 more of the 142 curves that need more than 10^9 terms (data/lvalues/jobs/lcert_c18_large_jobs_m151_250.csv), 81 curves in all (conductors up to 1.16 × 10^17, up to 1.04 × 10^9 terms; data/lvalues/lcert_c18_batch3_m151_250.csv). The 43 curves of the open list that have no row were skipped because their fibers were already excluded. L(E, 1) ≠ 0 is certified for 22 of them (10 E_UV, 7 E_-, 5 E_+), so by modularity, Gross–Zagier and Kolyvagin they have rank 0 and 22 more fibers are excluded (docs/math/face-exclusion.md, docs/math/covering-exclusions.md with other_classes = 0, docs/math/certified-l-values.md). For the other 59 the sum is too small to certify; this does not show that L(E, 1) = 0. The a_p came from src/lcert/apgen.c, counted in chunks kept on disk (src/lcert/__init__.py). Together with earlier results: 7,570 of 8,125 fibers excluded, 555 undecided (data/census/open_fibers_m151_250.csv). The rest of the 142 large curves is still running.",
+      "status": "COMPUTATIONAL",
+      "evidence": [
+        "data/lvalues/lcert_c18_batch3_m151_250.csv",
+        "data/census/jobs/undecided_after_r028_m151_250.csv",
+        "data/lvalues/jobs/lcert_c18_large_jobs_m151_250.csv",
+        "data/lvalues/jobs/lcert_c18_open_jobs_m151_250.csv",
+        "data/census/open_fibers_m151_250.csv",
+        "src/lcert/__init__.py",
+        "src/lcert/lcert.c",
+        "src/lcert_census.py",
+        "src/fiber_status.py",
+        "docs/math/certified-l-values.md",
+        "reports/cycles/cycle-18.md",
+        "src/lcert/apgen.c"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "data/census/jobs/undecided_after_r028_m151_250.csv",
+      "sha256": "f71cb15133ecb4626698b90014c9d8578f1c375cf47f321d37fdfdae988f716d"
+    },
+    {
+      "path": "data/census/open_fibers_m151_250.csv",
+      "sha256": "229975100ba1a5b83da25a7a92b7dc350ee8a639bae45bc0de15cac4ef25c8cc"
+    },
+    {
+      "path": "data/lvalues/jobs/lcert_c18_large_jobs_m151_250.csv",
+      "sha256": "c987898ec66210f7b613a6bd7c6dfff9408c7479cb4b4c57a7ba44fbbd754b3d"
+    },
+    {
+      "path": "data/lvalues/jobs/lcert_c18_open_jobs_m151_250.csv",
+      "sha256": "b9d96798453c1386946c275f3c54e3623716160f7fc4aa5422ad97ad6ee82f2c"
+    },
+    {
+      "path": "data/lvalues/lcert_c18_batch3_m151_250.csv",
+      "sha256": "3a3004fd538543b617d43ff3c636390c3e44d51ab96752e35a242fc90cf75158"
+    },
+    {
+      "path": "docs/math/certified-l-values.md",
+      "sha256": "54ecd2bb7e849ef4cfaab7f154a350ac9cabd768a054f5e56be8e59011000469"
+    },
+    {
+      "path": "reports/cycles/cycle-18.md",
+      "sha256": "eec23b62443c99f80487b1857feafccd993e3e4ddee3d7c5f3072b5cbed3c271"
+    },
+    {
+      "path": "reports/literature/references.bib",
+      "sha256": "054062de0363fc00be01885e305fc15f5f8babec0e92551812fa00aa0e4b3dcc"
+    },
+    {
+      "path": "reports/reviews/2026-12-23T0024-chatgpt-review-r028-r030/response.md",
+      "sha256": "63cc81949ed95e3420e3efbc0fc98404f9296e6e6d3d1b080c08586d4c61c4e5"
+    },
+    {
+      "path": "src/fiber_status.py",
+      "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
+    },
+    {
+      "path": "src/lcert/__init__.py",
+      "sha256": "cec6fecbda7e15bd8ef9691bae56798e23aff40239f7fe92f5c5a1b67c25b091"
+    },
+    {
+      "path": "src/lcert/apgen.c",
+      "sha256": "396198fdfdb0be884024d4a6cade11cb58032fe91f4238329d3879fc002d2daf"
+    },
+    {
+      "path": "src/lcert/lcert.c",
+      "sha256": "79dbe96d1474aeda8cab2fce95f500bd2a36bec8a51df809092720a4da8fa46f"
+    },
+    {
+      "path": "src/lcert_census.py",
+      "sha256": "3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530"
+    },
+    {
+      "path": "tests/test_apgen.py",
+      "sha256": "2c73e2f7abe5e2999a4cd5b796d56b3d41e0e4f5100f7d3b8048cb19d60c2cf9"
+    },
+    {
+      "path": "tests/test_apgen_properties.py",
+      "sha256": "1aaf66a940b660d559a3feaadc6c70e0ec383993a2ef9bfc515e830652f2db44"
+    },
+    {
+      "path": "tests/test_lcert.py",
+      "sha256": "6a8338317fe5f7bcfd0506eba31136ea79a858dd23a692131ea6aacbe01c13a0"
+    },
+    {
+      "path": "tests/test_lcert_exact_bounds.py",
+      "sha256": "e7e6cd3b0e07fadfbecd715e3dbb69d9feb2c724066079a220fb17d5157f2546"
+    }
+  ],
+  "questions": [
+    "Review of R-031 (the third batch of certified L-values on 151 <= m <= 250), and a check of the fixes from your review of 2026-12-23 00:24 (filed in reports/reviews/2026-12-23T0024-chatgpt-review-r028-r030 with response.md). The commit is not yet public on GitHub; repository-<sha>.zip is a full git-archive snapshot without the .git folder, so the Git layout check will not run (run the tests directly). Run logs are not committed; the two logs the statement relies on are attached beside the snapshot as logs/*.log.jsonl. Install PARI/GP 2.19.1 and cypari2 if they are not installed. Lean is not needed.",
+    "Part 1, R-031. Recheck every certified row of data/lvalues/lcert_c18_batch3_m151_250.csv with an independent sum (model, conductor, root number +1, torsion; an enclosure of L(E, 1) away from 0), at least a sample of the uncertified rows, and the counts (7,570 of 8,125 excluded, 555 open) with src/fiber_status.py and independently. Check the claim that the 43 curves of the open list with no row were skipped only because their fibers were already excluded, from the job list and the logs.",
+    "Part 2, the chunk check (src/lcert/__init__.py, _chunk_ok and run_sum_apgen; tests/test_lcert.py, test_chunked_counting_gives_the_same_sum). A finished chunk now has its SHA-256 beside it and is reused only if its bytes match; the cache folder is created with mode 700 and one owned by another user is not used. Repeat your cache attack. Does the check do what docs/math/certified-l-values.md and the docstring say, and nothing more?",
+    "Part 3, stored bounds (docs/math/certified-l-values.md, the paragraph on rounding; tests/test_lcert_exact_bounds.py). The project found 438 of 1,329 rows whose stored tail bound is one unit in the last place below the exact one, all summed before commit ebe76c3, and now rechecks every certified row against the exact tail bound and the stored rounding bound plus one unit in the last place. Is that recheck enough for every certificate in data/lvalues? Is the stored rounding bound itself an upper bound for rows summed before ebe76c3 (the rounding argument is in the same document)?",
+    "Part 4, the narrowed statements: reports/cycles/cycle-18.md section 3c (parity) and the docstring of tests/test_apgen_properties.py. Are they now accurate?"
+  ]
+}

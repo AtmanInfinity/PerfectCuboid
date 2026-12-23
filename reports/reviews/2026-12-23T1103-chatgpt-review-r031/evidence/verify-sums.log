@@ -1,0 +1,3 @@
+all 81 dyadic floors agree with independent 90-digit calculation
+independent-sums.jsonl rows 22 max |S_ind-S_stored| 6.567703e-14 minimum certified margin 1.29788975671524
+uncertified-sums.jsonl rows 3 max |S_ind-S_stored| 1.1795048437638579e-14 minimum certified margin None

@@ -1,0 +1,5 @@
+PARI stack size set to 100000000 bytes, maximum size set to 3000000512
+created mode 0o700 owner True
+corrupt + missing: recomputed chunks 2 same sum True
+forged bytes + hash: recomputed 0 sum changed True
+simulated foreign owner: recomputed 5 same sum True

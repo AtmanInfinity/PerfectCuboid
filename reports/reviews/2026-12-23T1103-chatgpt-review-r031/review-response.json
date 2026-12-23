@@ -1,0 +1,187 @@
+{
+  "reviewer": "ChatGPT (OpenAI)",
+  "model": "6 Luna",
+  "model_version": "6 (selector; build not displayed)",
+  "reasoning_setting": "Extra High",
+  "interface": "ChatGPT Work Mode, agent",
+  "tools": [
+    "Web search and primary-paper reading",
+    "Shell, Python and C execution",
+    "PARI/GP and cypari2",
+    "pytest, SymPy and jsonschema",
+    "File reading, SHA-256 and ZIP",
+    "Lean and Lake version checks",
+    "GitHub and Library connectors"
+  ],
+  "date": "2026-12-23",
+  "started": "2026-12-23T11:03:01-05:00",
+  "custom_instructions_or_memory": "Custom and project instructions and supplied conversation memory were active.",
+  "commit": "b885938bb7aceeb1b9db4ddb48bad686e907d424",
+  "read_all_files": true,
+  "verdicts": [
+    {
+      "id": "R-031",
+      "verdict": "confirmed",
+      "method": "Reconstructed 81 models and invariants, independently enumerated the census, reconciled logs, and recomputed L-series with a separate summation algorithm. Tested checkpoint corruption, rounding and parity controls.",
+      "evidence": [
+        "REPORT.md §§1–4",
+        "input/review-request.json and input/logs/",
+        "evidence/independent-sums.jsonl",
+        "evidence/uncertified-sums.jsonl",
+        "evidence/census.log",
+        "evidence/ap-samples.log",
+        "evidence/records.log",
+        "evidence/cache-attack.log",
+        "evidence/rounding.log",
+        "evidence/parity.log",
+        "evidence/pytest.log"
+      ],
+      "prior_work": [
+        "cremona1997",
+        "gross2009",
+        "dokchitser2010"
+      ],
+      "notes": "The independent sum uses the project coefficient generator, checked against PARI in samples. Historical executable identity and the 438/1329 historical count cannot be authenticated from this snapshot. See report for scope."
+    }
+  ],
+  "report": "REPORT.md",
+  "sources": [
+    {
+      "id": "atmaninfinity2026",
+      "title": "Does a Perfect Cuboid Exist? Results, data and machine-checked proofs",
+      "authors": "AtmanInfinity",
+      "year": 2026,
+      "used_for": "Snapshot at the requested commit. R-031, Cycle 18 §§3c, 3e, model and bound documentation.",
+      "url": "https://github.com/AtmanInfinity/PerfectCuboid",
+      "urldate": "2026-12-23",
+      "version": "b885938bb7aceeb1b9db4ddb48bad686e907d424"
+    },
+    {
+      "id": "cremona1997",
+      "title": "Algorithms for Modular Elliptic Curves",
+      "authors": "John E. Cremona",
+      "year": 1997,
+      "used_for": "§2.11, Proposition 2.11.1 and equation 2.11.2, L-value sum.",
+      "venue": "Cambridge University Press, second edition",
+      "url": "https://johncremona.github.io/book/fulltext/index.html",
+      "urldate": "2026-12-23"
+    },
+    {
+      "id": "gross2009",
+      "title": "Lectures on the Conjecture of Birch and Swinnerton-Dyer",
+      "authors": "Benedict H. Gross",
+      "year": 2009,
+      "used_for": "Lecture 3 §4, Theorem 3.3 and modularity over Q. Exposition of Gross–Zagier and Kolyvagin.",
+      "url": "https://abel.math.harvard.edu/~gross/preprints/lectures-pcmi.pdf",
+      "urldate": "2026-12-23"
+    },
+    {
+      "id": "dokchitser2010",
+      "title": "On the Birch-Swinnerton-Dyer quotients modulo squares",
+      "authors": "Tim Dokchitser; Vladimir Dokchitser",
+      "year": 2010,
+      "used_for": "Theorems 1.4 and 4.19, p-parity.",
+      "doi": "10.4007/annals.2010.172.567",
+      "arxiv": "math/0610290",
+      "venue": "Annals of Mathematics 172, 567–596",
+      "url": "https://annals.math.princeton.edu/wp-content/uploads/annals-v172-n1-p11-p.pdf",
+      "urldate": "2026-12-23"
+    },
+    {
+      "id": "pari2026",
+      "title": "PARI/GP",
+      "authors": "PARI Group",
+      "year": 2026,
+      "used_for": "Installed arithmetic, ellap, ellrootno, elltors, ellglobalred. Download page search excerpt supplied the SHA-256; direct page access failed.",
+      "venue": "Software",
+      "version": "2.19.1",
+      "url": "https://pari.math.u-bordeaux.fr/download.html",
+      "urldate": "2026-12-23"
+    },
+    {
+      "id": "defeo2025",
+      "title": "CyPari 2",
+      "authors": "Luca De Feo; Vincent Delecroix; Jeroen Demeyer; Vincent Klein",
+      "year": 2025,
+      "used_for": "Release metadata and installed Python interface, locally patched for PARI 2.19.1.",
+      "venue": "Software",
+      "version": "2.2.4 plus supplied signature patch",
+      "url": "https://pypi.org/project/cypari2/2.2.4/",
+      "urldate": "2026-12-23"
+    },
+    {
+      "id": "python2026",
+      "title": "Python",
+      "authors": "Python Software Foundation",
+      "year": 2026,
+      "used_for": "Runtime for scripts and tests; version observed locally.",
+      "venue": "Software",
+      "version": "3.12.16"
+    },
+    {
+      "id": "pytest2026",
+      "title": "pytest",
+      "authors": "pytest development team",
+      "year": 2026,
+      "used_for": "Targeted repository tests; installed version metadata.",
+      "venue": "Software",
+      "version": "9.2.0"
+    },
+    {
+      "id": "sympy2026",
+      "title": "SymPy",
+      "authors": "SymPy development team",
+      "year": 2026,
+      "used_for": "Installed version checked.",
+      "venue": "Software",
+      "version": "1.14.0"
+    },
+    {
+      "id": "berman2026",
+      "title": "jsonschema",
+      "authors": "Julian Berman and contributors",
+      "year": 2026,
+      "used_for": "JSON Schema validation.",
+      "venue": "Software",
+      "version": "4.26.0"
+    },
+    {
+      "id": "lean2026",
+      "title": "Lean 4",
+      "authors": "Lean developers",
+      "year": 2026,
+      "used_for": "Installed version check only.",
+      "venue": "Software",
+      "version": "4.37.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+      "url": "https://github.com/leanprover/lean4/releases/tag/v4.37.0",
+      "urldate": "2026-12-23"
+    },
+    {
+      "id": "gcc2026",
+      "title": "GNU Compiler Collection",
+      "authors": "GCC contributors",
+      "year": 2026,
+      "used_for": "C compilation of independent sum and mutation.",
+      "venue": "Software",
+      "version": "Debian 14.2.0-19, GCC 14.2.0"
+    },
+    {
+      "id": "cysignals2026",
+      "title": "cysignals",
+      "authors": "Sage developers",
+      "year": 2026,
+      "used_for": "Installed cypari2 dependency version.",
+      "venue": "Software",
+      "version": "1.12.6"
+    },
+    {
+      "id": "mpmath2026",
+      "title": "mpmath",
+      "authors": "Fredrik Johansson and contributors",
+      "year": 2026,
+      "used_for": "Installed dependency version checked.",
+      "venue": "Software",
+      "version": "1.3.0"
+    }
+  ]
+}
