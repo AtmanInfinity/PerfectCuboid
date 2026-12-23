@@ -28,7 +28,7 @@ executor:
 attester:
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_lcert.py
   command: PYTHONPATH=src python3 -m pytest -q tests/test_lcert.py tests/test_covering_lcert.py
-  x-pc-sha256: 6a8338317fe5f7bcfd0506eba31136ea79a858dd23a692131ea6aacbe01c13a0
+  x-pc-sha256: 2b9c415bf941af5b1db459a9eede8be385711e03ed997f86ccbca504faf24ec3
 sources:
 - id: lcert-c
   title: C certified L-value evaluator

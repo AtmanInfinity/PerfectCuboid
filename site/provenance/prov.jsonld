@@ -51,6 +51,11 @@
       "rdfs:label": "ChatGPT (OpenAI), Work Mode agent, base model GPT-6 as declared (model selector and reasoning setting not shown to the reviewer)"
     },
     {
+      "@id": "pc:agent/chatgpt-openai-work-mode-agent-selector-6-luna-effort-extra-high-as-declared",
+      "@type": "prov:SoftwareAgent",
+      "rdfs:label": "ChatGPT (OpenAI), Work Mode agent, selector \"6 Luna\", effort \"Extra High\" as declared"
+    },
+    {
       "@id": "pc:agent/claude-anthropic",
       "@type": "prov:SoftwareAgent",
       "rdfs:label": "Claude (Anthropic)"
@@ -1140,6 +1145,14 @@
       "pc:sha256": "0b1d5f9c1a296a1a4ad85a34a091455a204cb2e07da77b241563af1b7cb6407a"
     },
     {
+      "@id": "pc:file/reports/reviews/2026-12-23T1103-chatgpt-review-r031/REPORT.md",
+      "@type": "prov:Entity",
+      "rdfs:label": "reports/reviews/2026-12-23T1103-chatgpt-review-r031/REPORT.md",
+      "pc:kind": "verification-evidence",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/reviews/2026-12-23T1103-chatgpt-review-r031/REPORT.md",
+      "pc:sha256": "dfdbe5b9f91a32a939cc442146f7817d61f55b8476f9e61ee79a0ed1942ee0cb"
+    },
+    {
       "@id": "pc:file/src/covering_census.py",
       "@type": "prov:Entity",
       "rdfs:label": "src/covering_census.py",
@@ -1225,7 +1238,7 @@
       "rdfs:label": "src/lcert/__init__.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/lcert/__init__.py",
-      "pc:sha256": "d534720ef1e8a5d37fa248c324b51d6f7f7a589dcdeb853b63392b6053597944"
+      "pc:sha256": "4340640cade54c7d17602ebcbb47d09cd089a1ebda9d000888e6354ab47f1794"
     },
     {
       "@id": "pc:file/src/lcert/apgen.c",
@@ -1337,7 +1350,7 @@
       "rdfs:label": "tests/test_lcert.py",
       "pc:kind": "verification-evidence",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_lcert.py",
-      "pc:sha256": "6a8338317fe5f7bcfd0506eba31136ea79a858dd23a692131ea6aacbe01c13a0"
+      "pc:sha256": "2b9c415bf941af5b1db459a9eede8be385711e03ed997f86ccbca504faf24ec3"
     },
     {
       "@id": "pc:file/tests/test_lcert_exact_bounds.py",
@@ -3480,6 +3493,20 @@
       ],
       "pc:method": "tests/test_lcert_exact_bounds.py rechecks every stored certificate with exact bounds (now including this batch); tests/test_r031_counts.py reproduces the counts",
       "pc:outcome": "consistent (not an independent review)"
+    },
+    {
+      "@id": "pc:activity/check-r-031-02",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #2 of R-031",
+      "prov:wasAssociatedWith": [
+        "pc:agent/chatgpt-openai-work-mode-agent-selector-6-luna-effort-extra-high-as-declared"
+      ],
+      "prov:used": [
+        "pc:result/R-031",
+        "pc:file/reports/reviews/2026-12-23T1103-chatgpt-review-r031/REPORT.md"
+      ],
+      "pc:method": "Independent review at commit b885938: the 81 models, conductors, root numbers and torsion recomputed; the 22 certificates re-summed with an independent C summation (a_p from apgen, 12,067 checked against PARI); census and open list reproduced",
+      "pc:outcome": "confirmed"
     },
     {
       "@id": "pc:activity/cycle-01",
