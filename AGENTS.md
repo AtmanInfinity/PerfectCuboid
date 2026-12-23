@@ -42,3 +42,11 @@ Measured results behind these points are in [`docs/performance.md`](docs/perform
     refusal by switching hosts or identities ("Tool access" in
     [`agent-citizenship.md`](docs/conventions/agent-citizenship.md)). Record each route that worked
     in the table there, so the next agent starts from it.
+11. **Adopting external code means improving it too, where its licence allows.** Run it unchanged
+    first and reproduce its own published examples; then profile it as in rules 1–3, look for speed
+    and efficiency gains, and integrate it with the project's code (shared helpers, the same curve
+    models and generators, results in the project's formats, tests). Keep every change measured and
+    output-identical (rule 2), keep the upstream licence and attribution, vendor licensed code under
+    `src/vendor/<name>/` (cite-only code is run as an outside oracle and never copied), and record
+    improvements worth offering upstream as side developments (`docs/side-developments.md`).
+
