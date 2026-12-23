@@ -4,7 +4,8 @@ usage: QUESTIONS='[...]' [EXTRA_FILES=a,b] python3 tools/make_review_package.py 
 
 Writes OUT_DIR/review-package-<UTC time>/ and its .zip: review-request.json (validated against
 schemas/review-request.schema.json), PROMPT.txt (the prompt in reviews.md, filled in), both schemas,
-repository-<sha>.zip (git archive of HEAD) and SHA256SUMS.txt. QUESTIONS is a JSON list of the
+repository-<sha>.zip (git archive of HEAD), repository-<sha>.bundle (a Git bundle of HEAD, so that
+the reviewer can clone it, check the commit and run tools/check_all.py offline) and SHA256SUMS.txt. QUESTIONS is a JSON list of the
 questions for the reviewer.
 """
 import hashlib
@@ -56,6 +57,8 @@ def main(out_dir, ids):
     for s in ("review-request.schema.json", "review-response.schema.json"):
         (out / s).write_bytes((REPO / "schemas" / s).read_bytes())
     subprocess.run(["git", "-C", str(REPO), "archive", "--format=zip", "-o", str(out / f"repository-{sha[:7]}.zip"), sha], check=True)
+    subprocess.run(["git", "-C", str(REPO), "bundle", "create", "-q", str(out / f"repository-{sha[:7]}.bundle"), "HEAD"],
+                   check=True)
     sums = [f"{hashlib.sha256((out / f).read_bytes()).hexdigest()}  {f}" for f in sorted(os.listdir(out))]
     (out / "SHA256SUMS.txt").write_text("\n".join(sums) + "\n", encoding="utf-8")
     z = Path(str(out) + ".zip")

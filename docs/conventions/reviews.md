@@ -20,6 +20,11 @@ One request per review, built from [`schemas/review-request.schema.json`](../../
 - the claims to check, each quoted from the ledger with its ID;
 - specific questions, if any.
 
+It also carries the repository at that commit twice: `repository-<sha>.zip` (the files) and
+`repository-<sha>.bundle` (a Git bundle: `git clone repository-<sha>.bundle snapshot` gives a
+checkout with history, so the commit can be verified and `tools/check_all.py` runs offline, also
+before the commit is on GitHub).
+
 The package is one ZIP named with the UTC date and time it was built:
 `review-package-<YYYY-MM-DD>T<HHMM>Z.zip` (for example `review-package-2026-12-18T0610Z.zip`).
 
