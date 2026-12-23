@@ -110,3 +110,37 @@ def test_an_overclaimed_envelope_is_caught(env):
     over = BSeries(pari, P, f_full[:N], 1, 0)
     over.b += 1
     assert violations(pari, f_full, over)
+
+
+# --- points raised by the review of 2026-12-23 (reports/reviews/2026-12-23T0939-chatgpt-review-r019-root-counts) ---
+
+def test_shift_tail_error_is_attained():
+    """f = 11^3 T^3 with only c_0..c_2 stored: shifting to a = 1, j = 1 leaves an omitted constant of
+    ord exactly 3, so the claimed tail error must not exceed 3 (a bound one larger was not caught before)."""
+    from bseries import shift
+    pari = new_pari(10**8, 38)
+    p = 11
+    f = BSeries(pari, p, [pari(0)] * 3, 1, 0)
+    h = shift(f, 1, 1)
+    assert h.err[0] <= int(pari.valuation(pari(p) ** 3, p))
+
+
+def test_compose_small_carries_the_omitted_error():
+    """u = 11 + O(11^200): the first version returned 1/(1 + u) to 200 digits after summing about 60
+    terms; the result must now carry the omitted terms' error, and agree with 1/12 to that precision."""
+    pari = new_pari(10**8, 38)
+    p = 11
+    u = BSeries(pari, p, [pari(11) + pari("O(11^200)")] + [pari(0)] * 6, 1, 1)
+    v = compose_small(u, recip_coeff(pari), a_e=0)
+    known = int(pari.padicprec(v.c[0], p))
+    assert known <= v.omitted_ord + 1
+    assert int(pari.valuation(v.c[0] - pari(1) / 12, p)) >= known
+
+
+def test_env_min_from_looks_past_any_window():
+    """With e > 0 the envelope can dip at a power of p far beyond a fixed window of indices."""
+    pari = new_pari(10**8, 38)
+    f = BSeries(pari, 11, [pari(121)], Fraction(1, 10000), Fraction(1985, 1000), 1)
+    windowed = min(f.env(k) for k in range(1, 401))
+    assert f.env_min_from(1) <= f.env(1331) < windowed
+    assert f.env_min_from(1) == min(f.env(k) for k in [1, 11, 121, 1331, 14641, 161051])

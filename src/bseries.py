@@ -36,6 +36,23 @@ class BSeries:
     def env(self, k):
         return self.s * k + self.b - self.e * flog(self.p, k)
 
+    def env_min_from(self, K):
+        """min over ALL k >= K of env(k), exactly: on each block p^r <= k < p^(r+1) the envelope is
+        increasing (s > 0), so the minimum is at k = max(K, p^r); past the block where s p^r - e r stops
+        decreasing every later block is larger (review of 2026-12-23: a fixed window of k is not enough
+        when e > 0)."""
+        assert self.s > 0
+        p, K = self.p, max(int(K), 0)
+        best = self.env(K)
+        r = flog(p, max(K, 1)) + 1
+        while True:
+            v = self.env(p**r)
+            best = min(best, v)
+            # env(p^(r+1)) - env(p^r) = s p^r (p - 1) - e >= 0 from here on: later blocks only grow
+            if self.s * p**r * (p - 1) >= self.e:
+                return best
+            r += 1
+
     def vlow(self, k):
         """A proved lower bound for ord_p(c_k)."""
         if k < len(self.c):
@@ -201,35 +218,51 @@ def refit(f, s_new):
     return BSeries(f.pari, f.p, f.c, s_new, min(head + [tail]), 0)
 
 
-def compose_small(u, a_coeffs, a_e=1, n_max_check=10**6, drop_constant=False):
-    """F(u) = sum_{n>=0} a_n u^n when EVERY coefficient of u (u_0 included) has ord >= s k + b with b > 0
-    and e = 0, and ord(a_n) >= -a_e flog(n). Then ord((u^n)_k) >= s k + n b, so the k-th coefficient of F(u)
-    has ord >= s k + min(ord a_0 (n = 0 term, constant only), min_{n>=1} (n b - a_e flog(n))); the sum over n
-    converges because n b - a_e flog(n) -> infinity. The head sums n < N_terms of the truncated u^n; the
-    neglected n >= N_terms contribute ord >= N_terms * b - a_e flog(N_terms) to every coefficient, which is
-    added to the precision loss check below."""
-    assert u.e == 0 and u.b > 0
+def compose_small(u, a_coeffs, a_e=1, n_max_check=10**6, drop_constant=False, n_avail=None, a_s=0, a_b=0):
+    """F(u) = sum_{n>=0} a_n u^n when EVERY coefficient of u (u_0 included) has ord >= s k + b with s >= 0,
+    b > 0 and e = 0, and EVERY a_n (n >= 1) has ord >= a_s n + a_b - a_e flog(n), with b + a_s > 0.
+    Then ord((u^n)_k) >= s k + n b >= n b, so every coefficient of the term n has ord >= n (b + a_s) + a_b
+    - a_e flog(n), which tends to infinity. The head sums the terms n < n_stop, where n_stop is the
+    first n past which every later term is below the working precision, or n_avail (the a_n known),
+    whichever is smaller. The omitted terms n >= n_stop add to every coefficient an amount of ord at
+    least
+
+        omit = n_stop (b + a_s) + a_b - a_e (flog(n_stop) + 1)
+
+    (for m >= n_stop, flog(m) <= flog(n_stop) + 1 + (m - n_stop)/(n_stop ln p) and (b + a_s) n_stop ln p
+    >= a_e is checked); each returned coefficient carries O(p^floor(omit)) (review of 2026-12-23: the
+    first version dropped this error)."""
+    assert u.e == 0 and u.b > 0 and u.s >= 0
     pari, p, N = u.pari, u.p, u.N
-    from fractions import Fraction
     b = u.b
-    nb_min = min(n * b - a_e * flog(p, n) for n in range(1, 4 * p * (1 + math.ceil(1 / b)) + 2))
+    beta = b + Fraction(a_s)
+    if beta <= 0:
+        raise ValueError("compose_small: b + a_s must be positive")
+    a_b = Fraction(a_b)
+    nb_min = min(n * beta + a_b - a_e * flog(p, n) for n in range(1, 4 * p * (1 + math.ceil(1 / beta)) + 2))
     out = [pari(0)] * N
     un = BSeries(pari, p, [pari(1)] + [pari(0)] * (N - 1), 0, 0, 0)
     n = 0
-    cutoff = None
     while True:
+        if n_avail is not None and n >= n_avail:
+            break
         a = a_coeffs(n)
         if n > 0:
             un = un * u
         for k in range(N):
             out[k] += a * un.c[k]
         n += 1
-        # all later terms have ord >= n b - a_e flog(n) at every coefficient: stop once that exceeds precision
-        if n * b - a_e * flog(p, n) > 60 + N:
-            cutoff = n
+        # every later term has ord >= n beta + a_b - a_e flog(n) at every coefficient: stop past precision
+        if n * beta + a_b - a_e * flog(p, n) > 60 + N:
             break
         if n > n_max_check:
             raise RuntimeError("compose_small: too many terms")
+    n_stop = n
+    if a_e and beta * n_stop * math.log(p) < a_e:
+        raise ValueError("compose_small: too few terms for the omitted-term bound")
+    omit = n_stop * beta + a_b - a_e * (flog(p, n_stop) + 1)
+    err = pari(f"O({p}^{math.floor(omit)})")
+    out = [x + err for x in out]
     a0 = a_coeffs(0)
     if drop_constant:              # F(u) - a_0: every remaining term has n >= 1, so b = nb_min for all k
         out[0] -= a0
@@ -237,7 +270,8 @@ def compose_small(u, a_coeffs, a_e=1, n_max_check=10**6, drop_constant=False):
     else:
         b_new = min(Fraction(nb_min), u._v(a0) if a0 != 0 else Fraction(nb_min))
     r = BSeries(pari, p, out, u.s, b_new, 0)
-    r.neglected_from = cutoff
+    r.neglected_from = n_stop
+    r.omitted_ord = omit
     return r
 
 
@@ -258,9 +292,10 @@ def shift(g, a, j):
     conservative min over k >= n of env(k), which for s > 0 is attained near k = n up to the flog term:
     env(k) >= s n + b - e flog(k) and flog(k) is unbounded, so we bound by s k + b - e flog(k) >= s n + b - e*flog(n) - e*(...)
     -- to stay simple we require e == 0 here."""
-    assert g.e == 0 and g.s > 0
+    assert g.e == 0 and g.s > 0 and int(j) == j and j >= 0
+    assert int(a) == a, "shift: the centre must be an integer (ord(a) >= 0 is used)"
     pari, p, N = g.pari, g.p, g.N
-    a = pari(a)
+    a = pari(int(a))
     h = []
     for n in range(N):
         acc = pari(0)
