@@ -6,21 +6,21 @@
   "updated": "2026-12-23",
   "repository": "https://github.com/AtmanInfinity/PerfectCuboid",
   "index_path": "site/okf/index.md",
-  "index_sha256": "61cc699d0aa7260c668f0a9d67d0924a6a093beeef579713ec54d446546bf5f6",
+  "index_sha256": "94dce24a4d508bf023a47d9dccc9d11e92bca71811c76277f780bf874af6ab48",
   "ledger": {
     "path": "results/ledger.json",
-    "sha256": "6c6ea0d1ddee1ecdba62d5d50f0e670c99e7cc00df2a81d2aa3e1bc598f59cad",
-    "total_results": 30,
-    "latest_id": "R-030"
+    "sha256": "be7896cd343727bc8044a504ab204029c65c463aaf407b039c5b84406efbe076",
+    "total_results": 31,
+    "latest_id": "R-031"
   },
   "datapackage": {
     "path": "data/datapackage.json",
-    "sha256": "515ba3c8e30e4abf773c4ebff19fdbc4bbe93d4d88559cfc325b4952ca4744eb",
-    "resource_count": 69
+    "sha256": "aaa3c3d784ebab0167c6c595614176dd92d174c8fe98dbf510d206eb22d3c459",
+    "resource_count": 71
   },
   "prov_graph": {
     "path": "site/provenance/prov.jsonld",
-    "sha256": "8d52013f392b2ea019dbc70b3cfcdada2b0e8142d6dae74f18717b45f01ffc72"
+    "sha256": "ccb647875019e851ebfe79e472b9f1b8940f3190adc19ca52a4ea6004c9fbb0c"
   },
   "codemeta": {
     "path": "codemeta.json",
@@ -44,7 +44,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "MIXED-TAGGED",
-      "sha256": "18e01687f4d9955d98344704012b7275a0ccc238f431d52e99d8f48eebaca724"
+      "sha256": "921b3722e3cbba771c44c99c69e4d8db6c69f2abf8aeac243af46b79f5b6a427"
     },
     {
       "id": "concepts/data-package",
@@ -54,7 +54,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "COMPUTATIONAL",
-      "sha256": "87465a5f0953d859e9ae9e6b39efc8f97f0bdb9ac650ba3c0362f369ff9389ff"
+      "sha256": "d9651dcb183cf7960697a76c629014cc8879d8f07c262d5773e6ddbb6e8dc60d"
     },
     {
       "id": "concepts/fiber-status",
@@ -114,7 +114,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "GOVERNANCE",
-      "sha256": "ba9d64c507e7553aed418d17ffb0a2c6d717c37ad3f25fb903f3fefd0b7eb49f"
+      "sha256": "718e1c967c6dff4e6cab2c5b3027bed0c6cda8b8ca4715070bdd797a597e431d"
     },
     {
       "id": "concepts/agent-citizenship",

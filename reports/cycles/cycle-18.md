@@ -12,6 +12,7 @@ ledger_ids:
   - R-028
   - R-029
   - R-030
+  - R-031
 open_fibers_m101_150: 114
 search_log_updated: true
 prior_cycles_checked: 17
@@ -27,7 +28,7 @@ prior_cycles_checked: 17
 ## 1. Headline
 
 Perfect cuboid problem: **OPEN**. In 151 ≤ m ≤ 250 the covering-class test settles 1,418 more fibers (7,431 of 8,125 excluded, 694
-open), and two batches of certified L-values 97 and 20 more: **7,548 excluded, 577 open.** In 101 ≤ m ≤ 150
+open), and three batches of certified L-values 97, 20 and 22 more: **7,570 excluded, 555 open.** In 101 ≤ m ≤ 150
 the six largest test curves exclude 2 more fibers without Magma: **2,423 excluded, 119 open** (109 if
 the Magma results of `R-022` are accepted, unchanged; 10 exclusions now rest on Magma alone). Then
 certified L-values on the curve E_2b, not tried before, exclude 5 more: **2,428 excluded, 114 open**
@@ -121,6 +122,16 @@ For 151 ≤ m ≤ 250 no open fiber has an E_2b with root number +1 within the 4
 Spot check with the Lean checker (`lean/apcheck`, `wordCheck`) on the five certified E_2b curves,
 5 windows of 3,000 integers each: 4,958 certificates accepted, none rejected, 121 small primes
 without a certificate. A sample only, as in section 3a.
+
+## 3e. Certified L-values (R-031, third batch)
+
+The rest of the open list and four more of the 142 large curves, 81 curves in all
+(`data/lvalues/lcert_c18_batch3_m151_250.csv`; conductors up to 1.16 × 10¹⁷, up to 1.04 × 10⁹ terms):
+22 certificates (10 E_UV, 7 E₋, 5 E₊) exclude 22 more fibers: **7,570 excluded, 555 open**
+(`data/census/open_fibers_m151_250.csv`; R-028's list is kept as
+`data/census/jobs/undecided_after_r028_m151_250.csv`). The 43 curves of the open list with no row were
+skipped because their fibers were already excluded. The other 59 sums are too small to certify, which
+does not show that L(E, 1) = 0. The rest of the large curves is still running.
 
 ## 4. Lower memory for certified L-values
 

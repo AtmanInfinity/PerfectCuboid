@@ -287,6 +287,12 @@
           "@id": "data/lvalues/lcert_c18_e2b_m101_150.csv"
         },
         {
+          "@id": "data/lvalues/lcert_c18_batch3_m151_250.csv"
+        },
+        {
+          "@id": "data/census/jobs/undecided_after_r028_m151_250.csv"
+        },
+        {
           "@id": "src/fiber_status.py"
         },
         {
@@ -338,19 +344,19 @@
       "@id": "results/ledger.json",
       "@type": "File",
       "name": "PerfectCuboid Results Ledger",
-      "description": "Authoritative ledger of 30 verified results (R-001–R-030).",
+      "description": "Authoritative ledger of 31 verified results (R-001–R-031).",
       "encodingFormat": "application/json",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/results/ledger.json",
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "6c6ea0d1ddee1ecdba62d5d50f0e670c99e7cc00df2a81d2aa3e1bc598f59cad"
+      "sha256": "be7896cd343727bc8044a504ab204029c65c463aaf407b039c5b84406efbe076"
     },
     {
       "@id": "data/datapackage.json",
       "@type": "File",
       "name": "Frictionless Data Package Descriptor",
-      "description": "Column schemas, keys, and constraints for 69 tabular datasets.",
+      "description": "Column schemas, keys, and constraints for 71 tabular datasets.",
       "encodingFormat": "application/json",
       "conformsTo": {
         "@id": "https://datapackage.org/"
@@ -359,7 +365,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "515ba3c8e30e4abf773c4ebff19fdbc4bbe93d4d88559cfc325b4952ca4744eb"
+      "sha256": "aaa3c3d784ebab0167c6c595614176dd92d174c8fe98dbf510d206eb22d3c459"
     },
     {
       "@id": "site/provenance/prov.jsonld",
@@ -374,7 +380,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "8d52013f392b2ea019dbc70b3cfcdada2b0e8142d6dae74f18717b45f01ffc72"
+      "sha256": "ccb647875019e851ebfe79e472b9f1b8940f3190adc19ca52a4ea6004c9fbb0c"
     },
     {
       "@id": "site/okf/bundle.json",
@@ -386,7 +392,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "b0cb4abe8b139b6493f01942039b2ba795dd6656a8ef4c82ad99f7aacace7f76"
+      "sha256": "02af522bbe0c7aac448e2588e90665199da0d8eaf2f170acaf38456e9bf64a69"
     },
     {
       "@id": "codemeta.json",
@@ -1001,7 +1007,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "f71cb15133ecb4626698b90014c9d8578f1c375cf47f321d37fdfdae988f716d"
+      "sha256": "229975100ba1a5b83da25a7a92b7dc350ee8a639bae45bc0de15cac4ef25c8cc"
     },
     {
       "@id": "data/census/jobs/undecided_after_pairs_m151_250.csv",
@@ -1254,6 +1260,30 @@
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
       "sha256": "5366e851c235c396aae42f7cd31192e5e3e70dd3fa91927c36d70fed7d91bf86"
+    },
+    {
+      "@id": "data/lvalues/lcert_c18_batch3_m151_250.csv",
+      "@type": "File",
+      "name": "lcert_c18_batch3_m151_250",
+      "description": "Certified L(E,1) runs (src/lcert_census.py) since R-028: the rest of lcert_c18_open_jobs_m151_250 and 4 more curves of lcert_c18_large_jobs_m151_250; 81 curves, 22 certified (R-031).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/lcert_c18_batch3_m151_250.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "3a3004fd538543b617d43ff3c636390c3e44d51ab96752e35a242fc90cf75158"
+    },
+    {
+      "@id": "data/census/jobs/undecided_after_r028_m151_250.csv",
+      "@type": "File",
+      "name": "undecided_after_r028_m151_250",
+      "description": "The 577 fibers with 151 <= m <= 250 left open by R-028 (input to R-031).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/undecided_after_r028_m151_250.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "f71cb15133ecb4626698b90014c9d8578f1c375cf47f321d37fdfdae988f716d"
     },
     {
       "@id": "src/fiber_status.py",

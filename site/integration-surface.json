@@ -17,22 +17,22 @@
     "okf_bundle_index": {
       "path": "site/okf/index.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/site/okf/index.md",
-      "sha256": "61cc699d0aa7260c668f0a9d67d0924a6a093beeef579713ec54d446546bf5f6"
+      "sha256": "94dce24a4d508bf023a47d9dccc9d11e92bca71811c76277f780bf874af6ab48"
     },
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "b0cb4abe8b139b6493f01942039b2ba795dd6656a8ef4c82ad99f7aacace7f76"
+      "sha256": "02af522bbe0c7aac448e2588e90665199da0d8eaf2f170acaf38456e9bf64a69"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/provenance/prov.jsonld",
-      "sha256": "8d52013f392b2ea019dbc70b3cfcdada2b0e8142d6dae74f18717b45f01ffc72"
+      "sha256": "ccb647875019e851ebfe79e472b9f1b8940f3190adc19ca52a4ea6004c9fbb0c"
     },
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "6aa1ad6fc3df24eed7692c7aa615215b19de8dd239c58298bc529a7bf71470dd"
+      "sha256": "cd2da10a708ddca137639fe5eb349abd129c8fa51452211482c5b16b5d2252b0"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -300,8 +300,8 @@
   ],
   "datasets": {
     "datapackage_path": "data/datapackage.json",
-    "datapackage_sha256": "515ba3c8e30e4abf773c4ebff19fdbc4bbe93d4d88559cfc325b4952ca4744eb",
-    "count": 69,
+    "datapackage_sha256": "aaa3c3d784ebab0167c6c595614176dd92d174c8fe98dbf510d206eb22d3c459",
+    "count": 71,
     "resources": [
       {
         "name": "excluded_fibers_m101_150",
@@ -636,7 +636,7 @@
         "name": "open_fibers_m151_250",
         "path": "data/census/open_fibers_m151_250.csv",
         "format": "csv",
-        "sha256": "f71cb15133ecb4626698b90014c9d8578f1c375cf47f321d37fdfdae988f716d",
+        "sha256": "229975100ba1a5b83da25a7a92b7dc350ee8a639bae45bc0de15cac4ef25c8cc",
         "description": "The 597 fibers with 151 <= m <= 250 left open by R-027 (current open list)."
       },
       {
@@ -785,22 +785,36 @@
         "format": "csv",
         "sha256": "5366e851c235c396aae42f7cd31192e5e3e70dd3fa91927c36d70fed7d91bf86",
         "description": "Certified L(E,1) runs (src/lcert_census.py) on the curves E_2b of lcert_c18_e2b_jobs_m101_150; 5 of 6 certified (R-030)."
+      },
+      {
+        "name": "lcert_c18_batch3_m151_250",
+        "path": "data/lvalues/lcert_c18_batch3_m151_250.csv",
+        "format": "csv",
+        "sha256": "3a3004fd538543b617d43ff3c636390c3e44d51ab96752e35a242fc90cf75158",
+        "description": "Certified L(E,1) runs (src/lcert_census.py) since R-028: the rest of lcert_c18_open_jobs_m151_250 and 4 more curves of lcert_c18_large_jobs_m151_250; 81 curves, 22 certified (R-031)."
+      },
+      {
+        "name": "undecided_after_r028_m151_250",
+        "path": "data/census/jobs/undecided_after_r028_m151_250.csv",
+        "format": "csv",
+        "sha256": "f71cb15133ecb4626698b90014c9d8578f1c375cf47f321d37fdfdae988f716d",
+        "description": "The 577 fibers with 151 <= m <= 250 left open by R-028 (input to R-031)."
       }
     ]
   },
   "ledger_summary": {
     "path": "results/ledger.json",
-    "sha256": "6c6ea0d1ddee1ecdba62d5d50f0e670c99e7cc00df2a81d2aa3e1bc598f59cad",
-    "total_results": 30,
-    "latest_id": "R-030",
+    "sha256": "be7896cd343727bc8044a504ab204029c65c463aaf407b039c5b84406efbe076",
+    "total_results": 31,
+    "latest_id": "R-031",
     "by_status": {
-      "COMPUTATIONAL": 20,
+      "COMPUTATIONAL": 21,
       "CONDITIONAL": 1,
       "GAP-FOUND": 3,
       "PROVED-LEAN": 6
     },
     "by_novelty": {
-      "extension": 20,
+      "extension": 21,
       "known": 7,
       "reproduction": 3
     }

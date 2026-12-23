@@ -1,7 +1,7 @@
 ---
 type: DatasetCatalog
 title: Perfect Cuboid Frictionless Data Package
-description: Frictionless Data Package indexing 69 tabular census, Euler-brick, and certified L-value
+description: Frictionless Data Package indexing 71 tabular census, Euler-brick, and certified L-value
   CSV files with column schemas.
 resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json
 status: stable
@@ -16,20 +16,20 @@ generated:
 verified:
 - by: process:frictionless-validate
   at: '2026-12-23'
-  x-pc-outcome: validated 69 resources
+  x-pc-outcome: validated 71 resources
 sources:
 - id: datapackage
   title: Frictionless Data Package
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json
   x-pc-path: data/datapackage.json
-  x-pc-sha256: 515ba3c8e30e4abf773c4ebff19fdbc4bbe93d4d88559cfc325b4952ca4744eb
+  x-pc-sha256: aaa3c3d784ebab0167c6c595614176dd92d174c8fe98dbf510d206eb22d3c459
 x-pc-scientific-status: COMPUTATIONAL
-x-pc-resource-count: 69
+x-pc-resource-count: 71
 ---
 
 # Perfect Cuboid Frictionless Data Package
 
-Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/datapackage.json) (SHA-256 `515ba3c8e30e4abf...`, license `CC-BY-4.0`).
+Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/datapackage.json) (SHA-256 `aaa3c3d784ebab01...`, license `CC-BY-4.0`).
 
 | Resource | Path | Format |
 | --- | --- | --- |
@@ -102,5 +102,7 @@ Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity
 | `undecided_after_r029_m101_150` | `data/census/jobs/undecided_after_r029_m101_150.csv` | `csv` |
 | `undecided_after_r029_conditional_m101_150` | `data/census/jobs/undecided_after_r029_conditional_m101_150.csv` | `csv` |
 | `lcert_c18_e2b_m101_150` | `data/lvalues/lcert_c18_e2b_m101_150.csv` | `csv` |
+| `lcert_c18_batch3_m151_250` | `data/lvalues/lcert_c18_batch3_m151_250.csv` | `csv` |
+| `undecided_after_r028_m151_250` | `data/census/jobs/undecided_after_r028_m151_250.csv` | `csv` |
 
 See also [Results Ledger](results-ledger.md) and [Bundle Index](../index.md).
