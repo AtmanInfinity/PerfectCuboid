@@ -8,7 +8,6 @@ statement below is conditional, and no fiber is counted on it.
 
 ## Theorem 2.1′ (bad-prime target sets by complete enumeration), conditional
 
-Steps marked **[W]** still need a written proof.
 
 **Setting.** $X : Y^2 = c(x^2 - r_1)(x^2 - r_2)(x^2 - r_3)$ is one of $X_\pm, X_{+,uv}, X_{-,uv}$,
 with quotients $E_1, E_2$, minimal models $E_{1m}, E_{2m}$, and $k \in \{k_A, k_B\}$ the chosen
@@ -94,12 +93,32 @@ $t_0$ inside the enumeration's range. As $s \to r_k$ both $Q_1$ and $Q_2$ tend t
 orders that differ by a constant (the cancellation that the 2-torsion translation was chosen for);
 along the other tails both tend to points other than $O$. ∎
 
-**Claim E (2-adic local constancy) [W].** At $q = 2$ (including additive reduction), $\Delta_2$ is
-constant on classes $s \bmod 2^{t+K}$ for $K$ beyond an explicit bound.
+**Claim E ($q = 2$, by exact class splitting).** At $q = 2$, including additive reduction, every
+value of $\Delta_2$ on $X(\mathbb{Q}_2)$ (away from $Q_1 = O$ or $Q_2 = O$) lies in the set that
+[`src/covering_qc_q2.py`](../../src/covering_qc_q2.py) returns.
 
-**Theorem (conditional on C, D, E).** Enumerate $s = z + q^t u$ for $z \in \{0, r_1, r_2, r_3\}$,
+*Proof.* By Lemma A, $\lambda_i n_i^2 = \max(0, -v(A/B)) - v(B) = -\min(v(A(X_i)), v(B(X_i)))$, and
+$X_i = N_i(s)/D_i(s)$ is a Möbius function of $s$, so with $\tilde A = A(N/D) D^{\deg A}$ and
+$\tilde B = B(N/D) D^{\deg B}$, $v(A(X_i)) = v(\tilde A) - \deg A \cdot v(D)$ and likewise for $B$.
+Only $X_i$ enters, so any linear representation of it serves (at $s \to \infty$ we use $w = 1/s$).
+A polynomial $P$ has constant valuation on $s_0 + 2^L \mathbb{Z}_2$ when $v(P(s_0))$ is below the
+valuation of every higher coefficient of $P(s_0 + 2^L h)$. `q2_classes` splits $2^{-7}\mathbb{Z}_2$,
+away from the discs $v(s - z) > t_{\max}$, until on each class $D_1, D_2$ have constant valuation and,
+for each $i$, the smaller of $v(A(X_i)), v(B(X_i))$ is constant and the other is bounded below by it;
+and until $s$ and $c\prod(s - r_i)$ have constant valuation with units fixed mod 8, which decides
+whether the class holds points of $X(\mathbb{Q}_2)$. Every such class has one value of $\Delta_2$.
+`q2_tails` checks the four discs $v(s - z) > t_{\max}$ and the disc $v(s) < -7$ whole, by the same
+test and without the realisability condition, so it can only add values. At $z = r_k$, $v(D_i)$
+grows, but once $v(D_i) > v(\tilde A_i) - v(\tilde B_i)$ we have $\lambda_i = v(D_i) - v(\tilde A_i)/n_i^2$,
+and $v(D_1) - v(D_2)$ is a constant (the leading coefficients), so $\Delta_2$ is constant there too. ∎
+
+*Computation.* On the 59 fibers: 21,244 classes, none left unresolved, every tail disc constant, and
+no value outside `exact_local_W_q`'s set. The values found are those of the enumeration over every
+odd $u \bmod 2^{12}$.
+
+**Theorem (given Claims C, D and E).** Enumerate $s = z + q^t u$ for $z \in \{0, r_1, r_2, r_3\}$,
 $t \in [-7, v_{\max} + \max(7, \lceil N/2 \rceil + 3)]$, and one $u$ for every realised $V(s)$
-(all $u \bmod q$ for odd $q$; all odd $u \bmod 2^{12}$ for $q = 2$). Then the set of values
+(all $u \bmod q$ for odd $q$), and at $q = 2$ take the values of Claim E. Then the set of values
 $\Delta_q$ found contains $\{\Delta_q(P) : P \in X(\mathbb{Q}_q),\ Q_1, Q_2 \neq O\}$.
 
 **Computation (2026-12-23).** [`src/covering_qc_localsets.py`](../../src/covering_qc_localsets.py) on the 59 withdrawn covering-QC exclusions whose
@@ -109,7 +128,11 @@ every tail was constant; the $q = 2$ sets did not change from $K = 6$ to $K = 12
 earlier outside the sets ((101, 4) and (104, 5)) came only from patterns with no point of
 $X(\mathbb{Q}_q)$ (Lemma B).
 
-**Still needed before use:** write E; points with
-$Q_1 = O$ or $Q_2 = O$ (the rational Weierstrass and pole points) handled separately; an independent review. Points where $n_i Q_i = O$ with $Q_i \neq O$ are
-skipped by Lemma A; $\lambda_q$ is continuous there, so their values are those of nearby $s$ with
-the same $V(s)$ [W].
+**Points where $n_i Q_i = O$.** Lemma A needs $n_i Q_i \neq O$. At odd $q$ the formula of Claim C
+holds for every $Q \neq O$, so these points are covered. At $q = 2$ they are isolated points inside
+classes or discs on which $\Delta_2$ is constant, and $\lambda_2$ is continuous on
+$E(\mathbb{Q}_2) \setminus \{O\}$ (locally constant off $E_0$, which is open, and
+$\log\max(1, |x|)$ on $E_0$ [cremonaprickettsiksek2005, Prop. 5(a), (b)]), so they take the same value.
+
+**Still needed before use:** the points with $Q_1 = O$ or $Q_2 = O$ (the rational Weierstrass and
+pole points) are handled separately; and an independent review.
