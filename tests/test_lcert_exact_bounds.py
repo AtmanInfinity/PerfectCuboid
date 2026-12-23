@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 
 from fiber_curves import new_pari
-from lcert import bounds, pi_bounds, pow_up, q_bounds
+from lcert import _exp_neg, _exp_neg_termwise, bounds, pi_bounds, pow_up, q_bounds
 
 ROOT = Path(__file__).resolve().parent.parent
 TABLES = sorted((ROOT / "data/lvalues").glob("*.csv"))
@@ -43,6 +43,20 @@ def test_q_bounds_bracket_pari(pari, N):
         assert bounds(pari, N, 50)[0] == int(pari(f"floor({q} * 2^63)"))
     finally:
         pari.set_real_precision(int(old))
+
+
+def test_exp_neg_equals_the_term_by_term_sum():
+    """The common-denominator sum gives exactly the rationals of the original term-by-term sum."""
+    import random
+    rnd = random.Random(20261223)
+    xs = [Fraction(1, 3), Fraction(199, 100), Fraction(1, 2**320)]
+    xs += [Fraction(rnd.randrange(1, 2**321), 2**320) for _ in range(20)]
+    xs += [Fraction(rnd.randrange(1, 10**6), rnd.randrange(10**6, 2 * 10**6)) for _ in range(20)]
+    for x in xs:
+        for K in (0, 1, 7, 60):
+            assert _exp_neg(x, K) == _exp_neg_termwise(x, K), (x, K)
+    with pytest.raises(ValueError):
+        _exp_neg(Fraction(0))
 
 
 def test_pow_up_is_an_upper_bound():
