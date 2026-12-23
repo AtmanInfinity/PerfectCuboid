@@ -105,7 +105,8 @@ def test_build_is_pinned_for_child_processes(monkeypatch):
 
 def test_chunked_counting_gives_the_same_sum(monkeypatch, tmp_path):
     """Chunks, two counting processes, and a resume from a partial cache change nothing in lcert.c's
-    output; a leftover .part file is ignored and the cache is removed after a finished sum."""
+    output; a leftover .part file is ignored, a changed or unrecorded chunk is counted again, and the cache
+    is removed after a finished sum."""
     monkeypatch.setenv("TMPDIR", str(tmp_path))  # a private cache: a running census shares the default one
     import lcert
     from fiber_curves import new_pari
@@ -130,16 +131,25 @@ def test_chunked_counting_gives_the_same_sum(monkeypatch, tmp_path):
     monkeypatch.setattr(lcert, "CHUNK_PRIMES_SPAN", 500_000)
     head_dirs = os.listdir(os.path.join(os.environ.get("TMPDIR", "/tmp"), "lcert_ap_cache"))
     cache = [os.path.join(os.environ.get("TMPDIR", "/tmp"), "lcert_ap_cache", d) for d in head_dirs]
-    cache = next(d for d in cache if len(os.listdir(d)) == 6)
-    files = sorted(os.listdir(cache), key=lambda f: int(f.split("_")[0]))
-    for f in files[2:]:
+    cache = next(d for d in cache if len(os.listdir(d)) == 12)      # six chunks, each with its SHA-256
+    files = sorted((f for f in os.listdir(cache) if f.endswith(".ap")), key=lambda f: int(f.split("_")[0]))
+    for f in files[3:]:
         os.remove(os.path.join(cache, f))
-    with open(os.path.join(cache, files[2] + ".part"), "w") as f:
+        os.remove(os.path.join(cache, f + ".sha256"))
+    with open(os.path.join(cache, files[3] + ".part"), "w") as f:
         f.write("1 2 3")
+    # the review of 2026-12-23 changed one cached a_p within the Hasse bound and the sum changed with no
+    # error; now a chunk whose bytes differ from its record, or that has none, is counted again
+    with open(os.path.join(cache, files[0]), "r+b") as f:
+        f.seek(5)
+        byte = f.read(1)
+        f.seek(5)
+        f.write(bytes([byte[0] ^ 1]))
+    os.remove(os.path.join(cache, files[1] + ".sha256"))
     real_call, calls = lcert.subprocess.call, []
     monkeypatch.setattr(lcert.subprocess, "call", lambda *a, **k: calls.append(1) or real_call(*a, **k))
     assert lcert.run_sum_apgen(pari, E, N, B, Qd, workers=2) == whole
-    assert len(calls) == 4 and not os.path.exists(cache)
+    assert len(calls) == 5 and not os.path.exists(cache)
 
 
 @pytest.mark.parametrize("label,a", [("571a1", [0, -1, 1, -929, -10595]), ("960d1", [0, -1, 0, -900, -10098])])

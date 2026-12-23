@@ -201,13 +201,41 @@ def ap_chunks(B, span=None):
     return [(lo, min(lo + span - 1, B)) for lo in range(2, B + 1, span)]
 
 
+def _sha256_file(path):
+    import hashlib
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        while block := f.read(1 << 20):
+            h.update(block)
+    return h.hexdigest()
+
+
+def _chunk_ok(path):
+    """True if a cached chunk still has the bytes apgen wrote (its SHA-256 is kept beside it when
+    apgen exits with 0). A chunk without that record, or that differs from it, is removed and counted
+    again. This guards against a truncated, corrupted or stray file, not against someone who rewrites
+    both the chunk and its record."""
+    try:
+        with open(path + ".sha256") as g:
+            ok = g.read().strip() == _sha256_file(path)
+    except OSError:
+        ok = False
+    if not ok:
+        for q in (path, path + ".sha256"):
+            try:
+                os.remove(q)
+            except OSError:
+                pass
+    return ok
+
+
 def run_sum_apgen(pari, E, N, B, Qd, workers=1):
     """None if apgen fails (then nothing from this attempt is used).
 
     Checkpointing: apgen counts the primes in chunks of CHUNK_PRIMES_SPAN integers, up to `workers`
     chunks at a time, and each finished chunk is kept in ap_cache_dir (written to a .part file and
-    renamed when apgen exits with 0). A sum that is killed and started again reuses the finished
-    chunks. lcert.c reads the chunks in order while later ones are counted, so it sees exactly the
+    renamed when apgen exits with 0, with its SHA-256 beside it). A sum that is killed and started
+    again reuses the finished chunks whose bytes still match that record (_chunk_ok). lcert.c reads the chunks in order while later ones are counted, so it sees exactly the
     a_p stream of one apgen over [2, B]. The cache is removed once lcert.c has finished."""
     import shutil
     import threading
@@ -221,7 +249,9 @@ def run_sum_apgen(pari, E, N, B, Qd, workers=1):
             tail += [str(p), str(int(pari.ellap(Em, p)))]
     k = int(pari.primepi(B))
     cache = ap_cache_dir(head + [str(B)] + tail)
-    os.makedirs(cache, exist_ok=True)
+    os.makedirs(cache, mode=0o700, exist_ok=True)
+    if os.stat(cache).st_uid != os.getuid():          # not ours: count afresh in a private folder
+        cache = tempfile.mkdtemp(prefix="lcert_ap_")
     chunks = ap_chunks(B)
     done = [threading.Event() for _ in chunks]
     codes = [None] * len(chunks)
@@ -238,7 +268,7 @@ def run_sum_apgen(pari, E, N, B, Qd, workers=1):
             if i >= len(chunks):
                 return
             try:
-                if os.path.exists(path(i)):
+                if os.path.exists(path(i)) and _chunk_ok(path(i)):
                     codes[i] = 0
                 elif any(c not in (None, 0) for c in codes):
                     codes[i] = -1                     # an earlier chunk failed: stop counting
@@ -247,6 +277,9 @@ def run_sum_apgen(pari, E, N, B, Qd, workers=1):
                         codes[i] = subprocess.call(head + [str(chunks[i][0]), str(chunks[i][1])] + tail,
                                                    stdout=f, stderr=aerr)
                     if codes[i] == 0:
+                        with open(path(i) + ".sha256.part", "w") as g:
+                            g.write(_sha256_file(path(i) + ".part") + "\n")
+                        os.replace(path(i) + ".sha256.part", path(i) + ".sha256")
                         os.replace(path(i) + ".part", path(i))
             except (OSError, subprocess.SubprocessError):   # fail, never hang: the reader waits on done[i]
                 codes[i] = -2
