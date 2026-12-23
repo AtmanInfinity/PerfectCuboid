@@ -441,17 +441,15 @@ def weierstrass_disk(m, n, family, p, x0, gens=None):
 
 
 def run_qc_proved(qc, use_symmetry=True):
-    """
-    global pari
-    pari = qc.pari                   # the caller's PARI instance (review of 2026-12-23: no hidden setup)covering_qc.CoveringQC.run_qc with the root handling replaced by proved counts.
+    """covering_qc.CoveringQC.run_qc with the root handling replaced by proved counts.
 
     The torsion tables, the residue disks visited, the symmetries and the CRT combination are those of
     run_qc (src/covering_qc.py is kept unchanged: the R-019 record pins it); only the pairs
     (k1, k2) mod p^2 come from verify_roots and refine_for_k instead of approximate roots. Returns
-    (M1, M2, candidates, meta) for covering_qc.mw_sieve. Needs configure() for each disk kind; set by
-    the caller as n_ord and n_w (terms, prec)."""
-    import math
-
+    (M1, M2, candidates, meta) for covering_qc.mw_sieve. It uses the caller's PARI instance and sets
+    the disk settings itself (n_ord and n_w: terms, prec)."""
+    global pari
+    pari = qc.pari                   # the caller's PARI instance (review of 2026-12-23: no hidden setup)
     from covering_qc import _crt_combine
 
     p = qc.p
