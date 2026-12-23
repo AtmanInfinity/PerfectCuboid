@@ -12,19 +12,19 @@ tags:
 - elliptic-curves
 generated:
   by: perfect-cuboid/build_discovery.py
-  at: '2026-12-21'
+  at: '2026-12-22'
 verified:
 - by: process:pytest/tests/test_lcert.py
-  at: '2026-12-21'
+  at: '2026-12-22'
   x-pc-outcome: pass
 - by: process:pytest/tests/test_covering_lcert.py
-  at: '2026-12-21'
+  at: '2026-12-22'
   x-pc-outcome: pass
 runtime: python3.13+pari2.19.1+gcc
 executor:
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/lcert_census.py
   command: PYTHONPATH=src python3 src/lcert_census.py JOBS.csv OUT.csv --processes 4
-  x-pc-sha256: f13a9d7cbf3f7160b8c60bed7c5e7ea5f20377a824ecb8c41fd6682b356576e5
+  x-pc-sha256: 42fd9b5ed4e4039c157a579bfb75615eb58ac6f827477a74d81f22c18929c3de
 attester:
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_lcert.py
   command: PYTHONPATH=src python3 -m pytest -q tests/test_lcert.py tests/test_covering_lcert.py

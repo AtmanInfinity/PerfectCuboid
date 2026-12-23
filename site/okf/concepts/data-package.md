@@ -1,7 +1,7 @@
 ---
 type: DatasetCatalog
 title: Perfect Cuboid Frictionless Data Package
-description: Frictionless Data Package indexing 57 tabular census, Euler-brick, and certified L-value
+description: Frictionless Data Package indexing 64 tabular census, Euler-brick, and certified L-value
   CSV files with column schemas.
 resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json
 status: stable
@@ -12,24 +12,24 @@ tags:
 - csv
 generated:
   by: perfect-cuboid/build_discovery.py
-  at: '2026-12-21'
+  at: '2026-12-22'
 verified:
 - by: process:frictionless-validate
-  at: '2026-12-21'
-  x-pc-outcome: validated 57 resources
+  at: '2026-12-22'
+  x-pc-outcome: validated 64 resources
 sources:
 - id: datapackage
   title: Frictionless Data Package
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json
   x-pc-path: data/datapackage.json
-  x-pc-sha256: 5ee0556aff8c2a1934ed458402c5e33194106cc5c3ede0f2696d48b4ef9db5dc
+  x-pc-sha256: c69bee47c35b2df2ae8f0cc4a22c41f39417835fb89debd3135812133fc45bff
 x-pc-scientific-status: COMPUTATIONAL
-x-pc-resource-count: 57
+x-pc-resource-count: 64
 ---
 
 # Perfect Cuboid Frictionless Data Package
 
-Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/datapackage.json) (SHA-256 `5ee0556aff8c2a19...`, license `CC-BY-4.0`).
+Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/datapackage.json) (SHA-256 `c69bee47c35b2df2...`, license `CC-BY-4.0`).
 
 | Resource | Path | Format |
 | --- | --- | --- |
@@ -90,5 +90,12 @@ Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity
 | `lcert_c18_batch1_m151_250` | `data/lvalues/lcert_c18_batch1_m151_250.csv` | `csv` |
 | `undecided_after_r026_m151_250` | `data/census/jobs/undecided_after_r026_m151_250.csv` | `csv` |
 | `lcert_c18_open_jobs_m151_250` | `data/lvalues/jobs/lcert_c18_open_jobs_m151_250.csv` | `csv` |
+| `lcert_c18_batch2_m151_250` | `data/lvalues/lcert_c18_batch2_m151_250.csv` | `csv` |
+| `lcert_c18_large_jobs_m151_250` | `data/lvalues/jobs/lcert_c18_large_jobs_m151_250.csv` | `csv` |
+| `undecided_after_r027_m151_250` | `data/census/jobs/undecided_after_r027_m151_250.csv` | `csv` |
+| `lcert_c18_large_m101_150` | `data/lvalues/lcert_c18_large_m101_150.csv` | `csv` |
+| `lcert_c18_large_jobs_m101_150` | `data/lvalues/jobs/lcert_c18_large_jobs_m101_150.csv` | `csv` |
+| `undecided_after_r025_m101_150` | `data/census/jobs/undecided_after_r025_m101_150.csv` | `csv` |
+| `undecided_after_r025_conditional_m101_150` | `data/census/jobs/undecided_after_r025_conditional_m101_150.csv` | `csv` |
 
 See also [Results Ledger](results-ledger.md) and [Bundle Index](../index.md).

@@ -7,11 +7,11 @@ description: 'OKF v0.3 knowledge bundle for the PerfectCuboid research repositor
 license: CC-BY-4.0
 generated:
   by: perfect-cuboid/build_discovery.py
-  at: '2026-12-21'
+  at: '2026-12-22'
 x-pc-repository: https://github.com/AtmanInfinity/PerfectCuboid
-x-pc-ledger-updated: '2026-12-21'
-x-pc-result-count: 27
-x-pc-latest-result: R-027
+x-pc-ledger-updated: '2026-12-22'
+x-pc-result-count: 29
+x-pc-latest-result: R-029
 ---
 
 # PerfectCuboid Knowledge Bundle (OKF v0.3)

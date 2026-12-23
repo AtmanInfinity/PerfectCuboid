@@ -3,7 +3,7 @@
   "project": "PerfectCuboid",
   "repository": "https://github.com/AtmanInfinity/PerfectCuboid",
   "site_url": "https://atmaninfinity.github.io/PerfectCuboid/",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "licenses": {
     "code_and_proofs": "Apache-2.0",
     "text_and_data": "CC-BY-4.0"
@@ -17,32 +17,32 @@
     "okf_bundle_index": {
       "path": "site/okf/index.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/site/okf/index.md",
-      "sha256": "2412e485878fa44310367a3f10b3d7338064bf46b0f4aab506a26aee50d316db"
+      "sha256": "a51c4977e4cabe1d9d315eb4a709b0b47aed723926e4c0b5609055ea8944363e"
     },
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "e56fb56be720529cf08ab98a04a426b60e446d495de203ecf62bc4977830b6c9"
+      "sha256": "578169cb20e793cade36e641bc0d0eb65b4c13b859b5b72ea98f08659ea1a2e9"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/provenance/prov.jsonld",
-      "sha256": "c228751fe8e0f286c726e2fff39a69fdcfa51d2a0ce75b9f34068432607cb71a"
+      "sha256": "79c9543ae52e38af99e85436423a835c9f234a706c74d9859500106120f31217"
     },
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "9a4dc002c18724aef524e008b92933acc96ae26bf706c696821620b4469c590c"
+      "sha256": "2404a19880efe20d66c30730414ef7f4f5d09a79b755c3ece1d49d94843d9337"
     },
     "codemeta": {
       "path": "codemeta.json",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/codemeta.json",
-      "sha256": "09caf813c93adbea2d21d0839a1059c291802019c93d84ce34e12e7948415144"
+      "sha256": "f49a2cc2b014fad8a18b570b62c9857bfed32726d9a02abb2c62fe0be1d5be69"
     },
     "sbom": {
       "path": "site/sbom.cdx.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/sbom.cdx.json",
-      "sha256": "cd8f733418d79d17ea062d3f9df5ee93b63b2eb84a3ee42eba0fbfb95a7068c9"
+      "sha256": "f9e3560c941d97aa98fff73e515c2de26bc0bd0c68efbdddf0ef90b9f2ab2b34"
     },
     "transport_note": "Static GitHub Pages serves .well-known/ard.json as application/json; IETF draft-bu-dawn-ard-discovery-00 proposes application/ard+json."
   },
@@ -194,7 +194,7 @@
     {
       "id": "lcert-census",
       "path": "src/lcert_census.py",
-      "sha256": "f13a9d7cbf3f7160b8c60bed7c5e7ea5f20377a824ecb8c41fd6682b356576e5",
+      "sha256": "42fd9b5ed4e4039c157a579bfb75615eb58ac6f827477a74d81f22c18929c3de",
       "category": "research",
       "invocation": "PYTHONPATH=src python3 src/lcert_census.py JOBS.csv OUT.csv --processes 4",
       "purpose": "Certified central L(E, 1) partial-sum runner with explicit proved tail and rounding bounds."
@@ -300,8 +300,8 @@
   ],
   "datasets": {
     "datapackage_path": "data/datapackage.json",
-    "datapackage_sha256": "5ee0556aff8c2a1934ed458402c5e33194106cc5c3ede0f2696d48b4ef9db5dc",
-    "count": 57,
+    "datapackage_sha256": "c69bee47c35b2df2ae8f0cc4a22c41f39417835fb89debd3135812133fc45bff",
+    "count": 64,
     "resources": [
       {
         "name": "excluded_fibers_m101_150",
@@ -503,7 +503,7 @@
         "name": "open_fibers_m101_150",
         "path": "data/census/open_fibers_m101_150.csv",
         "format": "csv",
-        "sha256": "992abb6eaa94f225751678f9e4589d6f9794f9506de6703eeca6fe72477e406c",
+        "sha256": "52e0f2668144f42f924f35d31fdc5edc8f99fcb0d5f9eaa9b50a2fba08e0a324",
         "description": "The fibers with 101 <= m <= 150 that no unconditional test settles (126 after R-021; output of src/fiber_status.py with the inputs in docs/reproduce.md)."
       },
       {
@@ -636,7 +636,7 @@
         "name": "open_fibers_m151_250",
         "path": "data/census/open_fibers_m151_250.csv",
         "format": "csv",
-        "sha256": "a6eab37ec065039798b5033d8ec3501ba06857a4cad674cdffb145f7aa1824b1",
+        "sha256": "f71cb15133ecb4626698b90014c9d8578f1c375cf47f321d37fdfdae988f716d",
         "description": "The 597 fibers with 151 <= m <= 250 left open by R-027 (current open list)."
       },
       {
@@ -701,22 +701,71 @@
         "format": "csv",
         "sha256": "b9d96798453c1386946c275f3c54e3623716160f7fc4aa5422ad97ad6ee82f2c",
         "description": "The 496 test curves with required torsion, root number +1 and at most 10^9 terms on the 694 fibers with 151 <= m <= 250 left open by R-026, smallest conductor first (input to R-027)."
+      },
+      {
+        "name": "lcert_c18_batch2_m151_250",
+        "path": "data/lvalues/lcert_c18_batch2_m151_250.csv",
+        "format": "csv",
+        "sha256": "b682dfa8f3f41e0e820e085a618b76178ed4486dd96265c4a53ce98eb6a4af0e",
+        "description": "Certified L(E,1) runs (src/lcert_census.py) on the remaining curves of lcert_c18_open_jobs_m151_250 and the curves of lcert_c18_large_jobs_m151_250 evaluated so far: 132 curves, 20 certified (R-028)."
+      },
+      {
+        "name": "lcert_c18_large_jobs_m151_250",
+        "path": "data/lvalues/jobs/lcert_c18_large_jobs_m151_250.csv",
+        "format": "csv",
+        "sha256": "c987898ec66210f7b613a6bd7c6dfff9408c7479cb4b4c57a7ba44fbbd754b3d",
+        "description": "The 142 test curves with required torsion and root number +1 needing more than 10^9 terms on the fibers with 151 <= m <= 250 left open by R-027 (input to R-028 and later batches)."
+      },
+      {
+        "name": "undecided_after_r027_m151_250",
+        "path": "data/census/jobs/undecided_after_r027_m151_250.csv",
+        "format": "csv",
+        "sha256": "a6eab37ec065039798b5033d8ec3501ba06857a4cad674cdffb145f7aa1824b1",
+        "description": "The 597 fibers with 151 <= m <= 250 left open by R-027 (input to R-028)."
+      },
+      {
+        "name": "lcert_c18_large_m101_150",
+        "path": "data/lvalues/lcert_c18_large_m101_150.csv",
+        "format": "csv",
+        "sha256": "2362aee999bb56fa2cc1c8224047f19fceac2602c41e46a41da99abf4571cd5d",
+        "description": "Certified L(E,1) runs (src/lcert_census.py) on the six curves of lcert_c18_large_jobs_m101_150; 2 certified (R-029)."
+      },
+      {
+        "name": "lcert_c18_large_jobs_m101_150",
+        "path": "data/lvalues/jobs/lcert_c18_large_jobs_m101_150.csv",
+        "format": "csv",
+        "sha256": "b247fce87b754f3d3e93b54120c42914ffc9b6f580ad058c15b45110ba9fbf4a",
+        "description": "The six test curves on the fibers with 101 <= m <= 150 left open by R-025 that need more than 10^9 terms (R-025), the input to R-029."
+      },
+      {
+        "name": "undecided_after_r025_m101_150",
+        "path": "data/census/jobs/undecided_after_r025_m101_150.csv",
+        "format": "csv",
+        "sha256": "992abb6eaa94f225751678f9e4589d6f9794f9506de6703eeca6fe72477e406c",
+        "description": "The 121 fibers with 101 <= m <= 150 left open by R-025 (input to R-029)."
+      },
+      {
+        "name": "undecided_after_r025_conditional_m101_150",
+        "path": "data/census/jobs/undecided_after_r025_conditional_m101_150.csv",
+        "format": "csv",
+        "sha256": "ae3cbf0665e6d276129b6aff7268f9bc2dba93a4ae2c5c9d5b17daa97cc68e53",
+        "description": "The 109 fibers with 101 <= m <= 150 left open by R-025 if the Magma results of R-022 are accepted."
       }
     ]
   },
   "ledger_summary": {
     "path": "results/ledger.json",
-    "sha256": "d701f8f5400ae4bd5b60e54bf4e0bf6a9a8eccdb1106f716f0644935fdb720e7",
-    "total_results": 27,
-    "latest_id": "R-027",
+    "sha256": "4677b6c88cdb0b5c8869f176d6d15c7de25fd9f5568ad7003fdc2a60dd842491",
+    "total_results": 29,
+    "latest_id": "R-029",
     "by_status": {
-      "COMPUTATIONAL": 17,
+      "COMPUTATIONAL": 19,
       "CONDITIONAL": 1,
       "GAP-FOUND": 3,
       "PROVED-LEAN": 6
     },
     "by_novelty": {
-      "extension": 17,
+      "extension": 19,
       "known": 7,
       "reproduction": 3
     }
