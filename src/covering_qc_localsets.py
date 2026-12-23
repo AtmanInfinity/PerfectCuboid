@@ -302,19 +302,29 @@ def tail_check(pari, mm, nn, fam):
                     lin = all(W2[c_][j] - W1[c_][j] == W1[c_][j] - W0[c_][j] for c_ in (0, 1) for j in range(3))
                     beta = [[W1[c_][j] - W0[c_][j] for j in range(3)] for c_ in (0, 1)]
 
-                    if max(abs(x) for x in W0[0] + W0[1]) > 100:
-                        raise RuntimeError("tail start valuations too large for the 200-step scan")
 
                     def delta_at(step, W0=W0, beta=beta, pairs=pairs, ms=ms):
                         w1 = [W0[0][j] + beta[0][j] * step for j in range(3)]
                         w2 = [W0[1][j] + beta[1][j] * step for j in range(3)]
                         return lam_formula(w1, pairs[0], ms[0]) - lam_formula(w2, pairs[1], ms[1])
 
-                    # beyond a large step the regime is fixed; find the first step from which delta is constant
-                    vals = [delta_at(st) for st in range(200)]
-                    last = vals[-1]
+                    # lam_formula changes branch only where some w_j = 0, w_j = w_k or sum_j w_j = m; past the
+                    # last such step every branch is fixed and lambda_1 - lambda_2 is a polynomial of degree
+                    # at most 2 in the step (M is affine there), so three equal values make it constant
+                    # (review of 2026-12-23: a fixed 200-step scan needs this bound)
+                    bps = []
+                    for c_ in (0, 1):
+                        a_, b_ = W0[c_], beta[c_]
+                        bps += [Fraction(-a_[j], b_[j]) for j in range(3) if b_[j]]
+                        bps += [Fraction(a_[k_] - a_[j], b_[j] - b_[k_])
+                                for j, k_ in itertools.combinations(range(3), 2) if b_[j] != b_[k_]]
+                        if sum(b_):
+                            bps.append(Fraction(ms[c_] - sum(a_), sum(b_)))
+                    past = max([0] + [math.floor(x) + 1 for x in bps if x >= 0])
+                    vals = [delta_at(st) for st in range(past + 3)]
+                    last = vals[past]
                     t0_step = max([i for i, v_ in enumerate(vals) if v_ != last] + [-1]) + 1
-                    slope_tail = vals[-1] - vals[-2]
+                    slope_tail = 0 if vals[past] == vals[past + 1] == vals[past + 2] else vals[past + 1] - vals[past]
                     t0 = t1 + sign * t0_step
                     worst["rows"] += 1
                     if not lin or slope_tail != 0:

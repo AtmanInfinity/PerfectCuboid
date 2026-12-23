@@ -22,9 +22,13 @@ where $x([n]Q) = A(X)/B(X)$ from `ellxn` and $B = \psi_n^2$ (leading coefficient
 *Proof.* $n_i Q \in E_0(\mathbb{Q}_q)$, since $c_q = [E(\mathbb{Q}_q) : E_0(\mathbb{Q}_q)]$; then
 [bianchi2020, Lemma 2.1]. Only $X(Q)$ enters, since $\lambda_q(-Q) = \lambda_q(Q)$. ∎
 
-**Lemma B (Hensel realisability, odd $q$).** For rational $s$, a point of $X(\mathbb{Q}_q)$ with
-$x^2 = s$ exists iff $s$ and $c\prod_i (s - r_i)$ are nonzero squares in $\mathbb{Q}_q$, i.e. both
-have even valuation and quadratic-residue leading unit. For $s = z + q^t u$ ($u$ a unit) these
+**Lemma B (Hensel realisability, odd $q$).** For rational $s \notin \{0, r_1, r_2, r_3\}$, a point of
+$X(\mathbb{Q}_q)$ with $x^2 = s$ exists iff $s$ and $c\prod_i (s - r_i)$ are nonzero squares in
+$\mathbb{Q}_q$, i.e. both have even valuation and quadratic-residue leading unit. (At a branch value the
+equivalence fails: for $s = r_k$ a square there is the point $(\pm\sqrt{r_k}, 0)$, for example
+$s = r_1 = (U + V)^2$ on $X_\pm$ of (101, 4); the enumeration skips these values, and they are treated
+under "The points with $Q_1 = O$ or $Q_2 = O$" and, for $s = 0$, by continuity under "Points where
+$n_i Q_i = O$".) For $s = z + q^t u$ ($u$ a unit) these
 conditions depend only on $u \bmod q$ once no cancellation occurs ($v(s - r) = t$ exactly). ∎
 
 **Claim C (dependence).** At an odd prime $q$ where $E_{im}$ has multiplicative reduction $I_m$,
@@ -83,12 +87,16 @@ x(Q_1) - c r_i = \frac{c (r_k - r_i)(s - r_j)}{s - r_k}$$
 divides these by $u_i^2$. So each $w_j = v(X(Q_i) - e_j)$ is exactly affine in $t$ along the tail,
 $w_j = \alpha_j + \beta_j t$ with $\beta_j \in \{-1, 0, 1\}$, and since points of $X(\mathbb{Q}_q)$ need
 even valuations, a tail of such points moves $t$ in steps of 2. By Claim C, $\Delta_q$ is then an
-explicit piecewise-affine function of $t$, whose pieces change only where some $w_j$ crosses $0$ or
-$\tfrac12 \sum_j w_j$ crosses $m/2$. `tail_check` in
-[`src/covering_qc_localsets.py`](../../src/covering_qc_localsets.py) reads off $\alpha_j, \beta_j$ from
-three points of each tail (both parities of $t$), evaluates this function for 200 steps, and records
-where it becomes constant. The code stops unless every starting $|w_j|$ is at most 100, so after 200
-steps the last piece has been reached. On the 59 fibers: 4,466 tails with points of $X(\mathbb{Q}_q)$, every one constant from a
+explicit function of $t$ that changes form only where some $w_j = 0$, some $w_j = w_k$ (the minimum
+changes) or $\sum_j w_j = m$; between these breakpoints it is a polynomial of degree at most 2 in $t$
+(the value $-M(m - M)/m$ is quadratic in $M$, and $M$ is affine there), not in general affine.
+`tail_check` in [`src/covering_qc_localsets.py`](../../src/covering_qc_localsets.py) reads off
+$\alpha_j, \beta_j$ from three points of each tail (both parities of $t$), computes every breakpoint
+of both curves exactly, and evaluates the function from the start of the tail to three steps past the
+last breakpoint. Three equal values there make the polynomial constant on the whole final piece, and
+the step from which the function is constant is recorded. (The first version scanned a fixed 200
+steps and argued from a bound on the starting $w_j$ alone, which does not bound the breakpoints; the
+review of 2026-12-23 pointed this out and checked the breakpoints independently.) On the 59 fibers: 4,466 tails with points of $X(\mathbb{Q}_q)$, every one constant from a
 $t_0$ inside the enumeration's range. As $s \to r_k$ both $Q_1$ and $Q_2$ tend to $O$ with pole
 orders that differ by a constant (the cancellation that the 2-torsion translation was chosen for);
 along the other tails both tend to points other than $O$. ∎
@@ -123,15 +131,16 @@ $\Delta_q$ found contains $\{\Delta_q(P) : P \in X(\mathbb{Q}_q),\ Q_1, Q_2 \neq
 value at the points that a perfect cuboid would give.
 
 **Computation (2026-12-23).** [`src/covering_qc_localsets.py`](../../src/covering_qc_localsets.py) on the 59 withdrawn covering-QC exclusions whose
-fibers are still open: odd primes, 1,366 (fiber, $q$, $k$) rows; $q = 2$, 118 rows at each of
+fibers are still open: 1,366 (fiber, $q$, $k$) rows, of which 1,248 at odd primes and 118 at
+$q = 2$; at $q = 2$, the 118 rows at each of
 $K = 6, 8, 10, 12$. Every value found lies in `exact_local_W_q`'s set; no pattern gave two values;
 every tail was constant; the $q = 2$ sets did not change from $K = 6$ to $K = 12$. Two values found
 earlier outside the sets ((101, 4) and (104, 5)) came only from patterns with no point of
 $X(\mathbb{Q}_q)$ (Lemma B).
 
 **Points where $n_i Q_i = O$.** Lemma A needs $n_i Q_i \neq O$. At odd $q$ the formula of Claim C
-holds for every $Q \neq O$, so these points are covered. At $q = 2$ they are isolated points inside
-classes or discs on which $\Delta_2$ is constant, and $\lambda_2$ is continuous on
+holds for every $Q \neq O$, so these points are covered. At $q = 2$ they are exceptional locations of the maps
+$P \mapsto Q_i$ (not isolated points of $X(\mathbb{Q}_2)$), inside classes or discs on which $\Delta_2$ is constant, and $\lambda_2$ is continuous on
 $E(\mathbb{Q}_2) \setminus \{O\}$ (locally constant off $E_0$, which is open, and
 $\log\max(1, |x|)$ on $E_0$ [cremonaprickettsiksek2005, Prop. 5(a), (b)]), so they take the same value.
 
@@ -142,4 +151,14 @@ by [Proposition 1.1](covering-bielliptic-qc.md) these are non-Weierstrass points
 $Q_1, Q_2 \neq O$ for every point that matters. (The rational Weierstrass points themselves are
 handled by the sieve, not by these sets.)
 
-**Still needed before use:** an independent review.
+**Review.** The independent review of 2026-12-23
+([`reports/reviews/2026-12-23T0903-chatgpt-review-r019-local-sets`](../../reports/reviews/2026-12-23T0903-chatgpt-review-r019-local-sets/REPORT.md))
+disputed this note as written: Lemma B was false at branch values, and the tail argument's fixed
+200-step scan had no bound on the breakpoints. Both are corrected above; the tail check, rerun with
+the breakpoint bound on the 59 fibers, again finds 4,466 tails, each constant from a $t_0$ inside the
+enumeration's range. The review confirmed Lemma A, Claim C at odd multiplicative primes and Claim E,
+reproduced the $q = 2$ classes (21,244, none unresolved, none outside), and gave a second proof of the
+$q = 2$ inclusion from the component tables of [bianchi2020, Prop. 2.4, Table 1].
+
+**Still needed before use:** a review of the corrected text, and the repair of gap (a)
+([`covering-qc-root-counts.md`](covering-qc-root-counts.md)) and its review.
