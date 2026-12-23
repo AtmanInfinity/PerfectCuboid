@@ -55,6 +55,11 @@ Lagrange's theorem (m divides #E(F_p)) and Hasse's bound then leave N as the onl
    on ranges near 10⁴, 10⁶, 10⁹ and 4 · 10⁹, and rejected a certificate with a wrong a_p. It took
    0.75 to 2.6 ms per prime, about a hundred times our C counter: enough for spot checks of
    thousands of primes per curve, not yet for whole sums (about 5 · 10⁷ primes for 10⁹ terms).
+   Near 10⁹ the primality test of p took 156 µs and factoring N 82 µs of the 3,162 µs per prime, so
+   about 90% is the point arithmetic (affine, with an inverse at each step, in general-purpose
+   numbers). That decides step 4: projective (Jacobian) formulas with no inverses, on 64-bit words,
+   proved to agree with Mathlib's Jacobian formulas, whose agreement with the group law Mathlib
+   already proves.
 4. **Fast checker**: 64-bit modular arithmetic and point operations, proved equal to Mathlib's
    (following hex-ecpp-theory), and primality of the factors q of N (Hex's verified certificates,
    or trial division by a checked table of primes up to 65,536).
