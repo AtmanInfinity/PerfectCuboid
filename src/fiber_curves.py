@@ -169,6 +169,45 @@ def _versions():
     return v
 
 
+def _durable_append(f, text):
+    """Append text (one complete line) with a single write, then flush and fsync it, so a crash
+    leaves either the whole line or, at worst, a partial last line that _repair_torn_tail removes."""
+    f.write(text)
+    f.flush()
+    os.fsync(f.fileno())
+
+
+def _repair_torn_tail(path):
+    """Cut a final line that has no newline (a write interrupted by a crash) from path; returns the
+    number of lines removed (0 or 1). Every complete line ends with a newline, so nothing else changes."""
+    if not os.path.exists(path) or os.path.getsize(path) == 0:
+        return 0
+    with open(path, "rb+") as f:
+        f.seek(-1, os.SEEK_END)
+        if f.read(1) == b"\n":
+            return 0
+        f.seek(0)
+        data = f.read()
+        f.truncate(data.rfind(b"\n") + 1)
+        f.flush()
+        os.fsync(f.fileno())
+    return 1
+
+
+def _code_digest():
+    """SHA-256 (first 16 hex digits) of the running script and of this module, for the run manifest."""
+    import hashlib
+    import sys
+    out = {}
+    for name in (sys.argv[0], __file__):
+        try:
+            with open(name, "rb") as f:
+                out[os.path.basename(name)] = hashlib.sha256(f.read()).hexdigest()[:16]
+        except OSError:
+            pass
+    return out
+
+
 def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadline=None, on_timeout=None,
                   retries=1, fail_fast=5, log=None, heartbeat=60, skip=None, weight=None, capacity=None,
                   max_failures_in_a_row=10):
@@ -191,18 +230,30 @@ def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadl
     - skip(job), if given, is asked just before a job starts; a true value (the reason) drops the job
       without a row, so a later run still sees it as not done;
     - weight(job) and capacity, if given, limit the running jobs to a total weight (for example
-      memory in GB); a job heavier than the capacity runs alone.
+      memory in GB); a job heavier than the capacity runs alone;
+    - crash safety: each row and each log line is one write followed by fsync; a final line cut off
+      by a crash is removed on the next start (logged as "repair"); a lock file OUT.lock lets only one
+      run write OUT at a time; the start event records SHA-256 digests of the script and this module.
     """
+    import fcntl
     import json as _json
     import multiprocessing as mp
     import sys
     log = log or out + ".log.jsonl"
+    lock = open(out + ".lock", "w")  # noqa: SIM115 -- held for the whole run: one writer per output
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        raise SystemExit(f"another run is writing {out} (lock {out}.lock held)") from None
+    torn = _repair_torn_tail(out) + _repair_torn_tail(log)
     with open(log, "a") as logf:
 
         def event(kind, **kw):
-            logf.write(_json.dumps({"t": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "event": kind, **kw}, default=str) + "\n")
-            logf.flush()
+            _durable_append(logf, _json.dumps({"t": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "event": kind, **kw},
+                                              default=str) + "\n")
 
+        if torn:
+            event("repair", dropped_partial_lines=torn)
         if not jobs:
             event("abort", reason="no jobs")
             raise SystemExit("no jobs: check the input files")
@@ -215,7 +266,7 @@ def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadl
                 done = {tuple(r[k] for k in key) for r in reader}
         todo = [j for j in jobs if tuple(str(x) for x in j[:len(key)]) not in done]
         event("start", argv=sys.argv, out=out, jobs=len(jobs), done=len(jobs) - len(todo), todo=len(todo),
-              processes=processes, deadline=deadline, retries=retries, versions=_versions())
+              processes=processes, deadline=deadline, retries=retries, versions=_versions(), code=_code_digest())
         print(f"{len(jobs)} jobs, {len(jobs) - len(todo)} done, {len(todo)} to do (log: {log})", flush=True)
         new = not os.path.exists(out) or os.path.getsize(out) == 0   # an empty file left by a run killed at once
         t0 = last_beat = time.time()
@@ -277,8 +328,9 @@ def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadl
                     if outcome != "ok" and on_timeout:
                         row = on_timeout(job, outcome)
                     if row is not None:
-                        w.writerow(row)
+                        w.writerow(row)                   # one row per write; then made durable
                         f.flush()
+                        os.fsync(f.fileno())
                     counts[outcome] += 1
                     event("job", job=job, outcome=outcome, seconds=round(time.time() - start, 1), detail=detail)
                     finished = counts["ok"] + counts["timeout"] + counts["error"]

@@ -70,3 +70,22 @@ def test_empty_output_file_gets_a_header(tmp_path):
     run_resumable([(1,), (2,)], ("k",), square, str(out), FIELDS)
     assert out.read_text().splitlines()[0] == "k,v"
     assert {r["k"] for r in rows(out)} == {"1", "2"}
+
+
+def test_a_torn_last_line_is_removed_and_the_job_redone(tmp_path):
+    """A row cut off by a crash (no final newline) must not count as done."""
+    out = tmp_path / "out.csv"
+    out.write_text("k,v\n1,1\n2,")                    # the row for job 2 was cut off
+    run_resumable([(1,), (2,), (3,)], ["k"], square, str(out), FIELDS, processes=1, fail_fast=0)
+    assert out.read_text().splitlines() == ["k,v", "1,1", "2,4", "3,9"]
+    log = (tmp_path / "out.csv.log.jsonl").read_text()
+    assert '"repair"' in log and '"code"' in log
+
+
+def test_a_second_writer_is_refused(tmp_path):
+    import fcntl
+    out = tmp_path / "out.csv"
+    with open(str(out) + ".lock", "w") as held:
+        fcntl.flock(held, fcntl.LOCK_EX)
+        with pytest.raises(SystemExit, match="another run"):
+            run_resumable([(1,)], ["k"], square, str(out), FIELDS, processes=1)
