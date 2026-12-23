@@ -1132,6 +1132,14 @@
       "pc:sha256": "f3a30925b4ed3e56e3d06ef8ebe3837da26e2c106b57affa8ecb019e5575e284"
     },
     {
+      "@id": "pc:file/reports/reviews/2026-12-23T1029-chatgpt-review-r019-rereview/REPORT.md",
+      "@type": "prov:Entity",
+      "rdfs:label": "reports/reviews/2026-12-23T1029-chatgpt-review-r019-rereview/REPORT.md",
+      "pc:kind": "verification-evidence",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/reviews/2026-12-23T1029-chatgpt-review-r019-rereview/REPORT.md",
+      "pc:sha256": "0b1d5f9c1a296a1a4ad85a34a091455a204cb2e07da77b241563af1b7cb6407a"
+    },
+    {
       "@id": "pc:file/src/covering_census.py",
       "@type": "prov:Entity",
       "rdfs:label": "src/covering_census.py",
@@ -3052,6 +3060,20 @@
         "pc:file/reports/reviews/2026-12-23T0939-chatgpt-review-r019-root-counts/REPORT.md"
       ],
       "pc:method": "Independent review at commit d057c06 of the repair of gap (a) (docs/math/covering-qc-root-counts.md, src/bseries.py, src/covering_qc_series.py): Strassmann and Hensel reasoning, disk coordinates and the limit at W confirmed; (101, 4) reproduced (84 candidates, 0 after the sieve). Disputed for the integrality of sigma/t, the unchecked precision of k mod p^2, the error omitted by compose_small, the windowed tail bound and the generators on each disk, since corrected. R-019 stays withdrawn",
+      "pc:outcome": "disputed"
+    },
+    {
+      "@id": "pc:activity/check-r-019-06",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #6 of R-019",
+      "prov:wasAssociatedWith": [
+        "pc:agent/chatgpt-openai-model-6-luna-reasoning-extra-high"
+      ],
+      "prov:used": [
+        "pc:result/R-019",
+        "pc:file/reports/reviews/2026-12-23T1029-chatgpt-review-r019-rereview/REPORT.md"
+      ],
+      "pc:method": "Independent re-review at commit b885938 of both corrected repairs: Lemma B, Claim D (rerun and an independent tail implementation, 4,466 tails), the sigma bound and the cancellation of c confirmed; (101, 4) reproduced. Disputed for a fresh-start failure of run_qc_proved, a padded sigma series, an unchecked precision of log G, a two-of-three test in tail_check and floating-point rounding in sigma_envelope, since corrected. R-019 stays withdrawn",
       "pc:outcome": "disputed"
     },
     {
