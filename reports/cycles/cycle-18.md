@@ -14,6 +14,7 @@ ledger_ids:
   - R-030
   - R-031
   - R-032
+  - R-033
 open_fibers_m101_150: 55
 search_log_updated: true
 prior_cycles_checked: 17
@@ -150,6 +151,15 @@ with no root-number +1 curve are among them; (127, 46) remains. On four fibers t
 differ from the old ones, which had put k₂ ≡ 0 (mod p²) on one quotient; only the proved ones are
 used. The batch was run twice from scratch with identical rows. The corrected notes have not been
 reviewed again.
+
+## 3g. Certified L-values (R-033, fourth batch)
+
+23 more of the 142 large curves (`data/lvalues/lcert_c18_batch4_m151_250.csv`; conductors up to
+1.73 × 10¹⁷, up to 1.66 × 10⁹ terms): 4 certificates (2 E₋, 1 E₊, 1 E_UV) exclude (174, 103),
+(248, 67), (248, 225) and (249, 248): **7,574 of 8,125 excluded, 551 open** (R-031's list is kept as
+`data/census/jobs/undecided_after_r031_m151_250.csv`). The other 19 sums are too small to certify.
+The run on the remaining large curves was stopped when the cloud machine was replaced and has been
+restarted; it resumes where it stopped.
 
 ## 4. Lower memory for certified L-values
 

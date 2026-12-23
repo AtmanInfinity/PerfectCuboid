@@ -16,7 +16,7 @@ def test_r031_counts_and_open_list():
                      covering=[str(CENSUS / "covering_m151_250.csv"), str(CENSUS / "covering_etr_m151_250.csv")],
                      lcert=[str(LVALUES / f"lcert_c18_batch{i}_m151_250.csv") for i in (1, 2, 3)])
     assert summary(status) == {"fibers": 8125, "settled": 7570, "open": 555}
-    with open(CENSUS / "open_fibers_m151_250.csv", newline="") as f:
+    with open(CENSUS / "jobs/undecided_after_r031_m151_250.csv", newline="") as f:
         listed = {(int(r["m"]), int(r["n"])) for r in csv.DictReader(f)}
     assert listed == {k for k, t in status.items() if not t}
     with open(CENSUS / "jobs/undecided_after_r028_m151_250.csv", newline="") as f:

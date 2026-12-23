@@ -1,0 +1,43 @@
+"""R-033: certified L-values on the large curves with 151 <= m <= 250 (fourth batch, Cycle 18)."""
+import csv
+from pathlib import Path
+
+from fiber_status import collect, summary
+
+ROOT = Path(__file__).resolve().parent.parent
+CENSUS = ROOT / "data/census"
+LVALUES = ROOT / "data/lvalues"
+NEW = {(174, 103), (248, 67), (248, 225), (249, 248)}
+
+
+def _status(batches):
+    return collect(151, 250, pair_census=str(CENSUS / "pair_census_m151_250.csv"),
+                   e2_census=str(CENSUS / "e2_census_undecided_m151_250.csv"),
+                   isogeny_rank=[str(CENSUS / "isogeny_rank_m151_250.csv")],
+                   covering=[str(CENSUS / "covering_m151_250.csv"), str(CENSUS / "covering_etr_m151_250.csv")],
+                   lcert=[str(LVALUES / f"lcert_c18_batch{i}_m151_250.csv") for i in batches])
+
+
+def test_r033_counts_and_open_list():
+    status = _status((1, 2, 3, 4))
+    assert summary(status) == {"fibers": 8125, "settled": 7574, "open": 551}
+    with open(CENSUS / "open_fibers_m151_250.csv", newline="") as f:
+        listed = {(int(r["m"]), int(r["n"])) for r in csv.DictReader(f)}
+    assert listed == {k for k, t in status.items() if not t}
+    with open(CENSUS / "jobs/undecided_after_r031_m151_250.csv", newline="") as f:
+        before = {(int(r["m"]), int(r["n"])) for r in csv.DictReader(f)}
+    assert len(before) == 555 and before - listed == NEW
+
+
+def test_r033_rows():
+    with open(LVALUES / "lcert_c18_batch4_m151_250.csv", newline="") as f:
+        rows = list(csv.DictReader(f))
+    with open(LVALUES / "jobs/lcert_c18_large_jobs_m151_250.csv", newline="") as f:
+        jobs = {(r["m"], r["n"], r["curve"]) for r in csv.DictReader(f)}
+    earlier = set()
+    for i in (1, 2, 3):
+        with open(LVALUES / f"lcert_c18_batch{i}_m151_250.csv", newline="") as f:
+            earlier |= {(r["m"], r["n"], r["curve"]) for r in csv.DictReader(f)}
+    keys = {(r["m"], r["n"], r["curve"]) for r in rows}
+    assert len(rows) == 23 and keys <= jobs and not keys & earlier
+    assert {(int(r["m"]), int(r["n"])) for r in rows if r["certified"] == "True"} == NEW

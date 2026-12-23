@@ -377,6 +377,14 @@
       "pc:sha256": "ec2419630b846922a0b2b892dfccfdbece072e6ab691f37d98302256afd13335"
     },
     {
+      "@id": "pc:file/data/census/jobs/undecided_after_r031_m151_250.csv",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/census/jobs/undecided_after_r031_m151_250.csv",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/undecided_after_r031_m151_250.csv",
+      "pc:sha256": "229975100ba1a5b83da25a7a92b7dc350ee8a639bae45bc0de15cac4ef25c8cc"
+    },
+    {
       "@id": "pc:file/data/census/magma_descent_m101_150.csv",
       "@type": "prov:Entity",
       "rdfs:label": "data/census/magma_descent_m101_150.csv",
@@ -454,7 +462,7 @@
       "rdfs:label": "data/census/open_fibers_m151_250.csv",
       "pc:kind": "data",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/open_fibers_m151_250.csv",
-      "pc:sha256": "229975100ba1a5b83da25a7a92b7dc350ee8a639bae45bc0de15cac4ef25c8cc"
+      "pc:sha256": "c6f3b649e0621bf773c136cb3966564b012513fde4a3eb91dd0b44751a2d01fb"
     },
     {
       "@id": "pc:file/data/census/open_invariants_m101_150.csv",
@@ -655,6 +663,14 @@
       "pc:kind": "data",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/lcert_c18_batch3_m151_250.csv",
       "pc:sha256": "3a3004fd538543b617d43ff3c636390c3e44d51ab96752e35a242fc90cf75158"
+    },
+    {
+      "@id": "pc:file/data/lvalues/lcert_c18_batch4_m151_250.csv",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/lvalues/lcert_c18_batch4_m151_250.csv",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/lcert_c18_batch4_m151_250.csv",
+      "pc:sha256": "f0af449a619c1474160301137e7ed3633a4716edee2112a8626ad0bd9fba5468"
     },
     {
       "@id": "pc:file/data/lvalues/lcert_c18_e2b_m101_150.csv",
@@ -894,7 +910,7 @@
       "rdfs:label": "reports/cycles/cycle-18.md",
       "pc:kind": "report",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/cycles/cycle-18.md",
-      "pc:sha256": "5f87ff21cdcb52451e5d0ef9c0f0e2e684fd3479f3247b6ceff7229a3ae57c10"
+      "pc:sha256": "eef3c4982aa1971656ff8f870983a1a936ecbfe915539327a20843e97dcca783"
     },
     {
       "@id": "pc:file/reports/literature/2026-12-17-novelty-review-r012-r014.md",
@@ -1047,6 +1063,14 @@
       "pc:kind": "novelty-review",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/literature/2026-12-23-novelty-review-r032.md",
       "pc:sha256": "d07d2400b68a91bfa5ebf5ae0db40e95288e947c5833922671fe71db4fc00901"
+    },
+    {
+      "@id": "pc:file/reports/literature/2026-12-23-novelty-review-r033.md",
+      "@type": "prov:Entity",
+      "rdfs:label": "reports/literature/2026-12-23-novelty-review-r033.md",
+      "pc:kind": "novelty-review",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/literature/2026-12-23-novelty-review-r033.md",
+      "pc:sha256": "a5c0c4f1f01a3d58a1df6a77fd80236d54c3728637b3cb2f6152a687847c6cb3"
     },
     {
       "@id": "pc:file/reports/reviews/2026-12-16-chatgpt-novelty-audit/certified.csv",
@@ -1526,7 +1550,7 @@
       "rdfs:label": "tests/test_r031_counts.py",
       "pc:kind": "verification-evidence",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_r031_counts.py",
-      "pc:sha256": "353f0684554ba3cf2e48243846740526eb233547cf262093c6dee6d802abc1ca"
+      "pc:sha256": "2c515e34992fcc4591021de992b2045e4988601289001236f10122b9534bbc50"
     },
     {
       "@id": "pc:file/tests/test_r032_counts.py",
@@ -1535,6 +1559,14 @@
       "pc:kind": "verification-evidence",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_r032_counts.py",
       "pc:sha256": "0697de5de2161310dfc7ff50dc35152523b9abfcf996aaca6a60a4cfd794334c"
+    },
+    {
+      "@id": "pc:file/tests/test_r033_counts.py",
+      "@type": "prov:Entity",
+      "rdfs:label": "tests/test_r033_counts.py",
+      "pc:kind": "verification-evidence",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_r033_counts.py",
+      "pc:sha256": "92ef56ce5c905074bd95ae1fc8b97923f06be9bd602bdf4b9b55d3d971eb14f2"
     },
     {
       "@id": "pc:file/tools/check_magma_isogenous.py",
@@ -2295,7 +2327,7 @@
         "pc:file/data/census/jobs/undecided_after_r028_m151_250.csv",
         "pc:file/data/lvalues/jobs/lcert_c18_large_jobs_m151_250.csv",
         "pc:file/data/lvalues/jobs/lcert_c18_open_jobs_m151_250.csv",
-        "pc:file/data/census/open_fibers_m151_250.csv",
+        "pc:file/data/census/jobs/undecided_after_r031_m151_250.csv",
         "pc:file/src/lcert/__init__.py",
         "pc:file/src/lcert/lcert.c",
         "pc:file/src/lcert_census.py",
@@ -2344,6 +2376,35 @@
         "pc:result/R-020"
       ],
       "pc:noveltyReview": "pc:file/reports/literature/2026-12-23-novelty-review-r032.md"
+    },
+    {
+      "@id": "pc:result/R-033",
+      "@type": "prov:Entity",
+      "rdfs:label": "R-033: 4 further fibers with 151 ≤ m ≤ 250 excluded by certified L-values (fourth batch)",
+      "pc:resultId": "R-033",
+      "pc:status": "COMPUTATIONAL",
+      "pc:novelty": "extension",
+      "dct:modified": "2026-12-23",
+      "prov:wasGeneratedBy": "pc:activity/cycle-18",
+      "prov:wasAttributedTo": [
+        "pc:agent/claude-anthropic-model-claude-opus-5-5"
+      ],
+      "prov:wasDerivedFrom": [
+        "pc:file/data/lvalues/lcert_c18_batch4_m151_250.csv",
+        "pc:file/data/census/jobs/undecided_after_r031_m151_250.csv",
+        "pc:file/data/lvalues/jobs/lcert_c18_large_jobs_m151_250.csv",
+        "pc:file/data/census/open_fibers_m151_250.csv",
+        "pc:file/src/lcert/__init__.py",
+        "pc:file/src/lcert/lcert.c",
+        "pc:file/src/lcert/apgen.c",
+        "pc:file/src/lcert_census.py",
+        "pc:file/src/fiber_status.py",
+        "pc:file/docs/math/certified-l-values.md",
+        "pc:file/reports/cycles/cycle-18.md",
+        "pc:result/R-031",
+        "pc:result/R-020"
+      ],
+      "pc:noveltyReview": "pc:file/reports/literature/2026-12-23-novelty-review-r033.md"
     },
     {
       "@id": "pc:activity/check-r-001-01",
@@ -3672,6 +3733,20 @@
       "pc:outcome": "consistent (not an independent review)"
     },
     {
+      "@id": "pc:activity/check-r-033-01",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #1 of R-033",
+      "prov:wasAssociatedWith": [
+        "pc:agent/claude-anthropic-model-claude-opus-5-5"
+      ],
+      "prov:used": [
+        "pc:result/R-033",
+        "pc:file/tests/test_r033_counts.py"
+      ],
+      "pc:method": "tests/test_lcert_exact_bounds.py rechecks every stored certificate with exact bounds (now including this batch); tests/test_r033_counts.py reproduces the counts",
+      "pc:outcome": "consistent (not an independent review)"
+    },
+    {
       "@id": "pc:activity/cycle-01",
       "@type": "prov:Activity",
       "rdfs:label": "Research Cycle 01",
@@ -3934,6 +4009,7 @@
         "pc:file/src/parity_triage.py",
         "pc:file/data/lvalues/lcert_c18_batch3_m151_250.csv",
         "pc:file/data/census/jobs/undecided_after_r028_m151_250.csv",
+        "pc:file/data/census/jobs/undecided_after_r031_m151_250.csv",
         "pc:file/data/census/covering_qc_proved_m101_150.csv",
         "pc:file/data/census/covering_qc_m101_150.csv",
         "pc:file/data/census/covering_qc_r020_m101_150.csv",
@@ -3944,7 +4020,8 @@
         "pc:file/src/qc_common.py",
         "pc:file/src/covering_qc.py",
         "pc:file/src/covering_qc_localsets.py",
-        "pc:file/src/covering_qc_q2.py"
+        "pc:file/src/covering_qc_q2.py",
+        "pc:file/data/lvalues/lcert_c18_batch4_m151_250.csv"
       ]
     }
   ]

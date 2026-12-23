@@ -17,22 +17,22 @@
     "okf_bundle_index": {
       "path": "site/okf/index.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/site/okf/index.md",
-      "sha256": "3771446e3552cc24d85007bbc96ea7816f4f97cc2ede0d75243d06e3b539799d"
+      "sha256": "293c2b816a0a93bc673332014bbc5d53d857872319bc9a6a75ceb3ea2f4fc275"
     },
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "8d05a8f8a7239471b3be0f921468786cb001ae94759272326c64ce149216856d"
+      "sha256": "764649bcbd2b303c78aa993cde5d24f60f6f9f6d244ddb6ee6ee7dcfe6e28419"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/provenance/prov.jsonld",
-      "sha256": "5b0990e4e812a9152c5820337f4e6d185d6c84ea905a0d7a1a778520a149990c"
+      "sha256": "dee3cc0a86f17891a95934e7a279b61ec4fab0c65b7cf5571ac1f6f4df7e72d4"
     },
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "9ef4cb5e36f187969de89f10141afe501b8b46cf139da00a54d3c5fd766e5c21"
+      "sha256": "4ed26ee3aece321d22af3db0c0d806436c68ab163cc1fb1cc289c99fbd9e5dd0"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -300,8 +300,8 @@
   ],
   "datasets": {
     "datapackage_path": "data/datapackage.json",
-    "datapackage_sha256": "ed3672c451595f885a16c863942bca361ac151a9388a80432c2845c269e81511",
-    "count": 74,
+    "datapackage_sha256": "1239ceaaec6792cd56a26d433b7550a391bb53aeaf84f2d7b02083e37a7f7e43",
+    "count": 76,
     "resources": [
       {
         "name": "excluded_fibers_m101_150",
@@ -643,8 +643,8 @@
         "name": "open_fibers_m151_250",
         "path": "data/census/open_fibers_m151_250.csv",
         "format": "csv",
-        "sha256": "229975100ba1a5b83da25a7a92b7dc350ee8a639bae45bc0de15cac4ef25c8cc",
-        "description": "The 597 fibers with 151 <= m <= 250 left open by R-027 (current open list)."
+        "sha256": "c6f3b649e0621bf773c136cb3966564b012513fde4a3eb91dd0b44751a2d01fb",
+        "description": "The fibers with 151 <= m <= 250 that no test settles (551 after R-033; current open list)."
       },
       {
         "name": "undecided_after_pairs_m151_250",
@@ -815,27 +815,41 @@
         "description": "Certified L(E,1) runs (src/lcert_census.py) since R-028: the rest of lcert_c18_open_jobs_m151_250 and 4 more curves of lcert_c18_large_jobs_m151_250; 81 curves, 22 certified (R-031)."
       },
       {
+        "name": "lcert_c18_batch4_m151_250",
+        "path": "data/lvalues/lcert_c18_batch4_m151_250.csv",
+        "format": "csv",
+        "sha256": "f0af449a619c1474160301137e7ed3633a4716edee2112a8626ad0bd9fba5468",
+        "description": "Certified L(E,1) runs (src/lcert_census.py) since R-031: 23 more curves of lcert_c18_large_jobs_m151_250, the largest needing 1.66 x 10^9 terms; 4 certified (R-033)."
+      },
+      {
         "name": "undecided_after_r028_m151_250",
         "path": "data/census/jobs/undecided_after_r028_m151_250.csv",
         "format": "csv",
         "sha256": "f71cb15133ecb4626698b90014c9d8578f1c375cf47f321d37fdfdae988f716d",
         "description": "The 577 fibers with 151 <= m <= 250 left open by R-028 (input to R-031)."
+      },
+      {
+        "name": "undecided_after_r031_m151_250",
+        "path": "data/census/jobs/undecided_after_r031_m151_250.csv",
+        "format": "csv",
+        "sha256": "229975100ba1a5b83da25a7a92b7dc350ee8a639bae45bc0de15cac4ef25c8cc",
+        "description": "The 555 fibers with 151 <= m <= 250 left open by R-031 (input to R-033)."
       }
     ]
   },
   "ledger_summary": {
     "path": "results/ledger.json",
-    "sha256": "db5d1b10fba374068e14f79425fc29509167782e0d43a0ac570d4e8bf1b6594f",
-    "total_results": 32,
-    "latest_id": "R-032",
+    "sha256": "a7518cfdf20e734e06985264ea09f29a668d4549a6eb158df07bf7a81f3e8f51",
+    "total_results": 33,
+    "latest_id": "R-033",
     "by_status": {
-      "COMPUTATIONAL": 22,
+      "COMPUTATIONAL": 23,
       "CONDITIONAL": 1,
       "GAP-FOUND": 3,
       "PROVED-LEAN": 6
     },
     "by_novelty": {
-      "extension": 22,
+      "extension": 23,
       "known": 7,
       "reproduction": 3
     }
