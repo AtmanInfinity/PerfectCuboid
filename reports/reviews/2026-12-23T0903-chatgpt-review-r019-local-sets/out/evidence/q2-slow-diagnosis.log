@@ -1,0 +1,14 @@
+PARI stack size set to 1000000000 bytes, maximum size set to 3000000512
+classes start
+Timeout (0:00:10)!
+Thread 0x00007f2027e61740 (most recent call first):
+  File "/workspace/scratch/7ab7491a1868/source/src/covering_qc_q2.py", line 97 in q2_classes
+  File "<stdin>", line 5 in <module>
+Timeout (0:00:10)!
+Thread 0x00007f2027e61740 (most recent call first):
+  File "/workspace/scratch/7ab7491a1868/source/src/covering_qc_q2.py", line 97 in q2_classes
+  File "<stdin>", line 5 in <module>
+Timeout (0:00:10)!
+Thread 0x00007f2027e61740 (most recent call first):
+  File "/workspace/scratch/7ab7491a1868/source/src/covering_qc_q2.py", line 97 in q2_classes
+  File "<stdin>", line 5 in <module>

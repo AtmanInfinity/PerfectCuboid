@@ -1464,6 +1464,12 @@
           "method": "Confirmed the q = 17 counterexample in PARI 2.19.1 (E_UV type I_4, c = 4, point reduces to the singular point); read the root finder; rebuilt E_- (145,48) and reran src/lcert",
           "outcome": "disputed: 1 L-value stands; 79 Chabauty exclusions not established",
           "evidence": "reports/reviews/2026-12-21T1626-claude-formal-review-r017-r019/REPORT.md"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model 6 Luna, reasoning Extra High",
+          "method": "Independent review at commit 70dd96c of the repair of gap (b) (docs/math/covering-qc-local-sets.md): Lemma A, Claim C and Claim E reproved; target inclusion on the 59 fibers confirmed independently (odd primes by a root-trie enumeration and breakpoint audit, q = 2 by class splitting and from Bianchi's tables). Disputed as written for Lemma B at branch values and the tail scan's missing bound, both since corrected. Gap (a) not reviewed here; R-019 stays withdrawn",
+          "outcome": "disputed",
+          "evidence": "reports/reviews/2026-12-23T0903-chatgpt-review-r019-local-sets/REPORT.md"
         }
       ],
       "first_cycle": 13,

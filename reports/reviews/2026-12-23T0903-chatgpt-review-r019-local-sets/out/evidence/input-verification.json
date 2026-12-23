@@ -1,0 +1,143 @@
+[
+  {
+    "file": "PROMPT.txt",
+    "sha256": "be20e7e3a972c643dbc35b708ff629b53e5d36cdf32f776966f2c88a0f4b8107",
+    "matches": true
+  },
+  {
+    "file": "repository-70dd96c.zip",
+    "sha256": "399d8442ed4ba44ec54fd5ac9a32f28fa787bcbd00e500b8522f91f16b003355",
+    "matches": true
+  },
+  {
+    "file": "review-request.json",
+    "sha256": "c77066106bdb78fd194603be39dd2ebc9e3f52dd43b0a8b6c31bb6b23ba83e34",
+    "matches": true
+  },
+  {
+    "file": "review-request.schema.json",
+    "sha256": "58a6d90e9449414de4c7f6f51b71a8a4ec37e4a8f815adbbcf31f115d2596698",
+    "matches": true
+  },
+  {
+    "file": "review-response.schema.json",
+    "sha256": "c2e80303834321fabaf5698d577e6bb3e7d23c8c2ec71d1e56e987ae697a6d5f",
+    "matches": true
+  },
+  {
+    "file": "data/census/covering_qc_m101_150.csv",
+    "bytes": 7859,
+    "sha256": "ec03fcfea2d8d511196c1d5e124ba5af9f89b1bc7d9c748cece5b8c7f594556e",
+    "lines": 102,
+    "matches": true
+  },
+  {
+    "file": "data/census/t2_qc_m101_150.csv",
+    "bytes": 3515,
+    "sha256": "59ab64d99ba6133db7c6f95241268deacfe5853f40c571ba1256e182f5788507",
+    "lines": 49,
+    "matches": true
+  },
+  {
+    "file": "data/lvalues/covering_lcert_r019_m101_150.csv",
+    "bytes": 913,
+    "sha256": "cebf2be467d96c42e57020368baf629331db0c55d441f893e0288a8107bfa8e9",
+    "lines": 9,
+    "matches": true
+  },
+  {
+    "file": "data/lvalues/jobs/covering_lcert_r019_m101_150_jobs.csv",
+    "bytes": 110,
+    "sha256": "92575cd86acbeab89a00df04c323e9d7d6331e3f2c9469ba60b4d03b1d152346",
+    "lines": 9,
+    "matches": true
+  },
+  {
+    "file": "docs/math/certified-l-values.md",
+    "bytes": 10209,
+    "sha256": "c283c7faa3f9f9b8c88a7cd460a0759691b12770df6c9475e0241ce03f30035c",
+    "lines": 147,
+    "matches": true
+  },
+  {
+    "file": "docs/math/covering-bielliptic-qc.md",
+    "bytes": 19873,
+    "sha256": "8f914ec99687bbb38139c60a5c34424443e7df1034262b53e04c9225b7b4ce51",
+    "lines": 271,
+    "matches": true
+  },
+  {
+    "file": "docs/math/covering-exclusions.md",
+    "bytes": 13289,
+    "sha256": "180197017e55e623db5e9bc2b225719f36f36fce0523ff59143f766ead20a12f",
+    "lines": 193,
+    "matches": true
+  },
+  {
+    "file": "docs/math/covering-qc-local-sets.md",
+    "bytes": 10896,
+    "sha256": "d96703f6ecfd3a04263ef258a1c6a0c758438c1090735442ab7dd7041fad0dfa",
+    "lines": 145,
+    "matches": true
+  },
+  {
+    "file": "src/covering_qc.py",
+    "bytes": 38961,
+    "sha256": "a1cb83aa20770116b7b1aaf43ce2a4136b7605c28b80bd2e142544d2fec9298c",
+    "lines": 873,
+    "matches": true
+  },
+  {
+    "file": "src/covering_qc_localsets.py",
+    "bytes": 16235,
+    "sha256": "f4a6430d1b345229fe3356332b3a72330e69813b7af0686947eb2155cc316b62",
+    "lines": 349,
+    "matches": true
+  },
+  {
+    "file": "src/covering_qc_q2.py",
+    "bytes": 13113,
+    "sha256": "d9b8865474df43e88b3f55596d0d8eb1dc483ccbd53cbc6b1abeb2daaaf781cf",
+    "lines": 281,
+    "matches": true
+  },
+  {
+    "file": "src/fiber_status.py",
+    "bytes": 9627,
+    "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61",
+    "lines": 194,
+    "matches": true
+  },
+  {
+    "file": "src/lcert_census.py",
+    "bytes": 8360,
+    "sha256": "3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530",
+    "lines": 197,
+    "matches": true
+  },
+  {
+    "file": "src/t2_qc.py",
+    "bytes": 36053,
+    "sha256": "02fc45f072ee01d429dc515197eccd81896edfff531882adf451b6ba1a6345c1",
+    "lines": 805,
+    "matches": true
+  },
+  {
+    "file": "tests/test_covering_qc_localsets.py",
+    "bytes": 4067,
+    "sha256": "039eeb65ada0ba92367cdfdeb81684f1d32f24aa6835787035d7889b5544d042",
+    "lines": 106,
+    "matches": true
+  },
+  {
+    "file": "tests/test_covering_qc_q2.py",
+    "bytes": 1107,
+    "sha256": "73a0c254491ed58ce1d8f2d5be9a19287a68e5bdaec5cca54ff098e99dccf693",
+    "lines": 33,
+    "matches": true
+  },
+  {
+    "zip_comment": "70dd96c7b0cd62791b44e4df8c4ececee1af3276",
+    "note": "Archive comment only, no Git object verification"
+  }
+]

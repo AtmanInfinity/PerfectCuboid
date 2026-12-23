@@ -1,0 +1,170 @@
+{
+  "reviewer": "ChatGPT (OpenAI)",
+  "model": "6 Luna",
+  "model_version": "6",
+  "reasoning_setting": "Extra High",
+  "interface": "ChatGPT Work Mode, agent",
+  "tools": [
+    "Web search and page reading",
+    "Shell and code execution",
+    "Local file reading",
+    "PARI/GP and cypari2",
+    "Python, SymPy, pytest and jsonschema",
+    "Git, GCC, Lean and Lake"
+  ],
+  "custom_instructions_or_memory": "Custom instructions and memory active, including project context.",
+  "date": "2026-12-23",
+  "started": "2026-12-23T09:03:14-05:00",
+  "commit": "70dd96c7b0cd62791b44e4df8c4ececee1af3276",
+  "read_all_files": true,
+  "verdicts": [
+    {
+      "id": "R-019",
+      "verdict": "disputed",
+      "method": "Reproved local height and square-class steps, checked exact odd-prime breakpoints and 2-adic target inclusion, reran project tests and finite class checks.",
+      "evidence": [
+        "REPORT.md",
+        "out/evidence/summary.json",
+        "out/evidence/odd-classes-audit.jsonl",
+        "out/evidence/breakpoint-audit.jsonl",
+        "out/evidence/q2-table-proof.jsonl",
+        "out/evidence/input-verification.json"
+      ],
+      "prior_work": [
+        "cremonaprickettsiksek2005",
+        "bianchi2020",
+        "silverman1986"
+      ],
+      "notes": "The literal Lemma B excludes branch values incorrectly. The finite target inclusion is confirmed for the 59 fibers with the branch correction and explicit breakpoint bounds. The historical 79 exclusions are not recertified and the root-tail gap remains open."
+    }
+  ],
+  "sources": [
+    {
+      "id": "atmaninfinity2026",
+      "authors": "AtmanInfinity",
+      "title": "Does a Perfect Cuboid Exist? Results, data and machine-checked proofs",
+      "year": 2026,
+      "url": "https://github.com/AtmanInfinity/PerfectCuboid",
+      "urldate": "2026-12-23",
+      "version": "70dd96c7b0cd62791b44e4df8c4ececee1af3276",
+      "used_for": "Supplied snapshot, CITATION.cff, requested files, conventions, Theorem 2.1′ and Proposition 1.1. Commit identity is the archive comment."
+    },
+    {
+      "id": "cremonaprickettsiksek2005",
+      "authors": "J. E. Cremona, M. Prickett, Samir Siksek",
+      "title": "Height difference bounds for elliptic curves over number fields",
+      "year": 2005,
+      "venue": "Preprint 13 February 2005; Journal of Number Theory 116 (2006), 42–68",
+      "doi": "10.1016/j.jnt.2005.03.001",
+      "url": "https://samirsiksek.github.io/siksek.github.io/papers/cps7.pdf",
+      "urldate": "2026-12-23",
+      "used_for": "Equations (7)–(8), Proposition 5, normalization and local heights."
+    },
+    {
+      "id": "bianchi2020",
+      "authors": "Francesca Bianchi",
+      "title": "Quadratic Chabauty for (bi)elliptic curves and Kim’s conjecture",
+      "year": 2020,
+      "venue": "Algebra & Number Theory 14 (2020), 2369–2416",
+      "doi": "10.2140/ant.2020.14.2369",
+      "arxiv": "1904.04622",
+      "used_for": "Section 2.1.1, equation (4), Lemma 2.1, Proposition 2.4 and Table 1 in arXiv v2."
+    },
+    {
+      "id": "silverman1986",
+      "authors": "Joseph H. Silverman",
+      "title": "The Arithmetic of Elliptic Curves",
+      "year": 1986,
+      "venue": "Springer, Graduate Texts in Mathematics 106, first edition",
+      "url": "https://ebooks.karbust.me/Mathematics/Joseph%20H.%20Silverman%20-%20The%20Arithmetic%20of%20Elliptic%20Curves%20%281986%29%20%5B978-1-4757-1920-8%5D.pdf",
+      "urldate": "2026-12-23",
+      "used_for": "Appendix C §14, Tate uniformization series, pp. 356–357. Read relevant pages through indexed PDF."
+    },
+    {
+      "id": "parigroup2026",
+      "authors": "The PARI Group",
+      "title": "PARI/GP",
+      "year": 2026,
+      "venue": "Software",
+      "version": "2.19.1",
+      "url": "https://pari.math.u-bordeaux.fr/download.html",
+      "urldate": "2026-12-23",
+      "used_for": "ellxn, ellminimalmodel, elllocalred and arithmetic; official page indexed checksum excerpt."
+    },
+    {
+      "id": "defeo2026",
+      "authors": "Luca De Feo, Vincent Delecroix, Jeroen Demeyer, Vincent Klein",
+      "title": "cypari2",
+      "year": 2026,
+      "venue": "Software",
+      "version": "2.2.4 with local PARI 2.19.1 compatibility patch",
+      "used_for": "Python PARI interface, installed package metadata and runtime version."
+    },
+    {
+      "id": "python2026",
+      "authors": "Python Software Foundation",
+      "title": "Python",
+      "year": 2026,
+      "venue": "Software",
+      "version": "3.12.16",
+      "used_for": "Execution of review scripts and tests."
+    },
+    {
+      "id": "pytest2026",
+      "authors": "pytest developers",
+      "title": "pytest",
+      "year": 2026,
+      "venue": "Software",
+      "version": "9.2.0",
+      "used_for": "Requested test modules."
+    },
+    {
+      "id": "sympy2026",
+      "authors": "SymPy development team",
+      "title": "SymPy",
+      "year": 2026,
+      "venue": "Software",
+      "version": "1.14.0",
+      "used_for": "Independent division-polynomial and p-adic ball calculations."
+    },
+    {
+      "id": "jsonschema2026",
+      "authors": "python-jsonschema contributors",
+      "title": "jsonschema",
+      "year": 2026,
+      "venue": "Software",
+      "version": "4.26.0",
+      "used_for": "Request and response schema validation."
+    },
+    {
+      "id": "lean2026",
+      "authors": "Lean FRO",
+      "title": "Lean 4 and Lake",
+      "year": 2026,
+      "venue": "Software",
+      "version": "4.37.0, 8ace68f13a4e75a6379035dc8cb6366221ca8c1d; Lake 5.0.0-src+8ace68f",
+      "url": "https://github.com/leanprover/lean4/releases/tag/v4.37.0",
+      "urldate": "2026-12-23",
+      "used_for": "Installed release and version checks only."
+    },
+    {
+      "id": "git2026",
+      "authors": "Git project",
+      "title": "Git",
+      "year": 2026,
+      "venue": "Software",
+      "version": "2.56.1",
+      "used_for": "Attempted repository layout check; git ls-files failed in archive."
+    },
+    {
+      "id": "gcc2026",
+      "authors": "GNU GCC project",
+      "title": "GNU Compiler Collection",
+      "year": 2026,
+      "venue": "Software",
+      "version": "14.2.0",
+      "used_for": "Compiled PARI and cypari2."
+    }
+  ],
+  "report": "REPORT.md"
+}

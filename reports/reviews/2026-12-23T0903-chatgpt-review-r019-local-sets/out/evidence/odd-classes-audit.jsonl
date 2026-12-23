@@ -1,0 +1,1248 @@
+{"m": 101, "n": 56, "family": "X_puv", "q": 3, "k": 0, "patterns": 7, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 56, "family": "X_puv", "q": 3, "k": 1, "patterns": 7, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 56, "family": "X_puv", "q": 5, "k": 0, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 56, "family": "X_puv", "q": 5, "k": 1, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 56, "family": "X_puv", "q": 7, "k": 0, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 56, "family": "X_puv", "q": 7, "k": 1, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 56, "family": "X_puv", "q": 17, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 56, "family": "X_puv", "q": 17, "k": 1, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 56, "family": "X_puv", "q": 23, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 56, "family": "X_puv", "q": 23, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 56, "family": "X_puv", "q": 31, "k": 0, "patterns": 16, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 101, "n": 56, "family": "X_puv", "q": 31, "k": 1, "patterns": 16, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 101, "n": 56, "family": "X_puv", "q": 47, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 56, "family": "X_puv", "q": 47, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 56, "family": "X_puv", "q": 101, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 56, "family": "X_puv", "q": 101, "k": 1, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 56, "family": "X_puv", "q": 137, "k": 0, "patterns": 19, "seen": ["0", "1"], "claimed": ["0", "1", "3/4"], "outside": []}
+{"m": 101, "n": 56, "family": "X_puv", "q": 137, "k": 1, "patterns": 19, "seen": ["1", "2"], "claimed": ["0", "1", "11/4", "2", "3", "3/4"], "outside": []}
+{"m": 101, "n": 56, "family": "X_puv", "q": 157, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 56, "family": "X_puv", "q": 157, "k": 1, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 56, "family": "X_puv", "q": 13337, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 101, "n": 56, "family": "X_puv", "q": 13337, "k": 1, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 101, "n": 84, "family": "X_pm", "q": 3, "k": 0, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 84, "family": "X_pm", "q": 3, "k": 2, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 84, "family": "X_pm", "q": 5, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 84, "family": "X_pm", "q": 5, "k": 2, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 84, "family": "X_pm", "q": 7, "k": 0, "patterns": 14, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 84, "family": "X_pm", "q": 7, "k": 2, "patterns": 14, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 84, "family": "X_pm", "q": 17, "k": 0, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 84, "family": "X_pm", "q": 17, "k": 2, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 84, "family": "X_pm", "q": 23, "k": 0, "patterns": 15, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 101, "n": 84, "family": "X_pm", "q": 23, "k": 2, "patterns": 15, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 101, "n": 84, "family": "X_pm", "q": 37, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 84, "family": "X_pm", "q": 37, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 84, "family": "X_pm", "q": 101, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 84, "family": "X_pm", "q": 101, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 84, "family": "X_pm", "q": 601, "k": 0, "patterns": 19, "seen": ["0", "1"], "claimed": ["0", "1", "3/4"], "outside": []}
+{"m": 101, "n": 84, "family": "X_pm", "q": 601, "k": 2, "patterns": 19, "seen": ["1", "2"], "claimed": ["0", "1", "11/4", "2", "3", "3/4"], "outside": []}
+{"m": 101, "n": 84, "family": "X_pm", "q": 17257, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 84, "family": "X_pm", "q": 17257, "k": 2, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 84, "family": "X_pm", "q": 20113, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 101, "n": 84, "family": "X_pm", "q": 20113, "k": 2, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 103, "n": 40, "family": "X_muv", "q": 3, "k": 0, "patterns": 7, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 103, "n": 40, "family": "X_muv", "q": 3, "k": 1, "patterns": 7, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 103, "n": 40, "family": "X_muv", "q": 5, "k": 0, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 103, "n": 40, "family": "X_muv", "q": 5, "k": 1, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 103, "n": 40, "family": "X_muv", "q": 7, "k": 0, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 103, "n": 40, "family": "X_muv", "q": 7, "k": 1, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 103, "n": 40, "family": "X_muv", "q": 11, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 103, "n": 40, "family": "X_muv", "q": 11, "k": 1, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 103, "n": 40, "family": "X_muv", "q": 13, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 103, "n": 40, "family": "X_muv", "q": 13, "k": 1, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 103, "n": 40, "family": "X_muv", "q": 29, "k": 0, "patterns": 12, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 103, "n": 40, "family": "X_muv", "q": 29, "k": 1, "patterns": 12, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 103, "n": 40, "family": "X_muv", "q": 47, "k": 0, "patterns": 16, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 103, "n": 40, "family": "X_muv", "q": 47, "k": 1, "patterns": 16, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 103, "n": 40, "family": "X_muv", "q": 103, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 103, "n": 40, "family": "X_muv", "q": 103, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 103, "n": 40, "family": "X_muv", "q": 367, "k": 0, "patterns": 16, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 103, "n": 40, "family": "X_muv", "q": 367, "k": 1, "patterns": 16, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 103, "n": 40, "family": "X_muv", "q": 421, "k": 0, "patterns": 12, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 103, "n": 40, "family": "X_muv", "q": 421, "k": 1, "patterns": 12, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 103, "n": 40, "family": "X_muv", "q": 769, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 103, "n": 40, "family": "X_muv", "q": 769, "k": 1, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 5, "family": "X_pm", "q": 3, "k": 0, "patterns": 7, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 5, "family": "X_pm", "q": 3, "k": 2, "patterns": 7, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 5, "family": "X_pm", "q": 5, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 5, "family": "X_pm", "q": 5, "k": 2, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 5, "family": "X_pm", "q": 7, "k": 0, "patterns": 16, "seen": ["0", "2"], "claimed": ["0", "2"], "outside": []}
+{"m": 104, "n": 5, "family": "X_pm", "q": 7, "k": 2, "patterns": 16, "seen": ["2", "4"], "claimed": ["0", "2", "4", "6"], "outside": []}
+{"m": 104, "n": 5, "family": "X_pm", "q": 11, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 5, "family": "X_pm", "q": 11, "k": 2, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 5, "family": "X_pm", "q": 13, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 5, "family": "X_pm", "q": 13, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 5, "family": "X_pm", "q": 37, "k": 0, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 5, "family": "X_pm", "q": 37, "k": 2, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 5, "family": "X_pm", "q": 109, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 5, "family": "X_pm", "q": 109, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 5, "family": "X_pm", "q": 199, "k": 0, "patterns": 15, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 104, "n": 5, "family": "X_pm", "q": 199, "k": 2, "patterns": 15, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 104, "n": 5, "family": "X_pm", "q": 293, "k": 0, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 5, "family": "X_pm", "q": 293, "k": 2, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 5, "family": "X_pm", "q": 11831, "k": 0, "patterns": 15, "seen": ["-1", "0"], "claimed": ["-1", "0"], "outside": []}
+{"m": 104, "n": 5, "family": "X_pm", "q": 11831, "k": 2, "patterns": 15, "seen": ["-1", "-2"], "claimed": ["-1", "-2", "-3", "0"], "outside": []}
+{"m": 104, "n": 25, "family": "X_pm", "q": 3, "k": 0, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 25, "family": "X_pm", "q": 3, "k": 2, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 25, "family": "X_pm", "q": 5, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 25, "family": "X_pm", "q": 5, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 25, "family": "X_pm", "q": 7, "k": 0, "patterns": 15, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 104, "n": 25, "family": "X_pm", "q": 7, "k": 2, "patterns": 15, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 104, "n": 25, "family": "X_pm", "q": 13, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 25, "family": "X_pm", "q": 13, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 25, "family": "X_pm", "q": 17, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 25, "family": "X_pm", "q": 17, "k": 2, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 25, "family": "X_pm", "q": 23, "k": 0, "patterns": 15, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 104, "n": 25, "family": "X_pm", "q": 23, "k": 2, "patterns": 15, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 104, "n": 25, "family": "X_pm", "q": 31, "k": 0, "patterns": 15, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 104, "n": 25, "family": "X_pm", "q": 31, "k": 2, "patterns": 15, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 104, "n": 25, "family": "X_pm", "q": 43, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 25, "family": "X_pm", "q": 43, "k": 2, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 25, "family": "X_pm", "q": 79, "k": 0, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 25, "family": "X_pm", "q": 79, "k": 2, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 25, "family": "X_pm", "q": 673, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 25, "family": "X_pm", "q": 673, "k": 2, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 25, "family": "X_pm", "q": 15391, "k": 0, "patterns": 15, "seen": ["-1", "0"], "claimed": ["-1", "0"], "outside": []}
+{"m": 104, "n": 25, "family": "X_pm", "q": 15391, "k": 2, "patterns": 15, "seen": ["-1", "-2"], "claimed": ["-1", "-2", "-3", "0"], "outside": []}
+{"m": 104, "n": 53, "family": "X_pm", "q": 3, "k": 0, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 53, "family": "X_pm", "q": 3, "k": 2, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 53, "family": "X_pm", "q": 5, "k": 0, "patterns": 21, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 53, "family": "X_pm", "q": 5, "k": 2, "patterns": 21, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 53, "family": "X_pm", "q": 7, "k": 0, "patterns": 15, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 104, "n": 53, "family": "X_pm", "q": 7, "k": 2, "patterns": 15, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 104, "n": 53, "family": "X_pm", "q": 13, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 53, "family": "X_pm", "q": 13, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 53, "family": "X_pm", "q": 17, "k": 0, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 53, "family": "X_pm", "q": 17, "k": 2, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 53, "family": "X_pm", "q": 53, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 53, "family": "X_pm", "q": 53, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 53, "family": "X_pm", "q": 109, "k": 0, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 53, "family": "X_pm", "q": 109, "k": 2, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 53, "family": "X_pm", "q": 157, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 53, "family": "X_pm", "q": 157, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 53, "family": "X_pm", "q": 431, "k": 0, "patterns": 15, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 104, "n": 53, "family": "X_pm", "q": 431, "k": 2, "patterns": 15, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 104, "n": 53, "family": "X_pm", "q": 19031, "k": 0, "patterns": 15, "seen": ["-1", "0"], "claimed": ["-1", "0"], "outside": []}
+{"m": 104, "n": 53, "family": "X_pm", "q": 19031, "k": 2, "patterns": 15, "seen": ["-1", "-2"], "claimed": ["-1", "-2", "-3", "0"], "outside": []}
+{"m": 106, "n": 39, "family": "X_puv", "q": 3, "k": 0, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 106, "n": 39, "family": "X_puv", "q": 3, "k": 1, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 106, "n": 39, "family": "X_puv", "q": 5, "k": 0, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 106, "n": 39, "family": "X_puv", "q": 5, "k": 1, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 106, "n": 39, "family": "X_puv", "q": 7, "k": 0, "patterns": 18, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 106, "n": 39, "family": "X_puv", "q": 7, "k": 1, "patterns": 18, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 106, "n": 39, "family": "X_puv", "q": 13, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 106, "n": 39, "family": "X_puv", "q": 13, "k": 1, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 106, "n": 39, "family": "X_puv", "q": 29, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 106, "n": 39, "family": "X_puv", "q": 29, "k": 1, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 106, "n": 39, "family": "X_puv", "q": 53, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 106, "n": 39, "family": "X_puv", "q": 53, "k": 1, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 106, "n": 39, "family": "X_puv", "q": 67, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 106, "n": 39, "family": "X_puv", "q": 67, "k": 1, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 106, "n": 39, "family": "X_puv", "q": 367, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 106, "n": 39, "family": "X_puv", "q": 367, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 106, "n": 39, "family": "X_puv", "q": 1447, "k": 0, "patterns": 16, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 106, "n": 39, "family": "X_puv", "q": 1447, "k": 1, "patterns": 16, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 106, "n": 39, "family": "X_puv", "q": 12757, "k": 0, "patterns": 12, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 106, "n": 39, "family": "X_puv", "q": 12757, "k": 1, "patterns": 12, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 108, "n": 11, "family": "X_pm", "q": 3, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 108, "n": 11, "family": "X_pm", "q": 3, "k": 2, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 108, "n": 11, "family": "X_pm", "q": 5, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 108, "n": 11, "family": "X_pm", "q": 5, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 108, "n": 11, "family": "X_pm", "q": 7, "k": 0, "patterns": 14, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 108, "n": 11, "family": "X_pm", "q": 7, "k": 2, "patterns": 14, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 108, "n": 11, "family": "X_pm", "q": 11, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 108, "n": 11, "family": "X_pm", "q": 11, "k": 2, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 108, "n": 11, "family": "X_pm", "q": 17, "k": 0, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 108, "n": 11, "family": "X_pm", "q": 17, "k": 2, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 108, "n": 11, "family": "X_pm", "q": 31, "k": 0, "patterns": 15, "seen": ["-1", "0"], "claimed": ["-1", "0"], "outside": []}
+{"m": 108, "n": 11, "family": "X_pm", "q": 31, "k": 2, "patterns": 15, "seen": ["-1", "-2"], "claimed": ["-1", "-2", "-3", "0"], "outside": []}
+{"m": 108, "n": 11, "family": "X_pm", "q": 89, "k": 0, "patterns": 19, "seen": ["0", "1"], "claimed": ["0", "1", "3/4"], "outside": []}
+{"m": 108, "n": 11, "family": "X_pm", "q": 89, "k": 2, "patterns": 19, "seen": ["1", "2"], "claimed": ["0", "1", "11/4", "2", "3", "3/4"], "outside": []}
+{"m": 108, "n": 11, "family": "X_pm", "q": 97, "k": 0, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 108, "n": 11, "family": "X_pm", "q": 97, "k": 2, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 108, "n": 11, "family": "X_pm", "q": 103, "k": 0, "patterns": 15, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 108, "n": 11, "family": "X_pm", "q": 103, "k": 2, "patterns": 15, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 108, "n": 11, "family": "X_pm", "q": 449, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 108, "n": 11, "family": "X_pm", "q": 449, "k": 2, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 108, "n": 11, "family": "X_pm", "q": 2357, "k": 0, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 108, "n": 11, "family": "X_pm", "q": 2357, "k": 2, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 22, "family": "X_pm", "q": 3, "k": 0, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 22, "family": "X_pm", "q": 3, "k": 2, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 22, "family": "X_pm", "q": 5, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 22, "family": "X_pm", "q": 5, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 22, "family": "X_pm", "q": 7, "k": 0, "patterns": 14, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 22, "family": "X_pm", "q": 7, "k": 2, "patterns": 14, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 22, "family": "X_pm", "q": 11, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 22, "family": "X_pm", "q": 11, "k": 2, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 22, "family": "X_pm", "q": 13, "k": 0, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 22, "family": "X_pm", "q": 13, "k": 2, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 22, "family": "X_pm", "q": 17, "k": 0, "patterns": 19, "seen": ["0", "1"], "claimed": ["0", "1", "3/4"], "outside": []}
+{"m": 111, "n": 22, "family": "X_pm", "q": 17, "k": 2, "patterns": 19, "seen": ["1", "2"], "claimed": ["0", "1", "11/4", "2", "3", "3/4"], "outside": []}
+{"m": 111, "n": 22, "family": "X_pm", "q": 19, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 22, "family": "X_pm", "q": 19, "k": 2, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 22, "family": "X_pm", "q": 23, "k": 0, "patterns": 15, "seen": ["-1", "0"], "claimed": ["-1", "0"], "outside": []}
+{"m": 111, "n": 22, "family": "X_pm", "q": 23, "k": 2, "patterns": 15, "seen": ["-1", "-2"], "claimed": ["-1", "-2", "-3", "0"], "outside": []}
+{"m": 111, "n": 22, "family": "X_pm", "q": 37, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 22, "family": "X_pm", "q": 37, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 22, "family": "X_pm", "q": 89, "k": 0, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 22, "family": "X_pm", "q": 89, "k": 2, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 22, "family": "X_pm", "q": 197, "k": 0, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 22, "family": "X_pm", "q": 197, "k": 2, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 22, "family": "X_pm", "q": 409, "k": 0, "patterns": 19, "seen": ["0", "1"], "claimed": ["0", "1", "3/4"], "outside": []}
+{"m": 111, "n": 22, "family": "X_pm", "q": 409, "k": 2, "patterns": 19, "seen": ["1", "2"], "claimed": ["0", "1", "11/4", "2", "3", "3/4"], "outside": []}
+{"m": 111, "n": 22, "family": "X_pm", "q": 727, "k": 0, "patterns": 15, "seen": ["-1", "0"], "claimed": ["-1", "0"], "outside": []}
+{"m": 111, "n": 22, "family": "X_pm", "q": 727, "k": 2, "patterns": 15, "seen": ["-1", "-2"], "claimed": ["-1", "-2", "-3", "0"], "outside": []}
+{"m": 111, "n": 34, "family": "X_pm", "q": 3, "k": 0, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 34, "family": "X_pm", "q": 3, "k": 2, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 34, "family": "X_pm", "q": 5, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 34, "family": "X_pm", "q": 5, "k": 2, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 34, "family": "X_pm", "q": 7, "k": 0, "patterns": 14, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 34, "family": "X_pm", "q": 7, "k": 2, "patterns": 14, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 34, "family": "X_pm", "q": 11, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 34, "family": "X_pm", "q": 11, "k": 2, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 34, "family": "X_pm", "q": 17, "k": 0, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 34, "family": "X_pm", "q": 17, "k": 2, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 34, "family": "X_pm", "q": 29, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 34, "family": "X_pm", "q": 29, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 34, "family": "X_pm", "q": 37, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 34, "family": "X_pm", "q": 37, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 34, "family": "X_pm", "q": 3617, "k": 0, "patterns": 19, "seen": ["0", "1"], "claimed": ["0", "1", "3/4"], "outside": []}
+{"m": 111, "n": 34, "family": "X_pm", "q": 3617, "k": 2, "patterns": 19, "seen": ["1", "2"], "claimed": ["0", "1", "11/4", "2", "3", "3/4"], "outside": []}
+{"m": 111, "n": 34, "family": "X_pm", "q": 13477, "k": 0, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 34, "family": "X_pm", "q": 13477, "k": 2, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 34, "family": "X_pm", "q": 18713, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 111, "n": 34, "family": "X_pm", "q": 18713, "k": 2, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 112, "n": 45, "family": "X_muv", "q": 3, "k": 0, "patterns": 7, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 112, "n": 45, "family": "X_muv", "q": 3, "k": 1, "patterns": 7, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 112, "n": 45, "family": "X_muv", "q": 5, "k": 0, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 112, "n": 45, "family": "X_muv", "q": 5, "k": 1, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 112, "n": 45, "family": "X_muv", "q": 7, "k": 0, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 112, "n": 45, "family": "X_muv", "q": 7, "k": 1, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 112, "n": 45, "family": "X_muv", "q": 17, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 112, "n": 45, "family": "X_muv", "q": 17, "k": 1, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 112, "n": 45, "family": "X_muv", "q": 67, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 112, "n": 45, "family": "X_muv", "q": 67, "k": 1, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 112, "n": 45, "family": "X_muv", "q": 157, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 112, "n": 45, "family": "X_muv", "q": 157, "k": 1, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 112, "n": 45, "family": "X_muv", "q": 439, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 112, "n": 45, "family": "X_muv", "q": 439, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 112, "n": 45, "family": "X_muv", "q": 857, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 112, "n": 45, "family": "X_muv", "q": 857, "k": 1, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 112, "n": 45, "family": "X_muv", "q": 20599, "k": 0, "patterns": 16, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 112, "n": 45, "family": "X_muv", "q": 20599, "k": 1, "patterns": 16, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 112, "n": 65, "family": "X_puv", "q": 3, "k": 0, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 112, "n": 65, "family": "X_puv", "q": 3, "k": 1, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 112, "n": 65, "family": "X_puv", "q": 5, "k": 0, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 112, "n": 65, "family": "X_puv", "q": 5, "k": 1, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 112, "n": 65, "family": "X_puv", "q": 7, "k": 0, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 112, "n": 65, "family": "X_puv", "q": 7, "k": 1, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 112, "n": 65, "family": "X_puv", "q": 13, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 112, "n": 65, "family": "X_puv", "q": 13, "k": 1, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 112, "n": 65, "family": "X_puv", "q": 41, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 112, "n": 65, "family": "X_puv", "q": 41, "k": 1, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 112, "n": 65, "family": "X_puv", "q": 47, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 112, "n": 65, "family": "X_puv", "q": 47, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 112, "n": 65, "family": "X_puv", "q": 59, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 112, "n": 65, "family": "X_puv", "q": 59, "k": 1, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 112, "n": 65, "family": "X_puv", "q": 79, "k": 0, "patterns": 18, "seen": ["0", "2"], "claimed": ["0", "2"], "outside": []}
+{"m": 112, "n": 65, "family": "X_puv", "q": 79, "k": 1, "patterns": 18, "seen": ["2", "4"], "claimed": ["0", "2", "4", "6"], "outside": []}
+{"m": 112, "n": 65, "family": "X_puv", "q": 137, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 112, "n": 65, "family": "X_puv", "q": 137, "k": 1, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 112, "n": 65, "family": "X_puv", "q": 167, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 112, "n": 65, "family": "X_puv", "q": 167, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 112, "n": 65, "family": "X_puv", "q": 409, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 112, "n": 65, "family": "X_puv", "q": 409, "k": 1, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 113, "n": 58, "family": "X_pm", "q": 3, "k": 0, "patterns": 7, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 113, "n": 58, "family": "X_pm", "q": 3, "k": 2, "patterns": 7, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 113, "n": 58, "family": "X_pm", "q": 5, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 113, "n": 58, "family": "X_pm", "q": 5, "k": 2, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 113, "n": 58, "family": "X_pm", "q": 7, "k": 0, "patterns": 15, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 113, "n": 58, "family": "X_pm", "q": 7, "k": 2, "patterns": 15, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 113, "n": 58, "family": "X_pm", "q": 11, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 113, "n": 58, "family": "X_pm", "q": 11, "k": 2, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 113, "n": 58, "family": "X_pm", "q": 13, "k": 0, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 113, "n": 58, "family": "X_pm", "q": 13, "k": 2, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 113, "n": 58, "family": "X_pm", "q": 17, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 113, "n": 58, "family": "X_pm", "q": 17, "k": 2, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 113, "n": 58, "family": "X_pm", "q": 19, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 113, "n": 58, "family": "X_pm", "q": 19, "k": 2, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 113, "n": 58, "family": "X_pm", "q": 23, "k": 0, "patterns": 16, "seen": ["0", "2"], "claimed": ["0", "2"], "outside": []}
+{"m": 113, "n": 58, "family": "X_pm", "q": 23, "k": 2, "patterns": 16, "seen": ["2", "4"], "claimed": ["0", "2", "4", "6"], "outside": []}
+{"m": 113, "n": 58, "family": "X_pm", "q": 29, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 113, "n": 58, "family": "X_pm", "q": 29, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 113, "n": 58, "family": "X_pm", "q": 47, "k": 0, "patterns": 15, "seen": ["-1", "0"], "claimed": ["-1", "0"], "outside": []}
+{"m": 113, "n": 58, "family": "X_pm", "q": 47, "k": 2, "patterns": 15, "seen": ["-1", "-2"], "claimed": ["-1", "-2", "-3", "0"], "outside": []}
+{"m": 113, "n": 58, "family": "X_pm", "q": 73, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 113, "n": 58, "family": "X_pm", "q": 73, "k": 2, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 113, "n": 58, "family": "X_pm", "q": 113, "k": 0, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 113, "n": 58, "family": "X_pm", "q": 113, "k": 2, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 113, "n": 58, "family": "X_pm", "q": 479, "k": 0, "patterns": 15, "seen": ["-1", "0"], "claimed": ["-1", "0"], "outside": []}
+{"m": 113, "n": 58, "family": "X_pm", "q": 479, "k": 2, "patterns": 15, "seen": ["-1", "-2"], "claimed": ["-1", "-2", "-3", "0"], "outside": []}
+{"m": 115, "n": 56, "family": "X_pm", "q": 3, "k": 0, "patterns": 7, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 115, "n": 56, "family": "X_pm", "q": 3, "k": 2, "patterns": 7, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 115, "n": 56, "family": "X_pm", "q": 5, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 115, "n": 56, "family": "X_pm", "q": 5, "k": 2, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 115, "n": 56, "family": "X_pm", "q": 7, "k": 0, "patterns": 14, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 115, "n": 56, "family": "X_pm", "q": 7, "k": 2, "patterns": 14, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 115, "n": 56, "family": "X_pm", "q": 19, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 115, "n": 56, "family": "X_pm", "q": 19, "k": 2, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 115, "n": 56, "family": "X_pm", "q": 23, "k": 0, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 115, "n": 56, "family": "X_pm", "q": 23, "k": 2, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 115, "n": 56, "family": "X_pm", "q": 59, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 115, "n": 56, "family": "X_pm", "q": 59, "k": 2, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 115, "n": 56, "family": "X_pm", "q": 103, "k": 0, "patterns": 15, "seen": ["-1", "0"], "claimed": ["-1", "0"], "outside": []}
+{"m": 115, "n": 56, "family": "X_pm", "q": 103, "k": 2, "patterns": 15, "seen": ["-1", "-2"], "claimed": ["-1", "-2", "-3", "0"], "outside": []}
+{"m": 115, "n": 56, "family": "X_pm", "q": 223, "k": 0, "patterns": 15, "seen": ["-1", "0"], "claimed": ["-1", "0"], "outside": []}
+{"m": 115, "n": 56, "family": "X_pm", "q": 223, "k": 2, "patterns": 15, "seen": ["-1", "-2"], "claimed": ["-1", "-2", "-3", "0"], "outside": []}
+{"m": 115, "n": 56, "family": "X_pm", "q": 2791, "k": 0, "patterns": 15, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 115, "n": 56, "family": "X_pm", "q": 2791, "k": 2, "patterns": 15, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 115, "n": 56, "family": "X_pm", "q": 16361, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 115, "n": 56, "family": "X_pm", "q": 16361, "k": 2, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 116, "n": 37, "family": "X_muv", "q": 3, "k": 0, "patterns": 7, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 116, "n": 37, "family": "X_muv", "q": 3, "k": 1, "patterns": 7, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 116, "n": 37, "family": "X_muv", "q": 5, "k": 0, "patterns": 13, "seen": ["-2", "-3/2", "0"], "claimed": ["-15/8", "-2", "-3/2", "-7/8", "0"], "outside": []}
+{"m": 116, "n": 37, "family": "X_muv", "q": 5, "k": 1, "patterns": 13, "seen": ["-2", "-4", "-7/2"], "claimed": ["-11/2", "-15/8", "-2", "-23/8", "-3/2", "-31/8", "-39/8", "-4", "-47/8", "-6", "-7/2", "-7/8", "0"], "outside": []}
+{"m": 116, "n": 37, "family": "X_muv", "q": 7, "k": 0, "patterns": 16, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 116, "n": 37, "family": "X_muv", "q": 7, "k": 1, "patterns": 16, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 116, "n": 37, "family": "X_muv", "q": 17, "k": 0, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 116, "n": 37, "family": "X_muv", "q": 17, "k": 1, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 116, "n": 37, "family": "X_muv", "q": 29, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 116, "n": 37, "family": "X_muv", "q": 29, "k": 1, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 116, "n": 37, "family": "X_muv", "q": 31, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 116, "n": 37, "family": "X_muv", "q": 31, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 116, "n": 37, "family": "X_muv", "q": 37, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 116, "n": 37, "family": "X_muv", "q": 37, "k": 1, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 116, "n": 37, "family": "X_muv", "q": 79, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 116, "n": 37, "family": "X_muv", "q": 79, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 116, "n": 37, "family": "X_muv", "q": 113, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 116, "n": 37, "family": "X_muv", "q": 113, "k": 1, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 116, "n": 37, "family": "X_muv", "q": 593, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 116, "n": 37, "family": "X_muv", "q": 593, "k": 1, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 116, "n": 37, "family": "X_muv", "q": 2953, "k": 0, "patterns": 19, "seen": ["0", "1"], "claimed": ["0", "1", "3/4"], "outside": []}
+{"m": 116, "n": 37, "family": "X_muv", "q": 2953, "k": 1, "patterns": 19, "seen": ["1", "2"], "claimed": ["0", "1", "11/4", "2", "3", "3/4"], "outside": []}
+{"m": 120, "n": 97, "family": "X_pm", "q": 3, "k": 0, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 120, "n": 97, "family": "X_pm", "q": 3, "k": 2, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 120, "n": 97, "family": "X_pm", "q": 5, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 120, "n": 97, "family": "X_pm", "q": 5, "k": 2, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 120, "n": 97, "family": "X_pm", "q": 7, "k": 0, "patterns": 14, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 120, "n": 97, "family": "X_pm", "q": 7, "k": 2, "patterns": 14, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 120, "n": 97, "family": "X_pm", "q": 17, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 120, "n": 97, "family": "X_pm", "q": 17, "k": 2, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 120, "n": 97, "family": "X_pm", "q": 23, "k": 0, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 120, "n": 97, "family": "X_pm", "q": 23, "k": 2, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 120, "n": 97, "family": "X_pm", "q": 29, "k": 0, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 120, "n": 97, "family": "X_pm", "q": 29, "k": 2, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 120, "n": 97, "family": "X_pm", "q": 31, "k": 0, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 120, "n": 97, "family": "X_pm", "q": 31, "k": 2, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 120, "n": 97, "family": "X_pm", "q": 97, "k": 0, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 120, "n": 97, "family": "X_pm", "q": 97, "k": 2, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 120, "n": 97, "family": "X_pm", "q": 821, "k": 0, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 120, "n": 97, "family": "X_pm", "q": 821, "k": 2, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 120, "n": 97, "family": "X_pm", "q": 1663, "k": 0, "patterns": 15, "seen": ["-1", "0"], "claimed": ["-1", "0"], "outside": []}
+{"m": 120, "n": 97, "family": "X_pm", "q": 1663, "k": 2, "patterns": 15, "seen": ["-1", "-2"], "claimed": ["-1", "-2", "-3", "0"], "outside": []}
+{"m": 120, "n": 97, "family": "X_pm", "q": 18289, "k": 0, "patterns": 19, "seen": ["0", "1"], "claimed": ["0", "1", "3/4"], "outside": []}
+{"m": 120, "n": 97, "family": "X_pm", "q": 18289, "k": 2, "patterns": 19, "seen": ["1", "2"], "claimed": ["0", "1", "11/4", "2", "3", "3/4"], "outside": []}
+{"m": 121, "n": 42, "family": "X_pm", "q": 3, "k": 0, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 121, "n": 42, "family": "X_pm", "q": 3, "k": 2, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 121, "n": 42, "family": "X_pm", "q": 5, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 121, "n": 42, "family": "X_pm", "q": 5, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 121, "n": 42, "family": "X_pm", "q": 7, "k": 0, "patterns": 14, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 121, "n": 42, "family": "X_pm", "q": 7, "k": 2, "patterns": 14, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 121, "n": 42, "family": "X_pm", "q": 11, "k": 0, "patterns": 9, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 121, "n": 42, "family": "X_pm", "q": 11, "k": 2, "patterns": 9, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 121, "n": 42, "family": "X_pm", "q": 17, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 121, "n": 42, "family": "X_pm", "q": 17, "k": 2, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 121, "n": 42, "family": "X_pm", "q": 79, "k": 0, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 121, "n": 42, "family": "X_pm", "q": 79, "k": 2, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 121, "n": 42, "family": "X_pm", "q": 163, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 121, "n": 42, "family": "X_pm", "q": 163, "k": 2, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 121, "n": 42, "family": "X_pm", "q": 193, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 121, "n": 42, "family": "X_pm", "q": 193, "k": 2, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 121, "n": 42, "family": "X_pm", "q": 2713, "k": 0, "patterns": 19, "seen": ["0", "1"], "claimed": ["0", "1", "3/4"], "outside": []}
+{"m": 121, "n": 42, "family": "X_pm", "q": 2713, "k": 2, "patterns": 19, "seen": ["1", "2"], "claimed": ["0", "1", "11/4", "2", "3", "3/4"], "outside": []}
+{"m": 121, "n": 42, "family": "X_pm", "q": 23041, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 121, "n": 42, "family": "X_pm", "q": 23041, "k": 2, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 131, "n": 100, "family": "X_puv", "q": 3, "k": 0, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 131, "n": 100, "family": "X_puv", "q": 3, "k": 1, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 131, "n": 100, "family": "X_puv", "q": 5, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 131, "n": 100, "family": "X_puv", "q": 5, "k": 1, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 131, "n": 100, "family": "X_puv", "q": 7, "k": 0, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 131, "n": 100, "family": "X_puv", "q": 7, "k": 1, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 131, "n": 100, "family": "X_puv", "q": 11, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 131, "n": 100, "family": "X_puv", "q": 11, "k": 1, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 131, "n": 100, "family": "X_puv", "q": 31, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 131, "n": 100, "family": "X_puv", "q": 31, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 131, "n": 100, "family": "X_puv", "q": 73, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 131, "n": 100, "family": "X_puv", "q": 73, "k": 1, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 131, "n": 100, "family": "X_puv", "q": 79, "k": 0, "patterns": 16, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 131, "n": 100, "family": "X_puv", "q": 79, "k": 1, "patterns": 16, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 131, "n": 100, "family": "X_puv", "q": 131, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 131, "n": 100, "family": "X_puv", "q": 131, "k": 1, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 131, "n": 100, "family": "X_puv", "q": 157, "k": 0, "patterns": 12, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 131, "n": 100, "family": "X_puv", "q": 157, "k": 1, "patterns": 12, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 131, "n": 100, "family": "X_puv", "q": 173, "k": 0, "patterns": 12, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 131, "n": 100, "family": "X_puv", "q": 173, "k": 1, "patterns": 12, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 131, "n": 100, "family": "X_puv", "q": 241, "k": 0, "patterns": 19, "seen": ["0", "1"], "claimed": ["0", "1", "3/4"], "outside": []}
+{"m": 131, "n": 100, "family": "X_puv", "q": 241, "k": 1, "patterns": 19, "seen": ["1", "2"], "claimed": ["0", "1", "11/4", "2", "3", "3/4"], "outside": []}
+{"m": 131, "n": 100, "family": "X_puv", "q": 457, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 131, "n": 100, "family": "X_puv", "q": 457, "k": 1, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 135, "n": 86, "family": "X_pm", "q": 3, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 135, "n": 86, "family": "X_pm", "q": 3, "k": 2, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 135, "n": 86, "family": "X_pm", "q": 5, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 135, "n": 86, "family": "X_pm", "q": 5, "k": 2, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 135, "n": 86, "family": "X_pm", "q": 7, "k": 0, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 135, "n": 86, "family": "X_pm", "q": 7, "k": 2, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 135, "n": 86, "family": "X_pm", "q": 13, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 135, "n": 86, "family": "X_pm", "q": 13, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 135, "n": 86, "family": "X_pm", "q": 17, "k": 0, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 135, "n": 86, "family": "X_pm", "q": 17, "k": 2, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 135, "n": 86, "family": "X_pm", "q": 43, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 135, "n": 86, "family": "X_pm", "q": 43, "k": 2, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 135, "n": 86, "family": "X_pm", "q": 79, "k": 0, "patterns": 15, "seen": ["-1", "0"], "claimed": ["-1", "0"], "outside": []}
+{"m": 135, "n": 86, "family": "X_pm", "q": 79, "k": 2, "patterns": 15, "seen": ["-1", "-2"], "claimed": ["-1", "-2", "-3", "0"], "outside": []}
+{"m": 135, "n": 86, "family": "X_pm", "q": 431, "k": 0, "patterns": 15, "seen": ["-1", "0"], "claimed": ["-1", "0"], "outside": []}
+{"m": 135, "n": 86, "family": "X_pm", "q": 431, "k": 2, "patterns": 15, "seen": ["-1", "-2"], "claimed": ["-1", "-2", "-3", "0"], "outside": []}
+{"m": 135, "n": 86, "family": "X_pm", "q": 12391, "k": 0, "patterns": 15, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 135, "n": 86, "family": "X_pm", "q": 12391, "k": 2, "patterns": 15, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 135, "n": 86, "family": "X_pm", "q": 25621, "k": 0, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 135, "n": 86, "family": "X_pm", "q": 25621, "k": 2, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 136, "n": 125, "family": "X_pm", "q": 3, "k": 0, "patterns": 7, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 136, "n": 125, "family": "X_pm", "q": 3, "k": 2, "patterns": 7, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 136, "n": 125, "family": "X_pm", "q": 5, "k": 0, "patterns": 14, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 136, "n": 125, "family": "X_pm", "q": 5, "k": 2, "patterns": 14, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 136, "n": 125, "family": "X_pm", "q": 7, "k": 0, "patterns": 15, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 136, "n": 125, "family": "X_pm", "q": 7, "k": 2, "patterns": 15, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 136, "n": 125, "family": "X_pm", "q": 11, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 136, "n": 125, "family": "X_pm", "q": 11, "k": 2, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 136, "n": 125, "family": "X_pm", "q": 17, "k": 0, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 136, "n": 125, "family": "X_pm", "q": 17, "k": 2, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 136, "n": 125, "family": "X_pm", "q": 29, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 136, "n": 125, "family": "X_pm", "q": 29, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 136, "n": 125, "family": "X_pm", "q": 149, "k": 0, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 136, "n": 125, "family": "X_pm", "q": 149, "k": 2, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 136, "n": 125, "family": "X_pm", "q": 229, "k": 0, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 136, "n": 125, "family": "X_pm", "q": 229, "k": 2, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 136, "n": 125, "family": "X_pm", "q": 4447, "k": 0, "patterns": 15, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 136, "n": 125, "family": "X_pm", "q": 4447, "k": 2, "patterns": 15, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 136, "n": 125, "family": "X_pm", "q": 36871, "k": 0, "patterns": 15, "seen": ["-1", "0"], "claimed": ["-1", "0"], "outside": []}
+{"m": 136, "n": 125, "family": "X_pm", "q": 36871, "k": 2, "patterns": 15, "seen": ["-1", "-2"], "claimed": ["-1", "-2", "-3", "0"], "outside": []}
+{"m": 139, "n": 46, "family": "X_pm", "q": 3, "k": 0, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 139, "n": 46, "family": "X_pm", "q": 3, "k": 2, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 139, "n": 46, "family": "X_pm", "q": 5, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 139, "n": 46, "family": "X_pm", "q": 5, "k": 2, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 139, "n": 46, "family": "X_pm", "q": 7, "k": 0, "patterns": 15, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 139, "n": 46, "family": "X_pm", "q": 7, "k": 2, "patterns": 15, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 139, "n": 46, "family": "X_pm", "q": 13, "k": 0, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 139, "n": 46, "family": "X_pm", "q": 13, "k": 2, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 139, "n": 46, "family": "X_pm", "q": 17, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 139, "n": 46, "family": "X_pm", "q": 17, "k": 2, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 139, "n": 46, "family": "X_pm", "q": 23, "k": 0, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 139, "n": 46, "family": "X_pm", "q": 23, "k": 2, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 139, "n": 46, "family": "X_pm", "q": 31, "k": 0, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 139, "n": 46, "family": "X_pm", "q": 31, "k": 2, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 139, "n": 46, "family": "X_pm", "q": 37, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 139, "n": 46, "family": "X_pm", "q": 37, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 139, "n": 46, "family": "X_pm", "q": 89, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 139, "n": 46, "family": "X_pm", "q": 89, "k": 2, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 139, "n": 46, "family": "X_pm", "q": 97, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 139, "n": 46, "family": "X_pm", "q": 97, "k": 2, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 139, "n": 46, "family": "X_pm", "q": 139, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 139, "n": 46, "family": "X_pm", "q": 139, "k": 2, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 139, "n": 46, "family": "X_pm", "q": 337, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 139, "n": 46, "family": "X_pm", "q": 337, "k": 2, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 139, "n": 46, "family": "X_pm", "q": 631, "k": 0, "patterns": 15, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 139, "n": 46, "family": "X_pm", "q": 631, "k": 2, "patterns": 15, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 145, "n": 24, "family": "X_pm", "q": 3, "k": 0, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 24, "family": "X_pm", "q": 3, "k": 2, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 24, "family": "X_pm", "q": 5, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 24, "family": "X_pm", "q": 5, "k": 2, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 24, "family": "X_pm", "q": 7, "k": 0, "patterns": 15, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 145, "n": 24, "family": "X_pm", "q": 7, "k": 2, "patterns": 15, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 145, "n": 24, "family": "X_pm", "q": 11, "k": 0, "patterns": 9, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 24, "family": "X_pm", "q": 11, "k": 2, "patterns": 9, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 24, "family": "X_pm", "q": 13, "k": 0, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 24, "family": "X_pm", "q": 13, "k": 2, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 24, "family": "X_pm", "q": 29, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 24, "family": "X_pm", "q": 29, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 24, "family": "X_pm", "q": 41, "k": 0, "patterns": 19, "seen": ["0", "1"], "claimed": ["0", "1", "3/4"], "outside": []}
+{"m": 145, "n": 24, "family": "X_pm", "q": 41, "k": 2, "patterns": 19, "seen": ["1", "2"], "claimed": ["0", "1", "11/4", "2", "3", "3/4"], "outside": []}
+{"m": 145, "n": 24, "family": "X_pm", "q": 47, "k": 0, "patterns": 15, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 145, "n": 24, "family": "X_pm", "q": 47, "k": 2, "patterns": 15, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 145, "n": 24, "family": "X_pm", "q": 21601, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 24, "family": "X_pm", "q": 21601, "k": 2, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 24, "family": "X_pm", "q": 27409, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 145, "n": 24, "family": "X_pm", "q": 27409, "k": 2, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 145, "n": 82, "family": "X_muv", "q": 3, "k": 0, "patterns": 7, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 82, "family": "X_muv", "q": 3, "k": 1, "patterns": 7, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 82, "family": "X_muv", "q": 5, "k": 0, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 82, "family": "X_muv", "q": 5, "k": 1, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 82, "family": "X_muv", "q": 7, "k": 0, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 82, "family": "X_muv", "q": 7, "k": 1, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 82, "family": "X_muv", "q": 29, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 82, "family": "X_muv", "q": 29, "k": 1, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 82, "family": "X_muv", "q": 41, "k": 0, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 82, "family": "X_muv", "q": 41, "k": 1, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 82, "family": "X_muv", "q": 113, "k": 0, "patterns": 19, "seen": ["0", "1"], "claimed": ["0", "1", "3/4"], "outside": []}
+{"m": 145, "n": 82, "family": "X_muv", "q": 113, "k": 1, "patterns": 19, "seen": ["1", "2"], "claimed": ["0", "1", "11/4", "2", "3", "3/4"], "outside": []}
+{"m": 145, "n": 82, "family": "X_muv", "q": 227, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 82, "family": "X_muv", "q": 227, "k": 1, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 82, "family": "X_muv", "q": 337, "k": 0, "patterns": 19, "seen": ["0", "1"], "claimed": ["0", "1", "3/4"], "outside": []}
+{"m": 145, "n": 82, "family": "X_muv", "q": 337, "k": 1, "patterns": 19, "seen": ["1", "2"], "claimed": ["0", "1", "11/4", "2", "3", "3/4"], "outside": []}
+{"m": 145, "n": 82, "family": "X_muv", "q": 9479, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 82, "family": "X_muv", "q": 9479, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 82, "family": "X_muv", "q": 27749, "k": 0, "patterns": 12, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 145, "n": 82, "family": "X_muv", "q": 27749, "k": 1, "patterns": 12, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 145, "n": 108, "family": "X_puv", "q": 3, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 108, "family": "X_puv", "q": 3, "k": 1, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 108, "family": "X_puv", "q": 5, "k": 0, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 108, "family": "X_puv", "q": 5, "k": 1, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 108, "family": "X_puv", "q": 7, "k": 0, "patterns": 16, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 145, "n": 108, "family": "X_puv", "q": 7, "k": 1, "patterns": 16, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 145, "n": 108, "family": "X_puv", "q": 11, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 108, "family": "X_puv", "q": 11, "k": 1, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 108, "family": "X_puv", "q": 17, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 108, "family": "X_puv", "q": 17, "k": 1, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 108, "family": "X_puv", "q": 23, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 108, "family": "X_puv", "q": 23, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 108, "family": "X_puv", "q": 29, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 108, "family": "X_puv", "q": 29, "k": 1, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 108, "family": "X_puv", "q": 37, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 108, "family": "X_puv", "q": 37, "k": 1, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 108, "family": "X_puv", "q": 97, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 145, "n": 108, "family": "X_puv", "q": 97, "k": 1, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 145, "n": 108, "family": "X_puv", "q": 337, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 145, "n": 108, "family": "X_puv", "q": 337, "k": 1, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 145, "n": 108, "family": "X_puv", "q": 2393, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 108, "family": "X_puv", "q": 2393, "k": 1, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 145, "n": 108, "family": "X_puv", "q": 3137, "k": 0, "patterns": 19, "seen": ["0", "1"], "claimed": ["0", "1", "3/4"], "outside": []}
+{"m": 145, "n": 108, "family": "X_puv", "q": 3137, "k": 1, "patterns": 19, "seen": ["1", "2"], "claimed": ["0", "1", "11/4", "2", "3", "3/4"], "outside": []}
+{"m": 147, "n": 64, "family": "X_pm", "q": 3, "k": 0, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 147, "n": 64, "family": "X_pm", "q": 3, "k": 2, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 147, "n": 64, "family": "X_pm", "q": 5, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 147, "n": 64, "family": "X_pm", "q": 5, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 147, "n": 64, "family": "X_pm", "q": 7, "k": 0, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 147, "n": 64, "family": "X_pm", "q": 7, "k": 2, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 147, "n": 64, "family": "X_pm", "q": 17, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 147, "n": 64, "family": "X_pm", "q": 17, "k": 2, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 147, "n": 64, "family": "X_pm", "q": 53, "k": 0, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 147, "n": 64, "family": "X_pm", "q": 53, "k": 2, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 147, "n": 64, "family": "X_pm", "q": 83, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 147, "n": 64, "family": "X_pm", "q": 83, "k": 2, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 147, "n": 64, "family": "X_pm", "q": 97, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 147, "n": 64, "family": "X_pm", "q": 97, "k": 2, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 147, "n": 64, "family": "X_pm", "q": 211, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 147, "n": 64, "family": "X_pm", "q": 211, "k": 2, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 147, "n": 64, "family": "X_pm", "q": 1303, "k": 0, "patterns": 15, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 147, "n": 64, "family": "X_pm", "q": 1303, "k": 2, "patterns": 15, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 147, "n": 64, "family": "X_pm", "q": 2137, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 147, "n": 64, "family": "X_pm", "q": 2137, "k": 2, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 148, "n": 81, "family": "X_pm", "q": 3, "k": 0, "patterns": 9, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 148, "n": 81, "family": "X_pm", "q": 3, "k": 2, "patterns": 9, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 148, "n": 81, "family": "X_pm", "q": 5, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 148, "n": 81, "family": "X_pm", "q": 5, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 148, "n": 81, "family": "X_pm", "q": 7, "k": 0, "patterns": 15, "seen": ["-1", "0"], "claimed": ["-1", "0"], "outside": []}
+{"m": 148, "n": 81, "family": "X_pm", "q": 7, "k": 2, "patterns": 15, "seen": ["-1", "-2"], "claimed": ["-1", "-2", "-3", "0"], "outside": []}
+{"m": 148, "n": 81, "family": "X_pm", "q": 37, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 148, "n": 81, "family": "X_pm", "q": 37, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 148, "n": 81, "family": "X_pm", "q": 41, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 148, "n": 81, "family": "X_pm", "q": 41, "k": 2, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 148, "n": 81, "family": "X_pm", "q": 67, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 148, "n": 81, "family": "X_pm", "q": 67, "k": 2, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 148, "n": 81, "family": "X_pm", "q": 89, "k": 0, "patterns": 19, "seen": ["0", "1"], "claimed": ["0", "1", "3/4"], "outside": []}
+{"m": 148, "n": 81, "family": "X_pm", "q": 89, "k": 2, "patterns": 19, "seen": ["1", "2"], "claimed": ["0", "1", "11/4", "2", "3", "3/4"], "outside": []}
+{"m": 148, "n": 81, "family": "X_pm", "q": 97, "k": 0, "patterns": 19, "seen": ["0", "1"], "claimed": ["0", "1", "3/4"], "outside": []}
+{"m": 148, "n": 81, "family": "X_pm", "q": 97, "k": 2, "patterns": 19, "seen": ["1", "2"], "claimed": ["0", "1", "11/4", "2", "3", "3/4"], "outside": []}
+{"m": 148, "n": 81, "family": "X_pm", "q": 137, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 148, "n": 81, "family": "X_pm", "q": 137, "k": 2, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 148, "n": 81, "family": "X_pm", "q": 229, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 148, "n": 81, "family": "X_pm", "q": 229, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 148, "n": 81, "family": "X_pm", "q": 5693, "k": 0, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 148, "n": 81, "family": "X_pm", "q": 5693, "k": 2, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 148, "n": 137, "family": "X_puv", "q": 3, "k": 0, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 148, "n": 137, "family": "X_puv", "q": 3, "k": 1, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 148, "n": 137, "family": "X_puv", "q": 5, "k": 0, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 148, "n": 137, "family": "X_puv", "q": 5, "k": 1, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 148, "n": 137, "family": "X_puv", "q": 7, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 148, "n": 137, "family": "X_puv", "q": 7, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 148, "n": 137, "family": "X_puv", "q": 11, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 148, "n": 137, "family": "X_puv", "q": 11, "k": 1, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 148, "n": 137, "family": "X_puv", "q": 17, "k": 0, "patterns": 19, "seen": ["0", "1"], "claimed": ["0", "1", "3/4"], "outside": []}
+{"m": 148, "n": 137, "family": "X_puv", "q": 17, "k": 1, "patterns": 19, "seen": ["1", "2"], "claimed": ["0", "1", "11/4", "2", "3", "3/4"], "outside": []}
+{"m": 148, "n": 137, "family": "X_puv", "q": 19, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 148, "n": 137, "family": "X_puv", "q": 19, "k": 1, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 148, "n": 137, "family": "X_puv", "q": 31, "k": 0, "patterns": 16, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 148, "n": 137, "family": "X_puv", "q": 31, "k": 1, "patterns": 16, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 148, "n": 137, "family": "X_puv", "q": 37, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 148, "n": 137, "family": "X_puv", "q": 37, "k": 1, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 148, "n": 137, "family": "X_puv", "q": 71, "k": 0, "patterns": 16, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 148, "n": 137, "family": "X_puv", "q": 71, "k": 1, "patterns": 16, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 148, "n": 137, "family": "X_puv", "q": 79, "k": 0, "patterns": 18, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 148, "n": 137, "family": "X_puv", "q": 79, "k": 1, "patterns": 18, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 148, "n": 137, "family": "X_puv", "q": 89, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 148, "n": 137, "family": "X_puv", "q": 89, "k": 1, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 148, "n": 137, "family": "X_puv", "q": 137, "k": 0, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 148, "n": 137, "family": "X_puv", "q": 137, "k": 1, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 148, "n": 137, "family": "X_puv", "q": 457, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 148, "n": 137, "family": "X_puv", "q": 457, "k": 1, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 149, "n": 20, "family": "X_muv", "q": 3, "k": 0, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 20, "family": "X_muv", "q": 3, "k": 1, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 20, "family": "X_muv", "q": 5, "k": 0, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 20, "family": "X_muv", "q": 5, "k": 1, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 20, "family": "X_muv", "q": 7, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 20, "family": "X_muv", "q": 7, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 20, "family": "X_muv", "q": 13, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 20, "family": "X_muv", "q": 13, "k": 1, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 20, "family": "X_muv", "q": 17, "k": 0, "patterns": 19, "seen": ["0", "1"], "claimed": ["0", "1", "3/4"], "outside": []}
+{"m": 149, "n": 20, "family": "X_muv", "q": 17, "k": 1, "patterns": 19, "seen": ["1", "2"], "claimed": ["0", "1", "11/4", "2", "3", "3/4"], "outside": []}
+{"m": 149, "n": 20, "family": "X_muv", "q": 23, "k": 0, "patterns": 16, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 149, "n": 20, "family": "X_muv", "q": 23, "k": 1, "patterns": 16, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 149, "n": 20, "family": "X_muv", "q": 31, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 20, "family": "X_muv", "q": 31, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 20, "family": "X_muv", "q": 43, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 20, "family": "X_muv", "q": 43, "k": 1, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 20, "family": "X_muv", "q": 71, "k": 0, "patterns": 16, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 149, "n": 20, "family": "X_muv", "q": 71, "k": 1, "patterns": 16, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 149, "n": 20, "family": "X_muv", "q": 73, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 20, "family": "X_muv", "q": 73, "k": 1, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 20, "family": "X_muv", "q": 97, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 149, "n": 20, "family": "X_muv", "q": 97, "k": 1, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 149, "n": 20, "family": "X_muv", "q": 149, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 20, "family": "X_muv", "q": 149, "k": 1, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 20, "family": "X_muv", "q": 233, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 149, "n": 20, "family": "X_muv", "q": 233, "k": 1, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 149, "n": 32, "family": "X_puv", "q": 3, "k": 0, "patterns": 7, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 32, "family": "X_puv", "q": 3, "k": 1, "patterns": 7, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 32, "family": "X_puv", "q": 5, "k": 0, "patterns": 13, "seen": ["-2", "-3/2", "0"], "claimed": ["-15/8", "-2", "-3/2", "-7/8", "0"], "outside": []}
+{"m": 149, "n": 32, "family": "X_puv", "q": 5, "k": 1, "patterns": 13, "seen": ["-2", "-4", "-7/2"], "claimed": ["-11/2", "-15/8", "-2", "-23/8", "-3/2", "-31/8", "-39/8", "-4", "-47/8", "-6", "-7/2", "-7/8", "0"], "outside": []}
+{"m": 149, "n": 32, "family": "X_puv", "q": 7, "k": 0, "patterns": 16, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 149, "n": 32, "family": "X_puv", "q": 7, "k": 1, "patterns": 16, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 149, "n": 32, "family": "X_puv", "q": 13, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 32, "family": "X_puv", "q": 13, "k": 1, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 32, "family": "X_puv", "q": 149, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 32, "family": "X_puv", "q": 149, "k": 1, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 32, "family": "X_puv", "q": 181, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 32, "family": "X_puv", "q": 181, "k": 1, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 32, "family": "X_puv", "q": 929, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 149, "n": 32, "family": "X_puv", "q": 929, "k": 1, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 149, "n": 32, "family": "X_puv", "q": 1663, "k": 0, "patterns": 16, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 149, "n": 32, "family": "X_puv", "q": 1663, "k": 1, "patterns": 16, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 149, "n": 32, "family": "X_puv", "q": 30713, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 32, "family": "X_puv", "q": 30713, "k": 1, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 68, "family": "X_pm", "q": 3, "k": 0, "patterns": 9, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 68, "family": "X_pm", "q": 3, "k": 2, "patterns": 9, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 68, "family": "X_pm", "q": 5, "k": 0, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 68, "family": "X_pm", "q": 5, "k": 2, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 68, "family": "X_pm", "q": 7, "k": 0, "patterns": 14, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 68, "family": "X_pm", "q": 7, "k": 2, "patterns": 14, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 68, "family": "X_pm", "q": 17, "k": 0, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 68, "family": "X_pm", "q": 17, "k": 2, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 68, "family": "X_pm", "q": 29, "k": 0, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 68, "family": "X_pm", "q": 29, "k": 2, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 68, "family": "X_pm", "q": 31, "k": 0, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 68, "family": "X_pm", "q": 31, "k": 2, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 68, "family": "X_pm", "q": 37, "k": 0, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 68, "family": "X_pm", "q": 37, "k": 2, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 68, "family": "X_pm", "q": 79, "k": 0, "patterns": 15, "seen": ["-1", "0"], "claimed": ["-1", "0"], "outside": []}
+{"m": 149, "n": 68, "family": "X_pm", "q": 79, "k": 2, "patterns": 15, "seen": ["-1", "-2"], "claimed": ["-1", "-2", "-3", "0"], "outside": []}
+{"m": 149, "n": 68, "family": "X_pm", "q": 149, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 68, "family": "X_pm", "q": 149, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 68, "family": "X_pm", "q": 479, "k": 0, "patterns": 15, "seen": ["-1", "0"], "claimed": ["-1", "0"], "outside": []}
+{"m": 149, "n": 68, "family": "X_pm", "q": 479, "k": 2, "patterns": 15, "seen": ["-1", "-2"], "claimed": ["-1", "-2", "-3", "0"], "outside": []}
+{"m": 149, "n": 68, "family": "X_pm", "q": 2687, "k": 0, "patterns": 15, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 149, "n": 68, "family": "X_pm", "q": 2687, "k": 2, "patterns": 15, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 149, "n": 104, "family": "X_muv", "q": 3, "k": 0, "patterns": 7, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 104, "family": "X_muv", "q": 3, "k": 1, "patterns": 7, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 104, "family": "X_muv", "q": 5, "k": 0, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 104, "family": "X_muv", "q": 5, "k": 1, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 104, "family": "X_muv", "q": 7, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 104, "family": "X_muv", "q": 7, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 104, "family": "X_muv", "q": 11, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 104, "family": "X_muv", "q": 11, "k": 1, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 104, "family": "X_muv", "q": 13, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 104, "family": "X_muv", "q": 13, "k": 1, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 104, "family": "X_muv", "q": 23, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 104, "family": "X_muv", "q": 23, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 104, "family": "X_muv", "q": 31, "k": 0, "patterns": 16, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 149, "n": 104, "family": "X_muv", "q": 31, "k": 1, "patterns": 16, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 149, "n": 104, "family": "X_muv", "q": 137, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 149, "n": 104, "family": "X_muv", "q": 137, "k": 1, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 149, "n": 104, "family": "X_muv", "q": 149, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 104, "family": "X_muv", "q": 149, "k": 1, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 104, "family": "X_muv", "q": 241, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 149, "n": 104, "family": "X_muv", "q": 241, "k": 1, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 149, "n": 104, "family": "X_muv", "q": 1367, "k": 0, "patterns": 16, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 149, "n": 104, "family": "X_muv", "q": 1367, "k": 1, "patterns": 16, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 149, "n": 104, "family": "X_muv", "q": 2801, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 149, "n": 104, "family": "X_muv", "q": 2801, "k": 1, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 4, "family": "X_pm", "q": 3, "k": 0, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 4, "family": "X_pm", "q": 3, "k": 2, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 4, "family": "X_pm", "q": 5, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 4, "family": "X_pm", "q": 5, "k": 2, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 4, "family": "X_pm", "q": 7, "k": 0, "patterns": 14, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 4, "family": "X_pm", "q": 7, "k": 2, "patterns": 14, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 4, "family": "X_pm", "q": 17, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 4, "family": "X_pm", "q": 17, "k": 2, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 4, "family": "X_pm", "q": 97, "k": 0, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 4, "family": "X_pm", "q": 97, "k": 2, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 4, "family": "X_pm", "q": 101, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 4, "family": "X_pm", "q": 101, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 4, "family": "X_pm", "q": 601, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 4, "family": "X_pm", "q": 601, "k": 2, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 4, "family": "X_pm", "q": 9377, "k": 0, "patterns": 19, "seen": ["0", "1"], "claimed": ["0", "1", "3/4"], "outside": []}
+{"m": 101, "n": 4, "family": "X_pm", "q": 9377, "k": 2, "patterns": 19, "seen": ["1", "2"], "claimed": ["0", "1", "11/4", "2", "3", "3/4"], "outside": []}
+{"m": 101, "n": 4, "family": "X_pm", "q": 10993, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 101, "n": 4, "family": "X_pm", "q": 10993, "k": 2, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 101, "n": 68, "family": "X_pm", "q": 3, "k": 0, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 68, "family": "X_pm", "q": 3, "k": 2, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 68, "family": "X_pm", "q": 5, "k": 0, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 68, "family": "X_pm", "q": 5, "k": 2, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 68, "family": "X_pm", "q": 7, "k": 0, "patterns": 15, "seen": ["-1", "0"], "claimed": ["-1", "0"], "outside": []}
+{"m": 101, "n": 68, "family": "X_pm", "q": 7, "k": 2, "patterns": 15, "seen": ["-1", "-2"], "claimed": ["-1", "-2", "-3", "0"], "outside": []}
+{"m": 101, "n": 68, "family": "X_pm", "q": 11, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 68, "family": "X_pm", "q": 11, "k": 2, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 68, "family": "X_pm", "q": 13, "k": 0, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 68, "family": "X_pm", "q": 13, "k": 2, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 68, "family": "X_pm", "q": 17, "k": 0, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 68, "family": "X_pm", "q": 17, "k": 2, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 68, "family": "X_pm", "q": 31, "k": 0, "patterns": 15, "seen": ["-1", "0"], "claimed": ["-1", "0"], "outside": []}
+{"m": 101, "n": 68, "family": "X_pm", "q": 31, "k": 2, "patterns": 15, "seen": ["-1", "-2"], "claimed": ["-1", "-2", "-3", "0"], "outside": []}
+{"m": 101, "n": 68, "family": "X_pm", "q": 41, "k": 0, "patterns": 19, "seen": ["0", "1"], "claimed": ["0", "1", "3/4"], "outside": []}
+{"m": 101, "n": 68, "family": "X_pm", "q": 41, "k": 2, "patterns": 19, "seen": ["1", "2"], "claimed": ["0", "1", "11/4", "2", "3", "3/4"], "outside": []}
+{"m": 101, "n": 68, "family": "X_pm", "q": 89, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 101, "n": 68, "family": "X_pm", "q": 89, "k": 2, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 101, "n": 68, "family": "X_pm", "q": 101, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 68, "family": "X_pm", "q": 101, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 68, "family": "X_pm", "q": 199, "k": 0, "patterns": 15, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 101, "n": 68, "family": "X_pm", "q": 199, "k": 2, "patterns": 15, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 101, "n": 68, "family": "X_pm", "q": 593, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 68, "family": "X_pm", "q": 593, "k": 2, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 107, "n": 28, "family": "X_pm", "q": 3, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 107, "n": 28, "family": "X_pm", "q": 3, "k": 2, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 107, "n": 28, "family": "X_pm", "q": 5, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 107, "n": 28, "family": "X_pm", "q": 5, "k": 2, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 107, "n": 28, "family": "X_pm", "q": 7, "k": 0, "patterns": 14, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 107, "n": 28, "family": "X_pm", "q": 7, "k": 2, "patterns": 14, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 107, "n": 28, "family": "X_pm", "q": 13, "k": 0, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 107, "n": 28, "family": "X_pm", "q": 13, "k": 2, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 107, "n": 28, "family": "X_pm", "q": 79, "k": 0, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 107, "n": 28, "family": "X_pm", "q": 79, "k": 2, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 107, "n": 28, "family": "X_pm", "q": 107, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 107, "n": 28, "family": "X_pm", "q": 107, "k": 2, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 107, "n": 28, "family": "X_pm", "q": 941, "k": 0, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 107, "n": 28, "family": "X_pm", "q": 941, "k": 2, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 107, "n": 28, "family": "X_pm", "q": 4673, "k": 0, "patterns": 19, "seen": ["0", "1"], "claimed": ["0", "1", "3/4"], "outside": []}
+{"m": 107, "n": 28, "family": "X_pm", "q": 4673, "k": 2, "patterns": 19, "seen": ["1", "2"], "claimed": ["0", "1", "11/4", "2", "3", "3/4"], "outside": []}
+{"m": 107, "n": 28, "family": "X_pm", "q": 16657, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 107, "n": 28, "family": "X_pm", "q": 16657, "k": 2, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 101, "n": 64, "family": "X_puv", "q": 3, "k": 0, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 64, "family": "X_puv", "q": 3, "k": 1, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 64, "family": "X_puv", "q": 5, "k": 0, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 64, "family": "X_puv", "q": 5, "k": 1, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 64, "family": "X_puv", "q": 7, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 64, "family": "X_puv", "q": 7, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 64, "family": "X_puv", "q": 11, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 64, "family": "X_puv", "q": 11, "k": 1, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 64, "family": "X_puv", "q": 17, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 101, "n": 64, "family": "X_puv", "q": 17, "k": 1, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 101, "n": 64, "family": "X_puv", "q": 29, "k": 0, "patterns": 14, "seen": ["-2", "-3/2", "0"], "claimed": ["-15/8", "-2", "-3/2", "-7/8", "0"], "outside": []}
+{"m": 101, "n": 64, "family": "X_puv", "q": 29, "k": 1, "patterns": 14, "seen": ["-2", "-4", "-7/2"], "claimed": ["-11/2", "-15/8", "-2", "-23/8", "-3/2", "-31/8", "-39/8", "-4", "-47/8", "-6", "-7/2", "-7/8", "0"], "outside": []}
+{"m": 101, "n": 64, "family": "X_puv", "q": 37, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 64, "family": "X_puv", "q": 37, "k": 1, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 64, "family": "X_puv", "q": 101, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 64, "family": "X_puv", "q": 101, "k": 1, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 64, "family": "X_puv", "q": 2719, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 64, "family": "X_puv", "q": 2719, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 101, "n": 64, "family": "X_puv", "q": 6823, "k": 0, "patterns": 16, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 101, "n": 64, "family": "X_puv", "q": 6823, "k": 1, "patterns": 16, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 104, "n": 15, "family": "X_muv", "q": 3, "k": 0, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 15, "family": "X_muv", "q": 3, "k": 1, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 15, "family": "X_muv", "q": 5, "k": 0, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 15, "family": "X_muv", "q": 5, "k": 1, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 15, "family": "X_muv", "q": 7, "k": 0, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 15, "family": "X_muv", "q": 7, "k": 1, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 15, "family": "X_muv", "q": 13, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 15, "family": "X_muv", "q": 13, "k": 1, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 15, "family": "X_muv", "q": 17, "k": 0, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 15, "family": "X_muv", "q": 17, "k": 1, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 15, "family": "X_muv", "q": 31, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 15, "family": "X_muv", "q": 31, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 15, "family": "X_muv", "q": 61, "k": 0, "patterns": 12, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 104, "n": 15, "family": "X_muv", "q": 61, "k": 1, "patterns": 12, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 104, "n": 15, "family": "X_muv", "q": 89, "k": 0, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 15, "family": "X_muv", "q": 89, "k": 1, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 15, "family": "X_muv", "q": 181, "k": 0, "patterns": 12, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 104, "n": 15, "family": "X_muv", "q": 181, "k": 1, "patterns": 12, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 104, "n": 15, "family": "X_muv", "q": 241, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 15, "family": "X_muv", "q": 241, "k": 1, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 104, "n": 15, "family": "X_muv", "q": 13711, "k": 0, "patterns": 16, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 104, "n": 15, "family": "X_muv", "q": 13711, "k": 1, "patterns": 16, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 111, "n": 58, "family": "X_pm", "q": 3, "k": 0, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 58, "family": "X_pm", "q": 3, "k": 2, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 58, "family": "X_pm", "q": 5, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 58, "family": "X_pm", "q": 5, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 58, "family": "X_pm", "q": 7, "k": 0, "patterns": 15, "seen": ["-1", "0"], "claimed": ["-1", "0"], "outside": []}
+{"m": 111, "n": 58, "family": "X_pm", "q": 7, "k": 2, "patterns": 15, "seen": ["-1", "-2"], "claimed": ["-1", "-2", "-3", "0"], "outside": []}
+{"m": 111, "n": 58, "family": "X_pm", "q": 13, "k": 0, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 58, "family": "X_pm", "q": 13, "k": 2, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 58, "family": "X_pm", "q": 29, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 58, "family": "X_pm", "q": 29, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 58, "family": "X_pm", "q": 37, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 58, "family": "X_pm", "q": 37, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 58, "family": "X_pm", "q": 53, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 58, "family": "X_pm", "q": 53, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 58, "family": "X_pm", "q": 3119, "k": 0, "patterns": 15, "seen": ["-1", "0"], "claimed": ["-1", "0"], "outside": []}
+{"m": 111, "n": 58, "family": "X_pm", "q": 3119, "k": 2, "patterns": 15, "seen": ["-1", "-2"], "claimed": ["-1", "-2", "-3", "0"], "outside": []}
+{"m": 111, "n": 58, "family": "X_pm", "q": 3137, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 58, "family": "X_pm", "q": 3137, "k": 2, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 111, "n": 58, "family": "X_pm", "q": 3919, "k": 0, "patterns": 15, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 111, "n": 58, "family": "X_pm", "q": 3919, "k": 2, "patterns": 15, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 113, "n": 80, "family": "X_pm", "q": 3, "k": 0, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 113, "n": 80, "family": "X_pm", "q": 3, "k": 2, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 113, "n": 80, "family": "X_pm", "q": 5, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 113, "n": 80, "family": "X_pm", "q": 5, "k": 2, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 113, "n": 80, "family": "X_pm", "q": 7, "k": 0, "patterns": 16, "seen": ["0", "2"], "claimed": ["0", "2"], "outside": []}
+{"m": 113, "n": 80, "family": "X_pm", "q": 7, "k": 2, "patterns": 16, "seen": ["2", "4"], "claimed": ["0", "2", "4", "6"], "outside": []}
+{"m": 113, "n": 80, "family": "X_pm", "q": 11, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 113, "n": 80, "family": "X_pm", "q": 11, "k": 2, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 113, "n": 80, "family": "X_pm", "q": 23, "k": 0, "patterns": 15, "seen": ["-1", "0"], "claimed": ["-1", "0"], "outside": []}
+{"m": 113, "n": 80, "family": "X_pm", "q": 23, "k": 2, "patterns": 15, "seen": ["-1", "-2"], "claimed": ["-1", "-2", "-3", "0"], "outside": []}
+{"m": 113, "n": 80, "family": "X_pm", "q": 29, "k": 0, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 113, "n": 80, "family": "X_pm", "q": 29, "k": 2, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 113, "n": 80, "family": "X_pm", "q": 113, "k": 0, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 113, "n": 80, "family": "X_pm", "q": 113, "k": 2, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 113, "n": 80, "family": "X_pm", "q": 193, "k": 0, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 113, "n": 80, "family": "X_pm", "q": 193, "k": 2, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 113, "n": 80, "family": "X_pm", "q": 239, "k": 0, "patterns": 15, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 113, "n": 80, "family": "X_pm", "q": 239, "k": 2, "patterns": 15, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 113, "n": 80, "family": "X_pm", "q": 661, "k": 0, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 113, "n": 80, "family": "X_pm", "q": 661, "k": 2, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 113, "n": 80, "family": "X_pm", "q": 1063, "k": 0, "patterns": 15, "seen": ["-1", "0"], "claimed": ["-1", "0"], "outside": []}
+{"m": 113, "n": 80, "family": "X_pm", "q": 1063, "k": 2, "patterns": 15, "seen": ["-1", "-2"], "claimed": ["-1", "-2", "-3", "0"], "outside": []}
+{"m": 117, "n": 20, "family": "X_pm", "q": 3, "k": 0, "patterns": 7, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 117, "n": 20, "family": "X_pm", "q": 3, "k": 2, "patterns": 7, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 117, "n": 20, "family": "X_pm", "q": 5, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 117, "n": 20, "family": "X_pm", "q": 5, "k": 2, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 117, "n": 20, "family": "X_pm", "q": 7, "k": 0, "patterns": 15, "seen": ["-1", "0"], "claimed": ["-1", "0"], "outside": []}
+{"m": 117, "n": 20, "family": "X_pm", "q": 7, "k": 2, "patterns": 15, "seen": ["-1", "-2"], "claimed": ["-1", "-2", "-3", "0"], "outside": []}
+{"m": 117, "n": 20, "family": "X_pm", "q": 13, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 117, "n": 20, "family": "X_pm", "q": 13, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 117, "n": 20, "family": "X_pm", "q": 17, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 117, "n": 20, "family": "X_pm", "q": 17, "k": 2, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 117, "n": 20, "family": "X_pm", "q": 73, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 117, "n": 20, "family": "X_pm", "q": 73, "k": 2, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 117, "n": 20, "family": "X_pm", "q": 97, "k": 0, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 117, "n": 20, "family": "X_pm", "q": 97, "k": 2, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 117, "n": 20, "family": "X_pm", "q": 137, "k": 0, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 117, "n": 20, "family": "X_pm", "q": 137, "k": 2, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 117, "n": 20, "family": "X_pm", "q": 151, "k": 0, "patterns": 15, "seen": ["-1", "0"], "claimed": ["-1", "0"], "outside": []}
+{"m": 117, "n": 20, "family": "X_pm", "q": 151, "k": 2, "patterns": 15, "seen": ["-1", "-2"], "claimed": ["-1", "-2", "-3", "0"], "outside": []}
+{"m": 117, "n": 20, "family": "X_pm", "q": 193, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 117, "n": 20, "family": "X_pm", "q": 193, "k": 2, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 117, "n": 20, "family": "X_pm", "q": 8609, "k": 0, "patterns": 19, "seen": ["0", "1"], "claimed": ["0", "1", "3/4"], "outside": []}
+{"m": 117, "n": 20, "family": "X_pm", "q": 8609, "k": 2, "patterns": 19, "seen": ["1", "2"], "claimed": ["0", "1", "11/4", "2", "3", "3/4"], "outside": []}
+{"m": 117, "n": 56, "family": "X_pm", "q": 3, "k": 0, "patterns": 7, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 117, "n": 56, "family": "X_pm", "q": 3, "k": 2, "patterns": 7, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 117, "n": 56, "family": "X_pm", "q": 5, "k": 0, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 117, "n": 56, "family": "X_pm", "q": 5, "k": 2, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 117, "n": 56, "family": "X_pm", "q": 7, "k": 0, "patterns": 14, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 117, "n": 56, "family": "X_pm", "q": 7, "k": 2, "patterns": 14, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 117, "n": 56, "family": "X_pm", "q": 13, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 117, "n": 56, "family": "X_pm", "q": 13, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 117, "n": 56, "family": "X_pm", "q": 41, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 117, "n": 56, "family": "X_pm", "q": 41, "k": 2, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 117, "n": 56, "family": "X_pm", "q": 61, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 117, "n": 56, "family": "X_pm", "q": 61, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 117, "n": 56, "family": "X_pm", "q": 173, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 117, "n": 56, "family": "X_pm", "q": 173, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 117, "n": 56, "family": "X_pm", "q": 577, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 117, "n": 56, "family": "X_pm", "q": 577, "k": 2, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 117, "n": 56, "family": "X_pm", "q": 673, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 117, "n": 56, "family": "X_pm", "q": 673, "k": 2, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 117, "n": 56, "family": "X_pm", "q": 2551, "k": 0, "patterns": 15, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 117, "n": 56, "family": "X_pm", "q": 2551, "k": 2, "patterns": 15, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 119, "n": 104, "family": "X_muv", "q": 3, "k": 0, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 119, "n": 104, "family": "X_muv", "q": 3, "k": 1, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 119, "n": 104, "family": "X_muv", "q": 5, "k": 0, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 119, "n": 104, "family": "X_muv", "q": 5, "k": 1, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 119, "n": 104, "family": "X_muv", "q": 7, "k": 0, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 119, "n": 104, "family": "X_muv", "q": 7, "k": 1, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 119, "n": 104, "family": "X_muv", "q": 13, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 119, "n": 104, "family": "X_muv", "q": 13, "k": 1, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 119, "n": 104, "family": "X_muv", "q": 17, "k": 0, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 119, "n": 104, "family": "X_muv", "q": 17, "k": 1, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 119, "n": 104, "family": "X_muv", "q": 223, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 119, "n": 104, "family": "X_muv", "q": 223, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 119, "n": 104, "family": "X_muv", "q": 21407, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 119, "n": 104, "family": "X_muv", "q": 21407, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 119, "n": 104, "family": "X_muv", "q": 24977, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 119, "n": 104, "family": "X_muv", "q": 24977, "k": 1, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 119, "n": 104, "family": "X_muv", "q": 28097, "k": 0, "patterns": 19, "seen": ["0", "1"], "claimed": ["0", "1", "3/4"], "outside": []}
+{"m": 119, "n": 104, "family": "X_muv", "q": 28097, "k": 1, "patterns": 19, "seen": ["1", "2"], "claimed": ["0", "1", "11/4", "2", "3", "3/4"], "outside": []}
+{"m": 119, "n": 108, "family": "X_muv", "q": 3, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 119, "n": 108, "family": "X_muv", "q": 3, "k": 1, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 119, "n": 108, "family": "X_muv", "q": 5, "k": 0, "patterns": 13, "seen": ["-2", "-3/2", "0"], "claimed": ["-15/8", "-2", "-3/2", "-7/8", "0"], "outside": []}
+{"m": 119, "n": 108, "family": "X_muv", "q": 5, "k": 1, "patterns": 13, "seen": ["-2", "-4", "-7/2"], "claimed": ["-11/2", "-15/8", "-2", "-23/8", "-3/2", "-31/8", "-39/8", "-4", "-47/8", "-6", "-7/2", "-7/8", "0"], "outside": []}
+{"m": 119, "n": 108, "family": "X_muv", "q": 7, "k": 0, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 119, "n": 108, "family": "X_muv", "q": 7, "k": 1, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 119, "n": 108, "family": "X_muv", "q": 11, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 119, "n": 108, "family": "X_muv", "q": 11, "k": 1, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 119, "n": 108, "family": "X_muv", "q": 17, "k": 0, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 119, "n": 108, "family": "X_muv", "q": 17, "k": 1, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 119, "n": 108, "family": "X_muv", "q": 23, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 119, "n": 108, "family": "X_muv", "q": 23, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 119, "n": 108, "family": "X_muv", "q": 227, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 119, "n": 108, "family": "X_muv", "q": 227, "k": 1, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 119, "n": 108, "family": "X_muv", "q": 1009, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 119, "n": 108, "family": "X_muv", "q": 1009, "k": 1, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 119, "n": 108, "family": "X_muv", "q": 1033, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 119, "n": 108, "family": "X_muv", "q": 1033, "k": 1, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 119, "n": 108, "family": "X_muv", "q": 28201, "k": 0, "patterns": 19, "seen": ["0", "1"], "claimed": ["0", "1", "3/4"], "outside": []}
+{"m": 119, "n": 108, "family": "X_muv", "q": 28201, "k": 1, "patterns": 19, "seen": ["1", "2"], "claimed": ["0", "1", "11/4", "2", "3", "3/4"], "outside": []}
+{"m": 114, "n": 37, "family": "X_pm", "q": 3, "k": 0, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 114, "n": 37, "family": "X_pm", "q": 3, "k": 2, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 114, "n": 37, "family": "X_pm", "q": 5, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 114, "n": 37, "family": "X_pm", "q": 5, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 114, "n": 37, "family": "X_pm", "q": 7, "k": 0, "patterns": 14, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 114, "n": 37, "family": "X_pm", "q": 7, "k": 2, "patterns": 14, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 114, "n": 37, "family": "X_pm", "q": 11, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 114, "n": 37, "family": "X_pm", "q": 11, "k": 2, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 114, "n": 37, "family": "X_pm", "q": 13, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 114, "n": 37, "family": "X_pm", "q": 13, "k": 2, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 114, "n": 37, "family": "X_pm", "q": 17, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 114, "n": 37, "family": "X_pm", "q": 17, "k": 2, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 114, "n": 37, "family": "X_pm", "q": 19, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 114, "n": 37, "family": "X_pm", "q": 19, "k": 2, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 114, "n": 37, "family": "X_pm", "q": 37, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 114, "n": 37, "family": "X_pm", "q": 37, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 114, "n": 37, "family": "X_pm", "q": 151, "k": 0, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 114, "n": 37, "family": "X_pm", "q": 151, "k": 2, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 114, "n": 37, "family": "X_pm", "q": 3191, "k": 0, "patterns": 15, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 114, "n": 37, "family": "X_pm", "q": 3191, "k": 2, "patterns": 15, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 114, "n": 37, "family": "X_pm", "q": 20063, "k": 0, "patterns": 15, "seen": ["-1", "0"], "claimed": ["-1", "0"], "outside": []}
+{"m": 114, "n": 37, "family": "X_pm", "q": 20063, "k": 2, "patterns": 15, "seen": ["-1", "-2"], "claimed": ["-1", "-2", "-3", "0"], "outside": []}
+{"m": 114, "n": 11, "family": "X_puv", "q": 3, "k": 0, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 114, "n": 11, "family": "X_puv", "q": 3, "k": 1, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 114, "n": 11, "family": "X_puv", "q": 5, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 114, "n": 11, "family": "X_puv", "q": 5, "k": 1, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 114, "n": 11, "family": "X_puv", "q": 7, "k": 0, "patterns": 16, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 114, "n": 11, "family": "X_puv", "q": 7, "k": 1, "patterns": 16, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 114, "n": 11, "family": "X_puv", "q": 11, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 114, "n": 11, "family": "X_puv", "q": 11, "k": 1, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 114, "n": 11, "family": "X_puv", "q": 13, "k": 0, "patterns": 12, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 114, "n": 11, "family": "X_puv", "q": 13, "k": 1, "patterns": 12, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 114, "n": 11, "family": "X_puv", "q": 19, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 114, "n": 11, "family": "X_puv", "q": 19, "k": 1, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 114, "n": 11, "family": "X_puv", "q": 103, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 114, "n": 11, "family": "X_puv", "q": 103, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 114, "n": 11, "family": "X_puv", "q": 1009, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 114, "n": 11, "family": "X_puv", "q": 1009, "k": 1, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 114, "n": 11, "family": "X_puv", "q": 1481, "k": 0, "patterns": 19, "seen": ["0", "1"], "claimed": ["0", "1", "3/4"], "outside": []}
+{"m": 114, "n": 11, "family": "X_puv", "q": 1481, "k": 1, "patterns": 19, "seen": ["1", "2"], "claimed": ["0", "1", "11/4", "2", "3", "3/4"], "outside": []}
+{"m": 114, "n": 11, "family": "X_puv", "q": 15383, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 114, "n": 11, "family": "X_puv", "q": 15383, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 120, "n": 41, "family": "X_puv", "q": 3, "k": 0, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 120, "n": 41, "family": "X_puv", "q": 3, "k": 1, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 120, "n": 41, "family": "X_puv", "q": 5, "k": 0, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 120, "n": 41, "family": "X_puv", "q": 5, "k": 1, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 120, "n": 41, "family": "X_puv", "q": 7, "k": 0, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 120, "n": 41, "family": "X_puv", "q": 7, "k": 1, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 120, "n": 41, "family": "X_puv", "q": 13, "k": 0, "patterns": 12, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 120, "n": 41, "family": "X_puv", "q": 13, "k": 1, "patterns": 12, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 120, "n": 41, "family": "X_puv", "q": 17, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 120, "n": 41, "family": "X_puv", "q": 17, "k": 1, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 120, "n": 41, "family": "X_puv", "q": 23, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 120, "n": 41, "family": "X_puv", "q": 23, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 120, "n": 41, "family": "X_puv", "q": 41, "k": 0, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 120, "n": 41, "family": "X_puv", "q": 41, "k": 1, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 120, "n": 41, "family": "X_puv", "q": 79, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 120, "n": 41, "family": "X_puv", "q": 79, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 120, "n": 41, "family": "X_puv", "q": 1237, "k": 0, "patterns": 12, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 120, "n": 41, "family": "X_puv", "q": 1237, "k": 1, "patterns": 12, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 120, "n": 41, "family": "X_puv", "q": 1327, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 120, "n": 41, "family": "X_puv", "q": 1327, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 120, "n": 41, "family": "X_puv", "q": 2879, "k": 0, "patterns": 16, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 120, "n": 41, "family": "X_puv", "q": 2879, "k": 1, "patterns": 16, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 124, "n": 41, "family": "X_pm", "q": 3, "k": 0, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 124, "n": 41, "family": "X_pm", "q": 3, "k": 2, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 124, "n": 41, "family": "X_pm", "q": 5, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 124, "n": 41, "family": "X_pm", "q": 5, "k": 2, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 124, "n": 41, "family": "X_pm", "q": 7, "k": 0, "patterns": 16, "seen": ["-2", "0"], "claimed": ["-2", "0"], "outside": []}
+{"m": 124, "n": 41, "family": "X_pm", "q": 7, "k": 2, "patterns": 16, "seen": ["-2", "-4"], "claimed": ["-2", "-4", "-6", "0"], "outside": []}
+{"m": 124, "n": 41, "family": "X_pm", "q": 11, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 124, "n": 41, "family": "X_pm", "q": 11, "k": 2, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 124, "n": 41, "family": "X_pm", "q": 31, "k": 0, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 124, "n": 41, "family": "X_pm", "q": 31, "k": 2, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 124, "n": 41, "family": "X_pm", "q": 37, "k": 0, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 124, "n": 41, "family": "X_pm", "q": 37, "k": 2, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 124, "n": 41, "family": "X_pm", "q": 41, "k": 0, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 124, "n": 41, "family": "X_pm", "q": 41, "k": 2, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 124, "n": 41, "family": "X_pm", "q": 83, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 124, "n": 41, "family": "X_pm", "q": 83, "k": 2, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 124, "n": 41, "family": "X_pm", "q": 461, "k": 0, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 124, "n": 41, "family": "X_pm", "q": 461, "k": 2, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 124, "n": 41, "family": "X_pm", "q": 487, "k": 0, "patterns": 15, "seen": ["-1", "0"], "claimed": ["-1", "0"], "outside": []}
+{"m": 124, "n": 41, "family": "X_pm", "q": 487, "k": 2, "patterns": 15, "seen": ["-1", "-2"], "claimed": ["-1", "-2", "-3", "0"], "outside": []}
+{"m": 124, "n": 41, "family": "X_pm", "q": 3527, "k": 0, "patterns": 15, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 124, "n": 41, "family": "X_pm", "q": 3527, "k": 2, "patterns": 15, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 124, "n": 79, "family": "X_pm", "q": 3, "k": 0, "patterns": 7, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 124, "n": 79, "family": "X_pm", "q": 3, "k": 2, "patterns": 7, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 124, "n": 79, "family": "X_pm", "q": 5, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 124, "n": 79, "family": "X_pm", "q": 5, "k": 2, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 124, "n": 79, "family": "X_pm", "q": 7, "k": 0, "patterns": 14, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 124, "n": 79, "family": "X_pm", "q": 7, "k": 2, "patterns": 14, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 124, "n": 79, "family": "X_pm", "q": 23, "k": 0, "patterns": 15, "seen": ["-1", "0"], "claimed": ["-1", "0"], "outside": []}
+{"m": 124, "n": 79, "family": "X_pm", "q": 23, "k": 2, "patterns": 15, "seen": ["-1", "-2"], "claimed": ["-1", "-2", "-3", "0"], "outside": []}
+{"m": 124, "n": 79, "family": "X_pm", "q": 29, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 124, "n": 79, "family": "X_pm", "q": 29, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 124, "n": 79, "family": "X_pm", "q": 31, "k": 0, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 124, "n": 79, "family": "X_pm", "q": 31, "k": 2, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 124, "n": 79, "family": "X_pm", "q": 79, "k": 0, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 124, "n": 79, "family": "X_pm", "q": 79, "k": 2, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 124, "n": 79, "family": "X_pm", "q": 1249, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 124, "n": 79, "family": "X_pm", "q": 1249, "k": 2, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 124, "n": 79, "family": "X_pm", "q": 10457, "k": 0, "patterns": 19, "seen": ["0", "1"], "claimed": ["0", "1", "3/4"], "outside": []}
+{"m": 124, "n": 79, "family": "X_pm", "q": 10457, "k": 2, "patterns": 19, "seen": ["1", "2"], "claimed": ["0", "1", "11/4", "2", "3", "3/4"], "outside": []}
+{"m": 124, "n": 79, "family": "X_pm", "q": 21617, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 124, "n": 79, "family": "X_pm", "q": 21617, "k": 2, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 128, "n": 27, "family": "X_muv", "q": 3, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 128, "n": 27, "family": "X_muv", "q": 3, "k": 1, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 128, "n": 27, "family": "X_muv", "q": 5, "k": 0, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 128, "n": 27, "family": "X_muv", "q": 5, "k": 1, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 128, "n": 27, "family": "X_muv", "q": 7, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 128, "n": 27, "family": "X_muv", "q": 7, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 128, "n": 27, "family": "X_muv", "q": 31, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 128, "n": 27, "family": "X_muv", "q": 31, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 128, "n": 27, "family": "X_muv", "q": 101, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 128, "n": 27, "family": "X_muv", "q": 101, "k": 1, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 128, "n": 27, "family": "X_muv", "q": 109, "k": 0, "patterns": 12, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 128, "n": 27, "family": "X_muv", "q": 109, "k": 1, "patterns": 12, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 128, "n": 27, "family": "X_muv", "q": 157, "k": 0, "patterns": 12, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 128, "n": 27, "family": "X_muv", "q": 157, "k": 1, "patterns": 12, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 128, "n": 27, "family": "X_muv", "q": 1249, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 128, "n": 27, "family": "X_muv", "q": 1249, "k": 1, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 128, "n": 27, "family": "X_muv", "q": 22567, "k": 0, "patterns": 16, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 128, "n": 27, "family": "X_muv", "q": 22567, "k": 1, "patterns": 16, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 123, "n": 26, "family": "X_puv", "q": 3, "k": 0, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 123, "n": 26, "family": "X_puv", "q": 3, "k": 1, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 123, "n": 26, "family": "X_puv", "q": 5, "k": 0, "patterns": 11, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 123, "n": 26, "family": "X_puv", "q": 5, "k": 1, "patterns": 11, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 123, "n": 26, "family": "X_puv", "q": 7, "k": 0, "patterns": 16, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 123, "n": 26, "family": "X_puv", "q": 7, "k": 1, "patterns": 16, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 123, "n": 26, "family": "X_puv", "q": 13, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 123, "n": 26, "family": "X_puv", "q": 13, "k": 1, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 123, "n": 26, "family": "X_puv", "q": 29, "k": 0, "patterns": 12, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 123, "n": 26, "family": "X_puv", "q": 29, "k": 1, "patterns": 12, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 123, "n": 26, "family": "X_puv", "q": 41, "k": 0, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 123, "n": 26, "family": "X_puv", "q": 41, "k": 1, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 123, "n": 26, "family": "X_puv", "q": 97, "k": 0, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 123, "n": 26, "family": "X_puv", "q": 97, "k": 1, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 123, "n": 26, "family": "X_puv", "q": 109, "k": 0, "patterns": 12, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 123, "n": 26, "family": "X_puv", "q": 109, "k": 1, "patterns": 12, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 123, "n": 26, "family": "X_puv", "q": 149, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 123, "n": 26, "family": "X_puv", "q": 149, "k": 1, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 123, "n": 26, "family": "X_puv", "q": 1151, "k": 0, "patterns": 16, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 123, "n": 26, "family": "X_puv", "q": 1151, "k": 1, "patterns": 16, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 123, "n": 26, "family": "X_puv", "q": 20849, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 123, "n": 26, "family": "X_puv", "q": 20849, "k": 1, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 130, "n": 9, "family": "X_puv", "q": 3, "k": 0, "patterns": 7, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 130, "n": 9, "family": "X_puv", "q": 3, "k": 1, "patterns": 7, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 130, "n": 9, "family": "X_puv", "q": 5, "k": 0, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 130, "n": 9, "family": "X_puv", "q": 5, "k": 1, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 130, "n": 9, "family": "X_puv", "q": 7, "k": 0, "patterns": 18, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 130, "n": 9, "family": "X_puv", "q": 7, "k": 1, "patterns": 18, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 130, "n": 9, "family": "X_puv", "q": 11, "k": 0, "patterns": 9, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 130, "n": 9, "family": "X_puv", "q": 11, "k": 1, "patterns": 9, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 130, "n": 9, "family": "X_puv", "q": 13, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 130, "n": 9, "family": "X_puv", "q": 13, "k": 1, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 130, "n": 9, "family": "X_puv", "q": 17, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 130, "n": 9, "family": "X_puv", "q": 17, "k": 1, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 130, "n": 9, "family": "X_puv", "q": 23, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 130, "n": 9, "family": "X_puv", "q": 23, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 130, "n": 9, "family": "X_puv", "q": 139, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 130, "n": 9, "family": "X_puv", "q": 139, "k": 1, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 130, "n": 9, "family": "X_puv", "q": 14479, "k": 0, "patterns": 16, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 130, "n": 9, "family": "X_puv", "q": 14479, "k": 1, "patterns": 16, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 130, "n": 9, "family": "X_puv", "q": 16981, "k": 0, "patterns": 12, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 130, "n": 9, "family": "X_puv", "q": 16981, "k": 1, "patterns": 12, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 129, "n": 80, "family": "X_muv", "q": 3, "k": 0, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 129, "n": 80, "family": "X_muv", "q": 3, "k": 1, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 129, "n": 80, "family": "X_muv", "q": 5, "k": 0, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 129, "n": 80, "family": "X_muv", "q": 5, "k": 1, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 129, "n": 80, "family": "X_muv", "q": 7, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 129, "n": 80, "family": "X_muv", "q": 7, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 129, "n": 80, "family": "X_muv", "q": 11, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 129, "n": 80, "family": "X_muv", "q": 11, "k": 1, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 129, "n": 80, "family": "X_muv", "q": 19, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 129, "n": 80, "family": "X_muv", "q": 19, "k": 1, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 129, "n": 80, "family": "X_muv", "q": 43, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 129, "n": 80, "family": "X_muv", "q": 43, "k": 1, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 129, "n": 80, "family": "X_muv", "q": 10399, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 129, "n": 80, "family": "X_muv", "q": 10399, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 129, "n": 80, "family": "X_muv", "q": 23041, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 129, "n": 80, "family": "X_muv", "q": 23041, "k": 1, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 129, "n": 80, "family": "X_muv", "q": 30881, "k": 0, "patterns": 19, "seen": ["0", "1"], "claimed": ["0", "1", "3/4"], "outside": []}
+{"m": 129, "n": 80, "family": "X_muv", "q": 30881, "k": 1, "patterns": 19, "seen": ["1", "2"], "claimed": ["0", "1", "11/4", "2", "3", "3/4"], "outside": []}
+{"m": 131, "n": 60, "family": "X_pm", "q": 3, "k": 0, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 131, "n": 60, "family": "X_pm", "q": 3, "k": 2, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 131, "n": 60, "family": "X_pm", "q": 5, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 131, "n": 60, "family": "X_pm", "q": 5, "k": 2, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 131, "n": 60, "family": "X_pm", "q": 7, "k": 0, "patterns": 15, "seen": ["-1", "0"], "claimed": ["-1", "0"], "outside": []}
+{"m": 131, "n": 60, "family": "X_pm", "q": 7, "k": 2, "patterns": 15, "seen": ["-1", "-2"], "claimed": ["-1", "-2", "-3", "0"], "outside": []}
+{"m": 131, "n": 60, "family": "X_pm", "q": 13, "k": 0, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 131, "n": 60, "family": "X_pm", "q": 13, "k": 2, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 131, "n": 60, "family": "X_pm", "q": 17, "k": 0, "patterns": 19, "seen": ["0", "1"], "claimed": ["0", "1", "3/4"], "outside": []}
+{"m": 131, "n": 60, "family": "X_pm", "q": 17, "k": 2, "patterns": 19, "seen": ["1", "2"], "claimed": ["0", "1", "11/4", "2", "3", "3/4"], "outside": []}
+{"m": 131, "n": 60, "family": "X_pm", "q": 47, "k": 0, "patterns": 15, "seen": ["-1", "0"], "claimed": ["-1", "0"], "outside": []}
+{"m": 131, "n": 60, "family": "X_pm", "q": 47, "k": 2, "patterns": 15, "seen": ["-1", "-2"], "claimed": ["-1", "-2", "-3", "0"], "outside": []}
+{"m": 131, "n": 60, "family": "X_pm", "q": 71, "k": 0, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 131, "n": 60, "family": "X_pm", "q": 71, "k": 2, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 131, "n": 60, "family": "X_pm", "q": 89, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 131, "n": 60, "family": "X_pm", "q": 89, "k": 2, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 131, "n": 60, "family": "X_pm", "q": 127, "k": 0, "patterns": 15, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 131, "n": 60, "family": "X_pm", "q": 127, "k": 2, "patterns": 15, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 131, "n": 60, "family": "X_pm", "q": 131, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 131, "n": 60, "family": "X_pm", "q": 131, "k": 2, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 131, "n": 60, "family": "X_pm", "q": 191, "k": 0, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 131, "n": 60, "family": "X_pm", "q": 191, "k": 2, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 131, "n": 60, "family": "X_pm", "q": 1597, "k": 0, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 131, "n": 60, "family": "X_pm", "q": 1597, "k": 2, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 134, "n": 15, "family": "X_puv", "q": 3, "k": 0, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 134, "n": 15, "family": "X_puv", "q": 3, "k": 1, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 134, "n": 15, "family": "X_puv", "q": 5, "k": 0, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 134, "n": 15, "family": "X_puv", "q": 5, "k": 1, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 134, "n": 15, "family": "X_puv", "q": 7, "k": 0, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 134, "n": 15, "family": "X_puv", "q": 7, "k": 1, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 134, "n": 15, "family": "X_puv", "q": 17, "k": 0, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 134, "n": 15, "family": "X_puv", "q": 17, "k": 1, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 134, "n": 15, "family": "X_puv", "q": 67, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 134, "n": 15, "family": "X_puv", "q": 67, "k": 1, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 134, "n": 15, "family": "X_puv", "q": 149, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 134, "n": 15, "family": "X_puv", "q": 149, "k": 1, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 134, "n": 15, "family": "X_puv", "q": 13711, "k": 0, "patterns": 16, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 134, "n": 15, "family": "X_puv", "q": 13711, "k": 1, "patterns": 16, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 134, "n": 15, "family": "X_puv", "q": 18181, "k": 0, "patterns": 12, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 134, "n": 15, "family": "X_puv", "q": 18181, "k": 1, "patterns": 12, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 134, "n": 15, "family": "X_puv", "q": 21751, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 134, "n": 15, "family": "X_puv", "q": 21751, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 130, "n": 99, "family": "X_pm", "q": 3, "k": 0, "patterns": 7, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 130, "n": 99, "family": "X_pm", "q": 3, "k": 2, "patterns": 7, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 130, "n": 99, "family": "X_pm", "q": 5, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 130, "n": 99, "family": "X_pm", "q": 5, "k": 2, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 130, "n": 99, "family": "X_pm", "q": 7, "k": 0, "patterns": 15, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 130, "n": 99, "family": "X_pm", "q": 7, "k": 2, "patterns": 15, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 130, "n": 99, "family": "X_pm", "q": 11, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 130, "n": 99, "family": "X_pm", "q": 11, "k": 2, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 130, "n": 99, "family": "X_pm", "q": 13, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 130, "n": 99, "family": "X_pm", "q": 13, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 130, "n": 99, "family": "X_pm", "q": 31, "k": 0, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 130, "n": 99, "family": "X_pm", "q": 31, "k": 2, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 130, "n": 99, "family": "X_pm", "q": 229, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 130, "n": 99, "family": "X_pm", "q": 229, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 130, "n": 99, "family": "X_pm", "q": 2663, "k": 0, "patterns": 15, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 130, "n": 99, "family": "X_pm", "q": 2663, "k": 2, "patterns": 15, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 130, "n": 99, "family": "X_pm", "q": 26701, "k": 0, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 130, "n": 99, "family": "X_pm", "q": 26701, "k": 2, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 130, "n": 99, "family": "X_pm", "q": 32839, "k": 0, "patterns": 15, "seen": ["-1", "0"], "claimed": ["-1", "0"], "outside": []}
+{"m": 130, "n": 99, "family": "X_pm", "q": 32839, "k": 2, "patterns": 15, "seen": ["-1", "-2"], "claimed": ["-1", "-2", "-3", "0"], "outside": []}
+{"m": 134, "n": 49, "family": "X_pm", "q": 3, "k": 0, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 134, "n": 49, "family": "X_pm", "q": 3, "k": 2, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 134, "n": 49, "family": "X_pm", "q": 5, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 134, "n": 49, "family": "X_pm", "q": 5, "k": 2, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 134, "n": 49, "family": "X_pm", "q": 7, "k": 0, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 134, "n": 49, "family": "X_pm", "q": 7, "k": 2, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 134, "n": 49, "family": "X_pm", "q": 17, "k": 0, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 134, "n": 49, "family": "X_pm", "q": 17, "k": 2, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 134, "n": 49, "family": "X_pm", "q": 61, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 134, "n": 49, "family": "X_pm", "q": 61, "k": 2, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 134, "n": 49, "family": "X_pm", "q": 67, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 134, "n": 49, "family": "X_pm", "q": 67, "k": 2, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 134, "n": 49, "family": "X_pm", "q": 2423, "k": 0, "patterns": 15, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 134, "n": 49, "family": "X_pm", "q": 2423, "k": 2, "patterns": 15, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 134, "n": 49, "family": "X_pm", "q": 20357, "k": 0, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 134, "n": 49, "family": "X_pm", "q": 20357, "k": 2, "patterns": 13, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 134, "n": 49, "family": "X_pm", "q": 28687, "k": 0, "patterns": 15, "seen": ["-1", "0"], "claimed": ["-1", "0"], "outside": []}
+{"m": 134, "n": 49, "family": "X_pm", "q": 28687, "k": 2, "patterns": 15, "seen": ["-1", "-2"], "claimed": ["-1", "-2", "-3", "0"], "outside": []}
+{"m": 135, "n": 34, "family": "X_puv", "q": 3, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 135, "n": 34, "family": "X_puv", "q": 3, "k": 1, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 135, "n": 34, "family": "X_puv", "q": 5, "k": 0, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 135, "n": 34, "family": "X_puv", "q": 5, "k": 1, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 135, "n": 34, "family": "X_puv", "q": 7, "k": 0, "patterns": 24, "seen": ["0", "3"], "claimed": ["0", "3"], "outside": []}
+{"m": 135, "n": 34, "family": "X_puv", "q": 7, "k": 1, "patterns": 24, "seen": ["3", "6"], "claimed": ["0", "2", "3", "4", "5", "6", "7", "9"], "outside": []}
+{"m": 135, "n": 34, "family": "X_puv", "q": 13, "k": 0, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 135, "n": 34, "family": "X_puv", "q": 13, "k": 1, "patterns": 12, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 135, "n": 34, "family": "X_puv", "q": 17, "k": 0, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 135, "n": 34, "family": "X_puv", "q": 17, "k": 1, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 135, "n": 34, "family": "X_puv", "q": 23, "k": 0, "patterns": 16, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 135, "n": 34, "family": "X_puv", "q": 23, "k": 1, "patterns": 16, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 135, "n": 34, "family": "X_puv", "q": 101, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 135, "n": 34, "family": "X_puv", "q": 101, "k": 1, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 135, "n": 34, "family": "X_puv", "q": 19381, "k": 0, "patterns": 12, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 135, "n": 34, "family": "X_puv", "q": 19381, "k": 1, "patterns": 12, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 135, "n": 34, "family": "X_puv", "q": 26249, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 135, "n": 34, "family": "X_puv", "q": 26249, "k": 1, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 137, "n": 132, "family": "X_puv", "q": 3, "k": 0, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 137, "n": 132, "family": "X_puv", "q": 3, "k": 1, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 137, "n": 132, "family": "X_puv", "q": 5, "k": 0, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 137, "n": 132, "family": "X_puv", "q": 5, "k": 1, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 137, "n": 132, "family": "X_puv", "q": 7, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 137, "n": 132, "family": "X_puv", "q": 7, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 137, "n": 132, "family": "X_puv", "q": 11, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 137, "n": 132, "family": "X_puv", "q": 11, "k": 1, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 137, "n": 132, "family": "X_puv", "q": 17, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 137, "n": 132, "family": "X_puv", "q": 17, "k": 1, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 137, "n": 132, "family": "X_puv", "q": 23, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 137, "n": 132, "family": "X_puv", "q": 23, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 137, "n": 132, "family": "X_puv", "q": 97, "k": 0, "patterns": 19, "seen": ["0", "1"], "claimed": ["0", "1", "3/4"], "outside": []}
+{"m": 137, "n": 132, "family": "X_puv", "q": 97, "k": 1, "patterns": 19, "seen": ["1", "2"], "claimed": ["0", "1", "11/4", "2", "3", "3/4"], "outside": []}
+{"m": 137, "n": 132, "family": "X_puv", "q": 137, "k": 0, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 137, "n": 132, "family": "X_puv", "q": 137, "k": 1, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 137, "n": 132, "family": "X_puv", "q": 233, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 137, "n": 132, "family": "X_puv", "q": 233, "k": 1, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 137, "n": 132, "family": "X_puv", "q": 269, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 137, "n": 132, "family": "X_puv", "q": 269, "k": 1, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 137, "n": 132, "family": "X_puv", "q": 359, "k": 0, "patterns": 16, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 137, "n": 132, "family": "X_puv", "q": 359, "k": 1, "patterns": 16, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 137, "n": 132, "family": "X_puv", "q": 2129, "k": 0, "patterns": 18, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 137, "n": 132, "family": "X_puv", "q": 2129, "k": 1, "patterns": 18, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 136, "n": 79, "family": "X_puv", "q": 3, "k": 0, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 136, "n": 79, "family": "X_puv", "q": 3, "k": 1, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 136, "n": 79, "family": "X_puv", "q": 5, "k": 0, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 136, "n": 79, "family": "X_puv", "q": 5, "k": 1, "patterns": 10, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 136, "n": 79, "family": "X_puv", "q": 7, "k": 0, "patterns": 16, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 136, "n": 79, "family": "X_puv", "q": 7, "k": 1, "patterns": 16, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 136, "n": 79, "family": "X_puv", "q": 17, "k": 0, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 136, "n": 79, "family": "X_puv", "q": 17, "k": 1, "patterns": 19, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 136, "n": 79, "family": "X_puv", "q": 19, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 136, "n": 79, "family": "X_puv", "q": 19, "k": 1, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 136, "n": 79, "family": "X_puv", "q": 29, "k": 0, "patterns": 12, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 136, "n": 79, "family": "X_puv", "q": 29, "k": 1, "patterns": 12, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 136, "n": 79, "family": "X_puv", "q": 41, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 136, "n": 79, "family": "X_puv", "q": 41, "k": 1, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 136, "n": 79, "family": "X_puv", "q": 43, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 136, "n": 79, "family": "X_puv", "q": 43, "k": 1, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 136, "n": 79, "family": "X_puv", "q": 79, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 136, "n": 79, "family": "X_puv", "q": 79, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 136, "n": 79, "family": "X_puv", "q": 823, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 136, "n": 79, "family": "X_puv", "q": 823, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 136, "n": 79, "family": "X_puv", "q": 853, "k": 0, "patterns": 12, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 136, "n": 79, "family": "X_puv", "q": 853, "k": 1, "patterns": 12, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 136, "n": 79, "family": "X_puv", "q": 1319, "k": 0, "patterns": 16, "seen": ["0", "1"], "claimed": ["0", "1"], "outside": []}
+{"m": 136, "n": 79, "family": "X_puv", "q": 1319, "k": 1, "patterns": 16, "seen": ["1", "2"], "claimed": ["0", "1", "2", "3"], "outside": []}
+{"m": 139, "n": 28, "family": "X_muv", "q": 3, "k": 0, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 139, "n": 28, "family": "X_muv", "q": 3, "k": 1, "patterns": 6, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 139, "n": 28, "family": "X_muv", "q": 5, "k": 0, "patterns": 11, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 139, "n": 28, "family": "X_muv", "q": 5, "k": 1, "patterns": 11, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 139, "n": 28, "family": "X_muv", "q": 7, "k": 0, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 139, "n": 28, "family": "X_muv", "q": 7, "k": 1, "patterns": 15, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 139, "n": 28, "family": "X_muv", "q": 37, "k": 0, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 139, "n": 28, "family": "X_muv", "q": 37, "k": 1, "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 139, "n": 28, "family": "X_muv", "q": 139, "k": 0, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 139, "n": 28, "family": "X_muv", "q": 139, "k": 1, "patterns": 8, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 139, "n": 28, "family": "X_muv", "q": 167, "k": 0, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 139, "n": 28, "family": "X_muv", "q": 167, "k": 1, "patterns": 16, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 139, "n": 28, "family": "X_muv", "q": 4021, "k": 0, "patterns": 12, "seen": ["-1", "0"], "claimed": ["-1", "-3/4", "0"], "outside": []}
+{"m": 139, "n": 28, "family": "X_muv", "q": 4021, "k": 1, "patterns": 12, "seen": ["-1", "-2"], "claimed": ["-1", "-11/4", "-2", "-3", "-3/4", "0"], "outside": []}
+{"m": 139, "n": 28, "family": "X_muv", "q": 10753, "k": 0, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 139, "n": 28, "family": "X_muv", "q": 10753, "k": 1, "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": []}
+{"m": 139, "n": 28, "family": "X_muv", "q": 26321, "k": 0, "patterns": 19, "seen": ["0", "1"], "claimed": ["0", "1", "3/4"], "outside": []}
+{"m": 139, "n": 28, "family": "X_muv", "q": 26321, "k": 1, "patterns": 19, "seen": ["1", "2"], "claimed": ["0", "1", "11/4", "2", "3", "3/4"], "outside": []}

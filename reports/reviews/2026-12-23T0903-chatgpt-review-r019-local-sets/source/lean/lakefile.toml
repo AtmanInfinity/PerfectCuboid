@@ -1,0 +1,11 @@
+name = "PerfectCuboid"
+defaultTargets = ["PerfectCuboid"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "863b4fa6ef1ceaa4cc239a10006b71955bb73dcd"
+
+[[lean_lib]]
+name = "PerfectCuboid"
+globs = ["PerfectCuboid.+"]

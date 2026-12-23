@@ -1,0 +1,9 @@
+PARI stack size set to 200000000 bytes, maximum size set to 1000001536
+{"m": 101, "n": 4, "family": "X_pm", "q": 17, "k": 0, "values": ["0"], "nodes": 53, "max_depth": 3, "root_discs": 5, "ns": [4, 4]}
+{"m": 101, "n": 4, "family": "X_pm", "q": 17, "k": 2, "values": ["0"], "nodes": 53, "max_depth": 3, "root_discs": 5, "ns": [4, 4]}
+{"m": 106, "n": 39, "family": "X_puv", "q": 29, "k": 0, "values": ["0"], "nodes": 60, "max_depth": 2, "root_discs": 5, "ns": [2, 2]}
+{"m": 106, "n": 39, "family": "X_puv", "q": 29, "k": 1, "values": ["0"], "nodes": 60, "max_depth": 2, "root_discs": 5, "ns": [2, 2]}
+{"m": 101, "n": 4, "family": "X_pm", "q": 2, "k": 0, "values": ["0"], "nodes": 100, "max_depth": 10, "root_discs": 5, "ns": [1, 1]}
+{"m": 101, "n": 4, "family": "X_pm", "q": 2, "k": 2, "values": ["0"], "nodes": 100, "max_depth": 10, "root_discs": 5, "ns": [1, 1]}
+{"m": 106, "n": 39, "family": "X_puv", "q": 2, "k": 0, "values": ["-2", "-3/2"], "nodes": 96, "max_depth": 8, "root_discs": 5, "ns": [2, 1]}
+{"m": 106, "n": 39, "family": "X_puv", "q": 2, "k": 1, "values": ["-2", "-3/2"], "nodes": 96, "max_depth": 8, "root_discs": 5, "ns": [2, 1]}
