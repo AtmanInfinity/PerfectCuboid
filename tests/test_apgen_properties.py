@@ -5,6 +5,10 @@ with a fixed seed from cuboid fibers; primes are windows near 10^6 and 10^9. Eac
 theorem: the Hasse bound |a_p| <= 2 sqrt(p); a_p is the same on isogenous curves; a quadratic
 twist by d multiplies a_p by the Legendre symbol (d/p); for p >= 5 of good reduction the rational
 torsion injects into E(F_p), so |T| divides p + 1 - a_p.
+
+These properties are necessary, not sufficient: the review of 2026-12-23 flipped the sign of a_p for
+p = 7 mod 8 and all of them still passed. What pins the values is the comparison with PARI's ellap
+on every prime up to 200,000 and on windows of large primes in tests/test_apgen.py.
 """
 import random
 

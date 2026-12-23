@@ -89,7 +89,9 @@ Magma stays 109; the two methods agree on these fibers.
 curve L(E, 1) = 0, and by the p-parity theorem [dokchitser2010] every descent bound is at least 1,
 so neither method used so far can ever give it rank 0.
 
-- **8 fibers**: every curve has root number −1, so no rank-0 argument of any kind can close them:
+- **8 fibers**: every curve has root number −1, so neither certified L-values nor any finite
+  descent can show rank 0 for them (a descent bound is at least the p^∞-Selmer corank, which is odd;
+  p-parity alone does not rule out other rank-0 arguments):
   (101, 4), (107, 28), (113, 58), (113, 80), (116, 37), (127, 46), (134, 49), (139, 28).
   They need another method (for example quadratic Chabauty, `docs/math/covering-bielliptic-qc.md`).
 - **24 fibers**: they have curves with root number +1 and the right torsion, but every such curve
