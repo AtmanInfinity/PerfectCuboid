@@ -28,7 +28,7 @@ executor:
 attester:
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_lcert.py
   command: PYTHONPATH=src python3 -m pytest -q tests/test_lcert.py tests/test_covering_lcert.py
-  x-pc-sha256: 73d1baf4a270e17e282b621e5d026e49f3b1bb56ea3c25fb93fa15276bbca9c5
+  x-pc-sha256: 532d9e772dffd1c11e3126c1e56723a79f1a0fee115d822c72ff791ea7b8b9c8
 sources:
 - id: lcert-c
   title: C certified L-value evaluator
@@ -39,7 +39,7 @@ sources:
   title: Certified L-value error bounds
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/math/certified-l-values.md
   x-pc-path: docs/math/certified-l-values.md
-  x-pc-sha256: bd46b871f6d40cae632c7ea9b340fd6aac726565d56101db4f663b1880d44b35
+  x-pc-sha256: c283c7faa3f9f9b8c88a7cd460a0759691b12770df6c9475e0241ce03f30035c
 - id: r018-csv
   title: R-018 covering-curve certified L-values
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/covering_lcert_m101_150.csv

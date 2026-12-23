@@ -4,6 +4,7 @@ The C program lcert.c does the sum; this module gets the conductor and the a_p f
 number of terms B so that the tail bound is at most `tail`, and parses the answer. If L(E, 1) != 0
 then E has rank 0 (modularity; Gross-Zagier and Kolyvagin).
 """
+import itertools
 import math
 import os
 import subprocess
@@ -152,11 +153,53 @@ def build_apgen():
     return _compile("apgen", ["-O3", "-march=native"])
 
 
+SPLIT_TERMS = int(float(os.environ.get("LCERT_SPLIT_TERMS", "2.6e9")))   # two counting processes from here:
+# with --memory-gb 6.5 such sums run one at a time, so the second core would otherwise be idle
+# apgen's time per prime (microseconds) measured at these p on this project's 2-core machine; only the
+# balance of a split depends on it, never a result.
+COST_POINTS = ((1e6, 3.2), (1e8, 7.5), (1e9, 13.5), (3e9, 26.0))
+
+
+def _cost(p):
+    if p <= COST_POINTS[0][0]:
+        return COST_POINTS[0][1]
+    for (x0, c0), (x1, c1) in itertools.pairwise(COST_POINTS):
+        if p <= x1 or (x1, c1) == COST_POINTS[-1]:   # log-log interpolation, extrapolated past the end
+            f = math.log(p / x0) / math.log(x1 / x0)
+            return c0 * (c1 / c0) ** f
+
+
+def _work(x, steps=400):
+    """Approximate counting time for the primes up to x: the integral of cost(p) / log(p)."""
+    if x <= 3:
+        return 0.0
+    total, a = 0.0, 3.0
+    r = (x / a) ** (1 / steps)
+    for _ in range(steps):
+        b = a * r
+        m = (a * b) ** 0.5
+        total += _cost(m) / math.log(m) * (b - a)
+        a = b
+    return total
+
+
+def balanced_split(B):
+    """M with about equal counting work on the primes in [2, M] and in (M, B] (only speed depends on it)."""
+    half = _work(B) / 2
+    lo, hi = 3, B
+    while hi - lo > max(1, B // 10**6):
+        mid = (lo + hi) // 2
+        lo, hi = (mid, hi) if _work(mid) < half else (lo, mid)
+    return lo
+
+
 def run_sum(pari, E, N, B, Qd):
     """S and ABSUM from lcert.c: a_p from apgen.c (fast; docs/math/certified-l-values.md, 'Computing
-    a_p') piped straight into lcert.c, or from PARI if apgen cannot settle some a_p.
+    a_p') piped straight into lcert.c, or from PARI if apgen cannot settle some a_p. From SPLIT_TERMS
+    terms on, two apgen processes count the lower and the upper primes at the same time; lcert.c
+    reads the same a_p in the same order either way, so the output is the same.
     Returns (stdout, stderr, returncode)."""
-    out = run_sum_apgen(pari, E, N, B, Qd)
+    out = run_sum_apgen(pari, E, N, B, Qd, workers=2 if B >= SPLIT_TERMS else 1)
     return out if out is not None else run_sum_pari(pari, E, N, B, Qd)
 
 
@@ -170,24 +213,41 @@ def short_model_roots(pari, Em):
     return ["-r", *(str(int(r)) for r in roots)]
 
 
-def run_sum_apgen(pari, E, N, B, Qd):
-    """None if apgen fails (then nothing from this attempt is used)."""
+def run_sum_apgen(pari, E, N, B, Qd, workers=1):
+    """None if apgen fails (then nothing from this attempt is used). With workers=2 the primes above
+    balanced_split(B) are counted at the same time into a temporary file, appended after the rest."""
     Em = pari.ellminimalmodel(E)
     t = int(pari.elltors(Em)[0])
     special = sorted({2, 3} | {int(p) for p in pari.factor(abs(int(Em[11])))[0]})
-    args = [build_apgen(), *short_model_roots(pari, Em), str(Em[9]), str(Em[10]), str(t), "2", str(B)]
+    head = [build_apgen(), *short_model_roots(pari, Em), str(Em[9]), str(Em[10]), str(t)]
+    tail = []
     for p in special:
         if p <= B:
-            args += [str(p), str(int(pari.ellap(Em, p)))]
+            tail += [str(p), str(int(pari.ellap(Em, p)))]
+    M = balanced_split(B) if workers == 2 else B
     k = int(pari.primepi(B))
-    with tempfile.TemporaryFile("w+") as err, tempfile.TemporaryFile("w+") as aerr:
+    with tempfile.TemporaryFile("w+") as err, tempfile.TemporaryFile("w+") as aerr, \
+            tempfile.TemporaryFile("w+b", dir=os.environ.get("TMPDIR")) as upper:
         lc = subprocess.Popen([build()], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=err, text=True)
         lc.stdin.write(f"{N} {B} {k} {Qd}\n")
         lc.stdin.flush()
-        ap = subprocess.Popen(args, stdout=lc.stdin, stderr=aerr)
+        ap = subprocess.Popen(head + ["2", str(M)] + tail, stdout=lc.stdin, stderr=aerr)
+        ap2 = subprocess.Popen(head + [str(M + 1), str(B)] + tail, stdout=upper, stderr=aerr) if M < B else None
         acode = ap.wait()
-        lc.stdin.close()
-        if acode != 0:                                # apgen could not settle some a_p: discard
+        acode2 = ap2.wait() if ap2 else 0
+        if acode == 0 and acode2 == 0 and ap2:        # the upper primes follow the lower ones
+            lc.stdin.flush()
+            upper.seek(0)
+            try:
+                while chunk := upper.read(1 << 20):
+                    lc.stdin.buffer.write(chunk)
+            except BrokenPipeError:                   # lcert.c stopped early: its exit code says why
+                pass
+        try:
+            lc.stdin.close()
+        except BrokenPipeError:
+            pass
+        if acode != 0 or acode2 != 0:                 # apgen could not settle some a_p: discard
             lc.kill()
             lc.wait()
             return None

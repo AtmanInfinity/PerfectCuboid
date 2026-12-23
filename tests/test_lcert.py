@@ -99,3 +99,19 @@ def test_build_is_pinned_for_child_processes(monkeypatch):
     assert os.environ["LCERT_BINARY_APGEN"] == path and os.path.basename(path).startswith("apgen-")
     monkeypatch.setitem(lcert._SOURCES, "apgen", b"not C at all")   # an edit after the snapshot
     assert lcert.build_apgen() == path
+
+
+def test_two_counting_processes_give_the_same_sum():
+    """Splitting the primes between two apgen processes changes nothing in lcert.c's output."""
+    import lcert
+    from fiber_curves import new_pari
+    from open_invariants import curve
+    pari = new_pari(10**9, 38)
+    E = pari.ellminimalmodel(curve(pari, 109, 84, "e_minus"))
+    N = int(pari.ellglobalred(E)[0])
+    B = 3_000_000
+    Qd, _ = lcert.bounds(pari, N, B)
+    one = lcert.run_sum_apgen(pari, E, N, B, Qd, workers=1)
+    two = lcert.run_sum_apgen(pari, E, N, B, Qd, workers=2)
+    assert one is not None and one[2] == 0 and one == two
+    assert 2 < lcert.balanced_split(B) < B

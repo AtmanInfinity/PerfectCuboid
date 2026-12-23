@@ -86,6 +86,8 @@ which then gave 7.5, 13.8 and 28.1 (other jobs shared the two cores, so the time
 A third round uses #E(F_p) modulo 8 when the 2-torsion is rational (docs/math/certified-l-values.md,
 after [zarhin2016]), 8–20% faster on torsion-4 curves, again with the same output on those primes.
 Counting a_p is now about 92% of a sum's time (17.4 of 19.0 s for 5 · 10⁷ terms on one curve).
+For the largest sums, which run one at a time, two counting processes now share the primes:
+1.7 to 1.8 times faster on an idle machine, with the same output.
 If it ever cannot settle a prime, the driver recomputes the sum from PARI's a_p.
 
 One mistake to record: during the second round, the counter's source began to need the maths

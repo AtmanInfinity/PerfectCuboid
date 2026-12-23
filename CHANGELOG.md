@@ -40,6 +40,7 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
   faster again with the same output. With rational 2-torsion it also uses #E(F_p) modulo 8, from the
   halving criterion [zarhin2016], a further 8–20% on torsion-4 curves. The C programs are now
   compiled from a hashed snapshot of their source, so a running job cannot pick up a later edit.
+- The largest sums use both cores (two counting processes, same output), 1.7–1.8 times faster.
 - Census runs: cheapest curves first, curves of fibers certified during the run are skipped, a
   memory budget keeps two large sums from exceeding the machine, and a run stops after ten failures
   in a row (one broken build had failed 176 jobs one by one; those jobs were rerun). `src/lcert_census.py --skip-settled` skips curves of

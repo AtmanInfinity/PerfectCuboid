@@ -81,6 +81,13 @@ changed no output. The driver compiles each C program from a snapshot of its sou
 process starts, under a name that carries the source's hash, so a running census never picks up a
 later, untested edit.
 
+For the largest sums (from 2.6 · 10⁹ terms, which the census runs one at a time to stay within
+memory), two apgen processes count the primes below and above a split point at the same time; the
+upper ones go to a temporary file that is passed to lcert.c after the lower ones, so lcert.c reads
+the same a_p in the same order and its output is the same (`tests/test_lcert.py`). The split point
+balances the measured time per prime; on an idle machine a 6 · 10⁷-term sum took 11.6–11.9 s
+instead of 20.2–20.9 s.
+
 ### Exact bounds for Qd and T
 
 `lcert.bounds` uses no floating point and no library transcendental function. π is enclosed by
