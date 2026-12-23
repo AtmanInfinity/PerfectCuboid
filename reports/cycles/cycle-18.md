@@ -248,5 +248,11 @@ Reviews are not gates.
      (107, 84)). The standard repair is to work with a multiple of the point that lies in the
      identity component at every bad prime, where the closed formula holds, and divide by its square.
   Then rerun those 7 fibers first, with known-answer tests on curves with known rational points.
+  First step done for the covering curves: `tests/test_covering_qc_local_heights.py` samples q-adic
+  points of X and computes each local-height difference independently (through a multiple in the
+  identity component); on the covering curves of the 7 fibers (X_pm, and X_muv or X_puv where used,
+  every bad prime) no sampled value fell outside the claimed sets, and the test does catch a set
+  that is too small. The counterexample of the 2026-12-20 review was in `src/t2_qc.py`, a different
+  routine. This is evidence only; step 2 still needs a proof, and step 1 is untouched.
 - Lean checker: point operations on 64-bit words without the generic ring layer, and the shorter
   standard formulas, each proved equal to the current ones.
