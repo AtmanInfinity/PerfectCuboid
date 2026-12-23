@@ -66,12 +66,34 @@ rule is an elementary estimate stated in the code; `tests/test_bseries.py` check
 
 ## $\rho(W)$ is a target
 
-At $W$ both $Q_i$ are $O$, but every local term $F_v = \lambda_v(Q_1) - \lambda_v(Q_2)$ extends
-continuously to $W$: the pole orders of $x(Q_1)$ and $x(Q_2)$ differ by a constant along every tail
-to $W$ (Claim D of [`covering-qc-local-sets.md`](covering-qc-local-sets.md)), and $L_i(W) = 0$. The
-limit values at the bad primes are the tail values found there, which lie in the enumerated sets,
-and the product formula for $\log_p$ gives $\rho(W) = -\sum_q F_q(W)$. So $\rho(W)$ is one of the
-targets. This paragraph is an outline still to be written in full.
+For a rational point $P$ with $Q_1, Q_2 \ne O$, the global $p$-adic heights decompose into local terms,
+$h_p(Q) = \sum_v \lambda_v(Q)$, and $h_p(Q_i) = c_i L_i(Q_i)^2$ (rank 1), so
+$\rho(P) = -\sum_{q \ne p} F_q(P)$ with $F_v(P) = \lambda_v(Q_1) - \lambda_v(Q_2)$; this is the identity
+that defines the targets. At a rational Weierstrass point $W$ ($s = r_k$) both $Q_i$ are $O$, so the
+identity does not apply directly. It still holds there in the following sense.
+
+*Near $O$ every local term has the same leading part.* In the normalisation of the $p$-adic height,
+for $Q$ in the kernel of reduction at $v$ on a model minimal at $v$, with $t = -x/y$:
+at $q \ne p$, $\lambda_q(Q) = -\max(0, -v_q(x(Q))) \log_p q = -2 v_q(t(Q)) \log_p q$ exactly (since
+$v_q(x) = -2 v_q(t)$ there); at $p$, $\lambda_p(Q) = -2 \log_p t(Q) + O(t)$, from
+$\lambda_p = -2 \log_p \sigma(t)$ up to the terms that vanish at $t = 0$ and $\sigma(t) = t + O(t^2)$
+[mazursteintate2006]. (A change of model at $v$ changes each $\lambda_v$ by a constant, the same on
+both sides of the identity for each $Q_i$; it is fixed once and for all by the models used.)
+
+*The ratio of the local parameters has a limit.* By Part 1 of
+[`covering-bielliptic-qc.md`](covering-bielliptic-qc.md), $x(Q_1)$ and $x(Q_2)$ both have a simple pole in
+$s - r_k$, so $t(Q_1)/t(Q_2)$ tends to a nonzero rational number $\kappa$ as $P \to W$ (in every
+$v$-adic topology at once, $\kappa$ being a value of a rational function on $X$).
+
+*Conclusion.* Hence each $F_v$ extends continuously to $W$, with $F_q(W) = -2 v_q(\kappa) \log_p q$ for
+$q \ne p$ and $F_p(W) = -2 \log_p \kappa$, and $L_i(W) = 0$. Since $\kappa \in \mathbb{Q}^\times$,
+$\log_p \kappa = \sum_{q \ne p} v_q(\kappa) \log_p q$ (with $\log_p p = 0$ and $\log_p(-1) = 0$), so
+$$\rho(W) = F_p(W) = -\sum_{q \ne p} F_q(W).$$
+At each bad prime, $F_q(W)/\log_p q$ is the constant value of the tail of $\Delta_q$ at $z = r_k$
+(Claim D of [`covering-qc-local-sets.md`](covering-qc-local-sets.md), and the pole disc of Claim E at
+$q = 2$), which lies in the enumerated set; at good primes it is 0. So $\rho(W)$ is one of the targets.
+On every Weierstrass disk of (101, 4) $X_\pm$ at $p = 11$, exactly one target agrees with $\rho(W)$ to
+the working precision, as this predicts.
 
 ## Check
 
@@ -79,5 +101,5 @@ On (101, 4) $X_\pm$ at $p = 11$, all eight disks with points (126 targets): ever
 bound and proved root classes, and the pairs $(k_1, k_2) \bmod 121$ equal those of the old code, target
 by target (`tests/test_covering_qc_series.py` runs one ordinary and one Weierstrass disk).
 
-**Still needed before use:** the full write-up of "$\rho(W)$ is a target"; the same runs on the other
-fibers and families; and an independent review.
+**Still needed before use:** the same runs on the other fibers and families, and an independent
+review.
