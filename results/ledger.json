@@ -977,7 +977,7 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
+          "sha256": "ad4bb0a3bca9743e4576537b4c23dd2349859128a6ef81568340230be8a70699"
         },
         {
           "kind": "script",
@@ -1090,7 +1090,7 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
+          "sha256": "ad4bb0a3bca9743e4576537b4c23dd2349859128a6ef81568340230be8a70699"
         },
         {
           "kind": "report",
@@ -1214,7 +1214,7 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
+          "sha256": "ad4bb0a3bca9743e4576537b4c23dd2349859128a6ef81568340230be8a70699"
         },
         {
           "kind": "report",
@@ -1315,7 +1315,7 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
+          "sha256": "ad4bb0a3bca9743e4576537b4c23dd2349859128a6ef81568340230be8a70699"
         },
         {
           "kind": "report",
@@ -1425,7 +1425,7 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
+          "sha256": "ad4bb0a3bca9743e4576537b4c23dd2349859128a6ef81568340230be8a70699"
         },
         {
           "kind": "report",
@@ -1582,7 +1582,7 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
+          "sha256": "ad4bb0a3bca9743e4576537b4c23dd2349859128a6ef81568340230be8a70699"
         },
         {
           "kind": "report",
@@ -1678,7 +1678,7 @@
         {
           "kind": "data",
           "path": "data/census/open_fibers_m101_150.csv",
-          "sha256": "ec2419630b846922a0b2b892dfccfdbece072e6ab691f37d98302256afd13335"
+          "sha256": "9cec762da450e256442b96691657f736875058f18ff550c7afa04fe8a21c534b"
         },
         {
           "kind": "script",
@@ -1698,7 +1698,7 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
+          "sha256": "ad4bb0a3bca9743e4576537b4c23dd2349859128a6ef81568340230be8a70699"
         },
         {
           "kind": "report",
@@ -1799,7 +1799,7 @@
         {
           "kind": "data",
           "path": "data/census/open_fibers_conditional_m101_150.csv",
-          "sha256": "dfac7fc49ff3c0029af57e00d9bc232cf22749d33176829a689dafea8f9190d2"
+          "sha256": "422062b691367c19b2e6b18f433157d3d4d591cadccbac7e9ec9d4771a68a403"
         },
         {
           "kind": "script",
@@ -1814,7 +1814,7 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
+          "sha256": "ad4bb0a3bca9743e4576537b4c23dd2349859128a6ef81568340230be8a70699"
         },
         {
           "kind": "report",
@@ -1950,7 +1950,7 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
+          "sha256": "ad4bb0a3bca9743e4576537b4c23dd2349859128a6ef81568340230be8a70699"
         },
         {
           "kind": "report",
@@ -2040,7 +2040,7 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
+          "sha256": "ad4bb0a3bca9743e4576537b4c23dd2349859128a6ef81568340230be8a70699"
         },
         {
           "kind": "script",
@@ -2119,12 +2119,12 @@
         {
           "kind": "data",
           "path": "data/census/open_fibers_m101_150.csv",
-          "sha256": "ec2419630b846922a0b2b892dfccfdbece072e6ab691f37d98302256afd13335"
+          "sha256": "9cec762da450e256442b96691657f736875058f18ff550c7afa04fe8a21c534b"
         },
         {
           "kind": "data",
           "path": "data/census/open_fibers_conditional_m101_150.csv",
-          "sha256": "dfac7fc49ff3c0029af57e00d9bc232cf22749d33176829a689dafea8f9190d2"
+          "sha256": "422062b691367c19b2e6b18f433157d3d4d591cadccbac7e9ec9d4771a68a403"
         },
         {
           "kind": "script",
@@ -2144,7 +2144,7 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
+          "sha256": "ad4bb0a3bca9743e4576537b4c23dd2349859128a6ef81568340230be8a70699"
         },
         {
           "kind": "report",
@@ -2253,7 +2253,7 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
+          "sha256": "ad4bb0a3bca9743e4576537b4c23dd2349859128a6ef81568340230be8a70699"
         },
         {
           "kind": "report",
@@ -2263,7 +2263,7 @@
         {
           "kind": "report",
           "path": "reports/cycles/cycle-18.md",
-          "sha256": "eec23b62443c99f80487b1857feafccd993e3e4ddee3d7c5f3072b5cbed3c271"
+          "sha256": "5f87ff21cdcb52451e5d0ef9c0f0e2e684fd3479f3247b6ceff7229a3ae57c10"
         }
       ],
       "produced_by": [
@@ -2362,7 +2362,7 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
+          "sha256": "ad4bb0a3bca9743e4576537b4c23dd2349859128a6ef81568340230be8a70699"
         },
         {
           "kind": "report",
@@ -2372,7 +2372,7 @@
         {
           "kind": "report",
           "path": "reports/cycles/cycle-18.md",
-          "sha256": "eec23b62443c99f80487b1857feafccd993e3e4ddee3d7c5f3072b5cbed3c271"
+          "sha256": "5f87ff21cdcb52451e5d0ef9c0f0e2e684fd3479f3247b6ceff7229a3ae57c10"
         }
       ],
       "produced_by": [
@@ -2476,7 +2476,7 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
+          "sha256": "ad4bb0a3bca9743e4576537b4c23dd2349859128a6ef81568340230be8a70699"
         },
         {
           "kind": "report",
@@ -2486,7 +2486,7 @@
         {
           "kind": "report",
           "path": "reports/cycles/cycle-18.md",
-          "sha256": "eec23b62443c99f80487b1857feafccd993e3e4ddee3d7c5f3072b5cbed3c271"
+          "sha256": "5f87ff21cdcb52451e5d0ef9c0f0e2e684fd3479f3247b6ceff7229a3ae57c10"
         },
         {
           "kind": "script",
@@ -2581,12 +2581,12 @@
         {
           "kind": "data",
           "path": "data/census/open_fibers_m101_150.csv",
-          "sha256": "ec2419630b846922a0b2b892dfccfdbece072e6ab691f37d98302256afd13335"
+          "sha256": "9cec762da450e256442b96691657f736875058f18ff550c7afa04fe8a21c534b"
         },
         {
           "kind": "data",
           "path": "data/census/open_fibers_conditional_m101_150.csv",
-          "sha256": "dfac7fc49ff3c0029af57e00d9bc232cf22749d33176829a689dafea8f9190d2"
+          "sha256": "422062b691367c19b2e6b18f433157d3d4d591cadccbac7e9ec9d4771a68a403"
         },
         {
           "kind": "script",
@@ -2606,7 +2606,7 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
+          "sha256": "ad4bb0a3bca9743e4576537b4c23dd2349859128a6ef81568340230be8a70699"
         },
         {
           "kind": "report",
@@ -2616,7 +2616,7 @@
         {
           "kind": "report",
           "path": "reports/cycles/cycle-18.md",
-          "sha256": "eec23b62443c99f80487b1857feafccd993e3e4ddee3d7c5f3072b5cbed3c271"
+          "sha256": "5f87ff21cdcb52451e5d0ef9c0f0e2e684fd3479f3247b6ceff7229a3ae57c10"
         },
         {
           "kind": "script",
@@ -2709,12 +2709,12 @@
         },
         {
           "kind": "data",
-          "path": "data/census/open_fibers_m101_150.csv",
+          "path": "data/census/jobs/undecided_after_r030_m101_150.csv",
           "sha256": "ec2419630b846922a0b2b892dfccfdbece072e6ab691f37d98302256afd13335"
         },
         {
           "kind": "data",
-          "path": "data/census/open_fibers_conditional_m101_150.csv",
+          "path": "data/census/jobs/undecided_after_r030_conditional_m101_150.csv",
           "sha256": "dfac7fc49ff3c0029af57e00d9bc232cf22749d33176829a689dafea8f9190d2"
         },
         {
@@ -2735,7 +2735,7 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
+          "sha256": "ad4bb0a3bca9743e4576537b4c23dd2349859128a6ef81568340230be8a70699"
         },
         {
           "kind": "report",
@@ -2745,7 +2745,7 @@
         {
           "kind": "report",
           "path": "reports/cycles/cycle-18.md",
-          "sha256": "eec23b62443c99f80487b1857feafccd993e3e4ddee3d7c5f3072b5cbed3c271"
+          "sha256": "5f87ff21cdcb52451e5d0ef9c0f0e2e684fd3479f3247b6ceff7229a3ae57c10"
         },
         {
           "kind": "script",
@@ -2869,7 +2869,7 @@
         {
           "kind": "script",
           "path": "src/fiber_status.py",
-          "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
+          "sha256": "ad4bb0a3bca9743e4576537b4c23dd2349859128a6ef81568340230be8a70699"
         },
         {
           "kind": "report",
@@ -2879,7 +2879,7 @@
         {
           "kind": "report",
           "path": "reports/cycles/cycle-18.md",
-          "sha256": "eec23b62443c99f80487b1857feafccd993e3e4ddee3d7c5f3072b5cbed3c271"
+          "sha256": "5f87ff21cdcb52451e5d0ef9c0f0e2e684fd3479f3247b6ceff7229a3ae57c10"
         },
         {
           "kind": "script",
@@ -2912,6 +2912,162 @@
         "verdict": "extension"
       },
       "scope_note": "Certified central L-values follow [cremona1997], [bcdt2001], [grosszagier1986], [kolyvagin1988]; method as in R-027 and R-028. No per-fiber results for 151 <= m <= 250 found. See reports/literature/2026-12-23-novelty-review-r031.md."
+    },
+    {
+      "id": "R-032",
+      "title": "59 fibers with 101 ≤ m ≤ 150 excluded by covering-curve quadratic Chabauty (proved)",
+      "status": "COMPUTATIONAL",
+      "novelty": "extension",
+      "statement": "On the 114 fibers with 101 ≤ m ≤ 150 left open by R-030 (data/census/jobs/undecided_after_r030_m101_150.csv), 59 had a covering-curve quadratic Chabauty exclusion in the withdrawn R-019 or in R-020's exploratory runs (data/census/covering_qc_m101_150.csv, data/census/covering_qc_r020_m101_150.csv). Each is rerun by src/covering_qc_proved.py with that row's settings (prime p, precision, saturation bound, ellrank effort with the seed fixed, sieve range), with the two steps for which R-019 was withdrawn replaced: proved root counts on every residue disk (src/covering_qc_series.py, src/bseries.py; docs/math/covering-qc-root-counts.md) and bad-prime target sets checked by complete enumeration (Theorem 2.1′, docs/math/covering-qc-local-sets.md; src/covering_qc_localsets.py, src/covering_qc_q2.py). Every fiber's covering census row has other_classes = 0 (docs/math/covering-exclusions.md), both quotients have rank 1 with generators whose index has no prime factor below the saturation bound, and the Bruin–Stoll Mordell–Weil sieve on the proved candidates leaves no survivor on any of the 59 (31 X_pm, 16 X_puv, 12 X_muv; data/census/covering_qc_proved_m101_150.csv). So X has no rational point other than its four Weierstrass points and the 59 fibers are excluded. On 55 the proved candidates equal the old ones; on (113, 58), (121, 42), (124, 41) and (131, 100) the old root finder had put k₂ ≡ 0 (mod p²) on one quotient, and only the proved candidates are used. Seven of the eight fibers on which no attached curve has root number +1 (docs/math/parity-triage.md) are among the 59; (127, 46) remains. Together with earlier results: 2,487 of 2,542 fibers excluded, 55 undecided (data/census/open_fibers_m101_150.csv); 50 if the Magma results of R-022 are accepted (data/census/open_fibers_conditional_m101_150.csv).",
+      "plain": "A p-adic method on curves that cover each bin closes 59 more bins in 101 to 150, now with every step proved: 2,487 of 2,542 closed, 55 open (50 if Magma is trusted).",
+      "sources": [
+        "Bianchi (2020), p-adic sigma functions and heights on bielliptic curves [bianchi2020]",
+        "Bianchi, Padurariu (2022), rank 2 genus 2 bielliptic curves in the LMFDB [bianchipadurariu2022]",
+        "Bruin, Stoll (2010), the Mordell–Weil sieve [bruinstoll2010]",
+        "Cipollini (2026), covering curves on the fibers with m ≤ 100 [cipollini2026]"
+      ],
+      "depends_on": [
+        {
+          "ref": "R-030",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "R-020",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "docs/math/covering-exclusions.md",
+          "status": "PROVED-PREPRINT"
+        },
+        {
+          "ref": "docs/math/covering-qc-root-counts.md (corrected after two reviews; not reviewed again)",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "docs/math/covering-qc-local-sets.md (Theorem 2.1′; corrected after two reviews; not reviewed again)",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "Bianchi (2020) local height tables and quadratic Chabauty for bielliptic curves",
+          "status": "PROVED-PEER"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_m101_150.csv",
+          "sha256": "377dffb22a4562b1a25abcdbfd1537c0013ed5aae4259e3e900ea74dd109be5a"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_m101_150.csv",
+          "sha256": "ec03fcfea2d8d511196c1d5e124ba5af9f89b1bc7d9c748cece5b8c7f594556e"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_r020_m101_150.csv",
+          "sha256": "6c9ff742bab5c79c5634da0be782ed57a412d4986527a4c0728ebc8a2b25bc90"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_m101_150.csv",
+          "sha256": "f79f7af0244c894536cecedafebe7d9a80e19ba9165f5811482e1e1c63c92887"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/jobs/undecided_after_r030_m101_150.csv",
+          "sha256": "ec2419630b846922a0b2b892dfccfdbece072e6ab691f37d98302256afd13335"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/open_fibers_m101_150.csv",
+          "sha256": "9cec762da450e256442b96691657f736875058f18ff550c7afa04fe8a21c534b"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/open_fibers_conditional_m101_150.csv",
+          "sha256": "422062b691367c19b2e6b18f433157d3d4d591cadccbac7e9ec9d4771a68a403"
+        },
+        {
+          "kind": "script",
+          "path": "src/covering_qc_proved.py",
+          "sha256": "6a70b0a28e27689ea7e8c2a1a515f148db57dd4647b59b0401f69c33d25dd42b"
+        },
+        {
+          "kind": "script",
+          "path": "src/covering_qc_series.py",
+          "sha256": "34ce9fdadefdd81d8f62c3d96b8dbe9d5220c379a65027d003b6c1e1cb66030a"
+        },
+        {
+          "kind": "script",
+          "path": "src/bseries.py",
+          "sha256": "ced335812d01b4ff3a18ca38285931553511ae4b32d86ed493a9e872143be6f3"
+        },
+        {
+          "kind": "script",
+          "path": "src/qc_common.py",
+          "sha256": "95dabcad61f94f042fb5409546ed267e897095db88288d8b8c500d26084f77e4"
+        },
+        {
+          "kind": "script",
+          "path": "src/covering_qc.py",
+          "sha256": "a1cb83aa20770116b7b1aaf43ce2a4136b7605c28b80bd2e142544d2fec9298c"
+        },
+        {
+          "kind": "script",
+          "path": "src/covering_qc_localsets.py",
+          "sha256": "c990cbf481b7fe0c1c89a3a053441339678732c0b583e19739aa36cb1218e582"
+        },
+        {
+          "kind": "script",
+          "path": "src/covering_qc_q2.py",
+          "sha256": "89c991b841b4931e5b4cad12c78975a0d51817e90b17413237588f38a992f81d"
+        },
+        {
+          "kind": "script",
+          "path": "src/fiber_status.py",
+          "sha256": "ad4bb0a3bca9743e4576537b4c23dd2349859128a6ef81568340230be8a70699"
+        },
+        {
+          "kind": "report",
+          "path": "docs/math/covering-qc-root-counts.md",
+          "sha256": "0244c4259bc4e7a0fad0376804b7fe44d29201222694aa76950406eb4d7ba630"
+        },
+        {
+          "kind": "report",
+          "path": "docs/math/covering-qc-local-sets.md",
+          "sha256": "9918b8ce3d31afee3ee4d1c4f181a749845f59ba9be973a12dd3d14012d80d3f"
+        },
+        {
+          "kind": "report",
+          "path": "docs/math/covering-bielliptic-qc.md",
+          "sha256": "8f914ec99687bbb38139c60a5c34424443e7df1034262b53e04c9225b7b4ce51"
+        },
+        {
+          "kind": "report",
+          "path": "reports/cycles/cycle-18.md",
+          "sha256": "5f87ff21cdcb52451e5d0ef9c0f0e2e684fd3479f3247b6ceff7229a3ae57c10"
+        }
+      ],
+      "produced_by": [
+        "Claude (Anthropic), model Claude Opus 5.5"
+      ],
+      "checked_by": [
+        {
+          "by": "Claude (Anthropic), model Claude Opus 5.5",
+          "method": "tests/test_covering_qc_proved.py (the job list, the other_classes guard, one fiber end to end); tests/test_r032_counts.py reproduces the counts and open lists; the whole batch run twice from scratch with identical rows",
+          "outcome": "consistent (not an independent review)",
+          "evidence": "tests/test_r032_counts.py"
+        }
+      ],
+      "first_cycle": 18,
+      "updated": "2026-12-23",
+      "novelty_review": {
+        "path": "reports/literature/2026-12-23-novelty-review-r032.md",
+        "date": "2026-12-23",
+        "verdict": "extension"
+      },
+      "scope_note": "Bielliptic quadratic Chabauty follows [bianchi2020] and [bianchipadurariu2022], the sieve [bruinstoll2010]; covering curves for m ≤ 100 are in [cipollini2026]. No per-fiber results for 101 ≤ m ≤ 150 found besides this project's. See reports/literature/2026-12-23-novelty-review-r032.md."
     }
   ]
 }

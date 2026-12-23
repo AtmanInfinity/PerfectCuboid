@@ -4,8 +4,8 @@ This note concerns gap (a) of the `R-019` withdrawal: the old root finder of
 [`src/covering_qc.py`](../../src/covering_qc.py) truncates the power series $\rho(T) - \tau$ and
 counts the roots of the truncation, with no bound on the omitted tail. It records how
 [`src/bseries.py`](../../src/bseries.py) and [`src/covering_qc_series.py`](../../src/covering_qc_series.py)
-replace that count by a proved one, and what the result still rests on. It has not been
-independently reviewed, and no fiber is counted on it. The bad-prime target sets $\tau$ are the
+replace that count by a proved one, and what the result still rests on. The corrected version has
+not been independently confirmed; `R-032` counts 59 fibers on it (see "Use" below). The bad-prime target sets $\tau$ are the
 subject of [`covering-qc-local-sets.md`](covering-qc-local-sets.md).
 
 ## Setting
@@ -183,5 +183,16 @@ Strassmann and Hensel reasoning under a proved tail, the disk coordinates, the s
 $\kappa$ at $W$, and reproduced the (101, 4) computation (84 candidates, none surviving). Prior work
 with explicit precision bounds for this kind of computation: [bianchipadurariu2022, §§3.3–3.5].
 
-**Still needed before use:** the same runs on the remaining fibers and families with the corrected
-code, and a review of the corrected text and code.
+**Second review.** The re-review of 2026-12-23
+([`reports/reviews/2026-12-23T1029-chatgpt-review-r019-rereview`](../../reports/reviews/2026-12-23T1029-chatgpt-review-r019-rereview/REPORT.md))
+confirmed the σ bound and the cancellation of $c$, and disputed five further points (σ/t to too few
+terms, the precision of log G in `refine_for_k`, floating point in `sigma_envelope`, a fresh-start
+failure, and `tail_check`); each is corrected, as its response records.
+
+**Use (`R-032`).** [`src/covering_qc_proved.py`](../../src/covering_qc_proved.py) runs the corrected
+code on all 59 withdrawn exclusions still open, with each row's own settings:
+[`data/census/covering_qc_proved_m101_150.csv`](../../data/census/covering_qc_proved_m101_150.csv).
+Every one ends with no sieve survivor. On 55 the proved candidates equal the old ones; on (113, 58),
+(121, 42), (124, 41) and (131, 100) they differ in content, not number: the old root finder put
+$k_2 \equiv 0 \pmod{p^2}$ on one quotient where the proved count finds the true residues. Only the proved
+candidates are used. The corrected text and code have not been reviewed again.

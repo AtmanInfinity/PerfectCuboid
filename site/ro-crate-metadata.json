@@ -344,13 +344,13 @@
       "@id": "results/ledger.json",
       "@type": "File",
       "name": "PerfectCuboid Results Ledger",
-      "description": "Authoritative ledger of 31 verified results (R-001–R-031).",
+      "description": "Authoritative ledger of 32 verified results (R-001–R-032).",
       "encodingFormat": "application/json",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/results/ledger.json",
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "b876cb06b1396e3a28a92dc46eb803b1b3e39bcc3d2e5fa43ce6d1b304bc51b1"
+      "sha256": "db5d1b10fba374068e14f79425fc29509167782e0d43a0ac570d4e8bf1b6594f"
     },
     {
       "@id": "data/datapackage.json",
@@ -380,7 +380,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "e958852167a04fa9a907bff117e8a52e088c792d119f36f3b7c7383e7a41628c"
+      "sha256": "5b0990e4e812a9152c5820337f4e6d185d6c84ea905a0d7a1a778520a149990c"
     },
     {
       "@id": "site/okf/bundle.json",
@@ -392,7 +392,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "2b296d23e92c11b90a8bee57ba961696f4b936df80b3b8eed42d1f34161c2401"
+      "sha256": "95668d7331f9a1b22dc86f679fa8715171650d59a8d2eb88bafa67750eb95796"
     },
     {
       "@id": "codemeta.json",
@@ -779,7 +779,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "ec2419630b846922a0b2b892dfccfdbece072e6ab691f37d98302256afd13335"
+      "sha256": "9cec762da450e256442b96691657f736875058f18ff550c7afa04fe8a21c534b"
     },
     {
       "@id": "data/census/covering_qc_r020_m101_150.csv",
@@ -887,7 +887,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "dfac7fc49ff3c0029af57e00d9bc232cf22749d33176829a689dafea8f9190d2"
+      "sha256": "422062b691367c19b2e6b18f433157d3d4d591cadccbac7e9ec9d4771a68a403"
     },
     {
       "@id": "data/lvalues/jobs/lcert_c15_open_jobs.csv",
@@ -1299,7 +1299,7 @@
       "license": {
         "@id": "https://spdx.org/licenses/Apache-2.0"
       },
-      "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
+      "sha256": "ad4bb0a3bca9743e4576537b4c23dd2349859128a6ef81568340230be8a70699"
     },
     {
       "@id": "src/covering_census.py",

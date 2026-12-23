@@ -20,7 +20,8 @@ def test_r030_counts_and_open_lists():
     assert summary(base) == {"fibers": 2542, "settled": 2428, "open": 114}
     assert summary(cond)["open"] == 104
     assert all(base[k] == ["e2b_Lcert"] for k in NEW)
-    for name, status in (("open_fibers_m101_150.csv", base), ("open_fibers_conditional_m101_150.csv", cond)):
+    for name, status in (("jobs/undecided_after_r030_m101_150.csv", base),
+                         ("jobs/undecided_after_r030_conditional_m101_150.csv", cond)):
         with open(CENSUS / name, newline="") as f:
             listed = {(int(r["m"]), int(r["n"])) for r in csv.DictReader(f)}
         assert listed == {k for k, tests in status.items() if not tests}

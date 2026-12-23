@@ -19,6 +19,8 @@ The versions used for the current data files:
 | Mathlib | commit 863b4fa [mathlib2020] | proofs in `lean/` |
 | ruff, pytest | 0.17.7, 9.1.1 | checks |
 
+`bash tools/setup_cloud.sh` installs the Python packages at these versions on a fresh machine.
+
 Keys in square brackets are entries of
 [`reports/literature/references.bib`](../reports/literature/references.bib). Random choices in
 PARI's 2-descent are fixed with `setrand(1)`; see each script's docstring.
@@ -65,8 +67,21 @@ All counts come from one script, `src/fiber_status.py`. With `PYTHONPATH=src`:
 With all 119 L-value rows (R-025) the R-021 command gives 2,421 settled and 121 open, and the R-022
 command 2,433 settled and 109 open; these are the current lists.
 
-The open fibers are listed in `data/census/open_fibers_m101_150.csv` (121, unconditional) and
-`data/census/open_fibers_conditional_m101_150.csv` (109, if the Magma results of R-022 are accepted).
+With the later L-value rows (R-029, R-030: `data/lvalues/lcert_c18_large_m101_150.csv`,
+`data/lvalues/lcert_c18_e2b_m101_150.csv`) the open counts were 114 and 104 (lists kept in
+`data/census/jobs/undecided_after_r030_m101_150.csv` and `..._conditional_m101_150.csv`). R-032 reruns
+the old covering-QC exclusions on those fibers with proved root counts:
+
+    python3 src/covering_qc_proved.py data/census/covering_qc_m101_150.csv \
+        data/census/covering_qc_r020_m101_150.csv --covering data/census/covering_m101_150.csv \
+        --open data/census/jobs/undecided_after_r030_m101_150.csv \
+        --out data/census/covering_qc_proved_m101_150.csv --processes 2      # 59 rows, all excluded
+
+and adding `--covering-qc-proved data/census/covering_qc_proved_m101_150.csv` to the R-030 inputs gives
+2,487 settled and 55 open (50 with the Magma file); `tests/test_r032_counts.py` runs this.
+
+The open fibers are listed in `data/census/open_fibers_m101_150.csv` (55, unconditional) and
+`data/census/open_fibers_conditional_m101_150.csv` (50, if the Magma results of R-022 are accepted).
 
 These commands reproduce the recorded tables (the initial 519-fiber `isogeny_rank_m101_150.csv`
 gave 1,994 settled / 548 open and was used to build the `R-016` triage input below).

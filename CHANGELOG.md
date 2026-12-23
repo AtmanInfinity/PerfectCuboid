@@ -10,6 +10,10 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 
 ### Added
 
+- `R-032`: covering-curve quadratic Chabauty with proved root counts and enumerated bad-prime sets
+  (`src/covering_qc_proved.py`) excludes 59 more fibers with 101 ≤ m ≤ 150 (2,487 of 2,542, 55 open,
+  50 with Magma), seven of them among the eight with no root-number +1 curve.
+- `tools/setup_cloud.sh`: one command sets up a new machine with the pinned packages.
 - Parity triage of the 119 open fibers with 101 ≤ m ≤ 150 (`src/parity_triage.py`,
   `docs/math/parity-triage.md`): 8 have no curve with root number +1, so no rank-0 argument can
   close them.

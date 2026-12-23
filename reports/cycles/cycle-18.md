@@ -13,7 +13,8 @@ ledger_ids:
   - R-029
   - R-030
   - R-031
-open_fibers_m101_150: 114
+  - R-032
+open_fibers_m101_150: 55
 search_log_updated: true
 prior_cycles_checked: 17
 ---
@@ -135,6 +136,21 @@ The rest of the open list and four more of the 142 large curves, 81 curves in al
 skipped because their fibers were already excluded. The other 59 sums are too small to certify, which
 does not show that L(E, 1) = 0. The rest of the large curves is still running.
 
+## 3f. Covering-curve quadratic Chabauty with proved steps (R-032)
+
+The two steps for which `R-019` was withdrawn are repaired: the p-adic root counts are proved on every
+residue disk ([`covering-qc-root-counts.md`](../../docs/math/covering-qc-root-counts.md)), and the
+bad-prime target sets are checked by complete enumeration
+([`covering-qc-local-sets.md`](../../docs/math/covering-qc-local-sets.md)); each repair was disputed in
+review and corrected (section 5). [`src/covering_qc_proved.py`](../../src/covering_qc_proved.py)
+reruns, with each row's own settings, the 59 old covering-QC exclusions whose fibers were still open.
+All 59 end with no sieve survivor (31 X_pm, 16 X_puv, 12 X_muv; 14 minutes of computing): **2,487 of
+2,542 excluded, 55 open, 50 if the Magma results of `R-022` are accepted.** Seven of the eight fibers
+with no root-number +1 curve are among them; (127, 46) remains. On four fibers the proved candidates
+differ from the old ones, which had put k₂ ≡ 0 (mod p²) on one quotient; only the proved ones are
+used. The batch was run twice from scratch with identical rows. The corrected notes have not been
+reviewed again.
+
 ## 4. Lower memory for certified L-values
 
 The program that sums the L-series now builds the coefficients a_n segment by segment and keeps
@@ -239,6 +255,12 @@ two-process sum and the hashed build at commit `4078237`
 `R-028` disputed only because its statement said "the first two" of the large curves where it was
 the first and the third (the second stopped on a build error before its sum began); the statement
 is corrected and the counts are unchanged.
+ChatGPT (model 6 Luna, Extra High) reviewed the two `R-019` repairs on 2026-12-23: the local sets
+([response](../reviews/2026-12-23T0903-chatgpt-review-r019-local-sets/response.md)), the root counts
+([response](../reviews/2026-12-23T0939-chatgpt-review-r019-root-counts/response.md)) and both again
+([response](../reviews/2026-12-23T1029-chatgpt-review-r019-rereview/response.md)). Each time it
+disputed specific steps, each now corrected, and confirmed the rest; `R-032` rests on the corrected
+versions.
 
 Reviews are not gates.
 

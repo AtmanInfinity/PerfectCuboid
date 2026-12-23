@@ -24,13 +24,14 @@ Every possible perfect cuboid falls into one of infinitely many numbered bins (f
 a bin is empty rules out every perfect cuboid in it, but cannot settle the whole problem.
 
 <figure>
-  <img src="{{ '/assets/img/fibers-101-150.svg' | relative_url }}" alt="Bar chart of the 2,542 bins with 101 ≤ m ≤ 150: 2,428 shown empty by seven kinds of test, 114 open.">
+  <img src="{{ '/assets/img/fibers-101-150.svg' | relative_url }}" alt="Bar chart of the 2,542 bins with 101 ≤ m ≤ 150: 2,487 shown empty by eight kinds of test, 55 open.">
   <figcaption>The 2,542 bins with 101 ≤ m ≤ 150, by the first test that shows each one empty
   (E3 curve 1,052; pair curves 592; E_2b curve 263, of which 5 by certified L-values; isogenous curves 180; pair L-values 39;
-  covering descent 292; covering L-values 10); 114 are open. A further 10 are excluded if a
+  covering descent 292; covering L-values 10; quadratic Chabauty on the covering curves 59); 55 are open.
+  A further 5 are excluded if a
   computation in the closed-source Magma system is correct (R-022). All of these are computer results; the
   tests are known methods. Details:
-  <a href="{{ '/results.html' | relative_url }}">results</a> R-013, R-015, R-016, R-020, R-021, R-022, R-025, R-029 and R-030.</figcaption>
+  <a href="{{ '/results.html' | relative_url }}">results</a> R-013, R-015, R-016, R-020, R-021, R-022, R-025, R-029, R-030 and R-032.</figcaption>
 </figure>
 
 - [How this work is done](about.html): who does what, and why you don't have to trust us.

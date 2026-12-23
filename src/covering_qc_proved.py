@@ -1,0 +1,137 @@
+"""Covering-curve quadratic Chabauty with proved root counts, on the exclusions withdrawn in R-019.
+
+For each row of a covering-QC CSV (src/covering_qc.py) that excluded its fiber, this reruns the fiber
+with the root handling of src/covering_qc_series.py (proved counts on every residue disk,
+docs/math/covering-qc-root-counts.md) in place of approximate roots, then the same Mordell-Weil sieve
+(covering_qc.mw_sieve). Settings come from the source row: p, prec, terms, sat_B, effort and the
+sieve range (at least 5000 and past the row's largest sieve prime). src/covering_qc.py is not changed:
+the R-019 record pins it.
+
+Each row also records whether the proved candidate set equals the one the old root finder gave
+(`same_as_old`); a difference is reported, not trusted either way. A fiber counts as excluded only
+when the proved run leaves no sieve survivor, and only for fibers whose covering census row has
+other_classes == 0 (docs/math/covering-exclusions.md). The bad-prime target sets are those of
+docs/math/covering-qc-local-sets.md (Theorem 2.1').
+
+ellrank's point search is random, so the seed is fixed (setrand(1)) before generators are searched,
+and two effort levels above the row's are allowed: any saturated generators serve, and the proof does
+not depend on which are found.
+
+usage: python3 src/covering_qc_proved.py SOURCE_CSV [SOURCE_CSV ...] --covering COVERING_CSV
+           --open OPEN_FIBERS_CSV --out OUT_CSV [--processes 2] [--deadline 1800]
+(R-032: the two covering-QC CSVs of R-019 and R-020, data/census/covering_m101_150.csv and
+data/census/jobs/undecided_after_r030_m101_150.csv, the 114 fibers open before R-032.)
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import time
+
+from fiber_curves import new_pari, run_resumable
+
+FIELDS = ["m", "n", "family", "p", "prec", "terms", "sat_B", "effort", "ell_max", "M1", "M2",
+          "candidates_old", "candidates", "same_as_old", "final_surv", "seconds", "excluded", "note"]
+
+
+def sieve_bound(sieve_primes: str) -> int:
+    """The sieve range of the original run: at least 5000 and past its largest sieve prime."""
+    return max([5000] + [int(q) + 1 for q in sieve_primes.split()])
+
+
+def _rows(path):
+    with open(path, newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def jobs_from(sources, covering, open_fibers):
+    """(m, n, family, settings) for each excluding row whose fiber is open and has other_classes == 0.
+
+    A fiber left out because its covering census row lacks other_classes == 0 is reported, not run."""
+    ok = {(int(r["m"]), int(r["n"])) for r in _rows(covering) if r.get("other_classes") == "0"}
+    opn = {(int(r["m"]), int(r["n"])) for r in _rows(open_fibers)}
+    rows = {}
+    for path in sources:
+        for r in _rows(path):
+            key = (int(r["m"]), int(r["n"]), r["family"])
+            if r["excluded"] == "True" and key[:2] in opn:
+                rows[key] = r
+    missing = sorted({k[:2] for k in rows} - ok)
+    if missing:
+        raise SystemExit(f"fibers without other_classes == 0 in {covering}: {missing[:5]}")
+    keep = ("p", "prec", "terms", "sat_B", "effort", "sieve_primes")
+    return [(*k, json.dumps({f: rows[k][f] for f in keep}, sort_keys=True)) for k in sorted(rows)]
+
+
+def prove(pari, m, n, family, s):
+    """One fiber and family: the row for FIELDS (without seconds)."""
+    import covering_qc_series as cs
+    from covering_qc import (
+        CoveringQC,
+        build_quotients,
+        curve_spec,
+        find_saturated_generator,
+        mw_sieve,
+    )
+    cs.configure(pari)
+    effort, sat_B = int(s["effort"]), int(s["sat_B"])
+    gens = None
+    if effort > 0:
+        c, roots, _, _ = curve_spec(m, n, family)
+        _, E1m, _, _, E2m, _ = build_quotients(pari, c, roots)
+        for extra in range(3):
+            pari.setrand(1)
+            u1, G1, _ = find_saturated_generator(pari, E1m, max_effort=effort + extra, sat_B=sat_B)
+            u2, G2, _ = find_saturated_generator(pari, E2m, max_effort=effort + extra, sat_B=sat_B)
+            if (u1, u2) == (1, 1) and G1 is not None and G2 is not None:
+                break
+        if (u1, u2) != (1, 1) or G1 is None or G2 is None:
+            raise ValueError(f"no rank-1 generators up to effort {effort + 2}: u = ({u1}, {u2})")
+        gens = {1: G1, 2: G2}
+    qc = CoveringQC(pari, m, n, family, int(s["p"]), prec=int(s["prec"]), terms=int(s["terms"]),
+                    sat_B=sat_B, gens=gens)
+    M1o, M2o, old, _ = qc.run_qc(use_symmetry=True)
+    M1, M2, new, _ = cs.run_qc_proved(qc)
+    ell_max = sieve_bound(s["sieve_primes"])
+    surv = mw_sieve(qc, M1, M2, new, ell_max=ell_max)[2]
+    return {"m": m, "n": n, "family": family, "p": s["p"], "prec": s["prec"], "terms": s["terms"],
+            "sat_B": sat_B, "effort": effort, "ell_max": ell_max, "M1": M1, "M2": M2,
+            "candidates_old": len(old), "candidates": len(new),
+            "same_as_old": new == old and (M1, M2) == (M1o, M2o), "final_surv": len(surv),
+            "excluded": len(surv) == 0, "note": ""}
+
+
+def _work(job):
+    m, n, family, settings = job
+    t0 = time.time()
+    row = prove(new_pari(10**9, 38), m, n, family, json.loads(settings))
+    row["seconds"] = round(time.time() - t0, 1)
+    return row
+
+
+def _on_timeout(job, kind):
+    m, n, family, settings = job
+    s = json.loads(settings)
+    return {"m": m, "n": n, "family": family, **{k: s[k] for k in ("p", "prec", "terms", "sat_B", "effort")},
+            "ell_max": sieve_bound(s["sieve_primes"]), "M1": "", "M2": "", "candidates_old": "",
+            "candidates": "", "same_as_old": "", "final_surv": "", "seconds": "", "excluded": False,
+            "note": kind}
+
+
+def main(argv=None):
+    a = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    a.add_argument("sources", nargs="+", help="covering-QC CSVs whose excluding rows are rerun")
+    a.add_argument("--covering", required=True, help="covering census CSV (other_classes == 0)")
+    a.add_argument("--open", required=True, help="open-fiber CSV: only these fibers are rerun")
+    a.add_argument("--out", required=True, help="output CSV (resumable)")
+    a.add_argument("--processes", type=int, default=2)
+    a.add_argument("--deadline", type=int, default=1800)
+    x = a.parse_args(argv)
+    run_resumable(jobs_from(x.sources, x.covering, x.open), ("m", "n", "family"), _work,
+                  x.out, FIELDS, processes=x.processes, progress=5, deadline=x.deadline,
+                  on_timeout=_on_timeout)
+
+
+if __name__ == "__main__":
+    main()

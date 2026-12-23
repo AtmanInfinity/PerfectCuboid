@@ -23,6 +23,9 @@ Tests (arguments in docs/math/face-exclusion.md; curves in src/fiber_curves.py):
   covering_qc_<f>  2-torsion translated bielliptic quadratic Chabauty + Mordell-Weil sieve on
                    covering curve X_pm, X_puv, or X_muv (src/covering_qc.py, guarded by
                    other_classes == 0; docs/math/covering-bielliptic-qc.md)
+  covering_qc_proved_<f>  the same with proved root counts on every residue disk
+                   (src/covering_qc_proved.py; docs/math/covering-qc-root-counts.md and
+                   docs/math/covering-qc-local-sets.md), guarded by other_classes == 0
   t2_qc_<pair>     unified X = T^2 quadratic Chabauty + C_{U,V,W}(F_ell) Mordell-Weil sieve on a
                    rank-1 pair in {uv, uw, vw, e2a} (src/t2_qc.py, unconditional on C_{U,V,W};
                    docs/math/covering-bielliptic-qc.md)
@@ -65,7 +68,7 @@ def _rows(path):
 
 def collect(m1, m2, e3_census=None, e3_lvalues=None, pair_census=None, e2_census=None, pair_lvalues=(),
             isogeny_rank=(), lcert=(), covering=(), covering_qc=(), t2_qc=(), cross_qc=(),
-            magma_descent=(), ignore_legacy_etr=True):
+            magma_descent=(), ignore_legacy_etr=True, covering_qc_proved=()):
     """Map (m, n) -> sorted list of test names that settle the fiber."""
     tests = {mn: set() for mn in fibers(m1, m2)}
 
@@ -129,6 +132,10 @@ def collect(m1, m2, e3_census=None, e3_lvalues=None, pair_census=None, e2_census
                 m, n = int(r["m"]), int(r["n"])
                 if (m, n) in covering_ok:
                     add(m, n, f"covering_qc_{r['family']}")
+    for path in covering_qc_proved:
+        for r in _rows(path):
+            if r["excluded"] == "True" and r["final_surv"] == "0" and (int(r["m"]), int(r["n"])) in covering_ok:
+                add(int(r["m"]), int(r["n"]), f"covering_qc_proved_{r['family']}")
     for path in t2_qc:
         for r in _rows(path):
             if r["excluded"] == "True" and r.get("pair"):
@@ -173,6 +180,7 @@ def main():
     a.add_argument("--lcert", nargs="*", default=[])
     a.add_argument("--covering", nargs="*", default=[])
     a.add_argument("--covering-qc", nargs="*", default=[])
+    a.add_argument("--covering-qc-proved", nargs="*", default=[])
     a.add_argument("--t2-qc", nargs="*", default=[])
     a.add_argument("--cross-qc", nargs="*", default=[])
     a.add_argument("--magma-descent", nargs="*", default=[])
@@ -181,7 +189,8 @@ def main():
     x = a.parse_args()
     status = collect(x.m1, x.m2, x.e3_census, x.e3_lvalues, x.pair_census, x.e2_census, x.pair_lvalues,
                      x.isogeny_rank, x.lcert, x.covering, x.covering_qc, x.t2_qc, x.cross_qc,
-                     magma_descent=x.magma_descent, ignore_legacy_etr=not x.include_legacy_etr)
+                     magma_descent=x.magma_descent, ignore_legacy_etr=not x.include_legacy_etr,
+                     covering_qc_proved=x.covering_qc_proved)
     with open(x.out, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["m", "n", "settled_by"])

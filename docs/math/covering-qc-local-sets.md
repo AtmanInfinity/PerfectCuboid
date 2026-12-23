@@ -4,7 +4,7 @@ This note restates the bad-prime part of Theorem 2.1 of
 [`covering-bielliptic-qc.md`](covering-bielliptic-qc.md) (whose Parts 3–4 were withdrawn in `R-019`)
 and records how [`src/covering_qc_localsets.py`](../../src/covering_qc_localsets.py) and
 [`tests/test_covering_qc_localsets.py`](../../tests/test_covering_qc_localsets.py) check it. The
-statement below has not been independently reviewed, and no fiber is counted on it.
+corrected statement below has not been independently confirmed; `R-032` counts 59 fibers on it.
 
 ## Theorem 2.1′ (bad-prime target sets by complete enumeration)
 
@@ -160,5 +160,8 @@ enumeration's range. The review confirmed Lemma A, Claim C at odd multiplicative
 reproduced the $q = 2$ classes (21,244, none unresolved, none outside), and gave a second proof of the
 $q = 2$ inclusion from the component tables of [bianchi2020, Prop. 2.4, Table 1].
 
-**Still needed before use:** a review of the corrected text, and the repair of gap (a)
-([`covering-qc-root-counts.md`](covering-qc-root-counts.md)) and its review.
+The re-review of 2026-12-23 confirmed Lemma B and Claim D as corrected and disputed `tail_check`
+(two equal values out of three were accepted); it now requires all three, and the rerun again finds
+4,466 tails, all constant inside the range. Gap (a) is repaired in
+[`covering-qc-root-counts.md`](covering-qc-root-counts.md). `R-032` counts the 59 fibers on both
+repairs; neither corrected version has been reviewed again.

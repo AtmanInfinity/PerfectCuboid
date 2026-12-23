@@ -6,12 +6,12 @@
   "updated": "2026-12-23",
   "repository": "https://github.com/AtmanInfinity/PerfectCuboid",
   "index_path": "site/okf/index.md",
-  "index_sha256": "94dce24a4d508bf023a47d9dccc9d11e92bca71811c76277f780bf874af6ab48",
+  "index_sha256": "3771446e3552cc24d85007bbc96ea7816f4f97cc2ede0d75243d06e3b539799d",
   "ledger": {
     "path": "results/ledger.json",
-    "sha256": "b876cb06b1396e3a28a92dc46eb803b1b3e39bcc3d2e5fa43ce6d1b304bc51b1",
-    "total_results": 31,
-    "latest_id": "R-031"
+    "sha256": "db5d1b10fba374068e14f79425fc29509167782e0d43a0ac570d4e8bf1b6594f",
+    "total_results": 32,
+    "latest_id": "R-032"
   },
   "datapackage": {
     "path": "data/datapackage.json",
@@ -20,7 +20,7 @@
   },
   "prov_graph": {
     "path": "site/provenance/prov.jsonld",
-    "sha256": "e958852167a04fa9a907bff117e8a52e088c792d119f36f3b7c7383e7a41628c"
+    "sha256": "5b0990e4e812a9152c5820337f4e6d185d6c84ea905a0d7a1a778520a149990c"
   },
   "codemeta": {
     "path": "codemeta.json",
@@ -44,7 +44,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "MIXED-TAGGED",
-      "sha256": "a0b512f21701d9beebb212e04e1a989800bbfcc2d6f9039901175c09252e246d"
+      "sha256": "03e098bf8dd91ba7dab9502e7f2799655f328cce8b516ebed78aba6cd08bae20"
     },
     {
       "id": "concepts/data-package",
@@ -64,7 +64,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "COMPUTATIONAL",
-      "sha256": "3986e00e828e3f8c50c5b12415b2e0f33dc89e65812245d7af8b7544127adfc7"
+      "sha256": "6f6b162ac0f4c36b6a3d495ded2728e57488f6513720cd30b3849aa96646c8b7"
     },
     {
       "id": "concepts/certified-l-values",
@@ -114,7 +114,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "GOVERNANCE",
-      "sha256": "6db4ffda11d850c7e3bd36b09007154a165104810303e9962bf901ee7d3153a9"
+      "sha256": "8a444ad24b22f823088659e9911dc6b165c8a218cc4b46f3aed8acdd1119092c"
     },
     {
       "id": "concepts/agent-citizenship",
