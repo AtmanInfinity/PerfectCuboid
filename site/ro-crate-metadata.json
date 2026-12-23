@@ -374,7 +374,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "8c8ee5914721836b5e86ff94dcd55f3821d47af2c57e77ca3f7df9e97b687f8e"
+      "sha256": "8d52013f392b2ea019dbc70b3cfcdada2b0e8142d6dae74f18717b45f01ffc72"
     },
     {
       "@id": "site/okf/bundle.json",
@@ -386,7 +386,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "de2ee2422a6dbf0145b092499192da32a981150295efb5426d108f4a1cf13349"
+      "sha256": "b0cb4abe8b139b6493f01942039b2ba795dd6656a8ef4c82ad99f7aacace7f76"
     },
     {
       "@id": "codemeta.json",
