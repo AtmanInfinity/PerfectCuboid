@@ -21,7 +21,7 @@ Release notes: [`docs/releases/v0.2.0.md`](docs/releases/v0.2.0.md).
   (`src/covering_qc_localsets.py`, `src/covering_qc_q2.py`), run by `src/covering_qc_proved.py`,
   excludes 59 more fibers with 101 ≤ m ≤ 150 (2,487 of 2,542, 55 open, 50 with Magma), seven of them
   among the eight with no root-number +1 curve. These are the two steps for which `R-019` was
-  withdrawn; the corrected notes are not yet reviewed again.
+  withdrawn; the review of `R-032` confirmed the corrected versions.
 - `R-031`: a third batch of certified L-values on 151 ≤ m ≤ 250 excludes 22 more fibers (7,570 of
   8,125 settled, 555 open).
 - Certified L-values on E_2b (`src/lcert_census.py`, `src/fiber_status.py`); `R-030`: 5 more fibers

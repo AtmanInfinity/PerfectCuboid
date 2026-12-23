@@ -1,0 +1,50 @@
+{
+  "fibers": 2542,
+  "before": 114,
+  "new": 59,
+  "settled": 2487,
+  "open": 55,
+  "conditional_open": 50,
+  "all_negative_before": [
+    [
+      101,
+      4
+    ],
+    [
+      107,
+      28
+    ],
+    [
+      113,
+      58
+    ],
+    [
+      113,
+      80
+    ],
+    [
+      116,
+      37
+    ],
+    [
+      127,
+      46
+    ],
+    [
+      134,
+      49
+    ],
+    [
+      139,
+      28
+    ]
+  ],
+  "negative_new": 7,
+  "negative_remaining": [
+    [
+      127,
+      46
+    ]
+  ],
+  "root_numbers_recomputed": 64
+}

@@ -149,8 +149,9 @@ All 59 end with no sieve survivor (31 X_pm, 16 X_puv, 12 X_muv; 14 minutes of co
 2,542 excluded, 55 open, 50 if the Magma results of `R-022` are accepted.** Seven of the eight fibers
 with no root-number +1 curve are among them; (127, 46) remains. On four fibers the proved candidates
 differ from the old ones, which had put k₂ ≡ 0 (mod p²) on one quotient; only the proved ones are
-used. The batch was run twice from scratch with identical rows. The corrected notes have not been
-reviewed again.
+used. The batch was run twice from scratch with identical rows. ChatGPT (model 6 Luna, Extra High)
+reviewed `R-032` on 2026-12-23 and confirmed it, rerunning all 59 rows
+([response](../reviews/2026-12-23T1624-chatgpt-review-r032/response.md)).
 
 ## 3g. Certified L-values (R-033, fourth batch)
 

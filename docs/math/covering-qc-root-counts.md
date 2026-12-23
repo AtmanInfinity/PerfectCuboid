@@ -5,7 +5,7 @@ This note concerns gap (a) of the `R-019` withdrawal: the old root finder of
 counts the roots of the truncation, with no bound on the omitted tail. It records how
 [`src/bseries.py`](../../src/bseries.py) and [`src/covering_qc_series.py`](../../src/covering_qc_series.py)
 replace that count by a proved one, and what the result still rests on. The corrected version has
-not been independently confirmed; `R-032` counts 59 fibers on it (see "Use" below). The bad-prime target sets $\tau$ are the
+been confirmed by the review of `R-032`, which counts 59 fibers on it (see "Use" below). The bad-prime target sets $\tau$ are the
 subject of [`covering-qc-local-sets.md`](covering-qc-local-sets.md).
 
 ## Setting
@@ -195,4 +195,4 @@ code on all 59 withdrawn exclusions still open, with each row's own settings:
 Every one ends with no sieve survivor. On 55 the proved candidates equal the old ones; on (113, 58),
 (121, 42), (124, 41) and (131, 100) they differ in content, not number: the old root finder put
 $k_2 \equiv 0 \pmod{p^2}$ on one quotient where the proved count finds the true residues. Only the proved
-candidates are used. The corrected text and code have not been reviewed again.
+candidates are used. The review of `R-032` (2026-12-23, [`reports/reviews/2026-12-23T1624-chatgpt-review-r032`](../../reports/reviews/2026-12-23T1624-chatgpt-review-r032/REPORT.md)) read the corrected text and code, reran all 59 rows and confirmed them.

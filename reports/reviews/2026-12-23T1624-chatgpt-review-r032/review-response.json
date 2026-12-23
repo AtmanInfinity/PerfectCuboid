@@ -1,0 +1,193 @@
+{
+  "reviewer": "ChatGPT (OpenAI)",
+  "model": "6 Luna",
+  "model_version": "6 (selector; build not displayed)",
+  "reasoning_setting": "Extra High",
+  "interface": "ChatGPT Work Mode, agent",
+  "tools": [
+    "Web search and paper reading",
+    "Shell and Python execution",
+    "PARI/GP and cypari2",
+    "pytest, SymPy and jsonschema",
+    "File reading and SHA-256",
+    "GitHub and Library connectors",
+    "Lean version check"
+  ],
+  "date": "2026-12-23",
+  "started": "2026-12-23T16:24:57-05:00",
+  "custom_instructions_or_memory": "Custom and project instructions and supplied conversation memory were active.",
+  "commit": "e7eacdcf1728df4a8898dfedcc192933225be6e1",
+  "read_all_files": true,
+  "verdicts": [
+    {
+      "id": "R-032",
+      "verdict": "confirmed",
+      "method": "Replayed all 59 rows, checked quotient models and rank and saturation conditions, reran local-set checks, lifted scalar p-adic roots on a changed fiber, and recomputed the census.",
+      "evidence": [
+        "REPORT.md §§1–3",
+        "evidence/rerun.csv",
+        "evidence/local-audit.jsonl",
+        "evidence/audit.log",
+        "evidence/model-audit.log",
+        "evidence/residues_all.log",
+        "evidence/census.log",
+        "evidence/pytest.log",
+        "evidence/series-audit.log"
+      ],
+      "prior_work": [
+        "bianchi2020",
+        "bianchipadurariu2022",
+        "bruinstoll2010",
+        "peschmann2026b",
+        "cipollini2026"
+      ],
+      "notes": "Computational confirmation on the supplied snapshot, conditional on the mathematical arguments and PARI. Historical Git provenance was not authenticated. Novelty search was limited."
+    }
+  ],
+  "report": "REPORT.md",
+  "sources": [
+    {
+      "id": "atmaninfinity2026",
+      "title": "Does a Perfect Cuboid Exist? Results, data and machine-checked proofs",
+      "authors": "AtmanInfinity",
+      "year": 2026,
+      "used_for": "Supplied snapshot, R-032, code and documentation sections cited in report. Git tree could not be authenticated remotely.",
+      "url": "https://github.com/AtmanInfinity/PerfectCuboid",
+      "urldate": "2026-12-23",
+      "version": "e7eacdcf1728df4a8898dfedcc192933225be6e1 (declared in ZIP)"
+    },
+    {
+      "id": "bianchi2020",
+      "title": "Quadratic Chabauty for (bi)elliptic curves and Kim’s conjecture",
+      "authors": "Francesca Bianchi",
+      "year": 2020,
+      "used_for": "Section 2, local heights and bielliptic QC.",
+      "doi": "10.2140/ant.2020.14.2369",
+      "arxiv": "1904.04622",
+      "url": "https://arxiv.org/pdf/1904.04622",
+      "urldate": "2026-12-23"
+    },
+    {
+      "id": "bianchipadurariu2022",
+      "title": "Rational points on rank 2 genus 2 bielliptic curves in the LMFDB",
+      "authors": "Francesca Bianchi; Oana Padurariu",
+      "year": 2022,
+      "used_for": "Sections 2–3, bielliptic QC and precision analysis.",
+      "arxiv": "2212.11635",
+      "url": "https://arxiv.org/pdf/2212.11635",
+      "urldate": "2026-12-23"
+    },
+    {
+      "id": "bruinstoll2010",
+      "title": "The Mordell–Weil sieve: proving non-existence of rational points on curves",
+      "authors": "Nils Bruin; Michael Stoll",
+      "year": 2010,
+      "used_for": "Sections 2–3, sieve principle and algorithms.",
+      "doi": "10.1112/S1461157009000187",
+      "arxiv": "0906.1934",
+      "url": "https://arxiv.org/pdf/0906.1934",
+      "urldate": "2026-12-23",
+      "venue": "LMS Journal of Computation and Mathematics 13, 272–306"
+    },
+    {
+      "id": "blakestad2023",
+      "title": "On the universal p-adic sigma and Weierstrass zeta functions",
+      "authors": "Clifford Blakestad; David Grant",
+      "year": 2023,
+      "used_for": "Construction and integrality of sigma(t) on pp. 3–4.",
+      "doi": "10.1016/j.jnt.2023.01.013",
+      "arxiv": "1903.02480",
+      "url": "https://arxiv.org/pdf/1903.02480",
+      "urldate": "2026-12-23"
+    },
+    {
+      "id": "peschmann2026b",
+      "title": "A torsion-intersection proof of perfect-cuboid nonexistence on 1,072 explicit master-tuple fibers",
+      "authors": "René Peschmann",
+      "year": 2026,
+      "used_for": "Section 1.3, bounded prior result as stated in the preprint.",
+      "arxiv": "2604.28072",
+      "url": "https://arxiv.org/pdf/2604.28072",
+      "urldate": "2026-12-23"
+    },
+    {
+      "id": "cipollini2026",
+      "title": "Elimination of René Peschmann’s 968 Remaining Hard Fibers for the Perfect Cuboid Problem",
+      "authors": "Ricky Cipollini",
+      "year": 2026,
+      "used_for": "Theorem 2 and Corollary 3, bounded prior result as stated in the preprint.",
+      "arxiv": "2609.14526",
+      "url": "https://arxiv.org/pdf/2609.14526",
+      "urldate": "2026-12-23"
+    },
+    {
+      "id": "pari2026",
+      "title": "PARI/GP",
+      "authors": "The PARI Group",
+      "year": 2026,
+      "used_for": "Local help for ellrank, ellsaturation, ellpadics2 and ellisomat. Arithmetic and p-adic computations.",
+      "venue": "Software",
+      "version": "2.19.1",
+      "url": "https://pari.math.u-bordeaux.fr/",
+      "urldate": "2026-12-23"
+    },
+    {
+      "id": "cypari2026",
+      "title": "cypari2",
+      "authors": "SageMath developers",
+      "year": 2026,
+      "used_for": "Python interface to PARI, locally patched for PARI 2.19.1.",
+      "venue": "Software",
+      "version": "2.2.4 plus local signature patch",
+      "url": "https://github.com/sagemath/cypari2",
+      "urldate": "2026-12-23"
+    },
+    {
+      "id": "python2026",
+      "title": "Python",
+      "authors": "Python Software Foundation",
+      "year": 2026,
+      "used_for": "Runtime for all scripts.",
+      "venue": "Software",
+      "version": "3.12.16"
+    },
+    {
+      "id": "pytest2026",
+      "title": "pytest",
+      "authors": "pytest developers",
+      "year": 2026,
+      "used_for": "Targeted repository tests.",
+      "venue": "Software",
+      "version": "9.2.0"
+    },
+    {
+      "id": "sympy2026",
+      "title": "SymPy",
+      "authors": "SymPy developers",
+      "year": 2026,
+      "used_for": "Integer factorization in the independent audit.",
+      "venue": "Software",
+      "version": "1.14.0"
+    },
+    {
+      "id": "jsonschema2026",
+      "title": "jsonschema",
+      "authors": "jsonschema contributors",
+      "year": 2026,
+      "used_for": "Response schema validation.",
+      "venue": "Software",
+      "version": "4.26.0"
+    },
+    {
+      "id": "lean2026",
+      "title": "Lean 4",
+      "authors": "Lean developers",
+      "year": 2026,
+      "used_for": "Version check only. No Lean proof was used.",
+      "venue": "Software",
+      "version": "4.37.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+      "url": "https://github.com/leanprover/lean4",
+      "urldate": "2026-12-23"
+    }
+  ]
+}

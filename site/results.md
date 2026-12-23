@@ -790,13 +790,15 @@ A p-adic method on curves that cover each bin closes 59 more bins in 101 to 150,
 
 **Status:** `COMPUTATIONAL`
   
-**Depends on:** R-030 (COMPUTATIONAL); R-020 (COMPUTATIONAL); docs/math/covering-exclusions.md (PROVED-PREPRINT); docs/math/covering-qc-root-counts.md (corrected after two reviews; not reviewed again) (COMPUTATIONAL); docs/math/covering-qc-local-sets.md (Theorem 2.1′; corrected after two reviews; not reviewed again) (COMPUTATIONAL); Bianchi (2020) local height tables and quadratic Chabauty for bielliptic curves (PROVED-PEER)
+**Depends on:** R-030 (COMPUTATIONAL); R-020 (COMPUTATIONAL); docs/math/covering-exclusions.md (PROVED-PREPRINT); docs/math/covering-qc-root-counts.md (corrected after two reviews; confirmed in the review of R-032) (COMPUTATIONAL); docs/math/covering-qc-local-sets.md (Theorem 2.1′; corrected after two reviews; confirmed in the review of R-032) (COMPUTATIONAL); Bianchi (2020) local height tables and quadratic Chabauty for bielliptic curves (PROVED-PEER)
   
 **Sources:** Bianchi (2020), p-adic sigma functions and heights on bielliptic curves [bianchi2020]; Bianchi, Padurariu (2022), rank 2 genus 2 bielliptic curves in the LMFDB [bianchipadurariu2022]; Bruin, Stoll (2010), the Mordell–Weil sieve [bruinstoll2010]; Cipollini (2026), covering curves on the fibers with m ≤ 100 [cipollini2026]
   
 **Produced by:** Claude (Anthropic), model Claude Opus 5.5
   
 **Checked by:** Claude (Anthropic), model Claude Opus 5.5: tests/test_covering_qc_proved.py (the job list, the other_classes guard, one fiber end to end); tests/test_r032_counts.py reproduces the counts and open lists; the whole batch run twice from scratch with identical rows. Outcome: consistent (not an independent review).
+  
+**Checked by:** ChatGPT (OpenAI), selector 6 Luna, effort Extra High: independent review of commit e7eacdc: corrections read and tested, local sets and all 59 rows rerun, models and sieve conditions audited, changed residues on (121, 42) lifted by a separate p-adic route, census recomputed. Outcome: confirmed.
   
 **Scope:** Bielliptic quadratic Chabauty follows [bianchi2020] and [bianchipadurariu2022], the sieve [bruinstoll2010]; covering curves for m ≤ 100 are in [cipollini2026]. No per-fiber results for 101 ≤ m ≤ 150 found besides this project's. See reports/literature/2026-12-23-novelty-review-r032.md.
   

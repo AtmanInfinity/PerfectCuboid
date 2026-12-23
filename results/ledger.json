@@ -2263,7 +2263,7 @@
         {
           "kind": "report",
           "path": "reports/cycles/cycle-18.md",
-          "sha256": "eef3c4982aa1971656ff8f870983a1a936ecbfe915539327a20843e97dcca783"
+          "sha256": "3e3cccff1df1efc89b4f9202f9cf16db0341d31cafc63baa05429e9c24af228d"
         }
       ],
       "produced_by": [
@@ -2372,7 +2372,7 @@
         {
           "kind": "report",
           "path": "reports/cycles/cycle-18.md",
-          "sha256": "eef3c4982aa1971656ff8f870983a1a936ecbfe915539327a20843e97dcca783"
+          "sha256": "3e3cccff1df1efc89b4f9202f9cf16db0341d31cafc63baa05429e9c24af228d"
         }
       ],
       "produced_by": [
@@ -2486,7 +2486,7 @@
         {
           "kind": "report",
           "path": "reports/cycles/cycle-18.md",
-          "sha256": "eef3c4982aa1971656ff8f870983a1a936ecbfe915539327a20843e97dcca783"
+          "sha256": "3e3cccff1df1efc89b4f9202f9cf16db0341d31cafc63baa05429e9c24af228d"
         },
         {
           "kind": "script",
@@ -2616,7 +2616,7 @@
         {
           "kind": "report",
           "path": "reports/cycles/cycle-18.md",
-          "sha256": "eef3c4982aa1971656ff8f870983a1a936ecbfe915539327a20843e97dcca783"
+          "sha256": "3e3cccff1df1efc89b4f9202f9cf16db0341d31cafc63baa05429e9c24af228d"
         },
         {
           "kind": "script",
@@ -2745,7 +2745,7 @@
         {
           "kind": "report",
           "path": "reports/cycles/cycle-18.md",
-          "sha256": "eef3c4982aa1971656ff8f870983a1a936ecbfe915539327a20843e97dcca783"
+          "sha256": "3e3cccff1df1efc89b4f9202f9cf16db0341d31cafc63baa05429e9c24af228d"
         },
         {
           "kind": "script",
@@ -2879,7 +2879,7 @@
         {
           "kind": "report",
           "path": "reports/cycles/cycle-18.md",
-          "sha256": "eef3c4982aa1971656ff8f870983a1a936ecbfe915539327a20843e97dcca783"
+          "sha256": "3e3cccff1df1efc89b4f9202f9cf16db0341d31cafc63baa05429e9c24af228d"
         },
         {
           "kind": "script",
@@ -2940,11 +2940,11 @@
           "status": "PROVED-PREPRINT"
         },
         {
-          "ref": "docs/math/covering-qc-root-counts.md (corrected after two reviews; not reviewed again)",
+          "ref": "docs/math/covering-qc-root-counts.md (corrected after two reviews; confirmed in the review of R-032)",
           "status": "COMPUTATIONAL"
         },
         {
-          "ref": "docs/math/covering-qc-local-sets.md (Theorem 2.1′; corrected after two reviews; not reviewed again)",
+          "ref": "docs/math/covering-qc-local-sets.md (Theorem 2.1′; corrected after two reviews; confirmed in the review of R-032)",
           "status": "COMPUTATIONAL"
         },
         {
@@ -3031,12 +3031,12 @@
         {
           "kind": "report",
           "path": "docs/math/covering-qc-root-counts.md",
-          "sha256": "0244c4259bc4e7a0fad0376804b7fe44d29201222694aa76950406eb4d7ba630"
+          "sha256": "31b15871df86632ebc5b8162a30001b69db3e50796939ca3d4a16c881181f09c"
         },
         {
           "kind": "report",
           "path": "docs/math/covering-qc-local-sets.md",
-          "sha256": "9918b8ce3d31afee3ee4d1c4f181a749845f59ba9be973a12dd3d14012d80d3f"
+          "sha256": "45490b2ed090fdfc7c68a4d5269bf745f47ebd155e2464ff132040164827dcd4"
         },
         {
           "kind": "report",
@@ -3046,7 +3046,7 @@
         {
           "kind": "report",
           "path": "reports/cycles/cycle-18.md",
-          "sha256": "eef3c4982aa1971656ff8f870983a1a936ecbfe915539327a20843e97dcca783"
+          "sha256": "3e3cccff1df1efc89b4f9202f9cf16db0341d31cafc63baa05429e9c24af228d"
         }
       ],
       "produced_by": [
@@ -3058,6 +3058,12 @@
           "method": "tests/test_covering_qc_proved.py (the job list, the other_classes guard, one fiber end to end); tests/test_r032_counts.py reproduces the counts and open lists; the whole batch run twice from scratch with identical rows",
           "outcome": "consistent (not an independent review)",
           "evidence": "tests/test_r032_counts.py"
+        },
+        {
+          "by": "ChatGPT (OpenAI), selector 6 Luna, effort Extra High",
+          "method": "independent review of commit e7eacdc: corrections read and tested, local sets and all 59 rows rerun, models and sieve conditions audited, changed residues on (121, 42) lifted by a separate p-adic route, census recomputed",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-23T1624-chatgpt-review-r032/REPORT.md"
         }
       ],
       "first_cycle": 18,
@@ -3154,7 +3160,7 @@
         {
           "kind": "report",
           "path": "reports/cycles/cycle-18.md",
-          "sha256": "eef3c4982aa1971656ff8f870983a1a936ecbfe915539327a20843e97dcca783"
+          "sha256": "3e3cccff1df1efc89b4f9202f9cf16db0341d31cafc63baa05429e9c24af228d"
         }
       ],
       "produced_by": [
