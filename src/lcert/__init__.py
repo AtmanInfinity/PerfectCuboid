@@ -270,6 +270,15 @@ def apgen_args(pari, E, lo, hi):
     return head, tail
 
 
+def _fsync_path(path):
+    """fsync a file or a folder (for a folder: its entries, so a rename survives a crash)."""
+    fd = os.open(path, os.O_RDONLY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
 def private_cache_dir(cache):
     """cache, created private to the user (mode 700) or made so if it already exists and is ours; a
     folder owned by someone else is not used, and a new private temporary folder is returned instead.
@@ -319,10 +328,14 @@ def run_sum_apgen(pari, E, N, B, Qd, workers=1):
                         codes[i] = subprocess.call(head + [str(chunks[i][0]), str(chunks[i][1])] + tail,
                                                    stdout=f, stderr=aerr)
                     if codes[i] == 0:
+                        _fsync_path(path(i) + ".part")          # durable before the name changes
                         with open(path(i) + ".sha256.part", "w") as g:
                             g.write(_sha256_file(path(i) + ".part") + "\n")
+                            g.flush()
+                            os.fsync(g.fileno())
                         os.replace(path(i) + ".sha256.part", path(i) + ".sha256")
                         os.replace(path(i) + ".part", path(i))
+                        _fsync_path(cache)                       # and the new names themselves
             except (OSError, subprocess.SubprocessError):   # fail, never hang: the reader waits on done[i]
                 codes[i] = -2
             finally:
