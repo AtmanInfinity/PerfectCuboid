@@ -69,8 +69,15 @@ Lagrange's theorem (m divides #E(F_p)) and Hasse's bound then leave N as the onl
    times slower than verified-lcalc's check (7 to 27 ms per prime): Mathlib's symmetric addition
    formulas use many more multiplications than the usual ones, and the arithmetic is still general
    purpose. Points must be stored as triples, since closures recompute entries (exponential time).
-   Next: 64-bit modular arithmetic proved equal to arithmetic in ZMod p, and the cheaper standard
-   formulas proved equal to Mathlib's (up to scaling).
+   Then: residues modulo p < 2³² in 64-bit words, made a commutative ring whose map to ZMod p is a
+   proved injective ring homomorphism (`toZMod_injective`); the point operations proved to commute
+   with injective ring maps (`map_smul3`); and `wordCheck`, the check with its point tests on words,
+   proved to return what `fastCheck` returns (`wordCheck_eq`, so `wordCheck_sound`). It is 3 times
+   faster than `fastCheck` (8.5 ms per prime near 10⁹) but still about 4 times slower than
+   verified-lcalc's check: the point code is generic over rings, so compiled words are boxed and
+   every operation allocates, and the symmetric formulas are long.
+   Next: a monomorphic word version of the point operations and the cheaper standard formulas,
+   each proved equal to the current ones.
 4. **Fast checker**: 64-bit modular arithmetic and point operations, proved equal to Mathlib's
    (following hex-ecpp-theory), and primality of the factors q of N (Hex's verified certificates,
    or trial division by a checked table of primes up to 65,536).
