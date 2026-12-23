@@ -28,22 +28,50 @@ $x^2 = s$ exists iff $s$ and $c\prod_i (s - r_i)$ are nonzero squares in $\mathb
 have even valuation and quadratic-residue leading unit. For $s = z + q^t u$ ($u$ a unit) these
 conditions depend only on $u \bmod q$ once no cancellation occurs ($v(s - r) = t$ exactly). ∎
 
-**Claim C (dependence) [W].** At an odd prime of multiplicative reduction $I_m$, $\lambda_q(Q_i)$ is
-a function of the valuations $v(X(Q_i) - e_j)$ only. By Part 1 these are affine in the valuation
-vector $V(s) = (v(s), v(s - r_1), v(s - r_2), v(s - r_3))$, so $\Delta_q$ is a function of $V(s)$.
-*Reduction to standard facts.* By [cremonaprickettsiksek2005, Prop. 5], credited there to
-[silverman1988, pp. 351–354], in the normalisation of Lemma A: $\lambda_q(Q) = \max(0, -v(x(Q)))$
-for $Q \in E_0(\mathbb{Q}_q)$, and $\lambda_q(Q) = -i(m - i)/m$ for $Q$ on the $i$-th component. Two
-lemmas then give C, both still to be written out [W]: (1) $Q$ reduces to the node exactly when
-$v(X - e_a) > 0$ and $v(X - e_b) > 0$ for the two 2-torsion $x$-coordinates that meet mod $q$;
-(2) for $Q$ on the $i$-th component, $v(2y + a_1 x + a_3) = \min(i, m - i)$ (Tate parametrisation,
-over an unramified quadratic extension in the non-split case), and at odd $q$ this valuation is
-$\tfrac12 \sum_j v(X - e_j)$. As $-i(m - i)/m$ is unchanged by $i \mapsto m - i$, this gives
-$\lambda_q(Q) = -M(m - M)/m$ with $M = \min(v(2y + a_1 x + a_3), m/2)$. *Check:* 14,309 integral
-$q$-adic points on eight $I_m$ curves ($m = 4, 8, 12$; split and non-split), 2,385 of them off
-$E_0$: in every case the value from Lemma A equals $-M(m - M)/m$. No pattern of $V(s)$ in the
-enumeration gave two values. At $q = 2$ with additive reduction ($I_m^*$) Prop. 5(e) gives a value
-that is not a function of $V(s)$ alone, so $q = 2$ relies on Claim E.
+**Claim C (dependence).** At an odd prime $q$ where $E_{im}$ has multiplicative reduction $I_m$,
+$\lambda_q(Q_i)$ is a function of the valuations $v(X(Q_i) - e_j)$ only. By Part 1 these are affine
+in the valuation vector $V(s) = (v(s), v(s - r_1), v(s - r_2), v(s - r_3))$, so $\Delta_q$ is a
+function of $V(s)$.
+
+*Proof.* Work on the minimal model $E = E_{im}$ at $q$, with $e_1, e_2, e_3$ the $x$-coordinates of
+its 2-torsion points, so that $(2y + a_1 x + a_3)^2 = 4\prod_j (x - e_j)$. The $e_j$ are $q$-integral,
+since a torsion point whose order is not a power of $q$ has integral coordinates on a minimal model
+[silverman2009, Thm. VII.3.4]. By [cremonaprickettsiksek2005, Prop. 5], credited there to
+[silverman1988, pp. 351–354], in the normalisation of Lemma A: $\lambda_q(Q) = \max(0, -v(x(Q)))$ for
+$Q \in E_0(\mathbb{Q}_q)$, and $\lambda_q(Q) = -i(m - i)/m$ for $Q$ on the $i$-th component.
+
+*Lemma C1 (which points leave $E_0$).* Multiplicative reduction at odd $q$ means the cubic
+$\prod_j (x - e_j)$ has exactly a double root mod $q$: say $e_a \equiv e_b \not\equiv e_c$. A point
+with $v(X) < 0$ reduces to $O$, so lies in $E_0$. An integral point reduces to the node exactly
+when $X \equiv e_a$ and $2y + a_1 x + a_3 \equiv 0 \pmod q$; the second follows from the first,
+since then two factors of $4\prod_j (X - e_j)$ are divisible by $q$. So $Q \notin E_0$ if and only
+if $v(X - e_a) > 0$. ∎
+
+*Lemma C2 (the component from $\psi_2$).* If $Q$ lies on the $i$-th component, $0 < i < m$, then
+$v(2y + a_1 x + a_3) \ge \min(i, m - i)$, with equality when $i \ne m/2$. *Proof.* Pass to the
+unramified quadratic extension $L$ if the reduction is non-split; this changes neither $v$ nor the
+local height in the normalisation used. By Tate's parametrisation [silverman1994, Ch. V],
+$E(L) \cong L^\times / q_T^{\mathbb{Z}}$ with $v(q_T) = m$, the $i$-th component is
+$\{u : v(u) = i\}$ modulo $q_T^{\mathbb{Z}}$, and on the model $y^2 + xy = x^3 + a_4 x + a_6$ of the
+Tate curve (minimal, and isomorphic to $E$ over $L$ by a change of coordinates with unit scaling,
+which multiplies $2y + a_1 x + a_3$ by a unit),
+$$2y + x = \sum_{n \in \mathbb{Z}} f(q_T^n u), \qquad f(w) = \frac{w(1 + w)}{(1 - w)^3},$$
+the constant series in $x$ and $y$ cancelling. For $0 < v(u) = i < m$, $v(q_T^n u) = nm + i$;
+$v(f(w)) = v(w)$ when $v(w) > 0$ and $v(f(w)) = -v(w)$ when $v(w) < 0$. The two smallest valuations
+are $i$ (from $n = 0$) and $m - i$ (from $n = -1$), and all others are larger. ∎
+
+Since $-i(m - i)/m$ is unchanged by $i \mapsto m - i$, C1 and C2 give: $\lambda_q(Q) =
+\max(0, -v(X))$ if $v(X - e_a) \le 0$, and $\lambda_q(Q) = -M(m - M)/m$ with
+$M = \min(\tfrac12 \sum_j v(X - e_j),\, m/2)$ otherwise (at odd $q$,
+$v(2y + a_1 x + a_3) = \tfrac12 \sum_j v(X - e_j)$; when $i = m/2$ both sides give $M = m/2$).
+Every quantity here is a valuation $v(X - e_j)$ (with $v(X) = v(X - e_j)$ when negative). ∎
+
+*Check.* 14,309 integral $q$-adic points on eight $I_m$ curves ($m = 4, 8, 12$; split and
+non-split), 2,385 of them off $E_0$: in every case the value from Lemma A equals the formula above
+(`test_node_points_follow_the_multiplicative_formula` repeats this on one $I_8$ curve). No pattern
+of $V(s)$ in the enumeration gave two values. At $q = 2$ with additive reduction ($I_m^*$),
+[cremonaprickettsiksek2005, Prop. 5(e)] gives a value that is not a function of $V(s)$ alone, so
+$q = 2$ relies on Claim E.
 
 **Claim D (tails) [W].** Along $s = z + q^t u$, for $t > v_{\max}$ only one coordinate of $V(s)$
 moves, and once $t \ge v_{\max} + \lceil N/2 \rceil + 1$ ($I_N$ the worse of the two reductions)
@@ -65,7 +93,7 @@ every tail was constant; the $q = 2$ sets did not change from $K = 6$ to $K = 12
 earlier outside the sets ((101, 4) and (104, 5)) came only from patterns with no point of
 $X(\mathbb{Q}_q)$ (Lemma B).
 
-**Still needed before use:** write the two lemmas of C, and D and E; points with
+**Still needed before use:** write D and E; points with
 $Q_1 = O$ or $Q_2 = O$ (the rational Weierstrass and pole points) handled as in gap (a)'s
 item (3); an independent review. Points where $n_i Q_i = O$ with $Q_i \neq O$ are
 skipped by Lemma A; $\lambda_q$ is continuous there, so their values are those of nearby $s$ with
