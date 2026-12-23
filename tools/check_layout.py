@@ -41,6 +41,7 @@ NAME_OK = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
 # Names required by tools or kept exactly as an outside contributor supplied them.
 NAME_EXEMPT = {
     "README.md",
+    "AGENTS.md",
     "LICENSE",
     "LICENSES",
     "CITATION.cff",
