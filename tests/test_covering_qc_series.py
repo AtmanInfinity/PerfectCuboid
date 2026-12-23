@@ -32,3 +32,17 @@ def test_ordinary_disk(pari):
 def test_weierstrass_disk(pari):
     cs.configure(pari, n_terms=40, prec=40)
     _check(cs.weierstrass_disk(101, 4, "X_pm", 11, 4))
+
+
+def test_proved_candidates_and_sieve_on_101_4(pari):
+    """With proved root counts the candidate set for the sieve is run_qc's, and the sieve ends at 0."""
+    from covering_qc import CoveringQC, mw_sieve
+
+    cs.configure(pari)
+    qc = CoveringQC(pari, 101, 4, "X_pm", 11, prec=14, terms=18)
+    M1o, M2o, old, _ = qc.run_qc(use_symmetry=True)
+    M1, M2, new, _ = cs.run_qc_proved(qc)
+    assert (M1, M2) == (M1o, M2o)
+    assert new == old
+    assert len(new) == 84
+    assert not mw_sieve(qc, M1, M2, new)[2]

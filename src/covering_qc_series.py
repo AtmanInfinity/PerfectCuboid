@@ -256,13 +256,17 @@ def lam_and_log_w(p, Em, qx, qy):
 
 
 
-def ordinary_disk(m, n, family, p, x0):
-    """Proved root classes and k pairs on an ordinary residue disk x = x0 + pT, with the old code's for comparison."""
+def ordinary_disk(m, n, family, p, x0, ys=None):
+    """Proved root classes and k pairs on an ordinary residue disk x = x0 + pT, with the old code's for comparison.
+    ys: if given, the branch of Y with Y(0) = ys mod p (as covering_qc.run_qc chooses it)."""
     out = {"targets": []}
     qc = CoveringQC(pari, m, n, family, p, prec=PREC - 6, terms=N)
     c, roots = qc.c, qc.roots
     r1, r2, r3 = roots
     X, Y, y0 = disk_coords(pari, qc.f, p, x0)
+    if ys is not None and int(pari.lift(y0 + pari(f"O({p})"))) % p != ys % p:
+        Y, y0 = Y.scale(-1), -y0
+        assert int(pari.lift(y0 + pari(f"O({p})"))) % p == ys % p
     kA = qc.k_pair[0]
     T1m, T2m = qc._T_pts(kA)
     R = r1 * r2 * r3
@@ -300,7 +304,7 @@ def ordinary_disk(m, n, family, p, x0):
                 kv = pari.subst(pari.truncate(Lser), "T", rt) / qc.logG[i]
                 kk.append(None if int(pari.valuation(kv, p)) < 0 else int(pari.lift(kv + pari(f"O({p}^2)"))) % p**2)
             olds.append(tuple(kk))
-        out["targets"].append({"bound": bound, "classes": rts, "message": msg, "k_proved": sorted(map(str, mine)), "k_old": sorted(map(str, olds)), "same": sorted(map(str, mine)) == sorted(map(str, olds))})
+        out["targets"].append({"k_pairs": list(mine), "bound": bound, "classes": rts, "message": msg, "k_proved": sorted(map(str, mine)), "k_old": sorted(map(str, olds)), "same": sorted(map(str, mine)) == sorted(map(str, olds))})
     return out
 
 
@@ -377,5 +381,107 @@ def weierstrass_disk(m, n, family, p, x0):
                 kv = pari.subst(pari.truncate(Lser), "T", rt) / qc.logG[i]
                 kk.append(None if int(pari.valuation(kv, p)) < 0 else int(pari.lift(kv + pari(f"O({p}^2)"))) % p**2)
             olds.append(tuple(kk))
-        out["targets"].append({"bound": bound, "classes": rts, "message": msg, "k_proved": sorted(map(str, mine)), "k_old": sorted(map(str, olds)), "same": sorted(map(str, mine)) == sorted(map(str, olds))})
+        out["targets"].append({"k_pairs": list(mine), "bound": bound, "classes": rts, "message": msg, "k_proved": sorted(map(str, mine)), "k_old": sorted(map(str, olds)), "same": sorted(map(str, mine)) == sorted(map(str, olds))})
     return out
+
+
+def run_qc_proved(qc, use_symmetry=True):
+    """covering_qc.CoveringQC.run_qc with the root handling replaced by proved counts.
+
+    The torsion tables, the residue disks visited, the symmetries and the CRT combination are those of
+    run_qc (src/covering_qc.py is kept unchanged: the R-019 record pins it); only the pairs
+    (k1, k2) mod p^2 come from verify_roots and refine_for_k instead of approximate roots. Returns
+    (M1, M2, candidates, meta) for covering_qc.mw_sieve. Needs configure() for each disk kind; set by
+    the caller as n_ord and n_w (terms, prec)."""
+    import math
+
+    from covering_qc import _crt_combine
+
+    p = qc.p
+    kA, kB = qc.k_pair
+    Ep = {i: pari.ellinit(qc.Em[i], p) for i in (1, 2)}
+
+    def red_pt(i, P):
+        if list(P) == [0]:
+            return pari("[0]")
+        if (P[0] != 0 and int(pari.valuation(P[0], p)) < 0) or (P[1] != 0 and int(pari.valuation(P[1], p)) < 0):
+            return pari("[0]")
+        return [pari(f"Mod({int(pari.lift(P[0] + pari(f'O({p})'))) % p},{p})"),
+                pari(f"Mod({int(pari.lift(P[1] + pari(f'O({p})'))) % p},{p})")]
+
+    Gp = {i: red_pt(i, qc.G[i]) for i in (1, 2)}
+    ord_Gp = {i: int(pari.ellorder(Ep[i], Gp[i])) for i in (1, 2)}
+    tors_p = {i: [red_pt(i, T) for T in qc.tors[i]] for i in (1, 2)}
+    pt_to_kt = {1: {}, 2: {}}
+    for i in (1, 2):
+        cur = pari("[0]")
+        for k in range(ord_Gp[i]):
+            for ti, tp in enumerate(tors_p[i]):
+                pt_to_kt[i].setdefault(str(pari.elladd(Ep[i], cur, tp)), []).append((k, ti))
+            cur = pari.elladd(Ep[i], cur, Gp[i])
+    f0 = int(pari.subst(qc.f, "x", 0)) % p
+    if f0 == 0 or pari.kronecker(f0, p) != -1:
+        raise ValueError("x=0 has Q_p points")
+    if pari.kronecker(qc.c % p, p) != -1:
+        raise ValueError("x=inf has Q_p points")
+    pe = p * p
+    M1, M2 = math.lcm(pe, ord_Gp[1]), math.lcm(pe, ord_Gp[2])
+    candidates = set()
+    unproved = 0
+
+    def add(a1, t1, a2, t2, sym_x, sym_y):
+        candidates.add((a1 % M1, t1, a2 % M2, t2))
+        if sym_y:
+            candidates.add(((-a1) % M1, qc.tors_neg[1][t1], (-a2) % M2, qc.tors_neg[2][t2]))
+        if sym_x:
+            candidates.add((a1 % M1, t1, (-a2) % M2, qc.tors_neg[2][t2]))
+            if sym_y:
+                candidates.add(((-a1) % M1, qc.tors_neg[1][t1], a2 % M2, t2))
+
+    w_a, w_b = qc.w_xs
+    w_map = {xw % p: (xw, k_use) for xw, k_use in ((w_a, kB), (-w_a, kB), (w_b, kA), (-w_b, kA))}
+    prod_r = qc.roots[0] * qc.roots[1] * qc.roots[2]
+    x_end = (p - 1) // 2 + 1 if use_symmetry else p
+    for x0 in range(1, x_end):
+        fx = int(pari.subst(qc.f, "x", x0)) % p
+        if fx == 0:
+            x_exact, _ = w_map[x0]
+            P1_0 = red_pt(1, pari.ellchangepoint([qc.c * x_exact**2, 0], qc.ch1))
+            P2_0 = red_pt(2, pari.ellchangepoint([-qc.c * (prod_r // (x_exact**2)), 0], qc.ch2))
+            kt1, kt2 = pt_to_kt[1].get(str(P1_0), []), pt_to_kt[2].get(str(P2_0), [])
+            if not kt1 or not kt2:
+                continue
+            configure(pari, *run_qc_proved.n_w)
+            res = weierstrass_disk(qc.m, qc.n, qc.family, p, x0)
+            sym = (use_symmetry, False)
+        else:
+            if pari.kronecker(fx, p) != 1:
+                continue
+            ys = int(pari.sqrt(pari(f"Mod({fx},{p})")).lift())
+            if not use_symmetry:
+                raise NotImplementedError("use_symmetry=False is not ported")
+            P1_0 = red_pt(1, pari.ellchangepoint([qc.c * x0**2, qc.c * ys], qc.ch1))
+            P2_0 = red_pt(2, pari.ellchangepoint([-qc.c * prod_r * pow(x0, -2, p), qc.c * prod_r * ys * pow(x0, -3, p)], qc.ch2))
+            kt1, kt2 = pt_to_kt[1].get(str(P1_0), []), pt_to_kt[2].get(str(P2_0), [])
+            if not kt1 or not kt2:
+                continue
+            configure(pari, *run_qc_proved.n_ord)
+            res = ordinary_disk(qc.m, qc.n, qc.family, p, x0, ys=ys)
+            sym = (use_symmetry, use_symmetry)
+        for t in res["targets"]:
+            if t["classes"] is None or t["bound"] is None:
+                unproved += 1
+                continue
+            for k1, k2 in t["k_pairs"]:
+                if k1 is None or k2 is None:
+                    continue
+                for a1, t1 in _crt_combine(k1 % pe, pe, kt1, ord_Gp[1], M1):
+                    for a2, t2 in _crt_combine(k2 % pe, pe, kt2, ord_Gp[2], M2):
+                        add(a1, t1, a2, t2, *sym)
+    if unproved:
+        raise ValueError(f"{unproved} targets without a proved root count")
+    return M1, M2, candidates, {"ord_Gp": ord_Gp}
+
+
+run_qc_proved.n_ord = (18, 30)
+run_qc_proved.n_w = (40, 40)

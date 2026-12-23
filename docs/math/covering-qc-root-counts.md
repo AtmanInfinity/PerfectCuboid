@@ -104,5 +104,14 @@ holds on every disk with points of three more fibers at $p = 11$: (101, 56) $X_{
 1,944 targets), (101, 84) $X_\pm$ (8 disks, 396 targets) and (104, 53) $X_\pm$ (8 disks, 528 targets),
 with no target left unproved.
 
+**The sieve on proved input.** `run_qc_proved` in
+[`src/covering_qc_series.py`](../../src/covering_qc_series.py) is `CoveringQC.run_qc` with only the root
+handling replaced by the proved counts ([`src/covering_qc.py`](../../src/covering_qc.py) stays as the
+`R-019` record pins it). On (101, 4) $X_\pm$ at $p = 11$ it gives the same 84 candidates as the old
+code, and `mw_sieve` on them ends with no survivors (primes 929, 947, 167, 2909, 2963). If both repairs and
+the rest of the `R-019` pipeline (the covering classes, the Mordell–Weil generators and their
+saturation) hold up under review, this excludes the fiber (101, 4), on which every attached curve has
+root number $-1$ (see [`parity-triage.md`](parity-triage.md)). It is not counted now.
+
 **Still needed before use:** the same runs on the remaining fibers and families, and an
 independent review.
