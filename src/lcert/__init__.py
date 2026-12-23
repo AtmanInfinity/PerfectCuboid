@@ -270,6 +270,17 @@ def apgen_args(pari, E, lo, hi):
     return head, tail
 
 
+def private_cache_dir(cache):
+    """cache, created private to the user (mode 700) or made so if it already exists and is ours; a
+    folder owned by someone else is not used, and a new private temporary folder is returned instead.
+    (Review of 2026-12-23: makedirs(exist_ok=True) leaves an existing folder's mode unchanged.)"""
+    os.makedirs(cache, mode=0o700, exist_ok=True)
+    if os.stat(cache).st_uid != os.getuid():
+        return tempfile.mkdtemp(prefix="lcert_ap_")
+    os.chmod(cache, 0o700)
+    return cache
+
+
 def run_sum_apgen(pari, E, N, B, Qd, workers=1):
     """None if apgen fails (then nothing from this attempt is used).
 
@@ -282,10 +293,7 @@ def run_sum_apgen(pari, E, N, B, Qd, workers=1):
     import threading
     head, tail = apgen_args(pari, E, 2, B)
     k = int(pari.primepi(B))
-    cache = ap_cache_dir(head + [str(B)] + tail)
-    os.makedirs(cache, mode=0o700, exist_ok=True)
-    if os.stat(cache).st_uid != os.getuid():          # not ours: count afresh in a private folder
-        cache = tempfile.mkdtemp(prefix="lcert_ap_")
+    cache = private_cache_dir(ap_cache_dir(head + [str(B)] + tail))
     chunks = ap_chunks(B)
     done = [threading.Event() for _ in chunks]
     codes = [None] * len(chunks)

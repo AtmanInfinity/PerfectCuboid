@@ -169,3 +169,16 @@ def test_e2b_curve_agrees_with_pari(pari):
     assert int(pari.ellrootno(E)) == 1 and int(pari.elltors(E)[0]) == 16
     r = certify(pari, E, tail=1e-9)
     assert r["certified"] and abs(r["S"] - float(pari.ellL1(E))) < 1e-7
+
+
+def test_existing_cache_folder_is_made_private(tmp_path):
+    """An existing cache folder of ours with a wider mode is narrowed to 700 (review of 2026-12-23)."""
+    import os
+    import stat
+
+    from lcert import private_cache_dir
+    d = tmp_path / "cache"
+    d.mkdir(mode=0o755)
+    os.chmod(d, 0o755)
+    assert private_cache_dir(str(d)) == str(d)
+    assert stat.S_IMODE(os.stat(d).st_mode) == 0o700
