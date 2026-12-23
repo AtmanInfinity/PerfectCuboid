@@ -60,6 +60,17 @@ Lagrange's theorem (m divides #E(F_p)) and Hasse's bound then leave N as the onl
    numbers). That decides step 4: projective (Jacobian) formulas with no inverses, on 64-bit words,
    proved to agree with Mathlib's Jacobian formulas, whose agreement with the group law Mathlib
    already proves.
+
+   Progress (scratch project, not yet in the repository): runnable Jacobian doubling, addition and
+   scalar multiplication over any field, proved to give the group law (`toAffine_add'`,
+   `smul'_spec`), and a checker `fastCheck` proved to return exactly what `pointOrderTraceCheck`
+   returns (`fastCheck_eq`), so verified-lcalc's soundness theorem applies to it. Only Lean's three
+   standard axioms are used. It accepts the same certificates and rejects a wrong a_p, but is 5 to 9
+   times slower than verified-lcalc's check (7 to 27 ms per prime): Mathlib's symmetric addition
+   formulas use many more multiplications than the usual ones, and the arithmetic is still general
+   purpose. Points must be stored as triples, since closures recompute entries (exponential time).
+   Next: 64-bit modular arithmetic proved equal to arithmetic in ZMod p, and the cheaper standard
+   formulas proved equal to Mathlib's (up to scaling).
 4. **Fast checker**: 64-bit modular arithmetic and point operations, proved equal to Mathlib's
    (following hex-ecpp-theory), and primality of the factors q of N (Hex's verified certificates,
    or trial division by a checked table of primes up to 65,536).
