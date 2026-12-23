@@ -122,3 +122,16 @@ earlier calculator address at the University of Sydney; this project uses magma-
 4. **Same status rules.** Results keep the status they would have had through the front door (for
    example, Magma results stay CONDITIONAL and cite the Magma paper), and an independent check still
    needs an independent method.
+
+### Routes that worked (2026-12-23)
+
+| Needed | Usual source, and what went wrong | Route that worked |
+| --- | --- | --- |
+| PARI 2.19.1 library and C headers | pari.math.u-bordeaux.fr resets connections from the cloud machine | conda-forge `pari=2.19.1` (headers in `include/pari/`); `pip install cypari2` bundles the library only |
+| gp2c for PARI 2.19 | the PARI site; no conda-forge package | the `passagemath-pari` wheel (PyPI) ships `gp` 2.19.1 and `gp2c`; Ubuntu's `pari-gp2c` pairs with PARI 2.15 only |
+| SageMath (for third-party Sage code) | no system Sage | `pip install passagemath-standard` (Sage 10.8); `--pre passagemath-standard==10.10.1a1` for Sage 10.10; conda-forge `sage` 10.10 |
+| mwrank / eclib | the Warwick pages | `pip install passagemath-eclib` (binary `sage_wheels/bin/mwrank`) |
+| Magma | the old University of Sydney calculator (offline) | `https://calculator.magma-maths.org/execute` (`src/magma_descent.py`) |
+| Cremona's curve tables | homepages.warwick.ac.uk | github.com/JohnCremona/ecdata (fetch single files; the repository is large) |
+| OpenAlex | the website refuses programs; the API refuses direct requests here | the literature-search skill's own calls |
+| a_p cross-check | — | `pip install sagebrush` (MIT OR Apache-2.0), `src/ap_crosscheck.py` |

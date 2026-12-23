@@ -34,3 +34,11 @@ Measured results behind these points are in [`docs/performance.md`](docs/perform
    not the older University of Sydney address (on 2026-12-23 its page answered 403 and its
    `xml/calculator.xml` endpoint, which SageMath's `magma_free` uses, replied that the calculator is
    unavailable). Its results are CONDITIONAL; cite `bosma1997`.
+10. **When something is out of reach, find the legitimate way round it.** If a site, package,
+    header or version can't be reached, compiled or run here, look for how others have solved it
+    before stopping or rebuilding: an official mirror, another package source (conda-forge, PyPI,
+    a distribution's source archive), a pre-release, a documented interface, or another method that
+    gives the same result. Check its licence and terms, keep within them, and never get past a
+    refusal by switching hosts or identities ("Tool access" in
+    [`agent-citizenship.md`](docs/conventions/agent-citizenship.md)). Record each route that worked
+    in the table there, so the next agent starts from it.

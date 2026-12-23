@@ -15,7 +15,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "7d23e6dd04c7867682164cc9604b1d4cf7cc09491ab8ea8e2fe0eb343b2caf26",
+        "sha256": "92f2e67e9fdb7126d3bf2f070d5d6ae53b8b2cd8412f5309c10d9b6fb59c8392",
         "repositoryPath": "site/integration-surface.json",
         "license": "CC-BY-4.0",
         "spec": "PerfectCuboid-Integration-Surface-1.0.0",
@@ -37,7 +37,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "69b3762996d430ebdae5ccd3ce2a3d4893cdbe2b7e737b19cef56d7d2d62f6f3",
+        "sha256": "e97b2c0c6406aa10554c61a44f2c16d4a405242ad8a4bd514f445b649a56b336",
         "repositoryPath": "site/okf/bundle.json",
         "license": "CC-BY-4.0",
         "spec": "OKF-0.3",
@@ -103,7 +103,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "50ed84401643f7c990555639588a7dcf56a57ec3980bf44ff4d81c8169b4cd39",
+        "sha256": "aa5588cd95efe67ac0d16c729c3cbab794f99a24d396ba377b9a281f83f96712",
         "repositoryPath": "site/ro-crate-metadata.json",
         "license": "CC-BY-4.0",
         "spec": "RO-Crate-1.1",
@@ -257,7 +257,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "1c4fe2d34defbd9596bfb162f9c091e6a5d3a80f0ea40360f157fdd8c280500d",
+        "sha256": "332b46fcc65c05503bcbb155fe02bd161dce228261fe24d692cb6ec00ab8a97d",
         "repositoryPath": "docs/conventions/agent-citizenship.md",
         "license": "CC-BY-4.0",
         "spec": "PerfectCuboid-Governance",

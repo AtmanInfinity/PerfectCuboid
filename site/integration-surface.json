@@ -22,7 +22,7 @@
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "69b3762996d430ebdae5ccd3ce2a3d4893cdbe2b7e737b19cef56d7d2d62f6f3"
+      "sha256": "e97b2c0c6406aa10554c61a44f2c16d4a405242ad8a4bd514f445b649a56b336"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
@@ -32,7 +32,7 @@
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "50ed84401643f7c990555639588a7dcf56a57ec3980bf44ff4d81c8169b4cd39"
+      "sha256": "aa5588cd95efe67ac0d16c729c3cbab794f99a24d396ba377b9a281f83f96712"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -73,7 +73,7 @@
       "id": "agent-citizenship",
       "path": "docs/conventions/agent-citizenship.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/agent-citizenship.md",
-      "sha256": "1c4fe2d34defbd9596bfb162f9c091e6a5d3a80f0ea40360f157fdd8c280500d",
+      "sha256": "332b46fcc65c05503bcbb155fe02bd161dce228261fe24d692cb6ec00ab8a97d",
       "purpose": "Multi-agent stewardship rules, discovery surfaces, OKF/PROV/RO-Crate/FAIR alignment, and A2A deferral policy."
     },
     {
