@@ -50,3 +50,13 @@ def test_stops_after_failures_in_a_row(tmp_path):
     with pytest.raises(SystemExit, match="in a row"):
         run_resumable([(i,) for i in range(30)], ("k",), broken, out, FIELDS, processes=2,
                       fail_fast=0, max_failures_in_a_row=4)
+
+
+def test_census_refuses_a_second_run(tmp_path, monkeypatch):
+    import lcert_census
+    monkeypatch.setenv("TMPDIR", str(tmp_path))
+    first = lcert_census.hold_machine_lock()
+    with pytest.raises(SystemExit, match="another census run"):
+        lcert_census.hold_machine_lock()
+    first.close()
+    lcert_census.hold_machine_lock().close()

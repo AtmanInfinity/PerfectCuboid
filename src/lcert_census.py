@@ -122,6 +122,25 @@ def skip_settled(jobs, out_csv):
     return kept
 
 
+def hold_machine_lock():
+    """Refuse to start while another census run is active on this machine (fail fast).
+
+    Two runs at once share the cores and the memory budget of neither knows about the other; on
+    2026-12-23 that exhausted the machine's memory. The lock is released when the process ends."""
+    import fcntl
+    import os
+    import tempfile
+    path = os.path.join(os.environ.get("TMPDIR", tempfile.gettempdir()), "lcert_census.lock")
+    f = open(path, "w")  # noqa: SIM115 - kept open for the life of the process
+    try:
+        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        raise SystemExit(f"another census run holds {path}; stop it first") from None
+    f.write(str(os.getpid()))
+    f.flush()
+    return f
+
+
 def main():
     ap = argparse.ArgumentParser(description="Certified L(E, 1) != 0 census via src/lcert.")
     ap.add_argument("jobs_csv")
@@ -135,6 +154,7 @@ def main():
     ap.add_argument("--memory-gb", type=float, default=None,
                     help="start a job only while the running jobs' estimated memory fits")
     args = ap.parse_args()
+    lock = hold_machine_lock()  # noqa: F841 - held until the process ends
     build(), build_apgen()     # read and compile the C sources once, here: every job inherits this snapshot
     jobs = jobs_from(args.jobs_csv)
     if args.skip_settled:

@@ -90,6 +90,18 @@ For the largest sums, which run one at a time, two counting processes now share 
 1.7 to 1.8 times faster on an idle machine, with the same output.
 If it ever cannot settle a prime, the driver recomputes the sum from PARI's a_p.
 
+Measured and not adopted: profile-guided optimisation (`gcc -fprofile-use`, trained on two
+curves) gave the same output but used 1.31 times the processor time on four test ranges (2.72 s
+against 2.08 s). A research review's top suggestion, the smallest 2-descent bound over each
+isogeny class, was already in use for every test curve (R-015, R-024, and the `*_iso_upper` columns
+of the covering censuses); a second descent with eclib's mwrank gave no bound below 2 on the R-022
+curves.
+
+A second mistake: a census run that was thought to have stopped was still running when another was
+started, and the two together exhausted the machine's memory; the machine restarted. No row was
+damaged (checked: no malformed rows, no duplicate keys). The census now takes a machine-wide lock
+and refuses to start while another run holds it.
+
 One mistake to record: during the second round, the counter's source began to need the maths
 library while running census processes still used the old build command, so 176 jobs failed to
 compile one after another (no row was written for them, and no wrong value can come from this). They
