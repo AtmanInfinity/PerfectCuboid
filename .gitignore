@@ -5,6 +5,7 @@ _site/
 __pycache__/
 *.pyc
 *.log.jsonl
+*.lock
 # Editors and operating systems
 .DS_Store
 .vscode/

@@ -24,8 +24,9 @@ Measured results behind these points are in [`docs/performance.md`](docs/perform
 6. **Long runs** stay in the foreground of their own process and at lower priority (`nice`) when
    they share the machine; a process sent to the background of a session that ends is killed.
    Resumable batch scripts append one JSON line per finished item.
-7. **Tests that need PARI** need cypari2 in the Python that runs pytest
-   (`pip install cypari2`; it ships PARI 2.19.1). Run targeted tests while working and
+7. **A new machine or session** is set up with `bash tools/setup_cloud.sh` (pinned packages and a
+   short self-test; `--extras` adds the cross-check tools). Tests that need PARI need cypari2 in the
+   Python that runs pytest (its wheel ships PARI 2.19.1). Run targeted tests while working and
    `python3 tools/check_all.py` once per finished batch.
 8. **External tools**: check the licence first ([`agent-citizenship.md`](docs/conventions/agent-citizenship.md),
    rule 5). When a tool's web page is slow or unavailable, see "Tool access" in the same file.
