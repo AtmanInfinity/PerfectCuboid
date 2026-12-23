@@ -45,6 +45,7 @@ def test_proved_candidates_and_sieve_on_101_4(pari):
     M1o, M2o, old, _ = qc.run_qc(use_symmetry=True)
     seen = []                          # every disk must be built with the caller's generators
     real = cs.CoveringQC
+    cs._DISK_QC.clear()
     cs.CoveringQC = lambda *a, **k: seen.append(k.get("gens")) or real(*a, **k)
     try:
         M1, M2, new, _ = cs.run_qc_proved(qc)

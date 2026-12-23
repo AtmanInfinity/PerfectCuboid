@@ -38,6 +38,28 @@ pari = None
 N, PREC, NT = 18, 30, 120
 
 
+_SIGMA, _DISK_QC = {}, {}
+COMPARE = True      # also run the old code's root finder on each disk, for comparison only (not used in the proof)
+
+
+def _sigma(Es, p, n, terms):
+    """sigma_series, computed once per curve and settings (it is the most expensive step, and every disk
+    of one kind uses the same curves and settings; the result is the same either way)."""
+    key = (id(pari), str([Es[i] for i in range(5)]), p, n, terms)
+    if key not in _SIGMA:
+        _SIGMA[key] = sigma_series(pari, Es, p, n, terms)
+    return _SIGMA[key]
+
+
+def _disk_qc(m, n, family, p, gens):
+    """The CoveringQC for the disks of one kind (same settings and generators), built once."""
+    key = (id(pari), m, n, family, p, PREC, N, COMPARE, None if gens is None else tuple(str(gens[i]) for i in (1, 2)))
+    if key not in _DISK_QC:
+        # terms only sizes CoveringQC's own sigma series, which only the old code's comparison uses
+        _DISK_QC[key] = CoveringQC(pari, m, n, family, p, prec=PREC - 6, terms=N if COMPARE else 1, gens=gens)
+    return _DISK_QC[key]
+
+
 def configure(pari_, n_terms=18, prec=30, nt=120):
     """Set the PARI instance, the number of stored terms, the p-adic precision and the series length."""
     global pari, N, PREC, NT
@@ -151,7 +173,7 @@ def lam_and_log(p, Em, qx, qy):
     ratio = -((sx * psis[mm] * psis[mm] - psis[mm - 1] * psis[mm + 1]) * inv(omega))
     tR = ratio * psis[mm]
     check_c_models(p, Em, Es, ch, PREC - 6)
-    L, G = sigma_series(pari, Es, p, PREC - 6, NT + 4)      # enough true terms for n_avail = NT - 1 (checked)
+    L, G = _sigma(Es, p, PREC - 6, NT + 4)      # enough true terms for n_avail = NT - 1 (checked)
     Sser = pari("(L,G,N)->my(z=truncate(L)+O('t^N)); z/'t*exp(-subst(truncate(G),'z,z))")(L, G, NT)
     assert Sser.polcoef(0) == 1
     tsmall = refit(tR, Fraction(1, 2))
@@ -312,7 +334,7 @@ def lam_and_log_w(p, Em, qx, qy):
     ratio = -((sx * psi[2] * psi[2] - psi[1] * psi[3]) * inv(omega))
     tR = ratio * psi[2]
     check_c_models(p, Em, Es, ch, PREC - 6)
-    L, G = sigma_series(pari, Es, p, PREC - 6, NT + 4)      # enough true terms for n_avail = NT - 1 (checked)
+    L, G = _sigma(Es, p, PREC - 6, NT + 4)      # enough true terms for n_avail = NT - 1 (checked)
     Sser = pari("(L,G,N)->my(z=truncate(L)+O('t^N)); z/'t*exp(-subst(truncate(G),'z,z))")(L, G, NT)
     tsmall = refit_pos(tR)
     eps = sigma_envelope(p, PREC - 6)
@@ -332,7 +354,7 @@ def ordinary_disk(m, n, family, p, x0, ys=None, gens=None):
     out = {"targets": []}
     if p <= 3:
         raise ValueError("p must be > 3 (short model, Mazur-Tate sigma)")
-    qc = CoveringQC(pari, m, n, family, p, prec=PREC - 6, terms=N, gens=gens)
+    qc = _disk_qc(m, n, family, p, gens)
     if gens is not None and any(str(qc.G[i]) != str(gens[i]) for i in (1, 2)):
         raise ValueError("the disk does not use the caller's generators")
     c, roots = qc.c, qc.roots
@@ -354,15 +376,15 @@ def ordinary_disk(m, n, family, p, x0, ys=None, gens=None):
     rho = (l1 - (L1 * L1).scale(qc.c_ht[1])) - (l2 - (L2 * L2).scale(qc.c_ht[2]))
     D_c = min(PREC - 6, qc.prec + 4)          # precisions of c in lam_and_log* and in qc.hG
     rho = rho + c_error(L1, D_c) + c_error(L2, D_c)
-    # reference rho from covering_qc on the same disk
-    T_var = pari("T") + pari(f"O(T^{N})")
-    Xp = pari(x0) + pari(f"O({p}^{PREC})") + (pari(p) + pari(f"O({p}^{PREC})")) * T_var
-    Yp = pari.sqrt(pari.subst(qc.f, "x", Xp))
-    if int(pari.valuation(Yp.polcoef(0) - y0, p)) < 1:
-        Yp = -Yp
-    rho_ref, L1ref, L2ref = qc.eval_rho_and_logs(Xp, Yp, kA)
-    agree = [99 if rho.c[k] == rho_ref.polcoef(k) else int(pari.valuation(rho.c[k] - rho_ref.polcoef(k), p)) for k in range(N - 4)]
-    out["rho_agreement"] = min(agree)
+    if COMPARE:      # reference rho from covering_qc on the same disk
+        T_var = pari("T") + pari(f"O(T^{N})")
+        Xp = pari(x0) + pari(f"O({p}^{PREC})") + (pari(p) + pari(f"O({p}^{PREC})")) * T_var
+        Yp = pari.sqrt(pari.subst(qc.f, "x", Xp))
+        if int(pari.valuation(Yp.polcoef(0) - y0, p)) < 1:
+            Yp = -Yp
+        rho_ref, L1ref, L2ref = qc.eval_rho_and_logs(Xp, Yp, kA)
+        agree = [99 if rho.c[k] == rho_ref.polcoef(k) else int(pari.valuation(rho.c[k] - rho_ref.polcoef(k), p)) for k in range(N - 4)]
+        out["rho_agreement"] = min(agree)
     out["envelope"] = (str(rho.s), str(rho.b), rho.e)
     targets, _ = build_W_targets(pari, m, n, qc.E1m, qc.ch1, qc.E2m, qc.ch2, c, roots, kA, p, qc.prec)
     for targ in targets:
@@ -372,15 +394,19 @@ def ordinary_disk(m, n, family, p, x0, ys=None, gens=None):
         rts, msg = verify_roots(p, g)
         mine = sorted(tuple(refine_for_k(p, g, (L1, L2), (qc.logG[1], qc.logG[2]), a, j)[2]) for a, j in (rts or []))
         # the old code's k values, from its approximate roots
-        _, ort, _r_prec = qc.roots_of_series(rho_ref, targ)
-        olds = []
-        for rt in ort:
-            kk = []
-            for Lser, i in ((L1ref, 1), (L2ref, 2)):
-                kv = pari.subst(pari.truncate(Lser), "T", rt) / qc.logG[i]
-                kk.append(None if int(pari.valuation(kv, p)) < 0 else int(pari.lift(kv + pari(f"O({p}^2)"))) % p**2)
-            olds.append(tuple(kk))
-        out["targets"].append({"k_pairs": list(mine), "bound": bound, "classes": rts, "message": msg, "k_proved": sorted(map(str, mine)), "k_old": sorted(map(str, olds)), "same": sorted(map(str, mine)) == sorted(map(str, olds))})
+        olds = None
+        if COMPARE:
+            _, ort, _r_prec = qc.roots_of_series(rho_ref, targ)
+            olds = []
+            for rt in ort:
+                kk = []
+                for Lser, i in ((L1ref, 1), (L2ref, 2)):
+                    kv = pari.subst(pari.truncate(Lser), "T", rt) / qc.logG[i]
+                    kk.append(None if int(pari.valuation(kv, p)) < 0 else int(pari.lift(kv + pari(f"O({p}^2)"))) % p**2)
+                olds.append(tuple(kk))
+        out["targets"].append({"k_pairs": list(mine), "bound": bound, "classes": rts, "message": msg, "k_proved": sorted(map(str, mine)),
+                               "k_old": None if olds is None else sorted(map(str, olds)),
+                               "same": None if olds is None else sorted(map(str, mine)) == sorted(map(str, olds))})
     return out
 
 
@@ -390,7 +416,7 @@ def weierstrass_disk(m, n, family, p, x0, gens=None):
     out = {"targets": []}
     if p <= 3:
         raise ValueError("p must be > 3 (short model, Mazur-Tate sigma)")
-    qc = CoveringQC(pari, m, n, family, p, prec=PREC - 6, terms=N, gens=gens)
+    qc = _disk_qc(m, n, family, p, gens)
     if gens is not None and any(str(qc.G[i]) != str(gens[i]) for i in (1, 2)):
         raise ValueError("the disk does not use the caller's generators")
     c, roots = qc.c, qc.roots
@@ -423,18 +449,18 @@ def weierstrass_disk(m, n, family, p, x0, gens=None):
     rho = (l1 - (L1 * L1).scale(qc.c_ht[1])) - (l2 - (L2 * L2).scale(qc.c_ht[2]))
     D_c = min(PREC - 6, qc.prec + 4)          # precisions of c in lam_and_log* and in qc.hG
     rho = rho + c_error(L1, D_c) + c_error(L2, D_c)
-    # reference, as covering_qc.run_qc does on this disk
-    T_var = pari("T") + pari(f"O(T^{N})")
-    pp = pari(p) + pari(f"O({p}^{qc.prec + 5})")
-    Yp = pp * T_var
-    Xp = pari(x_w) + 0 * T_var
-    fprime = pari.deriv(qc.f, "x")
-    for _ in range(6):
-        Xp = Xp - (pari.subst(qc.f, "x", Xp) - Yp**2) / pari.subst(fprime, "x", Xp)
-    Xp = pari(x_w) + (Xp - Xp.polcoef(0))
-    rho_ref, L1ref, L2ref = qc.eval_rho_and_logs(Xp, Yp, k_use, is_weierstrass=True)
-    agree = [99 if rho.c[k] == rho_ref.polcoef(k) else int(pari.valuation(rho.c[k] - rho_ref.polcoef(k), p)) for k in range(N - 4)]
-    out["rho_agreement"] = min(agree)
+    if COMPARE:      # reference, as covering_qc.run_qc does on this disk
+        T_var = pari("T") + pari(f"O(T^{N})")
+        pp = pari(p) + pari(f"O({p}^{qc.prec + 5})")
+        Yp = pp * T_var
+        Xp = pari(x_w) + 0 * T_var
+        fprime = pari.deriv(qc.f, "x")
+        for _ in range(6):
+            Xp = Xp - (pari.subst(qc.f, "x", Xp) - Yp**2) / pari.subst(fprime, "x", Xp)
+        Xp = pari(x_w) + (Xp - Xp.polcoef(0))
+        rho_ref, L1ref, L2ref = qc.eval_rho_and_logs(Xp, Yp, k_use, is_weierstrass=True)
+        agree = [99 if rho.c[k] == rho_ref.polcoef(k) else int(pari.valuation(rho.c[k] - rho_ref.polcoef(k), p)) for k in range(N - 4)]
+        out["rho_agreement"] = min(agree)
     out["envelope"] = (str(rho.s), str(rho.b), rho.e)
     targets, _ = build_W_targets(pari, m, n, qc.E1m, qc.ch1, qc.E2m, qc.ch2, c, roots, k_use, p, qc.prec)
     for targ in targets:
@@ -456,21 +482,35 @@ def weierstrass_disk(m, n, family, p, x0, gens=None):
         mine = []
         for a, j in (rts or []):
             mine.append(tuple(refine_for_k(p, g, (L1, L2), (qc.logG[1], qc.logG[2]), a, j)[2]))
-        _, ort, r_prec = qc.roots_of_series(rho_ref, targ)
-        olds = []
-        for rt in ort:
-            if rt == 0 or int(pari.valuation(rt, p)) >= r_prec - 1:
-                continue
-            kk = []
-            for Lser, i in ((L1ref, 1), (L2ref, 2)):
-                kv = pari.subst(pari.truncate(Lser), "T", rt) / qc.logG[i]
-                kk.append(None if int(pari.valuation(kv, p)) < 0 else int(pari.lift(kv + pari(f"O({p}^2)"))) % p**2)
-            olds.append(tuple(kk))
-        out["targets"].append({"k_pairs": list(mine), "bound": bound, "classes": rts, "message": msg, "k_proved": sorted(map(str, mine)), "k_old": sorted(map(str, olds)), "same": sorted(map(str, mine)) == sorted(map(str, olds))})
+        olds = None
+        if COMPARE:
+            _, ort, r_prec = qc.roots_of_series(rho_ref, targ)
+            olds = []
+            for rt in ort:
+                if rt == 0 or int(pari.valuation(rt, p)) >= r_prec - 1:
+                    continue
+                kk = []
+                for Lser, i in ((L1ref, 1), (L2ref, 2)):
+                    kv = pari.subst(pari.truncate(Lser), "T", rt) / qc.logG[i]
+                    kk.append(None if int(pari.valuation(kv, p)) < 0 else int(pari.lift(kv + pari(f"O({p}^2)"))) % p**2)
+                olds.append(tuple(kk))
+        out["targets"].append({"k_pairs": list(mine), "bound": bound, "classes": rts, "message": msg, "k_proved": sorted(map(str, mine)),
+                               "k_old": None if olds is None else sorted(map(str, olds)),
+                               "same": None if olds is None else sorted(map(str, mine)) == sorted(map(str, olds))})
     return out
 
 
-def run_qc_proved(qc, use_symmetry=True):
+def run_qc_proved(qc, use_symmetry=True, compare=False):
+    """See _run_qc_proved. compare: also run the old code's root finder on each disk (diagnostic only)."""
+    global COMPARE
+    previous, COMPARE = COMPARE, compare
+    try:
+        return _run_qc_proved(qc, use_symmetry)
+    finally:
+        COMPARE = previous
+
+
+def _run_qc_proved(qc, use_symmetry=True):
     """covering_qc.CoveringQC.run_qc with the root handling replaced by proved counts.
 
     The torsion tables, the residue disks visited, the symmetries and the CRT combination are those of
@@ -480,6 +520,8 @@ def run_qc_proved(qc, use_symmetry=True):
     the disk settings itself (n_ord and n_w: terms, prec)."""
     global pari
     pari = qc.pari                   # the caller's PARI instance (review of 2026-12-23: no hidden setup)
+    _SIGMA.clear()
+    _DISK_QC.clear()                 # caches hold one fiber's disk settings at a time
     from covering_qc import _crt_combine
 
     p = qc.p

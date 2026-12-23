@@ -25,6 +25,22 @@ def flog(p, k):
     return r
 
 
+_GP = {}
+
+
+def _gp(pari, name):
+    """GP versions of the two inner loops (the same operations in the same order as the Python loops
+    they replace, run inside PARI: no Python object per term)."""
+    key = (id(pari), name)
+    if key not in _GP:
+        src = {
+            "mul": "(a,b,N)->vector(N,k,sum(i=0,k-1,a[i+1]*b[k-i],0))",
+            "shift": "(g,a,j,p,N)->vector(N,n,sum(k=n-1,N-1,g[k+1]*binomial(k,n-1)*a^(k-n+1),0)*p^(j*(n-1)))",
+        }[name]
+        _GP[key] = pari(src)
+    return _GP[key]
+
+
 class BSeries:
     def __init__(self, pari, p, coeffs, s, b, e=0):
         self.pari, self.p = pari, p
@@ -112,7 +128,7 @@ class BSeries:
             return self.scale(g)
         N = min(self.N, g.N)
         s = min(self.s, g.s)
-        c = [sum((self.c[i] * g.c[k - i] for i in range(k + 1)), self.pari(0)) for k in range(N)]
+        c = list(_gp(self.pari, "mul")(self.pari(self.c[:N]), self.pari(g.c[:N]), N))
         return BSeries(self.pari, self.p, c, s, self._b_at(s) + g._b_at(s), self.e + g.e)
 
     def compose_unit_series(self, a_coeffs, a_s=0, a_b=0, a_e=1):
@@ -303,12 +319,7 @@ def shift(g, a, j):
     assert int(a) == a, "shift: the centre must be an integer (ord(a) >= 0 is used)"
     pari, p, N = g.pari, g.p, g.N
     a = pari(int(a))
-    h = []
-    for n in range(N):
-        acc = pari(0)
-        for k in range(n, N):
-            acc += g.c[k] * pari.binomial(k, n) * a ** (k - n)
-        h.append(acc * pari(p) ** (j * n))
+    h = list(_gp(pari, "shift")(pari(g.c), a, int(j), pari(p), N))
     tail_err = [g.s * N + g.b + j * n for n in range(N)]
     out = BSeries(pari, p, h, g.s + j, g.b, 0)
     out.err = tail_err
