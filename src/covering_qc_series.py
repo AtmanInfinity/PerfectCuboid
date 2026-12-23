@@ -15,6 +15,7 @@ root T = 0 is removed only after H(0) = g_2 is shown to be nonzero, and every ot
 
 Call configure(pari, n_terms, prec) first.
 """
+import math
 from fractions import Fraction
 
 from bseries import (
@@ -89,6 +90,38 @@ def log_unit(p, g):
     return out
 
 
+def sigma_envelope(p, D):
+    """A slope eps with ord_p of every coefficient of S = sigma/t (the code's sigma) at least -eps n.
+
+    The code's sigma is built from PARI's value of c (ellpadics2 on the same model, absolute precision
+    D: c = c_can + delta with ord(delta) >= D), so sigma = sigma_can * exp(-delta z^2 / 2) with z = L(t).
+    sigma_can / t has integral coefficients ([mazurtate1991], as recalled in [blakestad2023, Section 3];
+    p > 3, good ordinary). The coefficient of t^k in (delta L^2 / 2)^j / j! is a sum of products of 2j
+    coefficients of L of degrees k_i >= 1 (sum k), each of ord >= -log_p(k_i); with v(j!) < j/(p - 1)
+    and prod k_i <= (k/2j)^(2j) it has ord >= j (A - 2 log_p(k/2j)), A = D - 1/(p - 1). Over y = k/2j >= 1
+    the minimum of (A - 2 log_p y)/(2y) is -1/(e ln p p^(A/2)), at log_p y = A/2 + 1/ln p. So every
+    coefficient of exp(-delta L^2/2) has ord >= -eps k with eps = 1/(e ln p p^(A/2)), and so does S.
+    Returned as a rational upper bound of eps. (The first version claimed the factor integral since
+    ord(delta) >= 1; the review of 2026-12-23 showed that this fails after substituting z = L(t).)"""
+    A = D - 1 / (p - 1)
+    den = math.floor(math.e * math.log(p) * p ** (A / 2) * (1 - 1e-12))
+    if den < 1:
+        raise ValueError("sigma_envelope: precision of c too low")
+    return Fraction(1, den)
+
+
+def c_error(L, D):
+    """The series (delta_1 - delta_2) L^2 with an unknown constant of ord >= D: zeros known to
+    O(p^(D + ord bound)), with L^2's envelope moved up by D. The local height at p (sigma from c on
+    the short model) and c_ht (PARI's height on the minimal model, its own c) use values of c that are
+    each the canonical one up to ord >= their precision; rho is unchanged when both move together
+    (lambda_p and c_ht log^2 shift by the same delta z^2), so only the difference enters."""
+    LL = L * L
+    pari, p = L.pari, L.p
+    coeffs = [pari(f"O({p}^{math.floor(D + LL.vlow(k))})") for k in range(LL.N)]
+    return BSeries(pari, p, coeffs, LL.s, LL.b + D, LL.e)
+
+
 def lam_and_log(p, Em, qx, qy):
     """(lambda_p(Q), L(t(mQ))/m) as BSeries, m = #E(F_p); Q = (qx, qy) on the minimal model Em."""
     Es, ch = short_model(Em)
@@ -106,10 +139,11 @@ def lam_and_log(p, Em, qx, qy):
     Sser = pari("(L,G,N)->my(z=truncate(L)+O('t^N)); z/'t*exp(-subst(truncate(G),'z,z))")(L, G, NT)
     assert Sser.polcoef(0) == 1
     tsmall = refit(tR, Fraction(1, 2))
-    S1 = compose_small(tsmall, lambda n: Sser.polcoef(n) if n < NT - 1 else pari(0), a_e=0, drop_constant=True)
+    eps = sigma_envelope(p, PREC - 6)
+    S1 = compose_small(tsmall, lambda n: Sser.polcoef(n), a_e=0, drop_constant=True, n_avail=NT - 1, a_s=-eps)
     lam = (log_unit(p, ratio) + compose_small(S1, log1p_coeff(pari, p))).scale(pari(-2) / (mm * mm))
     FL = pari.ellformallog(Es, NT, "t")       # sum a_k t^k / k with a_k integral (invariant differential)
-    z = compose_small(tsmall, lambda n: FL.polcoef(n) if n < NT - 1 else pari(0), a_e=1)
+    z = compose_small(tsmall, lambda n: FL.polcoef(n), a_e=1, n_avail=NT - 1)
     return lam, z.scale(pari(1) / mm)
 
 
@@ -128,7 +162,7 @@ def strassmann(p, g):
     for k, a in enumerate(g.c):
         if a == 0 and int(pari.padicprec(a, p)) <= vmin:
             return None, f"coefficient {k} not known to valuation > {vmin}"
-    tail_min = min(g.env(k) for k in range(g.N, g.N + 400))
+    tail_min = g.env_min_from(g.N)
     if tail_min <= vmin:
         return None, f"tail envelope {float(tail_min)} not above {vmin}"
     return max(k for k, v in enumerate(vals) if v == vmin), "ok"
@@ -147,7 +181,7 @@ def strassmann_err(p, h):
             return None, f"tail error at {n} not above {vmin}"
         if a == 0 and int(pari.padicprec(a, p)) <= vmin:
             return None, f"coefficient {n} not known above {vmin}"
-    if min(h.env(k) for k in range(h.N, h.N + 400)) <= vmin:
+    if h.env_min_from(h.N) <= vmin:
         return None, "tail envelope"
     return max(k for k, v in enumerate(vals) if v == vmin), "ok"
 
@@ -198,11 +232,24 @@ def refine_for_k(p, g, Ls, logGs, a, j, j_max=12):
             h = shift(L, a, j)
             need = int(pari.valuation(lg, p)) + 2
             if min(h.err) < need or any(h.vlow(n) < need for n in range(1, h.N)) or \
-                    min(h.env(k) for k in range(h.N, h.N + 400)) < need:
+                    h.env_min_from(h.N) < need:
                 ok = False
                 break
-            kv = h.c[0] / lg
-            ks.append(None if int(pari.valuation(kv, p)) < 0 else int(pari.lift(kv + pari(f"O({p}^2)"))) % p**2)
+            # the constant term is known to absolute precision min(its own precision, the tail error);
+            # k mod p^2 needs the quotient to 2 digits, and "not integral" needs its valuation exact
+            # (review of 2026-12-23: the first version did not check this)
+            c0 = h.c[0]
+            known = min(int(pari.padicprec(c0, p)), math.floor(h.err[0]))
+            vlg = int(pari.valuation(lg, p))
+            if c0 != 0 and int(pari.valuation(c0, p)) < vlg:          # k not integral
+                if known <= int(pari.valuation(c0, p)):
+                    raise ValueError("ord(k) < 0 not proved: constant term not known beyond its valuation")
+                ks.append(None)
+            elif known - vlg < 2:
+                raise ValueError(f"k not known mod p^2: constant term known to p^{known}, ord(logG) = {vlg}")
+            else:
+                kv = (c0 + pari(f"O({p}^{known})")) / lg
+                ks.append(int(pari.lift(kv + pari(f"O({p}^2)"))) % p**2)
         if ok:
             return a, j, ks
         if j >= j_max:
@@ -248,10 +295,11 @@ def lam_and_log_w(p, Em, qx, qy):
     L, G = sigma_series(pari, Es, p, PREC - 6, 4 * N + 20)
     Sser = pari("(L,G,N)->my(z=truncate(L)+O('t^N)); z/'t*exp(-subst(truncate(G),'z,z))")(L, G, NT)
     tsmall = refit_pos(tR)
-    S1 = compose_small(tsmall, lambda n: Sser.polcoef(n) if n < NT - 1 else pari(0), a_e=0, drop_constant=True)
+    eps = sigma_envelope(p, PREC - 6)
+    S1 = compose_small(tsmall, lambda n: Sser.polcoef(n), a_e=0, drop_constant=True, n_avail=NT - 1, a_s=-eps)
     lam = (log_unit(p, ratio) + compose_small(S1, log1p_coeff(pari, p))).scale(pari(-2) / 4)
     FL = pari.ellformallog(Es, NT, "t")
-    z = compose_small(tsmall, lambda n: FL.polcoef(n) if n < NT - 1 else pari(0), a_e=1)
+    z = compose_small(tsmall, lambda n: FL.polcoef(n), a_e=1, n_avail=NT - 1)
     return lam, z.scale(pari(1) / 2), int(pari.valuation(ratio.c[0], p)), int(pari.valuation(psi[2].c[0], p))
 
 
@@ -280,6 +328,8 @@ def ordinary_disk(m, n, family, p, x0, ys=None, gens=None):
     l1, L1 = lam_and_log(p, qc.E1m, *q1)
     l2, L2 = lam_and_log(p, qc.E2m, *q2)
     rho = (l1 - (L1 * L1).scale(qc.c_ht[1])) - (l2 - (L2 * L2).scale(qc.c_ht[2]))
+    D_c = min(PREC - 6, qc.prec + 4)          # precisions of c in lam_and_log* and in qc.hG
+    rho = rho + c_error(L1, D_c) + c_error(L2, D_c)
     # reference rho from covering_qc on the same disk
     T_var = pari("T") + pari(f"O(T^{N})")
     Xp = pari(x0) + pari(f"O({p}^{PREC})") + (pari(p) + pari(f"O({p}^{PREC})")) * T_var
@@ -331,7 +381,7 @@ def weierstrass_disk(m, n, family, p, x0, gens=None):
     Yc = [pari(0), pari(p) + pari(f"O({p}^{PREC})")] + [pari(0)] * (N - 2)
     Y = BSeries(pari, p, Yc, 1, 0)
     Y2 = refit(Y * Y, Fraction(1, 2))
-    Gx = compose_small(Y2, lambda k: (pari.polcoef(g, k, "h") if k < NT - 1 else pari(0)), a_e=0)
+    Gx = compose_small(Y2, lambda k: pari.polcoef(g, k, "h"), a_e=0, n_avail=NT - 1)
     X = Gx + const(pari, p, x_w, N, PREC)
     T1m, T2m = qc._T_pts(k_use)
     R = r1 * r2 * r3
@@ -343,6 +393,8 @@ def weierstrass_disk(m, n, family, p, x0, gens=None):
     l1, L1, _vr1, _vp1 = lam_and_log_w(p, qc.E1m, *q1)
     l2, L2, _vr2, _vp2 = lam_and_log_w(p, qc.E2m, *q2)
     rho = (l1 - (L1 * L1).scale(qc.c_ht[1])) - (l2 - (L2 * L2).scale(qc.c_ht[2]))
+    D_c = min(PREC - 6, qc.prec + 4)          # precisions of c in lam_and_log* and in qc.hG
+    rho = rho + c_error(L1, D_c) + c_error(L2, D_c)
     # reference, as covering_qc.run_qc does on this disk
     T_var = pari("T") + pari(f"O(T^{N})")
     pp = pari(p) + pari(f"O({p}^{qc.prec + 5})")
@@ -389,7 +441,9 @@ def weierstrass_disk(m, n, family, p, x0, gens=None):
 
 
 def run_qc_proved(qc, use_symmetry=True):
-    """covering_qc.CoveringQC.run_qc with the root handling replaced by proved counts.
+    """
+    global pari
+    pari = qc.pari                   # the caller's PARI instance (review of 2026-12-23: no hidden setup)covering_qc.CoveringQC.run_qc with the root handling replaced by proved counts.
 
     The torsion tables, the residue disks visited, the symmetries and the CRT combination are those of
     run_qc (src/covering_qc.py is kept unchanged: the R-019 record pins it); only the pairs
@@ -454,7 +508,7 @@ def run_qc_proved(qc, use_symmetry=True):
             kt1, kt2 = pt_to_kt[1].get(str(P1_0), []), pt_to_kt[2].get(str(P2_0), [])
             if not kt1 or not kt2:
                 continue
-            configure(pari, *run_qc_proved.n_w)
+            configure(qc.pari, *run_qc_proved.n_w)
             res = weierstrass_disk(qc.m, qc.n, qc.family, p, x0, gens=qc.G)
             sym = (use_symmetry, False)
         else:
@@ -468,7 +522,7 @@ def run_qc_proved(qc, use_symmetry=True):
             kt1, kt2 = pt_to_kt[1].get(str(P1_0), []), pt_to_kt[2].get(str(P2_0), [])
             if not kt1 or not kt2:
                 continue
-            configure(pari, *run_qc_proved.n_ord)
+            configure(qc.pari, *run_qc_proved.n_ord)
             res = ordinary_disk(qc.m, qc.n, qc.family, p, x0, ys=ys, gens=qc.G)
             sym = (use_symmetry, use_symmetry)
         for t in res["targets"]:

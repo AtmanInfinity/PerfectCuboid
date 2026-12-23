@@ -24,9 +24,23 @@ $X$ in the disk is a zero of $\rho - \tau$ for one of the finitely many targets 
 A `BSeries` stores the first $N$ coefficients of a series in $T$ and a bound valid for every index,
 $$\operatorname{ord}_p(c_k) \ge s k + b - e \lfloor \log_p k \rfloor,$$
 kept through sums, products, inverses, refits to a smaller slope and composition with
-$\log(1 + u)$, $1/(1 + u)$, $\sqrt{1 + u}$ (odd $p$) and with series of integral coefficients. Each
-rule is an elementary estimate stated in the code; `tests/test_bseries.py` checks each against
-120-term exact expansions and checks that a bound one unit too strong is caught.
+$\log(1 + u)$, $1/(1 + u)$, $\sqrt{1 + u}$ (odd $p$) and with series whose coefficients have a stated
+envelope. Each rule is an elementary estimate stated in the code; `tests/test_bseries.py` checks each
+against 120-term exact expansions and checks that a bound one unit too strong is caught. Two rules
+carry an explicit error:
+
+- `compose_small` sums $F(u) = \sum a_n u^n$ only for $n < n_{\text{stop}}$ (the precision, or the
+  number of $a_n$ known). The omitted terms add to every coefficient an amount of order at least
+  $n_{\text{stop}}(b + a_s) + a_b - a_e(\lfloor \log_p n_{\text{stop}} \rfloor + 1)$, where
+  $\operatorname{ord}(u_k) \ge sk + b$ and $\operatorname{ord}(a_n) \ge a_s n + a_b - a_e \lfloor\log_p n\rfloor$;
+  each returned coefficient carries that error.
+- `shift` to $g(a + p^j U)$ ($a$ an integer, $j \ge 0$, $e = 0$, $s > 0$) carries the error
+  $sN + b + jn$ of the omitted coefficients $k \ge N$ at each index $n$; a polynomial example shows
+  that this bound is attained.
+
+A bound on all the omitted coefficients uses the exact minimum of the envelope over $k \ge N$
+(`env_min_from`: on each block $p^r \le k < p^{r+1}$ the envelope increases, and past the block where
+$s p^r (p - 1) \ge e$ the blocks only increase), not a window of indices.
 
 ## Building $\rho$
 
@@ -40,12 +54,27 @@ rule is an elementary estimate stated in the code; `tests/test_bseries.py` check
   recalled in [blakestad2023, §3], for an ordinary curve over a complete discrete valuation ring of
   residue characteristic $p > 2$, $\sigma$ is the unique power series with integral coefficients, odd
   in $t$ and with leading term $t$, that satisfies the characterising identities. The code builds
-  $\sigma = z \exp(-c z^2/2 - \dots)$ from PARI's value of $c$ (`ellpadics2`); if $c$ is right to at
-  least one $p$-adic digit, the difference from the Mazur–Tate series is a factor
-  $\exp(\delta z^2/2)$ with $\operatorname{ord}_p(\delta) \ge 1$, whose coefficients
-  $(\delta/2)^n / n!$ are integral. Correctness of $c$ is the input of the $p$-adic height itself
-  [mazursteintate2006], not a new dependency. On Weierstrass disks $m = 2$, and the singularities
-  of $\log t$ and $\log \psi_2$ cancel exactly.
+  $\sigma = z \exp(-c z^2/2 - \dots)$ from PARI's value of $c$ (`ellpadics2`, absolute precision $D$:
+  $c = c_{\text{can}} + \delta$ with $\operatorname{ord}_p(\delta) \ge D$). So
+  $\sigma = \sigma_{\text{can}} \exp(-\delta z^2/2)$ with $z = L(t)$. The coefficient of $t^k$ in
+  $(\delta L^2/2)^j/j!$ is a sum of products of $2j$ coefficients of $L$ of degrees $k_i \ge 1$, each
+  of order at least $-\log_p k_i$; with $v_p(j!) < j/(p-1)$ and $\prod k_i \le (k/2j)^{2j}$ its order
+  is at least $j(A - 2\log_p(k/2j))$, $A = D - 1/(p-1)$, and minimising over $k/2j \ge 1$ gives
+  $\operatorname{ord} \ge -\varepsilon k$ with $\varepsilon = 1/(e \ln p \, p^{A/2})$
+  (`sigma_envelope`). So every coefficient of $S = \sigma/t$ has order at least $-\varepsilon k$; at
+  the precisions used $\varepsilon < 10^{-10}$. (The first version claimed the factor integral because
+  $\operatorname{ord}(\delta) \ge 1$; that holds in $z$ but not after substituting $z = L(t)$: the
+  review of 2026-12-23 gave a counterexample at $p = 5$.) Correctness of $c$ to its stated precision
+  is the input of the $p$-adic height itself [mazursteintate2006], not a new dependency; PARI's values
+  on the minimal and the short model differ by exactly the translation of $x$, as they should.
+- **The value of $c$ cancels from $\rho$.** Changing $c$ by $\delta$ changes $\lambda_p(Q)$ by
+  $\delta z(Q)^2$ and the height constant $c_i = h_p(G_i)/\log(G_i)^2$ by $\delta$, so
+  $\lambda_p(Q_i) - c_i \log(Q_i)^2$ does not change. The code takes $\lambda_p$ (short model,
+  precision $D_1$) and $c_i$ (PARI's height on the minimal model, precision $D_2$) from two values of
+  $c$, so $\rho$ carries the error $(\delta_1 - \delta_2) \log(Q_i)^2$ with
+  $\operatorname{ord} \ge \min(D_1, D_2)$ for each $i$; it is added to $\rho$ as an error term
+  (`c_error`).
+- On Weierstrass disks $m = 2$, and the singularities of $\log t$ and $\log \psi_2$ cancel exactly.
 
 ## Counting roots
 
@@ -58,7 +87,11 @@ rule is an elementary estimate stated in the code; `tests/test_bseries.py` check
   Galois); otherwise the class is split.
 - **The sieve's input** (`refine_for_k`). For each isolated root the class is narrowed until every
   coefficient of $L_i(a + p^j U)$ beyond the constant, and the tail errors, exceed
-  $\operatorname{ord}_p(\log G_i) + 2$. Then $k_i = L_i / \log G_i \bmod p^2$ is constant on the class.
+  $\operatorname{ord}_p(\log G_i) + 2$. Then $k_i = L_i / \log G_i \bmod p^2$ is constant on the class,
+  provided the constant term is itself known to $p^{\operatorname{ord}(\log G_i) + 2}$: the code
+  refuses when it is not, and records $k_i$ as non-integral only when the constant term's valuation
+  is proved below $\operatorname{ord}(\log G_i)$. (The first version did not check the constant's
+  precision; the review of 2026-12-23 gave an input where it returned one of two possible values.)
 - **Weierstrass disks.** $\rho$ is even in $T$ (the involution $Y \mapsto -Y$ fixes the disk and
   $\rho$). For the target $\tau = \rho(W)$, $g = T^2 H$. The code removes the double root $T = 0$ only
   after showing that $H(0) \ne 0$ to the working precision, and then counts every root of $H$,
@@ -111,11 +144,24 @@ with no target left unproved.
 **The sieve on proved input.** `run_qc_proved` in
 [`src/covering_qc_series.py`](../../src/covering_qc_series.py) is `CoveringQC.run_qc` with only the root
 handling replaced by the proved counts ([`src/covering_qc.py`](../../src/covering_qc.py) stays as the
-`R-019` record pins it). On (101, 4) $X_\pm$ at $p = 11$ it gives the same 84 candidates as the old
+`R-019` record pins it). Every residue disk uses the caller's Mordell–Weil generators, so each $k_i$
+counts multiples of the same generators that `mw_sieve` uses (the first version searched for them
+again on each disk, at the lowest `ellrank` effort; the review of 2026-12-23 confirmed this defect,
+fixed in `58a6856`). The disks use their own working precision, and `use_symmetry=False` is not
+ported (it raises an error). On (101, 4) $X_\pm$ at $p = 11$ it gives the same 84 candidates as the old
 code, and `mw_sieve` on them ends with no survivors (primes 929, 947, 167, 2909, 2963). If both repairs and
 the rest of the `R-019` pipeline (the covering classes, the Mordell–Weil generators and their
 saturation) hold up under review, this excludes the fiber (101, 4), on which every attached curve has
 root number $-1$ (see [`parity-triage.md`](parity-triage.md)). It is not counted now.
 
-**Still needed before use:** the same runs on the remaining fibers and families, and an
-independent review.
+**Review.** The independent review of 2026-12-23
+([`reports/reviews/2026-12-23T0939-chatgpt-review-r019-root-counts`](../../reports/reviews/2026-12-23T0939-chatgpt-review-r019-root-counts/REPORT.md))
+disputed the first version (commit `d057c06`): the integrality of $\sigma/t$, the unchecked precision
+of the constant in `refine_for_k`, the error omitted by `compose_small`, the fixed window in the
+Strassmann tail and the generators on each disk. Each is corrected above. The reviewer confirmed the
+Strassmann and Hensel reasoning under a proved tail, the disk coordinates, the signs and the limit
+$\kappa$ at $W$, and reproduced the (101, 4) computation (84 candidates, none surviving). Prior work
+with explicit precision bounds for this kind of computation: [bianchipadurariu2022, §§3.3–3.5].
+
+**Still needed before use:** the same runs on the remaining fibers and families with the corrected
+code, and a review of the corrected text and code.
