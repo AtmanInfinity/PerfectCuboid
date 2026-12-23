@@ -324,7 +324,10 @@ def tail_check(pari, mm, nn, fam):
                     vals = [delta_at(st) for st in range(past + 3)]
                     last = vals[past]
                     t0_step = max([i for i, v_ in enumerate(vals) if v_ != last] + [-1]) + 1
-                    slope_tail = 0 if vals[past] == vals[past + 1] == vals[past + 2] else vals[past + 1] - vals[past]
+                    # constant only if all three values agree (second review of 2026-12-23: the first form
+                    # returned 0 when the first two agreed and the third differed)
+                    slope_tail = 0 if vals[past] == vals[past + 1] == vals[past + 2] else \
+                        (vals[past + 2] - vals[past + 1]) or (vals[past + 1] - vals[past]) or 1
                     t0 = t1 + sign * t0_step
                     worst["rows"] += 1
                     if not lin or slope_tail != 0:

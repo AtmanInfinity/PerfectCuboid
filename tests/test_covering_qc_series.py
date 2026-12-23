@@ -40,10 +40,17 @@ def test_proved_candidates_and_sieve_on_101_4(pari):
     """With proved root counts the candidate set for the sieve is run_qc's, and the sieve ends at 0."""
     from covering_qc import CoveringQC, mw_sieve
 
-    cs.configure(pari)
+    cs.pari = None                     # a fresh entry: run_qc_proved must take the caller's PARI instance
     qc = CoveringQC(pari, 101, 4, "X_pm", 11, prec=14, terms=18)
     M1o, M2o, old, _ = qc.run_qc(use_symmetry=True)
-    M1, M2, new, _ = cs.run_qc_proved(qc)
+    seen = []                          # every disk must be built with the caller's generators
+    real = cs.CoveringQC
+    cs.CoveringQC = lambda *a, **k: seen.append(k.get("gens")) or real(*a, **k)
+    try:
+        M1, M2, new, _ = cs.run_qc_proved(qc)
+    finally:
+        cs.CoveringQC = real
+    assert seen and all(g is qc.G for g in seen)
     assert (M1, M2) == (M1o, M2o)
     assert new == old
     assert len(new) == 84
@@ -64,3 +71,37 @@ def test_k_needs_two_digits_of_the_quotient(pari):
 def test_sigma_envelope_is_tiny_and_positive():
     eps = cs.sigma_envelope(11, 24)
     assert 0 < eps < Fraction(1, 10**10)
+
+
+def test_k_needs_two_digits_of_log_g_too(pari):
+    """Second review of 2026-12-23: L(0) = 11 + O(11^10) but logG = 11 + O(11^2) fits both 11 and 132,
+    giving k = 1 or 111 mod 121; refine_for_k must refuse."""
+    from bseries import BSeries
+    cs.configure(pari)
+    g = BSeries(pari, 11, [pari(0), pari(1)], 1, 0)
+    L = BSeries(pari, 11, [pari(11) + pari("O(11^10)"), pari(0)], 10, 1)
+    with pytest.raises(ValueError, match="not known mod p"):
+        cs.refine_for_k(11, g, [L], [pari(11) + pari("O(11^2)")], 0, 1)
+
+
+def test_sigma_series_has_every_coefficient_compose_small_uses(pari):
+    """Second review of 2026-12-23: a sigma series computed to too few terms and padded to NT passed
+    wrong coefficients as known. With NT + 4 terms, the first NT - 1 coefficients of sigma/t agree with
+    a much longer construction."""
+    from covering_qc import CoveringQC
+    from local_heights import sigma_series
+    cs.configure(pari)
+    qc = CoveringQC(pari, 101, 4, "X_pm", 11, prec=14, terms=18)
+    Es, _ = cs.short_model(qc.E1m)
+    S = pari("(L,G,N)->my(z=truncate(L)+O('t^N)); z/'t*exp(-subst(truncate(G),'z,z))")
+    short = S(*sigma_series(pari, Es, 11, cs.PREC - 6, cs.NT + 4), cs.NT)
+    long_ = S(*sigma_series(pari, Es, 11, cs.PREC - 6, cs.NT + 60), cs.NT + 56)
+    for n in range(cs.NT - 1):
+        d = short.polcoef(n) - long_.polcoef(n)
+        assert d == 0 or int(pari.valuation(d, 11)) >= min(int(pari.padicprec(short.polcoef(n), 11)),
+                                                           int(pari.padicprec(long_.polcoef(n), 11))), n
+
+
+def test_sigma_envelope_is_exact_rational():
+    eps = cs.sigma_envelope(11, 24)
+    assert isinstance(eps, Fraction) and eps.numerator == 1

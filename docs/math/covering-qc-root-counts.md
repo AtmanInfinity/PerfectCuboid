@@ -61,8 +61,12 @@ $s p^r (p - 1) \ge e$ the blocks only increase), not a window of indices.
   of order at least $-\log_p k_i$; with $v_p(j!) < j/(p-1)$ and $\prod k_i \le (k/2j)^{2j}$ its order
   is at least $j(A - 2\log_p(k/2j))$, $A = D - 1/(p-1)$, and minimising over $k/2j \ge 1$ gives
   $\operatorname{ord} \ge -\varepsilon k$ with $\varepsilon = 1/(e \ln p \, p^{A/2})$
-  (`sigma_envelope`). So every coefficient of $S = \sigma/t$ has order at least $-\varepsilon k$; at
-  the precisions used $\varepsilon < 10^{-10}$. (The first version claimed the factor integral because
+  (`sigma_envelope`, which rounds $\varepsilon$ up in exact arithmetic). So every coefficient of
+  $S = \sigma/t$ has order at least $-\varepsilon k$; at the precisions used $\varepsilon < 10^{-10}$.
+  The code computes $S$ to $NT + 4$ terms, so the $NT - 1$ coefficients that `compose_small` treats
+  as known are true ones; `compose_small` bounds the rest by the envelope. (Before the second review
+  of 2026-12-23 the series was computed to $4N + 20$ terms and padded to $NT$; that review showed
+  that the padding can overstate precision for small $N$, though not at the settings used.) (The first version claimed the factor integral because
   $\operatorname{ord}(\delta) \ge 1$; that holds in $z$ but not after substituting $z = L(t)$: the
   review of 2026-12-23 gave a counterexample at $p = 5$.) Correctness of $c$ to its stated precision
   is also the input of the $p$-adic height itself [mazursteintate2006], and the bound depends on it:
@@ -91,8 +95,8 @@ $s p^r (p - 1) \ge e$ the blocks only increase), not a window of indices.
 - **The sieve's input** (`refine_for_k`). For each isolated root the class is narrowed until every
   coefficient of $L_i(a + p^j U)$ beyond the constant, and the tail errors, exceed
   $\operatorname{ord}_p(\log G_i) + 2$. Then $k_i = L_i / \log G_i \bmod p^2$ is constant on the class,
-  provided the constant term is itself known to $p^{\operatorname{ord}(\log G_i) + 2}$: the code
-  refuses when it is not, and records $k_i$ as non-integral only when the constant term's valuation
+  provided the quotient is known to two digits, which needs both the constant term and $\log G_i$
+  to enough precision: the code refuses when it is not, and records $k_i$ as non-integral only when the constant term's valuation
   is proved below $\operatorname{ord}(\log G_i)$. (The first version did not check the constant's
   precision; the review of 2026-12-23 gave an input where it returned one of two possible values.)
 - **Weierstrass disks.** $\rho$ is even in $T$ (the involution $Y \mapsto -Y$ fixes the disk and

@@ -114,10 +114,12 @@ def sigma_envelope(p, D):
     and prod k_i <= (k/2j)^(2j) it has ord >= j (A - 2 log_p(k/2j)), A = D - 1/(p - 1). Over y = k/2j >= 1
     the minimum of (A - 2 log_p y)/(2y) is -1/(e ln p p^(A/2)), at log_p y = A/2 + 1/ln p. So every
     coefficient of exp(-delta L^2/2) has ord >= -eps k with eps = 1/(e ln p p^(A/2)), and so does S.
-    Returned as a rational upper bound of eps. (The first version claimed the factor integral since
-    ord(delta) >= 1; the review of 2026-12-23 showed that this fails after substituting z = L(t).)"""
-    A = D - 1 / (p - 1)
-    den = math.floor(math.e * math.log(p) * p ** (A / 2) * (1 - 1e-12))
+    Returned as a rational upper bound of eps, in exact arithmetic: e >= 2, ln p >= 2(p - 1)/(p + 1)
+    and p^(A/2) >= p^(floor(A) // 2), so e ln p p^(A/2) >= den below. (The first version claimed the
+    factor integral since ord(delta) >= 1; the review of 2026-12-23 showed that this fails after
+    substituting z = L(t). The second review asked for this rounding to be exact.)"""
+    A = Fraction(D) - Fraction(1, p - 1)
+    den = math.floor(2 * Fraction(2 * (p - 1), p + 1) * Fraction(p) ** (math.floor(A) // 2))
     if den < 1:
         raise ValueError("sigma_envelope: precision of c too low")
     return Fraction(1, den)
@@ -149,7 +151,7 @@ def lam_and_log(p, Em, qx, qy):
     ratio = -((sx * psis[mm] * psis[mm] - psis[mm - 1] * psis[mm + 1]) * inv(omega))
     tR = ratio * psis[mm]
     check_c_models(p, Em, Es, ch, PREC - 6)
-    L, G = sigma_series(pari, Es, p, PREC - 6, 4 * N + 20)
+    L, G = sigma_series(pari, Es, p, PREC - 6, NT + 4)      # enough true terms for n_avail = NT - 1 (checked)
     Sser = pari("(L,G,N)->my(z=truncate(L)+O('t^N)); z/'t*exp(-subst(truncate(G),'z,z))")(L, G, NT)
     assert Sser.polcoef(0) == 1
     tsmall = refit(tR, Fraction(1, 2))
@@ -263,6 +265,9 @@ def refine_for_k(p, g, Ls, logGs, a, j, j_max=12):
                 raise ValueError(f"k not known mod p^2: constant term known to p^{known}, ord(logG) = {vlg}")
             else:
                 kv = (c0 + pari(f"O({p}^{known})")) / lg
+                # the quotient's own precision covers that of logG too (second review of 2026-12-23)
+                if int(pari.padicprec(kv, p)) < 2:
+                    raise ValueError("k not known mod p^2: quotient (or logG) not known to two digits")
                 ks.append(int(pari.lift(kv + pari(f"O({p}^2)"))) % p**2)
         if ok:
             return a, j, ks
@@ -307,7 +312,7 @@ def lam_and_log_w(p, Em, qx, qy):
     ratio = -((sx * psi[2] * psi[2] - psi[1] * psi[3]) * inv(omega))
     tR = ratio * psi[2]
     check_c_models(p, Em, Es, ch, PREC - 6)
-    L, G = sigma_series(pari, Es, p, PREC - 6, 4 * N + 20)
+    L, G = sigma_series(pari, Es, p, PREC - 6, NT + 4)      # enough true terms for n_avail = NT - 1 (checked)
     Sser = pari("(L,G,N)->my(z=truncate(L)+O('t^N)); z/'t*exp(-subst(truncate(G),'z,z))")(L, G, NT)
     tsmall = refit_pos(tR)
     eps = sigma_envelope(p, PREC - 6)

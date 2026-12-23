@@ -93,8 +93,8 @@ changes) or $\sum_j w_j = m$; between these breakpoints it is a polynomial of de
 `tail_check` in [`src/covering_qc_localsets.py`](../../src/covering_qc_localsets.py) reads off
 $\alpha_j, \beta_j$ from three points of each tail (both parities of $t$), computes every breakpoint
 of both curves exactly, and evaluates the function from the start of the tail to three steps past the
-last breakpoint. Three equal values there make the polynomial constant on the whole final piece, and
-the step from which the function is constant is recorded. (The first version scanned a fixed 200
+last breakpoint. Three equal values there make the polynomial constant on the whole final piece (the
+code requires all three to agree), and the step from which the function is constant is recorded. (The first version scanned a fixed 200
 steps and argued from a bound on the starting $w_j$ alone, which does not bound the breakpoints; the
 review of 2026-12-23 pointed this out and checked the breakpoints independently.) On the 59 fibers: 4,466 tails with points of $X(\mathbb{Q}_q)$, every one constant from a
 $t_0$ inside the enumeration's range. As $s \to r_k$ both $Q_1$ and $Q_2$ tend to $O$ with pole
