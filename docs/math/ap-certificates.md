@@ -46,11 +46,15 @@ Lagrange's theorem (m divides #E(F_p)) and Hasse's bound then leave N as the onl
    input of verified-lcalc's check. Tested against PARI (`tests/test_apcert.py`); on three curves
    and nine ranges up to 4 · 10⁹ every certificate passed, and only 14 to 22 primes below 3 · 10⁵
    per curve had none (those go to direct counting). Not yet tuned: 20 to 120 µs per prime.
-2. **Lean environment**: install Lean v4.37.0-rc1 and build the pinned TauCeti and Mathlib modules
-   that verified-lcalc imports. Building from source is heavy; prebuilt caches need their hosts to
-   be reachable.
-3. **First measurement**: run verified-lcalc's checker, compiled, on 10⁵ certificates. If it is fast
-   enough (a few microseconds per prime), steps 4 and 5 shrink.
+2. **Lean environment** (done, outside the repository so far): Lean v4.37.0-rc1 with verified-lcalc
+   at commit `38ab3f3` as a Lake dependency, using the prebuilt Mathlib and TauCeti files; about
+   10 GB, and 4.6 minutes to build the imported modules. Native code for a runnable checker took
+   about 10 more minutes.
+3. **First measurement** (done): verified-lcalc's `pointOrderTraceCheck`, compiled, with a primality
+   test of p, accepted all 9,677 of our certificates for two curves ((109, 84) e₋ and (172, 143) uw)
+   on ranges near 10⁴, 10⁶, 10⁹ and 4 · 10⁹, and rejected a certificate with a wrong a_p. It took
+   0.75 to 2.6 ms per prime, about a hundred times our C counter: enough for spot checks of
+   thousands of primes per curve, not yet for whole sums (about 5 · 10⁷ primes for 10⁹ terms).
 4. **Fast checker**: 64-bit modular arithmetic and point operations, proved equal to Mathlib's
    (following hex-ecpp-theory), and primality of the factors q of N (Hex's verified certificates,
    or trial division by a checked table of primes up to 65,536).
