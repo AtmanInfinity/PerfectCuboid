@@ -1,7 +1,7 @@
 ---
 type: DatasetCatalog
 title: Perfect Cuboid Frictionless Data Package
-description: Frictionless Data Package indexing 76 tabular census, Euler-brick, and certified L-value
+description: Frictionless Data Package indexing 81 tabular census, Euler-brick, and certified L-value
   CSV files with column schemas.
 resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json
 status: stable
@@ -16,20 +16,20 @@ generated:
 verified:
 - by: process:frictionless-validate
   at: '2026-12-23'
-  x-pc-outcome: validated 76 resources
+  x-pc-outcome: validated 81 resources
 sources:
 - id: datapackage
   title: Frictionless Data Package
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json
   x-pc-path: data/datapackage.json
-  x-pc-sha256: 1239ceaaec6792cd56a26d433b7550a391bb53aeaf84f2d7b02083e37a7f7e43
+  x-pc-sha256: ae669e478a2916084dd23668856b2714346a321e1fbee3912bdbe898795c9a1c
 x-pc-scientific-status: COMPUTATIONAL
-x-pc-resource-count: 76
+x-pc-resource-count: 81
 ---
 
 # Perfect Cuboid Frictionless Data Package
 
-Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/datapackage.json) (SHA-256 `1239ceaaec6792cd...`, license `CC-BY-4.0`).
+Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/datapackage.json) (SHA-256 `ae669e478a291608...`, license `CC-BY-4.0`).
 
 | Resource | Path | Format |
 | --- | --- | --- |
@@ -109,5 +109,10 @@ Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity
 | `lcert_c18_batch4_m151_250` | `data/lvalues/lcert_c18_batch4_m151_250.csv` | `csv` |
 | `undecided_after_r028_m151_250` | `data/census/jobs/undecided_after_r028_m151_250.csv` | `csv` |
 | `undecided_after_r031_m151_250` | `data/census/jobs/undecided_after_r031_m151_250.csv` | `csv` |
+| `fiber_census_m2_100` | `data/census/fiber_census_m2_100.json` | `json` |
+| `fiber_census_m101_150` | `data/census/fiber_census_m101_150.json` | `json` |
+| `magma_descent_m101_150_raw` | `data/census/magma_descent_m101_150.jsonl` | `jsonl` |
+| `magma_isogenous_check_m101_150_raw` | `data/census/magma_isogenous_check_m101_150.jsonl` | `jsonl` |
+| `magma_validation_lmfdb_raw` | `data/census/magma_validation_lmfdb.jsonl` | `jsonl` |
 
 See also [Results Ledger](results-ledger.md) and [Bundle Index](../index.md).

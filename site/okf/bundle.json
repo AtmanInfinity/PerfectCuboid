@@ -15,8 +15,8 @@
   },
   "datapackage": {
     "path": "data/datapackage.json",
-    "sha256": "1239ceaaec6792cd56a26d433b7550a391bb53aeaf84f2d7b02083e37a7f7e43",
-    "resource_count": 76
+    "sha256": "ae669e478a2916084dd23668856b2714346a321e1fbee3912bdbe898795c9a1c",
+    "resource_count": 81
   },
   "prov_graph": {
     "path": "site/provenance/prov.jsonld",
@@ -54,7 +54,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "COMPUTATIONAL",
-      "sha256": "82c68c009d3f0c6163f734180da15c71d75301a3796d67d8ad7f57f6367caa0b"
+      "sha256": "7fad32ec319015d7138e5b49abf945da8c16adaf84f3e29ccd4ff3c590bad281"
     },
     {
       "id": "concepts/fiber-status",

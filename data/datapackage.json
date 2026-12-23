@@ -6968,6 +6968,56 @@
           "doubleQuote": true
         }
       }
+    },
+    {
+      "name": "fiber_census_m2_100",
+      "type": "file",
+      "path": "census/fiber_census_m2_100.json",
+      "scheme": "file",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "description": "E3 census for 2 <= m <= 100 (src/e3_census.py): one entry per fiber \"m,n\": [torsion order, ellrank lower bound, ellrank upper bound, conductor] of the minimal model of E3; read by src/fiber_status.py (--e3-census)."
+    },
+    {
+      "name": "fiber_census_m101_150",
+      "type": "file",
+      "path": "census/fiber_census_m101_150.json",
+      "scheme": "file",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "description": "E3 census for 101 <= m <= 150, in the same form as fiber_census_m2_100.json."
+    },
+    {
+      "name": "magma_descent_m101_150_raw",
+      "type": "file",
+      "path": "census/magma_descent_m101_150.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "R-022: one JSON object per Magma calculator run (fiber, curve, the exact input sent and the raw reply); magma_descent_m101_150.csv is read from it."
+    },
+    {
+      "name": "magma_isogenous_check_m101_150_raw",
+      "type": "file",
+      "path": "census/magma_isogenous_check_m101_150.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "R-022: raw Magma calculator runs on isogenous curves (input and reply per run); summarized in magma_isogenous_check_m101_150.csv."
+    },
+    {
+      "name": "magma_validation_lmfdb_raw",
+      "type": "file",
+      "path": "census/magma_validation_lmfdb.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "R-022: raw Magma calculator runs on LMFDB curves of known rank (input and reply per run); summarized in magma_validation_lmfdb.csv."
     }
   ],
   "name": "perfect-cuboid-data",

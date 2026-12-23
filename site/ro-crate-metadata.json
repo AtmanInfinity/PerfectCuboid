@@ -308,6 +308,21 @@
           "@id": "data/census/jobs/undecided_after_r031_m151_250.csv"
         },
         {
+          "@id": "data/census/fiber_census_m2_100.json"
+        },
+        {
+          "@id": "data/census/fiber_census_m101_150.json"
+        },
+        {
+          "@id": "data/census/magma_descent_m101_150.jsonl"
+        },
+        {
+          "@id": "data/census/magma_isogenous_check_m101_150.jsonl"
+        },
+        {
+          "@id": "data/census/magma_validation_lmfdb.jsonl"
+        },
+        {
           "@id": "src/fiber_status.py"
         },
         {
@@ -371,7 +386,7 @@
       "@id": "data/datapackage.json",
       "@type": "File",
       "name": "Frictionless Data Package Descriptor",
-      "description": "Column schemas, keys, and constraints for 76 tabular datasets.",
+      "description": "Column schemas, keys, and constraints for 81 tabular datasets.",
       "encodingFormat": "application/json",
       "conformsTo": {
         "@id": "https://datapackage.org/"
@@ -380,7 +395,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "1239ceaaec6792cd56a26d433b7550a391bb53aeaf84f2d7b02083e37a7f7e43"
+      "sha256": "ae669e478a2916084dd23668856b2714346a321e1fbee3912bdbe898795c9a1c"
     },
     {
       "@id": "site/provenance/prov.jsonld",
@@ -407,7 +422,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "b7053fa761045435fffe6c9fe191447e55b7729e48fc8b42e4e35e953c1d21fe"
+      "sha256": "2b37c91fdc416733906e2a7c86e19a7366a313b998a414dd4da296d2d48f5afa"
     },
     {
       "@id": "codemeta.json",
@@ -1359,6 +1374,66 @@
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
       "sha256": "229975100ba1a5b83da25a7a92b7dc350ee8a639bae45bc0de15cac4ef25c8cc"
+    },
+    {
+      "@id": "data/census/fiber_census_m2_100.json",
+      "@type": "File",
+      "name": "fiber_census_m2_100",
+      "description": "E3 census for 2 <= m <= 100 (src/e3_census.py): one entry per fiber \"m,n\": [torsion order, ellrank lower bound, ellrank upper bound, conductor] of the minimal model of E3; read by src/fiber_status.py (--e3-census).",
+      "encodingFormat": "application/json",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/fiber_census_m2_100.json",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "e540cbbe6c85a398972ae46f4ddcdd183cb2b946c69fe82fe6a55ef4dbed1f4d"
+    },
+    {
+      "@id": "data/census/fiber_census_m101_150.json",
+      "@type": "File",
+      "name": "fiber_census_m101_150",
+      "description": "E3 census for 101 <= m <= 150, in the same form as fiber_census_m2_100.json.",
+      "encodingFormat": "application/json",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/fiber_census_m101_150.json",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "7611e0ca9026b22ef62e095877daa94062bffd31f4d6811162208b6ef7ea1fb6"
+    },
+    {
+      "@id": "data/census/magma_descent_m101_150.jsonl",
+      "@type": "File",
+      "name": "magma_descent_m101_150_raw",
+      "description": "R-022: one JSON object per Magma calculator run (fiber, curve, the exact input sent and the raw reply); magma_descent_m101_150.csv is read from it.",
+      "encodingFormat": "application/jsonl",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/magma_descent_m101_150.jsonl",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "6382b17e5ed7bd534d099d96fb1d4560c476b7038d0432b5efee35cb0f9cd7ed"
+    },
+    {
+      "@id": "data/census/magma_isogenous_check_m101_150.jsonl",
+      "@type": "File",
+      "name": "magma_isogenous_check_m101_150_raw",
+      "description": "R-022: raw Magma calculator runs on isogenous curves (input and reply per run); summarized in magma_isogenous_check_m101_150.csv.",
+      "encodingFormat": "application/jsonl",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/magma_isogenous_check_m101_150.jsonl",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "fdebe661b2db4ae38d764661fb32e21256a5f7b298e555e8ea6b22aa63699067"
+    },
+    {
+      "@id": "data/census/magma_validation_lmfdb.jsonl",
+      "@type": "File",
+      "name": "magma_validation_lmfdb_raw",
+      "description": "R-022: raw Magma calculator runs on LMFDB curves of known rank (input and reply per run); summarized in magma_validation_lmfdb.csv.",
+      "encodingFormat": "application/jsonl",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/magma_validation_lmfdb.jsonl",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "75063a52963033bc4ab478d0f7240e499bf38d88dedeb9ac1120f1daabd6360d"
     },
     {
       "@id": "src/fiber_status.py",
