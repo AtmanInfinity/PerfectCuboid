@@ -170,6 +170,9 @@
           "@id": "data/census/covering_qc_r020_m101_150.csv"
         },
         {
+          "@id": "data/census/covering_qc_proved_m101_150.csv"
+        },
+        {
           "@id": "data/census/cross_qc_r020_m101_150.csv"
         },
         {
@@ -284,6 +287,12 @@
           "@id": "data/census/jobs/undecided_after_r029_conditional_m101_150.csv"
         },
         {
+          "@id": "data/census/jobs/undecided_after_r030_m101_150.csv"
+        },
+        {
+          "@id": "data/census/jobs/undecided_after_r030_conditional_m101_150.csv"
+        },
+        {
           "@id": "data/lvalues/lcert_c18_e2b_m101_150.csv"
         },
         {
@@ -356,7 +365,7 @@
       "@id": "data/datapackage.json",
       "@type": "File",
       "name": "Frictionless Data Package Descriptor",
-      "description": "Column schemas, keys, and constraints for 71 tabular datasets.",
+      "description": "Column schemas, keys, and constraints for 74 tabular datasets.",
       "encodingFormat": "application/json",
       "conformsTo": {
         "@id": "https://datapackage.org/"
@@ -365,7 +374,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "aaa3c3d784ebab0167c6c595614176dd92d174c8fe98dbf510d206eb22d3c459"
+      "sha256": "ed3672c451595f885a16c863942bca361ac151a9388a80432c2845c269e81511"
     },
     {
       "@id": "site/provenance/prov.jsonld",
@@ -392,7 +401,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "95668d7331f9a1b22dc86f679fa8715171650d59a8d2eb88bafa67750eb95796"
+      "sha256": "8d05a8f8a7239471b3be0f921468786cb001ae94759272326c64ce149216856d"
     },
     {
       "@id": "codemeta.json",
@@ -773,7 +782,7 @@
       "@id": "data/census/open_fibers_m101_150.csv",
       "@type": "File",
       "name": "open_fibers_m101_150",
-      "description": "The fibers with 101 <= m <= 150 that no unconditional test settles (126 after R-021; output of src/fiber_status.py with the inputs in docs/reproduce.md).",
+      "description": "The fibers with 101 <= m <= 150 that no unconditional test settles (55 after R-032; output of src/fiber_status.py with the inputs in docs/reproduce.md).",
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/open_fibers_m101_150.csv",
       "license": {
@@ -792,6 +801,18 @@
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
       "sha256": "6c9ff742bab5c79c5634da0be782ed57a412d4986527a4c0728ebc8a2b25bc90"
+    },
+    {
+      "@id": "data/census/covering_qc_proved_m101_150.csv",
+      "@type": "File",
+      "name": "covering_qc_proved_m101_150",
+      "description": "R-032. Covering-curve quadratic Chabauty with proved root counts and enumerated bad-prime target sets, then the Bruin-Stoll Mordell-Weil sieve (src/covering_qc_proved.py), on the 59 old covering-QC exclusions (covering_qc_m101_150.csv, covering_qc_r020_m101_150.csv) whose fibers were open after R-030, each with that row's settings. same_as_old: the proved candidate set equals the old root finder's.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_proved_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "377dffb22a4562b1a25abcdbfd1537c0013ed5aae4259e3e900ea74dd109be5a"
     },
     {
       "@id": "data/census/cross_qc_r020_m101_150.csv",
@@ -881,7 +902,7 @@
       "@id": "data/census/open_fibers_conditional_m101_150.csv",
       "@type": "File",
       "name": "open_fibers_conditional_m101_150",
-      "description": "The 110 fibers with 101 <= m <= 150 left open if the Magma results of R-022 are also accepted.",
+      "description": "The fibers with 101 <= m <= 150 left open (50 after R-032) if the Magma results of R-022 are also accepted.",
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/open_fibers_conditional_m101_150.csv",
       "license": {
@@ -1248,6 +1269,30 @@
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
       "sha256": "ae3cbf0665e6d276129b6aff7268f9bc2dba93a4ae2c5c9d5b17daa97cc68e53"
+    },
+    {
+      "@id": "data/census/jobs/undecided_after_r030_m101_150.csv",
+      "@type": "File",
+      "name": "undecided_after_r030_m101_150",
+      "description": "The 114 fibers with 101 <= m <= 150 left open by R-030 (input to R-032).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/undecided_after_r030_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "ec2419630b846922a0b2b892dfccfdbece072e6ab691f37d98302256afd13335"
+    },
+    {
+      "@id": "data/census/jobs/undecided_after_r030_conditional_m101_150.csv",
+      "@type": "File",
+      "name": "undecided_after_r030_conditional_m101_150",
+      "description": "The 104 fibers with 101 <= m <= 150 left open by R-030 if the Magma results of R-022 are accepted.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/undecided_after_r030_conditional_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "dfac7fc49ff3c0029af57e00d9bc232cf22749d33176829a689dafea8f9190d2"
     },
     {
       "@id": "data/lvalues/lcert_c18_e2b_m101_150.csv",

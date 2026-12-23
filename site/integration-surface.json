@@ -22,7 +22,7 @@
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "95668d7331f9a1b22dc86f679fa8715171650d59a8d2eb88bafa67750eb95796"
+      "sha256": "8d05a8f8a7239471b3be0f921468786cb001ae94759272326c64ce149216856d"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
@@ -32,7 +32,7 @@
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "ccb5c0efe6dabf451fd4c85d02e63f85225f52b6990b327e8b0dd090638e8152"
+      "sha256": "9ef4cb5e36f187969de89f10141afe501b8b46cf139da00a54d3c5fd766e5c21"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -300,8 +300,8 @@
   ],
   "datasets": {
     "datapackage_path": "data/datapackage.json",
-    "datapackage_sha256": "aaa3c3d784ebab0167c6c595614176dd92d174c8fe98dbf510d206eb22d3c459",
-    "count": 71,
+    "datapackage_sha256": "ed3672c451595f885a16c863942bca361ac151a9388a80432c2845c269e81511",
+    "count": 74,
     "resources": [
       {
         "name": "excluded_fibers_m101_150",
@@ -504,7 +504,7 @@
         "path": "data/census/open_fibers_m101_150.csv",
         "format": "csv",
         "sha256": "9cec762da450e256442b96691657f736875058f18ff550c7afa04fe8a21c534b",
-        "description": "The fibers with 101 <= m <= 150 that no unconditional test settles (126 after R-021; output of src/fiber_status.py with the inputs in docs/reproduce.md)."
+        "description": "The fibers with 101 <= m <= 150 that no unconditional test settles (55 after R-032; output of src/fiber_status.py with the inputs in docs/reproduce.md)."
       },
       {
         "name": "covering_qc_r020_m101_150",
@@ -512,6 +512,13 @@
         "format": "csv",
         "sha256": "6c9ff742bab5c79c5634da0be782ed57a412d4986527a4c0728ebc8a2b25bc90",
         "description": "Exploratory covering bielliptic quadratic Chabauty (src/covering_qc.py) runs from 2026-12-21. Not used in any count: p-adic root counts are not proved complete (reports/cycles/cycle-14.md)."
+      },
+      {
+        "name": "covering_qc_proved_m101_150",
+        "path": "data/census/covering_qc_proved_m101_150.csv",
+        "format": "csv",
+        "sha256": "377dffb22a4562b1a25abcdbfd1537c0013ed5aae4259e3e900ea74dd109be5a",
+        "description": "R-032. Covering-curve quadratic Chabauty with proved root counts and enumerated bad-prime target sets, then the Bruin-Stoll Mordell-Weil sieve (src/covering_qc_proved.py), on the 59 old covering-QC exclusions (covering_qc_m101_150.csv, covering_qc_r020_m101_150.csv) whose fibers were open after R-030, each with that row's settings. same_as_old: the proved candidate set equals the old root finder's."
       },
       {
         "name": "cross_qc_r020_m101_150",
@@ -567,7 +574,7 @@
         "path": "data/census/open_fibers_conditional_m101_150.csv",
         "format": "csv",
         "sha256": "422062b691367c19b2e6b18f433157d3d4d591cadccbac7e9ec9d4771a68a403",
-        "description": "The 110 fibers with 101 <= m <= 150 left open if the Magma results of R-022 are also accepted."
+        "description": "The fibers with 101 <= m <= 150 left open (50 after R-032) if the Magma results of R-022 are also accepted."
       },
       {
         "name": "lcert_c15_open_jobs",
@@ -778,6 +785,20 @@
         "format": "csv",
         "sha256": "ae3cbf0665e6d276129b6aff7268f9bc2dba93a4ae2c5c9d5b17daa97cc68e53",
         "description": "The 109 fibers with 101 <= m <= 150 left open by R-029 if the Magma results of R-022 are accepted."
+      },
+      {
+        "name": "undecided_after_r030_m101_150",
+        "path": "data/census/jobs/undecided_after_r030_m101_150.csv",
+        "format": "csv",
+        "sha256": "ec2419630b846922a0b2b892dfccfdbece072e6ab691f37d98302256afd13335",
+        "description": "The 114 fibers with 101 <= m <= 150 left open by R-030 (input to R-032)."
+      },
+      {
+        "name": "undecided_after_r030_conditional_m101_150",
+        "path": "data/census/jobs/undecided_after_r030_conditional_m101_150.csv",
+        "format": "csv",
+        "sha256": "dfac7fc49ff3c0029af57e00d9bc232cf22749d33176829a689dafea8f9190d2",
+        "description": "The 104 fibers with 101 <= m <= 150 left open by R-030 if the Magma results of R-022 are accepted."
       },
       {
         "name": "lcert_c18_e2b_m101_150",
