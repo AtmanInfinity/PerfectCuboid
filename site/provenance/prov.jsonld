@@ -41,6 +41,11 @@
       "rdfs:label": "ChatGPT (OpenAI), model Luna 6, reasoning Extra High"
     },
     {
+      "@id": "pc:agent/chatgpt-openai-work-mode-agent-base-model-gpt-6-as-declared-model-selector-and-reasoning-setting-not-shown-to-the-reviewer",
+      "@type": "prov:SoftwareAgent",
+      "rdfs:label": "ChatGPT (OpenAI), Work Mode agent, base model GPT-6 as declared (model selector and reasoning setting not shown to the reviewer)"
+    },
+    {
       "@id": "pc:agent/claude-anthropic",
       "@type": "prov:SoftwareAgent",
       "rdfs:label": "Claude (Anthropic)"
@@ -639,7 +644,7 @@
       "rdfs:label": "docs/math/certified-l-values.md",
       "pc:kind": "report",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/math/certified-l-values.md",
-      "pc:sha256": "c283c7faa3f9f9b8c88a7cd460a0759691b12770df6c9475e0241ce03f30035c"
+      "pc:sha256": "54ecd2bb7e849ef4cfaab7f154a350ac9cabd768a054f5e56be8e59011000469"
     },
     {
       "@id": "pc:file/docs/math/covering-bielliptic-qc.md",
@@ -831,7 +836,7 @@
       "rdfs:label": "reports/cycles/cycle-18.md",
       "pc:kind": "report",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/cycles/cycle-18.md",
-      "pc:sha256": "2afc6de92a7c8995c4fab8519af5fa6ea4f15d28c57a26c1fde2ac202fbce6f4"
+      "pc:sha256": "eec23b62443c99f80487b1857feafccd993e3e4ddee3d7c5f3072b5cbed3c271"
     },
     {
       "@id": "pc:file/reports/literature/2026-12-17-novelty-review-r012-r014.md",
@@ -1098,6 +1103,14 @@
       "pc:sha256": "7c803edda61888c33ac44bae0de060b734f3b84e1a0fb9f8977ce151cc59b4f3"
     },
     {
+      "@id": "pc:file/reports/reviews/2026-12-23T0024-chatgpt-review-r028-r030/report.md",
+      "@type": "prov:Entity",
+      "rdfs:label": "reports/reviews/2026-12-23T0024-chatgpt-review-r028-r030/report.md",
+      "pc:kind": "verification-evidence",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/reviews/2026-12-23T0024-chatgpt-review-r028-r030/report.md",
+      "pc:sha256": "2fbbb4a5f9988b4e75f0781ead1db3913ba50e90bb12b94cc1726c2d7fabba22"
+    },
+    {
       "@id": "pc:file/src/covering_census.py",
       "@type": "prov:Entity",
       "rdfs:label": "src/covering_census.py",
@@ -1183,7 +1196,7 @@
       "rdfs:label": "src/lcert/__init__.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/lcert/__init__.py",
-      "pc:sha256": "72f12be32d8cc0434e800bf36c04ead086930f081a166fcdea034100c9faf916"
+      "pc:sha256": "cec6fecbda7e15bd8ef9691bae56798e23aff40239f7fe92f5c5a1b67c25b091"
     },
     {
       "@id": "pc:file/src/lcert/apgen.c",
@@ -1295,7 +1308,7 @@
       "rdfs:label": "tests/test_lcert.py",
       "pc:kind": "verification-evidence",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_lcert.py",
-      "pc:sha256": "01609d4fc08f6fe99663ec0de1b8e067d830868b1a603d93e224fcd16b19baef"
+      "pc:sha256": "6a8338317fe5f7bcfd0506eba31136ea79a858dd23a692131ea6aacbe01c13a0"
     },
     {
       "@id": "pc:file/tests/test_lcert_exact_bounds.py",
@@ -1303,7 +1316,7 @@
       "rdfs:label": "tests/test_lcert_exact_bounds.py",
       "pc:kind": "verification-evidence",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_lcert_exact_bounds.py",
-      "pc:sha256": "175ba2b8f8d2ee589f3504043e673cc82d65cec9783282c6973ffbbc3e29cf9b"
+      "pc:sha256": "e7e6cd3b0e07fadfbecd715e3dbb69d9feb2c724066079a220fb17d5157f2546"
     },
     {
       "@id": "pc:file/tests/test_magma_descent.py",
@@ -3314,6 +3327,20 @@
       "pc:outcome": "disputed"
     },
     {
+      "@id": "pc:activity/check-r-028-03",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #3 of R-028",
+      "prov:wasAssociatedWith": [
+        "pc:agent/chatgpt-openai-work-mode-agent-base-model-gpt-6-as-declared-model-selector-and-reasoning-setting-not-shown-to-the-reviewer"
+      ],
+      "prov:used": [
+        "pc:result/R-028",
+        "pc:file/reports/reviews/2026-12-23T0024-chatgpt-review-r028-r030/report.md"
+      ],
+      "pc:method": "Independent review at commit 2f012c0: counts and the 20 certificates reproduced; all 20 resummed with an independent C summation (largest difference 1.91e-13); the 'first and third' correction confirmed from the data. Unclear only because the run log for the second large curve was not in the package (logs are not committed; its entries are quoted in the response)",
+      "pc:outcome": "unclear"
+    },
+    {
       "@id": "pc:activity/check-r-029-01",
       "@type": "prov:Activity",
       "rdfs:label": "Verification #1 of R-029",
@@ -3354,6 +3381,20 @@
       ],
       "pc:method": "tests/test_lcert_exact_bounds.py rechecks every stored certificate with exact bounds (now including these rows); tests/test_r030_counts.py reproduces the counts",
       "pc:outcome": "consistent (not an independent review)"
+    },
+    {
+      "@id": "pc:activity/check-r-030-02",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #2 of R-030",
+      "prov:wasAssociatedWith": [
+        "pc:agent/chatgpt-openai-work-mode-agent-base-model-gpt-6-as-declared-model-selector-and-reasoning-setting-not-shown-to-the-reviewer"
+      ],
+      "prov:used": [
+        "pc:result/R-030",
+        "pc:file/reports/reviews/2026-12-23T0024-chatgpt-review-r028-r030/report.md"
+      ],
+      "pc:method": "Independent review at commit 2f012c0: the six E2b models, conductors, root numbers and torsion recomputed; all six sums resummed with an independent C summation; the exclusion argument and both census lists (2,428 / 114, and 2,438 / 104 with R-022) reproduced",
+      "pc:outcome": "confirmed"
     },
     {
       "@id": "pc:activity/check-r-031-01",
