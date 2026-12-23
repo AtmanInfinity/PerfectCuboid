@@ -11,7 +11,8 @@ ledger_ids:
   - R-027
   - R-028
   - R-029
-open_fibers_m101_150: 119
+  - R-030
+open_fibers_m101_150: 114
 search_log_updated: true
 prior_cycles_checked: 17
 ---
@@ -28,7 +29,9 @@ prior_cycles_checked: 17
 Perfect cuboid problem: **OPEN**. In 151 ≤ m ≤ 250 the covering-class test settles 1,418 more fibers (7,431 of 8,125 excluded, 694
 open), and two batches of certified L-values 97 and 20 more: **7,548 excluded, 577 open.** In 101 ≤ m ≤ 150
 the six largest test curves exclude 2 more fibers without Magma: **2,423 excluded, 119 open** (109 if
-the Magma results of `R-022` are accepted, unchanged; 10 exclusions now rest on Magma alone).
+the Magma results of `R-022` are accepted, unchanged; 10 exclusions now rest on Magma alone). Then
+certified L-values on the curve E_2b, not tried before, exclude 5 more: **2,428 excluded, 114 open**
+(104 with Magma).
 
 ## 2. Covering classes (R-026)
 
@@ -100,11 +103,24 @@ so neither method used so far can ever give it rank 0.
   3 · 10⁻⁷ to 3 · 10⁻⁵ of a sum with tail bound 10⁻⁹.
 - **The exception: E_2b.** Rank 0 of E_2b alone excludes a fiber (`docs/math/face-exclusion.md`), but
   no certified L-value had been tried on it. Six open fibers have an E_2b with root number +1 that
-  needs at most 4 · 10⁹ terms. They are now running (`src/lcert_census.py` and `src/fiber_status.py`
-  accept E_2b; required torsion Z/2 × Z/8).
+  needs at most 4 · 10⁹ terms. All six were run (`src/lcert_census.py` and `src/fiber_status.py`
+  now accept E_2b; required torsion Z/2 × Z/8); five certify (section 3d).
 
 A check of Magma's results against parity: all 20 curves to which Magma's higher descent gave rank
 bound 0 (`R-022`) have root number +1, as the theorem requires.
+
+## 3d. Certified L-values on E_2b (R-030)
+
+The six E_2b sums of section 3c took 58 minutes (conductors up to 6.9 × 10¹⁷, up to 2.66 × 10⁹
+terms). Five certify L(E_2b, 1) ≠ 0, each already at the first stage, so E_2b has rank 0 and the
+fibers (104, 31), (104, 81), (108, 37), (142, 65) and (147, 4) are excluded: **2,428 of 2,542
+excluded, 114 open, 104 if the Magma results of `R-022` are accepted.** None of the five was
+excluded by Magma before. The sixth, (112, 57), gave a sum of 7 · 10⁻¹⁰, too small to certify.
+For 151 ≤ m ≤ 250 no open fiber has an E_2b with root number +1 within the 4 · 10⁹-term cap.
+
+Spot check with the Lean checker (`lean/apcheck`, `wordCheck`) on the five certified E_2b curves,
+5 windows of 3,000 integers each: 4,958 certificates accepted, none rejected, 121 small primes
+without a certificate. A sample only, as in section 3a.
 
 ## 4. Lower memory for certified L-values
 

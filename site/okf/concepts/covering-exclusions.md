@@ -12,10 +12,10 @@ tags:
 - pari-free
 generated:
   by: perfect-cuboid/build_discovery.py
-  at: '2026-12-22'
+  at: '2026-12-23'
 verified:
 - by: process:pytest/tests/test_covering_census.py
-  at: '2026-12-22'
+  at: '2026-12-23'
   x-pc-outcome: pass
 runtime: python3.13+pari2.19.1
 executor:

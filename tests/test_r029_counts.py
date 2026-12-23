@@ -17,7 +17,9 @@ def test_r029_counts_and_open_lists():
     cond = _r020_status(extra_lcert=EXTRA, magma_descent=[str(CENSUS / "magma_descent_m101_150.csv")])
     assert summary(base) == {"fibers": 2542, "settled": 2423, "open": 119}
     assert summary(cond)["open"] == 109
-    for name, status in (("open_fibers_m101_150.csv", base), ("open_fibers_conditional_m101_150.csv", cond)):
+    # the lists after R-029 (the current lists are checked in tests/test_r030_counts.py)
+    for name, status in (("jobs/undecided_after_r029_m101_150.csv", base),
+                         ("jobs/undecided_after_r029_conditional_m101_150.csv", cond)):
         with open(CENSUS / name, newline="") as f:
             listed = {(int(r["m"]), int(r["n"])) for r in csv.DictReader(f)}
         assert listed == {k for k, tests in status.items() if not tests}

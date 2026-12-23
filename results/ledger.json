@@ -1,7 +1,7 @@
 {
   "program": "PerfectCuboid",
   "schema": "schemas/result.schema.json",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "results": [
     {
       "id": "R-001",
@@ -1660,7 +1660,7 @@
         {
           "kind": "data",
           "path": "data/census/open_fibers_m101_150.csv",
-          "sha256": "52e0f2668144f42f924f35d31fdc5edc8f99fcb0d5f9eaa9b50a2fba08e0a324"
+          "sha256": "ec2419630b846922a0b2b892dfccfdbece072e6ab691f37d98302256afd13335"
         },
         {
           "kind": "script",
@@ -1781,7 +1781,7 @@
         {
           "kind": "data",
           "path": "data/census/open_fibers_conditional_m101_150.csv",
-          "sha256": "ae3cbf0665e6d276129b6aff7268f9bc2dba93a4ae2c5c9d5b17daa97cc68e53"
+          "sha256": "dfac7fc49ff3c0029af57e00d9bc232cf22749d33176829a689dafea8f9190d2"
         },
         {
           "kind": "script",
@@ -2101,12 +2101,12 @@
         {
           "kind": "data",
           "path": "data/census/open_fibers_m101_150.csv",
-          "sha256": "52e0f2668144f42f924f35d31fdc5edc8f99fcb0d5f9eaa9b50a2fba08e0a324"
+          "sha256": "ec2419630b846922a0b2b892dfccfdbece072e6ab691f37d98302256afd13335"
         },
         {
           "kind": "data",
           "path": "data/census/open_fibers_conditional_m101_150.csv",
-          "sha256": "ae3cbf0665e6d276129b6aff7268f9bc2dba93a4ae2c5c9d5b17daa97cc68e53"
+          "sha256": "dfac7fc49ff3c0029af57e00d9bc232cf22749d33176829a689dafea8f9190d2"
         },
         {
           "kind": "script",
@@ -2245,7 +2245,7 @@
         {
           "kind": "report",
           "path": "reports/cycles/cycle-18.md",
-          "sha256": "50ef73aa49cfe078f15cc0d33bc8f8e7e918d4e46e70af8078576b6e6100e220"
+          "sha256": "45817c7b9d9645ccc984c8b7c2bd17a6385901657bf1506965bc70a0839717f0"
         }
       ],
       "produced_by": [
@@ -2354,7 +2354,7 @@
         {
           "kind": "report",
           "path": "reports/cycles/cycle-18.md",
-          "sha256": "50ef73aa49cfe078f15cc0d33bc8f8e7e918d4e46e70af8078576b6e6100e220"
+          "sha256": "45817c7b9d9645ccc984c8b7c2bd17a6385901657bf1506965bc70a0839717f0"
         }
       ],
       "produced_by": [
@@ -2468,7 +2468,7 @@
         {
           "kind": "report",
           "path": "reports/cycles/cycle-18.md",
-          "sha256": "50ef73aa49cfe078f15cc0d33bc8f8e7e918d4e46e70af8078576b6e6100e220"
+          "sha256": "45817c7b9d9645ccc984c8b7c2bd17a6385901657bf1506965bc70a0839717f0"
         },
         {
           "kind": "script",
@@ -2557,12 +2557,12 @@
         {
           "kind": "data",
           "path": "data/census/open_fibers_m101_150.csv",
-          "sha256": "52e0f2668144f42f924f35d31fdc5edc8f99fcb0d5f9eaa9b50a2fba08e0a324"
+          "sha256": "ec2419630b846922a0b2b892dfccfdbece072e6ab691f37d98302256afd13335"
         },
         {
           "kind": "data",
           "path": "data/census/open_fibers_conditional_m101_150.csv",
-          "sha256": "ae3cbf0665e6d276129b6aff7268f9bc2dba93a4ae2c5c9d5b17daa97cc68e53"
+          "sha256": "dfac7fc49ff3c0029af57e00d9bc232cf22749d33176829a689dafea8f9190d2"
         },
         {
           "kind": "script",
@@ -2592,7 +2592,7 @@
         {
           "kind": "report",
           "path": "reports/cycles/cycle-18.md",
-          "sha256": "50ef73aa49cfe078f15cc0d33bc8f8e7e918d4e46e70af8078576b6e6100e220"
+          "sha256": "45817c7b9d9645ccc984c8b7c2bd17a6385901657bf1506965bc70a0839717f0"
         },
         {
           "kind": "script",
@@ -2625,6 +2625,144 @@
         "verdict": "extension"
       },
       "scope_note": "Certified central L-values follow [cremona1997], [bcdt2001], [grosszagier1986], [kolyvagin1988]; method as in R-016, R-021 and R-025. No per-fiber results for 101 <= m <= 150 found beyond this project's. See reports/literature/2026-12-22-novelty-review-r029.md."
+    },
+    {
+      "id": "R-030",
+      "title": "5 more fibers with 101 ≤ m ≤ 150 excluded by certified L-values on E_2b",
+      "status": "COMPUTATIONAL",
+      "novelty": "extension",
+      "statement": "On the 119 fibers with 101 ≤ m ≤ 150 left open by R-029 (data/census/jobs/undecided_after_r029_m101_150.csv), the curve E_2b has root number +1 and needs at most 4 × 10^9 terms on six (data/lvalues/jobs/lcert_c18_e2b_jobs_m101_150.csv, from data/census/parity_triage_m101_150.csv). All six were evaluated with src/lcert (conductors up to 6.9 × 10^17, up to 2.66 × 10^9 terms; data/lvalues/lcert_c18_e2b_m101_150.csv). L(E_2b, 1) ≠ 0 is certified for 5 of them, with torsion Z/2 × Z/8, so by modularity, Gross–Zagier and Kolyvagin E_2b has rank 0 there, and rank 0 of E_2b alone excludes the fiber (docs/math/face-exclusion.md, docs/math/certified-l-values.md): (104, 31), (104, 81), (108, 37), (142, 65), (147, 4). For the sixth, (112, 57), the sum is too small to certify; this does not show that L(E_2b, 1) = 0. Together with earlier results: 2,428 of 2,542 fibers excluded, 114 undecided (data/census/open_fibers_m101_150.csv); 104 undecided if the Magma results of R-022 are accepted (data/census/open_fibers_conditional_m101_150.csv).",
+      "plain": "A curve not tried before with L-values closes 5 more bins in 101 to 150: 2,428 of 2,542 closed, 114 open (104 if Magma is trusted).",
+      "sources": [
+        "Cremona (1997), Algorithms for Modular Elliptic Curves, 2nd ed. [cremona1997]",
+        "Breuil, Conrad, Diamond, Taylor (2001), modularity [bcdt2001]",
+        "Gross, Zagier (1986) [grosszagier1986]",
+        "Kolyvagin (1988) [kolyvagin1988]"
+      ],
+      "depends_on": [
+        {
+          "ref": "R-029",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "R-014",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "docs/math/face-exclusion.md",
+          "status": "PROVED-PREPRINT"
+        },
+        {
+          "ref": "docs/math/certified-l-values.md (Gross-Zagier, Kolyvagin; modularity)",
+          "status": "PROVED-PEER"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "data",
+          "path": "data/lvalues/lcert_c18_e2b_m101_150.csv",
+          "sha256": "5366e851c235c396aae42f7cd31192e5e3e70dd3fa91927c36d70fed7d91bf86"
+        },
+        {
+          "kind": "data",
+          "path": "data/lvalues/jobs/lcert_c18_e2b_jobs_m101_150.csv",
+          "sha256": "60e619868b5bdac49e59a4a164db84fa58909bc15e8e23167d304977643195f4"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/parity_triage_m101_150.csv",
+          "sha256": "86939768168f63532f80142b0c4612cb42a543654c34082343681a2d81eb4919"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/jobs/undecided_after_r029_m101_150.csv",
+          "sha256": "52e0f2668144f42f924f35d31fdc5edc8f99fcb0d5f9eaa9b50a2fba08e0a324"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/jobs/undecided_after_r029_conditional_m101_150.csv",
+          "sha256": "ae3cbf0665e6d276129b6aff7268f9bc2dba93a4ae2c5c9d5b17daa97cc68e53"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/open_fibers_m101_150.csv",
+          "sha256": "ec2419630b846922a0b2b892dfccfdbece072e6ab691f37d98302256afd13335"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/open_fibers_conditional_m101_150.csv",
+          "sha256": "dfac7fc49ff3c0029af57e00d9bc232cf22749d33176829a689dafea8f9190d2"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert/__init__.py",
+          "sha256": "72f12be32d8cc0434e800bf36c04ead086930f081a166fcdea034100c9faf916"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert/lcert.c",
+          "sha256": "79dbe96d1474aeda8cab2fce95f500bd2a36bec8a51df809092720a4da8fa46f"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert_census.py",
+          "sha256": "3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530"
+        },
+        {
+          "kind": "script",
+          "path": "src/fiber_status.py",
+          "sha256": "f1608bca8a59ae1d00b4604c6cc9454e5562600040bf7261ed4a0128e2895e61"
+        },
+        {
+          "kind": "report",
+          "path": "docs/math/certified-l-values.md",
+          "sha256": "c283c7faa3f9f9b8c88a7cd460a0759691b12770df6c9475e0241ce03f30035c"
+        },
+        {
+          "kind": "report",
+          "path": "reports/cycles/cycle-18.md",
+          "sha256": "45817c7b9d9645ccc984c8b7c2bd17a6385901657bf1506965bc70a0839717f0"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert/apgen.c",
+          "sha256": "396198fdfdb0be884024d4a6cade11cb58032fe91f4238329d3879fc002d2daf"
+        },
+        {
+          "kind": "report",
+          "path": "docs/math/face-exclusion.md",
+          "sha256": "b2ac86b68558de2238e2aaa78adc0d9a9cca538c5e0458ec9c40133f02a45376"
+        },
+        {
+          "kind": "script",
+          "path": "src/parity_triage.py",
+          "sha256": "2c0a8e6edccb3e279ad17f30a43ef50f10475dc86f379261371291878c6a0916"
+        },
+        {
+          "kind": "report",
+          "path": "docs/math/parity-triage.md",
+          "sha256": "860330ab42247d516696e0d6cffdd760ff8d75268f5eb54cd891b8a658f4ef61"
+        }
+      ],
+      "produced_by": [
+        "Claude (Anthropic), model Claude Opus 5.5"
+      ],
+      "checked_by": [
+        {
+          "by": "Claude (Anthropic), model Claude Opus 5.5",
+          "method": "tests/test_lcert_exact_bounds.py rechecks every stored certificate with exact bounds (now including these rows); tests/test_r030_counts.py reproduces the counts",
+          "outcome": "consistent (not an independent review)",
+          "evidence": "tests/test_r030_counts.py"
+        }
+      ],
+      "first_cycle": 18,
+      "updated": "2026-12-22",
+      "novelty_review": {
+        "path": "reports/literature/2026-12-23-novelty-review-r030.md",
+        "date": "2026-12-23",
+        "verdict": "extension"
+      },
+      "scope_note": "E_2b is de Grey, Gibbs and Helm's EF2 [degrey2024]; certified central L-values follow [cremona1997], [bcdt2001], [grosszagier1986], [kolyvagin1988]. No per-fiber results for 101 <= m <= 150 found beyond this project's. See reports/literature/2026-12-23-novelty-review-r030.md."
     }
   ]
 }

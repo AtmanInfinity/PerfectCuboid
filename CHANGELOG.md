@@ -13,7 +13,8 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 - Parity triage of the 119 open fibers with 101 ≤ m ≤ 150 (`src/parity_triage.py`,
   `docs/math/parity-triage.md`): 8 have no curve with root number +1, so no rank-0 argument can
   close them.
-- Certified L-values on E_2b (`src/lcert_census.py`, `src/fiber_status.py`).
+- Certified L-values on E_2b (`src/lcert_census.py`, `src/fiber_status.py`); `R-030`: 5 more fibers
+  with 101 ≤ m ≤ 150 excluded (2,428 of 2,542, 114 open, 104 with Magma).
 - Checkpoints for long certified sums: a_p counted in chunks kept on disk until the sum ends.
 - The Lean check of a_p certificates as its own package with its own pins, `lean/apcheck/`.
 - Property tests of the a_p counter and known-answer tests with a nontrivial Tate–Shafarevich group.

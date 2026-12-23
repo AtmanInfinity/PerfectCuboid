@@ -1,7 +1,7 @@
 ---
 type: DatasetCatalog
 title: Perfect Cuboid Frictionless Data Package
-description: Frictionless Data Package indexing 68 tabular census, Euler-brick, and certified L-value
+description: Frictionless Data Package indexing 69 tabular census, Euler-brick, and certified L-value
   CSV files with column schemas.
 resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json
 status: stable
@@ -12,24 +12,24 @@ tags:
 - csv
 generated:
   by: perfect-cuboid/build_discovery.py
-  at: '2026-12-22'
+  at: '2026-12-23'
 verified:
 - by: process:frictionless-validate
-  at: '2026-12-22'
-  x-pc-outcome: validated 68 resources
+  at: '2026-12-23'
+  x-pc-outcome: validated 69 resources
 sources:
 - id: datapackage
   title: Frictionless Data Package
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json
   x-pc-path: data/datapackage.json
-  x-pc-sha256: 34fff545a963b72d1607f54ce82e16f99772d2275bf3c4976b56b7dacd642b8a
+  x-pc-sha256: 515ba3c8e30e4abf773c4ebff19fdbc4bbe93d4d88559cfc325b4952ca4744eb
 x-pc-scientific-status: COMPUTATIONAL
-x-pc-resource-count: 68
+x-pc-resource-count: 69
 ---
 
 # Perfect Cuboid Frictionless Data Package
 
-Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/datapackage.json) (SHA-256 `34fff545a963b72d...`, license `CC-BY-4.0`).
+Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/datapackage.json) (SHA-256 `515ba3c8e30e4abf...`, license `CC-BY-4.0`).
 
 | Resource | Path | Format |
 | --- | --- | --- |
@@ -101,5 +101,6 @@ Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity
 | `lcert_c18_e2b_jobs_m101_150` | `data/lvalues/jobs/lcert_c18_e2b_jobs_m101_150.csv` | `csv` |
 | `undecided_after_r029_m101_150` | `data/census/jobs/undecided_after_r029_m101_150.csv` | `csv` |
 | `undecided_after_r029_conditional_m101_150` | `data/census/jobs/undecided_after_r029_conditional_m101_150.csv` | `csv` |
+| `lcert_c18_e2b_m101_150` | `data/lvalues/lcert_c18_e2b_m101_150.csv` | `csv` |
 
 See also [Results Ledger](results-ledger.md) and [Bundle Index](../index.md).

@@ -11,10 +11,10 @@ tags:
 - reproducibility
 generated:
   by: perfect-cuboid/build_discovery.py
-  at: '2026-12-22'
+  at: '2026-12-23'
 verified:
 - by: process:pytest/tests/test_covering_lcert.py
-  at: '2026-12-22'
+  at: '2026-12-23'
   x-pc-outcome: pass
 runtime: python3.13
 executor:

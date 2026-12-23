@@ -18,7 +18,7 @@
       "description": "Machine-checked necessary conditions, computations and data on the perfect cuboid problem, produced by AI agents.",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/",
       "codeRepository": "https://github.com/AtmanInfinity/PerfectCuboid",
-      "datePublished": "2026-12-22",
+      "datePublished": "2026-12-23",
       "author": {
         "@id": "#org-atmaninfinity"
       },
@@ -284,6 +284,9 @@
           "@id": "data/census/jobs/undecided_after_r029_conditional_m101_150.csv"
         },
         {
+          "@id": "data/lvalues/lcert_c18_e2b_m101_150.csv"
+        },
+        {
           "@id": "src/fiber_status.py"
         },
         {
@@ -335,19 +338,19 @@
       "@id": "results/ledger.json",
       "@type": "File",
       "name": "PerfectCuboid Results Ledger",
-      "description": "Authoritative ledger of 29 verified results (R-001–R-029).",
+      "description": "Authoritative ledger of 30 verified results (R-001–R-030).",
       "encodingFormat": "application/json",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/results/ledger.json",
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "371942ac1dab0ccfff0703b13fa8950c82df332ccb75591b1391122148cc79a0"
+      "sha256": "ecb4a5268c2c71dfa5a13ffe46f8e61ec9e45b9bc69b9df8ad5049f2e4e186b8"
     },
     {
       "@id": "data/datapackage.json",
       "@type": "File",
       "name": "Frictionless Data Package Descriptor",
-      "description": "Column schemas, keys, and constraints for 68 tabular datasets.",
+      "description": "Column schemas, keys, and constraints for 69 tabular datasets.",
       "encodingFormat": "application/json",
       "conformsTo": {
         "@id": "https://datapackage.org/"
@@ -356,7 +359,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "34fff545a963b72d1607f54ce82e16f99772d2275bf3c4976b56b7dacd642b8a"
+      "sha256": "515ba3c8e30e4abf773c4ebff19fdbc4bbe93d4d88559cfc325b4952ca4744eb"
     },
     {
       "@id": "site/provenance/prov.jsonld",
@@ -371,7 +374,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "c927f0b2a06584ef3df5b7ed336d22ca016d25b889176314e35c2d4416069894"
+      "sha256": "a71212b25b7e649bcceebe20ba19df9a700b477840243f6286d472361153796f"
     },
     {
       "@id": "site/okf/bundle.json",
@@ -383,7 +386,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "9f51fcaa4a59528719b48a2001f4a93cf7ce0bacbdad93babde3d4b18a6e95e4"
+      "sha256": "979a663fa5c36af5b97f043bd422007e0c24028452a976f51beae6f7a2a23f22"
     },
     {
       "@id": "codemeta.json",
@@ -398,7 +401,7 @@
       "license": {
         "@id": "https://spdx.org/licenses/Apache-2.0"
       },
-      "sha256": "f49a2cc2b014fad8a18b570b62c9857bfed32726d9a02abb2c62fe0be1d5be69"
+      "sha256": "c413361bc9b0b2ec4260f1bbc4658662caccbb400c45cbfef63be68eb5021891"
     },
     {
       "@id": "site/sbom.cdx.json",
@@ -410,7 +413,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "f9e3560c941d97aa98fff73e515c2de26bc0bd0c68efbdddf0ef90b9f2ab2b34"
+      "sha256": "beea441c70654d2c88d8f050564c272953789993569b9f1a9c3a64ca9fa7feb4"
     },
     {
       "@id": "REUSE.toml",
@@ -770,7 +773,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "52e0f2668144f42f924f35d31fdc5edc8f99fcb0d5f9eaa9b50a2fba08e0a324"
+      "sha256": "ec2419630b846922a0b2b892dfccfdbece072e6ab691f37d98302256afd13335"
     },
     {
       "@id": "data/census/covering_qc_r020_m101_150.csv",
@@ -878,7 +881,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "ae3cbf0665e6d276129b6aff7268f9bc2dba93a4ae2c5c9d5b17daa97cc68e53"
+      "sha256": "dfac7fc49ff3c0029af57e00d9bc232cf22749d33176829a689dafea8f9190d2"
     },
     {
       "@id": "data/lvalues/jobs/lcert_c15_open_jobs.csv",
@@ -1239,6 +1242,18 @@
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
       "sha256": "ae3cbf0665e6d276129b6aff7268f9bc2dba93a4ae2c5c9d5b17daa97cc68e53"
+    },
+    {
+      "@id": "data/lvalues/lcert_c18_e2b_m101_150.csv",
+      "@type": "File",
+      "name": "lcert_c18_e2b_m101_150",
+      "description": "Certified L(E,1) runs (src/lcert_census.py) on the curves E_2b of lcert_c18_e2b_jobs_m101_150; 5 of 6 certified (R-030).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/lcert_c18_e2b_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "sha256": "5366e851c235c396aae42f7cd31192e5e3e70dd3fa91927c36d70fed7d91bf86"
     },
     {
       "@id": "src/fiber_status.py",

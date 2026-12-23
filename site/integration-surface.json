@@ -3,7 +3,7 @@
   "project": "PerfectCuboid",
   "repository": "https://github.com/AtmanInfinity/PerfectCuboid",
   "site_url": "https://atmaninfinity.github.io/PerfectCuboid/",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "licenses": {
     "code_and_proofs": "Apache-2.0",
     "text_and_data": "CC-BY-4.0"
@@ -17,32 +17,32 @@
     "okf_bundle_index": {
       "path": "site/okf/index.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/site/okf/index.md",
-      "sha256": "a51c4977e4cabe1d9d315eb4a709b0b47aed723926e4c0b5609055ea8944363e"
+      "sha256": "61cc699d0aa7260c668f0a9d67d0924a6a093beeef579713ec54d446546bf5f6"
     },
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "9f51fcaa4a59528719b48a2001f4a93cf7ce0bacbdad93babde3d4b18a6e95e4"
+      "sha256": "979a663fa5c36af5b97f043bd422007e0c24028452a976f51beae6f7a2a23f22"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/provenance/prov.jsonld",
-      "sha256": "c927f0b2a06584ef3df5b7ed336d22ca016d25b889176314e35c2d4416069894"
+      "sha256": "a71212b25b7e649bcceebe20ba19df9a700b477840243f6286d472361153796f"
     },
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "7d71217dc51e238451e97886fff52e27e28335cd4d3d68ff0c160cd459866c12"
+      "sha256": "9da365ff4a439dae6bf55c67511a48adccaa00b6a552efe1d3f9d03511701961"
     },
     "codemeta": {
       "path": "codemeta.json",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/codemeta.json",
-      "sha256": "f49a2cc2b014fad8a18b570b62c9857bfed32726d9a02abb2c62fe0be1d5be69"
+      "sha256": "c413361bc9b0b2ec4260f1bbc4658662caccbb400c45cbfef63be68eb5021891"
     },
     "sbom": {
       "path": "site/sbom.cdx.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/sbom.cdx.json",
-      "sha256": "f9e3560c941d97aa98fff73e515c2de26bc0bd0c68efbdddf0ef90b9f2ab2b34"
+      "sha256": "beea441c70654d2c88d8f050564c272953789993569b9f1a9c3a64ca9fa7feb4"
     },
     "transport_note": "Static GitHub Pages serves .well-known/ard.json as application/json; IETF draft-bu-dawn-ard-discovery-00 proposes application/ard+json."
   },
@@ -300,8 +300,8 @@
   ],
   "datasets": {
     "datapackage_path": "data/datapackage.json",
-    "datapackage_sha256": "34fff545a963b72d1607f54ce82e16f99772d2275bf3c4976b56b7dacd642b8a",
-    "count": 68,
+    "datapackage_sha256": "515ba3c8e30e4abf773c4ebff19fdbc4bbe93d4d88559cfc325b4952ca4744eb",
+    "count": 69,
     "resources": [
       {
         "name": "excluded_fibers_m101_150",
@@ -503,7 +503,7 @@
         "name": "open_fibers_m101_150",
         "path": "data/census/open_fibers_m101_150.csv",
         "format": "csv",
-        "sha256": "52e0f2668144f42f924f35d31fdc5edc8f99fcb0d5f9eaa9b50a2fba08e0a324",
+        "sha256": "ec2419630b846922a0b2b892dfccfdbece072e6ab691f37d98302256afd13335",
         "description": "The fibers with 101 <= m <= 150 that no unconditional test settles (126 after R-021; output of src/fiber_status.py with the inputs in docs/reproduce.md)."
       },
       {
@@ -566,7 +566,7 @@
         "name": "open_fibers_conditional_m101_150",
         "path": "data/census/open_fibers_conditional_m101_150.csv",
         "format": "csv",
-        "sha256": "ae3cbf0665e6d276129b6aff7268f9bc2dba93a4ae2c5c9d5b17daa97cc68e53",
+        "sha256": "dfac7fc49ff3c0029af57e00d9bc232cf22749d33176829a689dafea8f9190d2",
         "description": "The 110 fibers with 101 <= m <= 150 left open if the Magma results of R-022 are also accepted."
       },
       {
@@ -778,22 +778,29 @@
         "format": "csv",
         "sha256": "ae3cbf0665e6d276129b6aff7268f9bc2dba93a4ae2c5c9d5b17daa97cc68e53",
         "description": "The 109 fibers with 101 <= m <= 150 left open by R-029 if the Magma results of R-022 are accepted."
+      },
+      {
+        "name": "lcert_c18_e2b_m101_150",
+        "path": "data/lvalues/lcert_c18_e2b_m101_150.csv",
+        "format": "csv",
+        "sha256": "5366e851c235c396aae42f7cd31192e5e3e70dd3fa91927c36d70fed7d91bf86",
+        "description": "Certified L(E,1) runs (src/lcert_census.py) on the curves E_2b of lcert_c18_e2b_jobs_m101_150; 5 of 6 certified (R-030)."
       }
     ]
   },
   "ledger_summary": {
     "path": "results/ledger.json",
-    "sha256": "371942ac1dab0ccfff0703b13fa8950c82df332ccb75591b1391122148cc79a0",
-    "total_results": 29,
-    "latest_id": "R-029",
+    "sha256": "ecb4a5268c2c71dfa5a13ffe46f8e61ec9e45b9bc69b9df8ad5049f2e4e186b8",
+    "total_results": 30,
+    "latest_id": "R-030",
     "by_status": {
-      "COMPUTATIONAL": 19,
+      "COMPUTATIONAL": 20,
       "CONDITIONAL": 1,
       "GAP-FOUND": 3,
       "PROVED-LEAN": 6
     },
     "by_novelty": {
-      "extension": 19,
+      "extension": 20,
       "known": 7,
       "reproduction": 3
     }

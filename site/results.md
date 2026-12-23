@@ -4,7 +4,7 @@ title: Results
 permalink: /results.html
 ---
 
-Every result of the project, with its status. Generated from [`results/ledger.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/results/ledger.json); updated 2026-12-22.
+Every result of the project, with its status. Generated from [`results/ledger.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/results/ledger.json); updated 2026-12-23.
 
 Status tags are explained in [docs/program.md](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/program.md#status-tags).
 
@@ -39,6 +39,7 @@ Status tags are explained in [docs/program.md](https://github.com/AtmanInfinity/
 | R-027 | 97 further fibers with 151 ≤ m ≤ 250 excluded by certified L-values (first batch) | `COMPUTATIONAL` | extension |
 | R-028 | 20 further fibers with 151 ≤ m ≤ 250 excluded by certified L-values (second batch) | `COMPUTATIONAL` | extension |
 | R-029 | The six largest test curves with 101 ≤ m ≤ 150: two more fibers excluded unconditionally | `COMPUTATIONAL` | extension |
+| R-030 | 5 more fibers with 101 ≤ m ≤ 150 excluded by certified L-values on E_2b | `COMPUTATIONAL` | extension |
 
 ## R-001: The Halcke brick is an Euler brick but not a perfect cuboid
 
@@ -725,3 +726,23 @@ The six biggest L-value sums in 101 to 150 close 2 more bins without Magma: 2,42
 **Scope:** Certified central L-values follow [cremona1997], [bcdt2001], [grosszagier1986], [kolyvagin1988]; method as in R-016, R-021 and R-025. No per-fiber results for 101 <= m <= 150 found beyond this project's. See reports/literature/2026-12-22-novelty-review-r029.md.
   
 **Files:** [`data/lvalues/lcert_c18_large_m101_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/lcert_c18_large_m101_150.csv), [`data/lvalues/jobs/lcert_c18_large_jobs_m101_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/jobs/lcert_c18_large_jobs_m101_150.csv), [`data/census/jobs/undecided_after_r025_m101_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/jobs/undecided_after_r025_m101_150.csv), [`data/census/jobs/undecided_after_r025_conditional_m101_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/jobs/undecided_after_r025_conditional_m101_150.csv), [`data/census/open_fibers_m101_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/open_fibers_m101_150.csv), [`data/census/open_fibers_conditional_m101_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/open_fibers_conditional_m101_150.csv), [`src/lcert/__init__.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert/__init__.py), [`src/lcert/lcert.c`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert/lcert.c), [`src/lcert_census.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert_census.py), [`src/fiber_status.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_status.py), [`docs/math/certified-l-values.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/certified-l-values.md), [`reports/cycles/cycle-18.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/reports/cycles/cycle-18.md), [`src/lcert/apgen.c`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert/apgen.c)
+
+## R-030: 5 more fibers with 101 ≤ m ≤ 150 excluded by certified L-values on E_2b
+
+A curve not tried before with L-values closes 5 more bins in 101 to 150: 2,428 of 2,542 closed, 114 open (104 if Magma is trusted).
+
+**Statement.** On the 119 fibers with 101 ≤ m ≤ 150 left open by R-029 (data/census/jobs/undecided_after_r029_m101_150.csv), the curve E_2b has root number +1 and needs at most 4 × 10^9 terms on six (data/lvalues/jobs/lcert_c18_e2b_jobs_m101_150.csv, from data/census/parity_triage_m101_150.csv). All six were evaluated with src/lcert (conductors up to 6.9 × 10^17, up to 2.66 × 10^9 terms; data/lvalues/lcert_c18_e2b_m101_150.csv). L(E_2b, 1) ≠ 0 is certified for 5 of them, with torsion Z/2 × Z/8, so by modularity, Gross–Zagier and Kolyvagin E_2b has rank 0 there, and rank 0 of E_2b alone excludes the fiber (docs/math/face-exclusion.md, docs/math/certified-l-values.md): (104, 31), (104, 81), (108, 37), (142, 65), (147, 4). For the sixth, (112, 57), the sum is too small to certify; this does not show that L(E_2b, 1) = 0. Together with earlier results: 2,428 of 2,542 fibers excluded, 114 undecided (data/census/open_fibers_m101_150.csv); 104 undecided if the Magma results of R-022 are accepted (data/census/open_fibers_conditional_m101_150.csv).
+
+**Status:** `COMPUTATIONAL`
+  
+**Depends on:** R-029 (COMPUTATIONAL); R-014 (COMPUTATIONAL); docs/math/face-exclusion.md (PROVED-PREPRINT); docs/math/certified-l-values.md (Gross-Zagier, Kolyvagin; modularity) (PROVED-PEER)
+  
+**Sources:** Cremona (1997), Algorithms for Modular Elliptic Curves, 2nd ed. [cremona1997]; Breuil, Conrad, Diamond, Taylor (2001), modularity [bcdt2001]; Gross, Zagier (1986) [grosszagier1986]; Kolyvagin (1988) [kolyvagin1988]
+  
+**Produced by:** Claude (Anthropic), model Claude Opus 5.5
+  
+**Checked by:** Claude (Anthropic), model Claude Opus 5.5: tests/test_lcert_exact_bounds.py rechecks every stored certificate with exact bounds (now including these rows); tests/test_r030_counts.py reproduces the counts. Outcome: consistent (not an independent review).
+  
+**Scope:** E_2b is de Grey, Gibbs and Helm's EF2 [degrey2024]; certified central L-values follow [cremona1997], [bcdt2001], [grosszagier1986], [kolyvagin1988]. No per-fiber results for 101 <= m <= 150 found beyond this project's. See reports/literature/2026-12-23-novelty-review-r030.md.
+  
+**Files:** [`data/lvalues/lcert_c18_e2b_m101_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/lcert_c18_e2b_m101_150.csv), [`data/lvalues/jobs/lcert_c18_e2b_jobs_m101_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/jobs/lcert_c18_e2b_jobs_m101_150.csv), [`data/census/parity_triage_m101_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/parity_triage_m101_150.csv), [`data/census/jobs/undecided_after_r029_m101_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/jobs/undecided_after_r029_m101_150.csv), [`data/census/jobs/undecided_after_r029_conditional_m101_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/jobs/undecided_after_r029_conditional_m101_150.csv), [`data/census/open_fibers_m101_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/open_fibers_m101_150.csv), [`data/census/open_fibers_conditional_m101_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/open_fibers_conditional_m101_150.csv), [`src/lcert/__init__.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert/__init__.py), [`src/lcert/lcert.c`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert/lcert.c), [`src/lcert_census.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert_census.py), [`src/fiber_status.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_status.py), [`docs/math/certified-l-values.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/certified-l-values.md), [`reports/cycles/cycle-18.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/reports/cycles/cycle-18.md), [`src/lcert/apgen.c`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert/apgen.c), [`docs/math/face-exclusion.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/face-exclusion.md), [`src/parity_triage.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/parity_triage.py), [`docs/math/parity-triage.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/parity-triage.md)

@@ -54,49 +54,49 @@ z
    </g>
    <g id="patch_5">
     <path d="M 291.548003 197.446594 
-L 335.722637 197.446594 
-L 335.722637 156.663145 
+L 336.578735 197.446594 
+L 336.578735 156.663145 
 L 291.548003 156.663145 
 z
 " clip-path="url(#p0a24380319)" style="fill: #3d7fb0; stroke: #1d2433; stroke-width: 0.6; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
-    <path d="M 335.722637 197.446594 
-L 366.542149 197.446594 
-L 366.542149 156.663145 
-L 335.722637 156.663145 
+    <path d="M 336.578735 197.446594 
+L 367.398247 197.446594 
+L 367.398247 156.663145 
+L 336.578735 156.663145 
 z
 " clip-path="url(#p0a24380319)" style="fill: #6a9fc8; stroke: #1d2433; stroke-width: 0.6; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
-    <path d="M 366.542149 197.446594 
-L 373.21971 197.446594 
-L 373.21971 156.663145 
-L 366.542149 156.663145 
+    <path d="M 367.398247 197.446594 
+L 374.075808 197.446594 
+L 374.075808 156.663145 
+L 367.398247 156.663145 
 z
 " clip-path="url(#p0a24380319)" style="fill: #9dc0dc; stroke: #1d2433; stroke-width: 0.6; stroke-linejoin: miter"/>
    </g>
    <g id="patch_8">
-    <path d="M 373.21971 197.446594 
-L 423.215808 197.446594 
-L 423.215808 156.663145 
-L 373.21971 156.663145 
+    <path d="M 374.075808 197.446594 
+L 424.071905 197.446594 
+L 424.071905 156.663145 
+L 374.075808 156.663145 
 z
 " clip-path="url(#p0a24380319)" style="fill: #2b6f9e; stroke: #1d2433; stroke-width: 0.6; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
-    <path d="M 423.215808 197.446594 
-L 424.928003 197.446594 
-L 424.928003 156.663145 
-L 423.215808 156.663145 
+    <path d="M 424.071905 197.446594 
+L 425.784101 197.446594 
+L 425.784101 156.663145 
+L 424.071905 156.663145 
 z
 " clip-path="url(#p0a24380319)" style="fill: #b9d4e8; stroke: #1d2433; stroke-width: 0.6; stroke-linejoin: miter"/>
    </g>
    <g id="patch_10">
-    <path d="M 424.928003 197.446594 
+    <path d="M 425.784101 197.446594 
 L 445.303125 197.446594 
 L 445.303125 156.663145 
-L 424.928003 156.663145 
+L 425.784101 156.663145 
 z
 " clip-path="url(#p0a24380319)" style="fill: url(#h6c1c657626); stroke: #1d2433; stroke-width: 0.6; stroke-linejoin: miter"/>
    </g>
@@ -172,18 +172,18 @@ L 0 3.5
    </g>
    <g id="matplotlib.axis_2"/>
    <g id="line2d_7">
-    <path d="M 351.132393 156.663145 
-L 351.132393 104.052497 
+    <path d="M 351.988491 156.663145 
+L 351.988491 104.052497 
 " clip-path="url(#p0a24380319)" style="fill: none; stroke: #6b6b6b; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="line2d_8">
-    <path d="M 369.88093 156.663145 
-L 369.88093 63.269049 
+    <path d="M 370.737027 156.663145 
+L 370.737027 63.269049 
 " clip-path="url(#p0a24380319)" style="fill: none; stroke: #6b6b6b; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="line2d_9">
-    <path d="M 424.071905 156.663145 
-L 424.071905 104.052497 
+    <path d="M 424.928003 156.663145 
+L 424.928003 104.052497 
 " clip-path="url(#p0a24380319)" style="fill: none; stroke: #6b6b6b; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="patch_11">
@@ -200,20 +200,20 @@ L 445.303125 197.446594
     <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(232.277652 146.259137)">592</text>
    </g>
    <g id="text_10">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(288.783367 135.457379)">E_2b curve</text>
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(305.045945 146.259137)">258</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(289.211416 135.457379)">E_2b curve</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(305.473994 146.259137)">263</text>
    </g>
    <g id="text_11">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(378.748931 124.654918)">covering</text>
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(380.388619 135.457379)">descent</text>
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(389.628384 146.259137)">292</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(379.605029 124.654918)">covering</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(381.244716 135.457379)">descent</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(390.484482 146.259137)">292</text>
    </g>
    <g id="text_12">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(270.248632 87.740744)">isogenous curves</text>
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(331.385351 98.542502)">180</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(271.104729 87.740744)">isogenous curves</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(332.241448 98.542502)">180</text>
    </g>
    <g id="text_13">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1d2433" x="369.88093" y="58.659933" transform="rotate(-0 369.88093 58.659933)">pair L-values (39)</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1d2433" x="370.737027" y="58.659933" transform="rotate(-0 370.737027 58.659933)">pair L-values (39)</text>
    </g>
    <g id="text_14">
     <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(406.365469 87.740041)">covering</text>
@@ -221,10 +221,10 @@ L 445.303125 197.446594
    </g>
    <g id="text_15">
     <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #a25d14" transform="translate(447.871418 135.457379)">open</text>
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #a25d14" transform="translate(447.871418 146.259137)">119</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #a25d14" transform="translate(447.871418 146.259137)">114</text>
    </g>
    <g id="text_16">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1d2433" x="10.063125" y="14.038594" transform="rotate(-0 10.063125 14.038594)">2,423 of 2,542 bins are shown to hold no perfect cuboid; 119 are open</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1d2433" x="10.063125" y="14.038594" transform="rotate(-0 10.063125 14.038594)">2,428 of 2,542 bins are shown to hold no perfect cuboid; 114 are open</text>
    </g>
   </g>
  </g>

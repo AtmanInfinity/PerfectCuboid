@@ -17,9 +17,9 @@ import matplotlib.pyplot as plt
 ORDER = [
     ("E3 curve", lambda t: t.startswith("e3_"), "#123c5a"),
     ("pair curves", lambda t: t.startswith("pair_") and t.count("_") == 1, "#1f5f8b"),
-    ("E_2b curve", lambda t: t == "e2b_descent", "#3d7fb0"),
+    ("E_2b curve", lambda t: t in ("e2b_descent", "e2b_Lcert"), "#3d7fb0"),   # descent or L-value
     ("isogenous curves", lambda t: t.endswith("_iso"), "#6a9fc8"),
-    ("pair L-values", lambda t: t.endswith("_Lcert") and not t.startswith("covering_"), "#9dc0dc"),
+    ("pair L-values", lambda t: t.startswith("pair_") and t.endswith("_Lcert"), "#9dc0dc"),
     ("covering descent", lambda t: t.startswith("covering_") and not t.endswith("_Lcert") and not t.startswith("covering_qc_"), "#2b6f9e"),
     ("covering L-values", lambda t: t.startswith("covering_") and t.endswith("_Lcert"), "#b9d4e8"),
     ("quadratic Chabauty", lambda t: t.startswith(("covering_qc_", "t2_qc_", "cross_qc_", "dual_t2_qc_", "cross_2b_qc_")), "#4d89b3"),
