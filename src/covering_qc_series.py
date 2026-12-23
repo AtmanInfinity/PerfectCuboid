@@ -256,11 +256,13 @@ def lam_and_log_w(p, Em, qx, qy):
 
 
 
-def ordinary_disk(m, n, family, p, x0, ys=None):
+def ordinary_disk(m, n, family, p, x0, ys=None, gens=None):
     """Proved root classes and k pairs on an ordinary residue disk x = x0 + pT, with the old code's for comparison.
-    ys: if given, the branch of Y with Y(0) = ys mod p (as covering_qc.run_qc chooses it)."""
+    ys: if given, the branch of Y with Y(0) = ys mod p (as covering_qc.run_qc chooses it).
+    gens: the Mordell-Weil generators to use (run_qc_proved passes the sieve's, so that k counts
+    multiples of the same generators); None finds them as CoveringQC does."""
     out = {"targets": []}
-    qc = CoveringQC(pari, m, n, family, p, prec=PREC - 6, terms=N)
+    qc = CoveringQC(pari, m, n, family, p, prec=PREC - 6, terms=N, gens=gens)
     c, roots = qc.c, qc.roots
     r1, r2, r3 = roots
     X, Y, y0 = disk_coords(pari, qc.f, p, x0)
@@ -308,10 +310,11 @@ def ordinary_disk(m, n, family, p, x0, ys=None):
     return out
 
 
-def weierstrass_disk(m, n, family, p, x0):
-    """Proved root classes and k pairs on the residue disk of a rational Weierstrass point, with the old code's."""
+def weierstrass_disk(m, n, family, p, x0, gens=None):
+    """Proved root classes and k pairs on the residue disk of a rational Weierstrass point, with the old code's.
+    gens: as for ordinary_disk."""
     out = {"targets": []}
-    qc = CoveringQC(pari, m, n, family, p, prec=PREC - 6, terms=N)
+    qc = CoveringQC(pari, m, n, family, p, prec=PREC - 6, terms=N, gens=gens)
     c, roots = qc.c, qc.roots
     r1, r2, r3 = roots
     w_a, w_b = qc.w_xs
@@ -452,7 +455,7 @@ def run_qc_proved(qc, use_symmetry=True):
             if not kt1 or not kt2:
                 continue
             configure(pari, *run_qc_proved.n_w)
-            res = weierstrass_disk(qc.m, qc.n, qc.family, p, x0)
+            res = weierstrass_disk(qc.m, qc.n, qc.family, p, x0, gens=qc.G)
             sym = (use_symmetry, False)
         else:
             if pari.kronecker(fx, p) != 1:
@@ -466,7 +469,7 @@ def run_qc_proved(qc, use_symmetry=True):
             if not kt1 or not kt2:
                 continue
             configure(pari, *run_qc_proved.n_ord)
-            res = ordinary_disk(qc.m, qc.n, qc.family, p, x0, ys=ys)
+            res = ordinary_disk(qc.m, qc.n, qc.family, p, x0, ys=ys, gens=qc.G)
             sym = (use_symmetry, use_symmetry)
         for t in res["targets"]:
             if t["classes"] is None or t["bound"] is None:
