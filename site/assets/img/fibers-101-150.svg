@@ -86,17 +86,17 @@ z
    </g>
    <g id="patch_9">
     <path d="M 423.215808 197.446594 
-L 424.585564 197.446594 
-L 424.585564 156.663145 
+L 424.928003 197.446594 
+L 424.928003 156.663145 
 L 423.215808 156.663145 
 z
 " clip-path="url(#p0a24380319)" style="fill: #b9d4e8; stroke: #1d2433; stroke-width: 0.6; stroke-linejoin: miter"/>
    </g>
    <g id="patch_10">
-    <path d="M 424.585564 197.446594 
+    <path d="M 424.928003 197.446594 
 L 445.303125 197.446594 
 L 445.303125 156.663145 
-L 424.585564 156.663145 
+L 424.928003 156.663145 
 z
 " clip-path="url(#p0a24380319)" style="fill: url(#h6c1c657626); stroke: #1d2433; stroke-width: 0.6; stroke-linejoin: miter"/>
    </g>
@@ -182,8 +182,8 @@ L 369.88093 63.269049
 " clip-path="url(#p0a24380319)" style="fill: none; stroke: #6b6b6b; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="line2d_9">
-    <path d="M 423.900686 156.663145 
-L 423.900686 104.052497 
+    <path d="M 424.071905 156.663145 
+L 424.071905 104.052497 
 " clip-path="url(#p0a24380319)" style="fill: none; stroke: #6b6b6b; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="patch_11">
@@ -217,14 +217,14 @@ L 445.303125 197.446594
    </g>
    <g id="text_14">
     <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(406.365469 87.740041)">covering</text>
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(392.558906 98.542502)">L-values (8)</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(386.832656 98.542502)">L-values (10)</text>
    </g>
    <g id="text_15">
     <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #a25d14" transform="translate(447.871418 135.457379)">open</text>
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #a25d14" transform="translate(447.871418 146.259137)">121</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #a25d14" transform="translate(447.871418 146.259137)">119</text>
    </g>
    <g id="text_16">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1d2433" x="10.063125" y="14.038594" transform="rotate(-0 10.063125 14.038594)">2,421 of 2,542 bins are shown to hold no perfect cuboid; 121 are open</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1d2433" x="10.063125" y="14.038594" transform="rotate(-0 10.063125 14.038594)">2,423 of 2,542 bins are shown to hold no perfect cuboid; 119 are open</text>
    </g>
   </g>
  </g>

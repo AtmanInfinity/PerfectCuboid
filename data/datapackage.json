@@ -5515,6 +5515,464 @@
           "curve"
         ]
       }
+    },
+    {
+      "name": "lcert_c18_batch2_m151_250",
+      "type": "table",
+      "path": "lvalues/lcert_c18_batch2_m151_250.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Certified L(E,1) runs (src/lcert_census.py) on the remaining curves of lcert_c18_open_jobs_m151_250 and the curves of lcert_c18_large_jobs_m151_250 evaluated so far: 132 curves, 20 certified (R-028).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 151,
+              "maximum": 250
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "conductor",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "S",
+            "type": "number"
+          },
+          {
+            "name": "tail_bound",
+            "type": "number"
+          },
+          {
+            "name": "round_bound",
+            "type": "number"
+          },
+          {
+            "name": "certified",
+            "type": "boolean"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m151_250",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "lcert_c18_large_jobs_m151_250",
+      "type": "table",
+      "path": "lvalues/jobs/lcert_c18_large_jobs_m151_250.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "The 142 test curves with required torsion and root number +1 needing more than 10^9 terms on the fibers with 151 <= m <= 250 left open by R-027 (input to R-028 and later batches).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 151,
+              "maximum": 250
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ]
+      }
+    },
+    {
+      "name": "undecided_after_r027_m151_250",
+      "type": "table",
+      "path": "census/jobs/undecided_after_r027_m151_250.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "The 597 fibers with 151 <= m <= 250 left open by R-027 (input to R-028).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 151,
+              "maximum": 250
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m151_250",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "lcert_c18_large_m101_150",
+      "type": "table",
+      "path": "lvalues/lcert_c18_large_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Certified L(E,1) runs (src/lcert_census.py) on the six curves of lcert_c18_large_jobs_m101_150; 2 certified (R-029).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "conductor",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "S",
+            "type": "number"
+          },
+          {
+            "name": "tail_bound",
+            "type": "number"
+          },
+          {
+            "name": "round_bound",
+            "type": "number"
+          },
+          {
+            "name": "certified",
+            "type": "boolean"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m101_150",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "lcert_c18_large_jobs_m101_150",
+      "type": "table",
+      "path": "lvalues/jobs/lcert_c18_large_jobs_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "The six test curves on the fibers with 101 <= m <= 150 left open by R-025 that need more than 10^9 terms (R-025), the input to R-029.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ]
+      }
+    },
+    {
+      "name": "undecided_after_r025_m101_150",
+      "type": "table",
+      "path": "census/jobs/undecided_after_r025_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "The 121 fibers with 101 <= m <= 150 left open by R-025 (input to R-029).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m101_150",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "undecided_after_r025_conditional_m101_150",
+      "type": "table",
+      "path": "census/jobs/undecided_after_r025_conditional_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "The 109 fibers with 101 <= m <= 150 left open by R-025 if the Magma results of R-022 are accepted.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m101_150",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
     }
   ],
   "name": "perfect-cuboid-data",

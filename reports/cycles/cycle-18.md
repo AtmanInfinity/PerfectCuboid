@@ -9,7 +9,9 @@ status: COMPUTATIONAL
 ledger_ids:
   - R-026
   - R-027
-open_fibers_m101_150: 121
+  - R-028
+  - R-029
+open_fibers_m101_150: 119
 search_log_updated: true
 prior_cycles_checked: 17
 ---
@@ -19,13 +21,14 @@ prior_cycles_checked: 17
 - **Date:** 2026-12-22
 - **Baseline commit:** `1e66470`
 - **Agent:** Claude (Anthropic), model Claude Opus 5.5
-- **Status:** `R-026`, `R-027` `COMPUTATIONAL`, novelty `extension`
+- **Status:** `R-026` to `R-029` `COMPUTATIONAL`, novelty `extension`
 
 ## 1. Headline
 
 Perfect cuboid problem: **OPEN**. In 151 ≤ m ≤ 250 the covering-class test settles 1,418 more fibers (7,431 of 8,125 excluded, 694
-open), and a first batch of certified L-values 97 more: **7,528 excluded, 597 open.** 101 ≤ m ≤ 150 is unchanged (2,421 excluded, 121 open; 109 if
-the Magma results of `R-022` are accepted).
+open), and two batches of certified L-values 97 and 20 more: **7,548 excluded, 577 open.** In 101 ≤ m ≤ 150
+the six largest test curves exclude 2 more fibers without Magma: **2,423 excluded, 119 open** (109 if
+the Magma results of `R-022` are accepted, unchanged; 10 exclusions now rest on Magma alone).
 
 ## 2. Covering classes (R-026)
 
@@ -47,6 +50,32 @@ test cannot help. The run goes smallest conductor first with two processes. The 
 (about two hours) give 101 certificates, mostly on E_UW (89), excluding 97 fibers; the other 145
 sums are below 10⁻⁴. The batch is frozen in `data/lvalues/lcert_c18_batch1_m151_250.csv`; the
 remaining 250 curves are larger and still running, and will be recorded as a second batch.
+
+## 3a. Certified L-values (R-028, second batch)
+
+The run went on with the remaining curves of the same list and then the curves that need more
+than 10⁹ terms (142 on 151 ≤ m ≤ 250, now within the raised cap of 4 · 10⁹), cheapest first and
+skipping curves of fibers already settled. The second batch, `data/lvalues/lcert_c18_batch2_m151_250.csv`,
+is the 132 curves evaluated since the first (conductors up to 1.13 × 10¹⁷): 20 certificates (9 E_UV,
+6 E₋, 5 E₊) exclude 20 more fibers: **7,548 excluded, 577 open.** Its rows were made by several
+versions of the a_p counter, each with the same output as PARI on the 1,405,629 test primes.
+
+A spot check with the project's own tools: on the 21 curves certified in this cycle's late runs
+(the 20 of R-028 and the one of R-029), 5 windows of about 3,000 integers each, spread over each
+sum's range, were recomputed with `src/lcert/apgen.c`, turned into certificates by
+`src/lcert/apcert.c`, and passed to the Lean checker of
+[`docs/math/ap-certificates.md`](../../docs/math/ap-certificates.md) (`wordCheck`, proved equal to
+verified-lcalc's sound check [wilson2026]). It accepted all 18,707 a_p and rejected none; one prime
+had no certificate. This checks a sample only, and the Lean checker is not yet in the repository,
+so it is recorded here and not as evidence of a result.
+
+## 3b. The largest curves with 101 ≤ m ≤ 150 (R-029)
+
+R-025 left six curves that needed more than 10⁹ terms. With the cap at 4 · 10⁹ they took about 40
+minutes together (two at a time, up to 1.79 × 10⁹ terms). E₋ on (127, 106) and E₊ on (149, 142)
+certify; the other four sums are too small. Both fibers were excluded before only if Magma's
+higher descent is correct (`R-022`), so the open count falls from 121 to 119 while the count with
+Magma stays 109; the two methods agree on these fibers.
 
 ## 4. Lower memory for certified L-values
 
@@ -124,5 +153,5 @@ Reviews are not gates.
   [`docs/math/ap-certificates.md`](../../docs/math/ap-certificates.md). An existing Lean proof
   [wilson2026] already covers the core check; the work is speed, coverage and the prime list.
 
-- Record the second L-value batch for 151 ≤ m ≤ 250 when the run finishes.
+- Record the rest of the large-curve run for 151 ≤ m ≤ 250 as a further batch.
 - For 101 ≤ m ≤ 150: the queued methods in `docs/methods.md`.

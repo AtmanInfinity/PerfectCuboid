@@ -6,6 +6,7 @@ and the review or note that uses it. Sources go in `references.bib`.
 
 | Date | Object searched | Where | Outcome | Used in |
 | --- | --- | --- | --- | --- |
+| 2026-12-22 | Per-fiber certified L-values for 151 <= m <= 250 (`R-028`) and for the largest curves with 101 <= m <= 150 (`R-029`); new perfect-cuboid preprints | Web search (perfect cuboid fibers, rank zero, L-values, 2026; Peschmann, Cipollini, m > 100) | Found again `peschmann2026b`, `cipollini2026` (m <= 100) and unrelated preprints; no per-fiber results for m > 100 besides this project's (verdict: `extension`) | 2026-12-22-novelty-review-r028.md, 2026-12-22-novelty-review-r029.md, cycle-18.md |
 | 2026-12-22 | Per-fiber certified L-values for 151 <= m <= 250 (`R-027`) | Prior entries for R-025 and R-026 (`cremona1997`, `peschmann2026b`) | No per-fiber results found for 151 <= m <= 250 (verdict: `extension`) | 2026-12-22-novelty-review-r027.md, cycle-18.md |
 | 2026-12-22 | Per-fiber covering-class exclusions for 151 <= m <= 250 (`R-026`) | Prior entries for R-020 (2026-12-21) and R-023, R-024 (`cipollini2026`, `bruinstoll2010`) | No per-fiber list found for 151 <= m <= 250 (verdict: `extension`) | 2026-12-22-novelty-review-r026.md, cycle-18.md |
 | 2026-12-22 | Per-fiber certified L-values for 101 <= m <= 150 (`R-025`) | Prior entries for R-021 and R-022 (2026-12-21) (`cremona1997`, `peschmann2026b`, `cipollini2026`) | No per-fiber results found for 101 <= m <= 150 (verdict: `extension`) | 2026-12-22-novelty-review-r025.md, cycle-17.md |

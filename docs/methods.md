@@ -19,7 +19,7 @@ status `CONDITIONAL`); **queued** (next test named); **screened** (tried, settle
 | Covering-class sieve with E_+, E_- and the trace curve E_tr | Neon (Antigravity) | in use | R-020; formal review 2026-12-21 |
 | Anti-trace curve E_tr^(−1) | Neon | in use, settles none | Cycle 14; argument checked, no curve of rank 0 among the 423 fibers |
 | PARI-free 2-Selmer certificates (`src/descent_cert.py`) | Neon | in use as a second implementation | 178 of R-020's fibers; **queued:** an independent review of the certificate checker |
-| Higher 2-power isogeny descent (Magma) | Cipollini's method; run by Claude | conditional | R-022; LMFDB known-answer test (32 of 32 curves match), controls, isogenous-curve check; certified L-values (R-025) agree on 4 of its 16 new fibers; 12 rest on Magma alone |
+| Higher 2-power isogeny descent (Magma) | Cipollini's method; run by Claude | conditional | R-022; LMFDB known-answer test (32 of 32 curves match), controls, isogenous-curve check; certified L-values (R-025, R-029) agree on 6 of its 16 new fibers; 10 rest on Magma alone |
 | Lean check of rank-zero certificates | research report | queued, long term | First-descent certificates have been kernel-checked elsewhere for small fibers [yachi2026], at a cost of several GB of memory per fiber; higher descents and the L-value route need results (modularity, Kolyvagin) not in Mathlib |
 
 ## Rank one and two (p-adic and sieve methods)
