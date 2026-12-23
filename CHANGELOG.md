@@ -8,42 +8,35 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 
 ## [Unreleased]
 
-### Added
-
-- `R-032`: covering-curve quadratic Chabauty with proved root counts and enumerated bad-prime sets
-  (`src/covering_qc_proved.py`) excludes 59 more fibers with 101 ≤ m ≤ 150 (2,487 of 2,542, 55 open,
-  50 with Magma), seven of them among the eight with no root-number +1 curve.
-- `R-033`: a fourth batch of certified L-values on the largest curves with 151 ≤ m ≤ 250 excludes
-  4 more fibers (7,574 of 8,125 settled, 551 open).
-- `tools/setup_cloud.sh`: one command sets up a new machine with the pinned packages.
-- Parity triage of the 119 open fibers with 101 ≤ m ≤ 150 (`src/parity_triage.py`,
-  `docs/math/parity-triage.md`): 8 have no curve with root number +1, so no rank-0 argument can
-  close them.
-- `R-031`: a third batch of certified L-values on 151 ≤ m ≤ 250 excludes 22 more fibers (7,570 of
-  8,125 settled, 555 open).
-- Certified L-values on E_2b (`src/lcert_census.py`, `src/fiber_status.py`); `R-030`: 5 more fibers
-  with 101 ≤ m ≤ 150 excluded (2,428 of 2,542, 114 open, 104 with Magma).
-- Checkpoints for long certified sums: a_p counted in chunks kept on disk until the sum ends.
-- The Lean check of a_p certificates as its own package with its own pins, `lean/apcheck/`.
-- Property tests of the a_p counter and known-answer tests with a nontrivial Tate–Shafarevich group.
-- A complete enumeration check of the covering-curve bad-prime sets (`src/covering_qc_localsets.py`)
-  and a conditional Theorem 2.1′ in `docs/math/covering-qc-local-sets.md`. Not yet a proof: no
-  fiber is counted on it.
-- The bad-prime check at q = 2 by exact class splitting (`src/covering_qc_q2.py`), and proved root
-  counts on residue disks for the covering-curve quadratic Chabauty (`src/bseries.py`,
-  `src/covering_qc_series.py`, `docs/math/covering-qc-root-counts.md`). Not yet reviewed: no fiber
-  is counted on them.
-
-### Changed
-
-- The code-style check names its Python version (`ruff check --target-version py313`).
-
 ## [0.2.0] - 2026-12-23
 
 Release notes: [`docs/releases/v0.2.0.md`](docs/releases/v0.2.0.md).
 
 ### Added
 
+- `R-033`: a fourth batch of certified L-values on the largest curves with 151 ≤ m ≤ 250 excludes
+  4 more fibers (7,574 of 8,125 settled, 551 open).
+- `R-032`: covering-curve quadratic Chabauty with proved root counts (`src/bseries.py`,
+  `src/covering_qc_series.py`) and bad-prime target sets checked by complete enumeration
+  (`src/covering_qc_localsets.py`, `src/covering_qc_q2.py`), run by `src/covering_qc_proved.py`,
+  excludes 59 more fibers with 101 ≤ m ≤ 150 (2,487 of 2,542, 55 open, 50 with Magma), seven of them
+  among the eight with no root-number +1 curve. These are the two steps for which `R-019` was
+  withdrawn; the corrected notes are not yet reviewed again.
+- `R-031`: a third batch of certified L-values on 151 ≤ m ≤ 250 excludes 22 more fibers (7,570 of
+  8,125 settled, 555 open).
+- Certified L-values on E_2b (`src/lcert_census.py`, `src/fiber_status.py`); `R-030`: 5 more fibers
+  with 101 ≤ m ≤ 150 excluded (2,428 of 2,542, 114 open, 104 with Magma).
+- Parity triage of the 119 open fibers with 101 ≤ m ≤ 150 (`src/parity_triage.py`,
+  `docs/math/parity-triage.md`): 8 have no curve with root number +1, so no rank-0 argument can
+  close them.
+- `tools/setup_cloud.sh`: one command sets up a new machine with the pinned packages; `AGENTS.md`
+  holds the working rules for every agent.
+- Checkpoints for long certified sums: a_p counted in chunks kept on disk until the sum ends, and
+  crash-safe rows and logs in the shared job runner.
+- The Lean check of a_p certificates as its own package with its own pins, `lean/apcheck/`.
+- Property tests of the a_p counter, known-answer tests with a nontrivial Tate–Shafarevich group,
+  an independent a_p cross-check against Sagebrush and PARI (`src/ap_crosscheck.py`), and a mutation
+  test of the a_p counter (`tools/mutate_apgen.py`).
 - Zenodo DOI for v0.1.0 in `CITATION.cff`, `codemeta.json` and the README.
 - `R-021`: certified L-values exclude 2 more fibers (2,416 of 2,542 settled, 126 open).
 - `R-022` (conditional on Magma): higher 2-power isogeny descent excludes 16 more fibers
@@ -85,6 +78,15 @@ Release notes: [`docs/releases/v0.2.0.md`](docs/releases/v0.2.0.md).
   in a row (one broken build had failed 176 jobs one by one; those jobs were rerun). `src/lcert_census.py --skip-settled` skips curves of
   fibers that already have a certificate.
 - A partial audit of an off-repository argument for the fiber (147, 4); the fiber stays open.
+
+### Changed
+
+- The code-style check names its Python version (`ruff check --target-version py313`).
+- Faster proved computations with the same output: exact exponentials over one denominator in
+  `src/lcert`, cached series and one PARI call per vector in the covering-curve code
+  (`docs/performance.md`).
+- The open-fiber lists `data/census/open_fibers_*.csv` are current lists; the list each result
+  started from is kept in `data/census/jobs/undecided_after_*.csv` (`docs/conventions/data.md`).
 
 ### Fixed
 
