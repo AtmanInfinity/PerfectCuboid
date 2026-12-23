@@ -21,6 +21,10 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 - A complete enumeration check of the covering-curve bad-prime sets (`src/covering_qc_localsets.py`)
   and a conditional Theorem 2.1′ in `docs/math/covering-qc-local-sets.md`. Not yet a proof: no
   fiber is counted on it.
+- The bad-prime check at q = 2 by exact class splitting (`src/covering_qc_q2.py`), and proved root
+  counts on residue disks for the covering-curve quadratic Chabauty (`src/bseries.py`,
+  `src/covering_qc_series.py`, `docs/math/covering-qc-root-counts.md`). Not yet reviewed: no fiber
+  is counted on them.
 
 ### Changed
 
