@@ -23,7 +23,7 @@ sources:
   title: Agent citizenship convention
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/agent-citizenship.md
   x-pc-path: docs/conventions/agent-citizenship.md
-  x-pc-sha256: 323b678d828b498bf553a8cc8d67322b6bedea34001eed4ff9948cb744a2f162
+  x-pc-sha256: a7fa84fd2541fb05e7d2c342571dd20cc92cf2588a9a2a6d8b18ef09d96a3625
 - id: reports-conv
   title: Cycle and literature report convention
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/reports.md
