@@ -3,6 +3,7 @@
     python3 tools/make_site_figures.py STATUS.csv site/assets/img/fibers-101-150.svg
     python3 tools/make_site_figures.py STATUS.csv site/assets/img/fibers-151-250.svg "151 ≤ m ≤ 250"
     python3 tools/make_site_figures.py --share STATUS_101_150.csv STATUS_151_250.csv site/assets/img/fibers-share.svg
+    python3 tools/make_site_figures.py --map STATUS_101_150.csv STATUS_151_250.csv site/assets/img/fibers-map.svg
 
 Each fiber is counted once, under the first test in ORDER that settles it. Colours follow
 docs/conventions/site.md. Needs matplotlib (version recorded in docs/reproduce.md).
@@ -120,6 +121,50 @@ def draw(path_in, path_out, range_label="101 ≤ m ≤ 150"):
     print(dict(zip([o[0] for o in ORDER], c)), "open", open_n)
 
 
+def draw_map(paths, path_out):
+    """Every bin (m, n) of the status tables as a small square at (m, n), coloured by the first method
+    that settles it (the colours of ORDER); open bins are black squares."""
+    plt.rcParams.update({"font.size": 9, "svg.fonttype": "none", "svg.hashsalt": "map",
+                         "font.family": "DejaVu Sans"})
+    pts = {i: ([], []) for i in range(len(ORDER))}
+    open_pts = ([], [])
+    for path in paths:
+        with open(path, newline="") as f:
+            for r in csv.DictReader(f):
+                m, n, tests = int(r["m"]), int(r["n"]), r["settled_by"].split()
+                for i, (_, pred, _) in enumerate(ORDER):
+                    if any(pred(t) for t in tests):
+                        pts[i][0].append(m)
+                        pts[i][1].append(n)
+                        break
+                else:
+                    open_pts[0].append(m)
+                    open_pts[1].append(n)
+    fig, ax = plt.subplots(figsize=(6.8, 4.2), layout="constrained")
+    for i, (label, _, colour) in enumerate(ORDER):
+        if pts[i][0]:
+            ax.scatter(*pts[i], s=1.6, marker="s", color=colour, linewidths=0, label=f"{label} ({len(pts[i][0]):,})",
+                       rasterized=True)
+    ax.scatter(*open_pts, s=6, marker="s", color="#000000", linewidths=0, label=f"open ({len(open_pts[0]):,})", zorder=3)
+    ax.set_xlabel("m", color=INK, style="italic")
+    ax.set_ylabel("n", color=INK, style="italic")
+    for side in ("right", "top"):
+        ax.spines[side].set_visible(False)
+    ax.set_title("Every bin (m, n) with 101 ≤ m ≤ 250, by the first test that shows it empty",
+                 loc="left", fontsize=9, color=INK)
+    from matplotlib.lines import Line2D
+    handles = [Line2D([], [], marker="s", linestyle="", markersize=6, color=c, label=f"{lab} ({len(pts[i][0]):,})")
+               for i, (lab, _, c) in enumerate(ORDER) if pts[i][0]]
+    handles.append(Line2D([], [], marker="s", linestyle="", markersize=6, color="#000000",
+                          label=f"open ({len(open_pts[0]):,})"))
+    leg = fig.legend(handles=handles, loc="outside right center", frameon=False, fontsize=8, handletextpad=0.3)
+    for t in leg.get_texts():
+        t.set_color(INK)
+    fig.savefig(path_out, bbox_inches="tight", dpi=200, metadata={"Date": None})
+    plt.close(fig)
+    print("open", len(open_pts[0]), {ORDER[i][0]: len(pts[i][0]) for i in pts})
+
+
 def draw_share(path_a, path_b, path_out):
     """Bar chart of the share of fibers settled in 101-150, 151-250 and both, from two status tables."""
     plt.rcParams.update({"font.size": 9, "svg.fonttype": "none", "svg.hashsalt": "share",
@@ -150,6 +195,8 @@ def draw_share(path_a, path_b, path_out):
 if __name__ == "__main__":
     if len(sys.argv) == 5 and sys.argv[1] == "--share":
         draw_share(*sys.argv[2:])
+    elif len(sys.argv) >= 4 and sys.argv[1] == "--map":
+        draw_map(sys.argv[2:-1], sys.argv[-1])
     elif len(sys.argv) in (3, 4):
         draw(*sys.argv[1:])
     else:

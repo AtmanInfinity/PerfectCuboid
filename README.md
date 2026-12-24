@@ -1,5 +1,11 @@
 # Does a Perfect Cuboid Exist?
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25508225.svg)](https://doi.org/10.5281/zenodo.25508225)
+[![Checks](https://github.com/AtmanInfinity/PerfectCuboid/actions/workflows/checks.yml/badge.svg)](https://github.com/AtmanInfinity/PerfectCuboid/actions/workflows/checks.yml)
+[![Licence: Apache-2.0 and CC BY 4.0](https://img.shields.io/badge/licence-Apache--2.0%20%2F%20CC%20BY%204.0-blue)](docs/license-content.md)
+[![REUSE 3.3](https://img.shields.io/badge/REUSE-3.3%20compliant-green)](REUSE.toml)
+[![Proofs: Lean 4](https://img.shields.io/badge/proofs-Lean%204-informational)](lean/README.md)
+
 An open research project on one of the oldest unsolved problems in number theory:
 **does a perfect cuboid exist?**
 
@@ -9,10 +15,15 @@ are all whole numbers. Nobody has found one, and nobody has proved that none exi
 <p align="center">
   <img src="site/assets/img/perfect-cuboid.svg" width="420"
        alt="A box with edges a, b, c, face diagonals d, e, f and space diagonal g. A perfect cuboid would have all seven lengths whole numbers.">
+  <br><em>Figure 1. A perfect cuboid would have all seven of these lengths whole numbers.</em>
 </p>
 
 This repository holds the project's results, the computer-checked proofs and data behind
 them, and plain-language posts about each milestone.
+
+**Contents:** [Status](#status) · [How the bins are tested](#how-the-bins-are-tested) ·
+[How this work is done](#how-this-work-is-done) · [Repository layout](#repository-layout) ·
+[Checking the proofs](#checking-the-proofs) · [Citing](#citing) · [License](#license)
 
 - **Website and posts:** <https://atmaninfinity.github.io/PerfectCuboid/>
 - **Census and the tests in plain words:** [census](https://atmaninfinity.github.io/PerfectCuboid/census.html), [how the tests work](https://atmaninfinity.github.io/PerfectCuboid/methods.html)
@@ -35,10 +46,18 @@ The perfect cuboid problem is **open**. Nothing here claims to solve it.
 <p align="center">
   <img src="site/assets/img/fibers-share.svg" width="560"
        alt="Bar chart of the share of bins shown to hold no perfect cuboid: 98.2 % (2,497 of 2,542) for 101 ≤ m ≤ 150, 93.2 % (7,574 of 8,125) for 151 ≤ m ≤ 250, 94.4 % (10,071 of 10,667) for both.">
+  <br><em>Figure 2. Share of the bins shown to hold no perfect cuboid, by range of m.</em>
 </p>
 
 A *fiber* is one bin (m, n) of Peschmann's reduction; a perfect cuboid would have to lie in one
 of them. The open lists are in `data/census/open_fibers_*.csv`.
+
+<p align="center">
+  <img src="site/assets/img/fibers-map.svg" width="640"
+       alt="Map of all 10,667 bins with 101 ≤ m ≤ 250, each a small square at (m, n) coloured by the first test that shows it empty; the 596 open bins are black and spread across the whole range.">
+  <br><em>Figure 3. Every bin (m, n) with 101 ≤ m ≤ 250, coloured by the first test that shows it
+  empty; the open bins are black.</em>
+</p>
 
 ### What has been done, area by area
 
@@ -53,15 +72,36 @@ of them. The open lists are in `data/census/open_fibers_*.csv`.
 <p align="center">
   <img src="site/assets/img/fibers-101-150.svg" width="640"
        alt="Bar chart of the 2,542 bins with 101 ≤ m ≤ 150: 2,497 shown empty by eight kinds of test, 45 open.">
+  <br><em>Figure 4. The bins with 101 ≤ m ≤ 150, by the first test that shows each one empty.</em>
 </p>
 
 <p align="center">
   <img src="site/assets/img/fibers-151-250.svg" width="640"
        alt="Bar chart of the 8,125 bins with 151 ≤ m ≤ 250: 7,574 shown empty by six kinds of test, 551 open.">
+  <br><em>Figure 5. The bins with 151 ≤ m ≤ 250, by the same tests and colours.</em>
 </p>
 
 The fiber census depends on Peschmann's reduction (arXiv:2604.28072), which is a preprint
 and has not been peer reviewed or formalized. Results that depend on it are labelled that way.
+
+## How the bins are tested
+
+Each bin gives a handful of curves; a bin is empty if a perfect cuboid in it would need a rational
+point that one of these curves can be shown not to have. The tests run from cheapest to most
+expensive, and a bin stops at the first that settles it
+([plain-language guide](https://atmaninfinity.github.io/PerfectCuboid/methods.html)).
+
+```mermaid
+flowchart LR
+    B["bin (m, n)"] --> C["five elliptic curves and<br>three genus-2 covering curves"]
+    C --> D["2-descent and<br>isogenous curves"]
+    D -- "rank 0" --> S["shown empty"]
+    D -- "undecided" --> L["certified L-values"]
+    L -- "L(E, 1) ≠ 0" --> S
+    L -- "undecided" --> K["covering-class sieve and<br>quadratic Chabauty"]
+    K -- "no extra point" --> S
+    K -- "undecided" --> O["open"]
+```
 
 ## How this work is done
 
@@ -107,6 +147,16 @@ lake build
 See [lean/README.md](lean/README.md) for details.
 
 ## Citing
+
+```bibtex
+@software{perfectcuboid,
+  author    = {AtmanInfinity},
+  title     = {Does a Perfect Cuboid Exist? Results, data and machine-checked proofs},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25508225},
+  url       = {https://github.com/AtmanInfinity/PerfectCuboid}
+}
+```
 
 See [CITATION.cff](CITATION.cff) and [codemeta.json](codemeta.json). Version v0.2.0 is archived on
 Zenodo: [doi:10.5281/zenodo.25590400](https://doi.org/10.5281/zenodo.25590400) (v0.1.0:

@@ -211,6 +211,7 @@ certified.
         --lcert data/lvalues/lcert_c18_batch{1,2,3,4}_m151_250.csv        # 7,574 settled, 551 open
     python3 tools/make_site_figures.py r033.csv site/assets/img/fibers-151-250.svg "151 ≤ m ≤ 250"
     python3 tools/make_site_figures.py --share r034.csv r033.csv site/assets/img/fibers-share.svg
+    python3 tools/make_site_figures.py --map r034.csv r033.csv site/assets/img/fibers-map.svg
 
 `r019.csv` above stands for the status table of the current 101 ≤ m ≤ 150 inputs (R-034:
 `tests/test_r034_counts.py` builds it).
