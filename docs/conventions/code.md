@@ -8,7 +8,11 @@ Research code lives in `src/`; repository tools live in `tools/`.
 - **Every script starts with a docstring** stating what it computes, the mathematics it relies
   on, how to run it, and its outputs.
 - **Resumable**: a long computation writes each result as soon as it is computed and, when
-  restarted, skips what is already done. An interruption never loses finished work.
+  restarted, skips what is already done. An interruption never loses finished work. This holds
+  for one-off checks and outside programs too: a long loop inside one job (for example a search
+  over millions of cases) saves its place after each chunk, and a program that keeps no state of
+  its own (for example mwrank) runs in stages, each recorded when it finishes, so a restart loses
+  at most one chunk or stage. A cloud session can stop at any moment.
 - **Reproducible**: fixed random seeds; software versions recorded in the cycle report;
   no hidden inputs (every input is a file in the repository or a stated public source).
 - **Reliability** (built into `run_resumable` in `src/fiber_curves.py`, so every long run gets it):
