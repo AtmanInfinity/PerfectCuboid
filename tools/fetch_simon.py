@@ -1,6 +1,6 @@
 """Fetch Denis Simon's GP scripts for ranks over number fields (ell.gp, ellcommon.gp, qfsolve.gp).
 
-The scripts (Copyright 2011 Denis Simon, GPL) are taken from the free passagemath-pari wheel on PyPI,
+The scripts (Copyright 2011, 2014 Denis Simon, with code adapted by Peter Bruin in 2014; GPL) are taken from the free passagemath-pari wheel on PyPI,
 no account needed. Copies are kept, unmodified, in src/vendor/simon. This tool re-downloads them into DEST (default: a
 temporary check folder) and prints their SHA-256, so the vendored copies can be verified against the
 source.
