@@ -101,3 +101,8 @@ plus any report and files. The reviewer's declared product, model, version and r
 with `SHA256SUMS.txt`, and answered in `response.md` there. Each verdict is added to the
 `checked_by` list of the result it concerns. A response that does not validate is still kept,
 and noted as such in `response.md`.
+
+`tools/file_review.py` files a returned ZIP this way and lists any relative link in the review's
+Markdown files that points to nothing (copies of project files often do). Those files are not
+edited; the link check in `.github/workflows/checks.yml` skips exactly such files, so a new kind
+needs a new exclusion there.

@@ -26,7 +26,7 @@ executor:
 attester:
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/.github/workflows/checks.yml
   command: python3 tools/check_all.py && (cd lean && lake build)
-  x-pc-sha256: 73e269f6bb85f88a3aedfa4fbae0a9640ccfd183102489c71f3fc3cac601c5ae
+  x-pc-sha256: bcd70817c43dc8da139ce2451c096b3391a5927b9050fed3210179fb0e59bfd7
 sources:
 - id: check-all
   title: Master check runner
@@ -37,7 +37,7 @@ sources:
   title: GitHub Actions CI workflow
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/.github/workflows/checks.yml
   x-pc-path: .github/workflows/checks.yml
-  x-pc-sha256: 73e269f6bb85f88a3aedfa4fbae0a9640ccfd183102489c71f3fc3cac601c5ae
+  x-pc-sha256: bcd70817c43dc8da139ce2451c096b3391a5927b9050fed3210179fb0e59bfd7
 x-pc-scientific-status: PROVED-LEAN
 ---
 

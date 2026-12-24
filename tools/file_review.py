@@ -36,6 +36,21 @@ def private_words():
     return re.compile("|".join(map(re.escape, words)), re.IGNORECASE)
 
 
+def broken_links(folder):
+    """Relative Markdown links in the filed review that point to nothing (after the .bib rename).
+
+    The files are kept as received, so these are not fixed; any not covered by the link check's
+    exclusions in .github/workflows/checks.yml must be added there, or the links job fails."""
+    out = []
+    for md in sorted(folder.rglob("*.md")):
+        text = re.sub(r"```.*?```", "", md.read_text(encoding="utf-8", errors="replace"), flags=re.DOTALL)
+        for target in re.findall(r"\]\(([^)\s]+)\)", re.sub(r"`[^`]*`", "", text)):
+            path = target.partition("#")[0]
+            if path and not re.match(r"[a-z]+:", path) and not (md.parent / path).exists():
+                out.append(f"{md.relative_to(folder)} -> {target}")
+    return out
+
+
 def main(zpath, topic):
     forbidden = private_words()
     zpath = Path(zpath)
@@ -87,8 +102,10 @@ def main(zpath, topic):
     for b in dest.rglob("*.bib"):
         b.rename(b.with_name(b.name + ".txt"))
         renamed.append(str(b.relative_to(dest)))
+    broken = broken_links(dest)
     print(json.dumps({
         "folder": str(dest.relative_to(REPO)), "checksums": f"{n_sums - len(bad)} of {n_sums} match",
+        "broken_relative_links": broken,
         "checksum_mismatches": bad, "schema_valid": valid, "renamed_bib": renamed,
         "started": resp["started"], "model": resp.get("model"), "reasoning": resp.get("reasoning_setting"),
         "interface": resp.get("interface"), "commit": resp.get("commit"),
