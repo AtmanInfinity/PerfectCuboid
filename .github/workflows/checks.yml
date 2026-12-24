@@ -63,13 +63,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: lycheeverse/lychee-action@v2
         with:
-          # Returned reviews are kept byte for byte (docs/conventions/reviews.md). Two kinds of their
-          # files carry links that point into the reviewer's own folder: copies of project files
-          # (source/, snapshot/) and the 2026-12-22 Magma review, whose references.bib was filed as
-          # references.bib.txt. Only these are skipped; our own response.md files are checked.
+          # Returned reviews are kept unchanged (docs/conventions/reviews.md): their own report
+          # files can link to files that stay inside received.zip, so they are skipped; our
+          # response.md in each review folder is checked.
           args: >-
             --offline --no-progress --include-fragments
             --exclude '^file://.*\.html$' --exclude '%7B%7B'
-            --exclude-path 'reports/reviews/[^/]+/(source|snapshot)/'
-            --exclude-path 'reports/reviews/2026-12-22T0046-chatgpt-review-r023-magma/(README|report)\.md$'
+            --exclude-path 'reports/reviews/[^/]+/(REPORT|report|README|REPRODUCE|NOVELTY_AUDIT|results)\.md$'
             '**/*.md'

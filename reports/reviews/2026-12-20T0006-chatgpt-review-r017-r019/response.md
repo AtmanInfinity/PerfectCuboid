@@ -14,3 +14,5 @@ used by this project's code.
 | R-019 | disputed | The reviewer's counterexample to the local height set at `q = 17` on fiber `(107, 84)` was confirmed. `R-019` is set to `GAP-FOUND`; its one valid L-value is carried into `R-020`. The quadratic Chabauty code is kept as exploratory and no count uses it. |
 
 The full account is in [Cycle 14](../../cycles/cycle-14.md).
+
+The reviewer's files other than the report, the response JSON and `SHA256SUMS.txt` are in `received.zip`, unchanged (packed on 2026-12-24; `tests/test_review_archives.py` checks them against `SHA256SUMS.txt`).

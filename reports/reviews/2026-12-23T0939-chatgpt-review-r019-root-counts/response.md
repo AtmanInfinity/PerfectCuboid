@@ -47,3 +47,5 @@ review record and are not used by this project's code.
 The (101, 4) computation that the reviewer reproduced (84 candidates, none surviving the sieve) is
 rerun with the corrected code in `tests/test_covering_qc_series.py`. The rerun on the other withdrawn
 fibers starts again with the corrected code.
+
+The reviewer's files other than the report, the response JSON and `SHA256SUMS.txt` are in `received.zip`, unchanged (packed on 2026-12-24; `tests/test_review_archives.py` checks them against `SHA256SUMS.txt`).

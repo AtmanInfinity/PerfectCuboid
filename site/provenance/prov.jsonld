@@ -1078,14 +1078,6 @@
       "pc:sha256": "a5c0c4f1f01a3d58a1df6a77fd80236d54c3728637b3cb2f6152a687847c6cb3"
     },
     {
-      "@id": "pc:file/reports/reviews/2026-12-16-chatgpt-novelty-audit/certified.csv",
-      "@type": "prov:Entity",
-      "rdfs:label": "reports/reviews/2026-12-16-chatgpt-novelty-audit/certified.csv",
-      "pc:kind": "verification-evidence",
-      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/reviews/2026-12-16-chatgpt-novelty-audit/certified.csv",
-      "pc:sha256": "88ef6ead8b3ebcc4b501610b4a07f2902d79a0ca751bc2d2114c512cc64641bb"
-    },
-    {
       "@id": "pc:file/reports/reviews/2026-12-17-chatgpt-abc-and-descent/descent/screen_full_m101_150_certificates.json",
       "@type": "prov:Entity",
       "rdfs:label": "reports/reviews/2026-12-17-chatgpt-abc-and-descent/descent/screen_full_m101_150_certificates.json",
@@ -2593,8 +2585,7 @@
         "pc:agent/chatgpt-openai-model-luna-6-reasoning-extra-high"
       ],
       "prov:used": [
-        "pc:result/R-009",
-        "pc:file/reports/reviews/2026-12-16-chatgpt-novelty-audit/certified.csv"
+        "pc:result/R-009"
       ],
       "pc:method": "independent full 2-descent in pure Python with verified local certificates (reports/reviews/2026-12-16-chatgpt-novelty-audit)",
       "pc:outcome": "certified 52 of the 370; for the other 318 plain 2-descent gives Selmer bounds 2 to 6, which neither confirms nor contradicts rank 0"

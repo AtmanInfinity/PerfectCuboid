@@ -1,4 +1,0 @@
-PARI stack size set to 1000000000 bytes, maximum size set to 3000000512
-quotient: 1 + O(11)
-refine_for_k: (0, 1, [1])
-compatible exact denominators 11,132 yield mod 121: 1 111

@@ -35,3 +35,5 @@ says this. The counts are unchanged.
 - For the Lean checker, the reviewer notes what a proved a_p check does not cover (the prime list,
   bad primes, the coefficient recurrence, the sum and its bounds). `docs/math/ap-certificates.md`
   states the same scope.
+
+The reviewer's files other than the report, the response JSON and `SHA256SUMS.txt` are in `received.zip`, unchanged (packed on 2026-12-24; `tests/test_review_archives.py` checks them against `SHA256SUMS.txt`).

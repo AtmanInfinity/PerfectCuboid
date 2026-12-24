@@ -21,3 +21,5 @@ written before stored bounds were rounded upward, so 116 of them lie a little be
 bound. The reviewer recomputed conservative bounds and all 101 certificates remain valid; the
 project's own recheck (`tests/test_lcert_exact_bounds.py`) also uses the exact tail, not the stored
 one. Rows written since commit `ebe76c3` store bounds rounded upward.
+
+The reviewer's files other than the report, the response JSON and `SHA256SUMS.txt` are in `received.zip`, unchanged (packed on 2026-12-24; `tests/test_review_archives.py` checks them against `SHA256SUMS.txt`).

@@ -1,7 +1,0 @@
-PARI stack size set to 1000000000 bytes, maximum size set to 3000000512
-RESULT{"m": 101, "n": 4, "family": "X_pm", "q": 17, "k": 0, "n_lambda": [4, 4], "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": [], "unrealised_in_sample": [], "patterns_never_realised": 0, "full_residues": true, "V_not_determining": 0, "families_constant_at_end": true, "tail_bad": []}
-RESULT{"m": 101, "n": 4, "family": "X_pm", "q": 17, "k": 2, "n_lambda": [4, 4], "patterns": 20, "seen": ["0"], "claimed": ["0"], "outside": [], "unrealised_in_sample": [], "patterns_never_realised": 0, "full_residues": true, "V_not_determining": 0, "families_constant_at_end": true, "tail_bad": []}
-seconds 101 4 7.113572409999961
-RESULT{"m": 106, "n": 39, "family": "X_puv", "q": 29, "k": 0, "n_lambda": [2, 2], "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": [], "unrealised_in_sample": [], "patterns_never_realised": 0, "full_residues": true, "V_not_determining": 0, "families_constant_at_end": true, "tail_bad": []}
-RESULT{"m": 106, "n": 39, "family": "X_puv", "q": 29, "k": 1, "n_lambda": [2, 2], "patterns": 11, "seen": ["0"], "claimed": ["0"], "outside": [], "unrealised_in_sample": [], "patterns_never_realised": 0, "full_residues": true, "V_not_determining": 0, "families_constant_at_end": true, "tail_bad": []}
-seconds 106 39 3.9414874459998828

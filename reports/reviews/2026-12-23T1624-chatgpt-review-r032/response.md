@@ -26,3 +26,5 @@ response file validates against `schemas/review-response.schema.json`. The revie
   independent implementation (ChabautyBielliptic) is being run on (101, 4).
 
 The review confirms R-032; no count changes.
+
+The reviewer's files other than the report, the response JSON and `SHA256SUMS.txt` are in `received.zip`, unchanged (packed on 2026-12-24; `tests/test_review_archives.py` checks them against `SHA256SUMS.txt`).

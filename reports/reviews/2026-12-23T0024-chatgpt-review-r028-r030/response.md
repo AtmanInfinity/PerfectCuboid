@@ -49,3 +49,5 @@ part of the review record and are not used by this project's code.
   rule out other rank-0 arguments.
 - **The Lean a_p checker.** The reviewer notes that its theorems cover accepted witnesses only, not
   the C program, the cache or the long sums. `docs/math/ap-certificates.md` states the same scope.
+
+The reviewer's files other than the report, the response JSON and `SHA256SUMS.txt` are in `received.zip`, unchanged (packed on 2026-12-24; `tests/test_review_archives.py` checks them against `SHA256SUMS.txt`).

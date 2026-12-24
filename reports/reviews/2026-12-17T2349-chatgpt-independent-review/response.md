@@ -84,3 +84,5 @@ The reviewer reproduced the model dependence described in
   `docs/conventions/writing.md` ("Citing sources"); the response schema now has a `sources` list.
   This review predates that rule and is kept as returned.
 - `docs/reproduce.md` gives the commands that rebuild the counts, with software versions.
+
+The reviewer's files other than the report, the response JSON and `SHA256SUMS.txt` are in `received.zip`, unchanged (packed on 2026-12-24; `tests/test_review_archives.py` checks them against `SHA256SUMS.txt`).

@@ -1,8 +1,0 @@
-input L0 11 + O(11^2) logG 11
-returned 0 1 [1] actual quotient precision 1
-two compatible exact possibilities: 1 12 mod 121
-sigma perturbation example E:y^2=x^3-x+1 p=5 a_p -2
-L(t) t - 2/5*t^5 + 3/7*t^7 + 2/3*t^9 - 20/11*t^11 + O(t^13) [t^10] exp(5 L(t)^2/2) 98227/26880 valuation -1
-shift g=11^3*T^3, N=3, a=1,j=1: true omitted constant valuation 3, bound 3 ; mutated bound 4
-compose_small reciprocal cutoff 68 reported precision 200 error valuation against 1/12 68
-generic envelope finite-window example (121, 'ok') env(1331) -8819/10000 allowed coefficient 1 at index 1331 has valuation 0

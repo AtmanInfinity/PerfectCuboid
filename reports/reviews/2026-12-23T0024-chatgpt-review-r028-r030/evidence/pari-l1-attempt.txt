@@ -1,3 +1,0 @@
-PARI stack size set to 300000000 bytes, maximum size set to 1200001024
-start
-exit=124

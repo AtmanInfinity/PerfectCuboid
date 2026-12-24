@@ -1,9 +1,0 @@
-{
-  "service": "https://magma-maths.org/calc/",
-  "version": "V2.30-1",
-  "method": "Manual transcription of calculator output. Conductor and root number were requested on the same models recorded in lvalue-check.json.",
-  "results": [
-    {"m":109,"n":84,"curve":"e_minus","conductor":564156560289315,"root_number":1,"L_evaluation":"Evaluate(LSeries(E),1) at real precision 12","L_result":"Unable to reach Magma server.","elapsed_seconds":120.4},
-    {"m":144,"n":137,"curve":"uv","conductor":2510854705336278,"root_number":1,"L_evaluation":"Evaluate(LSeries(E),1) at real precision 12","L_result":"Unable to reach Magma server.","elapsed_seconds":60.3}
-  ]
-}

@@ -1,6 +1,0 @@
-fibers 8125 pre-L 7431 other classes nonzero 0
-batch 1 cert fibers 97 new 97
-batch 2 cert fibers 20 new 20
-batch 3 cert fibers 22 new 22
-excluded 7570 open 555
-fiber_status {'fibers': 8125, 'settled': 7570, 'open': 555} open list exact match

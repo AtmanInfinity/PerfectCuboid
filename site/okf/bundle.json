@@ -20,7 +20,7 @@
   },
   "prov_graph": {
     "path": "site/provenance/prov.jsonld",
-    "sha256": "94a75f251488bef743cbb4070359e5ef0cf87ef390874ad906e4e41899150901"
+    "sha256": "95c20af525de3adda10cec66dde74742cecfc1b9485203c1924fd692f26190a8"
   },
   "codemeta": {
     "path": "codemeta.json",
@@ -94,7 +94,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "PROVED-LEAN",
-      "sha256": "7ebbdd987bff94a7c40f31604c99284804930e63abb7ccfb0eedc6aa50e105cb"
+      "sha256": "f72dc78d534a28a5559f3ba0a1415e08e2b32ac82f0683b85b9fc3798356c175"
     },
     {
       "id": "concepts/review-protocol",
@@ -104,7 +104,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "GOVERNANCE",
-      "sha256": "2f1e178742168a899cf7a208c41a2ad79a18d0d4eb0acc9ba91ac78c181649e7"
+      "sha256": "c4fce118825bde6b621b533c634f0ef6bcb4c7cd74ba817ec153361af84045ac"
     },
     {
       "id": "concepts/provenance-and-rocrate",
@@ -114,7 +114,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "GOVERNANCE",
-      "sha256": "b5d4371c79df10432610b45b7f7bcc34b5bb6058c5a027adb74c083996934e6a"
+      "sha256": "8dffc147e15cd2cd084a63ed5bf4e65b92686686c7fa88f8390f0bb66b637402"
     },
     {
       "id": "concepts/agent-citizenship",

@@ -28,3 +28,5 @@ the general guarantee did not cover:
    print a sum unless q_d^B ≥ 2⁶⁴ · LDBL_MIN, which keeps every power and term normal.
 
 See `docs/math/certified-l-values.md`, "Exact bounds for Qd and T" and "History".
+
+The reviewer's files other than the report, the response JSON and `SHA256SUMS.txt` are in `received.zip`, unchanged (packed on 2026-12-24; `tests/test_review_archives.py` checks them against `SHA256SUMS.txt`).

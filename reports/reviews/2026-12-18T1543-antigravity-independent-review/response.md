@@ -57,3 +57,5 @@ contains 1,557 rows covering only 519 fibers and omits 121 fibers (all of which 
 - **Citation of `arXiv:2401.06784`:** Author initials in `results/ledger.json` and
   `reports/literature/references.bib` currently read `J. Gibbs, D. Helm`; the arXiv record gives
   `Philip Gibbs, Louie Helm`. Noted for a follow-up `docs` / `fix` commit.
+
+The reviewer's files other than the report, the response JSON and `SHA256SUMS.txt` are in `received.zip`, unchanged (packed on 2026-12-24; `tests/test_review_archives.py` checks them against `SHA256SUMS.txt`).

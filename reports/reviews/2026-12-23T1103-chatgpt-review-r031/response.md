@@ -38,3 +38,5 @@ record and are not used by this project's code.
   record that name. A future change will write it into each log entry.
 
 The review confirms R-031; no count changes.
+
+The reviewer's files other than the report, the response JSON and `SHA256SUMS.txt` are in `received.zip`, unchanged (packed on 2026-12-24; `tests/test_review_archives.py` checks them against `SHA256SUMS.txt`).

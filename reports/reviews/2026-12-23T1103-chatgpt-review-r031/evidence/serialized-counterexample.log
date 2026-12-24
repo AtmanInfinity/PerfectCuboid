@@ -1,6 +1,0 @@
-PARI stack size set to 100000000 bytes, maximum size set to 3000000512
-row 5 4 vw N 1230 B 18
-stored S 2.4779731836160246 stored R 1.2497382965502384e-16
-lower bound |stored binary64 S - exact partial sum| 1.8013570128324094e-16
-error / stored R 1.441387383106409 strictly exceeds True
-decimal-text S error lower bound 1.917752410264325e-16

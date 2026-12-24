@@ -1,9 +1,0 @@
-{
-  "original_a7": "0",
-  "altered_a7": "1",
-  "baseline_stdout": "S 3.501507605831505056076e-01\nABSUM 4.398996050128978697511e-01\n",
-  "poisoned_stdout": "S 3.501541025564748327705e-01\nABSUM 4.399029470253137089509e-01\n",
-  "baseline_exit": 0,
-  "poisoned_exit": 0,
-  "changed": true
-}

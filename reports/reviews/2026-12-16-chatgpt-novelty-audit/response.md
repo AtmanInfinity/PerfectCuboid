@@ -40,3 +40,5 @@ The scripts expect three input files in this folder that are not copied here:
 (= `data/census/excluded_fibers_m101_150.csv`) and, for `controls.py` only, `prior.csv`
 (Peschmann's companion dataset, `paper3/data/proven_fibers.csv` in
 github.com/renpe/euler-brick-obstructions).
+
+The reviewer's files other than the report, the response JSON and `SHA256SUMS.txt` are in `received.zip`, unchanged (packed on 2026-12-24; `tests/test_review_archives.py` checks them against `SHA256SUMS.txt`).

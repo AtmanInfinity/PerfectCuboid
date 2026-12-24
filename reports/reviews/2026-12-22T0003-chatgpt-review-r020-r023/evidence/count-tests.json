@@ -1,9 +1,0 @@
-{
-  "test_current_open_lists": "PASS",
-  "test_r020_counts": "PASS",
-  "test_r020_uses_only_corrected_trace_curve": "PASS",
-  "test_r023_counts_open_list_and_r012": "PASS",
-  "test_fiber_count_m_le_100": "PASS",
-  "test_peschmann_359_by_descent": "PASS",
-  "test_peschmann_468_by_l_values": "PASS"
-}

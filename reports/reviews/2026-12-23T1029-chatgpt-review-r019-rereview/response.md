@@ -39,3 +39,5 @@ Also done since the reviewed commit, from this project's own check: the disk fun
 p ≤ 3, if a disk does not use the caller's generators, or if PARI's c on the short and minimal
 models is inconsistent; the Weierstrass step divides by T² only when e = 0; the minimum in
 `compose_small` is computed exactly (`66a5eaa` and the commit after it).
+
+The reviewer's files other than the report, the response JSON and `SHA256SUMS.txt` are in `received.zip`, unchanged (packed on 2026-12-24; `tests/test_review_archives.py` checks them against `SHA256SUMS.txt`).

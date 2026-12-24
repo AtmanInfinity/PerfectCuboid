@@ -1,6 +1,0 @@
-Q on E True
-slope Q is a+b+c True
-x(2Q)=0 True
-y(2Q)=abc True
-x(4Q)=-r True
-4Q differs from T=(-p,0) True

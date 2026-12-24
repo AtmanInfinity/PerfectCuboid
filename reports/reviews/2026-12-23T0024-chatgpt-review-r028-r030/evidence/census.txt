@@ -1,7 +1,0 @@
-101-150 conditional False {'fibers': 2542, 'settled': 2428, 'open': 114} list differences [] []
-101-150 conditional True {'fibers': 2542, 'settled': 2438, 'open': 104} list differences [] []
-151-250 {'fibers': 8125, 'settled': 7548, 'open': 577} list differences [] []
-batch2 132 certified Counter({'uv': 9, 'e_minus': 6, 'e_plus': 5}) maxN 112657105235783955 maxB 1024584007
-first 3 large [(('212', '105', 'e_minus'), True), (('161', '120', 'e_plus'), False), (('212', '135', 'e_plus'), True)] large count 142
-data/lvalues/lcert_c18_e2b_m101_150.csv cert margins 0.4687663007233095
-data/lvalues/lcert_c18_batch2_m151_250.csv cert margins 0.08782415301905752

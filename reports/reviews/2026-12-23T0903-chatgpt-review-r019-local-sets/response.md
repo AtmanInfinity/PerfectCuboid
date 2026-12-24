@@ -37,3 +37,5 @@ reviewer's scripts in `out/evidence/`.
 - **Gap (a).** The reviewer notes that `roots_of_series` in `src/covering_qc.py` still has no tail
   bound. That is gap (a), repaired separately in `docs/math/covering-qc-root-counts.md` and now under
   its own review; `src/covering_qc.py` is left unchanged because the `R-019` record pins it.
+
+The reviewer's files other than the report, the response JSON and `SHA256SUMS.txt` are in `received.zip`, unchanged (packed on 2026-12-24; `tests/test_review_archives.py` checks them against `SHA256SUMS.txt`).

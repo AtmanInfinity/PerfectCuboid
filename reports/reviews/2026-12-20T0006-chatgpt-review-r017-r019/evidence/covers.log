@@ -1,7 +1,0 @@
-E_pm -> C_pm identity PASS
-torsion s,q 0 -R/W
-torsion s,q R/W 0
-torsion s,q 1 0
-remaining O, +/-2WR map to poles or boundaries by limits
-E0 F_5 8
-E0 F_13 8

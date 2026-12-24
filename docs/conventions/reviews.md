@@ -102,7 +102,12 @@ with `SHA256SUMS.txt`, and answered in `response.md` there. Each verdict is adde
 `checked_by` list of the result it concerns. A response that does not validate is still kept,
 and noted as such in `response.md`.
 
-`tools/file_review.py` files a returned ZIP this way and lists any relative link in the review's
-Markdown files that points to nothing (copies of project files often do). Those files are not
-edited; the link check in `.github/workflows/checks.yml` skips exactly such files, so a new kind
-needs a new exclusion there.
+The folder holds the ZIP as it arrived (`received.zip`, byte for byte) and, for reading, the
+reviewer's top-level report, response JSON and `SHA256SUMS.txt` taken out of it unchanged, next to
+our `response.md`. Keeping the ZIP whole keeps a release archive under the 1,000 files that
+Zenodo's preview lists. `tools/file_review.py` files a returned ZIP this way;
+`tests/test_review_archives.py` checks every entry of each `SHA256SUMS.txt`. Folders filed before
+2026-12-24 were packed the same way by `tools/pack_review.py` (a deterministic ZIP of the files as
+they were filed); `2026-12-17-chatgpt-abc-and-descent/` stays unpacked because the ledger links
+into it. The reviewer's report files are not link-checked (they may link into the ZIP); our
+`response.md` is.

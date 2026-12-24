@@ -1,7 +1,0 @@
-PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
-U,V,W = 4393 17976 18505  v17(U^2-V^2) = 2
-T^2+U^2: v17 = 2, unit square mod 17: True
-T^2+V^2: v17 = 2, unit square mod 17: True
-T^2+W^2: v17 = 0, unit square mod 17: True
-E_UV: on curve True, Kodaira 8, Tamagawa 4, reduces to the singular point: True
-E_VW: on curve True, Kodaira 1, Tamagawa 1, reduces to the singular point: False

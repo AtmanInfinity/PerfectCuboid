@@ -23,3 +23,5 @@ cuboid to a point on each curve. Lean 4.37.0 was installed but no Lean proof was
 
 From this review on, the standard prompt in `docs/conventions/reviews.md` asks the reviewer to
 install PARI/GP, cypari2, Lean with the pinned Mathlib, and Python tools when they are missing.
+
+The reviewer's files other than the report, the response JSON and `SHA256SUMS.txt` are in `received.zip`, unchanged (packed on 2026-12-24; `tests/test_review_archives.py` checks them against `SHA256SUMS.txt`).

@@ -1,9 +1,0 @@
-PARI stack size set to 1000000000 bytes, maximum size set to 3000000512
-101 4 1 min n+v(error_n): (84, 92, -8) first differing 92
-101 4 2 min n+v(error_n): (84, 92, -8) first differing 92
-101 56 1 min n+v(error_n): (84, 92, -8) first differing 92
-101 56 2 min n+v(error_n): (84, 92, -8) first differing 92
-101 84 1 min n+v(error_n): (84, 92, -8) first differing 92
-101 84 2 min n+v(error_n): (84, 92, -8) first differing 92
-104 53 1 min n+v(error_n): (84, 92, -8) first differing 92
-104 53 2 min n+v(error_n): (84, 92, -8) first differing 92

@@ -8,6 +8,15 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 
 ## [Unreleased]
 
+### Changed
+
+- Returned reviews are kept as the ZIP they arrived in (`received.zip`) plus the reviewer's report,
+  response JSON and checksums for reading; the folders filed before were packed the same way, with
+  every checksum checked by `tests/test_review_archives.py`. A release archive now holds about 530
+  files, under the 1,000 that Zenodo's preview lists.
+- Every run that may take more than about ten minutes resumes after an interruption, one-off checks
+  included (`AGENTS.md`, `docs/conventions/code.md`).
+
 ## [0.2.0] - 2026-12-24
 
 Release notes: [`docs/releases/v0.2.0.md`](docs/releases/v0.2.0.md).

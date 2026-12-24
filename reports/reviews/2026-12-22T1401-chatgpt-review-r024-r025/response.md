@@ -23,3 +23,5 @@ decisions were made with the exact values, and every stored certificate still ho
 margin, but a stored upper bound should never round down. `src/lcert/__init__.py` now stores both
 bounds rounded upward (`float_up`), and `tests/test_lcert_exact_bounds.py` rechecks every stored
 certificate against the exact tail bound while allowing for the rounding of the stored sum.
+
+The reviewer's files other than the report, the response JSON and `SHA256SUMS.txt` are in `received.zip`, unchanged (packed on 2026-12-24; `tests/test_review_archives.py` checks them against `SHA256SUMS.txt`).

@@ -1,1 +1,0 @@
-{'rows': 246, 'binary_tail_failures': 116, 'decimal_tail_failures': 126, 'nearest_matches': 246, 'up_matches': 130, 'max_deficit_ulps': 0.49796442294913323, 'certified_binary_tail_failures': 42, 'independent_margin_failures': 0, 'certified_margin_failures': 0}

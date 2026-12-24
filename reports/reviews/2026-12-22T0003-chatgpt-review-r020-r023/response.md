@@ -24,3 +24,5 @@ project's code.
 - A complete second evaluation of the two certified L-values in `R-021`.
 - A rerun of PARI `ellrank` on a sample of `R-023`, and an independent rederivation of the
   global covering argument of `R-020`.
+
+The reviewer's files other than the report, the response JSON and `SHA256SUMS.txt` are in `received.zip`, unchanged (packed on 2026-12-24; `tests/test_review_archives.py` checks them against `SHA256SUMS.txt`).

@@ -1,3 +1,0 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.LFunction
-import Mathlib.GroupTheory.OrderOfElement
-#check addOrderOf_dvd_natCard

@@ -1,8 +1,0 @@
-{"m": 101, "n": 4, "family": "X_pm", "q": 17, "k": 0, "independent": ["0"], "claimed": ["0"], "missing": []}
-{"m": 101, "n": 4, "family": "X_pm", "q": 17, "k": 2, "independent": ["0"], "claimed": ["0"], "missing": []}
-{"m": 106, "n": 39, "family": "X_puv", "q": 29, "k": 0, "independent": ["0"], "claimed": ["0"], "missing": []}
-{"m": 106, "n": 39, "family": "X_puv", "q": 29, "k": 1, "independent": ["0"], "claimed": ["0"], "missing": []}
-{"m": 101, "n": 4, "family": "X_pm", "q": 2, "k": 0, "independent": ["0"], "claimed": ["0"], "missing": []}
-{"m": 101, "n": 4, "family": "X_pm", "q": 2, "k": 2, "independent": ["0"], "claimed": ["0"], "missing": []}
-{"m": 106, "n": 39, "family": "X_puv", "q": 2, "k": 0, "independent": ["-2", "-3/2"], "claimed": ["-1", "-2", "-3/2", "-5/2", "-7/2", "0"], "missing": []}
-{"m": 106, "n": 39, "family": "X_puv", "q": 2, "k": 1, "independent": ["-2", "-3/2"], "claimed": ["-1", "-2", "-3/2", "-5/2", "-7/2", "0"], "missing": []}

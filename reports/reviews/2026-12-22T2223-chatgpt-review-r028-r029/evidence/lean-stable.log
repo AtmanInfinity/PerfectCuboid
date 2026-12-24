@@ -1,1 +1,0 @@
-addOrderOf_dvd_natCard.{u_6} {G : Type u_6} [AddGroup G] (x : G) : addOrderOf x ∣ Nat.card G

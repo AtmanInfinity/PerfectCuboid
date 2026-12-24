@@ -1,1 +1,0 @@
-default(realprecision,60); E=ellinit([0, -470339402, 0, -200589151026727204, 94344981341598559146492008]); Em=ellminimalmodel(E,&v); print("MODEL|",Em[1..5]);print("CHANGE|",v);print("N|",ellglobalred(Em)[1]);print("ROOT|",ellrootno(Em));print("TORS|",elltors(Em));print("OMEGA|",abs(Em.omega[1])*(if(Em.disc>0,2,1)));print("DISC|",Em.disc);print("BSD|",ellbsd(Em));

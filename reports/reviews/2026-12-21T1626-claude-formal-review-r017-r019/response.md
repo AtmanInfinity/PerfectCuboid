@@ -17,3 +17,5 @@ independent of `R-020`; an independent review of `R-020` is still wanted.
 
 The corrected count, 2,414 of 2,542 fibers excluded and 128 open, is the same as the list
 `open_m101_150_after_review.csv` in this review. See [Cycle 14](../../cycles/cycle-14.md).
+
+The reviewer's files other than the report, the response JSON and `SHA256SUMS.txt` are in `received.zip`, unchanged (packed on 2026-12-24; `tests/test_review_archives.py` checks them against `SHA256SUMS.txt`).

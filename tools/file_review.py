@@ -5,11 +5,13 @@ usage: python3 tools/file_review.py <review.zip> <topic-slug>
 Steps: unzip into a new temporary folder; refuse if a private word appears (one per line in the
 untracked file named by $PC_PRIVATE_WORDS, default ~/.config/perfect-cuboid/private-words.txt; the
 script refuses to run without it, so the words themselves never enter the repository); verify the
-reviewer's SHA256SUMS; validate review-response.json against the schema; copy unchanged into
+reviewer's SHA256SUMS; validate review-response.json against the schema; file it in
 reports/reviews/<start time>-<reviewer>-review-<topic>/ (start time from review-response.json, in
-the reviewer's zone); rename any *.bib to *.bib.txt (one bibliography); print the verdicts, the
-started time, the model and a response.md skeleton. It does not write response.md or the ledger:
-those need reading the review.
+the reviewer's zone) as the ZIP it arrived in (received.zip, byte for byte) plus, for reading, the
+reviewer's top-level report, response JSON and SHA256SUMS.txt taken out of it unchanged (KEEP);
+print the verdicts, the started time and the model. It does not write response.md or the ledger:
+those need reading the review. Keeping the ZIP whole keeps each release archive under the
+1,000 files that Zenodo's preview lists.
 """
 import datetime
 import hashlib
@@ -23,6 +25,9 @@ import zipfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+# Top-level files of a returned review kept unpacked for reading; everything else stays in the ZIP.
+KEEP = ("SHA256SUMS.txt", "review-response.json", "response.json", "REPORT.md", "report.md",
+        "README.md", "README.txt", "REPRODUCE.md", "NOVELTY_AUDIT.md", "results.md")
 WORDS = Path(os.environ.get("PC_PRIVATE_WORDS", Path.home() / ".config/perfect-cuboid/private-words.txt"))
 
 
@@ -37,10 +42,11 @@ def private_words():
 
 
 def broken_links(folder):
-    """Relative Markdown links in the filed review that point to nothing (after the .bib rename).
+    """Relative Markdown links in the unpacked files of a filed review that point to nothing.
 
-    The files are kept as received, so these are not fixed; any not covered by the link check's
-    exclusions in .github/workflows/checks.yml must be added there, or the links job fails."""
+    The reviewer's files are kept as received, so these are not fixed: the link check in
+    .github/workflows/checks.yml skips the reviewer's own report files (KEEP) and checks our
+    response.md, so a broken link here matters only in response.md."""
     out = []
     for md in sorted(folder.rglob("*.md")):
         text = re.sub(r"```.*?```", "", md.read_text(encoding="utf-8", errors="replace"), flags=re.DOTALL)
@@ -97,16 +103,16 @@ def main(zpath, topic):
     dest = REPO / "reports/reviews" / f"{start:%Y-%m-%dT%H%M}-{reviewer}-review-{topic}"
     if dest.exists():
         sys.exit(f"exists: {dest}")
-    shutil.copytree(root, dest)
-    renamed = []
-    for b in dest.rglob("*.bib"):
-        b.rename(b.with_name(b.name + ".txt"))
-        renamed.append(str(b.relative_to(dest)))
+    dest.mkdir(parents=True)
+    shutil.copy2(zpath, dest / "received.zip")
+    for name in KEEP:
+        if (root / name).is_file():
+            shutil.copy2(root / name, dest / name)
     broken = broken_links(dest)
     print(json.dumps({
         "folder": str(dest.relative_to(REPO)), "checksums": f"{n_sums - len(bad)} of {n_sums} match",
         "broken_relative_links": broken,
-        "checksum_mismatches": bad, "schema_valid": valid, "renamed_bib": renamed,
+        "checksum_mismatches": bad, "schema_valid": valid,
         "started": resp["started"], "model": resp.get("model"), "reasoning": resp.get("reasoning_setting"),
         "interface": resp.get("interface"), "commit": resp.get("commit"),
         "verdicts": [(v["id"], v["verdict"]) for v in resp.get("verdicts", [])],

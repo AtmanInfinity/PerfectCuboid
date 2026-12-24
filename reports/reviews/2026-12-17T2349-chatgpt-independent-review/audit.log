@@ -1,6 +1,0 @@
-{"e3": 1052, "pair_add": 592, "e2_add": 258, "r013": 1902, "r015_add": 92, "r016_add": 125, "total": 2119, "remaining": 423, "r010_le100_ambiguous": 524, "r010_le100_nonzero": 468, "r011_101_150_ambiguous": 831, "r011_101_150_nonzero": 682, "lcert_rows": 234, "lcert_true_rows": 133, "e3_lcert_rows": 1150}
-PARI stack size set to 128000000 bytes, maximum size set to 1000001536
-R013 50 36
-R015 50 50
-R016 inputs 50 50
-R012 127 127
