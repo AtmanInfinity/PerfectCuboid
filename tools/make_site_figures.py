@@ -4,6 +4,7 @@
     python3 tools/make_site_figures.py STATUS.csv site/assets/img/fibers-151-250.svg "151 ≤ m ≤ 250"
     python3 tools/make_site_figures.py --share STATUS_101_150.csv STATUS_151_250.csv site/assets/img/fibers-share.svg
     python3 tools/make_site_figures.py --map STATUS_101_150.csv STATUS_151_250.csv site/assets/img/fibers-map.svg
+    python3 tools/make_site_figures.py --map-m100 STATUS_2_100.csv site/assets/img/fibers-map-m100.svg
 
 Each fiber is counted once, under the first test in ORDER that settles it. Colours follow
 docs/conventions/site.md. Needs matplotlib (version recorded in docs/reproduce.md).
@@ -165,6 +166,41 @@ def draw_map(paths, path_out):
     print("open", len(open_pts[0]), {ORDER[i][0]: len(pts[i][0]) for i in pts})
 
 
+def draw_map_m100(path, path_out):
+    """The bins with m <= 100: which ones this project re-proved, and how (E3 2-descent, R-008; E3
+    certified L-value, R-010), against those settled only in the literature (Peschmann, Cipollini)."""
+    plt.rcParams.update({"font.size": 9, "svg.fonttype": "none", "svg.hashsalt": "map100",
+                         "font.family": "DejaVu Sans"})
+    groups = {"E3 by 2-descent (R-008)": ("#332288", [], []),
+              "E3 by certified L-value (R-010)": ("#8a84cc", [], []),
+              "literature only:\nPeschmann, Cipollini": ("#d9dee3", [], [])}
+    keys = list(groups)
+    with open(path, newline="") as f:
+        for r in csv.DictReader(f):
+            tests = r["settled_by"].split()
+            k = keys[0] if "e3_descent" in tests else keys[1] if any(t.startswith("e3_") for t in tests) else keys[2]
+            groups[k][1].append(int(r["m"]))
+            groups[k][2].append(int(r["n"]))
+    fig, ax = plt.subplots(figsize=(6.8, 4.2), layout="constrained")
+    for k, (colour, ms, ns) in groups.items():
+        ax.scatter(ms, ns, s=7, marker="s", color=colour, linewidths=0, rasterized=True)
+    ax.set_xlabel("m", color=INK, style="italic")
+    ax.set_ylabel("n", color=INK, style="italic")
+    for side in ("right", "top"):
+        ax.spines[side].set_visible(False)
+    ax.set_title("Every bin (m, n) with m ≤ 100, by how this project re-proved it",
+                 loc="left", fontsize=9, color=INK)
+    from matplotlib.lines import Line2D
+    handles = [Line2D([], [], marker="s", linestyle="", markersize=6, color=c, label=f"{k} ({len(ms):,})")
+               for k, (c, ms, _) in groups.items()]
+    leg = fig.legend(handles=handles, loc="outside right center", frameon=False, fontsize=8, handletextpad=0.3)
+    for t in leg.get_texts():
+        t.set_color(INK)
+    fig.savefig(path_out, bbox_inches="tight", dpi=200, metadata={"Date": None})
+    plt.close(fig)
+    print({k: len(v[1]) for k, v in groups.items()})
+
+
 def draw_share(path_a, path_b, path_out):
     """Bar chart of the share of fibers settled in 101-150, 151-250 and both, from two status tables."""
     plt.rcParams.update({"font.size": 9, "svg.fonttype": "none", "svg.hashsalt": "share",
@@ -195,6 +231,8 @@ def draw_share(path_a, path_b, path_out):
 if __name__ == "__main__":
     if len(sys.argv) == 5 and sys.argv[1] == "--share":
         draw_share(*sys.argv[2:])
+    elif len(sys.argv) == 4 and sys.argv[1] == "--map-m100":
+        draw_map_m100(sys.argv[2], sys.argv[3])
     elif len(sys.argv) >= 4 and sys.argv[1] == "--map":
         draw_map(sys.argv[2:-1], sys.argv[-1])
     elif len(sys.argv) in (3, 4):

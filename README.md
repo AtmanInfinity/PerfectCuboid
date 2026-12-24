@@ -53,9 +53,17 @@ A *fiber* is one bin (m, n) of Peschmann's reduction; a perfect cuboid would hav
 of them. The open lists are in `data/census/open_fibers_*.csv`.
 
 <p align="center">
+  <img src="site/assets/img/fibers-map-m100.svg" width="640"
+       alt="Map of the 2,040 bins with m ≤ 100: 359 re-proved here by 2-descent on the E3 curve, 468 by certified L-values of E3, and 1,213 settled by Peschmann and Cipollini and not re-proved here.">
+  <br><em>Figure 3. The bins with m ≤ 100, all settled by earlier work: the 827 this project re-proved,
+  by 2-descent on the E3 curve (R-008) or by its certified L-value (R-010), and the 1,213 it has
+  not re-proved (light grey).</em>
+</p>
+
+<p align="center">
   <img src="site/assets/img/fibers-map.svg" width="640"
        alt="Map of all 10,667 bins with 101 ≤ m ≤ 250, each a small square at (m, n) coloured by the first test that shows it empty; the 596 open bins are black and spread across the whole range.">
-  <br><em>Figure 3. Every bin (m, n) with 101 ≤ m ≤ 250, coloured by the first test that shows it
+  <br><em>Figure 4. Every bin (m, n) with 101 ≤ m ≤ 250, coloured by the first test that shows it
   empty; the open bins are black.</em>
 </p>
 
@@ -72,13 +80,13 @@ of them. The open lists are in `data/census/open_fibers_*.csv`.
 <p align="center">
   <img src="site/assets/img/fibers-101-150.svg" width="640"
        alt="Bar chart of the 2,542 bins with 101 ≤ m ≤ 150: 2,497 shown empty by eight kinds of test, 45 open.">
-  <br><em>Figure 4. The bins with 101 ≤ m ≤ 150, by the first test that shows each one empty.</em>
+  <br><em>Figure 5. The bins with 101 ≤ m ≤ 150, by the first test that shows each one empty.</em>
 </p>
 
 <p align="center">
   <img src="site/assets/img/fibers-151-250.svg" width="640"
        alt="Bar chart of the 8,125 bins with 151 ≤ m ≤ 250: 7,574 shown empty by six kinds of test, 551 open.">
-  <br><em>Figure 5. The bins with 151 ≤ m ≤ 250, by the same tests and colours.</em>
+  <br><em>Figure 6. The bins with 151 ≤ m ≤ 250, by the same tests and colours.</em>
 </p>
 
 The fiber census depends on Peschmann's reduction (arXiv:2604.28072), which is a preprint
