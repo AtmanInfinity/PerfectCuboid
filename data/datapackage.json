@@ -4249,7 +4249,14 @@
         "primaryKey": [
           "label"
         ]
-      }
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-SA-4.0",
+          "path": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Creative Commons Attribution-ShareAlike 4.0 (data taken from the LMFDB)"
+        }
+      ]
     },
     {
       "name": "magma_validation_lmfdb",
@@ -4314,7 +4321,14 @@
         "primaryKey": [
           "label"
         ]
-      }
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-SA-4.0",
+          "path": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Creative Commons Attribution-ShareAlike 4.0 (data taken from the LMFDB)"
+        }
+      ]
     },
     {
       "name": "magma_rank0_jobs",
@@ -6997,7 +7011,14 @@
       "format": "jsonl",
       "mediatype": "application/jsonl",
       "encoding": "utf-8",
-      "description": "R-022: one JSON object per Magma calculator run (fiber, curve, the exact input sent and the raw reply); magma_descent_m101_150.csv is read from it."
+      "description": "R-022: one JSON object per Magma calculator run (fiber, curve, the exact input sent and the raw reply); magma_descent_m101_150.csv is read from it.",
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "Creative Commons Attribution 4.0 (raw replies of the Magma online calculator)"
+        }
+      ]
     },
     {
       "name": "magma_isogenous_check_m101_150_raw",
@@ -7007,7 +7028,14 @@
       "format": "jsonl",
       "mediatype": "application/jsonl",
       "encoding": "utf-8",
-      "description": "R-022: raw Magma calculator runs on isogenous curves (input and reply per run); summarized in magma_isogenous_check_m101_150.csv."
+      "description": "R-022: raw Magma calculator runs on isogenous curves (input and reply per run); summarized in magma_isogenous_check_m101_150.csv.",
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "Creative Commons Attribution 4.0 (raw replies of the Magma online calculator)"
+        }
+      ]
     },
     {
       "name": "magma_validation_lmfdb_raw",
@@ -7017,16 +7045,23 @@
       "format": "jsonl",
       "mediatype": "application/jsonl",
       "encoding": "utf-8",
-      "description": "R-022: raw Magma calculator runs on LMFDB curves of known rank (input and reply per run); summarized in magma_validation_lmfdb.csv."
+      "description": "R-022: raw Magma calculator runs on LMFDB curves of known rank (input and reply per run); summarized in magma_validation_lmfdb.csv.",
+      "licenses": [
+        {
+          "name": "CC-BY-SA-4.0",
+          "path": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": "Creative Commons Attribution-ShareAlike 4.0 (data taken from the LMFDB)"
+        }
+      ]
     }
   ],
   "name": "perfect-cuboid-data",
   "title": "Data for the perfect cuboid project",
   "licenses": [
     {
-      "name": "CC-BY-4.0",
-      "path": "https://creativecommons.org/licenses/by/4.0/",
-      "title": "Creative Commons Attribution 4.0"
+      "name": "CC0-1.0",
+      "path": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "title": "CC0 1.0 Universal (from v0.2.0; earlier releases: CC BY 4.0)"
     }
   ],
   "description": "Per-fiber census and L-value data, and the list of small primitive Euler bricks. The JSON census files data/census/fiber_census_m2_100.json and data/census/fiber_census_m101_150.json map 'm,n' to [torsion order, rank lower bound, rank upper bound, conductor] for E3."

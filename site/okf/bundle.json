@@ -15,7 +15,7 @@
   },
   "datapackage": {
     "path": "data/datapackage.json",
-    "sha256": "ae669e478a2916084dd23668856b2714346a321e1fbee3912bdbe898795c9a1c",
+    "sha256": "23d289aab198e7407f3400dbe6fe95859d3fdd0baa3dd02c050ff29913c674b4",
     "resource_count": 81
   },
   "prov_graph": {
@@ -28,7 +28,7 @@
   },
   "sbom": {
     "path": "site/sbom.cdx.json",
-    "sha256": "beea441c70654d2c88d8f050564c272953789993569b9f1a9c3a64ca9fa7feb4"
+    "sha256": "69f081cf4b02d68e00083ade1d2098fb74a96a36be31c23001fa391e01725b66"
   },
   "trust_tier_mapping": {
     "PROVED-LEAN": "machine-confirmed (Lean 4 kernel, standard axioms only)",
@@ -54,7 +54,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "COMPUTATIONAL",
-      "sha256": "7fad32ec319015d7138e5b49abf945da8c16adaf84f3e29ccd4ff3c590bad281"
+      "sha256": "b74534359ee9478f58ac4f571e480ee21617a98807d498bddf3b87e0cdb33d42"
     },
     {
       "id": "concepts/fiber-status",
@@ -94,7 +94,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "PROVED-LEAN",
-      "sha256": "02384d547ec6e87ef052aea8315599957c882e70f2e401525874f4c617e48e78"
+      "sha256": "7ebbdd987bff94a7c40f31604c99284804930e63abb7ccfb0eedc6aa50e105cb"
     },
     {
       "id": "concepts/review-protocol",
@@ -104,7 +104,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "GOVERNANCE",
-      "sha256": "28830e2eda7ca87339a24a3e1a766152f1151b74558c6cb9b32f0125f7cc9559"
+      "sha256": "2f1e178742168a899cf7a208c41a2ad79a18d0d4eb0acc9ba91ac78c181649e7"
     },
     {
       "id": "concepts/provenance-and-rocrate",
@@ -114,7 +114,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "GOVERNANCE",
-      "sha256": "3e21567c83ee44647e62989874d8e64fb3c2e50994c4deb210526738ba06fde1"
+      "sha256": "842b54ebb4ee2a04b378cf21f86ae539f3296087174db27d39bbc15d1bcc8beb"
     },
     {
       "id": "concepts/agent-citizenship",
@@ -124,7 +124,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "GOVERNANCE",
-      "sha256": "f4f93693a4e83004dcf7c378e14ab58632c4bcc4bf6ad979b18660393e063df0"
+      "sha256": "2fed768814fbeba40977205ec54b6bf2040cc974098cb1861b7631059f932d04"
     }
   ]
 }

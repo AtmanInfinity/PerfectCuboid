@@ -81,8 +81,9 @@ in `x-pc-scientific-status` extension fields rather than collapsing them:
 - **Interoperable:** JSON Schema 2020-12, Frictionless Data Package (with CSV dialects, primary
   keys, foreign keys, and field constraints), BibTeX (`references.bib`), OKF v0.3, ARD v0.91/v1.0,
   W3C PROV-JSONLD + SHACL, RO-Crate 1.1 (Schema.org), CodeMeta 2.0, and CycloneDX 1.5.
-- **Reusable:** REUSE 3.3 SPDX-verified dual licenses (`Apache-2.0` code/proofs, `CC-BY-4.0`
-  text/data, `GPL-2.0-or-later` vendored Denis Simon scripts), software versions recorded in
+- **Reusable:** REUSE 3.3 SPDX-verified licenses (`Apache-2.0` code/proofs, `CC-BY-4.0` text and the
+  results ledger, `CC0-1.0` data tables with `CC-BY-SA-4.0` for LMFDB-derived tables,
+  `GPL-2.0-or-later` vendored Denis Simon scripts), software versions recorded in
   `docs/reproduce.md`, `site/sbom.cdx.json`, CI, W3C PROV activities, and RO-Crate `CreateAction`
   metadata.
 

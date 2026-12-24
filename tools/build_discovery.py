@@ -497,7 +497,8 @@ def _build_okf_bundle(
         (
             "# Perfect Cuboid Frictionless Data Package\n\n"
             f"Canonical descriptor: [`data/datapackage.json`]({REPO_BLOB}data/datapackage.json) "
-            f"(SHA-256 `{dp_sha[:16]}...`, license `CC-BY-4.0`).\n\n"
+            f"(SHA-256 `{dp_sha[:16]}...`; data license `CC0-1.0`, except the LMFDB-derived tables "
+            "(`CC-BY-SA-4.0`) and the raw Magma replies (`CC-BY-4.0`), as `REUSE.toml` states).\n\n"
             "| Resource | Path | Format |\n"
             "| --- | --- | --- |\n"
             f"{ds_rows}\n\n"
@@ -1097,6 +1098,8 @@ def _build_sbom(root: Path, citation: dict, ledger: dict) -> bytes:
                 "licenses": [
                     {"license": {"id": "Apache-2.0"}},
                     {"license": {"id": "CC-BY-4.0"}},
+                    {"license": {"id": "CC0-1.0"}},
+                    {"license": {"id": "CC-BY-SA-4.0"}},
                 ],
                 "externalReferences": [
                     {"type": "vcs", "url": REPO_URL},
@@ -1136,6 +1139,14 @@ def _build_ro_crate(
     results = ledger["results"]
     apache_id = "https://spdx.org/licenses/Apache-2.0"
     ccby_id = "https://creativecommons.org/licenses/by/4.0/"
+    cc0_id = "https://creativecommons.org/publicdomain/zero/1.0/"
+    ccbysa_id = "https://creativecommons.org/licenses/by-sa/4.0/"
+    license_urls = {"CC-BY-4.0": ccby_id, "CC0-1.0": cc0_id, "CC-BY-SA-4.0": ccbysa_id}
+
+    def _data_license(res):
+        """A resource's license URL: its own `licenses` entry, else the data package's."""
+        lic = (res.get("licenses") or datapackage.get("licenses") or [{"name": "CC0-1.0"}])[0]["name"]
+        return license_urls[lic]
     org_id = "#org-atmaninfinity"
 
     has_parts: list[dict[str, str]] = []
@@ -1167,7 +1178,7 @@ def _build_ro_crate(
             "encodingFormat": "application/json",
             "conformsTo": {"@id": "https://datapackage.org/"},
             "url": f"{REPO_RAW}data/datapackage.json",
-            "license": {"@id": ccby_id},
+            "license": {"@id": cc0_id},
             "sha256": dp_sha,
         }
     )
@@ -1246,7 +1257,7 @@ def _build_ro_crate(
                 "description": res.get("description", res["name"]),
                 "encodingFormat": res.get("mediatype", "text/csv"),
                 "url": f"{REPO_RAW}{rel}",
-                "license": {"@id": ccby_id},
+                "license": {"@id": _data_license(res)},
                 "sha256": _sha256_file(root / rel),
             }
         )
@@ -1317,6 +1328,18 @@ def _build_ro_crate(
             "@type": "CreativeWork",
             "name": "Creative Commons Attribution 4.0 International",
             "url": ccby_id,
+        },
+        {
+            "@id": cc0_id,
+            "@type": "CreativeWork",
+            "name": "CC0 1.0 Universal Public Domain Dedication",
+            "url": cc0_id,
+        },
+        {
+            "@id": ccbysa_id,
+            "@type": "CreativeWork",
+            "name": "Creative Commons Attribution-ShareAlike 4.0 International",
+            "url": ccbysa_id,
         },
     ]
     for code, label in MSC2020_TERMS:
@@ -1405,7 +1428,7 @@ def _build_ro_crate(
         "author": {"@id": org_id},
         "creator": {"@id": org_id},
         "publisher": {"@id": org_id},
-        "license": [{"@id": apache_id}, {"@id": ccby_id}],
+        "license": [{"@id": apache_id}, {"@id": ccby_id}, {"@id": cc0_id}, {"@id": ccbysa_id}],
         "keywords": citation.get("keywords", []),
         "about": msc_refs,
         "hasPart": has_parts,
@@ -1520,7 +1543,8 @@ def _build_all(root: Path) -> dict[str, bytes]:
         "updated": updated,
         "licenses": {
             "code_and_proofs": "Apache-2.0",
-            "text_and_data": "CC-BY-4.0",
+            "text_and_data": "CC-BY-4.0 (text, results ledger); CC0-1.0 (data tables; LMFDB-derived tables "
+            "CC-BY-SA-4.0, raw Magma replies CC-BY-4.0; see REUSE.toml)",
         },
         "discovery": {
             "ard_manifest": {

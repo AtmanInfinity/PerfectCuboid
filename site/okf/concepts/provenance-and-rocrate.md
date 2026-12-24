@@ -42,12 +42,12 @@ sources:
   title: CycloneDX 1.5 software bill of materials
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/site/sbom.cdx.json
   x-pc-path: site/sbom.cdx.json
-  x-pc-sha256: beea441c70654d2c88d8f050564c272953789993569b9f1a9c3a64ca9fa7feb4
+  x-pc-sha256: 69f081cf4b02d68e00083ade1d2098fb74a96a36be31c23001fa391e01725b66
 - id: reuse-toml
   title: REUSE 3.3 SPDX license and copyright mapping
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/REUSE.toml
   x-pc-path: REUSE.toml
-  x-pc-sha256: 4ea1b984517800689d3ed6cfe78c54a26d2d98830c1c76bf27a402af9bcd133a
+  x-pc-sha256: 1b6774f45491a1b9f3b05e1e697254229652093d97718a3f4c687a17db20a50d
 - id: citation-cff
   title: Citation File Format 1.2 descriptor
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/CITATION.cff
@@ -57,7 +57,7 @@ sources:
   title: Zenodo archival metadata
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/.zenodo.json
   x-pc-path: .zenodo.json
-  x-pc-sha256: fd47b61fd38d59fcbd36961cbb521fa740f8707573bae32f8530413d1b6447f5
+  x-pc-sha256: 59527f4d7c1e500c9a5aa4b51b269256c4624f4b7e4ab4551bb6f60fbea09f86
 x-pc-scientific-status: GOVERNANCE
 x-pc-msc2020:
 - 11D25
@@ -71,7 +71,7 @@ x-pc-msc2020:
 - **W3C PROV-JSONLD graph:** [`site/provenance/prov.jsonld`](../../provenance/prov.jsonld) (SHA-256 `94a75f251488bef7...`, validated by [`schemas/prov-shapes.ttl`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/schemas/prov-shapes.ttl))
 - **RO-Crate 1.1 descriptor:** [`site/ro-crate-metadata.json`](../../ro-crate-metadata.json)
 - **CodeMeta 2.0 crosswalk:** [`codemeta.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/codemeta.json) (SHA-256 `b0e9ad13d1a2bc2f...`)
-- **CycloneDX 1.5 SBOM:** [`site/sbom.cdx.json`](../../sbom.cdx.json) (SHA-256 `beea441c70654d2c...`)
+- **CycloneDX 1.5 SBOM:** [`site/sbom.cdx.json`](../../sbom.cdx.json) (SHA-256 `69f081cf4b02d68e...`)
 - **REUSE 3.3 licensing:** [`REUSE.toml`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/REUSE.toml)
 - **MSC 2020 codes:** `11D25` (Cubic and quartic Diophantine equations), `11G05` (Elliptic curves over global fields), `11Y50` (Computer solution of Diophantine equations), `68V20` (Formalization of mathematics in connection with theorem provers)
 

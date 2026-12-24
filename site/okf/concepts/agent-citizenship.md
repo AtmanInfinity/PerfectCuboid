@@ -23,7 +23,7 @@ sources:
   title: Agent citizenship convention
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/agent-citizenship.md
   x-pc-path: docs/conventions/agent-citizenship.md
-  x-pc-sha256: 332b46fcc65c05503bcbb155fe02bd161dce228261fe24d692cb6ec00ab8a97d
+  x-pc-sha256: 323b678d828b498bf553a8cc8d67322b6bedea34001eed4ff9948cb744a2f162
 - id: reports-conv
   title: Cycle and literature report convention
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/reports.md
@@ -33,7 +33,7 @@ sources:
   title: Folder layout convention
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/layout.md
   x-pc-path: docs/conventions/layout.md
-  x-pc-sha256: f2ec2b849ad862cb4b717f6cd09991c7844f96b4562efc0f679b128353b0800a
+  x-pc-sha256: 6abf0005022995f58623fdc83cb20323127574bfee60f22c6bfc3742c7c823e6
 x-pc-scientific-status: GOVERNANCE
 ---
 

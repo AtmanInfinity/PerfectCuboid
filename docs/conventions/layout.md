@@ -23,7 +23,7 @@ The root holds only files that tools require to be there, and the top-level fold
 | Folder | Holds | Does not hold |
 | --- | --- | --- |
 | `.github/` | contribution guide, `SECURITY.md`, `CODE_OF_CONDUCT.md`, issue/PR templates, workflows | project documentation |
-| `LICENSES/` | SPDX full license texts required by REUSE 3.3 (`Apache-2.0.txt`, `CC-BY-4.0.txt`, `GPL-2.0-or-later.txt`) | project files |
+| `LICENSES/` | SPDX full license texts required by REUSE 3.3 (`Apache-2.0.txt`, `CC-BY-4.0.txt`, `CC-BY-SA-4.0.txt`, `CC0-1.0.txt`, `GPL-2.0-or-later.txt`) | project files |
 | `data/` | data files and `datapackage.json` | scripts, results summaries |
 | `docs/` | project description; `conventions/`; `math/` (short mathematical notes behind results) | website pages |
 | `lean/` | the Lean 4 project | other code |

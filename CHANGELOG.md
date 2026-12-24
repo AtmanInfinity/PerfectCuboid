@@ -85,11 +85,18 @@ Release notes: [`docs/releases/v0.2.0.md`](docs/releases/v0.2.0.md).
 - Faster proved computations with the same output: exact exponentials over one denominator in
   `src/lcert`, cached series and one PARI call per vector in the covering-curve code
   (`docs/performance.md`).
+- Data tables in `data/` are dedicated to the public domain (CC0 1.0) from this release on; the
+  tables with LMFDB data are CC BY-SA 4.0, as the LMFDB licenses its data, and the raw Magma replies
+  stay CC BY 4.0 (`docs/license-content.md`, `REUSE.toml`). Text and the results ledger stay
+  CC BY 4.0.
 - The open-fiber lists `data/census/open_fibers_*.csv` are current lists; the list each result
   started from is kept in `data/census/jobs/undecided_after_*.csv` (`docs/conventions/data.md`).
 
 ### Fixed
 
+- The notice of the vendored Denis Simon scripts gives each file's copyright year, credits Peter
+  Bruin's 2014 adaptation in `ell.gp`, and points to the README and `REUSE.toml` for the licenses of
+  the rest of the repository.
 - `src/lcert`: the dyadic q and the tail bound are now proved by exact rational arithmetic, and the
   C sum refuses inputs whose powers could underflow; every stored certificate still holds
   (external review of 2026-12-22, 01:45).

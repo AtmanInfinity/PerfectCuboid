@@ -42,14 +42,13 @@ precedence = "override"
 SPDX-FileCopyrightText = "2026 AtmanInfinity"
 SPDX-License-Identifier = "CC-BY-4.0"
 
-# Text, documentation, reports, results ledger, data tables, website, and discovery artifacts: CC-BY-4.0
+# Text, documentation, reports, results ledger, website, and discovery artifacts: CC-BY-4.0
 [[annotations]]
 path = [
   "README.md",
   "AGENTS.md",
   "CHANGELOG.md",
   ".github/**/*.md",
-  "data/**",
   "docs/**",
   "reports/**",
   "results/**",
@@ -57,5 +56,33 @@ path = [
   "site/.well-known/**",
 ]
 precedence = "closest"
+SPDX-FileCopyrightText = "2026 AtmanInfinity"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Data tables computed by this project: CC0-1.0 (from v0.2.0; v0.1.0 copies stay CC-BY-4.0)
+[[annotations]]
+path = "data/**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 AtmanInfinity"
+SPDX-License-Identifier = "CC0-1.0"
+
+# Tables that hold data taken from the LMFDB, which licenses its data under CC BY-SA
+[[annotations]]
+path = [
+  "data/census/magma_validation_lmfdb.csv",
+  "data/census/magma_validation_lmfdb.jsonl",
+  "data/census/jobs/magma_validation_lmfdb.csv",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 AtmanInfinity", "The LMFDB Collaboration"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# Raw replies of the Magma online calculator (its output text, kept as received): CC-BY-4.0
+[[annotations]]
+path = [
+  "data/census/magma_descent_m101_150.jsonl",
+  "data/census/magma_isogenous_check_m101_150.jsonl",
+]
+precedence = "override"
 SPDX-FileCopyrightText = "2026 AtmanInfinity"
 SPDX-License-Identifier = "CC-BY-4.0"

@@ -6,7 +6,7 @@
   "updated": "2026-12-23",
   "licenses": {
     "code_and_proofs": "Apache-2.0",
-    "text_and_data": "CC-BY-4.0"
+    "text_and_data": "CC-BY-4.0 (text, results ledger); CC0-1.0 (data tables; LMFDB-derived tables CC-BY-SA-4.0, raw Magma replies CC-BY-4.0; see REUSE.toml)"
   },
   "discovery": {
     "ard_manifest": {
@@ -22,7 +22,7 @@
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "f3e838a983b1c0c0abd55612707690d8a6f7ef53556f36c8d462901b12f2869c"
+      "sha256": "7d0b8867817f778f255f69e24c92f33894f0f4296a80336d34afa9d7feda6401"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
@@ -32,7 +32,7 @@
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "8b41a42a5008af4b6c737854b4ac8a94b3f3c9c9f6c4cd74ffb58cfdcd8cd995"
+      "sha256": "facb5aa3626eabb355df5ae9a50800456bb41e84da1ca0747e1037ba057ae8b3"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -42,7 +42,7 @@
     "sbom": {
       "path": "site/sbom.cdx.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/sbom.cdx.json",
-      "sha256": "beea441c70654d2c88d8f050564c272953789993569b9f1a9c3a64ca9fa7feb4"
+      "sha256": "69f081cf4b02d68e00083ade1d2098fb74a96a36be31c23001fa391e01725b66"
     },
     "transport_note": "Static GitHub Pages serves .well-known/ard.json as application/json; IETF draft-bu-dawn-ard-discovery-00 proposes application/ard+json."
   },
@@ -73,7 +73,7 @@
       "id": "agent-citizenship",
       "path": "docs/conventions/agent-citizenship.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/agent-citizenship.md",
-      "sha256": "332b46fcc65c05503bcbb155fe02bd161dce228261fe24d692cb6ec00ab8a97d",
+      "sha256": "323b678d828b498bf553a8cc8d67322b6bedea34001eed4ff9948cb744a2f162",
       "purpose": "Multi-agent stewardship rules, discovery surfaces, OKF/PROV/RO-Crate/FAIR alignment, and A2A deferral policy."
     },
     {
@@ -87,14 +87,14 @@
       "id": "layout",
       "path": "docs/conventions/layout.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/layout.md",
-      "sha256": "f2ec2b849ad862cb4b717f6cd09991c7844f96b4562efc0f679b128353b0800a",
+      "sha256": "6abf0005022995f58623fdc83cb20323127574bfee60f22c6bfc3742c7c823e6",
       "purpose": "Research-compendium folder allowlist, file naming rules, and excluded artifact policy."
     },
     {
       "id": "reviews",
       "path": "docs/conventions/reviews.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/reviews.md",
-      "sha256": "69bab92720221e4ef7e50a6f68de13c91824497d62bc17eb65e86ca149ea0f2c",
+      "sha256": "01eb4c5be6eebc4d39122cf68e82b27a05af1476b4f17ea699de2aa33ef65ded",
       "purpose": "Static file-based external review request/response contract and archival rules."
     },
     {
@@ -234,7 +234,7 @@
     {
       "id": "build-discovery",
       "path": "tools/build_discovery.py",
-      "sha256": "f2777c5bec6c0822ed4e9779ecdba345ee988762b411d759ef99e27867bd662d",
+      "sha256": "42de6cfb3aec5f821c373891eefe4bad3979efca9d66f3f5f193d3f3085756cb",
       "category": "generator",
       "invocation": "python3 tools/build_discovery.py [--check]",
       "purpose": "Generates and verifies codemeta.json, site/sbom.cdx.json, site/provenance/prov.jsonld, site/okf/, site/ro-crate-metadata.json, site/integration-surface.json, and site/.well-known/ard.json."
@@ -300,7 +300,7 @@
   ],
   "datasets": {
     "datapackage_path": "data/datapackage.json",
-    "datapackage_sha256": "ae669e478a2916084dd23668856b2714346a321e1fbee3912bdbe898795c9a1c",
+    "datapackage_sha256": "23d289aab198e7407f3400dbe6fe95859d3fdd0baa3dd02c050ff29913c674b4",
     "count": 81,
     "resources": [
       {
@@ -904,7 +904,7 @@
     "convention": {
       "path": "docs/conventions/reviews.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/reviews.md",
-      "sha256": "69bab92720221e4ef7e50a6f68de13c91824497d62bc17eb65e86ca149ea0f2c"
+      "sha256": "01eb4c5be6eebc4d39122cf68e82b27a05af1476b4f17ea699de2aa33ef65ded"
     },
     "a2a_runtime": {
       "status": "deferred",

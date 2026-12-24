@@ -90,5 +90,7 @@ Zenodo: [doi:10.5281/zenodo.25508226](https://doi.org/10.5281/zenodo.25508226). 
 ## License
 
 Code and proofs: Apache License 2.0 ([LICENSE](LICENSE)).
-Text and data: Creative Commons Attribution 4.0 ([docs/license-content.md](docs/license-content.md)).
+Text and the results ledger: Creative Commons Attribution 4.0. Data tables: CC0 1.0 from v0.2.0 on, except the
+tables with LMFDB data (CC BY-SA 4.0) and the raw Magma replies (CC BY 4.0); see
+[docs/license-content.md](docs/license-content.md).
 SPDX file-level mapping: [REUSE.toml](REUSE.toml) and `LICENSES/`.

@@ -34,6 +34,12 @@
         },
         {
           "@id": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        {
+          "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
         }
       ],
       "keywords": [
@@ -393,9 +399,9 @@
       },
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "sha256": "ae669e478a2916084dd23668856b2714346a321e1fbee3912bdbe898795c9a1c"
+      "sha256": "23d289aab198e7407f3400dbe6fe95859d3fdd0baa3dd02c050ff29913c674b4"
     },
     {
       "@id": "site/provenance/prov.jsonld",
@@ -422,7 +428,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "f3e838a983b1c0c0abd55612707690d8a6f7ef53556f36c8d462901b12f2869c"
+      "sha256": "7d0b8867817f778f255f69e24c92f33894f0f4296a80336d34afa9d7feda6401"
     },
     {
       "@id": "codemeta.json",
@@ -449,7 +455,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "beea441c70654d2c88d8f050564c272953789993569b9f1a9c3a64ca9fa7feb4"
+      "sha256": "69f081cf4b02d68e00083ade1d2098fb74a96a36be31c23001fa391e01725b66"
     },
     {
       "@id": "REUSE.toml",
@@ -461,7 +467,7 @@
       "license": {
         "@id": "https://spdx.org/licenses/Apache-2.0"
       },
-      "sha256": "4ea1b984517800689d3ed6cfe78c54a26d2d98830c1c76bf27a402af9bcd133a"
+      "sha256": "1b6774f45491a1b9f3b05e1e697254229652093d97718a3f4c687a17db20a50d"
     },
     {
       "@id": "data/census/excluded_fibers_m101_150.csv",
@@ -471,7 +477,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/excluded_fibers_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "e3afe06ab6536ae7597c571a2d36a1178c10b50007961ba7b80bf0285a34c472"
     },
@@ -483,7 +489,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/e3_lvalues_ambiguous_m2_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "275960194b5ab04b4c101668be8fd5fec80b38051d0329448b5bd38825eb21bb"
     },
@@ -495,7 +501,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/e3_lvalues_rank0_by_descent_m2_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "bb23ad9d90a64d69e4ad06486deb106c8095384ebdde759307014355f5728413"
     },
@@ -507,7 +513,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/bricks/euler_bricks_primitive_oddedge_lt_1e6.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "65ac5db67c77111c4e821293b5db76b84264a35b9d5ba786222589f84fd5b651"
     },
@@ -519,7 +525,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/e3_rank0_m151_250_pari_check.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "26e00f76e85756eb5d56cbf4313d0e1034a9ffdc1ce0177bb879e7ab124f6af1"
     },
@@ -531,7 +537,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/pair_census_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "4e3b23b73d79afa4b39290d8915ceeb52d4c87c466ee233c9a48faaa478837c2"
     },
@@ -543,7 +549,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/e2_census_undecided_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "febbf6e58d92267ff53dcee794f61f9be83de8506ef0a0ff5b04487bf4c87b91"
     },
@@ -555,7 +561,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/e2b_isogeny_check_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "133c62b3738ddcba0d4e7988a0257ed0157e79b536738b2077c24337af65c2cf"
     },
@@ -567,7 +573,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/isogeny_rank_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "74adb4adb7bb532e32a25ec30e4d0c6046a19412700c5d2d0d9453ebf44907d4"
     },
@@ -579,7 +585,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/isogeny_rank_m101_150_complete.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "f7248d500aff9cbdb333d662548e202eed6b583bd65befeb0027ac1d20c681dc"
     },
@@ -591,7 +597,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/lcert_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "bc67a979b54489ec378d1abd184dc630c343327db10dd3e46941b120c0719c24"
     },
@@ -603,7 +609,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/e3_lcert_m2_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "f6752f4e7ee58b3021c25fdae779b1c699bb459973aee45cd4e1e8ec7d917a47"
     },
@@ -615,7 +621,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/rootnumbers_open_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "cd827a964b12459979b6db06e2571633e1befe1158061e0ef5beadccf8bac97b"
     },
@@ -627,7 +633,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/pair_lvalues_numeric_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "b15b870735723047e1dc83643988fa1d26af5b6b2cec1ec72069305cfd83f6ec"
     },
@@ -639,7 +645,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/jobs/lcert_m101_150_jobs.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "840869c7a51f69241ab881e13a9fd251071f8d683f9945fab5a806a972b1df2e"
     },
@@ -651,7 +657,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/jobs/r016_uw_untested.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "82c1ecccc20df43a55d98fe474722badd833b8ced44908a0e9fb97696f72a2d0"
     },
@@ -663,7 +669,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/jobs/e3_lcert_m2_150_jobs.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "1be9172bb25c3768dfd71c3098e7afccf855d8dfb74f8c775730838e52902d71"
     },
@@ -675,7 +681,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/pari_free_2selmer_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "f30b26efaa808c8e3e69ac96df653e5a79e208a51a355d90c2d8bd4d7d5cd59c"
     },
@@ -687,7 +693,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/jobs/lcert_uv_cycle9_jobs.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "8eaf3361e03c9d7c99263b161f5087e0a4a68a5a05b53f69ce44fe2a35e788fc"
     },
@@ -699,7 +705,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/lcert_uv_cycle9_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "8dffc04faf4d55ac740017cb8b802b4328168b67dc6f08965222c423296baf7a"
     },
@@ -711,7 +717,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "f79f7af0244c894536cecedafebe7d9a80e19ba9165f5811482e1e1c63c92887"
     },
@@ -723,7 +729,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/jobs/covering_lcert_m101_150_jobs.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "e83661b35c41dfe88cd062af797c9160abc3d8477e946b395740a6e9f1d9e91d"
     },
@@ -735,7 +741,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/covering_lcert_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "096410127d66952ba9b8ca9c0dff0dc56bf6004eeb1ccb42f2e904a07916f03e"
     },
@@ -747,7 +753,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/jobs/covering_lcert_r019_m101_150_jobs.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "92575cd86acbeab89a00df04c323e9d7d6331e3f2c9469ba60b4d03b1d152346"
     },
@@ -759,7 +765,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/covering_lcert_r019_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "cebf2be467d96c42e57020368baf629331db0c55d441f893e0288a8107bfa8e9"
     },
@@ -771,7 +777,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "ec03fcfea2d8d511196c1d5e124ba5af9f89b1bc7d9c748cece5b8c7f594556e"
     },
@@ -783,7 +789,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/t2_qc_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "59ab64d99ba6133db7c6f95241268deacfe5853f40c571ba1256e182f5788507"
     },
@@ -795,7 +801,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_etr_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "32833cc93473a7ab9c31c330885bc054739bfd6896534a0f9f9c5ce512f356a9"
     },
@@ -807,7 +813,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/open_fibers_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "9cec762da450e256442b96691657f736875058f18ff550c7afa04fe8a21c534b"
     },
@@ -819,7 +825,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_r020_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "6c9ff742bab5c79c5634da0be782ed57a412d4986527a4c0728ebc8a2b25bc90"
     },
@@ -831,7 +837,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_proved_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "377dffb22a4562b1a25abcdbfd1537c0013ed5aae4259e3e900ea74dd109be5a"
     },
@@ -843,7 +849,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/cross_qc_r020_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "e046ca4d5d925d164a6b8e3eb81542f1eefa6bf87271df68acb617a28a5fab11"
     },
@@ -855,7 +861,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/t2_qc_r020_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "a30f33741e7bbe4fb4cd615190f6113c1acdf992f8cd2146cc1a02030f32d164"
     },
@@ -867,7 +873,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/open_invariants_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "128fb82ac2120c74f153efc3195b5af5e304cf2eb6c9f8461bf4053629f186ab"
     },
@@ -879,7 +885,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/open_rank0or2_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "e6ab46430e28a7c35d67689b5c2abb7e501c731fee578d5f75029e0c4c450e3c"
     },
@@ -891,7 +897,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/open_rank_effort3_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "f6403f58e0bb679082889089f4dfaca8d459dbf58ce015e1fcf97aed91ffb9a6"
     },
@@ -903,7 +909,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/magma_descent_c15_jobs.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "b414ce7eac3cb50002f934e05ffb583560664511215c8cb604cad9693503a777"
     },
@@ -915,7 +921,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/magma_descent_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "a9880ded2f81c57384123e513a7d044f97deedb1d1ab348100ec2108b3e60f56"
     },
@@ -927,7 +933,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/open_fibers_conditional_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "422062b691367c19b2e6b18f433157d3d4d591cadccbac7e9ec9d4771a68a403"
     },
@@ -939,7 +945,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/jobs/lcert_c15_open_jobs.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "618884fb1f5091bcc1a23323ba4a8a084169087b0e79e0bfe816d7f302605c50"
     },
@@ -951,7 +957,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/lcert_c15_open_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "542c9f21bb3206da0de24a6e25772ec0288804deeea94d2e6643706be9c564c8"
     },
@@ -963,7 +969,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/magma_validation_lmfdb.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
       },
       "sha256": "490e3b881429148da2d6932a0d024b8a4965a4e8e1266e443dbbe3151477af63"
     },
@@ -975,7 +981,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/magma_validation_lmfdb.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
       },
       "sha256": "879897fe4693cd43f2e4fec4484e43aefccf735b885cfd68816c1de465063e1b"
     },
@@ -987,7 +993,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/magma_rank0_c15.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "c95184085bde6f7af9563fff7ab3f2acfd7a7b1ca5b8d462e4018a2735a6e957"
     },
@@ -999,7 +1005,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/magma_rank0_pointsearch_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "462b037fc873cfdf769294da019a334fbfd82bc8fbfad1d47495c670d456584a"
     },
@@ -1011,7 +1017,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/magma_isogenous_check_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "5fc0e8a0328e92fe54612ca9d4f71bad3edf43e16764be26c00f89f81a4bd969"
     },
@@ -1023,7 +1029,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/pair_census_m151_250.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "a527179a456e0e0dfb418bd5fd1b4fb41d6ac2c72a092401e2de1d96f6a11872"
     },
@@ -1035,7 +1041,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/e2_census_undecided_m151_250.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "d0c9891185f2876514e835ce3e0d6016f1ec6643344e356004dcb8cd8c9294d8"
     },
@@ -1047,7 +1053,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/open_fibers_m151_250.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "c6f3b649e0621bf773c136cb3966564b012513fde4a3eb91dd0b44751a2d01fb"
     },
@@ -1059,7 +1065,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/undecided_after_pairs_m151_250.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "1f77c2f7df6c2da4c67ff1ec89cdf206b455305ae338d5d067475b0032dc7688"
     },
@@ -1071,7 +1077,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/undecided_after_r023_m151_250.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "07db91969c1093299d6fde896d14838b8047658a23c658b00093a998906fcfbc"
     },
@@ -1083,7 +1089,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/isogeny_rank_m151_250.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "cb6933f2eb96026e31f44fbf5c8789df37a49a45b65a9d46b3bda0451fb54a7f"
     },
@@ -1095,7 +1101,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_m151_250.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "d182e7b792a97426027dc6f174bac887ace5813cdf1de59f6b252753009e735e"
     },
@@ -1107,7 +1113,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_etr_m151_250.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "583e88654db8bb30480c7ce4233ac03ed99827d1be5d3c592fb5f8c8df4136f6"
     },
@@ -1119,7 +1125,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/undecided_after_r024_m151_250.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "a7f367d8818c7ed8ad9f9b67beac535f455db1766cceb78b9698f055afba626c"
     },
@@ -1131,7 +1137,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/lcert_c18_batch1_m151_250.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "5ef610cecc69d5456e0528467889db92965e39fa9911aa0d9b355e63580c5178"
     },
@@ -1143,7 +1149,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/undecided_after_r026_m151_250.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "fc5af9d48eee30dd7c77ecf6584e628ceac7571ea13c742d852b2d11943d007a"
     },
@@ -1155,7 +1161,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/jobs/lcert_c18_open_jobs_m151_250.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "b9d96798453c1386946c275f3c54e3623716160f7fc4aa5422ad97ad6ee82f2c"
     },
@@ -1167,7 +1173,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/lcert_c18_batch2_m151_250.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "b682dfa8f3f41e0e820e085a618b76178ed4486dd96265c4a53ce98eb6a4af0e"
     },
@@ -1179,7 +1185,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/jobs/lcert_c18_large_jobs_m151_250.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "c987898ec66210f7b613a6bd7c6dfff9408c7479cb4b4c57a7ba44fbbd754b3d"
     },
@@ -1191,7 +1197,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/undecided_after_r027_m151_250.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "a6eab37ec065039798b5033d8ec3501ba06857a4cad674cdffb145f7aa1824b1"
     },
@@ -1203,7 +1209,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/lcert_c18_large_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "2362aee999bb56fa2cc1c8224047f19fceac2602c41e46a41da99abf4571cd5d"
     },
@@ -1215,7 +1221,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/jobs/lcert_c18_large_jobs_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "b247fce87b754f3d3e93b54120c42914ffc9b6f580ad058c15b45110ba9fbf4a"
     },
@@ -1227,7 +1233,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/undecided_after_r025_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "992abb6eaa94f225751678f9e4589d6f9794f9506de6703eeca6fe72477e406c"
     },
@@ -1239,7 +1245,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/undecided_after_r025_conditional_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "ae3cbf0665e6d276129b6aff7268f9bc2dba93a4ae2c5c9d5b17daa97cc68e53"
     },
@@ -1251,7 +1257,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/parity_triage_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "86939768168f63532f80142b0c4612cb42a543654c34082343681a2d81eb4919"
     },
@@ -1263,7 +1269,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/jobs/lcert_c18_e2b_jobs_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "60e619868b5bdac49e59a4a164db84fa58909bc15e8e23167d304977643195f4"
     },
@@ -1275,7 +1281,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/undecided_after_r029_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "52e0f2668144f42f924f35d31fdc5edc8f99fcb0d5f9eaa9b50a2fba08e0a324"
     },
@@ -1287,7 +1293,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/undecided_after_r029_conditional_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "ae3cbf0665e6d276129b6aff7268f9bc2dba93a4ae2c5c9d5b17daa97cc68e53"
     },
@@ -1299,7 +1305,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/undecided_after_r030_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "ec2419630b846922a0b2b892dfccfdbece072e6ab691f37d98302256afd13335"
     },
@@ -1311,7 +1317,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/undecided_after_r030_conditional_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "dfac7fc49ff3c0029af57e00d9bc232cf22749d33176829a689dafea8f9190d2"
     },
@@ -1323,7 +1329,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/lcert_c18_e2b_m101_150.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "5366e851c235c396aae42f7cd31192e5e3e70dd3fa91927c36d70fed7d91bf86"
     },
@@ -1335,7 +1341,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/lcert_c18_batch3_m151_250.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "3a3004fd538543b617d43ff3c636390c3e44d51ab96752e35a242fc90cf75158"
     },
@@ -1347,7 +1353,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/lcert_c18_batch4_m151_250.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "f0af449a619c1474160301137e7ed3633a4716edee2112a8626ad0bd9fba5468"
     },
@@ -1359,7 +1365,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/undecided_after_r028_m151_250.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "f71cb15133ecb4626698b90014c9d8578f1c375cf47f321d37fdfdae988f716d"
     },
@@ -1371,7 +1377,7 @@
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/undecided_after_r031_m151_250.csv",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "229975100ba1a5b83da25a7a92b7dc350ee8a639bae45bc0de15cac4ef25c8cc"
     },
@@ -1383,7 +1389,7 @@
       "encodingFormat": "application/json",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/fiber_census_m2_100.json",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "e540cbbe6c85a398972ae46f4ddcdd183cb2b946c69fe82fe6a55ef4dbed1f4d"
     },
@@ -1395,7 +1401,7 @@
       "encodingFormat": "application/json",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/fiber_census_m101_150.json",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "7611e0ca9026b22ef62e095877daa94062bffd31f4d6811162208b6ef7ea1fb6"
     },
@@ -1431,7 +1437,7 @@
       "encodingFormat": "application/jsonl",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/magma_validation_lmfdb.jsonl",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
       },
       "sha256": "75063a52963033bc4ab478d0f7240e499bf38d88dedeb9ac1120f1daabd6360d"
     },
@@ -1577,7 +1583,7 @@
       "license": {
         "@id": "https://spdx.org/licenses/Apache-2.0"
       },
-      "sha256": "f2777c5bec6c0822ed4e9779ecdba345ee988762b411d759ef99e27867bd662d"
+      "sha256": "42de6cfb3aec5f821c373891eefe4bad3979efca9d66f3f5f193d3f3085756cb"
     },
     {
       "@id": "lean/lakefile.toml",
@@ -1628,6 +1634,18 @@
       "@type": "CreativeWork",
       "name": "Creative Commons Attribution 4.0 International",
       "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@id": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "@type": "CreativeWork",
+      "name": "CC0 1.0 Universal Public Domain Dedication",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "@id": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "@type": "CreativeWork",
+      "name": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
       "@id": "https://zbmath.org/classification/?q=cc:11D25",

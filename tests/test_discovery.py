@@ -126,7 +126,14 @@ def test_ro_crate_11_conformance_and_digests():
     assert root_ds["@type"] == "Dataset"
     assert root_ds["author"]["@id"] == "#org-atmaninfinity"
     assert root_ds["publisher"]["@id"] == "#org-atmaninfinity"
-    assert len(root_ds["license"]) == 2
+    licenses = {x["@id"] for x in root_ds["license"]}
+    assert licenses == {"https://spdx.org/licenses/Apache-2.0", "https://creativecommons.org/licenses/by/4.0/",
+                        "https://creativecommons.org/publicdomain/zero/1.0/",
+                        "https://creativecommons.org/licenses/by-sa/4.0/"}
+    assert all(lic in by_id for lic in licenses - {"https://spdx.org/licenses/Apache-2.0"})
+    lmfdb = by_id["data/census/magma_validation_lmfdb.csv"]
+    assert lmfdb["license"]["@id"] == "https://creativecommons.org/licenses/by-sa/4.0/"
+    assert by_id["data/census/covering_m101_150.csv"]["license"]["@id"] == "https://creativecommons.org/publicdomain/zero/1.0/"
     assert len(root_ds["about"]) == 4
 
     for part in root_ds["hasPart"]:
