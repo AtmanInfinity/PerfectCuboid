@@ -22,6 +22,28 @@ them, and plain-language posts about each milestone.
 
 The perfect cuboid problem is **open**. Nothing here claims to solve it.
 
+### Fiber census at a glance
+
+| Range of m | Fibers | Shown to hold no perfect cuboid | Open | Settled |
+| --- | ---: | ---: | ---: | ---: |
+| m ≤ 100 | — | all, by Peschmann (arXiv:2604.28072) and Cipollini (arXiv:2609.14526); reproduced in part here | 0 | earlier work |
+| 101 ≤ m ≤ 150 | 2,542 | 2,487 | 55 (50 if a Magma computation is correct) | 97.8 % |
+| 151 ≤ m ≤ 250 | 8,125 | 7,574 | 551 | 93.2 % |
+| **101 ≤ m ≤ 250** | **10,667** | **10,061** | **606** | **94.3 %** |
+
+```mermaid
+xychart-beta
+    title "Share of fibers shown to hold no perfect cuboid (%)"
+    x-axis ["101 to 150", "151 to 250", "101 to 250"]
+    y-axis "settled (%)" 0 --> 100
+    bar [97.8, 93.2, 94.3]
+```
+
+A *fiber* is one bin (m, n) of Peschmann's reduction; a perfect cuboid would have to lie in one
+of them. The open lists are in `data/census/open_fibers_*.csv`.
+
+### What has been done, area by area
+
 | Area | What is here | Status |
 | --- | --- | --- |
 | Necessary conditions | Lean proofs of classical facts: some edge of every perfect cuboid is divisible by 3, 5, 7, 9, 11 and 19 (and by 16 when the cuboid is primitive), the conditions for 13, 17, 29 and 37, and Korec's condition on the space diagonal. Comparable formalizations exist elsewhere. | Machine-checked (Lean 4) |

@@ -81,6 +81,8 @@ Release notes: [`docs/releases/v0.2.0.md`](docs/releases/v0.2.0.md).
 
 ### Changed
 
+- The README opens its status section with the census at a glance: a table of fibers, settled
+  and open per range, and a chart of the share settled.
 - The code-style check names its Python version (`ruff check --target-version py313`).
 - Faster proved computations with the same output: exact exponentials over one denominator in
   `src/lcert`, cached series and one PARI call per vector in the covering-curve code
