@@ -23,7 +23,10 @@ Measured results behind these points are in [`docs/performance.md`](docs/perform
    numerator over a common denominator (the same rationals; `lcert._exp_neg`).
 6. **Long runs** stay in the foreground of their own process and at lower priority (`nice`) when
    they share the machine; a process sent to the background of a session that ends is killed.
-   Resumable batch scripts append one JSON line per finished item.
+   Resumable batch scripts append one JSON line per finished item. Every run that may take more
+   than about ten minutes resumes after an interruption, one-off checks and outside programs too:
+   before starting it, say how it resumes, and if it cannot, make it (save the place after each
+   chunk, or run a stateless program in recorded stages; `docs/conventions/code.md`).
 7. **A new machine or session** is set up with `bash tools/setup_cloud.sh` (pinned packages and a
    short self-test; `--extras` adds the cross-check tools). Tests that need PARI need cypari2 in the
    Python that runs pytest (its wheel ships PARI 2.19.1). Run targeted tests while working and
