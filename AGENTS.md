@@ -27,6 +27,11 @@ Measured results behind these points are in [`docs/performance.md`](docs/perform
    than about ten minutes resumes after an interruption, one-off checks and outside programs too:
    before starting it, say how it resumes, and if it cannot, make it (save the place after each
    chunk, or run a stateless program in recorded stages; `docs/conventions/code.md`).
+   No route stays the default untested: when a step runs long and other routes exist (another
+   program, a remote service, a different method), start them side by side, keep the first that
+   finishes and stop the slower ones. Before a long run, look for a faster tool to install; for
+   example, a generator search tries 4-descent (Magma calculator), PARI `ellrank` at rising effort
+   and ratpoints on the 2-covers of the curve and its isogenous partners.
 7. **A new machine or session** is set up with `bash tools/setup_cloud.sh` (pinned packages and a
    short self-test; `--extras` adds the cross-check tools). Tests that need PARI need cypari2 in the
    Python that runs pytest (its wheel ships PARI 2.19.1). Run targeted tests while working and

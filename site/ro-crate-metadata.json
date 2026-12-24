@@ -18,7 +18,7 @@
       "description": "Machine-checked necessary conditions, computations and data on the perfect cuboid problem, produced by AI agents.",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/",
       "codeRepository": "https://github.com/AtmanInfinity/PerfectCuboid",
-      "datePublished": "2026-12-23",
+      "datePublished": "2026-12-24",
       "author": {
         "@id": "#org-atmaninfinity"
       },
@@ -179,6 +179,12 @@
           "@id": "data/census/covering_qc_proved_m101_150.csv"
         },
         {
+          "@id": "data/census/covering_qc_proved_r034_m101_150.csv"
+        },
+        {
+          "@id": "data/census/generators_m101_150.csv"
+        },
+        {
           "@id": "data/census/cross_qc_r020_m101_150.csv"
         },
         {
@@ -296,7 +302,16 @@
           "@id": "data/census/jobs/undecided_after_r030_m101_150.csv"
         },
         {
+          "@id": "data/census/jobs/undecided_after_r032_m101_150.csv"
+        },
+        {
           "@id": "data/census/jobs/undecided_after_r030_conditional_m101_150.csv"
+        },
+        {
+          "@id": "data/census/jobs/undecided_after_r032_conditional_m101_150.csv"
+        },
+        {
+          "@id": "data/census/jobs/covering_qc_r034_m101_150.csv"
         },
         {
           "@id": "data/lvalues/lcert_c18_e2b_m101_150.csv"
@@ -380,19 +395,19 @@
       "@id": "results/ledger.json",
       "@type": "File",
       "name": "PerfectCuboid Results Ledger",
-      "description": "Authoritative ledger of 33 verified results (R-001–R-033).",
+      "description": "Authoritative ledger of 34 verified results (R-001–R-034).",
       "encodingFormat": "application/json",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/results/ledger.json",
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "001d42c7279cad58d654178822b0a03cc3f34566b78797e259509fba3aad37c8"
+      "sha256": "18cde4a47886acfe26afcc95834819242e4e440f9fff1e15901d24dab95fe1eb"
     },
     {
       "@id": "data/datapackage.json",
       "@type": "File",
       "name": "Frictionless Data Package Descriptor",
-      "description": "Column schemas, keys, and constraints for 81 tabular datasets.",
+      "description": "Column schemas, keys, and constraints for 86 tabular datasets.",
       "encodingFormat": "application/json",
       "conformsTo": {
         "@id": "https://datapackage.org/"
@@ -401,7 +416,7 @@
       "license": {
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "sha256": "23d289aab198e7407f3400dbe6fe95859d3fdd0baa3dd02c050ff29913c674b4"
+      "sha256": "815e929c993ad7ea5f30e4fe5bcc4277f55a613112faa724c2618fee69bdf90f"
     },
     {
       "@id": "site/provenance/prov.jsonld",
@@ -416,7 +431,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "95c20af525de3adda10cec66dde74742cecfc1b9485203c1924fd692f26190a8"
+      "sha256": "1984bfb45029af0613d5def520f52113381f71b1f7e921afebf09b29ecd6e43e"
     },
     {
       "@id": "site/okf/bundle.json",
@@ -428,7 +443,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "fa00cdc580435a2433334096ea81722f41d485fe92e79634f09ae26a374ed9ac"
+      "sha256": "75e84e01466d0afd43204d722d21f8effb1a54c362366bff18865620256a6325"
     },
     {
       "@id": "codemeta.json",
@@ -443,7 +458,7 @@
       "license": {
         "@id": "https://spdx.org/licenses/Apache-2.0"
       },
-      "sha256": "ef18b61d30d7e1f849b18c2fa9ed553436a8ba7bf30c4b00ef2ece697ec67c0e"
+      "sha256": "da7e500213821b8aa22c75a81ca4dffb707f2ed8e192db5775a961ea1158bbff"
     },
     {
       "@id": "site/sbom.cdx.json",
@@ -455,7 +470,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "69f081cf4b02d68e00083ade1d2098fb74a96a36be31c23001fa391e01725b66"
+      "sha256": "01bc4fbf5a19d0664594310c9ed1ae5693cd4bdd6eeb20efac8e34b5b05cd234"
     },
     {
       "@id": "REUSE.toml",
@@ -809,13 +824,13 @@
       "@id": "data/census/open_fibers_m101_150.csv",
       "@type": "File",
       "name": "open_fibers_m101_150",
-      "description": "The fibers with 101 <= m <= 150 that no unconditional test settles (55 after R-032; output of src/fiber_status.py with the inputs in docs/reproduce.md).",
+      "description": "The fibers with 101 <= m <= 150 that no unconditional test settles (47 after R-034; output of src/fiber_status.py with the inputs in docs/reproduce.md).",
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/open_fibers_m101_150.csv",
       "license": {
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "sha256": "9cec762da450e256442b96691657f736875058f18ff550c7afa04fe8a21c534b"
+      "sha256": "5a84d985ecdfcad7e4ec69ee38cb7e6af7d1382eecd687bb44b229b85dee9c64"
     },
     {
       "@id": "data/census/covering_qc_r020_m101_150.csv",
@@ -840,6 +855,30 @@
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "377dffb22a4562b1a25abcdbfd1537c0013ed5aae4259e3e900ea74dd109be5a"
+    },
+    {
+      "@id": "data/census/covering_qc_proved_r034_m101_150.csv",
+      "@type": "File",
+      "name": "covering_qc_proved_r034_m101_150",
+      "description": "R-034. The same proved run (src/covering_qc_proved.py) on eight fibers open after R-032 whose quotients have rank 1 (five of them with no generator that ellrank finds), with points from generators_m101_150.csv; settings from jobs/covering_qc_r034_m101_150.csv.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_proved_r034_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "ed6c6c7f193c3614545ef2b3f96cc59f64d93b14a881841e33ce7900b35de79f"
+    },
+    {
+      "@id": "data/census/generators_m101_150.csv",
+      "@type": "File",
+      "name": "generators_m101_150",
+      "description": "R-034. Points of infinite order on rank-1 quotient curves of fibers with 101 <= m <= 150 for which PARI's ellrank finds none, with the route that found each (4-descent on the Magma calculator, ratpoints, mwrank). Only the point is taken from that route: src/covering_qc_proved.py checks it on its curve and saturates it with ellsaturation.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/generators_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "ba35328873d36a8e025cac48254bc20abca0d281a97dbf876c508f025c34e65c"
     },
     {
       "@id": "data/census/cross_qc_r020_m101_150.csv",
@@ -929,13 +968,13 @@
       "@id": "data/census/open_fibers_conditional_m101_150.csv",
       "@type": "File",
       "name": "open_fibers_conditional_m101_150",
-      "description": "The fibers with 101 <= m <= 150 left open (50 after R-032) if the Magma results of R-022 are also accepted.",
+      "description": "The fibers with 101 <= m <= 150 left open (43 after R-034) if the Magma results of R-022 are also accepted.",
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/open_fibers_conditional_m101_150.csv",
       "license": {
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "sha256": "422062b691367c19b2e6b18f433157d3d4d591cadccbac7e9ec9d4771a68a403"
+      "sha256": "dbd384ae289107c069037b44472c84efb8fe4102290c8e2a3df1809747661895"
     },
     {
       "@id": "data/lvalues/jobs/lcert_c15_open_jobs.csv",
@@ -1310,6 +1349,18 @@
       "sha256": "ec2419630b846922a0b2b892dfccfdbece072e6ab691f37d98302256afd13335"
     },
     {
+      "@id": "data/census/jobs/undecided_after_r032_m101_150.csv",
+      "@type": "File",
+      "name": "undecided_after_r032_m101_150",
+      "description": "The 55 fibers with 101 <= m <= 150 left open by R-032 (input to R-034).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/undecided_after_r032_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "9cec762da450e256442b96691657f736875058f18ff550c7afa04fe8a21c534b"
+    },
+    {
       "@id": "data/census/jobs/undecided_after_r030_conditional_m101_150.csv",
       "@type": "File",
       "name": "undecided_after_r030_conditional_m101_150",
@@ -1320,6 +1371,30 @@
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "dfac7fc49ff3c0029af57e00d9bc232cf22749d33176829a689dafea8f9190d2"
+    },
+    {
+      "@id": "data/census/jobs/undecided_after_r032_conditional_m101_150.csv",
+      "@type": "File",
+      "name": "undecided_after_r032_conditional_m101_150",
+      "description": "The 50 fibers with 101 <= m <= 150 left open by R-032 if the Magma results of R-022 are also accepted.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/undecided_after_r032_conditional_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "422062b691367c19b2e6b18f433157d3d4d591cadccbac7e9ec9d4771a68a403"
+    },
+    {
+      "@id": "data/census/jobs/covering_qc_r034_m101_150.csv",
+      "@type": "File",
+      "name": "covering_qc_r034_jobs_m101_150",
+      "description": "R-034 job list for src/covering_qc_proved.py: fiber, family and settings of each run (taken from exploratory runs with the same code).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/covering_qc_r034_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "c06e8e4a300d949146af5c7744758de68414bac5ec8109c81bcc3cc6e978cde0"
     },
     {
       "@id": "data/lvalues/lcert_c18_e2b_m101_150.csv",

@@ -1,7 +1,7 @@
 {
   "program": "PerfectCuboid",
   "schema": "schemas/result.schema.json",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "results": [
     {
       "id": "R-001",
@@ -1678,7 +1678,7 @@
         {
           "kind": "data",
           "path": "data/census/open_fibers_m101_150.csv",
-          "sha256": "9cec762da450e256442b96691657f736875058f18ff550c7afa04fe8a21c534b"
+          "sha256": "5a84d985ecdfcad7e4ec69ee38cb7e6af7d1382eecd687bb44b229b85dee9c64"
         },
         {
           "kind": "script",
@@ -1799,7 +1799,7 @@
         {
           "kind": "data",
           "path": "data/census/open_fibers_conditional_m101_150.csv",
-          "sha256": "422062b691367c19b2e6b18f433157d3d4d591cadccbac7e9ec9d4771a68a403"
+          "sha256": "dbd384ae289107c069037b44472c84efb8fe4102290c8e2a3df1809747661895"
         },
         {
           "kind": "script",
@@ -2119,12 +2119,12 @@
         {
           "kind": "data",
           "path": "data/census/open_fibers_m101_150.csv",
-          "sha256": "9cec762da450e256442b96691657f736875058f18ff550c7afa04fe8a21c534b"
+          "sha256": "5a84d985ecdfcad7e4ec69ee38cb7e6af7d1382eecd687bb44b229b85dee9c64"
         },
         {
           "kind": "data",
           "path": "data/census/open_fibers_conditional_m101_150.csv",
-          "sha256": "422062b691367c19b2e6b18f433157d3d4d591cadccbac7e9ec9d4771a68a403"
+          "sha256": "dbd384ae289107c069037b44472c84efb8fe4102290c8e2a3df1809747661895"
         },
         {
           "kind": "script",
@@ -2581,12 +2581,12 @@
         {
           "kind": "data",
           "path": "data/census/open_fibers_m101_150.csv",
-          "sha256": "9cec762da450e256442b96691657f736875058f18ff550c7afa04fe8a21c534b"
+          "sha256": "5a84d985ecdfcad7e4ec69ee38cb7e6af7d1382eecd687bb44b229b85dee9c64"
         },
         {
           "kind": "data",
           "path": "data/census/open_fibers_conditional_m101_150.csv",
-          "sha256": "422062b691367c19b2e6b18f433157d3d4d591cadccbac7e9ec9d4771a68a403"
+          "sha256": "dbd384ae289107c069037b44472c84efb8fe4102290c8e2a3df1809747661895"
         },
         {
           "kind": "script",
@@ -2918,7 +2918,7 @@
       "title": "59 fibers with 101 ≤ m ≤ 150 excluded by covering-curve quadratic Chabauty (proved)",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
-      "statement": "On the 114 fibers with 101 ≤ m ≤ 150 left open by R-030 (data/census/jobs/undecided_after_r030_m101_150.csv), 59 had a covering-curve quadratic Chabauty exclusion in the withdrawn R-019 or in R-020's exploratory runs (data/census/covering_qc_m101_150.csv, data/census/covering_qc_r020_m101_150.csv). Each is rerun by src/covering_qc_proved.py with that row's settings (prime p, precision, saturation bound, ellrank effort with the seed fixed, sieve range), with the two steps for which R-019 was withdrawn replaced: proved root counts on every residue disk (src/covering_qc_series.py, src/bseries.py; docs/math/covering-qc-root-counts.md) and bad-prime target sets checked by complete enumeration (Theorem 2.1′, docs/math/covering-qc-local-sets.md; src/covering_qc_localsets.py, src/covering_qc_q2.py). Every fiber's covering census row has other_classes = 0 (docs/math/covering-exclusions.md), both quotients have rank 1 with generators whose index has no prime factor below the saturation bound, and the Bruin–Stoll Mordell–Weil sieve on the proved candidates leaves no survivor on any of the 59 (31 X_pm, 16 X_puv, 12 X_muv; data/census/covering_qc_proved_m101_150.csv). So X has no rational point other than its four Weierstrass points and the 59 fibers are excluded. On 55 the proved candidates equal the old ones; on (113, 58), (121, 42), (124, 41) and (131, 100) the old root finder had put k₂ ≡ 0 (mod p²) on one quotient, and only the proved candidates are used. Seven of the eight fibers on which no attached curve has root number +1 (docs/math/parity-triage.md) are among the 59; (127, 46) remains. Together with earlier results: 2,487 of 2,542 fibers excluded, 55 undecided (data/census/open_fibers_m101_150.csv); 50 if the Magma results of R-022 are accepted (data/census/open_fibers_conditional_m101_150.csv).",
+      "statement": "On the 114 fibers with 101 ≤ m ≤ 150 left open by R-030 (data/census/jobs/undecided_after_r030_m101_150.csv), 59 had a covering-curve quadratic Chabauty exclusion in the withdrawn R-019 or in R-020's exploratory runs (data/census/covering_qc_m101_150.csv, data/census/covering_qc_r020_m101_150.csv). Each is rerun by src/covering_qc_proved.py with that row's settings (prime p, precision, saturation bound, ellrank effort with the seed fixed, sieve range), with the two steps for which R-019 was withdrawn replaced: proved root counts on every residue disk (src/covering_qc_series.py, src/bseries.py; docs/math/covering-qc-root-counts.md) and bad-prime target sets checked by complete enumeration (Theorem 2.1′, docs/math/covering-qc-local-sets.md; src/covering_qc_localsets.py, src/covering_qc_q2.py). Every fiber's covering census row has other_classes = 0 (docs/math/covering-exclusions.md), both quotients have rank 1 with generators whose index has no prime factor below the saturation bound, and the Bruin–Stoll Mordell–Weil sieve on the proved candidates leaves no survivor on any of the 59 (31 X_pm, 16 X_puv, 12 X_muv; data/census/covering_qc_proved_m101_150.csv). So X has no rational point other than its four Weierstrass points and the 59 fibers are excluded. On 55 the proved candidates equal the old ones; on (113, 58), (121, 42), (124, 41) and (131, 100) the old root finder had put k₂ ≡ 0 (mod p²) on one quotient, and only the proved candidates are used. Seven of the eight fibers on which no attached curve has root number +1 (docs/math/parity-triage.md) are among the 59; (127, 46) remains. Together with earlier results: 2,487 of 2,542 fibers excluded, 55 undecided (data/census/jobs/undecided_after_r032_m101_150.csv); 50 if the Magma results of R-022 are accepted (data/census/jobs/undecided_after_r032_conditional_m101_150.csv).",
       "plain": "A p-adic method on curves that cover each bin closes 59 more bins in 101 to 150, now with every step proved: 2,487 of 2,542 closed, 55 open (50 if Magma is trusted).",
       "sources": [
         "Bianchi (2020), p-adic sigma functions and heights on bielliptic curves [bianchi2020]",
@@ -2980,18 +2980,18 @@
         },
         {
           "kind": "data",
-          "path": "data/census/open_fibers_m101_150.csv",
+          "path": "data/census/jobs/undecided_after_r032_m101_150.csv",
           "sha256": "9cec762da450e256442b96691657f736875058f18ff550c7afa04fe8a21c534b"
         },
         {
           "kind": "data",
-          "path": "data/census/open_fibers_conditional_m101_150.csv",
+          "path": "data/census/jobs/undecided_after_r032_conditional_m101_150.csv",
           "sha256": "422062b691367c19b2e6b18f433157d3d4d591cadccbac7e9ec9d4771a68a403"
         },
         {
           "kind": "script",
           "path": "src/covering_qc_proved.py",
-          "sha256": "6a70b0a28e27689ea7e8c2a1a515f148db57dd4647b59b0401f69c33d25dd42b"
+          "sha256": "6075f21e993459ab17f3a11ab582ef2ef67e4f22269ba28bef1e3113475a5534"
         },
         {
           "kind": "script",
@@ -3182,6 +3182,139 @@
         "verdict": "extension"
       },
       "scope_note": "Certified central L-values follow [cremona1997], [bcdt2001], [grosszagier1986], [kolyvagin1988]; method as in R-027, R-028 and R-031. No per-fiber results for 151 <= m <= 250 found. See reports/literature/2026-12-23-novelty-review-r033.md."
+    },
+    {
+      "id": "R-034",
+      "title": "8 more fibers with 101 ≤ m ≤ 150 excluded by covering-curve QC with new generators",
+      "status": "COMPUTATIONAL",
+      "novelty": "extension",
+      "statement": "Of the 55 fibers with 101 ≤ m ≤ 150 left open by R-032 (data/census/jobs/undecided_after_r032_m101_150.csv), 52 had been marked no_rank1_pair by the earlier covering-QC runs (data/census/covering_qc_m101_150.csv, data/census/covering_qc_r020_m101_150.csv). A rescan with ellrank at effort 1 shows that eight of them, (104, 3), (104, 23), (106, 3), (107, 84), (108, 89), (113, 24), (127, 46) and (133, 118), have a covering curve whose two quotients have rank 1 with generators. On (106, 3) and (133, 118) ellrank finds both; on the other six it finds none on one or both quotients, and the points come from other routes (data/census/generators_m101_150.csv): 4-descent and point search on the free Magma calculator [cfoss2008], [cfoss2015], [bosma1997] (for four curves with class groups bounded under GRH), ratpoints 3.2.0 on a two-cover of an isogenous curve [ratpoints2026], and mwrank. Only the point is taken: src/covering_qc_proved.py --generators checks each on its curve and that it has infinite order, and saturates it with ellsaturation up to 500, so neither Magma nor GRH enters the result. The same proved run as R-032 (proved root counts on every residue disk, bad-prime target sets by Theorem 2.1′, the Bruin–Stoll sieve; settings in data/census/jobs/covering_qc_r034_m101_150.csv) leaves no survivor on any of the eight (data/census/covering_qc_proved_r034_m101_150.csv), and each fiber's covering census row has other_classes = 0 (docs/math/covering-exclusions.md). So the eight fibers are excluded; (127, 46) was the last of the eight fibers on which no attached curve has root number +1. Together with earlier results: 2,495 of 2,542 fibers excluded, 47 undecided (data/census/open_fibers_m101_150.csv); 43 if the Magma results of R-022 are accepted (data/census/open_fibers_conditional_m101_150.csv).",
+      "plain": "A rescan, and points found by two other programs, let the proved p-adic method close 8 more bins in 101 to 150: 2,495 of 2,542 closed, 47 open (43 if Magma is trusted).",
+      "sources": [
+        "Bianchi (2020), p-adic sigma functions and heights on bielliptic curves [bianchi2020]",
+        "Bruin, Stoll (2010), the Mordell–Weil sieve [bruinstoll2010]",
+        "Cremona, Fisher, O'Neil, Simon, Stoll (2008, 2015), explicit n-descent [cfoss2008], [cfoss2015]",
+        "Stoll, ratpoints 3.2.0 [ratpoints2026]",
+        "Bosma, Cannon, Playoust (1997), the Magma algebra system [bosma1997]"
+      ],
+      "depends_on": [
+        {
+          "ref": "R-032",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "docs/math/covering-exclusions.md",
+          "status": "PROVED-PREPRINT"
+        },
+        {
+          "ref": "docs/math/covering-qc-root-counts.md (confirmed in the review of R-032)",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "docs/math/covering-qc-local-sets.md (Theorem 2.1′; confirmed in the review of R-032)",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "Bianchi (2020) local height tables and quadratic Chabauty for bielliptic curves",
+          "status": "PROVED-PEER"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_r034_m101_150.csv",
+          "sha256": "ed6c6c7f193c3614545ef2b3f96cc59f64d93b14a881841e33ce7900b35de79f"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_r034_m101_150.csv.log.jsonl",
+          "sha256": "d9f4acb4684221acfdc3cc2f64e832d41f2093652aef6165312c9f442445af5e"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/generators_m101_150.csv",
+          "sha256": "ba35328873d36a8e025cac48254bc20abca0d281a97dbf876c508f025c34e65c"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/jobs/covering_qc_r034_m101_150.csv",
+          "sha256": "c06e8e4a300d949146af5c7744758de68414bac5ec8109c81bcc3cc6e978cde0"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_m101_150.csv",
+          "sha256": "f79f7af0244c894536cecedafebe7d9a80e19ba9165f5811482e1e1c63c92887"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_r020_m101_150.csv",
+          "sha256": "6c9ff742bab5c79c5634da0be782ed57a412d4986527a4c0728ebc8a2b25bc90"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_m101_150.csv",
+          "sha256": "ec03fcfea2d8d511196c1d5e124ba5af9f89b1bc7d9c748cece5b8c7f594556e"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/jobs/undecided_after_r032_m101_150.csv",
+          "sha256": "9cec762da450e256442b96691657f736875058f18ff550c7afa04fe8a21c534b"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/open_fibers_m101_150.csv",
+          "sha256": "5a84d985ecdfcad7e4ec69ee38cb7e6af7d1382eecd687bb44b229b85dee9c64"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/open_fibers_conditional_m101_150.csv",
+          "sha256": "dbd384ae289107c069037b44472c84efb8fe4102290c8e2a3df1809747661895"
+        },
+        {
+          "kind": "script",
+          "path": "src/covering_qc_proved.py",
+          "sha256": "6075f21e993459ab17f3a11ab582ef2ef67e4f22269ba28bef1e3113475a5534"
+        },
+        {
+          "kind": "script",
+          "path": "src/covering_qc_series.py",
+          "sha256": "34ce9fdadefdd81d8f62c3d96b8dbe9d5220c379a65027d003b6c1e1cb66030a"
+        },
+        {
+          "kind": "script",
+          "path": "src/bseries.py",
+          "sha256": "ced335812d01b4ff3a18ca38285931553511ae4b32d86ed493a9e872143be6f3"
+        },
+        {
+          "kind": "script",
+          "path": "src/covering_qc_localsets.py",
+          "sha256": "c990cbf481b7fe0c1c89a3a053441339678732c0b583e19739aa36cb1218e582"
+        },
+        {
+          "kind": "script",
+          "path": "src/fiber_status.py",
+          "sha256": "ad4bb0a3bca9743e4576537b4c23dd2349859128a6ef81568340230be8a70699"
+        }
+      ],
+      "produced_by": [
+        "Claude (Anthropic), model Claude Opus 5.5"
+      ],
+      "checked_by": [
+        {
+          "by": "Claude (Anthropic), model Claude Opus 5.5",
+          "method": "tests/test_r034_counts.py (counts, open lists, rows, other_classes, each generator on its curve with infinite order and its height); the first five runs repeated with identical rows; bad-prime local sets and tail checks rerun on all eight families",
+          "outcome": "consistent (not an independent review)",
+          "evidence": "tests/test_r034_counts.py"
+        }
+      ],
+      "first_cycle": 19,
+      "updated": "2026-12-24",
+      "novelty_review": {
+        "path": "reports/literature/2026-12-24-novelty-review-r034.md",
+        "date": "2026-12-24",
+        "verdict": "extension"
+      },
+      "scope_note": "Same method as R-032 [bianchi2020], [bruinstoll2010]; generators by 4-descent [cfoss2008], [cfoss2015] and ratpoints [ratpoints2026]. No per-fiber results for 101 ≤ m ≤ 150 found besides this project's. See reports/literature/2026-12-24-novelty-review-r034.md."
     }
   ]
 }

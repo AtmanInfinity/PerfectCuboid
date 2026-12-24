@@ -23,8 +23,8 @@ def test_r032_counts_and_open_lists():
     cond = _r020_status(extra_lcert=EXTRA, covering_qc_proved=PROVED, magma_descent=MAGMA)
     assert summary(base) == {"fibers": 2542, "settled": 2487, "open": 55}
     assert summary(cond)["open"] == 50
-    assert _open("open_fibers_m101_150.csv") == {k for k, t in base.items() if not t}
-    assert _open("open_fibers_conditional_m101_150.csv") == {k for k, t in cond.items() if not t}
+    assert _open("jobs/undecided_after_r032_m101_150.csv") == {k for k, t in base.items() if not t}
+    assert _open("jobs/undecided_after_r032_conditional_m101_150.csv") == {k for k, t in cond.items() if not t}
     new = {k for k, t in base.items() if any(x.startswith("covering_qc_proved_") for x in t)}
     assert len(new) == 59 and new <= _open("jobs/undecided_after_r030_m101_150.csv")
 

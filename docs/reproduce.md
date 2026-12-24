@@ -78,10 +78,25 @@ the old covering-QC exclusions on those fibers with proved root counts:
         --out data/census/covering_qc_proved_m101_150.csv --processes 2      # 59 rows, all excluded
 
 and adding `--covering-qc-proved data/census/covering_qc_proved_m101_150.csv` to the R-030 inputs gives
-2,487 settled and 55 open (50 with the Magma file); `tests/test_r032_counts.py` runs this.
+2,487 settled and 55 open (50 with the Magma file; lists kept in
+`data/census/jobs/undecided_after_r032_m101_150.csv` and `..._conditional_m101_150.csv`);
+`tests/test_r032_counts.py` runs this. R-034 does the same on eight of those fibers whose quotients
+have rank 1, five of them with points that `ellrank` does not find, found by other routes:
 
-The open fibers are listed in `data/census/open_fibers_m101_150.csv` (55, unconditional) and
-`data/census/open_fibers_conditional_m101_150.csv` (50, if the Magma results of R-022 are accepted).
+    python3 src/covering_qc_proved.py data/census/jobs/covering_qc_r034_m101_150.csv \
+        --covering data/census/covering_m101_150.csv \
+        --open data/census/jobs/undecided_after_r032_m101_150.csv \
+        --generators data/census/generators_m101_150.csv \
+        --out data/census/covering_qc_proved_r034_m101_150.csv --processes 1  # 8 rows, all excluded
+
+The points in `generators_m101_150.csv` come from 4-descent on the free Magma calculator
+(`FourDescent`, `PointSearch`; for three curves with `SetClassGroupBounds("GRH")`), from ratpoints 3.2.0 on a 2-cover of an isogenous curve, and from
+mwrank; each is checked again on its curve and saturated by `ellsaturation`, so only the point is
+taken from the other program. Adding that output file as a second `--covering-qc-proved` gives
+2,495 settled and 47 open (43 with the Magma file); `tests/test_r034_counts.py` runs this.
+
+The open fibers are listed in `data/census/open_fibers_m101_150.csv` (47, unconditional) and
+`data/census/open_fibers_conditional_m101_150.csv` (43, if the Magma results of R-022 are accepted).
 
 These commands reproduce the recorded tables (the initial 519-fiber `isogeny_rank_m101_150.csv`
 gave 1,994 settled / 548 open and was used to build the `R-016` triage input below).

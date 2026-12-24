@@ -8,7 +8,17 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 
 ## [Unreleased]
 
+### Added
+
+- `R-034`: (104, 3), (104, 23), (106, 3), (107, 84), (108, 89), (113, 24), (127, 46) and (133, 118) excluded by covering-curve quadratic Chabauty, with
+  generators found by `ellrank` at effort 1 or, on five of them, by 4-descent on the Magma calculator and by ratpoints and checked in PARI
+  (`src/covering_qc_proved.py --generators`, `data/census/generators_m101_150.csv`). 101 ≤ m ≤ 150:
+  2,495 of 2,542 excluded, 47 open (43 with Magma); 101 ≤ m ≤ 250: 10,069 of 10,667, 598 open.
+- A rule that a long step races the other routes and keeps the fastest (`AGENTS.md`).
+
 ### Changed
+
+- `R-032` now cites the open lists as they stood after it (`data/census/jobs/undecided_after_r032_*`).
 
 - Returned reviews are kept as the ZIP they arrived in (`received.zip`) plus the reviewer's report,
   response JSON and checksums for reading; the folders filed before were packed the same way, with

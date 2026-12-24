@@ -136,3 +136,5 @@ earlier calculator address at the University of Sydney; this project uses magma-
 | Cremona's curve tables | homepages.warwick.ac.uk | github.com/JohnCremona/ecdata (fetch single files; the repository is large) |
 | OpenAlex | the website refuses programs; the API refuses direct requests here | the literature-search skill's own calls |
 | a_p cross-check | — | `pip install sagebrush` (MIT OR Apache-2.0), `src/ap_crosscheck.py` |
+| ratpoints (large generators) | no package; Stoll's page has 2.1.3 | build 3.2.0 from github.com/MichaelStollBayreuth/ratpoints (LGPL-2.1) with the GMP of a Sage environment: `make ratpoints CCFLAGS="-I$E/include -L$E/lib -Wl,-rpath,$E/lib"`; run it on PARI `ell2cover` two-covers of the curve and its isogenous curves (2026-12-24) |
+| Magma 4-descent stuck at the class group | the calculator stops with "Class group unconditional proof is infeasible" | prefix `SetClassGroupBounds("GRH");` when only the point is used and is checked in PARI (2026-12-24) |

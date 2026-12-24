@@ -3,32 +3,32 @@
   "title": "PerfectCuboid Knowledge Bundle",
   "description": "OKF v0.3 knowledge bundle for the PerfectCuboid research repository: machine-checked results ledger, Frictionless datasets, attested mathematical computations, W3C PROV / RO-Crate scholarly metadata, CodeMeta, CycloneDX SBOM, review contracts, and multi-agent stewardship rules.",
   "license": "CC-BY-4.0",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "repository": "https://github.com/AtmanInfinity/PerfectCuboid",
   "index_path": "site/okf/index.md",
-  "index_sha256": "293c2b816a0a93bc673332014bbc5d53d857872319bc9a6a75ceb3ea2f4fc275",
+  "index_sha256": "407d18ea599a3e24feb6b453d7ffc71174e161c73f8d71d99a9ecc7d22594ec1",
   "ledger": {
     "path": "results/ledger.json",
-    "sha256": "001d42c7279cad58d654178822b0a03cc3f34566b78797e259509fba3aad37c8",
-    "total_results": 33,
-    "latest_id": "R-033"
+    "sha256": "18cde4a47886acfe26afcc95834819242e4e440f9fff1e15901d24dab95fe1eb",
+    "total_results": 34,
+    "latest_id": "R-034"
   },
   "datapackage": {
     "path": "data/datapackage.json",
-    "sha256": "23d289aab198e7407f3400dbe6fe95859d3fdd0baa3dd02c050ff29913c674b4",
-    "resource_count": 81
+    "sha256": "815e929c993ad7ea5f30e4fe5bcc4277f55a613112faa724c2618fee69bdf90f",
+    "resource_count": 86
   },
   "prov_graph": {
     "path": "site/provenance/prov.jsonld",
-    "sha256": "95c20af525de3adda10cec66dde74742cecfc1b9485203c1924fd692f26190a8"
+    "sha256": "1984bfb45029af0613d5def520f52113381f71b1f7e921afebf09b29ecd6e43e"
   },
   "codemeta": {
     "path": "codemeta.json",
-    "sha256": "ef18b61d30d7e1f849b18c2fa9ed553436a8ba7bf30c4b00ef2ece697ec67c0e"
+    "sha256": "da7e500213821b8aa22c75a81ca4dffb707f2ed8e192db5775a961ea1158bbff"
   },
   "sbom": {
     "path": "site/sbom.cdx.json",
-    "sha256": "69f081cf4b02d68e00083ade1d2098fb74a96a36be31c23001fa391e01725b66"
+    "sha256": "01bc4fbf5a19d0664594310c9ed1ae5693cd4bdd6eeb20efac8e34b5b05cd234"
   },
   "trust_tier_mapping": {
     "PROVED-LEAN": "machine-confirmed (Lean 4 kernel, standard axioms only)",
@@ -44,7 +44,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "MIXED-TAGGED",
-      "sha256": "43497fdc08c8b5ecc8af0db78b5179b5162aa0bff4d53e536ea50638e6f73bf4"
+      "sha256": "da65d3a039be9a1d06ad3197d15c1eaee008299f21b83baf99e7587001d5da5f"
     },
     {
       "id": "concepts/data-package",
@@ -54,7 +54,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "COMPUTATIONAL",
-      "sha256": "b74534359ee9478f58ac4f571e480ee21617a98807d498bddf3b87e0cdb33d42"
+      "sha256": "d1963e8a382473c8280642adf4f09ff5275c4e27ea71dc78474fd7558b19294a"
     },
     {
       "id": "concepts/fiber-status",
@@ -64,7 +64,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "COMPUTATIONAL",
-      "sha256": "4246811e784a725e096f7fec5c561b7e2be9fa235ac4b3720dad3400b4faf8df"
+      "sha256": "30d7667ccb7fbcadc7845edb2516ae06d056a5205636335b381fe1ef1683c692"
     },
     {
       "id": "concepts/certified-l-values",
@@ -74,7 +74,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "COMPUTATIONAL",
-      "sha256": "6520ce8939a852266d384e825633a63c94fd3c6e7aa0deb312d4e98acffd351d"
+      "sha256": "eb0c708cc6f09dbff849f3c131cd82df4d8be9badb1e37901db86b1f10df5156"
     },
     {
       "id": "concepts/covering-exclusions",
@@ -84,7 +84,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "COMPUTATIONAL",
-      "sha256": "efc66fe99c57a02c001a71d0370b2baa385c387fcfa281f4b90a545502ec3a41"
+      "sha256": "4bfc21afa1d5ad15ece2996d6ccfd12807f37deef098aa1f2c6a443cde74dc9d"
     },
     {
       "id": "concepts/verification-suite",
@@ -94,7 +94,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "PROVED-LEAN",
-      "sha256": "f72dc78d534a28a5559f3ba0a1415e08e2b32ac82f0683b85b9fc3798356c175"
+      "sha256": "3b62c7c35906c9a45066b2fe59cc566173d68f155694a513bbdbb9dd78bb209f"
     },
     {
       "id": "concepts/review-protocol",
@@ -104,7 +104,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "GOVERNANCE",
-      "sha256": "c4fce118825bde6b621b533c634f0ef6bcb4c7cd74ba817ec153361af84045ac"
+      "sha256": "ee0b8d0ffcd6a8e812b944a7625ef88c6daadc3c765847162e9d01302ff7ea61"
     },
     {
       "id": "concepts/provenance-and-rocrate",
@@ -114,7 +114,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "GOVERNANCE",
-      "sha256": "8dffc147e15cd2cd084a63ed5bf4e65b92686686c7fa88f8390f0bb66b637402"
+      "sha256": "98ede484fbbb9fe09684ba7f821d5f5aa51556e47f5fa54e83fceafbd766a635"
     },
     {
       "id": "concepts/agent-citizenship",
@@ -124,7 +124,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "GOVERNANCE",
-      "sha256": "d1b5dc9bcc87d6f61c9d2ae959021e6a08271882cae9d21738ecff1b313e6464"
+      "sha256": "e5df817e637a3d8be5221d6a6c9b076b27b08290ccf5a5438943b291deab8765"
     }
   ]
 }

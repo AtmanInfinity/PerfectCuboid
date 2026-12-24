@@ -12,10 +12,10 @@ tags:
 - static-protocol
 generated:
   by: perfect-cuboid/build_discovery.py
-  at: '2026-12-23'
+  at: '2026-12-24'
 verified:
 - by: process:tools/check_reports.py
-  at: '2026-12-23'
+  at: '2026-12-24'
   x-pc-outcome: pass
 sources:
 - id: reviews-md

@@ -11,10 +11,10 @@ tags:
 - reproducibility
 generated:
   by: perfect-cuboid/build_discovery.py
-  at: '2026-12-23'
+  at: '2026-12-24'
 verified:
 - by: process:pytest/tests/test_covering_lcert.py
-  at: '2026-12-23'
+  at: '2026-12-24'
   x-pc-outcome: pass
 runtime: python3.13
 executor:
@@ -35,7 +35,7 @@ sources:
   title: Reproduction commands
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/reproduce.md
   x-pc-path: docs/reproduce.md
-  x-pc-sha256: 1102866d69c5bf6f75ccdec9b30d3e2fbb3f501656448162c391cf122d5bf30e
+  x-pc-sha256: dc5e9108e41e97b71ba41befb70cb13c877d9dc2d56de9055195a507426863ab
 x-pc-scientific-status: COMPUTATIONAL
 ---
 

@@ -15,18 +15,24 @@ docs/math/covering-qc-local-sets.md (Theorem 2.1').
 
 ellrank's point search is random, so the seed is fixed (setrand(1)) before generators are searched,
 and two effort levels above the row's are allowed: any saturated generators serve, and the proof does
-not depend on which are found.
+not depend on which are found. Where ellrank proves rank 1 but finds no point, a point from
+--generators (found by another route: 4-descent, ratpoints, mwrank) is used once it is checked here:
+on the curve, of infinite order, and saturated at every prime below sat_B by PARI's ellsaturation,
+exactly as ellrank's own points are. Only the point is taken from the other route.
 
 usage: python3 src/covering_qc_proved.py SOURCE_CSV [SOURCE_CSV ...] --covering COVERING_CSV
-           --open OPEN_FIBERS_CSV --out OUT_CSV [--processes 2] [--deadline 1800]
+           --open OPEN_FIBERS_CSV --out OUT_CSV [--generators GENERATORS_CSV]
+           [--processes 2] [--deadline 1800]
 (R-032: the two covering-QC CSVs of R-019 and R-020, data/census/covering_m101_150.csv and
-data/census/jobs/undecided_after_r030_m101_150.csv, the 114 fibers open before R-032.)
+data/census/jobs/undecided_after_r030_m101_150.csv, the 114 fibers open before R-032. R-034:
+data/census/jobs/covering_qc_r034_m101_150.csv with --generators data/census/generators_m101_150.csv.)
 """
 from __future__ import annotations
 
 import argparse
 import csv
 import json
+import os
 import time
 
 from fiber_curves import new_pari, run_resumable
@@ -64,6 +70,31 @@ def jobs_from(sources, covering, open_fibers):
     return [(*k, json.dumps({f: rows[k][f] for f in keep}, sort_keys=True)) for k in sorted(rows)]
 
 
+GENERATORS = {}
+GEN_ENV = "COVERING_QC_GENERATORS"
+
+
+def load_generators(path):
+    """{a-invariants: (x, y)} from a generators CSV (columns curve, x, y; curve as 5 integers)."""
+    return {tuple(int(a) for a in r["curve"].split()): (r["x"], r["y"]) for r in _rows(path)}
+
+
+def _from_file(pari, Em, sat_B):
+    """A point of Em from GENERATORS, checked and B-saturated, or None."""
+    if not GENERATORS and os.environ.get(GEN_ENV):        # worker processes start without it
+        GENERATORS.update(load_generators(os.environ[GEN_ENV]))
+    key = tuple(int(a) for a in Em[:5])
+    if key not in GENERATORS:
+        return None
+    P = [pari(GENERATORS[key][0]), pari(GENERATORS[key][1])]
+    if not pari.ellisoncurve(Em, P) or int(pari.ellorder(Em, P)) != 0:
+        raise ValueError(f"generator file point for {list(key)} is not a point of infinite order")
+    G = pari.ellsaturation(Em, [P], sat_B)[0]
+    if int(pari.ellorder(Em, G)) != 0:
+        raise RuntimeError("ellsaturation returned torsion point")
+    return G
+
+
 def prove(pari, m, n, family, s):
     """One fiber and family: the row for FIELDS (without seconds)."""
     import covering_qc_series as cs
@@ -84,6 +115,10 @@ def prove(pari, m, n, family, s):
             pari.setrand(1)
             u1, G1, _ = find_saturated_generator(pari, E1m, max_effort=effort + extra, sat_B=sat_B)
             u2, G2, _ = find_saturated_generator(pari, E2m, max_effort=effort + extra, sat_B=sat_B)
+            if u1 == 1 and G1 is None:
+                G1 = _from_file(pari, E1m, sat_B)
+            if u2 == 1 and G2 is None:
+                G2 = _from_file(pari, E2m, sat_B)
             if (u1, u2) == (1, 1) and G1 is not None and G2 is not None:
                 break
         if (u1, u2) != (1, 1) or G1 is None or G2 is None:
@@ -125,9 +160,13 @@ def main(argv=None):
     a.add_argument("--covering", required=True, help="covering census CSV (other_classes == 0)")
     a.add_argument("--open", required=True, help="open-fiber CSV: only these fibers are rerun")
     a.add_argument("--out", required=True, help="output CSV (resumable)")
+    a.add_argument("--generators", help="CSV of points found by other routes (curve, x, y)")
     a.add_argument("--processes", type=int, default=2)
     a.add_argument("--deadline", type=int, default=1800)
     x = a.parse_args(argv)
+    if x.generators:
+        GENERATORS.update(load_generators(x.generators))
+        os.environ[GEN_ENV] = x.generators
     run_resumable(jobs_from(x.sources, x.covering, x.open), ("m", "n", "family"), _work,
                   x.out, FIELDS, processes=x.processes, progress=5, deadline=x.deadline,
                   on_timeout=_on_timeout)
