@@ -407,7 +407,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "9e63f93b4c7f20e5eac43c6a2c4e63cc355ea909fc44cbee0c402f4be297368e"
+      "sha256": "c972b90a5b569663c03fee9998879103e854c9c3d2209b5f08720f44d696095e"
     },
     {
       "@id": "data/datapackage.json",
@@ -437,7 +437,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "d72a7524f7cd3cece254f2f4c6461a403c7419ef319f47cd2806397140ef0904"
+      "sha256": "ad0e81bee0fc9d98e3ded2b4342f24393046193208572f4cd99a6418e35631dc"
     },
     {
       "@id": "site/okf/bundle.json",
@@ -449,7 +449,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "a063a730c3ffcea9b5be9bf1b15b7cb42c9d30018e9d55b7c012e88239285a58"
+      "sha256": "d3a5d5a0e07c2abddeb4585535dbb0535ff4350209ed2656e5c4a16980de980e"
     },
     {
       "@id": "codemeta.json",
@@ -488,7 +488,7 @@
       "license": {
         "@id": "https://spdx.org/licenses/Apache-2.0"
       },
-      "sha256": "1b6774f45491a1b9f3b05e1e697254229652093d97718a3f4c687a17db20a50d"
+      "sha256": "0aba651c361a1028cc5f0e81d4ba8411faa5fddd97ce0389f02d79a4dfe1e0f2"
     },
     {
       "@id": "data/census/excluded_fibers_m101_150.csv",

@@ -210,6 +210,50 @@ def short_model_roots(pari, Em):
 
 
 CHUNK_PRIMES_SPAN = 125_000_000     # integers per apgen chunk: a killed sum loses at most this much counting
+SMALLJAC_FROM = 150_000_000         # chunks from here on are counted by sjgen.c (smalljac), when it builds
+VENDOR = os.path.join(os.path.dirname(HERE), "vendor", "smalljac")
+SMALLJAC_SOURCES = ("smalljac.c", "smalljactab.c", "jacorder.c", "jacstructure.c", "jac.c", "hecurve.c",
+                    "hecurve1.c", "hecurve1x.c", "pointcount.c", "ffpoly.c", "ffpolyext.c", "ff.c", "ffext.c",
+                    "mpzutil.c", "cstd.c")
+
+
+def build_sjgen():
+    """Compile sjgen.c with the vendored smalljac sources (src/vendor/smalljac), or None if that fails
+    (no compiler, no GMP, or LCERT_SMALLJAC=0): the sums then use apgen alone.
+
+    sjgen takes apgen's arguments and prints the same bytes (tests/test_lcert_sjgen.py); smalljac is
+    faster for large primes: 2 * 10^6 integers at 2 * 10^8 in 1.2 s against apgen's 1.6 s, at 10^9 in
+    1.1 s against 2.2 s, near 4 * 10^9 in 1.5 s against 4.3 s (2026-12-24, docs/performance.md); below
+    about 10^8 apgen is as fast or faster, hence SMALLJAC_FROM."""
+    import hashlib
+    if os.environ.get("LCERT_SMALLJAC", "1") == "0":
+        return None
+    pinned = os.environ.get("LCERT_BINARY_SJGEN")
+    if pinned and os.path.exists(pinned):
+        return pinned
+    flags = ["-O3", "-march=native", "-fcommon", "-w", "-DSMALLJAC_GENUS=1"]
+    files = [os.path.join(HERE, "sjgen.c")] + [os.path.join(VENDOR, f) for f in SMALLJAC_SOURCES]
+    h = hashlib.sha256(" ".join(flags).encode())
+    try:
+        for f in files + sorted(os.path.join(VENDOR, x) for x in os.listdir(VENDOR) if x.endswith(".h")):
+            with open(f, "rb") as g:
+                h.update(g.read())
+    except OSError:
+        return None
+    out_dir = os.environ.get("TMPDIR", "/tmp")
+    binary = os.path.join(out_dir, f"sjgen-{h.hexdigest()[:12]}")
+    if not os.path.exists(binary):
+        try:
+            os.makedirs(out_dir, exist_ok=True)
+            with tempfile.TemporaryDirectory(dir=out_dir) as tmp:
+                part = os.path.join(tmp, "sjgen")
+                subprocess.run(["gcc", *flags, "-I", VENDOR, "-o", part, *files, "-lgmp", "-lm"], check=True,
+                               capture_output=True)
+                os.replace(part, binary)
+        except (OSError, subprocess.SubprocessError):
+            return None
+    os.environ["LCERT_BINARY_SJGEN"] = binary
+    return binary
 
 
 def ap_cache_dir(args):
@@ -301,6 +345,7 @@ def run_sum_apgen(pari, E, N, B, Qd, workers=1):
     import shutil
     import threading
     head, tail = apgen_args(pari, E, 2, B)
+    sjgen = build_sjgen() if B >= SMALLJAC_FROM else None
     k = int(pari.primepi(B))
     cache = private_cache_dir(ap_cache_dir(head + [str(B)] + tail))
     chunks = ap_chunks(B)
@@ -324,9 +369,14 @@ def run_sum_apgen(pari, E, N, B, Qd, workers=1):
                 elif any(c not in (None, 0) for c in codes):
                     codes[i] = -1                     # an earlier chunk failed: stop counting
                 else:
-                    with open(path(i) + ".part", "wb") as f:
-                        codes[i] = subprocess.call(head + [str(chunks[i][0]), str(chunks[i][1])] + tail,
-                                                   stdout=f, stderr=aerr)
+                    span = [str(chunks[i][0]), str(chunks[i][1])]
+                    codes[i] = None
+                    if sjgen and chunks[i][0] >= SMALLJAC_FROM:     # same bytes as apgen, faster here
+                        with open(path(i) + ".part", "wb") as f:
+                            codes[i] = subprocess.call([sjgen] + head[1:] + span + tail, stdout=f, stderr=aerr)
+                    if codes[i] != 0:                               # apgen, or apgen again if sjgen failed
+                        with open(path(i) + ".part", "wb") as f:
+                            codes[i] = subprocess.call(head + span + tail, stdout=f, stderr=aerr)
                     if codes[i] == 0:
                         _fsync_path(path(i) + ".part")          # durable before the name changes
                         with open(path(i) + ".sha256.part", "w") as g:

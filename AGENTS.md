@@ -70,4 +70,7 @@ Measured results behind these points are in [`docs/performance.md`](docs/perform
     A research brief lists what is already known (for example `peschmann2026b` and `cipollini2026`
     settle m ≤ 100; the project works on m > 100) and asks only for what is new since the last
     search, so a report does not spend its effort rediscovering the project's own sources.
+    Before relying on a source, check that it has not been retracted, withdrawn or corrected (the
+    OpenAlex reference resolver flags retractions; arXiv abstract pages show withdrawals and new
+    versions); the daily literature watch repeats this for every entry of `references.bib`.
 

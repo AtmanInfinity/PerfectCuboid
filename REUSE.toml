@@ -42,6 +42,25 @@ precedence = "override"
 SPDX-FileCopyrightText = "2026 AtmanInfinity"
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# Vendored smalljac genus-1 sources (Andrew V. Sutherland): unmodified GPL-2.0-or-later
+[[annotations]]
+path = ["src/vendor/smalljac/*.c", "src/vendor/smalljac/*.h", "src/vendor/smalljac/readme.txt"]
+precedence = "override"
+SPDX-FileCopyrightText = "2007-2008 Andrew V. Sutherland"
+SPDX-License-Identifier = "GPL-2.0-or-later"
+
+[[annotations]]
+path = "src/vendor/smalljac/COPYING"
+precedence = "override"
+SPDX-FileCopyrightText = "1989, 1991 Free Software Foundation, Inc."
+SPDX-License-Identifier = "GPL-2.0-or-later"
+
+[[annotations]]
+path = "src/vendor/smalljac/README.md"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 AtmanInfinity"
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # Text, documentation, reports, results ledger, website, and discovery artifacts: CC-BY-4.0
 [[annotations]]
 path = [

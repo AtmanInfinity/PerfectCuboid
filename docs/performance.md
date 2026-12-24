@@ -16,6 +16,7 @@ The practical rules that follow from these notes are in [`AGENTS.md`](../AGENTS.
 | Coefficient valuations in one PARI call; cached floor(log_p) and envelope minimum; cached `O(p^k)` | `src/bseries.py`, `src/covering_qc_series.py` | (101, 56): 33.3 s → 29.5 s |
 | Taylor sum of exp(−x) over one common denominator; pi bounds cached | `src/lcert/__init__.py` | 52 ms → 16 ms per call; the stored-certificate test 144 s → 42 s |
 | One shared module for point reduction and the generator tables | `src/qc_common.py` | no speed change; removes two copies (`tests/test_qc_common.py`) |
+| a_p chunks from 1.5 · 10⁸ on counted by smalljac through `src/lcert/sjgen.c` (same arguments and bytes as apgen; vendored sources in `src/vendor/smalljac/`), apgen below and as fallback | `src/lcert/__init__.py` | 2 · 10⁶ integers at 2 · 10⁸: 1.57 s → 1.18 s; at 10⁹: 2.2 s → 1.1 s; near 4 · 10⁹: 4.3 s → 1.5 s (2026-12-24, other jobs running); byte-identical on census curves (`tests/test_lcert_sjgen.py`) |
 
 On (113, 58) the proved counts cost about 10 times the old approximate root finder; on the residue
 disks the remaining time is in proving the root classes (`verify_roots`) and k mod p² (`refine_for_k`).
@@ -35,7 +36,7 @@ disks the remaining time is in proving the root classes (`verify_roots`) and k m
 
 | Tool | Licence | Result |
 | --- | --- | --- |
-| smalljac (from the psage repository) | GPL-2.0-or-later | a_p identical to apgen; 9.4 s against apgen's 9.3 s (window at 10⁸), 5.8 s against 10.0 s (at 2·10⁹). Not used: its ideas were ported instead (Kedlaya–Sutherland) |
+| smalljac (from the psage repository) | GPL-2.0-or-later | a_p identical to apgen; 9.4 s against apgen's 9.3 s (window at 10⁸), 5.8 s against 10.0 s (at 2·10⁹). First its ideas were ported instead (Kedlaya–Sutherland); remeasured on 2026-12-24 the gap was still 2–3× above 10⁹, so it is now used for those chunks (Adopted, above) |
 | Sagebrush `sagebrush-ap` 0.10.10 | MIT OR Apache-2.0 | slower than smalljac by its own benchmarks (1.23× at 10⁷, 1.6× at 10⁸); used as an independent check instead (below) |
 | FLINT, python-flint | LGPL-2.1+, MIT | not needed so far |
 
