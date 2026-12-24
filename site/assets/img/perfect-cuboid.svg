@@ -10,6 +10,7 @@
     .ink { fill: #1d2433; } .blue { fill: #1f5f8b; } .amber { fill: #a25d14; }
     .it { font-style: italic; } .b { font-weight: 600; }
   </style>
+  <rect x="0" y="0" width="620" height="330" rx="10" fill="#ffffff"/>  <!-- a light card, so dark-mode pages keep the labels readable -->
   <polygon points="50,290 290,290 290,160 50,160" fill="#eef3f7"/>
   <polygon points="290,290 400,180 400,50 290,160" fill="#e3ebf2"/>
   <polygon points="50,160 290,160 400,50 160,50" fill="#f4f7fa"/>

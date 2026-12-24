@@ -32,13 +32,10 @@ The perfect cuboid problem is **open**. Nothing here claims to solve it.
 | 151 ≤ m ≤ 250 | 8,125 | 7,574 | 551 | 93.2 % |
 | **101 ≤ m ≤ 250** | **10,667** | **10,071** | **596** | **94.4 %** |
 
-```mermaid
-xychart-beta
-    title "Share of fibers shown to hold no perfect cuboid (%)"
-    x-axis ["101 to 150", "151 to 250", "101 to 250"]
-    y-axis "settled (%)" 0 --> 100
-    bar [98.2, 93.2, 94.4]
-```
+<p align="center">
+  <img src="site/assets/img/fibers-share.svg" width="560"
+       alt="Bar chart of the share of bins shown to hold no perfect cuboid: 98.2 % (2,497 of 2,542) for 101 ≤ m ≤ 150, 93.2 % (7,574 of 8,125) for 151 ≤ m ≤ 250, 94.4 % (10,071 of 10,667) for both.">
+</p>
 
 A *fiber* is one bin (m, n) of Peschmann's reduction; a perfect cuboid would have to lie in one
 of them. The open lists are in `data/census/open_fibers_*.csv`.

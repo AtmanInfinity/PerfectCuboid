@@ -2,6 +2,7 @@
 
     python3 tools/make_site_figures.py STATUS.csv site/assets/img/fibers-101-150.svg
     python3 tools/make_site_figures.py STATUS.csv site/assets/img/fibers-151-250.svg "151 ≤ m ≤ 250"
+    python3 tools/make_site_figures.py --share STATUS_101_150.csv STATUS_151_250.csv site/assets/img/fibers-share.svg
 
 Each fiber is counted once, under the first test in ORDER that settles it. Colours follow
 docs/conventions/site.md. Needs matplotlib (version recorded in docs/reproduce.md).
@@ -14,17 +15,20 @@ import matplotlib
 matplotlib.use("svg")
 import matplotlib.pyplot as plt
 
-# (label, test-name predicate, colour); the order decides which test a fiber is counted under
+# (label, test-name predicate, colour); the order decides which test a fiber is counted under.
+# One fixed colour per method in every chart (Paul Tol's "muted" scheme, safe for colour-blind
+# readers; docs/conventions/site.md), so a method has the same colour in each range's chart.
 ORDER = [
-    ("E3 curve", lambda t: t.startswith("e3_"), "#123c5a"),
-    ("pair curves", lambda t: t.startswith("pair_") and t.count("_") == 1, "#1f5f8b"),
-    ("E_2b curve", lambda t: t in ("e2b_descent", "e2b_Lcert"), "#3d7fb0"),   # descent or L-value
-    ("isogenous curves", lambda t: t.endswith("_iso"), "#6a9fc8"),
-    ("pair L-values", lambda t: t.startswith("pair_") and t.endswith("_Lcert"), "#9dc0dc"),
-    ("covering descent", lambda t: t.startswith("covering_") and not t.endswith("_Lcert") and not t.startswith("covering_qc_"), "#2b6f9e"),
-    ("covering L-values", lambda t: t.startswith("covering_") and t.endswith("_Lcert"), "#b9d4e8"),
-    ("quadratic Chabauty", lambda t: t.startswith(("covering_qc_", "t2_qc_", "cross_qc_", "dual_t2_qc_", "cross_2b_qc_")), "#4d89b3"),
+    ("E3 curve", lambda t: t.startswith("e3_"), "#332288"),
+    ("pair curves", lambda t: t.startswith("pair_") and t.count("_") == 1, "#88ccee"),
+    ("E_2b curve", lambda t: t in ("e2b_descent", "e2b_Lcert"), "#44aa99"),   # descent or L-value
+    ("isogenous curves", lambda t: t.endswith("_iso"), "#117733"),
+    ("pair L-values", lambda t: t.startswith("pair_") and t.endswith("_Lcert"), "#999933"),
+    ("covering descent", lambda t: t.startswith("covering_") and not t.endswith("_Lcert") and not t.startswith("covering_qc_"), "#ddcc77"),
+    ("covering L-values", lambda t: t.startswith("covering_") and t.endswith("_Lcert"), "#cc6677"),
+    ("quadratic Chabauty", lambda t: t.startswith(("covering_qc_", "t2_qc_", "cross_qc_", "dual_t2_qc_", "cross_2b_qc_")), "#882255"),
 ]
+RANGE_COLOURS = ["#123c5a", "#6a9fc8", "#3d7fb0"]   # the site's blue ramp: 101-150, 151-250, both
 INK = "#1d2433"
 
 
@@ -116,7 +120,37 @@ def draw(path_in, path_out, range_label="101 ≤ m ≤ 150"):
     print(dict(zip([o[0] for o in ORDER], c)), "open", open_n)
 
 
+def draw_share(path_a, path_b, path_out):
+    """Bar chart of the share of fibers settled in 101-150, 151-250 and both, from two status tables."""
+    plt.rcParams.update({"font.size": 9, "svg.fonttype": "none", "svg.hashsalt": "share",
+                         "font.family": "DejaVu Sans"})
+    ca, ta = counts(path_a)
+    cb, tb = counts(path_b)
+    rows = [("101 ≤ m ≤ 150", sum(ca), ta), ("151 ≤ m ≤ 250", sum(cb), tb),
+            ("101 ≤ m ≤ 250", sum(ca) + sum(cb), ta + tb)]
+    fig, ax = plt.subplots(figsize=(6.4, 2.6))
+    for i, ((label, s, t), colour) in enumerate(zip(rows, RANGE_COLOURS)):
+        pct = 100 * s / t
+        ax.bar(i, pct, width=0.6, color=colour, edgecolor=INK, linewidth=0.6)
+        ax.text(i, pct + 2, f"{pct:.1f} %", ha="center", va="bottom", color=INK, fontweight="semibold")
+        ax.text(i, pct / 2, f"{s:,}\nof {t:,}", ha="center", va="center",
+                color="white" if i != 1 else INK)
+    ax.set_xticks(range(3), [r[0] for r in rows])
+    ax.set_ylim(0, 112)
+    ax.set_yticks([0, 25, 50, 75, 100], ["0", "25", "50", "75", "100 %"])
+    ax.set_ylabel("share settled", color=INK)
+    for side in ("right", "top"):
+        ax.spines[side].set_visible(False)
+    ax.set_title("Share of the bins (fibers) shown to hold no perfect cuboid", loc="left", fontsize=9, color=INK)
+    fig.savefig(path_out, bbox_inches="tight", metadata={"Date": None})
+    plt.close(fig)
+    print([(r[0], r[1], r[2], round(100 * r[1] / r[2], 1)) for r in rows])
+
+
 if __name__ == "__main__":
-    if len(sys.argv) not in (3, 4):
+    if len(sys.argv) == 5 and sys.argv[1] == "--share":
+        draw_share(*sys.argv[2:])
+    elif len(sys.argv) in (3, 4):
+        draw(*sys.argv[1:])
+    else:
         sys.exit(__doc__)
-    draw(*sys.argv[1:])
