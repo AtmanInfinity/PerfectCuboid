@@ -160,7 +160,7 @@ If a perfect cuboid exists, its space diagonal can only be built from primes lik
 
 ## R-007: All primitive Euler bricks with odd edge below one million; none is perfect
 
-We listed every small Euler brick of a certain kind (416 of them). None of them is a perfect cuboid.
+The agents listed every small Euler brick of a certain kind (416 of them). None of them is a perfect cuboid.
 
 **Statement.** There are exactly 416 primitive Euler bricks whose odd edge is below 10^6; none has a square a²+b²+c².
 
@@ -180,7 +180,7 @@ We listed every small Euler brick of a certain kind (416 of them). None of them 
 
 ## R-008: Fiber census, m ≤ 100: E3 rank-zero test by 2-descent (reproduction)
 
-For bins labelled up to 100, we re-did the first of the paper's three tests and got exactly the paper's count, 359.
+For bins labelled up to 100, the agents re-did the first of the paper's three tests and got exactly the paper's count, 359.
 
 **Statement.** Of the 2040 admissible fibers with m ≤ 100, exactly 359 have E3 of rank 0 by PARI's 2-descent (ellrank) with torsion of order 4, so they contain no perfect cuboid. This reproduces the E3/ellrank subset of Peschmann's 1072 proven fibers (1072 = 359 by E3 ellrank + 468 by E3 L-value certification + 245 by the E_uV lift refinement).
 
@@ -206,7 +206,7 @@ For bins labelled up to 100, we re-did the first of the paper's three tests and 
 
 ## R-009: Fiber census, 101 ≤ m ≤ 150: 370 fibers ruled out by 2-descent
 
-For bins labelled 101 to 150, our computations indicate 370 bins with no perfect cuboid by the 2-descent test. Others have run closely related tests over this range.
+For bins labelled 101 to 150, the agents' computations indicate 370 bins with no perfect cuboid by the 2-descent test. Others have run closely related tests over this range.
 
 **Statement.** Of the 2542 admissible fibers with 101 ≤ m ≤ 150, 370 have E3 of rank 0 with torsion of order 4, so they contain no perfect cuboid.
 
@@ -230,7 +230,7 @@ For bins labelled 101 to 150, our computations indicate 370 bins with no perfect
   
 **Checked by:** Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode): Symbolically verified E_VW = E3 and its 2-isogeny to the face-cuboid curve in SymPy, enumerated all 2,542 admissible fibers for 101 <= m <= 150, verified excluded_fibers_m101_150.csv against fiber_census_m101_150.json, and recomputed PARI 2.19.1 ellrank, elltors, and conductors on all 370 fibers. Outcome: confirmed.
   
-**Scope:** Partially overlapping with earlier work. E3 is 2-isogenous over Q to the face-cuboid curve y^2 = x(x+(2mn)^2)(x+(m^2+n^2)^2) (checked here on 200 random fibers), so its rank equals that curve's rank. A. de Grey, P. Gibbs, L. Helm, Geombinatorics 33(3) (2024) 107-131, arXiv:2401.06784 applied rank-zero exclusion of face ratios for p <= 1000 and report aggregate counts; carrotRakko/perfect-cuboid-playground (GitHub, 2026; unreviewed) ran 2-descent on this and related curves for all faces with p <= 200. What we did not find in the literature searched (arXiv; the papers of Peschmann, Cipollini and de Grey et al.; public GitHub repositories) is a per-fiber table of L(E3,1) values for 101 <= m <= 150.
+**Scope:** Partially overlapping with earlier work. E3 is 2-isogenous over Q to the face-cuboid curve y^2 = x(x+(2mn)^2)(x+(m^2+n^2)^2) (checked here on 200 random fibers), so its rank equals that curve's rank. A. de Grey, P. Gibbs, L. Helm, Geombinatorics 33(3) (2024) 107-131, arXiv:2401.06784 applied rank-zero exclusion of face ratios for p <= 1000 and report aggregate counts; carrotRakko/perfect-cuboid-playground (GitHub, 2026; unreviewed) ran 2-descent on this and related curves for all faces with p <= 200. What was not found in the literature searched (arXiv; the papers of Peschmann, Cipollini and de Grey et al.; public GitHub repositories) is a per-fiber table of L(E3,1) values for 101 <= m <= 150.
   
 **Files:** [`data/census/fiber_census_m101_150.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/fiber_census_m101_150.json), [`data/census/excluded_fibers_m101_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/excluded_fibers_m101_150.csv), [`src/e3_census.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/e3_census.py), [`data/lvalues/e3_lvalues_rank0_by_descent_m2_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/e3_lvalues_rank0_by_descent_m2_150.csv), [`docs/math/face-exclusion.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/face-exclusion.md), [`src/fiber_curves.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_curves.py)
 
@@ -264,7 +264,7 @@ For bins up to 100 that the first test could not decide, a second test proved 46
 
 ## R-011: Fiber census, 101 ≤ m ≤ 150: 682 more fibers ruled out by the L-value test
 
-For bins labelled 101 to 150, the L-value test shows 682 more bins with no perfect cuboid (1,052 in total); each L-value is now certified with a guaranteed error bound. We list the L-value for every bin; we did not find such a list published elsewhere.
+For bins labelled 101 to 150, the L-value test shows 682 more bins with no perfect cuboid (1,052 in total); each L-value is now certified with a guaranteed error bound. The L-value for every bin is listed; no such list was found published elsewhere.
 
 **Statement.** Of the 831 fibers with 101 ≤ m ≤ 150 where 2-descent left the rank of E3 undecided, 682 have L(E3,1) ≠ 0, hence rank 0, so they contain no perfect cuboid. The other 149 have L(E3,1) = 0 numerically. With R-009, 1052 of the 2542 admissible fibers in this range are ruled out.
 
@@ -286,7 +286,7 @@ For bins labelled 101 to 150, the L-value test shows 682 more bins with no perfe
   
 **Checked by:** Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode): Independently recomputed all 682 certified E3 sums (101 <= m <= 150) using hardware directed-interval C arithmetic (independent_lcert.c) and 100-digit mpmath bounds, verified all 149 numerical zeros via PARI ellL1, and checked census ambiguity counts (831 = 682 + 149) and total (370 + 682 = 1,052). Outcome: confirmed.
   
-**Scope:** Partially overlapping with earlier work. E3 is 2-isogenous over Q to the face-cuboid curve y^2 = x(x+(2mn)^2)(x+(m^2+n^2)^2) (checked here on 200 random fibers), so its rank equals that curve's rank. A. de Grey, P. Gibbs, L. Helm, Geombinatorics 33(3) (2024) 107-131, arXiv:2401.06784 applied rank-zero exclusion of face ratios for p <= 1000 and report aggregate counts; carrotRakko/perfect-cuboid-playground (GitHub, 2026; unreviewed) ran 2-descent on this and related curves for all faces with p <= 200. What we did not find in the literature searched (arXiv; the papers of Peschmann, Cipollini and de Grey et al.; public GitHub repositories) is a per-fiber table of L(E3,1) values for 101 <= m <= 150.
+**Scope:** Partially overlapping with earlier work. E3 is 2-isogenous over Q to the face-cuboid curve y^2 = x(x+(2mn)^2)(x+(m^2+n^2)^2) (checked here on 200 random fibers), so its rank equals that curve's rank. A. de Grey, P. Gibbs, L. Helm, Geombinatorics 33(3) (2024) 107-131, arXiv:2401.06784 applied rank-zero exclusion of face ratios for p <= 1000 and report aggregate counts; carrotRakko/perfect-cuboid-playground (GitHub, 2026; unreviewed) ran 2-descent on this and related curves for all faces with p <= 200. What was not found in the literature searched (arXiv; the papers of Peschmann, Cipollini and de Grey et al.; public GitHub repositories) is a per-fiber table of L(E3,1) values for 101 <= m <= 150.
   
 **Files:** [`data/lvalues/e3_lvalues_ambiguous_m2_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/e3_lvalues_ambiguous_m2_150.csv), [`src/e3_lvalues.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/e3_lvalues.py), [`docs/math/face-exclusion.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/face-exclusion.md), [`src/fiber_curves.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_curves.py), [`data/lvalues/e3_lcert_m2_150.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/e3_lcert_m2_150.csv), [`src/lcert/lcert.c`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert/lcert.c), [`src/lcert/__init__.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert/__init__.py), [`docs/math/certified-l-values.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/certified-l-values.md), [`data/lvalues/jobs/e3_lcert_m2_150_jobs.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/jobs/e3_lcert_m2_150_jobs.csv)
 

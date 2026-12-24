@@ -25,7 +25,7 @@ primitive one, so it is enough to study primitive ones.
 
 **Fiber.** Think of a warehouse sorted into numbered bins. A published method sorts every
 possible perfect cuboid into bins labelled by two whole numbers (m, n). Each bin is a
-*fiber*. If we prove a bin empty, no perfect cuboid is in it. There are infinitely many
+*fiber*. If a bin is proved empty, no perfect cuboid is in it. There are infinitely many
 bins, so emptying bins alone cannot settle the problem.
 
 **Elliptic curve.** A kind of curve studied in number theory. Each bin comes with a few of

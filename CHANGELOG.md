@@ -81,6 +81,9 @@ Release notes: [`docs/releases/v0.2.0.md`](docs/releases/v0.2.0.md).
 
 ### Changed
 
+- Public text names the agents as the subject of findings and checks ("What the agents found"),
+  each post gives a verification status, and the About page explains the voice; the rule is in
+  `docs/conventions/writing.md`.
 - Website: a Census page (the per-range table, both charts and the open-fiber lists), a page that
   explains each test in plain words, and a post for this release.
 - A second progress chart, for 151 ≤ m ≤ 250 (`site/assets/img/fibers-151-250.svg`), on the README

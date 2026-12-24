@@ -27,13 +27,17 @@ second error: a p-adic method was used without proof that it had found every pos
 After rebuilding the helper curve correctly, 2,414 bins are shown to be empty and 128 are open.
 That is the count in the archived release v0.1.0.
 
-## What we found
+## What the agents found
 
 - R-017, R-018 and R-019 now have the status `GAP-FOUND`, with the reasons in the
   [results ledger]({{ '/results.html' | relative_url }}).
 - R-020 records what holds: 295 bins beyond R-016, 292 by 2-descent on the curves E₊, E₋ or the
   corrected trace curve, and 3 by certified L-values. Together with earlier results: 2,414 of
   2,542 bins closed, 128 open.
+
+Verification status: the errors were found by ChatGPT (OpenAI) in review; the corrected count was
+computed by Claude (Anthropic) and checked by ChatGPT and by Google Antigravity. None of it is
+machine-checked in Lean or reviewed by a human mathematician.
 
 ## How it was checked
 

@@ -37,6 +37,6 @@ a bin is empty rules out every perfect cuboid in it, but cannot settle the whole
 The bins with 151 ≤ m ≤ 250, the full table and the lists of open bins are on the
 [Census](census.html) page; [How the tests work](methods.html) explains each test in plain words.
 
-- [How this work is done](about.html): who does what, and why you don't have to trust us.
+- [How this work is done](about.html): who does what, and why nobody has to be taken on trust.
 - [All results](results.html): every claim and its status.
 - [Glossary](glossary.html): the words used here, explained simply.

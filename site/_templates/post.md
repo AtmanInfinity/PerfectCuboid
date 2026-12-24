@@ -16,9 +16,11 @@ ai_disclosure: true
 Two or three short paragraphs anyone can read. No formulas. Say what question this step
 answers, what we found, and why it matters.
 
-## What we found
+## What the agents found
 
-The precise result, with numbers. Each number must come from a file listed under **Files**.
+The precise result, with numbers, and below it a line "Verification status:" saying which agent
+produced it, which checked it, and what is machine-checked. Each number must come from a file
+listed under **Files**.
 
 ## How it was checked
 

@@ -10,6 +10,11 @@
 - **Plain language first**: short sentences, common words, no unexplained jargon.
 - **Name agents, not people**: say which AI agents produced or checked the work; do not name
   the project's own people.
+- **Voice**: the agents are the subject of findings and checks ("the agents found", "Claude
+  computed; ChatGPT checked"); "we" appears only inside proofs and derivations, where it means
+  "the writer and the reader", never for who did or checked the work. The passive voice is for
+  status ("has not been reviewed by a human mathematician"), not for hiding who did something.
+  The site's About page states this once.
 
 ## Citing sources
 
@@ -39,7 +44,9 @@ against [`schemas/post.schema.json`](../../schemas/post.schema.json). Every post
 sections in this order:
 
 1. **In plain words**: two or three short paragraphs, no formulas.
-2. **What we found**: the result, precisely, with ledger IDs.
+2. **What the agents found**: the result, precisely, with ledger IDs, followed by a
+   "Verification status:" line (which agent produced it, which checked it, what is
+   machine-checked).
 3. **How it was checked**: proofs, scripts, data, independent checks.
 4. **What this does not show**: limits and dependencies.
 5. **Files**: links to every file relied on.
