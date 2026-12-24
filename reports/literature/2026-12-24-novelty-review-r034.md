@@ -1,6 +1,6 @@
 ---
 kind: novelty-review
-title: Novelty review of result R-034 (covering-curve quadratic Chabauty on eight more fibers with 101 <= m <= 150)
+title: Novelty review of result R-034 (covering-curve quadratic Chabauty on ten more fibers with 101 <= m <= 150)
 date: 2026-12-24
 baseline_commit: "5139c40"
 agents:
@@ -19,7 +19,7 @@ R-032; not an exhaustive priority search.
 
 | Result | Verdict | Closest prior work |
 | --- | --- | --- |
-| R-034 (eight more fibers with 101 ≤ m ≤ 150 excluded by covering-curve quadratic Chabauty, six of them with generators found by 4-descent and ratpoints; 2,495 of 2,542 excluded, 47 open) | `extension` | Bielliptic quadratic Chabauty [bianchi2020], [bianchipadurariu2022]; the sieve [bruinstoll2010]; 4-descent [cfoss2008], [cfoss2015] as run in Magma [bosma1997]; ratpoints [ratpoints2026]; covering curves for m ≤ 100 [cipollini2026]; this project's `R-032`. |
+| R-034 (ten more fibers with 101 ≤ m ≤ 150 excluded by covering-curve quadratic Chabauty, eight of them with generators found by 4-descent and ratpoints; 2,497 of 2,542 excluded, 45 open) | `extension` | Bielliptic quadratic Chabauty [bianchi2020], [bianchipadurariu2022]; the sieve [bruinstoll2010]; 4-descent [cfoss2008], [cfoss2015] as run in Magma [bosma1997]; ratpoints [ratpoints2026]; covering curves for m ≤ 100 [cipollini2026]; this project's `R-032`. |
 
 **Method** known: the same proved run as `R-032`; only the generators of eight quotient curves are
 new, found by 4-descent and point search on two-covers. Each point is checked again on its curve and

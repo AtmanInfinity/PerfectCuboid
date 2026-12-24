@@ -22,7 +22,7 @@ sources:
   title: Perfect Cuboid Results Ledger
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/results/ledger.json
   x-pc-path: results/ledger.json
-  x-pc-sha256: 18cde4a47886acfe26afcc95834819242e4e440f9fff1e15901d24dab95fe1eb
+  x-pc-sha256: 9e63f93b4c7f20e5eac43c6a2c4e63cc355ea909fc44cbee0c402f4be297368e
 - id: result-schema
   title: Result Record JSON Schema
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/schemas/result.schema.json
@@ -44,7 +44,7 @@ x-pc-counts-by-novelty:
 
 # Perfect Cuboid Results Ledger
 
-Canonical source: [`results/ledger.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/results/ledger.json) (SHA-256 `18cde4a47886acfe...`, updated `2026-12-24`).
+Canonical source: [`results/ledger.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/results/ledger.json) (SHA-256 `9e63f93b4c7f20e5...`, updated `2026-12-24`).
 
 - **Total recorded results:** 34 (`R-001`–`R-034`)
 - **By scientific status:** `COMPUTATIONAL`: 24, `CONDITIONAL`: 1, `GAP-FOUND`: 3, `PROVED-LEAN`: 6
@@ -59,6 +59,6 @@ Canonical source: [`results/ledger.json`](https://github.com/AtmanInfinity/Perfe
 | `R-031` | 22 further fibers with 151 ≤ m ≤ 250 excluded by certified L-values (third batch) | `COMPUTATIONAL` | `extension` |
 | `R-032` | 59 fibers with 101 ≤ m ≤ 150 excluded by covering-curve quadratic Chabauty (proved) | `COMPUTATIONAL` | `extension` |
 | `R-033` | 4 further fibers with 151 ≤ m ≤ 250 excluded by certified L-values (fourth batch) | `COMPUTATIONAL` | `extension` |
-| `R-034` | 8 more fibers with 101 ≤ m ≤ 150 excluded by covering-curve QC with new generators | `COMPUTATIONAL` | `extension` |
+| `R-034` | 10 more fibers with 101 ≤ m ≤ 150 excluded by covering-curve QC with new generators | `COMPUTATIONAL` | `extension` |
 
 See also [Data Package](data-package.md), [Provenance and RO-Crate](provenance-and-rocrate.md), and [Bundle Index](../index.md).

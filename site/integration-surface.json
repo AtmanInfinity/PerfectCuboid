@@ -22,17 +22,17 @@
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "75e84e01466d0afd43204d722d21f8effb1a54c362366bff18865620256a6325"
+      "sha256": "a063a730c3ffcea9b5be9bf1b15b7cb42c9d30018e9d55b7c012e88239285a58"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/provenance/prov.jsonld",
-      "sha256": "1984bfb45029af0613d5def520f52113381f71b1f7e921afebf09b29ecd6e43e"
+      "sha256": "d72a7524f7cd3cece254f2f4c6461a403c7419ef319f47cd2806397140ef0904"
     },
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "04c89989f513dafd25fba62f2e33929d6dc8ea15872b3b26c2a9fd37ff0154e5"
+      "sha256": "4a068732a2c69e319d46c9928c035dc60fe00a2793670f3314216c14eae1decb"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -108,7 +108,7 @@
       "id": "reproduce",
       "path": "docs/reproduce.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/reproduce.md",
-      "sha256": "dc5e9108e41e97b71ba41befb70cb13c877d9dc2d56de9055195a507426863ab",
+      "sha256": "eee82d835e424af8d5ef9737d613d3b385f42cda914b4db65ede400fcb887c61",
       "purpose": "Exact software versions and commands to reproduce every recorded result."
     }
   ],
@@ -300,8 +300,8 @@
   ],
   "datasets": {
     "datapackage_path": "data/datapackage.json",
-    "datapackage_sha256": "815e929c993ad7ea5f30e4fe5bcc4277f55a613112faa724c2618fee69bdf90f",
-    "count": 86,
+    "datapackage_sha256": "fcf53146ed684a7c872ce2fc955a24aa3ecf3f4a0f04e1fce5ce46a992e71bfa",
+    "count": 88,
     "resources": [
       {
         "name": "excluded_fibers_m101_150",
@@ -503,8 +503,8 @@
         "name": "open_fibers_m101_150",
         "path": "data/census/open_fibers_m101_150.csv",
         "format": "csv",
-        "sha256": "5a84d985ecdfcad7e4ec69ee38cb7e6af7d1382eecd687bb44b229b85dee9c64",
-        "description": "The fibers with 101 <= m <= 150 that no unconditional test settles (47 after R-034; output of src/fiber_status.py with the inputs in docs/reproduce.md)."
+        "sha256": "035a9874fb23b489720e1efb0b89b549c1cb2fa18d2053bee18d97779d95d0c2",
+        "description": "The fibers with 101 <= m <= 150 that no unconditional test settles (45 after R-034; output of src/fiber_status.py with the inputs in docs/reproduce.md)."
       },
       {
         "name": "covering_qc_r020_m101_150",
@@ -528,11 +528,18 @@
         "description": "R-034. The same proved run (src/covering_qc_proved.py) on eight fibers open after R-032 whose quotients have rank 1 (five of them with no generator that ellrank finds), with points from generators_m101_150.csv; settings from jobs/covering_qc_r034_m101_150.csv."
       },
       {
+        "name": "covering_qc_proved_r034b_m101_150",
+        "path": "data/census/covering_qc_proved_r034b_m101_150.csv",
+        "format": "csv",
+        "sha256": "83986a1799eafa114369126186fc37ce2ba7555c3bc8420fa40e236ab8cce9fd",
+        "description": "R-034, second batch. src/covering_qc_proved.py --candidates on the job rows that src/generator_search.py wrote (frozen as jobs/covering_qc_r034b_m101_150.csv): one row per family and prime tried; a fiber is not run at its other primes once excluded. Rows with excluded = False record sieve survivors."
+      },
+      {
         "name": "generators_m101_150",
         "path": "data/census/generators_m101_150.csv",
         "format": "csv",
-        "sha256": "ba35328873d36a8e025cac48254bc20abca0d281a97dbf876c508f025c34e65c",
-        "description": "R-034. Points of infinite order on rank-1 quotient curves of fibers with 101 <= m <= 150 for which PARI's ellrank finds none, with the route that found each (4-descent on the Magma calculator, ratpoints, mwrank). Only the point is taken from that route: src/covering_qc_proved.py checks it on its curve and saturates it with ellsaturation."
+        "sha256": "989dccbde5dcb7c64d3963566f65542b62139334f6628e4b29e20fe6b32d9caa",
+        "description": "R-034. The points used by the recorded proofs (a snapshot of the working table of src/generator_search.py, which is not kept in the repository): points of infinite order on rank-1 quotient curves of fibers with 101 <= m <= 150 for which PARI's ellrank finds none, with the route that found each (4-descent on the Magma calculator, ratpoints, mwrank). Only the point is taken from that route: src/covering_qc_proved.py checks it on its curve and saturates it with ellsaturation."
       },
       {
         "name": "cross_qc_r020_m101_150",
@@ -587,8 +594,8 @@
         "name": "open_fibers_conditional_m101_150",
         "path": "data/census/open_fibers_conditional_m101_150.csv",
         "format": "csv",
-        "sha256": "dbd384ae289107c069037b44472c84efb8fe4102290c8e2a3df1809747661895",
-        "description": "The fibers with 101 <= m <= 150 left open (43 after R-034) if the Magma results of R-022 are also accepted."
+        "sha256": "b6a187a0f16796306a1f66b87fb2e7ea0794f5039f863ca9991cef6f8428792b",
+        "description": "The fibers with 101 <= m <= 150 left open (41 after R-034) if the Magma results of R-022 are also accepted."
       },
       {
         "name": "lcert_c15_open_jobs",
@@ -836,6 +843,13 @@
         "description": "R-034 job list for src/covering_qc_proved.py: fiber, family and settings of each run (taken from exploratory runs with the same code)."
       },
       {
+        "name": "covering_qc_r034b_jobs_m101_150",
+        "path": "data/census/jobs/covering_qc_r034b_m101_150.csv",
+        "format": "csv",
+        "sha256": "c527466ab9e9ddb2261399a02bec63f9f4c8022c144846f0fa7fb7229b21fb45",
+        "description": "R-034, second batch: the job rows src/generator_search.py wrote for src/covering_qc_proved.py --candidates (each family whose two quotients have rank 1 and generators, at up to three good ordinary primes; sieve_primes and excluded empty). Later rows go to the working file jobs/covering_qc_candidates_m101_150.csv."
+      },
+      {
         "name": "lcert_c18_e2b_m101_150",
         "path": "data/lvalues/lcert_c18_e2b_m101_150.csv",
         "format": "csv",
@@ -909,7 +923,7 @@
   },
   "ledger_summary": {
     "path": "results/ledger.json",
-    "sha256": "18cde4a47886acfe26afcc95834819242e4e440f9fff1e15901d24dab95fe1eb",
+    "sha256": "9e63f93b4c7f20e5eac43c6a2c4e63cc355ea909fc44cbee0c402f4be297368e",
     "total_results": 34,
     "latest_id": "R-034",
     "by_status": {

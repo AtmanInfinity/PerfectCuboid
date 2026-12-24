@@ -32,8 +32,14 @@ Measured results behind these points are in [`docs/performance.md`](docs/perform
    finishes and stop the slower ones. Before a long run, look for a faster tool to install; for
    example, a generator search tries 4-descent (Magma calculator), PARI `ellrank` at rising effort
    and ratpoints on the 2-covers of the curve and its isogenous partners.
+   Run no more heavy processes than the machine has cores (`nproc`); to make room for a short urgent
+   job, pause a long one with `kill -STOP` and resume it with `kill -CONT` rather than killing it.
+   Checkpoint at the natural unit of each tool (a curve, a cover, a chunk of primes, one calculator
+   call), not by cutting single computations into arbitrary pieces. Check long runs with one call
+   of `tools/run_status.py` rather than reading their logs.
 7. **A new machine or session** is set up with `bash tools/setup_cloud.sh` (pinned packages and a
-   short self-test; `--extras` adds the cross-check tools). Tests that need PARI need cypari2 in the
+   short self-test; `--extras` adds the cross-check tools). It installs with uv where uv is present
+   (pip otherwise); use one shared environment, not one per experiment. Tests that need PARI need cypari2 in the
    Python that runs pytest (its wheel ships PARI 2.19.1). Run targeted tests while working and
    `python3 tools/check_all.py` once per finished batch.
 8. **External tools**: check the licence first ([`agent-citizenship.md`](docs/conventions/agent-citizenship.md),

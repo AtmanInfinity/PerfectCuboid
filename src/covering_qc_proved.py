@@ -21,7 +21,7 @@ on the curve, of infinite order, and saturated at every prime below sat_B by PAR
 exactly as ellrank's own points are. Only the point is taken from the other route.
 
 usage: python3 src/covering_qc_proved.py SOURCE_CSV [SOURCE_CSV ...] --covering COVERING_CSV
-           --open OPEN_FIBERS_CSV --out OUT_CSV [--generators GENERATORS_CSV]
+           --open OPEN_FIBERS_CSV --out OUT_CSV [--generators GENERATORS_CSV] [--candidates]
            [--processes 2] [--deadline 1800]
 (R-032: the two covering-QC CSVs of R-019 and R-020, data/census/covering_m101_150.csv and
 data/census/jobs/undecided_after_r030_m101_150.csv, the 114 fibers open before R-032. R-034:
@@ -51,8 +51,10 @@ def _rows(path):
         return list(csv.DictReader(f))
 
 
-def jobs_from(sources, covering, open_fibers):
+def jobs_from(sources, covering, open_fibers, candidates=False):
     """(m, n, family, settings) for each excluding row whose fiber is open and has other_classes == 0.
+    With candidates=True every row is a job, whatever its `excluded` column, keyed by (m, n, family, p):
+    the rows src/generator_search.py writes, one per good prime.
 
     A fiber left out because its covering census row lacks other_classes == 0 is reported, not run."""
     ok = {(int(r["m"]), int(r["n"])) for r in _rows(covering) if r.get("other_classes") == "0"}
@@ -60,8 +62,8 @@ def jobs_from(sources, covering, open_fibers):
     rows = {}
     for path in sources:
         for r in _rows(path):
-            key = (int(r["m"]), int(r["n"]), r["family"])
-            if r["excluded"] == "True" and key[:2] in opn:
+            key = (int(r["m"]), int(r["n"]), r["family"]) + ((r["p"],) if candidates else ())
+            if (candidates or r["excluded"] == "True") and key[:2] in opn:
                 rows[key] = r
     missing = sorted({k[:2] for k in rows} - ok)
     if missing:
@@ -70,6 +72,7 @@ def jobs_from(sources, covering, open_fibers):
     return [(*k, json.dumps({f: rows[k][f] for f in keep}, sort_keys=True)) for k in sorted(rows)]
 
 
+ELL_ENV = "COVERING_QC_ELL_MAX"     # --ell-max, passed to the worker processes
 GENERATORS = {}
 GEN_ENV = "COVERING_QC_GENERATORS"
 
@@ -128,7 +131,7 @@ def prove(pari, m, n, family, s):
                     sat_B=sat_B, gens=gens)
     M1o, M2o, old, _ = qc.run_qc(use_symmetry=True)
     M1, M2, new, _ = cs.run_qc_proved(qc)
-    ell_max = sieve_bound(s["sieve_primes"])
+    ell_max = max(sieve_bound(s["sieve_primes"]), int(os.environ.get(ELL_ENV, "0")))
     surv = mw_sieve(qc, M1, M2, new, ell_max=ell_max)[2]
     return {"m": m, "n": n, "family": family, "p": s["p"], "prec": s["prec"], "terms": s["terms"],
             "sat_B": sat_B, "effort": effort, "ell_max": ell_max, "M1": M1, "M2": M2,
@@ -138,7 +141,7 @@ def prove(pari, m, n, family, s):
 
 
 def _work(job):
-    m, n, family, settings = job
+    m, n, family, settings = job[0], job[1], job[2], job[-1]
     t0 = time.time()
     row = prove(new_pari(10**9, 38), m, n, family, json.loads(settings))
     row["seconds"] = round(time.time() - t0, 1)
@@ -146,10 +149,11 @@ def _work(job):
 
 
 def _on_timeout(job, kind):
-    m, n, family, settings = job
+    m, n, family, settings = job[0], job[1], job[2], job[-1]
     s = json.loads(settings)
     return {"m": m, "n": n, "family": family, **{k: s[k] for k in ("p", "prec", "terms", "sat_B", "effort")},
-            "ell_max": sieve_bound(s["sieve_primes"]), "M1": "", "M2": "", "candidates_old": "",
+            "ell_max": max(sieve_bound(s["sieve_primes"]), int(os.environ.get(ELL_ENV, "0"))), "M1": "", "M2": "",
+            "candidates_old": "",
             "candidates": "", "same_as_old": "", "final_surv": "", "seconds": "", "excluded": False,
             "note": kind}
 
@@ -163,13 +167,29 @@ def main(argv=None):
     a.add_argument("--generators", help="CSV of points found by other routes (curve, x, y)")
     a.add_argument("--processes", type=int, default=2)
     a.add_argument("--deadline", type=int, default=1800)
+    a.add_argument("--candidates", action="store_true",
+                   help="run every source row (src/generator_search.py job rows), keyed by prime too; "
+                        "a fiber already excluded in OUT is not run at its other primes")
+    a.add_argument("--ell-max", type=int, default=0,
+                   help="sieve at least this far (default: the row's range, at least 5000)")
     x = a.parse_args(argv)
+    if x.ell_max:
+        os.environ[ELL_ENV] = str(x.ell_max)
     if x.generators:
         GENERATORS.update(load_generators(x.generators))
         os.environ[GEN_ENV] = x.generators
-    run_resumable(jobs_from(x.sources, x.covering, x.open), ("m", "n", "family"), _work,
+    key = ("m", "n", "family", "p") if x.candidates else ("m", "n", "family")
+
+    def skip(job):
+        if x.candidates and os.path.exists(x.out):
+            done = {(int(r["m"]), int(r["n"])) for r in _rows(x.out) if r["excluded"] == "True"}
+            if (job[0], job[1]) in done:
+                return "fiber already excluded"
+        return None
+
+    run_resumable(jobs_from(x.sources, x.covering, x.open, x.candidates), key, _work,
                   x.out, FIELDS, processes=x.processes, progress=5, deadline=x.deadline,
-                  on_timeout=_on_timeout)
+                  on_timeout=_on_timeout, skip=skip)
 
 
 if __name__ == "__main__":

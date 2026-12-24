@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Set up a fresh Linux machine (a new cloud session, a CI runner) to run this project's checks and
-# scripts, with the versions listed in docs/reproduce.md. Safe to run again: pip skips what is
-# already installed. Run from the repository root:
+# scripts, with the versions listed in docs/reproduce.md. Safe to run again: uv (or pip) skips what
+# is already installed. Run from the repository root:
 #
 #     bash tools/setup_cloud.sh                  # Python packages, then a short self-test
 #     bash tools/setup_cloud.sh --extras         # also the cross-check tools and the AI-math servers
@@ -15,8 +15,14 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 PY="${PYTHON:-python3}"
-PIP=("$PY" -m pip install --quiet)
-# A system Python managed by the distribution refuses plain pip installs.
+# uv installs the same pinned packages several times faster than pip and shares one download cache;
+# pip is the fallback where uv is not installed.
+if command -v uv >/dev/null 2>&1; then
+    PIP=(uv pip install --quiet --system --python "$PY")
+else
+    PIP=("$PY" -m pip install --quiet)
+fi
+# A system Python managed by the distribution refuses plain installs.
 if "$PY" -c 'import sys, sysconfig, pathlib; sys.exit(0 if (pathlib.Path(sysconfig.get_path("stdlib")) / "EXTERNALLY-MANAGED").exists() else 1)'; then
     PIP+=(--break-system-packages)
 fi

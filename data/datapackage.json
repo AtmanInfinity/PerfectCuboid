@@ -3153,7 +3153,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "The fibers with 101 <= m <= 150 that no unconditional test settles (47 after R-034; output of src/fiber_status.py with the inputs in docs/reproduce.md).",
+      "description": "The fibers with 101 <= m <= 150 that no unconditional test settles (45 after R-034; output of src/fiber_status.py with the inputs in docs/reproduce.md).",
       "schema": {
         "fields": [
           {
@@ -3652,6 +3652,181 @@
       }
     },
     {
+      "name": "covering_qc_proved_r034b_m101_150",
+      "type": "table",
+      "path": "census/covering_qc_proved_r034b_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "R-034, second batch. src/covering_qc_proved.py --candidates on the job rows that src/generator_search.py wrote (frozen as jobs/covering_qc_r034b_m101_150.csv): one row per family and prime tried; a fiber is not run at its other primes once excluded. Rows with excluded = False record sieve survivors.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "family",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "X_pm",
+                "X_puv",
+                "X_muv"
+              ]
+            }
+          },
+          {
+            "name": "p",
+            "type": "integer",
+            "constraints": {
+              "minimum": 3
+            }
+          },
+          {
+            "name": "prec",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "terms",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "sat_B",
+            "type": "integer",
+            "constraints": {
+              "minimum": 2
+            }
+          },
+          {
+            "name": "effort",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "ell_max",
+            "type": "integer",
+            "description": "upper end of the sieve primes",
+            "constraints": {
+              "minimum": 5000
+            }
+          },
+          {
+            "name": "M1",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "M2",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "candidates_old",
+            "type": "integer",
+            "description": "candidates from the old root finder (src/covering_qc.py)",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "candidates",
+            "type": "integer",
+            "description": "candidates from the proved root counts",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "same_as_old",
+            "type": "boolean"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer",
+            "description": "sieve survivors",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "seconds",
+            "type": "number",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "excluded",
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "family",
+          "p"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "covering_m101_150",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
       "name": "generators_m101_150",
       "type": "table",
       "path": "census/generators_m101_150.csv",
@@ -3659,7 +3834,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "R-034. Points of infinite order on rank-1 quotient curves of fibers with 101 <= m <= 150 for which PARI's ellrank finds none, with the route that found each (4-descent on the Magma calculator, ratpoints, mwrank). Only the point is taken from that route: src/covering_qc_proved.py checks it on its curve and saturates it with ellsaturation.",
+      "description": "R-034. The points used by the recorded proofs (a snapshot of the working table of src/generator_search.py, which is not kept in the repository): points of infinite order on rank-1 quotient curves of fibers with 101 <= m <= 150 for which PARI's ellrank finds none, with the route that found each (4-descent on the Magma calculator, ratpoints, mwrank). Only the point is taken from that route: src/covering_qc_proved.py checks it on its curve and saturates it with ellsaturation.",
       "schema": {
         "fields": [
           {
@@ -4306,7 +4481,7 @@
           "doubleQuote": true
         }
       },
-      "description": "The fibers with 101 <= m <= 150 left open (43 after R-034) if the Magma results of R-022 are also accepted.",
+      "description": "The fibers with 101 <= m <= 150 left open (41 after R-034) if the Magma results of R-022 are also accepted.",
       "schema": {
         "fields": [
           {
@@ -7064,6 +7239,125 @@
           "m",
           "n",
           "family"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m101_150",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "covering_qc_r034b_jobs_m101_150",
+      "type": "table",
+      "path": "census/jobs/covering_qc_r034b_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "R-034, second batch: the job rows src/generator_search.py wrote for src/covering_qc_proved.py --candidates (each family whose two quotients have rank 1 and generators, at up to three good ordinary primes; sieve_primes and excluded empty). Later rows go to the working file jobs/covering_qc_candidates_m101_150.csv.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "family",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "X_pm",
+                "X_puv",
+                "X_muv"
+              ]
+            }
+          },
+          {
+            "name": "p",
+            "type": "integer",
+            "constraints": {
+              "minimum": 3
+            }
+          },
+          {
+            "name": "prec",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "terms",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "sat_B",
+            "type": "integer",
+            "constraints": {
+              "minimum": 2
+            }
+          },
+          {
+            "name": "effort",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string",
+            "description": "sieve primes of the exploratory run, space-separated"
+          },
+          {
+            "name": "excluded",
+            "type": "string",
+            "description": "empty: no exploratory result"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "family",
+          "p"
         ],
         "foreignKeys": [
           {

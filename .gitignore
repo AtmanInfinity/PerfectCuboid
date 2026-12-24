@@ -10,3 +10,8 @@ __pycache__/
 .DS_Store
 .vscode/
 .idea/
+
+# working files of src/generator_search.py (the points used are kept in data/census/generators_*.csv)
+data/census/jobs/generator_search_*.jsonl
+data/census/jobs/generators_found_*.csv
+data/census/jobs/covering_qc_candidates_*.csv

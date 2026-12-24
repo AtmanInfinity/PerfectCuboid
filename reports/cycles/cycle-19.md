@@ -8,7 +8,7 @@ agents:
 status: COMPUTATIONAL
 ledger_ids:
   - R-034
-open_fibers_m101_150: 47
+open_fibers_m101_150: 45
 search_log_updated: true
 prior_cycles_checked: 18
 ---
@@ -22,10 +22,10 @@ prior_cycles_checked: 18
 
 ## 1. Headline
 
-Perfect cuboid problem: **OPEN**. In 101 ≤ m ≤ 150 eight more fibers are excluded, (104, 3),
-(104, 23), (106, 3), (107, 84), (108, 89), (113, 24), (127, 46) and (133, 118): **2,495 of 2,542
-excluded, 47 open** (43 if the Magma results of `R-022` are accepted). Over 101 ≤ m ≤ 250: 10,069 of
-10,667 excluded, 598 open.
+Perfect cuboid problem: **OPEN**. In 101 ≤ m ≤ 150 ten more fibers are excluded, (104, 3),
+(104, 23), (106, 3), (107, 84), (108, 89), (113, 24), (127, 46), (129, 128), (133, 118) and (139, 88):
+**2,497 of 2,542 excluded, 45 open** (41 if the Magma results of `R-022` are accepted). Over
+101 ≤ m ≤ 250: 10,071 of 10,667 excluded, 596 open.
 
 ## 2. Why these were stuck
 
@@ -35,11 +35,15 @@ and a saturated generator on each. Of the 55 fibers left by `R-032`, the earlier
 of those 52 (rank bounds and points from PARI's `ellrank` at effort 1) found 20 with a family whose
 two quotients both have rank exactly 1. On (106, 3) and (133, 118) `ellrank` now finds both
 generators; on the other 18 it finds none on one or both curves, because the generators are too
-large for its search. The other 32 have no such family. The last 3 of the 55 had old runs that ended with sieve survivors or a timeout.
+large for its search. The other 32 have no such family. The last 3 of the 55, (128, 115), (129, 128) and (139, 88), had old
+runs that ended with sieve survivors or a timeout; the search found generators that open further
+families or primes on all three.
 
 ## 3. Generator search
 
-Several routes were run side by side on each curve without a point, keeping the first to return one:
+The routes are raced by one resumable program, `src/generator_search.py`: Magma in a background
+thread (no local CPU), ratpoints in the main process, each skipping curves the other has solved.
+Several routes were first run side by side on each curve without a point, keeping the first to return one:
 
 1. 4-descent and point search (`FourDescent`, `PointSearch` up to 10⁶ and 10⁷) on the free Magma
    calculator, version 2.30-1, one call at a time with each seed recorded [cfoss2008], [cfoss2015],
@@ -74,7 +78,7 @@ ratpoints. Without the option the program is unchanged (`tests/test_covering_qc_
 
 With the settings of the exploratory runs (`data/census/jobs/covering_qc_r034_m101_150.csv`: p = 11,
 precision 14, 18 terms, sieve to 5,000), the run with proved root counts and Theorem 2.1′ target sets
-leaves no sieve survivor on any of the eight (`data/census/covering_qc_proved_r034_m101_150.csv`):
+leaves no sieve survivor on any of the ten (`data/census/covering_qc_proved_r034_m101_150.csv`):
 
 | Fiber | Family | Candidates | Survivors |
 | --- | --- | --- | --- |
@@ -85,18 +89,23 @@ leaves no sieve survivor on any of the eight (`data/census/covering_qc_proved_r0
 | (108, 89) | X_pm | 1,504 | 0 |
 | (113, 24) | X_pm | 2,576 | 0 |
 | (127, 46) | X_pm | 600 | 0 |
+| (129, 128) | X_muv (p = 11) | 1,904 | 0 |
 | (133, 118) | X_pm | 592 | 0 |
+| (139, 88) | X_puv (p = 59) | 2,192 | 0 |
 
-Each covering census row has other_classes = 0, so the eight fibers are excluded. The first five
+The last two rows come from `src/covering_qc_proved.py --candidates` on the job rows that
+`src/generator_search.py` wrote (`data/census/covering_qc_proved_r034b_m101_150.csv`, which also keeps
+the primes that left survivors: 4 and 8 on (139, 88) at p = 19 and 43). Each covering census row has
+other_classes = 0, so the ten fibers are excluded. The first five
 rows were run twice with identical rows (seconds aside), and the bad-prime local sets and tail checks
-(`src/covering_qc_localsets.py`) were rerun on all eight families: nothing outside the claimed sets,
+(`src/covering_qc_localsets.py`) were rerun on all ten families: nothing outside the claimed sets,
 and every tail constant. (127, 46) was the last of the eight fibers with no attached curve of root
 number +1 (`docs/math/parity-triage.md`); exploratory runs also excluded it in X_puv (p = 19) and
 X_muv (p = 11).
 
 ## 5. Checks
 
-- `tests/test_r034_counts.py`: the counts 2,495 / 47 and 43, the open lists, the eight new rows,
+- `tests/test_r034_counts.py`: the counts 2,497 / 45 and 41, the open lists, the ten new rows,
   other_classes = 0, and each stored generator on its curve with infinite order and its height.
 - `tests/test_r032_counts.py` now compares with the lists kept in
   `data/census/jobs/undecided_after_r032_*`, byte-identical to the open lists before this cycle.
@@ -104,9 +113,9 @@ X_muv (p = 11).
 
 ## 6. Next
 
-- The twelve fibers in §3 still short of a generator: keep the searches running; rerun the proved
+- The fibers in §3 still short of a generator: keep the searches running; rerun the proved
   program when a point appears.
-- The 32 open fibers with no family of two rank-1 quotients need another method; the 3 with old
-  survivors or a timeout can be rerun with the proved program at other primes.
+- The 32 open fibers with no family of two rank-1 quotients need another method; (128, 115) still
+  leaves survivors at p = 11, 19 and 43; a longer sieve is being tried.
 - The certified L-value run on the largest curves of 151 ≤ m ≤ 250 continues.
 - An outside review of `R-034` (not blocking).

@@ -24,10 +24,10 @@ Every possible perfect cuboid falls into one of infinitely many numbered bins (f
 a bin is empty rules out every perfect cuboid in it, but cannot settle the whole problem.
 
 <figure>
-  <img src="{{ '/assets/img/fibers-101-150.svg' | relative_url }}" alt="Bar chart of the 2,542 bins with 101 ≤ m ≤ 150: 2,495 shown empty by eight kinds of test, 47 open.">
+  <img src="{{ '/assets/img/fibers-101-150.svg' | relative_url }}" alt="Bar chart of the 2,542 bins with 101 ≤ m ≤ 150: 2,497 shown empty by eight kinds of test, 45 open.">
   <figcaption>The 2,542 bins with 101 ≤ m ≤ 150, by the first test that shows each one empty
   (E3 curve 1,052; pair curves 592; E_2b curve 263, of which 5 by certified L-values; isogenous curves 180; pair L-values 39;
-  covering descent 292; covering L-values 10; quadratic Chabauty on the covering curves 67); 47 are open.
+  covering descent 292; covering L-values 10; quadratic Chabauty on the covering curves 69); 45 are open.
   A further 4 are excluded if a
   computation in the closed-source Magma system is correct (R-022). All of these are computer results; the
   tests are known methods. Details:
