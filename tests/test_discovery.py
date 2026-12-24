@@ -173,7 +173,12 @@ def test_formal_semantic_validators_pass_and_reject_invalid_prov():
 
 def test_datapackage_enforces_primary_and_foreign_keys(tmp_path: Path):
     dp = json.loads((ROOT / "data/datapackage.json").read_text(encoding="utf-8"))
+    tables = [r for r in dp["resources"] if r.get("format") == "csv"]
+    assert tables and all(r.get("type") == "table" for r in tables)
     for res in dp["resources"]:
+        if res.get("format") != "csv":          # JSON and JSON-lines files: no table schema
+            assert res.get("type") == "file" and res["format"] in ("json", "jsonl"), res["name"]
+            continue
         assert res["schema"].get("primaryKey"), f"{res['name']} missing primaryKey"
         assert res.get("dialect", {}).get("csv", {}).get("delimiter") == ","
 
