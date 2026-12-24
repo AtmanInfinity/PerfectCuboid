@@ -8,7 +8,7 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 
 ## [Unreleased]
 
-## [0.2.0] - 2026-12-23
+## [0.2.0] - 2026-12-24
 
 Release notes: [`docs/releases/v0.2.0.md`](docs/releases/v0.2.0.md).
 
