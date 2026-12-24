@@ -15,6 +15,7 @@ This repository holds the project's results, the computer-checked proofs and dat
 them, and plain-language posts about each milestone.
 
 - **Website and posts:** <https://atmaninfinity.github.io/PerfectCuboid/>
+- **Census and the tests in plain words:** [census](https://atmaninfinity.github.io/PerfectCuboid/census.html), [how the tests work](https://atmaninfinity.github.io/PerfectCuboid/methods.html)
 - **How the project works:** [docs/program.md](docs/program.md)
 - **Every result and its status:** [results/ledger.json](results/ledger.json)
 

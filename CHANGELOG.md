@@ -81,6 +81,8 @@ Release notes: [`docs/releases/v0.2.0.md`](docs/releases/v0.2.0.md).
 
 ### Changed
 
+- Website: a Census page (the per-range table, both charts and the open-fiber lists), a page that
+  explains each test in plain words, and a post for this release.
 - A second progress chart, for 151 ≤ m ≤ 250 (`site/assets/img/fibers-151-250.svg`), on the README
   and the website; `tools/make_site_figures.py` takes the range as an optional argument.
 - The README opens its status section with the census at a glance: a table of fibers, settled

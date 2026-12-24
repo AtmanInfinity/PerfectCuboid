@@ -34,14 +34,8 @@ a bin is empty rules out every perfect cuboid in it, but cannot settle the whole
   <a href="{{ '/results.html' | relative_url }}">results</a> R-013, R-015, R-016, R-020, R-021, R-022, R-025, R-029, R-030 and R-032.</figcaption>
 </figure>
 
-<figure>
-  <img src="{{ '/assets/img/fibers-151-250.svg' | relative_url }}" alt="Bar chart of the 8,125 bins with 151 ≤ m ≤ 250: 7,574 shown empty by six kinds of test, 551 open.">
-  <figcaption>The 8,125 bins with 151 ≤ m ≤ 250, counted the same way (pair curves 3,780; E_2b curve 1,243;
-  isogenous curves 990; pair L-values 111; covering descent 1,418; covering L-values 32); 551 are open.
-  Quadratic Chabauty has not yet been run on this range, and the L-value run on its largest curves
-  continues. Details: <a href="{{ '/results.html' | relative_url }}">results</a> R-023, R-024,
-  R-026 to R-028, R-031 and R-033.</figcaption>
-</figure>
+The bins with 151 ≤ m ≤ 250, the full table and the lists of open bins are on the
+[Census](census.html) page; [How the tests work](methods.html) explains each test in plain words.
 
 - [How this work is done](about.html): who does what, and why you don't have to trust us.
 - [All results](results.html): every claim and its status.
