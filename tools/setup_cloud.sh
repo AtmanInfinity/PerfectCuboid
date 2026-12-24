@@ -5,7 +5,7 @@
 #
 #     bash tools/setup_cloud.sh                  # Python packages, then a short self-test
 #     bash tools/setup_cloud.sh --extras         # also the cross-check tools and the AI-math servers
-#     bash tools/setup_cloud.sh --extras --lean  # also Lean 4 and Mathlib for lean/ (needs ~9 GB)
+#     bash tools/setup_cloud.sh --extras --lean  # also Lean 4 and Mathlib for lean/ (needs ~12 GB)
 #
 # --lean installs elan and the toolchain in lean/lean-toolchain, then fetches Mathlib's build cache
 # (`lake exe cache get`) and builds lean/. lean/apcheck/ has its own pins (lean/apcheck/README.md)
