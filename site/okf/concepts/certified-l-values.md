@@ -39,7 +39,7 @@ sources:
   title: Certified L-value error bounds
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/math/certified-l-values.md
   x-pc-path: docs/math/certified-l-values.md
-  x-pc-sha256: 54ecd2bb7e849ef4cfaab7f154a350ac9cabd768a054f5e56be8e59011000469
+  x-pc-sha256: ada051950d59f873c48960cf8e544dd39a5ae134e1cdf0dd2e41530093c3071b
 - id: r018-csv
   title: R-018 covering-curve certified L-values
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/covering_lcert_m101_150.csv
