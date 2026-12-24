@@ -57,6 +57,11 @@ of them. The open lists are in `data/census/open_fibers_*.csv`.
        alt="Bar chart of the 2,542 bins with 101 ≤ m ≤ 150: 2,487 shown empty by eight kinds of test, 55 open.">
 </p>
 
+<p align="center">
+  <img src="site/assets/img/fibers-151-250.svg" width="640"
+       alt="Bar chart of the 8,125 bins with 151 ≤ m ≤ 250: 7,574 shown empty by six kinds of test, 551 open.">
+</p>
+
 The fiber census depends on Peschmann's reduction (arXiv:2604.28072), which is a preprint
 and has not been peer reviewed or formalized. Results that depend on it are labelled that way.
 

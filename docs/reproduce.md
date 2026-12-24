@@ -169,6 +169,13 @@ certified.
 ## Site figure
 
     python3 tools/make_site_figures.py r019.csv site/assets/img/fibers-101-150.svg
+    python3 src/fiber_status.py 151 250 r033.csv \
+        --pair-census data/census/pair_census_m151_250.csv \
+        --e2-census data/census/e2_census_undecided_m151_250.csv \
+        --isogeny-rank data/census/isogeny_rank_m151_250.csv \
+        --covering data/census/covering_m151_250.csv data/census/covering_etr_m151_250.csv \
+        --lcert data/lvalues/lcert_c18_batch{1,2,3,4}_m151_250.csv        # 7,574 settled, 551 open
+    python3 tools/make_site_figures.py r033.csv site/assets/img/fibers-151-250.svg "151 ≤ m ≤ 250"
 
 The illustration `site/assets/img/perfect-cuboid.svg` is drawn by hand (SVG source).
 

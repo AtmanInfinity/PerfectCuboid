@@ -1,6 +1,7 @@
 """Draw the site's progress chart from a fiber-status table (src/fiber_status.py).
 
     python3 tools/make_site_figures.py STATUS.csv site/assets/img/fibers-101-150.svg
+    python3 tools/make_site_figures.py STATUS.csv site/assets/img/fibers-151-250.svg "151 ≤ m ≤ 250"
 
 Each fiber is counted once, under the first test in ORDER that settles it. Colours follow
 docs/conventions/site.md. Needs matplotlib (version recorded in docs/reproduce.md).
@@ -40,7 +41,7 @@ def counts(path):
     return out, len(rows)
 
 
-def draw(path_in, path_out):
+def draw(path_in, path_out, range_label="101 ≤ m ≤ 150"):
     c, total = counts(path_in)
     settled = sum(c)
     plt.rcParams.update({
@@ -61,6 +62,8 @@ def draw(path_in, path_out):
         mid = left + k / 2
         if k >= 250:
             display = "covering\ndescent" if label == "covering descent" else label
+            if total >= 4000 and k < 0.2 * total:  # the wider chart has narrower wide segments
+                display = display.replace(" ", "\n", 1)
             ax.text(mid, 1.18, f"{display}\n{k:,}", ha="center", va="bottom", color=INK)
         else:
             narrow_slots.append((mid, label, k))
@@ -83,6 +86,8 @@ def draw(path_in, path_out):
             y_top, tx, ha, text = 3.35, mid, "center", f"{label} ({k:,})"
         elif n_narrow == 3 and idx == 2:
             y_top, tx, ha, text = 2.35, total, "right", f"covering\nL-values ({k:,})"
+        elif idx == n_narrow - 1 and mid > 0.85 * total:  # last callout near the right edge
+            y_top, tx, ha, text = 3.35, mid - 12, "right", f"{label} ({k:,})"
         else:
             y_top = 2.45 + 0.8 * (idx % 2)
             tx = mid - 12 if idx == 0 else mid + 12
@@ -98,8 +103,10 @@ def draw(path_in, path_out):
     ax.set_xlim(0, total)
     ax.set_ylim(0, 4.35)
     ax.set_yticks([])
-    ax.set_xticks([0, 500, 1000, 1500, 2000, total], ["0", "500", "1,000", "1,500", "2,000", f"{total:,}"])
-    ax.set_xlabel("bins (fibers) with 101 ≤ m ≤ 150", color=INK)
+    step = 500 if total < 4000 else 2000
+    ticks = [t for t in range(0, total, step) if total - t > step / 3] + [total]
+    ax.set_xticks(ticks, [f"{t:,}" for t in ticks])
+    ax.set_xlabel(f"bins (fibers) with {range_label}", color=INK)
     for side in ("left", "right", "top"):
         ax.spines[side].set_visible(False)
     ax.set_title(f"{settled:,} of {total:,} bins are shown to hold no perfect cuboid; {open_n:,} are open",
@@ -110,6 +117,6 @@ def draw(path_in, path_out):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    if len(sys.argv) not in (3, 4):
         sys.exit(__doc__)
     draw(*sys.argv[1:])

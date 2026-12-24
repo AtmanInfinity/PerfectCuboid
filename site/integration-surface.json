@@ -22,7 +22,7 @@
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "67ea0c33796b0ebfef2c45770d0139e51ec24bcbc822d0255baa42edbc8861ed"
+      "sha256": "1e9b7a308333118689e633d74981e59d8f75fb94a9dafcaf29ec92a81a0d0eb7"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
@@ -32,7 +32,7 @@
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "8043b1d61ef731dc6fb2a33faff6a58421a7e26678ff226fbd23eed242e46a5e"
+      "sha256": "b7db2961af210f2eb102a45b181b535833fe0abf1e4db676d84d77eba94affbe"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -108,7 +108,7 @@
       "id": "reproduce",
       "path": "docs/reproduce.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/reproduce.md",
-      "sha256": "0148457c096141a0668f80446a729a90f6bc31896be3ccb703ed50fdae7b564f",
+      "sha256": "1102866d69c5bf6f75ccdec9b30d3e2fbb3f501656448162c391cf122d5bf30e",
       "purpose": "Exact software versions and commands to reproduce every recorded result."
     }
   ],
