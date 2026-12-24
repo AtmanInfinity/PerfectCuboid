@@ -24,7 +24,7 @@
   },
   "codemeta": {
     "path": "codemeta.json",
-    "sha256": "c413361bc9b0b2ec4260f1bbc4658662caccbb400c45cbfef63be68eb5021891"
+    "sha256": "b0e9ad13d1a2bc2fd4d748a0655d85dfb48927216dbe53049f0cc0dfca5b3e3f"
   },
   "sbom": {
     "path": "site/sbom.cdx.json",
@@ -114,7 +114,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "GOVERNANCE",
-      "sha256": "71eb96c18250175ec462c2c897569cdea008feb6f63265ccb5f50ed087f43f64"
+      "sha256": "3e21567c83ee44647e62989874d8e64fb3c2e50994c4deb210526738ba06fde1"
     },
     {
       "id": "concepts/agent-citizenship",

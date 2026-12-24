@@ -1,9 +1,11 @@
 # Checked a_p: certificates for the coefficients of the L-value sums
 
-Status: **specification; not yet implemented.** Nothing here changes a result. Today every a_p
-used by `src/lcert` comes from `src/lcert/apgen.c` (proved by the argument in
-[certified-l-values.md](certified-l-values.md#computing-a_p), tested against PARI) or from PARI.
-This note specifies how to have a machine-checked proof of each a_p instead.
+Status: **implemented as a check on samples.** The checker is in
+[`lean/apcheck/`](../../lean/apcheck/README.md) and is used on samples of primes and on all small
+primes, not on every prime of a long sum (it takes about 8.5 ms per prime near 10⁹). Nothing here
+changes a result: every a_p used by `src/lcert` comes from `src/lcert/apgen.c` (proved by the
+argument in [certified-l-values.md](certified-l-values.md#computing-a_p), tested against PARI and
+Sagebrush) or from PARI. This note specifies how each a_p can have a machine-checked proof.
 
 ## Idea
 
