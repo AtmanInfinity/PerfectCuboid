@@ -117,6 +117,19 @@ directed power is an upper bound, and every certified row in `data/lvalues/` sti
 exact T. `tests/test_lcert.py`: the published value of L(11a1, 1); agreement with PARI's `ellL1` on 14a1,
 15a1, 27a1, 36a1 and a cuboid pair curve; 389a1 (rank 2) is not certified; root number −1 is refused.
 
+**How strong the a_p checks are.** `tools/mutate_apgen.py` changes `src/lcert/apgen.c` in one place at a
+time (an operator swapped or a small constant moved by one; 678 such changes in the code) and runs each
+version on three curves with torsion 4, 8 and 16, with and without the roots of the short model and
+with the torsion hint lowered, on all primes up to 1.1 × 10⁶ and a window near 2 × 10⁹, plus seven
+arguments it must refuse. On 2026-12-23, 432 of the 678 changes were caught (wrong a_p, a refusal,
+a crash or a timeout). Of the 246 that were not, 151 are in code whose role is to allocate, retry,
+fail or parse rather than to compute a value (buffer and segment sizes 62, retries and failure paths 59, argument handling 23,
+the random choice of points 6, hash-table bookkeeping 1), and 95 lie in arithmetic or search code. Many of these touch cases that the inputs never reach
+(for example `u ≥ P` versus `u > P` in the Montgomery reduction differs only when u equals P). The tool
+prints each surviving change, for a closer look. This measures the tests; it is not a proof: the
+correctness of apgen rests on the argument above and on the comparison with PARI and Sagebrush
+(`src/ap_crosscheck.py`).
+
 ## History
 
 Rows computed before 2026-12-18 used `expl` for each term and an allowance of 10⁻¹² Σ|terms|, which
