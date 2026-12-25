@@ -1,4 +1,7 @@
 """src/modular_scan.py reproduces the classical divisibility conditions (lean/PerfectCuboid/Div*.lean)."""
+import pytest
+
+pytest.importorskip("numpy")
 from modular_scan import scan
 
 
