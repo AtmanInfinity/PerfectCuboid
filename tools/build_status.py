@@ -17,7 +17,7 @@ from test_r020_counts import _r020_status
 from test_r030_counts import EXTRA
 from test_r034_counts import PROVED
 from test_r042_counts import status as _status_151_250
-from test_r044_counts import status as _status_2_100
+from test_r045_counts import status as _status_2_100
 
 
 def write(status, path):

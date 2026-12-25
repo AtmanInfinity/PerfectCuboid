@@ -1,0 +1,6 @@
+m,n,family,p,prec,terms,sat_B,effort,ell_max,M1,M2,candidates_old,candidates,same_as_old,final_surv,seconds,excluded,note
+87,28,X_pm,19,14,20,100,1,20001,722,1444,352,352,True,0,4.2,True,
+40,1,X_muv,11,14,20,100,1,20001,242,242,1424,1424,True,0,5.5,True,
+83,54,X_puv,19,14,20,100,1,20001,2888,1083,8136,8136,True,0,238.9,True,
+61,14,X_puv,11,14,20,100,1,20001,242,121,664,664,True,0,4.2,True,
+79,58,X_puv,11,14,20,100,1,20001,121,121,448,448,True,0,13.2,True,

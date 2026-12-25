@@ -1,0 +1,6 @@
+m,n,family,p,prec,terms,sat_B,effort,sieve_primes,excluded
+40,1,X_muv,11,14,20,100,1,20000,False
+61,14,X_puv,11,14,20,100,1,20000,False
+79,58,X_puv,11,14,20,100,1,20000,False
+83,54,X_puv,19,14,20,100,1,20000,False
+87,28,X_pm,19,14,20,100,1,20000,False
