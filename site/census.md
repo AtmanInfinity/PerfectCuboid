@@ -21,9 +21,10 @@ The census is kept in bands of 100 values of m.
 | **101–300** | **16,241** | **10,080** | **587** | **5,574** | **94.5 %** |
 
 In 101–200, 4 of the 283 open fibers are also excluded if a computation in the closed-source Magma
-system is correct (result R-022). All of these are computer results made with known methods. They
-depend on Peschmann's sorting of perfect cuboids into fibers, which is a preprint and has not been
-peer reviewed.
+system is correct (result R-022). The sorting of perfect cuboids into fibers (master-tuple
+reduction, Theorem 2.4 of Peschmann) and the algebraic face-exclusion and curve-equivalence
+reductions are machine-checked in Lean 4 (results R-039 and R-040); the per-fiber exclusions
+themselves are computer results made with known methods.
 
 <figure>
   <img src="{{ '/assets/img/fibers-bands.svg' | relative_url }}" alt="Bar chart of the census in bands of 100: 2–100, 2,009 of 2,040 re-checked here; 101–200, 5,833 of 6,116 shown empty and 283 open; 201–300, 4,247 shown empty, 304 open and 5,574 not started.">
@@ -33,11 +34,11 @@ peer reviewed.
 ## 2–100
 
 Every fiber with m ≤ 100 was shown empty by Peschmann and by Cipollini. This project has checked
-2,009 of the 2,040 again with its own code (results R-008, R-010, R-035 and R-037); the other 31
-rest on their work alone for now.
+2,009 of the 2,040 again with its own code (results R-008, R-010, R-035 and R-037), including all
+1,072 fibers settled by Peschmann; the other 31 rest on Cipollini's work alone for now.
 
 <figure>
-  <img src="{{ '/assets/img/fibers-map-m2-100.svg' | relative_url }}" alt="Map of the 2,040 bins with m ≤ 100: 2,009 re-checked here, by the E3 curve, by the tests used above m = 100 or by quadratic Chabauty on covering curves, and 32 settled only in earlier work (amber).">
+  <img src="{{ '/assets/img/fibers-map-m2-100.svg' | relative_url }}" alt="Map of the 2,040 bins with m ≤ 100: 2,009 re-checked here, by the E3 curve, by the tests used above m = 100 or by quadratic Chabauty on covering curves, and 31 settled only in earlier work (amber).">
   <figcaption>The 2,040 fibers with 2 ≤ m ≤ 100, coloured by how this project re-checked them;
   amber: not yet re-checked here.</figcaption>
 </figure>

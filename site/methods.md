@@ -12,9 +12,10 @@ way of proving that. The words in *italics* are explained in the [glossary](glos
 
 On each face of a box, two edges and the diagonal across it form a right triangle with
 whole-number sides. An ancient formula, Euclid's, describes every such triangle by a pair of
-whole numbers, m and n, so the box itself fixes them. A published method by Peschmann sorts the
+whole numbers, m and n, so the box itself fixes them. Peschmann's master-tuple reduction sorts the
 possible perfect cuboids into fibers, one for each allowed pair (m, n), and gives each fiber its
-curves. That method is a preprint and has not been peer reviewed.
+curves; that sorting and the algebraic face-exclusion and curve-equivalence reductions are now
+machine-checked in Lean 4 (results R-039 and R-040).
 
 ## The tests, in the order they are tried
 

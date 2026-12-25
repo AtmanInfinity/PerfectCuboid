@@ -30,17 +30,49 @@ edges in ratio U : V.
 4. So the four points of step 2 are all the rational points of Q_AB, and none has t ≠ 0,
    contradicting step 1. ∎
 
-## Relation to Peschmann's curve E3
+## Relation to Peschmann's curves E3 and E_uV
 
-For U = m² − n², V = 2mn, W = m² + n², the Jacobian of Q_VW is the curve E3 of Peschmann
-(arXiv:2604.28072), y² = x(x − (m − n)⁴)(x − (m + n)⁴). This was checked by comparing
-minimal models on 60 random fibers with 101 ≤ m ≤ 150. Every fiber that the ledger records
-as excluded by E3 (rank 0, torsion 4) is therefore excluded by this argument alone.
+For U = m² − n², V = 2mn, W = m² + n², the quartic Q_VW : z² = (t² + V²)(t² + W²) is
+birationally equivalent over Q to Peschmann's quartic
+E_3 : Y² = (V² w² + 4U²)(W² w² + 4U²) [peschmann2026b] via the explicit rational involution
 
-## Dependencies
+    w = 2U / t,   Y = 4U² z / t²     (inverse: t = 2U / w,   z = Y / w²)
 
-The argument uses only the standard facts that a genus-1 curve with a rational point is
-isomorphic to its Jacobian, and the rank and torsion computations themselves. Rank 0 is
+on t ≠ 0, w ≠ 0, and its Jacobian Weierstrass model y² = x(x − (W + V)²)(x − (W − V)²) is
+identically Peschmann's E_3 : y² = x(x − (m + n)⁴)(x − (m − n)⁴) since W + V = (m + n)² and
+W − V = (m − n)². This equivalence is proved symbolically for all fibers in
+`lean/PerfectCuboid/CurveEquivalences.lean` (`e3_qvw_birational`), replacing the earlier
+60-fiber numerical spot check. Every fiber that the ledger records as excluded by E_3
+(rank 0, torsion 4) is therefore excluded by this argument alone.
+
+Likewise, Peschmann's quartic E_uV : Y² = (V² u² + 4(U² − V²))(W² u² − 4V²) maps birationally
+to the Weierstrass cubic y² = x(x² − 2bx + b² − 4ac) with a = V²W², b = 4(U⁴ − 2V⁴),
+c = −16V²(U² − V²), whose dual 2-isogenous curve y₁² = x₁(x₁² + bx₁ + ac) is isomorphic over Q
+to E_2b via x₁ = 4(X₀ + V⁴), y₁ = 8Y₀, X = X₀ − U²V² (`euv_to_weierstrass` and
+`euv_dual_two_isogeny_is_e2b` in `lean/PerfectCuboid/CurveEquivalences.lean`). Thus E_uV and
+E_2b are 2-isogenous over Q on every fiber (and hence have the same Mordell–Weil rank). In
+addition, `euv_six_finite_points_and_no_lift` proves purely algebraically that E_uV carries six
+distinct finite rational points (±2, ±4U²) and (±2V/W, 0) (eight projective points including
+∞_±) and that (±2V/W)² − 4 = −4U²/W² < 0 is never a rational square.
+
+## Lean 4 formalizations and dependencies
+
+The algebraic reductions behind the fiber census are machine-checked in Lean 4 (using only Lean's
+standard axioms `propext`, `Classical.choice`, `Quot.sound`):
+
+- `lean/PerfectCuboid/MasterTupleReduction.lean` (`R-039`): proves the unique-odd-edge lemma,
+  master-tuple parametrization (Theorem 2.4 of [peschmann2026b]), uniqueness, scaling Lemma 2.5,
+  and the fiber-census reduction corollary (every perfect cuboid has two edges in ratio
+  `(m² − n²) : 2mn` for an admissible fiber `(m, n)`).
+- `lean/PerfectCuboid/FaceExclusion.lean` (`R-040`): proves the exact birational equivalence
+  between `Q_AB` and the Weierstrass cubic `E_AB : y² = x(x − (A + B)²)(x − (A − B)²)`,
+  non-vanishing of `x` and `y` for `t ≠ 0`, pairwise distinctness of the three 2-torsion points,
+  and the face-exclusion theorem (`face_exclusion_of_no_y_ne_zero`).
+- `lean/PerfectCuboid/CurveEquivalences.lean` (`R-040`): proves `E_3 ≅ Q_VW`, `E_uV ~_2 E_2b`,
+  the cuboid-to-`E_2b` 4-square condition, non-squareness of the finite `X`-coordinates of
+  `2·E_2b(Q)_tors`, and the six-point / no-lift theorem on `E_uV`.
+
+What remains outside the Lean kernel are the per-fiber rank and torsion certifications: rank 0 is
 established either by 2-descent (PARI `ellrank`, or the exact certificates in
 `reports/reviews/2026-12-17-chatgpt-abc-and-descent/descent/`) or by L(E, 1) ≠ 0 together with
 the theorems of Gross–Zagier [grosszagier1986] and Kolyvagin [kolyvagin1988], with modularity [bcdt2001].
@@ -58,9 +90,11 @@ E_pqr: Y² = (X + p)(X + q)(X + r):
 - E_2a, with (p, q, r) = (U², V², W²), through X = t², Y = w;
 - E_2b, with (p, q, r) = (V²W², U²W², U²V²), through X = (UVW / t)², Y = U²V²W² w / t³.
 
-Both identities were checked symbolically in PARI. In each case the image point has X equal to
-a nonzero rational square. So if E_pqr(Q) has rank 0 and none of its torsion points has X equal
-to a nonzero rational square, there is no perfect cuboid with two edges in ratio U : V.
+Both identities were checked symbolically in PARI, and the cuboid-to-`E_2b` map and 4-square
+condition are proved in `lean/PerfectCuboid/CurveEquivalences.lean` (`cuboid_to_e2b_four_squares`).
+In each case the image point has X equal to a nonzero rational square. So if E_pqr(Q) has rank 0
+and none of its torsion points has X equal to a nonzero rational square, there is no perfect
+cuboid with two edges in ratio U : V.
 
 E_2a never gives an exclusion in our data: on all 898 fibers checked its torsion has order 4
 (only the points with Y = 0), so the point (0, UVW) has infinite order and the rank is at least 1.
@@ -79,9 +113,10 @@ squares lies in 2E(Q) (the standard 2-descent criterion). So the point lies in 2
 For every fiber, E_2b(Q) contains the point Q₈ = (VW·UW + VW·UV + UW·UV, (VW + UW)(VW + UV)(UW + UV))
 of order 8, with 2Q₈ = (0, ±U²V²W²) and 4Q₈ = (−U²V², 0); together with T = (−V²W², 0) it
 generates a subgroup Z/2 × Z/8. These are identities of rational functions in m and n, checked
-by `src/e2b_torsion.py`. Since 4Q₈ ≠ T, the subgroup is Z/2 × Z/8, which by Mazur's theorem [mazur1977] is
-the whole torsion subgroup. Hence 2·E_2b(Q)_tors = {O, 2Q₈, 4Q₈, 6Q₈}, whose X-coordinates are
-∞, 0, −U²V² and 0: none is a nonzero square.
+by `src/e2b_torsion.py` and `lean/PerfectCuboid/E2bTorsion.lean`. Since 4Q₈ ≠ T, the subgroup is
+Z/2 × Z/8, which by Mazur's theorem [mazur1977] is the whole torsion subgroup. Hence
+2·E_2b(Q)_tors = {O, 2Q₈, 4Q₈, 6Q₈}, whose X-coordinates are ∞, 0, −U²V² and 0: none is a nonzero
+square (`e2b_doubled_torsion_not_nonzero_square` in `lean/PerfectCuboid/CurveEquivalences.lean`).
 
 Therefore, for every fiber: **if E_2b(Q) has rank 0, the fiber contains no perfect cuboid.**
 No torsion check is needed fiber by fiber.

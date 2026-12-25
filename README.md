@@ -53,12 +53,13 @@ own code and extends the census beyond m = 100.
   <br><em>Figure 2. The census in bands of 100 values of m.</em>
 </p>
 
-A *fiber* is one bin (m, n) of Peschmann's reduction; a perfect cuboid would have to lie in one
-of them. The open lists are in `data/census/open_fibers_*.csv` and `data/census/not_reproved_m2_100.csv`.
+A *fiber* is one bin (m, n) of the master-tuple reduction (Theorem 2.4 of Peschmann,
+arXiv:2604.28072, now machine-checked in Lean 4 as `R-039`); a perfect cuboid would have to lie in
+one of them. The open lists are in `data/census/open_fibers_*.csv` and `data/census/not_reproved_m2_100.csv`.
 
 <p align="center">
   <img src="site/assets/img/fibers-map-m2-100.svg" width="900"
-       alt="Map of the 2,040 bins with m ≤ 100, each a square at (m, n): 359 re-proved here by 2-descent on the E3 curve, 468 by certified L-values of E3, 1,096 by descent on other curves, 43 by certified L-values of other curves, 43 by quadratic Chabauty on covering curves, and 31 settled by Peschmann and Cipollini and not yet re-proved here (amber).">
+       alt="Map of the 2,040 bins with m ≤ 100, each a square at (m, n): 359 re-proved here by 2-descent on the E3 curve, 468 by certified L-values of E3, 1,096 by descent on other curves, 43 by certified L-values of other curves, 43 by quadratic Chabauty on covering curves, and 31 settled by Cipollini and not yet re-proved here (amber).">
   <br><em>Figure 3. The bins with 2 ≤ m ≤ 100, all settled by earlier work: the 2,009 this project
   re-proved and how (R-008, R-010, R-035, R-037), and the 31 it has not yet re-proved (amber).</em>
 </p>
@@ -81,14 +82,16 @@ of them. The open lists are in `data/census/open_fibers_*.csv` and `data/census/
 
 | Area | What is here | Status |
 | --- | --- | --- |
-| Necessary conditions | Lean proofs of classical facts: some edge of every perfect cuboid is divisible by 3, 5, 7, 9, 11 and 19 (and by 16 when the cuboid is primitive), the conditions for 13, 17, 29 and 37, and Korec's condition on the space diagonal. Comparable formalizations exist elsewhere. | Machine-checked (Lean 4) |
+| Necessary conditions & reductions | Lean 4 proofs of classical divisibility facts (3, 5, 7, 9, 11, 13, 16, 17, 19, 29, 37), Korec's condition on the space diagonal, the master-tuple fiber reduction (`R-039`, Theorem 2.4 of arXiv:2604.28072), and the algebraic face-exclusion and curve-equivalence reductions (`R-040`). | Machine-checked (Lean 4) |
 | Euler bricks | The 416 primitive Euler bricks with odd edge below 1,000,000 (Rathbun, 2001); none is a perfect cuboid | Reproduction |
-| Fiber census, 2–100 | Reproduces two of Peschmann's counts (359 fibers by 2-descent and 468 by the L-value test) and re-proves 1,182 more of the fibers settled by Peschmann and Cipollini with the tests used above m = 100 and quadratic Chabauty on covering curves; 2,009 of 2,040 checked by the project's own code, 31 not yet | Reproduction |
+| Fiber census, 2–100 | Reproduces two of Peschmann's counts (359 fibers by 2-descent and 468 by the L-value test) and re-proves 1,182 more of the fibers settled by Peschmann and Cipollini with the tests used above m = 100 and quadratic Chabauty on covering curves; 2,009 of 2,040 checked by the project's own code (all 1,072 of Peschmann's fibers are re-proved here; the remaining 31 rest on Cipollini alone) | Reproduction |
 | Fiber census, 101–200 | A per-fiber table: 5,833 of 6,116 fibers shown to hold no perfect cuboid, using five factor curves and three covering curves per fiber (2-descent, isogenous curves, covering-class 2-Selmer sieve, certified L-values, and for m ≤ 150 quadratic Chabauty on the covering curves); 283 open, and 4 more excluded if a computation in the closed-source Magma system is correct. The methods are known; closely related tests for m ≤ 150 were run earlier by others (see the results page) | Computed; extends earlier work |
 | Fiber census, 201–300 | Computed up to m = 250: 4,247 of 4,551 fibers shown to hold no perfect cuboid by the same tests except quadratic Chabauty; 304 open; the 5,574 fibers with m > 250 not started. The L-value run on the largest curves continues | Computed; partial screen |
 
-The fiber census depends on Peschmann's reduction (arXiv:2604.28072), which is a preprint
-and has not been peer reviewed or formalized. Results that depend on it are labelled that way.
+The master-tuple fiber sorting (Theorem 2.4 of Peschmann, arXiv:2604.28072) and the algebraic
+face-exclusion and curve-equivalence reductions are machine-checked in Lean 4 (`R-039`, `R-040`).
+The per-fiber rank, certified L-value, covering-curve, and quadratic Chabauty exclusions remain
+computational results (`COMPUTATIONAL`) built on standard peer-reviewed theorems.
 
 ## How the bins are tested
 

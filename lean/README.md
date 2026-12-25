@@ -13,10 +13,13 @@ A correct build prints only `propext`, `Classical.choice` and `Quot.sound`
 | `Div3.lean` … `Div37.lean` | Perfect cuboids: divisibility by 3, 5, 7, 11, 13, 17, 19, 29, 37 | R-005 |
 | `Korec.lean` | Primitive perfect cuboids: no prime 4k+3 divides the space diagonal | R-006 |
 | `E2bTorsion.lean` | Polynomial identities for a point of order 8 on E_2b (the deduction is in the math note) | R-014 |
+| `MasterTupleReduction.lean` | Unique odd edge, master-tuple parametrization (Theorem 2.4), uniqueness, scaling, and fiber-census reduction | R-039 |
+| `FaceExclusion.lean` | Birational map `Q_AB ↔ E_AB` (exact twist), 2-torsion distinctness, and algebraic face-exclusion theorem | R-040 |
+| `CurveEquivalences.lean` | Exact `E_3 ≅ Q_VW`, `E_uV ~_2 E_2b`, cuboid-to-`E_2b` 4-square map, and algebraic `k = 0` on `E_uV` | R-040 |
 
 The checked a_p certificates are a separate package with its own pins: [`apcheck/`](apcheck/README.md).
 
-Toolchain: Lean 4.37.0; Mathlib pinned in `lakefile.toml` (only `Korec.lean` and `E2bTorsion.lean` use Mathlib).
+Toolchain: Lean 4.37.0; Mathlib pinned in `lakefile.toml` (used by `Korec.lean`, `E2bTorsion.lean`, `MasterTupleReduction.lean`, `FaceExclusion.lean`, and `CurveEquivalences.lean`).
 
 ```bash
 lake exe cache get
