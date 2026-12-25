@@ -34,7 +34,10 @@ def main(argv=None):
     for r in changed:
         kind = "new" if r["id"] not in old else "changed"
         print(f"  {r['id']} ({kind}): novelty {r.get('novelty', '?')}, status {r['status']}: {r.get('plain', r['title'])}")
-    hits = [r["id"] for r in changed if r.get("novelty") in MILESTONE]
+    # a milestone is a new result labelled new/extension, or an old one newly labelled so; a changed
+    # wording (a moved file, a corrected count) is listed but is not a milestone by itself
+    hits = [r["id"] for r in changed if r.get("novelty") in MILESTONE
+            and (r["id"] not in old or old[r["id"]].get("novelty") not in MILESTONE)]
     if hits:
         print(f"verdict: release milestone ({', '.join(hits)} labelled new or extension)")
     else:
