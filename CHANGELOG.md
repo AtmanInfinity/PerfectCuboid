@@ -8,6 +8,49 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 
 ## [Unreleased]
 
+### Added
+
+- `R-039` (`PROVED-LEAN`, `known`): Lean 4 formalization of the master-tuple reduction
+  (`lean/PerfectCuboid/MasterTupleReduction.lean`, Theorem 2.4 and Lemma 2.5 of Peschmann
+  `arXiv:2604.28072`).
+- `R-040` (`PROVED-LEAN`, `known`): Lean 4 formalization of the algebraic face-exclusion reduction
+  and curve equivalences (`FaceExclusion.lean`, `CurveEquivalences.lean`).
+- `R-041` (`PROVED-LEAN`, `known`): Lean 4 formalization of covering-class exclusions
+  (`CoveringExclusions.lean`: Gaussian-rational infinity class and `E_± → C_±`).
+- `R-042` (`COMPUTATIONAL`, `extension`): proved covering-curve quadratic Chabauty excludes 49 more
+  fibers in `151 ≤ m ≤ 250` (`28` in `151–200`, `21` in `201–250`), bringing the range to
+  `7,632 / 8,125` settled (`493` open).
+- `R-043` (`PROVED-LEAN`, `known`): Lean 4 formalization of the `ℚ(i)`-trace curve `E_tr`
+  reduction and twist invariance (`TraceCurve.lean`, 14 theorems).
+- `R-044` (`COMPUTATIONAL`, `reproduction`): deeper primes in proved covering-curve QC re-prove 2
+  more fibers with `m ≤ 100` (`(64, 49)` at `p = 59`, `(67, 66)` at `p = 107`), bringing
+  `2 ≤ m ≤ 100` to `2,011 / 2,040` re-proved (`29` remaining, all from Cipollini).
+- Rank-1 covering quotient scans across the 542 open fibers in `151 ≤ m ≤ 250`
+  (`data/census/jobs/rank1_scan_m151_200.jsonl`, `rank1_scan_m201_250.jsonl`).
+- External audits of Peschmann (`2026-12-25-peschmann-2604-28072-audit.md`), Umpolungfish
+  (`2026-12-25-umpolungfish-perfect-cuboid-audit.md`), and Reed
+  (`2026-12-25-reed-non-existence-audit.md`), plus novelty review
+  `2026-12-25-novelty-review-r042-r044.md`.
+- `tests/test_golden_library_pilots.py` (14 cross-checks, planted-mistake tests, and static Lean
+  auditor), `tests/test_r042_counts.py`, and `tests/test_r044_counts.py`.
+
+### Changed
+
+- Moved `https://github.com/google-deepmind/formal-conjectures/pull/10686` (merged 2026-12-25 at
+  `681f312c376c`) from `submitted_in` to `published_in` for `R-001`, `R-002`, and `R-005`.
+- Rewrote Rule 6 in `AGENTS.md` to scale worker concurrency to each machine's CPU and RAM budget;
+  refreshed `docs/program.md` (with separate future research targets: *Semiprimes* and *"Vibe
+  proving" and "vibe mathing"*), `docs/methods.md`, `docs/reproduce.md`, and `site/methods.md`.
+- Registered all 19 new Cycle 23–24 data files in `data/datapackage.json` and added
+  `data/census/magma_descent_c24_m2_100.jsonl` to `REUSE.toml` and `docs/license-content.md`.
+- Updated `references.bib` (`reed2026` concept DOI `10.5281/zenodo.18948630`, `umpolungfish2026`,
+  `formalconjectures2026`, and Peschmann audit sources).
+
+### Fixed
+
+- Aligned the triangle width of `site/assets/img/fibers-map-m2-100.svg` with the `101–200` and
+  `201–300` maps and corrected its final legend label to `literature only (Cipollini)`.
+
 ## [0.4.0] - 2026-12-25
 
 ### Added

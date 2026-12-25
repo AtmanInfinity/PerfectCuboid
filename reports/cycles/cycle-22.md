@@ -83,7 +83,7 @@ Implemented in `tests/test_golden_library_pilots.py` (10 pytest checks, all pass
 3. **Planted-mistake (mutation) checks:**
    - *Wrong quadratic twist:* `y² = x(x + (A + B)²)(x + (A − B)²)` on `(5, 2)` `uw` shares the
      exact same `j`-invariant (`55254534707337841/144875390625`) yet differs in `ellminimalmodel`,
-     proving our cross-model check catches sign/twist bugs.
+     proving the cross-model check catches sign/twist bugs.
    - *Dropped `A ≠ B`:* on `A = B = 3`, `(t, z) = (4, 25)` lies on `Q_{3,3}` with `phiX = 0`,
      confirming `A ≠ B` is non-vacuous in `forward_x_ne_zero`.
    - *Trivial `t = 0` point:* `(0, ±AB)` maps to `((A ∓ B)², 0)` with `y = 0`, confirming the

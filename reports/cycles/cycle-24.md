@@ -49,7 +49,7 @@ Perfect cuboid problem: **OPEN**.
 - `lake build` in `lean/`: 4,225 jobs OK; all 14 theorems in `TraceCurve.lean` depend only on `[propext, Classical.choice, Quot.sound]`.
 - `tests/test_golden_library_pilots.py`: 14 passed.
 - `tests/test_r042_counts.py`, `tests/test_r044_counts.py`, `tests/test_r037_counts.py`, `tests/test_r038_counts.py` validate all snapshots, exclusions, `other_classes == 0`, and bad-prime local sets.
-- `python3 tools/check_all.py` and `python3 tools/release_check.py`: recorded after commit.
+- `python3 tools/check_all.py`: all 12 checks passed (`pytest`: 467 passed, 2 skipped); `python3 tools/release_check.py`: `release milestone (R-042 labelled new or extension)`.
 
 ## 3. Next
 

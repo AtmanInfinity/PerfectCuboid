@@ -3961,12 +3961,12 @@
         {
           "kind": "report",
           "path": "reports/literature/2026-12-25-peschmann-2604-28072-audit.md",
-          "sha256": "33da4e3a9db54fe313168a70541581829b4fe34464fa931ff115aebf53256c83"
+          "sha256": "db4c096863ed0f7b673f16760831baa799505ce848b93d72b445df17d12022d9"
         },
         {
           "kind": "report",
           "path": "reports/cycles/cycle-22.md",
-          "sha256": "6e59a28d90dd856393aad3229c255ade6c0de255ca99a4c353faa1e61bfaae77"
+          "sha256": "8fdc309155aa08df5cd4f423843ca22fddde44ce9f4fee2a467cc0d93ea45c0e"
         }
       ],
       "first_cycle": 22,
@@ -4019,7 +4019,7 @@
         {
           "kind": "report",
           "path": "reports/cycles/cycle-22.md",
-          "sha256": "6e59a28d90dd856393aad3229c255ade6c0de255ca99a4c353faa1e61bfaae77"
+          "sha256": "8fdc309155aa08df5cd4f423843ca22fddde44ce9f4fee2a467cc0d93ea45c0e"
         }
       ],
       "first_cycle": 22,
@@ -4194,7 +4194,7 @@
         {
           "kind": "report",
           "path": "reports/cycles/cycle-24.md",
-          "sha256": "93792072b3d5f939042166c3fb8ccaf79ae938c1f145920025bd86d89bcda349"
+          "sha256": "a994110d13ac106d05e1b37a91b7ee3078bad6a2dfa82e86c9cf5865338cffd1"
         }
       ],
       "first_cycle": 24,
@@ -4242,7 +4242,7 @@
         {
           "kind": "report",
           "path": "reports/cycles/cycle-24.md",
-          "sha256": "93792072b3d5f939042166c3fb8ccaf79ae938c1f145920025bd86d89bcda349"
+          "sha256": "a994110d13ac106d05e1b37a91b7ee3078bad6a2dfa82e86c9cf5865338cffd1"
         }
       ],
       "first_cycle": 24,
@@ -4343,7 +4343,7 @@
         {
           "kind": "report",
           "path": "reports/cycles/cycle-24.md",
-          "sha256": "93792072b3d5f939042166c3fb8ccaf79ae938c1f145920025bd86d89bcda349"
+          "sha256": "a994110d13ac106d05e1b37a91b7ee3078bad6a2dfa82e86c9cf5865338cffd1"
         }
       ],
       "first_cycle": 24,

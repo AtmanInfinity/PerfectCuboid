@@ -14,8 +14,8 @@ On each face of a box, two edges and the diagonal across it form a right triangl
 whole-number sides. An ancient formula, Euclid's, describes every such triangle by a pair of
 whole numbers, m and n, so the box itself fixes them. Peschmann's master-tuple reduction sorts the
 possible perfect cuboids into fibers, one for each allowed pair (m, n), and gives each fiber its
-curves; that sorting and the algebraic face-exclusion and curve-equivalence reductions are now
-machine-checked in Lean 4 (results R-039 and R-040).
+curves; that sorting and the algebraic face-exclusion, curve-equivalence, covering-class, and
+`E_tr` trace-curve reductions are now machine-checked in Lean 4 (results R-039, R-040, R-041 and R-043).
 
 ## The tests, in the order they are tried
 
@@ -47,8 +47,8 @@ machine-checked in Lean 4 (results R-039 and R-040).
   [docs/reproduce.md](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/reproduce.md).
 - Results are checked by a second AI agent before they are published, and each result records
   which agents produced and checked it.
-- Classical facts about perfect cuboids are proved in Lean, a program that checks proofs line by
-  line.
+- Classical facts about perfect cuboids and the core algebraic fiber and covering reductions
+  (R-039, R-040, R-041, R-043) are proved in Lean, a program that checks proofs line by line.
 
 The precise mathematics of each test is in the project's
 [mathematical notes](https://github.com/AtmanInfinity/PerfectCuboid/tree/main/docs/math).

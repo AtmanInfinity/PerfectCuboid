@@ -254,6 +254,48 @@ a half minutes. `tests/test_r037_counts.py` checks the counts.
 `data/lvalues/lcert_c18_batch6_m151_250.csv` is the 9 curves of the run of `R-028` evaluated since
 `R-036`. `tests/test_r038_counts.py` checks the counts.
 
+## Lean 4 algebraic reductions (R-039, R-040, R-041, R-043)
+
+    cd lean && lake build
+    PYTHONPATH=src python3 -m pytest -q tests/test_golden_library_pilots.py
+
+Builds `MasterTupleReduction.lean` (`R-039`), `FaceExclusion.lean` and `CurveEquivalences.lean`
+(`R-040`), `CoveringExclusions.lean` (`R-041`), and `TraceCurve.lean` (`R-043`) with zero `sorry`
+and standard axioms only (`propext`, `Classical.choice`, `Quot.sound`), and runs the 14 Golden
+Library cross-checks and planted-mistake tests.
+
+## Proved covering-curve quadratic Chabauty on 151 ≤ m ≤ 250 (R-042)
+
+    python3 src/covering_qc_proved.py data/census/jobs/covering_qc_c24_m151_200.csv --candidates \
+        --covering data/census/covering_m151_250.csv \
+        --open data/census/jobs/undecided_after_r038_m151_250.csv \
+        --out data/census/covering_qc_proved_m151_200.csv --processes 2
+    python3 src/covering_qc_proved.py data/census/jobs/covering_qc_c24_m201_250.csv --candidates \
+        --covering data/census/covering_m151_250.csv \
+        --open data/census/jobs/undecided_after_r038_m151_250.csv \
+        --out data/census/covering_qc_proved_m201_250.csv --processes 2
+    python3 src/covering_qc_localsets.py data/census/covering_qc_localsets_m151_200.jsonl M,N,FAMILY ...
+    python3 src/covering_qc_localsets.py data/census/covering_qc_localsets_m201_250.jsonl M,N,FAMILY ...
+
+Excludes 28 of 32 ready fibers in `151–200` (`696` local-set rows) and 21 of 24 ready fibers (22
+specs) in `201–250` (`572` local-set rows), bringing `151 ≤ m ≤ 250` to `7,632` settled and `493`
+open (`data/census/open_fibers_m151_250.csv`). `tests/test_r042_counts.py` checks the counts.
+
+## Deeper primes on m ≤ 100 (R-044)
+
+    python3 src/covering_qc_proved.py data/census/jobs/covering_qc_c24_m2_100_deeper.csv --candidates \
+        --covering data/census/covering_m2_100.csv \
+        --open data/census/jobs/undecided_after_r037_m2_100.csv \
+        --generators data/census/generators_m2_100.csv \
+        --out data/census/covering_qc_proved_c24_m2_100.csv --processes 2
+    python3 src/covering_qc_localsets.py data/census/covering_qc_localsets_c24_m2_100.jsonl 64,49,X_puv 67,66,X_muv
+    python3 src/magma_descent.py data/census/jobs/magma_c24_84_47.csv data/census/magma_descent_c24_m2_100.csv
+
+Excludes `(64, 49)` (`X_puv`, `p = 59`) and `(67, 66)` (`X_muv`, `p = 107`), bringing `2 ≤ m ≤ 100`
+to `2,011` re-proved and `29` remaining (`data/census/not_reproved_m2_100.csv`). The Magma 4-descent
+on `(84, 47) uv` returned `bounds = 2 2 2` (inconclusive). `tests/test_r044_counts.py` checks the
+counts.
+
 ## Certified E3 L-values (R-010, R-011)
 
     python3 src/lcert_census.py data/lvalues/jobs/e3_lcert_m2_150_jobs.csv e3_lcert.csv
@@ -267,9 +309,9 @@ a half minutes. `tests/test_r037_counts.py` checks the counts.
     python3 tools/make_site_figures.py --band 201 300 250 site/assets/img/fibers-map-m201-300.svg st/status_m*.csv
 
 The census is shown in bands of 100 values of m; the third number of `--band` is the last m computed,
-and bins beyond it are drawn as not started. The status of 151 ≤ m ≤ 250 is built from
-`--lcert data/lvalues/lcert_c18_batch{1,...,6}_m151_250.csv` (7,583 settled, 542 open), that of
-m ≤ 100 from the inputs of R-037 (2,009 settled, 31 not yet).
+and bins beyond it are drawn as not started. The status of 151 ≤ m ≤ 250 is built from the inputs of
+`R-042` (`7,632` settled, `493` open), that of m ≤ 100 from the inputs of `R-044` (`2,011` settled,
+`29` not yet).
 
 The illustration `site/assets/img/perfect-cuboid.svg` is drawn by hand (SVG source).
 

@@ -16,7 +16,7 @@ third_party_license_check: open-license-verified
 - **Date:** 2026-12-25
 - **Baseline commit:** `1e0cfc1`
 - **Audited repository:** `https://github.com/AEjonanonymous/Non-existence-of-Perfect-Cuboids` at pinned commit `3ef0e4ba0b1efa0f774ab9e2e09f8e9b7b171d93` [reed2026].
-- **Freshness check (GitHub API, 2026-12-25):** **Unchanged** since our 2026-12-18 census (`pushed_at: 2026-10-07T12:58:49Z`, HEAD still `3ef0e4ba0b1efa0f774ab9e2e09f8e9b7b171d93`).
+- **Freshness check (GitHub API, 2026-12-25):** **Unchanged** since the 2026-12-18 census (`pushed_at: 2026-10-07T12:58:49Z`, HEAD still `3ef0e4ba0b1efa0f774ab9e2e09f8e9b7b171d93`).
 - **License check:** `CC-BY-4.0` (verified on GitHub API and in `README.md` line 62; `open-license-verified`).
 - **Associated Zenodo & Hexagon records:**
   - Concept record: `18948630` (`https://doi.org/10.5281/zenodo.18948630`)
@@ -38,7 +38,7 @@ third_party_license_check: open-license-verified
 
 ## 2. Zenodo identifier discrepancy resolved
 
-`README.md` line 70 cites `https://doi.org/10.5281/zenodo.18948631` (v1.0, created `2026-03-11`, no Lean file, PDF 266,932 B), even though the GitHub repository itself ships the later PDF (280,418 B) and `NoPerfectCuboids.lean` (2,872 B). Querying Zenodo's API confirms that `18948631` and `19074228` share the same concept record **`18948630` (`doi:10.5281/zenodo.18948630`)**, with `19074228` being the later revision carrying `No Perfect Cuboids.lean`. Our bibliography entry `reed2026` was already pointed at the right version (`19074228`); we have updated its note to also record concept DOI `10.5281/zenodo.18948630` and v1.0 `18948631`.
+`README.md` line 70 cites `https://doi.org/10.5281/zenodo.18948631` (v1.0, created `2026-03-11`, no Lean file, PDF 266,932 B), even though the GitHub repository itself ships the later PDF (280,418 B) and `NoPerfectCuboids.lean` (2,872 B). Querying Zenodo's API confirms that `18948631` and `19074228` share the same concept record **`18948630` (`doi:10.5281/zenodo.18948630`)**, with `19074228` being the later revision carrying `No Perfect Cuboids.lean`. The bibliography entry `reed2026` was already pointed at the right version (`19074228`); its note is now updated to also record concept DOI `10.5281/zenodo.18948630` and v1.0 `18948631`.
 
 ## 3. Claim-by-claim verdicts
 
@@ -57,7 +57,7 @@ third_party_license_check: open-license-verified
 
 ## 4. Independent Lean 4 check and missing implications
 
-Checking a copy of `NoPerfectCuboids.lean` under our project's Lean 4.37.0 [lean4] / Mathlib [mathlib2020] (`lake env lean` in `/tmp/ext_audit/lean_checks/ReedCheck.lean`, exit code `0`):
+Checking a copy of `NoPerfectCuboids.lean` under the project's Lean 4.37.0 [lean4] / Mathlib [mathlib2020] (`lake env lean` in `/tmp/ext_audit/lean_checks/ReedCheck.lean`, exit code `0`):
 
 - `parity_wall_consistency` → axioms `[propext, Classical.choice, Quot.sound]`
 - `perfection_locus_empty` → no axioms
@@ -73,6 +73,6 @@ To turn `no_perfect_cuboid_final` into a proof that no perfect cuboid exists, ev
 
 ## 5. Comparison with PerfectCuboid repository and recommendation
 
-- **Overlap / value:** None. The true modular statements are elementary mod-8 checks already surpassed by `lean/PerfectCuboid/Sixteen.lean` and `EulerBrickCore.lean`, and Halcke's brick is already formalized in `lean/PerfectCuboid/HalckeBrick.lean`. Nothing in [reed2026] bears on any of our open fibers in `m ≤ 100`, `101 ≤ m ≤ 200`, or `201 ≤ m ≤ 250`.
-- **Inaccessible / unverified items:** We did not run the external comparator binary (`comparator.live.lean-lang.org`), though we hashed `comparator/Challenge.lean` and `comparator/Solution.lean` locally. We audited the authoritative Zenodo `19074228` LaTeX zips directly rather than re-extracting text from the compiled PDFs.
+- **Overlap / value:** None. The true modular statements are elementary mod-8 checks already surpassed by `lean/PerfectCuboid/Sixteen.lean` and `EulerBrickCore.lean`, and Halcke's brick is already formalized in `lean/PerfectCuboid/HalckeBrick.lean`. Nothing in [reed2026] bears on any open fiber in `m ≤ 100`, `101 ≤ m ≤ 200`, or `201 ≤ m ≤ 250`.
+- **Inaccessible / unverified items:** Google Antigravity did not run the external comparator binary (`comparator.live.lean-lang.org`), though `comparator/Challenge.lean` and `comparator/Solution.lean` were hashed locally. The audit inspected the authoritative Zenodo `19074228` LaTeX zips directly rather than re-extracting text from the compiled PDFs.
 - **Recommendation:** **Close this lead as unproductive.** Do not adopt any lemma or script; preserve all current fiber statuses. No repository governance update is required.

@@ -136,14 +136,14 @@ def draw_band_map(paths, m1, m2, done_upto, path_out):
 
 def draw_map_m100(path, path_out):
     """The bins with m <= 100: which ones this project re-proved, and how, against those settled only in
-    the literature (Peschmann, Cipollini)."""
+    the literature (Cipollini; all 1,072 Peschmann fibers are re-proved here)."""
     _style("map100")
     groups = {"E3, 2-descent\n(R-008)": ("#332288", [], []),
               "E3, L-value\n(R-010)": ("#8a84cc", [], []),
               "other, descent\n(R-035)": ("#44aa99", [], []),
               "other, L-value\n(R-035, R-037)": ("#cc6677", [], []),
               "covering QC\n(R-037, R-044)": ("#882255", [], []),
-              "literature only\n(Pesch., Cip.)": (EARLIER, [], [])}
+              "literature only\n(Cipollini)": (EARLIER, [], [])}
     keys = list(groups)
     st = read_status([path])
     for (m, n), tests in st.items():
