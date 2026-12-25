@@ -6,12 +6,12 @@
   "updated": "2026-12-25",
   "repository": "https://github.com/AtmanInfinity/PerfectCuboid",
   "index_path": "site/okf/index.md",
-  "index_sha256": "48f8b563c9bfde647257d1a422a807351f865b393c884d668e8992b5130ae077",
+  "index_sha256": "981cbce2aa17997241b1619ff79eb967988a797d01ca67061a624ae6e13439c7",
   "ledger": {
     "path": "results/ledger.json",
-    "sha256": "5a41ba52791e03d8ffb7f755fbe1a5373ddcaf6f8de7c8326248cd2fbd960262",
-    "total_results": 38,
-    "latest_id": "R-038"
+    "sha256": "55ca4db9918c5b3e0672e8650fcf653b18771f337bbfbb6c74103c06b84473d2",
+    "total_results": 40,
+    "latest_id": "R-040"
   },
   "datapackage": {
     "path": "data/datapackage.json",
@@ -20,7 +20,7 @@
   },
   "prov_graph": {
     "path": "site/provenance/prov.jsonld",
-    "sha256": "fbb7b0fb41d33cefdf543691ccb55bd16d6b84f03339c858a528fb5e841c3e63"
+    "sha256": "a2db39d6bbc2da9147e9e62f2ed125bd486cefcaecdff47e48f77d0ef28650d6"
   },
   "codemeta": {
     "path": "codemeta.json",
@@ -44,7 +44,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "MIXED-TAGGED",
-      "sha256": "46528a057d74f990a2b23c621fe847b268838c805cb4c882e22a5102ed7fff08"
+      "sha256": "dfa15d89dedc4dcc7f1dcb7d2525d4f05f82e976e7bb09690d6993f743c3d009"
     },
     {
       "id": "concepts/data-package",
@@ -114,7 +114,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "GOVERNANCE",
-      "sha256": "3fcdd82d09d0d8d335889dd3e91fdaf97563da05aeab7132bb05fe730361a948"
+      "sha256": "e6591e2fa17712a0ae11cb48925783d2555b10da477aacfd53c6b19994493415"
     },
     {
       "id": "concepts/agent-citizenship",

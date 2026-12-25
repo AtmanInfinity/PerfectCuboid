@@ -96,6 +96,11 @@
       "rdfs:label": "Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode) (covering sieve, E_+/E_- census, code)"
     },
     {
+      "@id": "pc:agent/google-antigravity-model-orchestrator-gemini-neon-reasoning-high",
+      "@type": "prov:SoftwareAgent",
+      "rdfs:label": "Google Antigravity, model Orchestrator Gemini Neon, reasoning High"
+    },
+    {
       "@id": "pc:software/cypari2",
       "@type": "prov:SoftwareAgent",
       "rdfs:label": "cypari2 2.2.9",
@@ -1032,7 +1037,7 @@
       "rdfs:label": "docs/math/face-exclusion.md",
       "pc:kind": "report",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/math/face-exclusion.md",
-      "pc:sha256": "b2ac86b68558de2238e2aaa78adc0d9a9cca538c5e0458ec9c40133f02a45376"
+      "pc:sha256": "535e76bc7f1ebf86609fc1ad224d3e3d036377c9dc8629cd0712f10c41c99395"
     },
     {
       "@id": "pc:file/docs/math/parity-triage.md",
@@ -1041,6 +1046,14 @@
       "pc:kind": "report",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/math/parity-triage.md",
       "pc:sha256": "860330ab42247d516696e0d6cffdd760ff8d75268f5eb54cd891b8a658f4ef61"
+    },
+    {
+      "@id": "pc:file/lean/PerfectCuboid/CurveEquivalences.lean",
+      "@type": "prov:Entity",
+      "rdfs:label": "lean/PerfectCuboid/CurveEquivalences.lean",
+      "pc:kind": "lean",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/lean/PerfectCuboid/CurveEquivalences.lean",
+      "pc:sha256": "a54fe17436fb16d81a592b108ef65ac9849fab10a3404a2f71f7d13984366b8b"
     },
     {
       "@id": "pc:file/lean/PerfectCuboid/Div11.lean",
@@ -1131,6 +1144,14 @@
       "pc:sha256": "c49e12fda454cef40871bdfc10743995e6da8b0b5a013d21ed4d71fcaed12a28"
     },
     {
+      "@id": "pc:file/lean/PerfectCuboid/FaceExclusion.lean",
+      "@type": "prov:Entity",
+      "rdfs:label": "lean/PerfectCuboid/FaceExclusion.lean",
+      "pc:kind": "lean",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/lean/PerfectCuboid/FaceExclusion.lean",
+      "pc:sha256": "24c4dcbe5c18e952f2512e8376fe0708de344a7bcdefc25ff265961170a36c72"
+    },
+    {
       "@id": "pc:file/lean/PerfectCuboid/HalckeBrick.lean",
       "@type": "prov:Entity",
       "rdfs:label": "lean/PerfectCuboid/HalckeBrick.lean",
@@ -1145,6 +1166,14 @@
       "pc:kind": "lean",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/lean/PerfectCuboid/Korec.lean",
       "pc:sha256": "bcf126f83f427940795c34cfff5ce77600b66157dcbddb3147e0f6166d9e7f94"
+    },
+    {
+      "@id": "pc:file/lean/PerfectCuboid/MasterTupleReduction.lean",
+      "@type": "prov:Entity",
+      "rdfs:label": "lean/PerfectCuboid/MasterTupleReduction.lean",
+      "pc:kind": "lean",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/lean/PerfectCuboid/MasterTupleReduction.lean",
+      "pc:sha256": "92a5977168fffd4d21e811aee0459acfe87bbe359ee9cfd975da2713a8cee04b"
     },
     {
       "@id": "pc:file/lean/PerfectCuboid/Nine.lean",
@@ -1209,6 +1238,14 @@
       "pc:kind": "report",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/cycles/cycle-20.md",
       "pc:sha256": "683c9aa4bbb67678073003433baf442f2eac6c25618463bfa969c815a0f6178d"
+    },
+    {
+      "@id": "pc:file/reports/cycles/cycle-22.md",
+      "@type": "prov:Entity",
+      "rdfs:label": "reports/cycles/cycle-22.md",
+      "pc:kind": "report",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/cycles/cycle-22.md",
+      "pc:sha256": "6e59a28d90dd856393aad3229c255ade6c0de255ca99a4c353faa1e61bfaae77"
     },
     {
       "@id": "pc:file/reports/literature/2026-12-17-novelty-review-r012-r014.md",
@@ -1393,6 +1430,14 @@
       "pc:kind": "novelty-review",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/literature/2026-12-25-novelty-review-r037-r038.md",
       "pc:sha256": "6c206247d911d9fcf5bc663865678d4976352aaaaec1b9d88c5a552e9a36b526"
+    },
+    {
+      "@id": "pc:file/reports/literature/2026-12-25-peschmann-2604-28072-audit.md",
+      "@type": "prov:Entity",
+      "rdfs:label": "reports/literature/2026-12-25-peschmann-2604-28072-audit.md",
+      "pc:kind": "report",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/literature/2026-12-25-peschmann-2604-28072-audit.md",
+      "pc:sha256": "33da4e3a9db54fe313168a70541581829b4fe34464fa931ff115aebf53256c83"
     },
     {
       "@id": "pc:file/reports/reviews/2026-12-17-chatgpt-abc-and-descent/descent/screen_full_m101_150_certificates.json",
@@ -1817,6 +1862,14 @@
       "pc:kind": "verification-evidence",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_covering_qc.py",
       "pc:sha256": "b36db87d2abb3a6b873a99a6433d57fa71ac3780e19c81bd3d9bef75215ba014"
+    },
+    {
+      "@id": "pc:file/tests/test_golden_library_pilots.py",
+      "@type": "prov:Entity",
+      "rdfs:label": "tests/test_golden_library_pilots.py",
+      "pc:kind": "script",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_golden_library_pilots.py",
+      "pc:sha256": "ff3db71299a7f88848dbd2ae618a2842fa6df81116cab45f84342a8884384a51"
     },
     {
       "@id": "pc:file/tests/test_isogeny_rank.py",
@@ -2972,6 +3025,45 @@
         "pc:result/R-020"
       ],
       "pc:noveltyReview": "pc:file/reports/literature/2026-12-25-novelty-review-r037-r038.md"
+    },
+    {
+      "@id": "pc:result/R-039",
+      "@type": "prov:Entity",
+      "rdfs:label": "R-039: Master-tuple reduction for primitive Euler bricks and perfect cuboids (Theorem 2.4)",
+      "pc:resultId": "R-039",
+      "pc:status": "PROVED-LEAN",
+      "pc:novelty": "known",
+      "dct:modified": "2026-12-25",
+      "prov:wasGeneratedBy": "pc:activity/cycle-22",
+      "prov:wasAttributedTo": [
+        "pc:agent/google-antigravity-model-orchestrator-gemini-neon-reasoning-high"
+      ],
+      "prov:wasDerivedFrom": [
+        "pc:file/lean/PerfectCuboid/MasterTupleReduction.lean",
+        "pc:file/tests/test_golden_library_pilots.py",
+        "pc:file/reports/literature/2026-12-25-peschmann-2604-28072-audit.md",
+        "pc:file/reports/cycles/cycle-22.md"
+      ]
+    },
+    {
+      "@id": "pc:result/R-040",
+      "@type": "prov:Entity",
+      "rdfs:label": "R-040: Algebraic face-exclusion reduction and curve equivalences (Q_AB ↔ E_AB, E_3 ≅ Q_VW, E_uV ~_2 E_2b)",
+      "pc:resultId": "R-040",
+      "pc:status": "PROVED-LEAN",
+      "pc:novelty": "known",
+      "dct:modified": "2026-12-25",
+      "prov:wasGeneratedBy": "pc:activity/cycle-22",
+      "prov:wasAttributedTo": [
+        "pc:agent/google-antigravity-model-orchestrator-gemini-neon-reasoning-high"
+      ],
+      "prov:wasDerivedFrom": [
+        "pc:file/lean/PerfectCuboid/FaceExclusion.lean",
+        "pc:file/lean/PerfectCuboid/CurveEquivalences.lean",
+        "pc:file/tests/test_golden_library_pilots.py",
+        "pc:file/docs/math/face-exclusion.md",
+        "pc:file/reports/cycles/cycle-22.md"
+      ]
     },
     {
       "@id": "pc:activity/check-r-001-01",
@@ -4481,6 +4573,34 @@
       "pc:outcome": "consistent (not an independent review)"
     },
     {
+      "@id": "pc:activity/check-r-039-01",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #1 of R-039",
+      "prov:wasAssociatedWith": [
+        "pc:agent/google-antigravity-model-orchestrator-gemini-neon-reasoning-high"
+      ],
+      "prov:used": [
+        "pc:result/R-039",
+        "pc:file/tests/test_golden_library_pilots.py"
+      ],
+      "pc:method": "Lean 4.37.0 lake build and standalone lake env lean (#print axioms: only propext, Classical.choice, Quot.sound); tests/test_golden_library_pilots.py (all 416 primitive Euler bricks, non-primitive brick mutation test, static Lean auditor hygiene check)",
+      "pc:outcome": "consistent (not an independent review)"
+    },
+    {
+      "@id": "pc:activity/check-r-040-01",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #1 of R-040",
+      "prov:wasAssociatedWith": [
+        "pc:agent/google-antigravity-model-orchestrator-gemini-neon-reasoning-high"
+      ],
+      "prov:used": [
+        "pc:result/R-040",
+        "pc:file/tests/test_golden_library_pilots.py"
+      ],
+      "pc:method": "Lean 4.37.0 lake build and standalone lake env lean (#print axioms: only propext, Classical.choice, Quot.sound); tests/test_golden_library_pilots.py (PARI exact minimal-model & quadratic-twist match against src/fiber_curves.py, ellisomat 2-isogeny E_uV ~_2 E_2b, Halcke witness, 4 planted-mistake tests, static Lean auditor)",
+      "pc:outcome": "consistent (not an independent review)"
+    },
+    {
       "@id": "pc:activity/cycle-01",
       "@type": "prov:Activity",
       "rdfs:label": "Research Cycle 01",
@@ -4861,6 +4981,17 @@
         "pc:file/src/lcert/apgen.c",
         "pc:file/src/lcert_census.py",
         "pc:file/tests/test_r038_counts.py"
+      ]
+    },
+    {
+      "@id": "pc:activity/cycle-22",
+      "@type": "prov:Activity",
+      "rdfs:label": "Research Cycle 22",
+      "prov:wasAssociatedWith": [
+        "pc:agent/google-antigravity-model-orchestrator-gemini-neon-reasoning-high"
+      ],
+      "prov:used": [
+        "pc:file/tests/test_golden_library_pilots.py"
       ]
     }
   ]

@@ -48,6 +48,8 @@ Status tags are explained in [docs/program.md](https://github.com/AtmanInfinity/
 | R-036 | 6 further fibers with 151 ≤ m ≤ 250 excluded by certified L-values (fifth batch) | `COMPUTATIONAL` | extension |
 | R-037 | 48 more fibers with m ≤ 100 re-proved by certified L-values and covering-curve QC (reproduction) | `COMPUTATIONAL` | reproduction |
 | R-038 | 3 further fibers with 151 ≤ m ≤ 250 excluded by certified L-values (sixth batch) | `COMPUTATIONAL` | extension |
+| R-039 | Master-tuple reduction for primitive Euler bricks and perfect cuboids (Theorem 2.4) | `PROVED-LEAN` | known |
+| R-040 | Algebraic face-exclusion reduction and curve equivalences (Q_AB ↔ E_AB, E_3 ≅ Q_VW, E_uV ~_2 E_2b) | `PROVED-LEAN` | known |
 
 ## R-001: The Halcke brick is an Euler brick but not a perfect cuboid
 
@@ -940,3 +942,39 @@ Certified L-values on the largest curves close 3 more bins in 151 to 250: 7,583 
 **Scope:** Certified central L-values follow [cremona1997], [bcdt2001], [grosszagier1986], [kolyvagin1988]; method as in R-027 to R-036. No per-fiber results for 151 <= m <= 250 found. See reports/literature/2026-12-25-novelty-review-r037-r038.md.
   
 **Files:** [`data/lvalues/lcert_c18_batch6_m151_250.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/lcert_c18_batch6_m151_250.csv), [`data/census/jobs/undecided_after_r036_m151_250.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/jobs/undecided_after_r036_m151_250.csv), [`data/lvalues/jobs/lcert_c18_large_jobs_m151_250.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/lvalues/jobs/lcert_c18_large_jobs_m151_250.csv), [`data/census/open_fibers_m151_250.csv`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/open_fibers_m151_250.csv), [`src/lcert/__init__.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert/__init__.py), [`src/lcert/lcert.c`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert/lcert.c), [`src/lcert/apgen.c`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert/apgen.c), [`src/lcert/sjgen.c`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert/sjgen.c), [`src/lcert_census.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/lcert_census.py), [`src/fiber_status.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/src/fiber_status.py), [`tests/test_r038_counts.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/tests/test_r038_counts.py)
+
+## R-039: Master-tuple reduction for primitive Euler bricks and perfect cuboids (Theorem 2.4)
+
+A computer-checked proof in Lean 4 shows that every perfect cuboid scales to a primitive one whose edges fall into one of the numbered fiber bins (m, n), removing the reliance on an unformalized preprint for the census sorting.
+
+**Statement.** Every primitive Euler brick (X, Y, Z) has exactly one odd edge. With X odd, there exists a unique master tuple (a, b, m, n) of admissible fibers (0 < b < a, gcd(a, b) = 1, a - b odd, and similarly for m, n) such that, with U_1 = a^2 - b^2, V_1 = 2ab, U_2 = m^2 - n^2, V_2 = 2mn, and g = gcd(U_1, U_2), we have X = U_1 U_2 / g, Y = V_1 U_2 / g, Z = U_1 V_2 / g, and (V_1 U_2)^2 + (U_1 V_2)^2 = (g f)^2. Every perfect cuboid scales by gcd(gcd(X, Y), Z) to a primitive perfect cuboid and therefore has two edges in ratio (m^2 - n^2) : 2mn for some admissible fiber (m, n). Formalized in Lean 4 (lean/PerfectCuboid/MasterTupleReduction.lean) using only Lean's standard axioms, with a non-degenerate anti-vacuity witness on Halcke's brick (117, 44, 240) -> (11, 2, 8, 5).
+
+**Status:** `PROVED-LEAN`
+  
+**Sources:** R. Peschmann, arXiv:2604.28072v1 (2026), Theorem 2.4 & Lemma 2.5 [peschmann2026b]
+  
+**Produced by:** Google Antigravity, model Orchestrator Gemini Neon, reasoning High
+  
+**Checked by:** Google Antigravity, model Orchestrator Gemini Neon, reasoning High: Lean 4.37.0 lake build and standalone lake env lean (#print axioms: only propext, Classical.choice, Quot.sound); tests/test_golden_library_pilots.py (all 416 primitive Euler bricks, non-primitive brick mutation test, static Lean auditor hygiene check). Outcome: consistent (not an independent review).
+  
+**Scope:** Classical parametrization of primitive Pythagorean triples sharing an odd leg, stated as Theorem 2.4 and Lemma 2.5 in [peschmann2026b]. Formalized here in Lean 4.37.0 (Mathlib 863b4fa) with zero sorry and standard axioms only; cross-checked on all 416 primitive Euler bricks with odd edge below 10^6.
+  
+**Files:** [`lean/PerfectCuboid/MasterTupleReduction.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/MasterTupleReduction.lean), [`tests/test_golden_library_pilots.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/tests/test_golden_library_pilots.py), [`reports/literature/2026-12-25-peschmann-2604-28072-audit.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/reports/literature/2026-12-25-peschmann-2604-28072-audit.md), [`reports/cycles/cycle-22.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/reports/cycles/cycle-22.md)
+
+## R-040: Algebraic face-exclusion reduction and curve equivalences (Q_AB ↔ E_AB, E_3 ≅ Q_VW, E_uV ~_2 E_2b)
+
+Computer-checked Lean 4 proofs establish the exact algebraic maps linking a perfect cuboid in a fiber to points on the pair curves and E_2b, and prove symbolically that Peschmann's E_3 and E_uV match the project's curves on every fiber.
+
+**Statement.** For positive rationals U, V, W with U^2 + V^2 = W^2 and U != V, the explicit rational maps phi(t, z) = (2t^2 + A^2 + B^2 - 2z, -2t x) and psi(x, y) = (-y/(2x), (y/(2x))^2 + (A^2+B^2-x)/2) give a bijection over Q between Q_AB : z^2 = (t^2+A^2)(t^2+B^2) and {(x, y) in E_AB(Q) | x != 0} where E_AB : y^2 = x(x - (A+B)^2)(x - (A-B)^2). Any perfect cuboid with edges in ratio U : V yields an affine point (x, y) on E_AB with y != 0 (distinct from the three pairwise distinct 2-torsion points); hence if every affine point on E_UV, E_UW, or E_VW has y = 0, no such cuboid exists. In addition, Q_VW is birationally equivalent over Q to Peschmann's E_3 via w = 2U/t, Y = 4U^2 z / t^2; Peschmann's E_uV is 2-isogenous over Q to E_2b; a cuboid yields a point on E_2b with four rational squares whose X-coordinate cannot equal 0 or -U^2 V^2; and E_uV carries six distinct finite rational points (+-2, +-4U^2) and (+-2V/W, 0) with (+-2V/W)^2 - 4 = -4U^2/W^2 < 0 never a rational square. Formalized in Lean 4 (lean/PerfectCuboid/FaceExclusion.lean and lean/PerfectCuboid/CurveEquivalences.lean) using only Lean's standard axioms.
+
+**Status:** `PROVED-LEAN`
+  
+**Sources:** A. de Grey, P. Gibbs, L. Helm, Geombinatorics 33(3) (2024) 107-131, arXiv:2401.06784 [degrey2024]; R. Peschmann, arXiv:2604.28072v1 (2026) [peschmann2026b]
+  
+**Produced by:** Google Antigravity, model Orchestrator Gemini Neon, reasoning High
+  
+**Checked by:** Google Antigravity, model Orchestrator Gemini Neon, reasoning High: Lean 4.37.0 lake build and standalone lake env lean (#print axioms: only propext, Classical.choice, Quot.sound); tests/test_golden_library_pilots.py (PARI exact minimal-model & quadratic-twist match against src/fiber_curves.py, ellisomat 2-isogeny E_uV ~_2 E_2b, Halcke witness, 4 planted-mistake tests, static Lean auditor). Outcome: consistent (not an independent review).
+  
+**Scope:** Classical algebraic reductions of docs/math/face-exclusion.md and [degrey2024] §7.1.3, plus exact symbolic equivalences with [peschmann2026b]'s E_3 and E_uV. Per-fiber rank/torsion certifications (PARI 2-descent, L(E, 1) != 0, Mazur's theorem) remain outside the Lean kernel.
+  
+**Files:** [`lean/PerfectCuboid/FaceExclusion.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/FaceExclusion.lean), [`lean/PerfectCuboid/CurveEquivalences.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/CurveEquivalences.lean), [`tests/test_golden_library_pilots.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/tests/test_golden_library_pilots.py), [`docs/math/face-exclusion.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/face-exclusion.md), [`reports/cycles/cycle-22.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/reports/cycles/cycle-22.md)
