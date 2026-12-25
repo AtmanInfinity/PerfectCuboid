@@ -9796,6 +9796,1238 @@
       "mediatype": "application/jsonl",
       "encoding": "utf-8",
       "description": "Run log of covering_qc_proved_m2_100.csv (argv, per-job outcome and time)."
+    },
+    {
+      "name": "rank1_scan_m151_200",
+      "type": "file",
+      "path": "census/jobs/rank1_scan_m151_200.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Cycle 23 rank scan (src/generator_search.py): ellrank bounds and points for the quotient curves of every covering family of the 238 open fibers with 151 <= m <= 200; one JSON line per fiber."
+    },
+    {
+      "name": "rank1_scan_m201_250",
+      "type": "file",
+      "path": "census/jobs/rank1_scan_m201_250.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Cycle 23 rank scan (src/generator_search.py): ellrank bounds and points for the quotient curves of every covering family of the 304 open fibers with 201 <= m <= 250; one JSON line per fiber."
+    },
+    {
+      "name": "undecided_after_r038_m151_250",
+      "type": "table",
+      "path": "census/jobs/undecided_after_r038_m151_250.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Snapshot of the 542 open fibers with 151 <= m <= 250 left after R-038 (input to R-042).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 151,
+              "maximum": 250
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m151_250",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "undecided_after_r037_m2_100",
+      "type": "table",
+      "path": "census/jobs/undecided_after_r037_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Snapshot of the 31 fibers with 2 <= m <= 100 not yet re-proved after R-037 (input to R-044).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m2_100",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "covering_qc_c24_m151_200_jobs",
+      "type": "table",
+      "path": "census/jobs/covering_qc_c24_m151_200.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "R-042 job list (151 <= m <= 200) for src/covering_qc_proved.py --candidates: 32 generator-ready fibers, 120 rows sorted cheapest-prime-first.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 151,
+              "maximum": 200
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "family",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "X_pm",
+                "X_puv",
+                "X_muv"
+              ]
+            }
+          },
+          {
+            "name": "p",
+            "type": "integer",
+            "constraints": {
+              "minimum": 3
+            }
+          },
+          {
+            "name": "prec",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "terms",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "sat_B",
+            "type": "integer",
+            "constraints": {
+              "minimum": 2
+            }
+          },
+          {
+            "name": "effort",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string",
+            "description": "sieve primes of the exploratory run, space-separated"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "family",
+          "p"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m151_250",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "covering_qc_c24_m201_250_jobs",
+      "type": "table",
+      "path": "census/jobs/covering_qc_c24_m201_250.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "R-042 job list (201 <= m <= 250) for src/covering_qc_proved.py --candidates: 24 generator-ready fibers, 96 rows.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 201,
+              "maximum": 250
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "family",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "X_pm",
+                "X_puv",
+                "X_muv"
+              ]
+            }
+          },
+          {
+            "name": "p",
+            "type": "integer",
+            "constraints": {
+              "minimum": 3
+            }
+          },
+          {
+            "name": "prec",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "terms",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "sat_B",
+            "type": "integer",
+            "constraints": {
+              "minimum": 2
+            }
+          },
+          {
+            "name": "effort",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string",
+            "description": "sieve primes of the exploratory run, space-separated"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "family",
+          "p"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m151_250",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "covering_qc_c24_m2_100_deeper_jobs",
+      "type": "table",
+      "path": "census/jobs/covering_qc_c24_m2_100_deeper.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "R-044 job list (2 <= m <= 100): 4th through 6th good ordinary primes on the 4 generator-ready open fibers (28,27), (64,49), (67,66), (83,54).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "family",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "X_pm",
+                "X_puv",
+                "X_muv"
+              ]
+            }
+          },
+          {
+            "name": "p",
+            "type": "integer",
+            "constraints": {
+              "minimum": 3
+            }
+          },
+          {
+            "name": "prec",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "terms",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "sat_B",
+            "type": "integer",
+            "constraints": {
+              "minimum": 2
+            }
+          },
+          {
+            "name": "effort",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string",
+            "description": "sieve primes of the exploratory run, space-separated"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "family",
+          "p"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m2_100",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "covering_qc_proved_m151_200",
+      "type": "table",
+      "path": "census/covering_qc_proved_m151_200.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "R-042. Proved covering-curve quadratic Chabauty run (src/covering_qc_proved.py --candidates) on the 32 ready fibers in 151 <= m <= 200; 28 fibers excluded.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 151,
+              "maximum": 200
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "family",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "X_pm",
+                "X_puv",
+                "X_muv"
+              ]
+            }
+          },
+          {
+            "name": "p",
+            "type": "integer",
+            "constraints": {
+              "minimum": 3
+            }
+          },
+          {
+            "name": "prec",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "terms",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "sat_B",
+            "type": "integer",
+            "constraints": {
+              "minimum": 2
+            }
+          },
+          {
+            "name": "effort",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "ell_max",
+            "type": "integer",
+            "description": "upper end of the sieve primes",
+            "constraints": {
+              "minimum": 5000
+            }
+          },
+          {
+            "name": "M1",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "M2",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "candidates_old",
+            "type": "integer",
+            "description": "candidates from the old root finder (src/covering_qc.py)",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "candidates",
+            "type": "integer",
+            "description": "candidates from the proved root counts",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "same_as_old",
+            "type": "boolean"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer",
+            "description": "sieve survivors",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "seconds",
+            "type": "number",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "excluded",
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "family",
+          "p"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m151_250",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "covering_qc_proved_m151_200_log",
+      "type": "file",
+      "path": "census/covering_qc_proved_m151_200.csv.log.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Run log of covering_qc_proved_m151_200.csv (argv, per-job outcome and time)."
+    },
+    {
+      "name": "covering_qc_localsets_m151_200",
+      "type": "file",
+      "path": "census/covering_qc_localsets_m151_200.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "R-042 bad-prime local-set checks (src/covering_qc_localsets.py, Theorem 2.1′) on the 28 excluded families in 151 <= m <= 200: 696 rows, 0 outside, 0 errors."
+    },
+    {
+      "name": "covering_qc_proved_m201_250",
+      "type": "table",
+      "path": "census/covering_qc_proved_m201_250.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "R-042. Proved covering-curve quadratic Chabauty run (src/covering_qc_proved.py --candidates) on the 24 ready fibers in 201 <= m <= 250; 21 fibers (22 specs) excluded.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 201,
+              "maximum": 250
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "family",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "X_pm",
+                "X_puv",
+                "X_muv"
+              ]
+            }
+          },
+          {
+            "name": "p",
+            "type": "integer",
+            "constraints": {
+              "minimum": 3
+            }
+          },
+          {
+            "name": "prec",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "terms",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "sat_B",
+            "type": "integer",
+            "constraints": {
+              "minimum": 2
+            }
+          },
+          {
+            "name": "effort",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "ell_max",
+            "type": "integer",
+            "description": "upper end of the sieve primes",
+            "constraints": {
+              "minimum": 5000
+            }
+          },
+          {
+            "name": "M1",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "M2",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "candidates_old",
+            "type": "integer",
+            "description": "candidates from the old root finder (src/covering_qc.py)",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "candidates",
+            "type": "integer",
+            "description": "candidates from the proved root counts",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "same_as_old",
+            "type": "boolean"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer",
+            "description": "sieve survivors",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "seconds",
+            "type": "number",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "excluded",
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "family",
+          "p"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m151_250",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "covering_qc_proved_m201_250_log",
+      "type": "file",
+      "path": "census/covering_qc_proved_m201_250.csv.log.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Run log of covering_qc_proved_m201_250.csv (argv, per-job outcome and time)."
+    },
+    {
+      "name": "covering_qc_localsets_m201_250",
+      "type": "file",
+      "path": "census/covering_qc_localsets_m201_250.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "R-042 bad-prime local-set checks (src/covering_qc_localsets.py, Theorem 2.1′) on the 22 excluded specs in 201 <= m <= 250: 572 rows, 0 outside, 0 errors."
+    },
+    {
+      "name": "covering_qc_proved_c24_m2_100",
+      "type": "table",
+      "path": "census/covering_qc_proved_c24_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "R-044. Proved covering-curve quadratic Chabauty run with deeper primes on the 4 generator-ready open fibers in 2 <= m <= 100; (64,49) and (67,66) excluded.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "family",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "X_pm",
+                "X_puv",
+                "X_muv"
+              ]
+            }
+          },
+          {
+            "name": "p",
+            "type": "integer",
+            "constraints": {
+              "minimum": 3
+            }
+          },
+          {
+            "name": "prec",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "terms",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "sat_B",
+            "type": "integer",
+            "constraints": {
+              "minimum": 2
+            }
+          },
+          {
+            "name": "effort",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "ell_max",
+            "type": "integer",
+            "description": "upper end of the sieve primes",
+            "constraints": {
+              "minimum": 5000
+            }
+          },
+          {
+            "name": "M1",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "M2",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "candidates_old",
+            "type": "integer",
+            "description": "candidates from the old root finder (src/covering_qc.py)",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "candidates",
+            "type": "integer",
+            "description": "candidates from the proved root counts",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "same_as_old",
+            "type": "boolean"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer",
+            "description": "sieve survivors",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "seconds",
+            "type": "number",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "excluded",
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "family",
+          "p"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m2_100",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "covering_qc_proved_c24_m2_100_log",
+      "type": "file",
+      "path": "census/covering_qc_proved_c24_m2_100.csv.log.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Run log of covering_qc_proved_c24_m2_100.csv (argv, per-job outcome and time)."
+    },
+    {
+      "name": "covering_qc_localsets_c24_m2_100",
+      "type": "file",
+      "path": "census/covering_qc_localsets_c24_m2_100.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "R-044 bad-prime local-set checks (src/covering_qc_localsets.py, Theorem 2.1′) on (64,49,X_puv) and (67,66,X_muv): 48 rows, 0 outside, 0 errors."
+    },
+    {
+      "name": "magma_c24_84_47_jobs",
+      "type": "table",
+      "path": "census/jobs/magma_c24_84_47.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Cycle 24 Magma 4-descent job row for (84,47) uv (input to src/magma_descent.py).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ]
+      }
+    },
+    {
+      "name": "magma_descent_c24_m2_100",
+      "type": "table",
+      "path": "census/magma_descent_c24_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Cycle 24 Magma V2.30-1 TwoPowerIsogenyDescentRankBound result for (84,47) uv (bounds 2 2 2, rank_bound 2; inconclusive). Full reply in magma_descent_c24_m2_100.jsonl.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "a_invariants",
+            "type": "string"
+          },
+          {
+            "name": "torsion",
+            "type": "integer"
+          },
+          {
+            "name": "required_torsion",
+            "type": "integer"
+          },
+          {
+            "name": "magma_version",
+            "type": "string"
+          },
+          {
+            "name": "bounds",
+            "type": "string"
+          },
+          {
+            "name": "rank_bound",
+            "type": "integer"
+          },
+          {
+            "name": "magma_seconds",
+            "type": "number"
+          },
+          {
+            "name": "reply_sha256",
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ]
+      }
+    },
+    {
+      "name": "magma_descent_c24_m2_100_raw",
+      "type": "file",
+      "path": "census/magma_descent_c24_m2_100.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Cycle 24 raw Magma calculator input and reply for (84,47) uv; magma_descent_c24_m2_100.csv is read from it.",
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "Creative Commons Attribution 4.0 (raw replies of the Magma online calculator)"
+        }
+      ]
     }
   ],
   "name": "perfect-cuboid-data",

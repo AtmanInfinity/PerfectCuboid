@@ -101,6 +101,7 @@ SPDX-License-Identifier = "CC-BY-SA-4.0"
 path = [
   "data/census/magma_descent_m101_150.jsonl",
   "data/census/magma_isogenous_check_m101_150.jsonl",
+  "data/census/magma_descent_c24_m2_100.jsonl",
 ]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 AtmanInfinity"

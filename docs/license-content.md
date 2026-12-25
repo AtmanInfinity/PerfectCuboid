@@ -17,7 +17,8 @@ for any purpose without conditions. If you use them in research, please cite the
   and `data/census/jobs/magma_validation_lmfdb.csv` are licensed under
   [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/);
 - the raw replies of the Magma online calculator, kept as received
-  (`data/census/magma_descent_m101_150.jsonl`, `data/census/magma_isogenous_check_m101_150.jsonl`),
+  (`data/census/magma_descent_m101_150.jsonl`, `data/census/magma_isogenous_check_m101_150.jsonl`,
+  `data/census/magma_descent_c24_m2_100.jsonl`),
   stay under CC BY 4.0.
 
 Each file's license is stated in [`REUSE.toml`](../REUSE.toml), and in `data/datapackage.json` for
