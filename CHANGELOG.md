@@ -8,6 +8,8 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-25
+
 ### Added
 
 - `R-037`: 48 more fibers with m ≤ 100 re-proved by certified L-values (5) and covering-curve
