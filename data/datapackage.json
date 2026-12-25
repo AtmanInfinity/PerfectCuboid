@@ -9082,6 +9082,16 @@
           "doubleQuote": true
         }
       }
+    },
+    {
+      "name": "modular_scan_q1000",
+      "type": "file",
+      "path": "conditions/modular_scan_q1000.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Residue scan (src/modular_scan.py): for every prime q <= 997 and every prime power q <= 150, the number of residue triples (a, b, c) mod q satisfying the four square conditions, and whether q must divide an edge (edge), an edge or the space diagonal (edge_g), or one of the seven lengths (any). Only q = 2, 3, 5, 7, 11, 13, 17, 19, 29, 37 give a condition, the ones proved in lean/PerfectCuboid/."
     }
   ],
   "name": "perfect-cuboid-data",

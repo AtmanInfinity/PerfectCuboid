@@ -22,7 +22,7 @@
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "3001d897f348b3bce363841e9253d3e3705c7d3a180d48cba53ab716fb15c18a"
+      "sha256": "79dbfcca5bd4d086a7f996c0d6b355722c875d3b42153f303ba26eae8a7a602d"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
@@ -32,7 +32,7 @@
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "371a1ea723e27d91f0f51d106d2fc112b91b8a590459a3daf86bca1d5eb96650"
+      "sha256": "a374a093c0371123c9047fe602ce5b397af3c667f542eb51a96f8418c847e6fe"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -300,8 +300,8 @@
   ],
   "datasets": {
     "datapackage_path": "data/datapackage.json",
-    "datapackage_sha256": "0ef27afa2f7769c0f73b7031a741ffe6f5d6d6dbe2eaad6e236d3800b8590200",
-    "count": 100,
+    "datapackage_sha256": "0cc36536a1a878211cb6f2f86dee4d98768dbb3620a1db9f2ea8cb83ae38180f",
+    "count": 101,
     "resources": [
       {
         "name": "excluded_fibers_m101_150",
@@ -1002,6 +1002,13 @@
         "format": "csv",
         "sha256": "c6f3b649e0621bf773c136cb3966564b012513fde4a3eb91dd0b44751a2d01fb",
         "description": "The 551 fibers with 151 <= m <= 250 left open by R-033 (input of R-036)."
+      },
+      {
+        "name": "modular_scan_q1000",
+        "path": "data/conditions/modular_scan_q1000.jsonl",
+        "format": "jsonl",
+        "sha256": "7b42efe1298a3c305395eede4d9bd33cb472b17690c166a89496186aa810dffc",
+        "description": "Residue scan (src/modular_scan.py): for every prime q <= 997 and every prime power q <= 150, the number of residue triples (a, b, c) mod q satisfying the four square conditions, and whether q must divide an edge (edge), an edge or the space diagonal (edge_g), or one of the seven lengths (any). Only q = 2, 3, 5, 7, 11, 13, 17, 19, 29, 37 give a condition, the ones proved in lean/PerfectCuboid/."
       }
     ]
   },

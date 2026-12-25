@@ -8,6 +8,15 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 
 ## [Unreleased]
 
+### Added
+
+- A literature review of symbolic regression, program evolution (FunSearch, AlphaEvolve), Lean
+  proof automation and parametric search on the cuboid surface
+  (`reports/literature/2026-12-25-ai-search-and-proving.md`), with three exact methods queued in
+  `docs/methods.md`.
+- `src/modular_scan.py`: an exhaustive residue scan for divisibility conditions; up to q = 997 it
+  finds only the ten moduli already proved in Lean (`data/conditions/modular_scan_q1000.jsonl`).
+
 ## [0.3.0] - 2026-12-25
 
 ### Added
