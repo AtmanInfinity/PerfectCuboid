@@ -8,6 +8,8 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-25
+
 ### Added
 
 - `R-039` (`PROVED-LEAN`, `known`): Lean 4 formalization of the master-tuple reduction
