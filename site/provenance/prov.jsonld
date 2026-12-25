@@ -2206,7 +2206,7 @@
       "pc:resultId": "R-001",
       "pc:status": "PROVED-LEAN",
       "pc:novelty": "known",
-      "dct:modified": "2026-12-18",
+      "dct:modified": "2026-12-25",
       "prov:wasGeneratedBy": "pc:activity/cycle-01",
       "prov:wasAttributedTo": [
         "pc:agent/claude-anthropic"
@@ -2222,7 +2222,7 @@
       "pc:resultId": "R-002",
       "pc:status": "PROVED-LEAN",
       "pc:novelty": "known",
-      "dct:modified": "2026-12-18",
+      "dct:modified": "2026-12-25",
       "prov:wasGeneratedBy": "pc:activity/cycle-04",
       "prov:wasAttributedTo": [
         "pc:agent/claude-anthropic"
@@ -2271,7 +2271,7 @@
       "pc:resultId": "R-005",
       "pc:status": "PROVED-LEAN",
       "pc:novelty": "known",
-      "dct:modified": "2026-12-18",
+      "dct:modified": "2026-12-25",
       "prov:wasGeneratedBy": "pc:activity/cycle-01",
       "prov:wasAttributedTo": [
         "pc:agent/claude-anthropic"

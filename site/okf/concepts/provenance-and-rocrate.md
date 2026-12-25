@@ -27,7 +27,7 @@ sources:
   title: W3C PROV-JSONLD provenance graph
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/site/provenance/prov.jsonld
   x-pc-path: site/provenance/prov.jsonld
-  x-pc-sha256: d8ade627544717201f4379d7ab25ccbd5a7d16da827d993c1615752d72299a99
+  x-pc-sha256: 0bd94c16e852e2c3c679f29864b0b5d619f9b1b8fe02cc0d01d60d1dc88e4d22
 - id: prov-shapes
   title: W3C PROV-O SHACL validation shapes
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/schemas/prov-shapes.ttl
@@ -68,7 +68,7 @@ x-pc-msc2020:
 
 # W3C PROV, RO-Crate 1.1, CodeMeta 2.0, SBOM, and FAIR Alignment
 
-- **W3C PROV-JSONLD graph:** [`site/provenance/prov.jsonld`](../../provenance/prov.jsonld) (SHA-256 `d8ade62754471720...`, validated by [`schemas/prov-shapes.ttl`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/schemas/prov-shapes.ttl))
+- **W3C PROV-JSONLD graph:** [`site/provenance/prov.jsonld`](../../provenance/prov.jsonld) (SHA-256 `0bd94c16e852e2c3...`, validated by [`schemas/prov-shapes.ttl`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/schemas/prov-shapes.ttl))
 - **RO-Crate 1.1 descriptor:** [`site/ro-crate-metadata.json`](../../ro-crate-metadata.json)
 - **CodeMeta 2.0 crosswalk:** [`codemeta.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/codemeta.json) (SHA-256 `3c41de612a6ace1a...`)
 - **CycloneDX 1.5 SBOM:** [`site/sbom.cdx.json`](../../sbom.cdx.json) (SHA-256 `580bb6afe39ad23f...`)

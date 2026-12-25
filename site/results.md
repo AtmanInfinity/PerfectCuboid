@@ -73,7 +73,7 @@ The oldest known Euler brick (Halcke, 1719) has whole-number face diagonals, but
   
 **Files:** [`lean/PerfectCuboid/HalckeBrick.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/HalckeBrick.lean)
   
-**Submitted to:** <https://github.com/google-deepmind/formal-conjectures/pull/10686>
+**Published in:** <https://github.com/google-deepmind/formal-conjectures/pull/10686>
 
 ## R-002: Every Euler brick has two edges divisible by 3, and edges divisible by 5 and 11
 
@@ -93,7 +93,7 @@ In any brick with whole-number face diagonals, two sides are multiples of 3, one
   
 **Files:** [`lean/PerfectCuboid/EulerBrickCore.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/EulerBrickCore.lean)
   
-**Submitted to:** <https://github.com/google-deepmind/formal-conjectures/pull/10686>
+**Published in:** <https://github.com/google-deepmind/formal-conjectures/pull/10686>
 
 ## R-003: Every Euler brick has an edge divisible by 9
 
@@ -149,7 +149,7 @@ Any perfect cuboid would need sides (or diagonals) that are multiples of several
   
 **Files:** [`lean/PerfectCuboid/Div3.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/Div3.lean), [`lean/PerfectCuboid/Div5.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/Div5.lean), [`lean/PerfectCuboid/Div7.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/Div7.lean), [`lean/PerfectCuboid/Div11.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/Div11.lean), [`lean/PerfectCuboid/Div13.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/Div13.lean), [`lean/PerfectCuboid/Div17.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/Div17.lean), [`lean/PerfectCuboid/Div19.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/Div19.lean), [`lean/PerfectCuboid/Div29.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/Div29.lean), [`lean/PerfectCuboid/Div37.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/Div37.lean)
   
-**Submitted to:** <https://github.com/google-deepmind/formal-conjectures/pull/10686>
+**Published in:** <https://github.com/google-deepmind/formal-conjectures/pull/10686>
 
 ## R-006: Korec: the space diagonal has no prime factor of the form 4k+3
 
