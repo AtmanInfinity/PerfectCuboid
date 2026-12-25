@@ -13,15 +13,18 @@ many fibers. The tests are explained in plain words on [How the tests work](meth
 
 The census is kept in bands of 100 values of m.
 
-| Band of m | Fibers | Shown to hold no perfect cuboid | Open | Not started | Share of computed |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 2–100 | 2,040 | all, by earlier work of Peschmann and Cipollini (2,016 re-checked here) | 0 | 0 | 98.8 % re-checked |
-| 101–200 | 6,116 | 5,861 | 255 | 0 | 95.8 % |
-| 201–300 | 10,125 | 4,268 | 283 | 5,574 | 93.8 % |
-| **101–300** | **16,241** | **10,129** | **538** | **5,574** | **95.0 %** |
+| Band of `m` | Total bins | Computed | Shown empty | Remaining | Not started | Share empty |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **2–100** *(re-check)*¹ | 2,040 | 2,040 | 2,016 | 24¹ | 0 | **98.8 %** |
+| **101–200** | 6,116 | 6,116 | 5,861 | 255² | 0 | **95.8 %** |
+| **201–300** | 10,125 | 4,551 | 4,268 | 283 | 5,574³ | **93.8 %** |
+| **New range (101–300)** | **16,241** | **10,667** | **10,129** | **538** | **5,574** | **95.0 %** |
 
-In 101–200, 4 of the 255 open fibers are also excluded if a computation in the closed-source Magma
-system is correct (result R-022). The sorting of perfect cuboids into fibers (master-tuple
+¹ All 2,040 fibers with `m ≤ 100` were settled earlier by Peschmann and Cipollini; 2,016 are re-checked with this project's own code (all 1,072 from Peschmann), and 24 rest on Cipollini alone.  
+² In 101–200, 251 remain open if a computation in the closed-source Magma system is accepted (result R-022).  
+³ Computed through `m = 250`; the 5,574 fibers with `m > 250` have not been started.
+
+The sorting of perfect cuboids into fibers (master-tuple
 reduction, Theorem 2.4 of Peschmann), the algebraic face-exclusion and curve-equivalence
 reductions, the covering-class exclusions, and the `E_tr` trace-curve reduction are machine-checked
 in Lean 4 (results R-039, R-040, R-041 and R-043); the per-fiber exclusions themselves are computer

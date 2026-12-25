@@ -46,16 +46,18 @@ and plain-language posts about each milestone.
 
 ### Fiber census at a glance
 
-The census is kept in bands of 100 values of `m`. Every bin with `m ≤ 100` was settled earlier by
-Peschmann (`arXiv:2604.28072`) and Cipollini (`arXiv:2609.14526`); this project re-proves them with
-its own code and extends the census beyond `m = 100`.
+| Band of `m` | Total bins | Computed | Shown empty | Remaining | Not started | Share empty |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **2–100** *(re-proof)*¹ | 2,040 | 2,040 | 2,016 | 24¹ | 0 | **98.8 %** |
+| **101–200** | 6,116 | 6,116 | 5,861 | 255² | 0 | **95.8 %** |
+| **201–300** | 10,125 | 4,551 | 4,268 | 283 | 5,574³ | **93.8 %** |
+| **New range (101–300)** | **16,241** | **10,667** | **10,129** | **538** | **5,574** | **95.0 %** |
 
-| Band of `m` | Bins | Shown to hold no perfect cuboid | Open | Not started | Share of computed bins |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 2–100 | 2,040 | all, by earlier work; 2,016 re-proved here | 0 (24 not yet re-proved here) | 0 | 98.8 % re-proved |
-| 101–200 | 6,116 | 5,861 | 255 (251 if a Magma computation is correct) | 0 | 95.8 % |
-| 201–300 | 10,125 | 4,268 | 283 | 5,574 (`m > 250`) | 93.8 % of 4,551 |
-| **101–300** | **16,241** | **10,129** | **538** | **5,574** | **95.0 % of 10,667** |
+<sub>
+¹ **2–100 (re-proof):** All 2,040 bins were settled earlier by Peschmann (`arXiv:2604.28072`) and Cipollini (`arXiv:2609.14526`); 2,016 are re-proved with this project's own code (all 1,072 from Peschmann), and 24 rest on Cipollini alone.<br>
+² **101–200:** 251 open if a closed-source Magma computation (`R-022`) is accepted.<br>
+³ **201–300:** Computed through `m = 250`; the 5,574 bins with `m > 250` have not been started.
+</sub>
 
 <br>
 
@@ -162,19 +164,20 @@ and the certified L-value run on the largest curves continues.
 
 ### What has been done, area by area
 
-| Area | What is here | Status |
-| --- | --- | --- |
-| **Necessary conditions & reductions** | Lean 4 proofs of classical divisibility facts (3, 5, 7, 9, 11, 13, 16, 17, 19, 29, 37), Korec's condition on the space diagonal, the master-tuple fiber reduction (`R-039`, Theorem 2.4 of `arXiv:2604.28072`), the algebraic face-exclusion and curve-equivalence reductions (`R-040`), the covering-class exclusions (`R-041`), and the `E_tr` trace-curve reduction (`R-043`). | Machine-checked (Lean 4) |
-| **Euler bricks** | The 416 primitive Euler bricks with odd edge below 1,000,000 (Rathbun, 2001); none is a perfect cuboid. | Reproduction |
-| **Fiber census, 2–100** | Reproduces two of Peschmann's counts (359 fibers by 2-descent and 468 by the L-value test) and re-proves 1,189 more of the fibers settled by Peschmann and Cipollini with the tests used above `m = 100` and quadratic Chabauty on covering curves; 2,016 of 2,040 checked by the project's own code (all 1,072 of Peschmann's fibers are re-proved here; the remaining 24 rest on Cipollini alone). | Reproduction |
-| **Fiber census, 101–200** | A per-fiber table: 5,861 of 6,116 fibers shown to hold no perfect cuboid, using five factor curves and three covering curves per fiber (2-descent, isogenous curves, covering-class 2-Selmer sieve, certified L-values, and proved quadratic Chabauty on covering curves); 255 open, and 4 more excluded if a computation in the closed-source Magma system is correct. The methods are known; closely related tests for `m ≤ 150` were run earlier by others (see the results page). | Computed; extends earlier work |
-| **Fiber census, 201–300** | Computed up to `m = 250`: 4,268 of 4,551 fibers shown to hold no perfect cuboid by the same tests including proved covering-curve quadratic Chabauty on 21 ready fibers; 283 open; the 5,574 fibers with `m > 250` not started. The L-value run on the largest curves continues. | Computed; partial screen |
+| Area | What is verified | Ledger | Status |
+| :--- | :--- | :--- | :--- |
+| **Divisibility & reductions** | Classical moduli (3–37), Korec's bound, master-tuple, face, covering & `E_tr` reductions | `R-001`–`R-006`, `R-039`–`R-041`, `R-043` | `PROVED-LEAN` |
+| **Euler bricks** | 416 primitive bricks (odd edge < 1,000,000; Rathbun 2001) — none is perfect | `R-007` | `COMPUTATIONAL` *(reproduction)* |
+| **Fiber census, `2–100`** | `2,016 / 2,040` bins re-proved (`827` via `E3`, `1,189` via pair/isogeny/covering/QC; `24` left) | `R-008`, `R-010`, `R-035`, `R-037`, `R-044`, `R-045` | `COMPUTATIONAL` *(reproduction)* |
+| **Fiber census, `101–200`** | `5,861 / 6,116` bins shown empty across 5 factor curves & 3 covering curves (`255` open) | [Results page](https://atmaninfinity.github.io/PerfectCuboid/results.html) | `COMPUTATIONAL` *(extension)* |
+| **Fiber census, `201–300`** | `4,268 / 4,551` bins shown empty up to `m = 250` (`283` open; `5,574` not started) | [Results page](https://atmaninfinity.github.io/PerfectCuboid/results.html) | `COMPUTATIONAL` *(partial screen)* |
 
-The master-tuple fiber sorting (Theorem 2.4 of Peschmann, `arXiv:2604.28072`), the algebraic
-face-exclusion and curve-equivalence reductions, the covering-class exclusions, and the `E_tr`
-trace-curve reduction are machine-checked in Lean 4 (`R-039`, `R-040`, `R-041`, `R-043`). The
-per-fiber rank, certified L-value, covering-curve, and quadratic Chabauty exclusions remain
-computational results (`COMPUTATIONAL`) built on standard peer-reviewed theorems.
+The master-tuple fiber sorting (Theorem 2.4 of Peschmann, `arXiv:2604.28072`), face-exclusion
+and curve-equivalence reductions, covering-class exclusions, and `E_tr` trace-curve reduction are
+machine-checked in Lean 4 (`R-039`, `R-040`, `R-041`, `R-043`). Per-fiber exclusions are
+`COMPUTATIONAL` results built on standard peer-reviewed theorems; closely related tests for
+`m ≤ 150` were run earlier by others (see the
+[results page](https://atmaninfinity.github.io/PerfectCuboid/results.html)).
 
 ---
 
@@ -223,16 +226,16 @@ Trust in the results does not rest on any agent. It rests on checks anyone can r
 ## Repository layout
 
 | Directory | Contents |
-| --- | --- |
+| :--- | :--- |
 | [`.github/`](.github/) | Contribution guide, security/CoC, templates and workflows |
 | [`LICENSES/`](LICENSES/) | SPDX license texts (REUSE 3.3) |
-| [`data/`](data/) | Data files, described in [`data/datapackage.json`](data/datapackage.json) |
+| [`data/`](data/) | Data tables, described in [`data/datapackage.json`](data/datapackage.json) |
 | [`docs/`](docs/) | Project description, conventions and mathematical notes |
 | [`lean/`](lean/) | Lean 4 proofs |
 | [`reports/`](reports/) | Cycle reports, reviews of this project and literature reviews |
-| [`results/`](results/ledger.json) | The results ledger ([`results/ledger.json`](results/ledger.json)) |
+| [`results/`](results/ledger.json) | The canonical results ledger (`ledger.json`) |
 | [`schemas/`](schemas/) | JSON schemas and W3C PROV-O SHACL shapes |
-| [`site/`](site/) | The website (GitHub Pages) and generated interoperability surfaces |
+| [`site/`](site/) | Website (GitHub Pages) and generated interoperability surfaces |
 | [`src/`](src/) | Research code (fiber censuses, L-values, p-adic heights) |
 | [`tools/`](tools/) | Repository tools (checks, page and discovery generators) |
 
