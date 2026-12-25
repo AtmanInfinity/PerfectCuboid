@@ -8,6 +8,8 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-25
+
 ### Added
 
 - `R-035`: the tests used above m = 100 (pair curves, E_2b, isogenous curves, covering classes,
