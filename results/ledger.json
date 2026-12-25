@@ -2342,7 +2342,7 @@
         {
           "kind": "data",
           "path": "data/census/open_fibers_m151_250.csv",
-          "sha256": "fe4e9a18e5fd6b283fdb3d6332b5833907f9298f6d73d6a0ff80190fd70c33a2"
+          "sha256": "a6f20b6e8bd4a81fbf235a6bc2ee8dbc32663b80e81266f7b09359e2b47c5609"
         },
         {
           "kind": "script",
@@ -2456,7 +2456,7 @@
         {
           "kind": "data",
           "path": "data/census/open_fibers_m151_250.csv",
-          "sha256": "fe4e9a18e5fd6b283fdb3d6332b5833907f9298f6d73d6a0ff80190fd70c33a2"
+          "sha256": "a6f20b6e8bd4a81fbf235a6bc2ee8dbc32663b80e81266f7b09359e2b47c5609"
         },
         {
           "kind": "script",
@@ -3774,7 +3774,7 @@
         },
         {
           "kind": "data",
-          "path": "data/census/not_reproved_m2_100.csv",
+          "path": "data/census/jobs/undecided_after_r037_m2_100.csv",
           "sha256": "e3e8feff33af36cf290f7847c8c959c0f56cf820c3a5fe2cbda9e23b9123b55b"
         },
         {
@@ -3805,7 +3805,7 @@
         {
           "kind": "script",
           "path": "tests/test_r037_counts.py",
-          "sha256": "a53512041207849168fbb85bad59548d6ace0291192460fecae55650d6273531"
+          "sha256": "7dea060620281a1da2a314591e1d306f20a197e73e597ffe6b692e089443c639"
         }
       ],
       "produced_by": [
@@ -3878,7 +3878,7 @@
         },
         {
           "kind": "data",
-          "path": "data/census/open_fibers_m151_250.csv",
+          "path": "data/census/jobs/undecided_after_r038_m151_250.csv",
           "sha256": "fe4e9a18e5fd6b283fdb3d6332b5833907f9298f6d73d6a0ff80190fd70c33a2"
         },
         {
@@ -3914,7 +3914,7 @@
         {
           "kind": "script",
           "path": "tests/test_r038_counts.py",
-          "sha256": "6c8433ebe5ce91381fb2a1eef99f0dd7424015e51d1f955fce0e98703ca465b8"
+          "sha256": "0b0345be57b73bf12420ab3b100dabc7fb4d7f63e4090fc0c7d2a104019e9654"
         }
       ],
       "produced_by": [
@@ -3956,7 +3956,7 @@
         {
           "kind": "script",
           "path": "tests/test_golden_library_pilots.py",
-          "sha256": "a9ec01285d04744a1f61058ee0b171d1ca51596adcee8f57923be47987c16e28"
+          "sha256": "b289b88216c420aeafd3dc333bfd4d1b2c1a5b29d9b83e236d23f8e86a3549d7"
         },
         {
           "kind": "report",
@@ -4009,7 +4009,7 @@
         {
           "kind": "script",
           "path": "tests/test_golden_library_pilots.py",
-          "sha256": "a9ec01285d04744a1f61058ee0b171d1ca51596adcee8f57923be47987c16e28"
+          "sha256": "b289b88216c420aeafd3dc333bfd4d1b2c1a5b29d9b83e236d23f8e86a3549d7"
         },
         {
           "kind": "report",
@@ -4057,7 +4057,7 @@
         {
           "kind": "script",
           "path": "tests/test_golden_library_pilots.py",
-          "sha256": "a9ec01285d04744a1f61058ee0b171d1ca51596adcee8f57923be47987c16e28"
+          "sha256": "b289b88216c420aeafd3dc333bfd4d1b2c1a5b29d9b83e236d23f8e86a3549d7"
         },
         {
           "kind": "report",
@@ -4082,6 +4082,282 @@
           "method": "Lean 4.37.0 lake build and standalone lake env lean (#print axioms: only propext, Classical.choice, Quot.sound); tests/test_golden_library_pilots.py (E_pm -> C_pm and torsion checks across 4 fibers, Mutation 6 dropping V > 0, static Lean auditor hygiene check)",
           "outcome": "consistent (not an independent review)",
           "evidence": "tests/test_golden_library_pilots.py"
+        }
+      ]
+    },
+    {
+      "id": "R-042",
+      "title": "49 further fibers with 151 <= m <= 250 excluded by proved covering-curve QC",
+      "statement": "Continuing R-038 on the 542 fibers with 151 <= m <= 250 it left open (data/census/jobs/undecided_after_r038_m151_250.csv): Cycle 23 rank-1 scans identified 56 generator-ready fibers (32 in 151-200, 24 in 201-250). Running src/covering_qc_proved.py --candidates with proved root counts and bad-prime target sets by Theorem 2.1 prime (data/census/covering_qc_proved_m151_200.csv and data/census/covering_qc_proved_m201_250.csv) excludes 49 new fibers (28 in 151-200, 21 in 201-250; 50 covering-curve specs total), each with final_surv == 0, other_classes == 0 (docs/math/covering-exclusions.md), and zero bad-prime local-set exceptions (data/census/covering_qc_localsets_m151_200.jsonl: 696 rows, 0 outside; data/census/covering_qc_localsets_m201_250.jsonl: 572 rows, 0 outside). Seven of the 56 ready fibers remain open ((166,133), (177,64), (183,130), (198,107), (202,121), (240,169), (242,39)). Together with earlier results: 7,632 of 8,125 fibers in 151 <= m <= 250 excluded, 493 undecided (210 in 151-200, 283 in 201-250; data/census/open_fibers_m151_250.csv).",
+      "plain": "Proved quadratic Chabauty on covering curves closes 49 more bins in 151 to 250 (28 in 151-200 and 21 in 201-250): 7,632 of 8,125 closed, 493 open.",
+      "status": "COMPUTATIONAL",
+      "novelty": "extension",
+      "novelty_review": {
+        "path": "reports/literature/2026-12-25-novelty-review-r042-r044.md",
+        "date": "2026-12-25",
+        "verdict": "extension"
+      },
+      "sources": [
+        "Bianchi (2020), p-adic sigma functions and heights on bielliptic curves [bianchi2020]",
+        "Bruin, Stoll (2010), the Mordell-Weil sieve [bruinstoll2010]",
+        "Stoll (2019), diagonal genus-5 two-coverings [stoll2019]",
+        "Cipollini (2026) [cipollini2026]"
+      ],
+      "depends_on": [
+        {
+          "ref": "R-038",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "R-034",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "docs/math/covering-exclusions.md",
+          "status": "PROVED-PREPRINT"
+        },
+        {
+          "ref": "docs/math/covering-qc-root-counts.md",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "docs/math/covering-qc-local-sets.md",
+          "status": "COMPUTATIONAL"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_m151_200.csv",
+          "sha256": "77af8d04e5664b6ca2c5e5c192940a0961e9e0b36c9c449c3eec24809146d1af"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_m151_200.csv.log.jsonl",
+          "sha256": "17defc1aa784526f292171e04b636db0dccb308f26717e8081f08226c54bf8da"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_localsets_m151_200.jsonl",
+          "sha256": "3e48cdaff88c81aeb8cd61bd103181a2a791408791323007f3186d8271b93318"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/jobs/covering_qc_c24_m151_200.csv",
+          "sha256": "ab06a3b0a2ed26227a7356a0cbe95ccf092883483893e858bf465cc854eaba0e"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_m201_250.csv",
+          "sha256": "a7e2cd5705f4546301d886cdb2582cf55f6c9db74b25e5c9b5ebdea3bf1e762f"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_m201_250.csv.log.jsonl",
+          "sha256": "c37f06244ee950bc6c4b4d113b7ccd560f625d3574bd417b04951bf22e801447"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_localsets_m201_250.jsonl",
+          "sha256": "5a3134bc751d5b7b690787bac3fe664c51a6bdc64cba25e7293c59bdea33caa9"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/jobs/covering_qc_c24_m201_250.csv",
+          "sha256": "7a9ba0af8df34fc90112f837dd0b380d27df302fa4d6225fd735589ea3eae42e"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/jobs/undecided_after_r038_m151_250.csv",
+          "sha256": "fe4e9a18e5fd6b283fdb3d6332b5833907f9298f6d73d6a0ff80190fd70c33a2"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/open_fibers_m151_250.csv",
+          "sha256": "a6f20b6e8bd4a81fbf235a6bc2ee8dbc32663b80e81266f7b09359e2b47c5609"
+        },
+        {
+          "kind": "script",
+          "path": "src/covering_qc_proved.py",
+          "sha256": "7277936513991cc144a7349fa79d43eeb5ed29e4162dd03af930cc837d99cedd"
+        },
+        {
+          "kind": "script",
+          "path": "src/covering_qc_localsets.py",
+          "sha256": "c990cbf481b7fe0c1c89a3a053441339678732c0b583e19739aa36cb1218e582"
+        },
+        {
+          "kind": "script",
+          "path": "tests/test_r042_counts.py",
+          "sha256": "9fbb2b4b6b391e7c2f1de6a788b29892abc7a6b258597e2faba5710c9816ff59"
+        },
+        {
+          "kind": "report",
+          "path": "reports/cycles/cycle-24.md",
+          "sha256": "93792072b3d5f939042166c3fb8ccaf79ae938c1f145920025bd86d89bcda349"
+        }
+      ],
+      "first_cycle": 24,
+      "updated": "2026-12-25",
+      "produced_by": [
+        "Google Antigravity, model Orchestrator Gemini Neon, reasoning High"
+      ],
+      "scope_note": "Uses the proved covering-curve QC pipeline of R-032 and R-034 unchanged on Cycle 23 ellrank-ready candidates. One timeout occurred on the non-excluded fiber (202, 121) at p=67; zero errors across both runs.",
+      "checked_by": [
+        {
+          "by": "Google Antigravity, model Orchestrator Gemini Neon, reasoning High",
+          "method": "tests/test_r042_counts.py (fiber_status.collect replay, final_surv == 0, other_classes == 0, bad-prime local sets 696 + 572 rows with 0 outside and 0 errors)",
+          "outcome": "consistent (not an independent review)",
+          "evidence": "tests/test_r042_counts.py"
+        }
+      ]
+    },
+    {
+      "id": "R-043",
+      "title": "Algebraic Q(i)-trace curve reduction E_tr formalized in Lean 4",
+      "statement": "Formalizes the algebraic core of Section 4.2 of docs/math/covering-exclusions.md in Lean 4 (lean/PerfectCuboid/TraceCurve.lean, 14 public theorems, zero sorry, zero native_decide, standard axioms [propext, Classical.choice, Quot.sound] only), reusing CoveringExclusions.Qi: k = W^2/(UV) > 2; Q(i) quartic factorization; (alpha, beta) system and beta quartic; explicit Mordell map (x_tr, y_tr) on E_tr; bidirectional twisted Weierstrass equivalence with Y^2 = X(X + d(U-V)^2)(X - d(U+V)^2) for 2UV = d s^2; twist-scaling invariance under (d, s) -> (d t^2, s/t); anti-trace (-1)-twist isomorphism preserving finite 2-torsion; all four 2-torsion degeneracy cases (O, (-8,0), (8+8k,0), (8-8k,0) yielding (2UV(lam - 1/lam))^2 = 2UV(W^2 - 4UV)); and (3,4,5) anti-vacuity witness.",
+      "plain": "A computer-checked Lean 4 proof verifies the algebraic trace-curve equations, the twist-scaling correction, the (-1)-twist map, and the four 2-torsion elimination cases in covering-exclusions Section 4.2.",
+      "status": "PROVED-LEAN",
+      "novelty": "known",
+      "sources": [
+        "R. Cipollini, arXiv:2609.14526 (2026), Sec. 2 [cipollini2026]",
+        "M. Stoll, Acta Arith. 190 (2019), 239-261 [stoll2019]"
+      ],
+      "evidence": [
+        {
+          "kind": "lean",
+          "path": "lean/PerfectCuboid/TraceCurve.lean",
+          "sha256": "30918764e8f80ef568c19bdd7f30facf17104dd5456b2555eb4bf458a1fc0b42"
+        },
+        {
+          "kind": "script",
+          "path": "tests/test_golden_library_pilots.py",
+          "sha256": "b289b88216c420aeafd3dc333bfd4d1b2c1a5b29d9b83e236d23f8e86a3549d7"
+        },
+        {
+          "kind": "report",
+          "path": "docs/math/covering-exclusions.md",
+          "sha256": "180197017e55e623db5e9bc2b225719f36f36fce0523ff59143f766ead20a12f"
+        },
+        {
+          "kind": "report",
+          "path": "reports/cycles/cycle-24.md",
+          "sha256": "93792072b3d5f939042166c3fb8ccaf79ae938c1f145920025bd86d89bcda349"
+        }
+      ],
+      "first_cycle": 24,
+      "updated": "2026-12-25",
+      "produced_by": [
+        "Google Antigravity, model Orchestrator Gemini Neon, reasoning High"
+      ],
+      "scope_note": "Algebraic core of docs/math/covering-exclusions.md Section 4.2. Kernel-checked in Lean 4.37.0 (Mathlib 863b4fa) with zero sorry and standard axioms only. Fermat right-triangle theorem (Case 4 final step) and per-fiber 2-Selmer/rank-0 certifications remain outside the Lean kernel.",
+      "checked_by": [
+        {
+          "by": "Google Antigravity, model Orchestrator Gemini Neon, reasoning High",
+          "method": "Lean 4.37.0 lake build (4,225 jobs) and #print axioms on all 14 public theorems (only propext, Classical.choice, Quot.sound); tests/test_golden_library_pilots.py (exact PARI twist match on E_tr and E_tr^{(-1)}, Mutation 7 catching untwisted R-017..R-019 model, 5-file Lean auditor check)",
+          "outcome": "consistent (not an independent review)",
+          "evidence": "tests/test_golden_library_pilots.py"
+        }
+      ]
+    },
+    {
+      "id": "R-044",
+      "title": "2 further fibers with m <= 100 re-proved by deeper primes in covering-curve QC (reproduction)",
+      "statement": "Continuing R-037 on the 31 fibers with m <= 100 left to the literature (data/census/jobs/undecided_after_r037_m2_100.csv): running the 4th through 6th good ordinary primes (data/census/jobs/covering_qc_c24_m2_100_deeper.csv) in src/covering_qc_proved.py --candidates on the 4 generator-ready fibers ((28,27), (64,49), (67,66), (83,54)) excludes (64, 49) (X_puv, p = 59, final_surv = 0, 205.5 s) and (67, 66) (X_muv, p = 107, final_surv = 0, 600.2 s) with other_classes == 0 and verified bad-prime local sets (data/census/covering_qc_localsets_c24_m2_100.jsonl: 48 rows, 0 outside, 0 errors). Both fibers were already settled in [cipollini2026]; this is an independent reproduction. Together with R-008, R-010, R-035, and R-037: 2,011 of 2,040 fibers with m <= 100 re-proved by the project code, 29 remaining (data/census/not_reproved_m2_100.csv).",
+      "plain": "Deeper primes in proved covering-curve quadratic Chabauty re-prove 2 more bins with m <= 100: 2,011 of 2,040 are now checked by this project code, 29 left.",
+      "status": "COMPUTATIONAL",
+      "novelty": "reproduction",
+      "sources": [
+        "Cipollini (2026) [cipollini2026]",
+        "Bianchi (2020), p-adic sigma functions and heights on bielliptic curves [bianchi2020]",
+        "Bruin, Stoll (2010), the Mordell-Weil sieve [bruinstoll2010]"
+      ],
+      "depends_on": [
+        {
+          "ref": "R-037",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "R-034",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "docs/math/covering-exclusions.md",
+          "status": "PROVED-PREPRINT"
+        },
+        {
+          "ref": "docs/math/covering-qc-root-counts.md",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "docs/math/covering-qc-local-sets.md",
+          "status": "COMPUTATIONAL"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_c24_m2_100.csv",
+          "sha256": "f90f561297271c467470fee4c4e63b6e1fabe66947c5e5595ec5eb2c14eb7c4f"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_c24_m2_100.csv.log.jsonl",
+          "sha256": "acb02b3daa4fd207b2c49491384fc6fe518a7676fbefe7db6e69b0fb5d2d8d38"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_localsets_c24_m2_100.jsonl",
+          "sha256": "305bc43980baff9b30d876ef00590c06f5259285a29e2185b1dd3eba8d602843"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/jobs/covering_qc_c24_m2_100_deeper.csv",
+          "sha256": "b92634611441b74f41d6ebb0e2865c21de375176cb46a6b2351a7a7d8f271b06"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/jobs/undecided_after_r037_m2_100.csv",
+          "sha256": "e3e8feff33af36cf290f7847c8c959c0f56cf820c3a5fe2cbda9e23b9123b55b"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/not_reproved_m2_100.csv",
+          "sha256": "7de43c9ca069ef4eb5dab00a8dd157fef21bce407d08bc316e7a18be820b6f4f"
+        },
+        {
+          "kind": "script",
+          "path": "src/covering_qc_proved.py",
+          "sha256": "7277936513991cc144a7349fa79d43eeb5ed29e4162dd03af930cc837d99cedd"
+        },
+        {
+          "kind": "script",
+          "path": "src/covering_qc_localsets.py",
+          "sha256": "c990cbf481b7fe0c1c89a3a053441339678732c0b583e19739aa36cb1218e582"
+        },
+        {
+          "kind": "script",
+          "path": "tests/test_r044_counts.py",
+          "sha256": "a39b2c78f1fa02b32c09c75c19389f5032dc8cc750518ae4367f67e39b2afc87"
+        },
+        {
+          "kind": "report",
+          "path": "reports/cycles/cycle-24.md",
+          "sha256": "93792072b3d5f939042166c3fb8ccaf79ae938c1f145920025bd86d89bcda349"
+        }
+      ],
+      "first_cycle": 24,
+      "updated": "2026-12-25",
+      "produced_by": [
+        "Google Antigravity, model Orchestrator Gemini Neon, reasoning High"
+      ],
+      "scope_note": "Independent reproduction of two fibers already settled in [cipollini2026]. (28,27) left final_surv=4 at p=67,83 (p=107 timeout) and (83,54) left final_surv=44 at p=59 (p=67,107 timeout).",
+      "checked_by": [
+        {
+          "by": "Google Antigravity, model Orchestrator Gemini Neon, reasoning High",
+          "method": "tests/test_r044_counts.py (fiber_status.collect replay, final_surv == 0, other_classes == 0, 48 local-set rows with 0 outside and 0 errors)",
+          "outcome": "consistent (not an independent review)",
+          "evidence": "tests/test_r044_counts.py"
         }
       ]
     }

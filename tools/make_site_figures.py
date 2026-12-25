@@ -138,12 +138,12 @@ def draw_map_m100(path, path_out):
     """The bins with m <= 100: which ones this project re-proved, and how, against those settled only in
     the literature (Peschmann, Cipollini)."""
     _style("map100")
-    groups = {"E3 by 2-descent (R-008)": ("#332288", [], []),
-              "E3 by certified L-value (R-010)": ("#8a84cc", [], []),
-              "other curves, rank 0 by descent (R-035)": ("#44aa99", [], []),
-              "other curves, certified L-value (R-035, R-037)": ("#cc6677", [], []),
-              "covering curves, quadratic Chabauty (R-037)": ("#882255", [], []),
-              "literature only: Peschmann, Cipollini": (EARLIER, [], [])}
+    groups = {"E3, 2-descent\n(R-008)": ("#332288", [], []),
+              "E3, L-value\n(R-010)": ("#8a84cc", [], []),
+              "other, descent\n(R-035)": ("#44aa99", [], []),
+              "other, L-value\n(R-035, R-037)": ("#cc6677", [], []),
+              "covering QC\n(R-037, R-044)": ("#882255", [], []),
+              "literature only\n(Pesch., Cip.)": (EARLIER, [], [])}
     keys = list(groups)
     st = read_status([path])
     for (m, n), tests in st.items():
@@ -167,11 +167,12 @@ def draw_map_m100(path, path_out):
         ax.scatter(ms, ns, s=s, marker="s", color=colour, linewidths=0, rasterized=True)
     done = sum(len(v[1]) for k, v in groups.items() if k != keys[5])
     _axes(ax, 2, 100, f"Bins with 2 ≤ m ≤ 100: all settled by earlier work; {done:,} of {len(st):,} re-proved here")
-    _legend(fig, [Line2D([], [], marker="s", linestyle="", markersize=9, color=c, label=f"{k} ({len(ms):,})")
+    _legend(fig, [Line2D([], [], marker="s", linestyle="", markersize=9, color=c,
+                         label=f"{k.splitlines()[0]} ({len(ms):,})\n{k.splitlines()[1]}")
                   for k, (c, ms, _) in groups.items()])
     fig.savefig(path_out, bbox_inches="tight", dpi=150, metadata={"Date": None})
     plt.close(fig)
-    print({k: len(v[1]) for k, v in groups.items()})
+    print({k.replace("\n", " "): len(v[1]) for k, v in groups.items()})
 
 
 def draw_bands(paths, path_out, done_upto=250):

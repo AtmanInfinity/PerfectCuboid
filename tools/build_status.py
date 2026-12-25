@@ -16,8 +16,8 @@ sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tests")]
 from test_r020_counts import _r020_status
 from test_r030_counts import EXTRA
 from test_r034_counts import PROVED
-from test_r036_counts import _status as _status_151_250
-from test_r037_counts import status as _status_2_100
+from test_r042_counts import status as _status_151_250
+from test_r044_counts import status as _status_2_100
 
 
 def write(status, path):
@@ -33,7 +33,7 @@ def main(out):
     out.mkdir(parents=True, exist_ok=True)
     write(_status_2_100(), out / "status_m2_100.csv")
     write(_r020_status(extra_lcert=EXTRA, covering_qc_proved=PROVED), out / "status_m101_150.csv")
-    write(_status_151_250((1, 2, 3, 4, 5, 6)), out / "status_m151_250.csv")
+    write(_status_151_250(), out / "status_m151_250.csv")
 
 
 if __name__ == "__main__":

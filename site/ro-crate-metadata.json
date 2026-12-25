@@ -470,13 +470,13 @@
       "@id": "results/ledger.json",
       "@type": "File",
       "name": "PerfectCuboid Results Ledger",
-      "description": "Authoritative ledger of 41 verified results (R-001–R-041).",
+      "description": "Authoritative ledger of 44 verified results (R-001–R-044).",
       "encodingFormat": "application/json",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/results/ledger.json",
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "da557dd24a4c491707e3bef5961e77ab630f44fe5faeebef45145a67e95e1296"
+      "sha256": "8178589dc4637c711d6bc059dec426a8761aef7012e276540f7cae7604e1a63f"
     },
     {
       "@id": "data/datapackage.json",
@@ -506,7 +506,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "edf0dcdbd9219a59eef0ecfb79d5fd65ffc673d842b22cd8567325432b385141"
+      "sha256": "d8ade627544717201f4379d7ab25ccbd5a7d16da827d993c1615752d72299a99"
     },
     {
       "@id": "site/okf/bundle.json",
@@ -518,7 +518,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "c02e72755ba9ce6d9ed172e969922e4fbdce3e6eddcc19b88e50425422ac145d"
+      "sha256": "13f5bc0a7ba4b994d0f46ace3277acbba1e407fd360018d0f1049ef0797cfdbe"
     },
     {
       "@id": "codemeta.json",
@@ -1181,7 +1181,7 @@
       "license": {
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "sha256": "fe4e9a18e5fd6b283fdb3d6332b5833907f9298f6d73d6a0ff80190fd70c33a2"
+      "sha256": "a6f20b6e8bd4a81fbf235a6bc2ee8dbc32663b80e81266f7b09359e2b47c5609"
     },
     {
       "@id": "data/census/jobs/undecided_after_pairs_m151_250.csv",
@@ -1709,7 +1709,7 @@
       "license": {
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "sha256": "e3e8feff33af36cf290f7847c8c959c0f56cf820c3a5fe2cbda9e23b9123b55b"
+      "sha256": "7de43c9ca069ef4eb5dab00a8dd157fef21bce407d08bc316e7a18be820b6f4f"
     },
     {
       "@id": "data/lvalues/jobs/lcert_r035_jobs_m2_100.csv",

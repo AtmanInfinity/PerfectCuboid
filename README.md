@@ -42,14 +42,14 @@ own code and extends the census beyond m = 100.
 
 | Band of m | Bins | Shown to hold no perfect cuboid | Open | Not started | Share of computed bins |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 2–100 | 2,040 | all, by earlier work; 2,009 re-proved here | 0 (31 not yet re-proved here) | 0 | 98.5 % re-proved |
-| 101–200 | 6,116 | 5,833 | 283 (279 if a Magma computation is correct) | 0 | 95.4 % |
-| 201–300 | 10,125 | 4,247 | 304 | 5,574 (m > 250) | 93.3 % of 4,551 |
-| **101–300** | **16,241** | **10,080** | **587** | **5,574** | **94.5 % of 10,667** |
+| 2–100 | 2,040 | all, by earlier work; 2,011 re-proved here | 0 (29 not yet re-proved here) | 0 | 98.6 % re-proved |
+| 101–200 | 6,116 | 5,861 | 255 (251 if a Magma computation is correct) | 0 | 95.8 % |
+| 201–300 | 10,125 | 4,268 | 283 | 5,574 (m > 250) | 93.8 % of 4,551 |
+| **101–300** | **16,241** | **10,129** | **538** | **5,574** | **95.0 % of 10,667** |
 
 <p align="center">
   <img src="site/assets/img/fibers-bands.svg" width="900"
-       alt="Bar chart of the census in bands of 100: 2–100, 2,009 of 2,040 bins re-proved here and 31 settled only by earlier work; 101–200, 5,833 of 6,116 shown empty and 283 open; 201–300, 4,247 shown empty, 304 open and 5,574 not started.">
+       alt="Bar chart of the census in bands of 100: 2–100, 2,011 of 2,040 bins re-proved here and 29 settled only by earlier work; 101–200, 5,861 of 6,116 shown empty and 255 open; 201–300, 4,268 shown empty, 283 open and 5,574 not started.">
   <br><em>Figure 2. The census in bands of 100 values of m.</em>
 </p>
 
@@ -59,21 +59,21 @@ one of them. The open lists are in `data/census/open_fibers_*.csv` and `data/cen
 
 <p align="center">
   <img src="site/assets/img/fibers-map-m2-100.svg" width="900"
-       alt="Map of the 2,040 bins with m ≤ 100, each a square at (m, n): 359 re-proved here by 2-descent on the E3 curve, 468 by certified L-values of E3, 1,096 by descent on other curves, 43 by certified L-values of other curves, 43 by quadratic Chabauty on covering curves, and 31 settled by Cipollini and not yet re-proved here (amber).">
-  <br><em>Figure 3. The bins with 2 ≤ m ≤ 100, all settled by earlier work: the 2,009 this project
-  re-proved and how (R-008, R-010, R-035, R-037), and the 31 it has not yet re-proved (amber).</em>
+       alt="Map of the 2,040 bins with m ≤ 100, each a square at (m, n): 359 re-proved here by 2-descent on the E3 curve, 468 by certified L-values of E3, 1,096 by descent on other curves, 43 by certified L-values of other curves, 45 by quadratic Chabauty on covering curves, and 29 settled by Cipollini and not yet re-proved here (amber).">
+  <br><em>Figure 3. The bins with 2 ≤ m ≤ 100, all settled by earlier work: the 2,011 this project
+  re-proved and how (R-008, R-010, R-035, R-037, R-044), and the 29 it has not yet re-proved (amber).</em>
 </p>
 
 <p align="center">
   <img src="site/assets/img/fibers-map-m101-200.svg" width="900"
-       alt="Map of the 6,116 bins with 101 ≤ m ≤ 200, each a square at (m, n) coloured by the first test that shows it empty: E3 curve 1,052, pair curves 2,280, E_2b curve 784, isogenous curves 609, pair L-values 83, covering descent 929, covering L-values 27, quadratic Chabauty 69; the 283 open bins are black.">
+       alt="Map of the 6,116 bins with 101 ≤ m ≤ 200, each a square at (m, n) coloured by the first test that shows it empty: E3 curve 1,052, pair curves 2,280, E_2b curve 784, isogenous curves 609, pair L-values 83, covering descent 929, covering L-values 27, quadratic Chabauty 97; the 255 open bins are black.">
   <br><em>Figure 4. The bins with 101 ≤ m ≤ 200, by the first test that shows each one empty; open
   bins are black.</em>
 </p>
 
 <p align="center">
   <img src="site/assets/img/fibers-map-m201-300.svg" width="900"
-       alt="Map of the 10,125 bins with 201 ≤ m ≤ 300: for m ≤ 250, coloured by the first test that shows each one empty (pair curves 2,092, E_2b curve 722, isogenous curves 561, pair L-values 71, covering descent 781, covering L-values 20) with the 304 open bins black; the 5,574 bins with m above 250 are light grey, not started.">
+       alt="Map of the 10,125 bins with 201 ≤ m ≤ 300: for m ≤ 250, coloured by the first test that shows each one empty (pair curves 2,092, E_2b curve 722, isogenous curves 561, pair L-values 71, covering descent 781, covering L-values 20, quadratic Chabauty 21) with the 283 open bins black; the 5,574 bins with m above 250 are light grey, not started.">
   <br><em>Figure 5. The bins with 201 ≤ m ≤ 300: computed up to m = 250, by the same tests and
   colours; the bins beyond m = 250 (light grey) have not been started.</em>
 </p>
@@ -82,14 +82,15 @@ one of them. The open lists are in `data/census/open_fibers_*.csv` and `data/cen
 
 | Area | What is here | Status |
 | --- | --- | --- |
-| Necessary conditions & reductions | Lean 4 proofs of classical divisibility facts (3, 5, 7, 9, 11, 13, 16, 17, 19, 29, 37), Korec's condition on the space diagonal, the master-tuple fiber reduction (`R-039`, Theorem 2.4 of arXiv:2604.28072), and the algebraic face-exclusion and curve-equivalence reductions (`R-040`). | Machine-checked (Lean 4) |
+| Necessary conditions & reductions | Lean 4 proofs of classical divisibility facts (3, 5, 7, 9, 11, 13, 16, 17, 19, 29, 37), Korec's condition on the space diagonal, the master-tuple fiber reduction (`R-039`, Theorem 2.4 of arXiv:2604.28072), the algebraic face-exclusion and curve-equivalence reductions (`R-040`), the covering-class exclusions (`R-041`), and the `E_tr` trace-curve reduction (`R-043`). | Machine-checked (Lean 4) |
 | Euler bricks | The 416 primitive Euler bricks with odd edge below 1,000,000 (Rathbun, 2001); none is a perfect cuboid | Reproduction |
-| Fiber census, 2–100 | Reproduces two of Peschmann's counts (359 fibers by 2-descent and 468 by the L-value test) and re-proves 1,182 more of the fibers settled by Peschmann and Cipollini with the tests used above m = 100 and quadratic Chabauty on covering curves; 2,009 of 2,040 checked by the project's own code (all 1,072 of Peschmann's fibers are re-proved here; the remaining 31 rest on Cipollini alone) | Reproduction |
-| Fiber census, 101–200 | A per-fiber table: 5,833 of 6,116 fibers shown to hold no perfect cuboid, using five factor curves and three covering curves per fiber (2-descent, isogenous curves, covering-class 2-Selmer sieve, certified L-values, and for m ≤ 150 quadratic Chabauty on the covering curves); 283 open, and 4 more excluded if a computation in the closed-source Magma system is correct. The methods are known; closely related tests for m ≤ 150 were run earlier by others (see the results page) | Computed; extends earlier work |
-| Fiber census, 201–300 | Computed up to m = 250: 4,247 of 4,551 fibers shown to hold no perfect cuboid by the same tests except quadratic Chabauty; 304 open; the 5,574 fibers with m > 250 not started. The L-value run on the largest curves continues | Computed; partial screen |
+| Fiber census, 2–100 | Reproduces two of Peschmann's counts (359 fibers by 2-descent and 468 by the L-value test) and re-proves 1,184 more of the fibers settled by Peschmann and Cipollini with the tests used above m = 100 and quadratic Chabauty on covering curves; 2,011 of 2,040 checked by the project's own code (all 1,072 of Peschmann's fibers are re-proved here; the remaining 29 rest on Cipollini alone) | Reproduction |
+| Fiber census, 101–200 | A per-fiber table: 5,861 of 6,116 fibers shown to hold no perfect cuboid, using five factor curves and three covering curves per fiber (2-descent, isogenous curves, covering-class 2-Selmer sieve, certified L-values, and proved quadratic Chabauty on covering curves); 255 open, and 4 more excluded if a computation in the closed-source Magma system is correct. The methods are known; closely related tests for m ≤ 150 were run earlier by others (see the results page) | Computed; extends earlier work |
+| Fiber census, 201–300 | Computed up to m = 250: 4,268 of 4,551 fibers shown to hold no perfect cuboid by the same tests including proved covering-curve quadratic Chabauty on 21 ready fibers; 283 open; the 5,574 fibers with m > 250 not started. The L-value run on the largest curves continues | Computed; partial screen |
 
-The master-tuple fiber sorting (Theorem 2.4 of Peschmann, arXiv:2604.28072) and the algebraic
-face-exclusion and curve-equivalence reductions are machine-checked in Lean 4 (`R-039`, `R-040`).
+The master-tuple fiber sorting (Theorem 2.4 of Peschmann, arXiv:2604.28072), the algebraic
+face-exclusion and curve-equivalence reductions, the covering-class exclusions, and the `E_tr`
+trace-curve reduction are machine-checked in Lean 4 (`R-039`, `R-040`, `R-041`, `R-043`).
 The per-fiber rank, certified L-value, covering-curve, and quadratic Chabauty exclusions remain
 computational results (`COMPUTATIONAL`) built on standard peer-reviewed theorems.
 

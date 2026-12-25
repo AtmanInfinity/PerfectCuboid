@@ -17,22 +17,22 @@
     "okf_bundle_index": {
       "path": "site/okf/index.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/site/okf/index.md",
-      "sha256": "4c7f574a89e16e3268dcad3668d46c27667a58f21bbc554828f8f0f5ae4a7693"
+      "sha256": "a6402d4be0edd1067d198228044f3f2bb87c10587076a1661d71a68c24c7b304"
     },
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "c02e72755ba9ce6d9ed172e969922e4fbdce3e6eddcc19b88e50425422ac145d"
+      "sha256": "13f5bc0a7ba4b994d0f46ace3277acbba1e407fd360018d0f1049ef0797cfdbe"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/provenance/prov.jsonld",
-      "sha256": "edf0dcdbd9219a59eef0ecfb79d5fd65ffc673d842b22cd8567325432b385141"
+      "sha256": "d8ade627544717201f4379d7ab25ccbd5a7d16da827d993c1615752d72299a99"
     },
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "e25ac24f285667927c78edcb37ed9e74f41874a89a2e8e3db279ebb9f5119799"
+      "sha256": "57f3f1f1fc025830255ecb532bcc685a2ceee039e51fc6a13ef1883a8ddd13e9"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -101,7 +101,7 @@
       "id": "program",
       "path": "docs/program.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/program.md",
-      "sha256": "51fe876ea53b30175439137e896b7bd77f7de54e075b488fdb37117d81d27aed",
+      "sha256": "83ff42f9b258d8647db17794c84bd3a2d2a99b0db3f0983e7bc9e5654c4d48d5",
       "purpose": "Project aim, scientific status tags, work cycles, and open research directions."
     },
     {
@@ -664,7 +664,7 @@
         "name": "open_fibers_m151_250",
         "path": "data/census/open_fibers_m151_250.csv",
         "format": "csv",
-        "sha256": "fe4e9a18e5fd6b283fdb3d6332b5833907f9298f6d73d6a0ff80190fd70c33a2",
+        "sha256": "a6f20b6e8bd4a81fbf235a6bc2ee8dbc32663b80e81266f7b09359e2b47c5609",
         "description": "The fibers with 151 <= m <= 250 that no test settles (542 after R-038; current open list)."
       },
       {
@@ -972,7 +972,7 @@
         "name": "not_reproved_m2_100",
         "path": "data/census/not_reproved_m2_100.csv",
         "format": "csv",
-        "sha256": "e3e8feff33af36cf290f7847c8c959c0f56cf820c3a5fe2cbda9e23b9123b55b",
+        "sha256": "7de43c9ca069ef4eb5dab00a8dd157fef21bce407d08bc316e7a18be820b6f4f",
         "description": "The 31 fibers with m <= 100 not re-proved by this project after R-037; all are settled in the literature (Peschmann; Cipollini)."
       },
       {
@@ -1084,19 +1084,19 @@
   },
   "ledger_summary": {
     "path": "results/ledger.json",
-    "sha256": "da557dd24a4c491707e3bef5961e77ab630f44fe5faeebef45145a67e95e1296",
-    "total_results": 41,
-    "latest_id": "R-041",
+    "sha256": "8178589dc4637c711d6bc059dec426a8761aef7012e276540f7cae7604e1a63f",
+    "total_results": 44,
+    "latest_id": "R-044",
     "by_status": {
-      "COMPUTATIONAL": 28,
+      "COMPUTATIONAL": 30,
       "CONDITIONAL": 1,
       "GAP-FOUND": 3,
-      "PROVED-LEAN": 9
+      "PROVED-LEAN": 10
     },
     "by_novelty": {
-      "extension": 26,
-      "known": 10,
-      "reproduction": 5
+      "extension": 27,
+      "known": 11,
+      "reproduction": 6
     }
   },
   "review_protocol": {

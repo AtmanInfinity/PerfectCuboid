@@ -62,13 +62,20 @@ parallel, assign disjoint bands or tracks from this table:
 
 | ID | Track | Status | Next action |
 | --- | --- | --- | --- |
-| W1 | **Band 2–100 re-proof** (2,009 / 2,040 done; 31 in `not_reproved_m2_100.csv`, all from Cipollini) | in progress | 31-fiber triage done: 6 with two rank-1 covering quotients (4 with generators ready for further primes, 2 needing huge-height generators), 3 undecided ranks (`(40,1)`, `(84,47)`, `(87,28)` after `(67,20)` resolved to rank 2), and 22 needing a method beyond covering-curve QC (proved pair QC or higher descent) |
-| W2 | **Band 101–200** (5,833 / 6,116 done; 283 open: 45 in 101–150, 238 in 151–200) | in progress | Rank-1 scan on 151–200 done (`rank1_scan_m151_200.jsonl`: 171 / 238 eligible; 32 already have both `ellrank` generators, 59 need 1, 80 need 2); next: run `covering_qc_proved.py` on the 32 ready fibers and race Magma + `ratpoints` on the remaining 139 |
-| W3 | **Band 201–300** (4,247 / 4,551 for m ≤ 250; 304 open; 5,574 with m > 250 not started) | in progress | Rank-1 scan on 201–250 done (`rank1_scan_m201_250.jsonl`: 209 / 304 eligible; 24 already have both `ellrank` generators, 79 need 1, 106 need 2); finish the 48 remaining large L-value jobs (`lcert_c18_large_jobs_m151_250.csv`), run `covering_qc_proved.py` on the 24 ready fibers, and start initial screens on 251–300 |
-| M3 | Independent checks of ledger results | in progress | Independent review of `R-037`–`R-041` and `src/descent_cert.py` |
-| M4 | Formalize the fiber reductions in Lean 4 | in progress | `R-039` (`MasterTupleReduction.lean`), `R-040` (`FaceExclusion.lean`, `CurveEquivalences.lean`), and `R-041` (`CoveringExclusions.lean`) proved; next: trace-curve (`E_tr`) algebraic reduction and two-modulus / primitivity necessary conditions |
+| W1 | **Band 2–100 re-proof** (2,011 / 2,040 done; 29 in `not_reproved_m2_100.csv`, all from Cipollini) | in progress | `R-044` closed `(64,49)` and `(67,66)` via deeper primes; Magma 4-descent on `(84,47) uv` returned `bounds 2 2 2` (inconclusive). Remaining: 4 with two rank-1 covering quotients (`(28,27)` and `(83,54)` had survivors/timeouts; `(61,14)` and `(79,58)` need huge-height generators), 3 undecided ranks (`(40,1)`, `(84,47)`, `(87,28)`), and 22 needing a method beyond covering-curve QC |
+| W2 | **Band 101–200** (5,861 / 6,116 done; 255 open: 45 in 101–150, 210 in 151–200) | in progress | `R-042` settled 28 of 32 ready `151–200` fibers (4 left open with small survivor counts); next: race Magma + `ratpoints` on the remaining 139 eligible `151–200` covering-QC candidates |
+| W3 | **Band 201–300** (4,268 / 4,551 for m ≤ 250; 283 open; 5,574 with m > 250 not started) | in progress | `R-042` settled 21 of 24 ready `201–250` fibers (3 left open); next: finish the 48 remaining large L-value jobs (`lcert_c18_large_jobs_m151_250.csv`), race Magma + `ratpoints` on the remaining 185 eligible `201–250` candidates, and start initial screens on 251–300 |
+| M3 | Independent checks of ledger results | in progress | Independent review of `R-037`–`R-044` and `src/descent_cert.py` |
+| M4 | Formalize the fiber reductions in Lean 4 | in progress | `R-039` (`MasterTupleReduction.lean`), `R-040` (`FaceExclusion.lean`, `CurveEquivalences.lean`), `R-041` (`CoveringExclusions.lean`), and `R-043` (`TraceCurve.lean`) proved; next: two-modulus / primitivity necessary conditions |
 | F-A | Collect the Lean proofs into one library | in progress | Keep every new proof self-contained in `lean/PerfectCuboid/` with `#print axioms` and Golden Library referee/mutation tests |
 | M1 | The 1,355 fibers with m ≤ 150 left undecided by 2-descent (L-value test) | done | Certified in `R-010`, `R-011` |
+
+## Future (separate) research targets
+
+Distinct future research tracks tracked separately from the perfect cuboid fiber census:
+
+- **Semiprimes** — separate future research target (outside the perfect cuboid program).
+- **"Vibe proving" and "vibe mathing"** — separate future research target examining AI-assisted informal and formal proof workflows, trust boundaries, axiom leakage, and verification failure modes.
 
 ## Conventions
 
