@@ -21,19 +21,26 @@ Measured results behind these points are in [`docs/performance.md`](docs/perform
    per-disk work reuses them.
 5. **Exact arithmetic over one denominator.** A Taylor sum of Fractions is far faster as one integer
    numerator over a common denominator (the same rationals; `lcert._exp_neg`).
-6. **Long runs** stay in the foreground of their own process and at lower priority (`nice`) when
-   they share the machine; a process sent to the background of a session that ends is killed.
-   Resumable batch scripts append one JSON line per finished item. Every run that may take more
-   than about ten minutes resumes after an interruption, one-off checks and outside programs too:
-   before starting it, say how it resumes, and if it cannot, make it (save the place after each
-   chunk, or run a stateless program in recorded stages; `docs/conventions/code.md`).
+6. **Long runs and resource scaling** stay in the foreground of their own process and at lower
+   priority (`nice`) when they share the machine; a process sent to the background of a session
+   that ends is killed. Resumable batch scripts append one JSON line per finished item. Every run
+   that may take more than about ten minutes resumes after an interruption, one-off checks and
+   outside programs too: before starting it, say how it resumes, and if it cannot, make it (save
+   the place after each chunk, or run a stateless program in recorded stages;
+   `docs/conventions/code.md`).
    No route stays the default untested: when a step runs long and other routes exist (another
    program, a remote service, a different method), start them side by side, keep the first that
    finishes and stop the slower ones. Before a long run, look for a faster tool to install; for
    example, a generator search tries 4-descent (Magma calculator), PARI `ellrank` at rising effort
    and ratpoints on the 2-covers of the curve and its isogenous partners.
-   Run no more heavy processes than the machine has cores (`nproc`); to make room for a short urgent
-   job, pause a long one with `kill -STOP` and resume it with `kill -CONT` rather than killing it.
+   **Scale concurrency to fit the current machine's CPU and memory budget.** Before launching
+   parallel jobs, measure available cores (`nproc`, or the owner's allocated core budget when
+   sharing a workstation) and available RAM (`free`), and set worker counts (`--processes`,
+   `--threads`, `--memory-gb`) to `min(cpu_budget, floor(avail_ram / worker_ram))` — reserving
+   headroom for interactive, proof, or check work when sharing the machine, and scaling *up*
+   cleanly on larger hosts (e.g. 4–64+ cores) rather than leaving cores idle at low defaults or
+   oversubscribing RAM. To make room for a short urgent job, pause a long one with `kill -STOP`
+   and resume it with `kill -CONT` rather than killing it.
    Checkpoint at the natural unit of each tool (a curve, a cover, a chunk of primes, one calculator
    call), not by cutting single computations into arbitrary pieces. Check long runs with one call
    of `tools/run_status.py` rather than reading their logs.

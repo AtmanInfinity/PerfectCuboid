@@ -48,24 +48,27 @@ cycle numbers first, does the work, verifies it, and ends with a sequentially nu
 
 Two directions, pursued with equal weight:
 
-1. **Every fiber in a range.** Settle each admissible fiber with 101 ≤ m ≤ 150, one by one,
-   using several curves attached to the fiber and, for the hardest fibers, the methods of
-   Cipollini (arXiv:2609.14526), a preprint that reports settling the range m ≤ 100.
-   Progress (bands of 100): 101–200, 5,833 of 6,116 fibers excluded, 283 open (279 if the Magma
-   computations of R-022 are correct); 201–300, 4,247 of the 4,551 with m ≤ 250 excluded, 304 open,
-   the rest not started; m ≤ 100, 2,009 of 2,040 re-proved with the project's own code (R-037).
+1. **Every fiber in a range.** Settle each admissible fiber band by band, using the verified curves
+   and methods tracked in the [methods register](methods.md) (and re-proving the m ≤ 100 fibers
+   settled by Peschmann [peschmann2026b] and Cipollini [cipollini2026] with the project's own code).
 2. **Infinitely many fibers at once.** Look for a theorem that rules out perfect cuboids on an
-   infinite family of fibers, guided by patterns in the per-fiber data.
+   infinite family of fibers, guided by patterns in the per-fiber data, and formalize the core
+   reductions in Lean 4.
 
-Both use established methods and, where the evidence supports it, new ones. Every method tried or
-proposed, with its review status and next test, is in the [methods register](methods.md). Earlier items:
+The table below is the project's single canonical work queue (method status lives in
+[docs/methods.md](methods.md); tool and upstream side projects live in
+[docs/side-developments.md](side-developments.md)). When multiple machines or agents work in
+parallel, assign disjoint bands or tracks from this table:
 
-| ID | Item | Status |
-| --- | --- | --- |
-| M1 | The 1,355 fibers with m ≤ 150 left undecided by 2-descent (L-value test) | done: 1,150 indicated, 205 open; L-values now certified (see R-010, R-011) |
-| M3 | Independent checks of the fiber results | in progress |
-| M4 | Formalize the fiber method in Lean | not started |
-| F-A | Collect the Lean proofs into one library | in progress |
+| ID | Track | Status | Next action |
+| --- | --- | --- | --- |
+| W1 | **Band 2–100 re-proof** (2,009 / 2,040 done; 31 in `not_reproved_m2_100.csv`, all from Cipollini) | in progress | 31-fiber triage done: 6 with two rank-1 covering quotients (4 with generators ready for further primes, 2 needing huge-height generators), 3 undecided ranks (`(40,1)`, `(84,47)`, `(87,28)` after `(67,20)` resolved to rank 2), and 22 needing a method beyond covering-curve QC (proved pair QC or higher descent) |
+| W2 | **Band 101–200** (5,833 / 6,116 done; 283 open: 45 in 101–150, 238 in 151–200) | in progress | Rank-1 scan on 151–200 done (`rank1_scan_m151_200.jsonl`: 171 / 238 eligible; 32 already have both `ellrank` generators, 59 need 1, 80 need 2); next: run `covering_qc_proved.py` on the 32 ready fibers and race Magma + `ratpoints` on the remaining 139 |
+| W3 | **Band 201–300** (4,247 / 4,551 for m ≤ 250; 304 open; 5,574 with m > 250 not started) | in progress | Rank-1 scan on 201–250 done (`rank1_scan_m201_250.jsonl`: 209 / 304 eligible; 24 already have both `ellrank` generators, 79 need 1, 106 need 2); finish the 48 remaining large L-value jobs (`lcert_c18_large_jobs_m151_250.csv`), run `covering_qc_proved.py` on the 24 ready fibers, and start initial screens on 251–300 |
+| M3 | Independent checks of ledger results | in progress | Independent review of `R-037`–`R-041` and `src/descent_cert.py` |
+| M4 | Formalize the fiber reductions in Lean 4 | in progress | `R-039` (`MasterTupleReduction.lean`), `R-040` (`FaceExclusion.lean`, `CurveEquivalences.lean`), and `R-041` (`CoveringExclusions.lean`) proved; next: trace-curve (`E_tr`) algebraic reduction and two-modulus / primitivity necessary conditions |
+| F-A | Collect the Lean proofs into one library | in progress | Keep every new proof self-contained in `lean/PerfectCuboid/` with `#print axioms` and Golden Library referee/mutation tests |
+| M1 | The 1,355 fibers with m ≤ 150 left undecided by 2-descent (L-value test) | done | Certified in `R-010`, `R-011` |
 
 ## Conventions
 
