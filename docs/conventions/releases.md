@@ -3,6 +3,13 @@
 - **Version numbers** follow [Semantic Versioning 2.0.0](https://semver.org/) as `vMAJOR.MINOR.PATCH`:
   MINOR for new results, PATCH for corrections, MAJOR for changes to formats that break
   earlier uses of the data.
+- **When to release**: a result labelled `new` or `extension` in the ledger is a release
+  milestone, since a dated, citable Zenodo version is what protects it; a push alone gives no such
+  date (commit dates are set by the committer). Re-checks of earlier work (`reproduction`,
+  `known`), corrections and documentation ride along with the next release. Before every push,
+  agents run `python3 tools/release_check.py` and tell the owner its verdict: whether the
+  unreleased work holds a milestone, and which results. The owner decides; he can release without
+  a milestone or hold one back.
 - **Release notes and changelog**: [`CHANGELOG.md`](../../CHANGELOG.md) maintains the running
   history in [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) style, and release notes
   list the ledger IDs added or changed, grouped as *Added*, *Changed*, *Fixed*.

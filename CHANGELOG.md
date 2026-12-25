@@ -16,6 +16,8 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
   `docs/methods.md`.
 - `src/modular_scan.py`: an exhaustive residue scan for divisibility conditions; up to q = 997 it
   finds only the ten moduli already proved in Lean (`data/conditions/modular_scan_q1000.jsonl`).
+- `tools/release_check.py` and a rule in `AGENTS.md`: before each push, agents say whether the
+  unreleased work holds a `new` or `extension` result, which calls for a release.
 
 ## [0.3.0] - 2026-12-25
 
