@@ -1,0 +1,277 @@
+{
+  "reviewer": "ChatGPT (OpenAI)",
+  "model": "6 Luna",
+  "model_version": "not shown",
+  "reasoning_setting": "Extra High",
+  "interface": "ChatGPT Work Mode, agent",
+  "tools": [
+    "Web search",
+    "Local file reading",
+    "Shell and Python code execution",
+    "Git",
+    "GCC and compilation",
+    "Library file tools"
+  ],
+  "date": "2026-12-24",
+  "started": "2026-12-24T23:37:38-05:00",
+  "commit": "ca5ff816d6992c646efa28764414cf81280189e8",
+  "read_all_files": false,
+  "custom_instructions_or_memory": "Custom instructions and conversation memory were active.",
+  "verdicts": [
+    {
+      "id": "R-034",
+      "verdict": "confirmed",
+      "method": "Recomputed root numbers and rank scan, verified points, finite saturation and rank bounds, and replayed the ten proved QC exclusions.",
+      "evidence": [
+        "REPORT.md, R-034",
+        "evidence/generator-checks.json",
+        "evidence/claim-tables.json",
+        "evidence/qc-rerun.csv",
+        "evidence/qc-139.csv",
+        "evidence/rankscan-rerun.jsonl"
+      ],
+      "prior_work": [
+        "atmaninfinity2026",
+        "peschmann2026b",
+        "cipollini2026"
+      ],
+      "notes": "Confirmation is conditional on the repository local-set and series proofs. No exact prior exclusion for these ten fibers was identified in the sources read. Search provenance was not independently replayed."
+    },
+    {
+      "id": "R-035",
+      "verdict": "unclear",
+      "method": "Replayed E_2b on 1,213 fibers, checked status counts and relevant tests, read the cited face and covering arguments and primary literature.",
+      "evidence": [
+        "REPORT.md, R-035",
+        "evidence/e2-rerun.csv",
+        "evidence/compare.log",
+        "evidence/extra-tests.log",
+        "evidence/check-all.log"
+      ],
+      "prior_work": [
+        "peschmann2026b",
+        "cipollini2026",
+        "degrey2024"
+      ],
+      "notes": "Reproduction is the appropriate attribution. Counts agree; all individual exclusions and the two-machine history were not independently replayed."
+    },
+    {
+      "id": "R-036",
+      "verdict": "confirmed",
+      "method": "Checked all 56 row metadata and bounds, reproduced count aggregation and replayed one large certified sum with independently bounded q and tail.",
+      "evidence": [
+        "REPORT.md, R-036 and L-values",
+        "evidence/lvalue-metadata.json",
+        "evidence/lvalue-checks.jsonl",
+        "evidence/compare.log"
+      ],
+      "prior_work": [
+        "atmaninfinity2026",
+        "peschmann2026b"
+      ],
+      "notes": "Five other certified sums were not independently recomputed. The large sample uses the repository C summation."
+    }
+  ],
+  "sources": [
+    {
+      "id": "atmaninfinity2026",
+      "title": "PerfectCuboid",
+      "authors": "AtmanInfinity",
+      "year": 2026,
+      "used_for": "Repository code, data, mathematical notes, tests, release and cycle reports at the reviewed commit.",
+      "url": "https://github.com/AtmanInfinity/PerfectCuboid",
+      "urldate": "2026-12-24",
+      "version": "ca5ff816d6992c646efa28764414cf81280189e8"
+    },
+    {
+      "id": "peschmann2026a",
+      "title": "Quartic reductions and elliptic obstructions for perfect Euler bricks",
+      "authors": "René Peschmann",
+      "year": 2026,
+      "used_for": "Sections 3–6, reduction and elliptic obstructions.",
+      "arxiv": "2604.09328"
+    },
+    {
+      "id": "peschmann2026b",
+      "title": "A torsion-intersection proof of perfect-cuboid nonexistence on 1072 explicit master-tuple fibers",
+      "authors": "René Peschmann",
+      "year": 2026,
+      "used_for": "Sections 1.2–1.3, 4.7, Appendix A, scope and 1,072 fibers.",
+      "arxiv": "2604.28072"
+    },
+    {
+      "id": "peschmann2026c",
+      "title": "Odd-exponent blockers and a Mordell–Weil construction of Euler bricks",
+      "authors": "René Peschmann",
+      "year": 2026,
+      "used_for": "Sections 4–6, related blocker conjecture and construction.",
+      "arxiv": "2605.00573"
+    },
+    {
+      "id": "cipollini2026",
+      "title": "Elimination of René Peschmann’s 968 Remaining Hard Fibers for the Perfect Cuboid Problem",
+      "authors": "Ricky Cipollini",
+      "year": 2026,
+      "used_for": "Sections 1–4, Theorem 2 and Corollary 3, complementary fibers and combined count.",
+      "arxiv": "2609.14526"
+    },
+    {
+      "id": "degrey2024",
+      "title": "Novel required properties of, and efficient algorithms to seek, perfect cuboids",
+      "authors": "Aubrey de Grey, Philip Gibbs, Louie Helm",
+      "year": 2024,
+      "used_for": "Sections 6 and 7.1.3, elliptic curves and prohibited face ratios.",
+      "arxiv": "2401.06784"
+    },
+    {
+      "id": "kedlayasutherland2008",
+      "title": "Computing L-series of hyperelliptic curves",
+      "authors": "Kiran S. Kedlaya, Andrew V. Sutherland",
+      "year": 2008,
+      "used_for": "Sections 2–4, point counting and group computations.",
+      "doi": "10.1007/978-3-540-79456-1_21",
+      "arxiv": "0801.2778",
+      "venue": "Algorithmic Number Theory, ANTS VIII, LNCS 5011, pp. 312–326"
+    },
+    {
+      "id": "smalljac2008",
+      "title": "smalljac",
+      "authors": "Andrew V. Sutherland",
+      "year": 2008,
+      "used_for": "Author page citation notice and genus-one software; the vendored copy was compared with psage at the specified commit.",
+      "url": "https://math.mit.edu/~drew/smalljac.html",
+      "urldate": "2026-12-24",
+      "version": "psage 5adc61d280c949343b4ef661654611f01d8dcb19, psage/libs/smalljac"
+    },
+    {
+      "id": "psage2017",
+      "title": "psage smalljac source directory",
+      "authors": "psage contributors; smalljac by Andrew V. Sutherland",
+      "year": 2017,
+      "used_for": "Pinned upstream source files compared with the vendored files.",
+      "url": "https://github.com/williamstein/psage/tree/5adc61d280c949343b4ef661654611f01d8dcb19/psage/libs/smalljac",
+      "urldate": "2026-12-24",
+      "version": "5adc61d280c949343b4ef661654611f01d8dcb19"
+    },
+    {
+      "id": "debian2026",
+      "title": "pari 2.19.1 source descriptor",
+      "authors": "Debian PARI maintainers",
+      "year": 2026,
+      "used_for": "Checksums-Sha256 for the upstream source tarball.",
+      "url": "https://deb.debian.org/debian/pool/main/p/pari/pari_2.19.1-1~bpo13+1.dsc",
+      "urldate": "2026-12-24",
+      "version": "2.19.1-1~bpo13+1"
+    },
+    {
+      "id": "parigroup2026",
+      "title": "PARI/GP user manual",
+      "authors": "The PARI Group",
+      "year": 2026,
+      "used_for": "Installed 2.19.1 manual usersch3, ellrank, ellsaturation and elliptic-curve routines.",
+      "venue": "PARI/GP local documentation",
+      "version": "2.19.1"
+    },
+    {
+      "id": "cypari22026",
+      "title": "cypari2",
+      "authors": "The SageMath developers",
+      "year": 2026,
+      "used_for": "Python interface to PARI, locally patched for the new prime initializer.",
+      "url": "https://pypi.org/pypi/cypari2/2.2.4/json",
+      "urldate": "2026-12-24",
+      "version": "2.2.4 plus local compatibility patch"
+    },
+    {
+      "id": "python2026",
+      "title": "Python",
+      "authors": "Python Software Foundation",
+      "year": 2026,
+      "used_for": "Python runtime",
+      "venue": "Local installation",
+      "version": "3.12.16"
+    },
+    {
+      "id": "pytest2026",
+      "title": "pytest",
+      "authors": "pytest contributors",
+      "year": 2026,
+      "used_for": "Test execution",
+      "venue": "Local installation",
+      "version": "9.2.0"
+    },
+    {
+      "id": "sympy2026",
+      "title": "SymPy",
+      "authors": "SymPy developers",
+      "year": 2026,
+      "used_for": "Symbolic polynomials and integer factorization",
+      "venue": "Local installation",
+      "version": "1.14.0"
+    },
+    {
+      "id": "jsonschema2026",
+      "title": "jsonschema",
+      "authors": "Julian Berman and contributors",
+      "year": 2026,
+      "used_for": "Request and response schema validation",
+      "venue": "Local installation",
+      "version": "4.26.0"
+    },
+    {
+      "id": "gcc2026",
+      "title": "GNU Compiler Collection",
+      "authors": "GCC developers",
+      "year": 2026,
+      "used_for": "C compilation",
+      "venue": "Local installation",
+      "version": "14.2.0 (Debian 14.2.0-19)"
+    },
+    {
+      "id": "gmp2026",
+      "title": "GNU MP",
+      "authors": "GMP developers",
+      "year": 2026,
+      "used_for": "Arithmetic library for smalljac and PARI",
+      "venue": "Local installation",
+      "version": "6.3.0"
+    },
+    {
+      "id": "git2026",
+      "title": "Git",
+      "authors": "Git contributors",
+      "year": 2026,
+      "used_for": "Bundle and checkout verification",
+      "venue": "Local installation",
+      "version": "2.56.1"
+    },
+    {
+      "id": "cython2026",
+      "title": "Cython",
+      "authors": "Cython developers",
+      "year": 2026,
+      "used_for": "Build support for cypari2",
+      "venue": "Local installation",
+      "version": "3.3.2"
+    },
+    {
+      "id": "meson2026",
+      "title": "Meson",
+      "authors": "Meson developers",
+      "year": 2026,
+      "used_for": "Build support for cypari2",
+      "venue": "Local installation",
+      "version": "1.13.1"
+    },
+    {
+      "id": "mesonpython2026",
+      "title": "meson-python",
+      "authors": "meson-python developers",
+      "year": 2026,
+      "used_for": "Build support for cypari2",
+      "venue": "Local installation",
+      "version": "0.22.1"
+    }
+  ],
+  "report": "REPORT.md"
+}

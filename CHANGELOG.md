@@ -49,6 +49,9 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 
 - `references.bib`: the ISBN of `cremona1997`, and the DOI of the English translation of
   `kolyvagin1988`. All 41 DOIs in the bibliography resolve on OpenAlex; none is retracted.
+- Six log files cited as evidence by `R-034` and `R-035` were excluded by `.gitignore`; they are
+  now tracked, and `tools/check_ledger.py` fails on an evidence file that Git does not track
+  (found by the independent review in `reports/reviews/2026-12-24T2337-chatgpt-review-r034-r036/`).
 
 ## [0.2.0] - 2026-12-24
 

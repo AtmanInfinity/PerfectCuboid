@@ -1462,6 +1462,14 @@
       "pc:sha256": "051513e68b4151e27c2f0580e68f75a61b6ba879e6472633e8c3f4171bd040ef"
     },
     {
+      "@id": "pc:file/reports/reviews/2026-12-24T2337-chatgpt-review-r034-r036/REPORT.md",
+      "@type": "prov:Entity",
+      "rdfs:label": "reports/reviews/2026-12-24T2337-chatgpt-review-r034-r036/REPORT.md",
+      "pc:kind": "verification-evidence",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/reviews/2026-12-24T2337-chatgpt-review-r034-r036/REPORT.md",
+      "pc:sha256": "dc77fcb7a2f671759529f21e873352c0e0927cf137a1f37a89f31d688e8cb833"
+    },
+    {
       "@id": "pc:file/src/bseries.py",
       "@type": "prov:Entity",
       "rdfs:label": "src/bseries.py",
@@ -4153,6 +4161,20 @@
       "pc:outcome": "consistent (not an independent review)"
     },
     {
+      "@id": "pc:activity/check-r-034-02",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #2 of R-034",
+      "prov:wasAssociatedWith": [
+        "pc:agent/chatgpt-openai-selector-6-luna-effort-extra-high"
+      ],
+      "prov:used": [
+        "pc:result/R-034",
+        "pc:file/reports/reviews/2026-12-24T2337-chatgpt-review-r034-r036/REPORT.md"
+      ],
+      "pc:method": "independent review of commit ca5ff81: root numbers of all 2,542 fibers and the rank scan recomputed, the eleven generators checked and saturated to 500, the ten proved QC rows rerun with zero survivors, the saturation index argument checked",
+      "pc:outcome": "confirmed"
+    },
+    {
       "@id": "pc:activity/check-r-035-01",
       "@type": "prov:Activity",
       "rdfs:label": "Verification #1 of R-035",
@@ -4167,6 +4189,20 @@
       "pc:outcome": "consistent (not an independent review)"
     },
     {
+      "@id": "pc:activity/check-r-035-02",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #2 of R-035",
+      "prov:wasAssociatedWith": [
+        "pc:agent/chatgpt-openai-selector-6-luna-effort-extra-high"
+      ],
+      "prov:used": [
+        "pc:result/R-035",
+        "pc:file/reports/reviews/2026-12-24T2337-chatgpt-review-r034-r036/REPORT.md"
+      ],
+      "pc:method": "independent review of commit ca5ff81: the E_2b stage rerun on all 1,213 fibers (identical), the counts and the literature attribution checked; the pair, isogeny and covering stages and the second-machine runs not rerun (their logs were missing from the commit and are now tracked)",
+      "pc:outcome": "unclear"
+    },
+    {
       "@id": "pc:activity/check-r-036-01",
       "@type": "prov:Activity",
       "rdfs:label": "Verification #1 of R-036",
@@ -4179,6 +4215,20 @@
       ],
       "pc:method": "tests/test_lcert_exact_bounds.py rechecks every stored certificate with exact bounds (now including this batch); tests/test_r036_counts.py reproduces the counts",
       "pc:outcome": "consistent (not an independent review)"
+    },
+    {
+      "@id": "pc:activity/check-r-036-02",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #2 of R-036",
+      "prov:wasAssociatedWith": [
+        "pc:agent/chatgpt-openai-selector-6-luna-effort-extra-high"
+      ],
+      "prov:used": [
+        "pc:result/R-036",
+        "pc:file/reports/reviews/2026-12-24T2337-chatgpt-review-r034-r036/REPORT.md"
+      ],
+      "pc:method": "independent review of commit ca5ff81: conductor, torsion and root number of all 238 L-value rows recomputed, each certified sum checked against a recomputed tail bound, three sums replayed with rational enclosures, counts recomputed",
+      "pc:outcome": "confirmed"
     },
     {
       "@id": "pc:activity/cycle-01",

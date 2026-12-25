@@ -1,11 +1,13 @@
 """Check results/ledger.json: schema, unique IDs, and that every evidence file
-exists and matches its recorded SHA-256.
+exists, matches its recorded SHA-256 and, in a Git checkout, is tracked by Git (a file that exists
+only on this machine, for example one matched by .gitignore, would be missing from every clone).
 
 Run from the repository root:  python3 tools/check_ledger.py
 Exits with status 1 if anything is wrong.
 """
 import hashlib
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -26,6 +28,14 @@ ids = [r["id"] for r in ledger["results"]]
 for dup in {i for i in ids if ids.count(i) > 1}:
     problems.append(f"duplicate id {dup}")
 
+tracked = None
+if (ROOT / ".git").exists():
+    try:
+        out = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z"], capture_output=True, check=True)
+        tracked = set(out.stdout.decode("utf-8").split("\0"))
+    except (OSError, subprocess.CalledProcessError):
+        print("note: git ls-files failed; skipping the tracked-file check")
+
 for r in ledger["results"]:
     for e in r["evidence"]:
         p = ROOT / e["path"]
@@ -33,6 +43,8 @@ for r in ledger["results"]:
             problems.append(f"{r['id']}: missing file {e['path']}")
         elif "sha256" in e and hashlib.sha256(p.read_bytes()).hexdigest() != e["sha256"]:
             problems.append(f"{r['id']}: checksum changed for {e['path']}")
+        if tracked is not None and p.exists() and e["path"] not in tracked:
+            problems.append(f"{r['id']}: {e['path']} is not tracked by Git (check .gitignore; git add -f)")
 
 for p in problems:
     print("PROBLEM:", p)
