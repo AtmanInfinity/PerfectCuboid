@@ -8,6 +8,15 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 
 ## [Unreleased]
 
+### Added
+
+- `R-045` (`COMPUTATIONAL`, `reproduction`): proved covering-curve quadratic Chabauty re-proves 5
+  more fibers with `m ≤ 100` (`(40, 1)`, `(61, 14)`, `(79, 58)`, `(83, 54)`, `(87, 28)`), bringing
+  `2 ≤ m ≤ 100` to `2,016 / 2,040` re-proved (`24` remaining, all from Cipollini).
+- Restored per-band stacked horizontal method-breakdown bar charts with matching Paul Tol colours
+  across all three bands (`site/assets/img/fibers-methods-m2-100.svg`,
+  `fibers-methods-m101-200.svg`, `fibers-methods-m201-300.svg`) in `README.md` and `site/census.md`.
+
 ## [0.5.0] - 2026-12-25
 
 ### Added

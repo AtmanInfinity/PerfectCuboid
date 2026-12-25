@@ -5,11 +5,14 @@
     python3 tools/make_site_figures.py --map-m100 st/status_m2_100.csv site/assets/img/fibers-map-m2-100.svg
     python3 tools/make_site_figures.py --band 101 200 200 site/assets/img/fibers-map-m101-200.svg st/status_m*.csv
     python3 tools/make_site_figures.py --band 201 300 250 site/assets/img/fibers-map-m201-300.svg st/status_m*.csv
+    python3 tools/make_site_figures.py --method-bar 2 100 100 site/assets/img/fibers-methods-m2-100.svg st/status_m*.csv
+    python3 tools/make_site_figures.py --method-bar 101 200 200 site/assets/img/fibers-methods-m101-200.svg st/status_m*.csv
+    python3 tools/make_site_figures.py --method-bar 201 300 250 site/assets/img/fibers-methods-m201-300.svg st/status_m*.csv
 
 The census is shown in bands of 100 values of m. Each bin (fiber) is counted once, under the first test
-in ORDER that settles it. A band's bins beyond the last m computed (the third number of --band) are
-drawn as "not started". Colours follow docs/conventions/site.md. Needs matplotlib (version recorded in
-docs/reproduce.md).
+in ORDER that settles it. A band's bins beyond the last m computed (the third number of --band or
+--method-bar) are drawn as "not started". Colours follow docs/conventions/site.md. Needs matplotlib
+(version recorded in docs/reproduce.md).
 """
 import csv
 import sys
@@ -142,7 +145,7 @@ def draw_map_m100(path, path_out):
               "E3, L-value\n(R-010)": ("#8a84cc", [], []),
               "other, descent\n(R-035)": ("#44aa99", [], []),
               "other, L-value\n(R-035, R-037)": ("#cc6677", [], []),
-              "covering QC\n(R-037, R-044)": ("#882255", [], []),
+              "covering QC\n(R-037, R-044, R-045)": ("#882255", [], []),
               "literature only\n(Cipollini)": (EARLIER, [], [])}
     keys = list(groups)
     st = read_status([path])
@@ -223,6 +226,152 @@ def draw_bands(paths, path_out, done_upto=250):
     plt.close(fig)
 
 
+def _wrap_label(label, frac):
+    """Wrap multi-word labels onto two lines when the segment is moderately narrow."""
+    if label == "covering descent" and frac < 0.22:
+        return "covering\ndescent"
+    if label == "isogenous curves" and frac < 0.16:
+        return "isogenous\ncurves"
+    if label == "quadratic Chabauty":
+        return "quadratic\nChabauty"
+    if label == "covering L-values":
+        return "covering\nL-values"
+    if label == "pair L-values":
+        return "pair\nL-values"
+    return label
+
+
+def draw_method_bar(paths, m1, m2, done_upto, path_out):
+    """Stacked horizontal bar chart of a 100-wide band broken down by the first settling method in ORDER,
+    using the exact same Paul Tol muted colours across every band (revised from v0.3.0)."""
+    _style(f"methodbar{m1}")
+    plt.rcParams.update({"font.size": 9.5, "hatch.color": "#6b6b6b", "hatch.linewidth": 0.7})
+    st = read_status(paths)
+    fs = [f for f in fibers(m1, m2) if f[0] <= done_upto]
+    todo = sum(1 for f in fibers(m1, m2) if f[0] > done_upto)
+    total = len(fs)
+    c = [0] * len(ORDER)
+    for f in fs:
+        idx = method(st[f])
+        if idx is not None:
+            c[idx] += 1
+    settled = sum(c)
+    open_n = total - settled
+    is_m100 = m1 == 2
+
+    fig, ax = plt.subplots(figsize=(9.6, 3.35))
+    fig.patch.set_facecolor("white")
+    ax.set_facecolor("white")
+
+    # Place wide segments directly above the bar; gather narrow segments for staggered leader lines.
+    left = 0
+    wide = []
+    narrow_left = []   # before covering descent (indices < 5)
+    narrow_right = []  # after covering descent (indices >= 5)
+    for i, ((label, _, colour), k) in enumerate(zip(ORDER, c)):
+        if k == 0:
+            continue
+        ax.bar(left, 1.0, width=k, align="edge", color=colour, edgecolor=INK, linewidth=0.6)
+        mid = left + k / 2
+        frac = k / total
+        if frac >= 0.09:
+            wide.append((mid, label, k, frac))
+        elif i < 5:
+            narrow_left.append((mid, label, k, frac))
+        else:
+            narrow_right.append((mid, label, k, frac))
+        left += k
+
+    # Direct labels for wide segments.
+    for mid, label, k, frac in wide:
+        ax.text(mid, 1.14, f"{_wrap_label(label, frac)}\n{k:,}", ha="center", va="bottom",
+                color=INK, fontsize=9.5, linespacing=1.18)
+
+    # Staggered callouts for narrow segments left of covering descent (isogenous curves, pair L-values).
+    pad = total * 0.008
+    if len(narrow_left) == 1:
+        mid, label, k, _ = narrow_left[0]
+        ax.plot([mid, mid], [1.0, 2.28], color="#6b6b6b", linewidth=0.8)
+        ax.text(mid, 2.34, f"{label}\n({k:,})", ha="center", va="bottom",
+                color=INK, fontsize=9.5, linespacing=1.15)
+    elif len(narrow_left) == 2:
+        # Leftmost lower, second higher; both aligned right into open space above E_2b / pair curves.
+        (m_a, l_a, k_a, _), (m_b, l_b, k_b, _) = narrow_left
+        ax.plot([m_a, m_a], [1.0, 2.20], color="#6b6b6b", linewidth=0.8)
+        ax.text(m_a - pad, 2.26, f"{l_a} ({k_a:,})", ha="right", va="bottom",
+                color=INK, fontsize=9.5)
+        ax.plot([m_b, m_b], [1.0, 2.86], color="#6b6b6b", linewidth=0.8)
+        ax.text(m_b - pad, 2.92, f"{l_b} ({k_b:,})", ha="right", va="bottom",
+                color=INK, fontsize=9.5)
+    else:
+        for idx, (mid, label, k, _) in enumerate(narrow_left):
+            y_top = 2.26 + 0.72 * idx
+            ax.plot([mid, mid], [1.0, y_top - 0.05], color="#6b6b6b", linewidth=0.8)
+            ax.text(mid - pad, y_top, f"{label} ({k:,})", ha="right", va="bottom",
+                    color=INK, fontsize=9.5)
+
+    # Staggered callouts for narrow segments right of covering descent (covering L-values, QC).
+    if len(narrow_right) == 1:
+        mid, label, k, _ = narrow_right[0]
+        ax.plot([mid, mid], [1.0, 2.28], color="#6b6b6b", linewidth=0.8)
+        ax.text(mid - pad, 2.34, f"{label} ({k:,})", ha="right", va="bottom",
+                color=INK, fontsize=9.5)
+    elif len(narrow_right) == 2:
+        # Lift covering L-values above pair L-values when both clusters are stacked (2-100).
+        y_cov = 3.44 if len(narrow_left) >= 2 else 3.06
+        (m_a, l_a, k_a, _), (m_b, l_b, k_b, _) = narrow_right
+        ax.plot([m_a, m_a], [1.0, y_cov - 0.06], color="#6b6b6b", linewidth=0.8)
+        ax.text(m_a - pad, y_cov, f"{l_a} ({k_a:,})", ha="right", va="bottom",
+                color=INK, fontsize=9.5)
+        ax.plot([m_b, m_b], [1.0, 2.20], color="#6b6b6b", linewidth=0.8)
+        ax.text(m_b + pad, 2.26, f"{_wrap_label(l_b, 0.01)} ({k_b:,})", ha="left", va="bottom",
+                color=INK, fontsize=9.5, linespacing=1.15)
+    else:
+        for idx, (mid, label, k, _) in enumerate(narrow_right):
+            y_top = 2.26 + 0.72 * idx
+            ax.plot([mid, mid], [1.0, y_top - 0.05], color="#6b6b6b", linewidth=0.8)
+            ax.text(mid - pad, y_top, f"{label} ({k:,})", ha="right", va="bottom",
+                    color=INK, fontsize=9.5)
+
+    # Trailing bar: earlier work only (for 2-100) or open (for 101-200 / 201-250).
+    if open_n > 0:
+        fill = "#f5d6a3" if is_m100 else "#e9ecef"
+        ax.bar(left, 1.0, width=open_n, align="edge", color=fill, edgecolor=INK,
+               linewidth=0.6, hatch="////")
+        tail_txt = f"earlier work\nonly ({open_n:,})" if is_m100 else f"open\n{open_n:,}"
+        ax.text(total + total * 0.014, 1.05, tail_txt, ha="left", va="top",
+                color=OPEN_BAR, fontsize=9.5, linespacing=1.15)
+
+    ax.set_xlim(0, total)
+    ax.set_ylim(0, 4.10)
+    ax.set_yticks([])
+    step = 500 if total < 4000 else 1000
+    ticks = [t for t in range(0, total, step) if total - t > step / 3] + [total]
+    ax.set_xticks(ticks, [f"{t:,}" for t in ticks])
+    ax.tick_params(axis="x", labelsize=9.5, colors=INK)
+
+    if is_m100:
+        xlabel = f"bins (fibers) with {m1} ≤ m ≤ {m2}"
+        title = (f"{m1} ≤ m ≤ {m2}: {settled:,} of {total:,} bins re-proved here by method; "
+                 f"{open_n:,} settled by earlier work only (Cipollini)")
+    elif todo > 0:
+        xlabel = f"computed bins (fibers) with {m1} ≤ m ≤ {done_upto} (of {total + todo:,} in {m1}–{m2})"
+        title = (f"{m1} ≤ m ≤ {done_upto} (of {m1}–{m2}): {settled:,} of {total:,} shown empty by method; "
+                 f"{open_n:,} open, {todo:,} not started (m > {done_upto})")
+    else:
+        xlabel = f"bins (fibers) with {m1} ≤ m ≤ {m2}"
+        title = f"{m1} ≤ m ≤ {m2}: {settled:,} of {total:,} bins shown empty by method; {open_n:,} open"
+
+    ax.set_xlabel(xlabel, color=INK, fontsize=10, labelpad=6)
+    for side in ("left", "right", "top"):
+        ax.spines[side].set_visible(False)
+    ax.set_title(title, loc="left", fontsize=10.5, color=INK, pad=10)
+    fig.savefig(path_out, bbox_inches="tight", pad_inches=0.14, dpi=150, metadata={"Date": None})
+    plt.close(fig)
+    print(f"method-bar {m1}-{done_upto}:", dict(zip([o[0] for o in ORDER], c)),
+          "tail", open_n, "not_started", todo)
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if len(a) >= 3 and a[0] == "--bands":
@@ -231,5 +380,7 @@ if __name__ == "__main__":
         draw_map_m100(a[1], a[2])
     elif len(a) >= 6 and a[0] == "--band":
         draw_band_map(a[5:], int(a[1]), int(a[2]), int(a[3]), a[4])
+    elif len(a) >= 6 and a[0] == "--method-bar":
+        draw_method_bar(a[5:], int(a[1]), int(a[2]), int(a[3]), a[4])
     else:
         sys.exit(__doc__)

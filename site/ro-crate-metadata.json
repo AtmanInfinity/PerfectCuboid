@@ -476,6 +476,24 @@
           "@id": "data/census/magma_descent_c24_m2_100.jsonl"
         },
         {
+          "@id": "data/census/jobs/undecided_after_r044_m2_100.csv"
+        },
+        {
+          "@id": "data/census/jobs/covering_qc_c25_m2_100.csv"
+        },
+        {
+          "@id": "data/census/covering_qc_proved_c25_m2_100.csv"
+        },
+        {
+          "@id": "data/census/covering_qc_proved_c25_m2_100.csv.log.jsonl"
+        },
+        {
+          "@id": "data/census/covering_qc_localsets_c25_m2_100.jsonl"
+        },
+        {
+          "@id": "data/census/generators_c25_m2_100.csv"
+        },
+        {
           "@id": "src/fiber_status.py"
         },
         {
@@ -527,19 +545,19 @@
       "@id": "results/ledger.json",
       "@type": "File",
       "name": "PerfectCuboid Results Ledger",
-      "description": "Authoritative ledger of 44 verified results (R-001–R-044).",
+      "description": "Authoritative ledger of 45 verified results (R-001–R-045).",
       "encodingFormat": "application/json",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/results/ledger.json",
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "cb383e91380c12afc61aa911665e5a70fd2b9faa6c34f7580c1fee67c4d7b289"
+      "sha256": "8fe86777a269196e24498427e1326fdb75b38bf8e7c9ff122dc75695d9adb8ff"
     },
     {
       "@id": "data/datapackage.json",
       "@type": "File",
       "name": "Frictionless Data Package Descriptor",
-      "description": "Column schemas, keys, and constraints for 130 tabular datasets.",
+      "description": "Column schemas, keys, and constraints for 136 tabular datasets.",
       "encodingFormat": "application/json",
       "conformsTo": {
         "@id": "https://datapackage.org/"
@@ -548,7 +566,7 @@
       "license": {
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "sha256": "cc4c98b0d98831e4f7c6b6365ddb274cb30fa3f7e725d6a3b756c41a9d68855e"
+      "sha256": "0d508fd7744fb71e47dc01d9e0593768d3be8542acb3641ae50ea71009b7a8a5"
     },
     {
       "@id": "site/provenance/prov.jsonld",
@@ -563,7 +581,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "0564eded5c772184bb50b33055ca9dc8e16cf59ab8df22700a30a5b3221a863d"
+      "sha256": "1522e56ee9cf7da868c7a6f86d36e1be4c51e1a6b39dd8ed72a4591f0277786f"
     },
     {
       "@id": "site/okf/bundle.json",
@@ -575,7 +593,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "9fc40f467c3bb6bb50ce974120102a6bcaf44880ca837bf024444d55de3c2316"
+      "sha256": "796376c6bafcc41339cea30472c72dd0d440c6d3ea0b1c2392e9812f60d3d65f"
     },
     {
       "@id": "codemeta.json",
@@ -1766,7 +1784,7 @@
       "license": {
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "sha256": "7de43c9ca069ef4eb5dab00a8dd157fef21bce407d08bc316e7a18be820b6f4f"
+      "sha256": "c5ae28a1d53a923e0a2174f20413592e1cfe72ce19ff3f2e7f78f1879b4d441a"
     },
     {
       "@id": "data/lvalues/jobs/lcert_r035_jobs_m2_100.csv",
@@ -2175,6 +2193,78 @@
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
       "sha256": "ab5d074eecb609aa81f63fce6c9c85bbdee94dd20517e2bfc2425a4efdb2d616"
+    },
+    {
+      "@id": "data/census/jobs/undecided_after_r044_m2_100.csv",
+      "@type": "File",
+      "name": "undecided_after_r044_m2_100",
+      "description": "The 29 fibers with 2 <= m <= 100 not yet re-proved after R-044 (input list for R-045).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/undecided_after_r044_m2_100.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "7de43c9ca069ef4eb5dab00a8dd157fef21bce407d08bc316e7a18be820b6f4f"
+    },
+    {
+      "@id": "data/census/jobs/covering_qc_c25_m2_100.csv",
+      "@type": "File",
+      "name": "covering_qc_c25_m2_100_jobs",
+      "description": "R-045 job list (2 <= m <= 100): proved covering-curve QC jobs for (40,1) X_muv, (61,14) X_puv, (79,58) X_puv, (83,54) X_puv, and (87,28) X_pm.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/covering_qc_c25_m2_100.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "b145a1c9902d4cb84c5952b257d18d693d69c86ce09eba2aeaf5eded993ce89b"
+    },
+    {
+      "@id": "data/census/covering_qc_proved_c25_m2_100.csv",
+      "@type": "File",
+      "name": "covering_qc_proved_c25_m2_100",
+      "description": "R-045. Proved covering-curve quadratic Chabauty run on 5 open fibers in 2 <= m <= 100: (40,1) X_muv p=11, (61,14) X_puv p=11, (79,58) X_puv p=11, (83,54) X_puv p=19, and (87,28) X_pm p=19; all 5 excluded.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_proved_c25_m2_100.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "d5fc0a4a6d09434f04199e0a364492448b35a498954d640cae12523fa269b1ab"
+    },
+    {
+      "@id": "data/census/covering_qc_proved_c25_m2_100.csv.log.jsonl",
+      "@type": "File",
+      "name": "covering_qc_proved_c25_m2_100_log",
+      "description": "Run log of covering_qc_proved_c25_m2_100.csv (argv, per-job outcome and time).",
+      "encodingFormat": "application/jsonl",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_proved_c25_m2_100.csv.log.jsonl",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "fbc5463efad2933549823e0fec6421d8c5c295e42dc2278f7d9204c6b4a80154"
+    },
+    {
+      "@id": "data/census/covering_qc_localsets_c25_m2_100.jsonl",
+      "@type": "File",
+      "name": "covering_qc_localsets_c25_m2_100",
+      "description": "R-045 bad-prime local-set checks (src/covering_qc_localsets.py, Theorem 2.1') on (40,1,X_muv), (61,14,X_puv), (79,58,X_puv), (83,54,X_puv), and (87,28,X_pm): 108 rows, 0 outside, 0 errors.",
+      "encodingFormat": "application/jsonl",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_localsets_c25_m2_100.jsonl",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "f2ea08d6b1a6da0b4336597a839df0e57e2f33a9668446ad9c428d16f457adda"
+    },
+    {
+      "@id": "data/census/generators_c25_m2_100.csv",
+      "@type": "File",
+      "name": "generators_c25_m2_100",
+      "description": "R-045 verified rank-1 generators for (61,14) X_puv E1m, (79,58) X_puv E1m, and (79,58) X_puv E2m, found via Magma 2.30-1 TwoDescent+FourDescent (2-isogenous curves for the first and third), mapped back and 500-saturated in PARI.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/generators_c25_m2_100.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "6abc9340fdebd877243197db19b679e4a79dd13a1f9357001db047f0c31839b7"
     },
     {
       "@id": "src/fiber_status.py",

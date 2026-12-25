@@ -296,6 +296,22 @@ to `2,011` re-proved and `29` remaining (`data/census/not_reproved_m2_100.csv`).
 on `(84, 47) uv` returned `bounds = 2 2 2` (inconclusive). `tests/test_r044_counts.py` checks the
 counts.
 
+## Proved covering-curve QC via isogeny-class generators on m ≤ 100 (R-045)
+
+    python3 src/covering_qc_proved.py data/census/jobs/covering_qc_c25_m2_100.csv --candidates \
+        --covering data/census/covering_m2_100.csv \
+        --open data/census/jobs/undecided_after_r044_m2_100.csv \
+        --generators data/census/generators_c25_m2_100.csv \
+        --out data/census/covering_qc_proved_c25_m2_100.csv --ell-max 20000 --processes 3
+    python3 src/covering_qc_localsets.py data/census/covering_qc_localsets_c25_m2_100.jsonl \
+        40,1,X_muv 61,14,X_puv 79,58,X_puv 83,54,X_puv 87,28,X_pm
+
+Excludes `(40, 1)` (`X_muv`, `p = 11`), `(61, 14)` (`X_puv`, `p = 11`), `(79, 58)` (`X_puv`,
+`p = 11`), `(83, 54)` (`X_puv`, `p = 19`), and `(87, 28)` (`X_pm`, `p = 19`), with `108`
+bad-prime local-set rows (`0` outside, `0` errors) and Claim E `q = 2` checks verified on all
+five. Brings `2 ≤ m ≤ 100` to `2,016` re-proved and `24` remaining
+(`data/census/not_reproved_m2_100.csv`). `tests/test_r045_counts.py` checks the counts.
+
 ## Certified E3 L-values (R-010, R-011)
 
     python3 src/lcert_census.py data/lvalues/jobs/e3_lcert_m2_150_jobs.csv e3_lcert.csv
@@ -304,14 +320,17 @@ counts.
 
     python3 tools/build_status.py st      # status tables from the inputs of the count tests
     python3 tools/make_site_figures.py --bands site/assets/img/fibers-bands.svg st/status_m*.csv
+    python3 tools/make_site_figures.py --method-bar 2 100 100 site/assets/img/fibers-methods-m2-100.svg st/status_m*.csv
     python3 tools/make_site_figures.py --map-m100 st/status_m2_100.csv site/assets/img/fibers-map-m2-100.svg
+    python3 tools/make_site_figures.py --method-bar 101 200 200 site/assets/img/fibers-methods-m101-200.svg st/status_m*.csv
     python3 tools/make_site_figures.py --band 101 200 200 site/assets/img/fibers-map-m101-200.svg st/status_m*.csv
+    python3 tools/make_site_figures.py --method-bar 201 300 250 site/assets/img/fibers-methods-m201-300.svg st/status_m*.csv
     python3 tools/make_site_figures.py --band 201 300 250 site/assets/img/fibers-map-m201-300.svg st/status_m*.csv
 
-The census is shown in bands of 100 values of m; the third number of `--band` is the last m computed,
-and bins beyond it are drawn as not started. The status of 151 ≤ m ≤ 250 is built from the inputs of
-`R-042` (`7,632` settled, `493` open), that of m ≤ 100 from the inputs of `R-044` (`2,011` settled,
-`29` not yet).
+The census is shown in bands of 100 values of m; the third number of `--band` and `--method-bar`
+is the last m computed, and bins beyond it are drawn as not started. The status of 151 ≤ m ≤ 250
+is built from the inputs of `R-042` (`7,632` settled, `493` open), that of m ≤ 100 from the inputs
+of `R-045` (`2,016` settled, `24` not yet).
 
 The illustration `site/assets/img/perfect-cuboid.svg` is drawn by hand (SVG source).
 
