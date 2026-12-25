@@ -26,6 +26,11 @@
   },
   "@graph": [
     {
+      "@id": "pc:agent/antigravity-google-model-orchestrator-gemini-neon-reasoning-high",
+      "@type": "prov:SoftwareAgent",
+      "rdfs:label": "Antigravity (Google), model Orchestrator Gemini Neon, reasoning High"
+    },
+    {
       "@id": "pc:agent/chatgpt-openai",
       "@type": "prov:SoftwareAgent",
       "rdfs:label": "ChatGPT (OpenAI)"
@@ -1468,6 +1473,14 @@
       "pc:kind": "verification-evidence",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/reviews/2026-12-24T2337-chatgpt-review-r034-r036/REPORT.md",
       "pc:sha256": "dc77fcb7a2f671759529f21e873352c0e0927cf137a1f37a89f31d688e8cb833"
+    },
+    {
+      "@id": "pc:file/reports/reviews/2026-12-25T0631-antigravity-review-r034-r036-repo/REPORT.md",
+      "@type": "prov:Entity",
+      "rdfs:label": "reports/reviews/2026-12-25T0631-antigravity-review-r034-r036-repo/REPORT.md",
+      "pc:kind": "verification-evidence",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/reviews/2026-12-25T0631-antigravity-review-r034-r036-repo/REPORT.md",
+      "pc:sha256": "ca69839e1ca619867682a0ebf82a6c35f2d3106f648aff7f3812205781854064"
     },
     {
       "@id": "pc:file/src/bseries.py",
@@ -4175,6 +4188,20 @@
       "pc:outcome": "confirmed"
     },
     {
+      "@id": "pc:activity/check-r-034-03",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #3 of R-034",
+      "prov:wasAssociatedWith": [
+        "pc:agent/antigravity-google-model-orchestrator-gemini-neon-reasoning-high"
+      ],
+      "prov:used": [
+        "pc:result/R-034",
+        "pc:file/reports/reviews/2026-12-25T0631-antigravity-review-r034-r036-repo/REPORT.md"
+      ],
+      "pc:method": "independent review of tag v0.3.0 from the public repository: the 11 generators checked and saturated to 500, the ten excluding rows replayed identically",
+      "pc:outcome": "confirmed"
+    },
+    {
       "@id": "pc:activity/check-r-035-01",
       "@type": "prov:Activity",
       "rdfs:label": "Verification #1 of R-035",
@@ -4203,6 +4230,20 @@
       "pc:outcome": "unclear"
     },
     {
+      "@id": "pc:activity/check-r-035-03",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #3 of R-035",
+      "prov:wasAssociatedWith": [
+        "pc:agent/antigravity-google-model-orchestrator-gemini-neon-reasoning-high"
+      ],
+      "prov:used": [
+        "pc:result/R-035",
+        "pc:file/reports/reviews/2026-12-25T0631-antigravity-review-r034-r036-repo/REPORT.md"
+      ],
+      "pc:method": "independent review of tag v0.3.0 from the public repository: all five census stages rerun on the 1,213 fibers (identical tables), counts reproduced, models, torsion, other_classes and all L-value rows and certified bounds checked, three sums replayed outside the project's C code",
+      "pc:outcome": "confirmed"
+    },
+    {
       "@id": "pc:activity/check-r-036-01",
       "@type": "prov:Activity",
       "rdfs:label": "Verification #1 of R-036",
@@ -4229,6 +4270,20 @@
       ],
       "pc:method": "independent review of commit ca5ff81: conductor, torsion and root number of all 238 L-value rows recomputed, each certified sum checked against a recomputed tail bound, three sums replayed with rational enclosures, counts recomputed",
       "pc:outcome": "confirmed"
+    },
+    {
+      "@id": "pc:activity/check-r-036-03",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #3 of R-036",
+      "prov:wasAssociatedWith": [
+        "pc:agent/antigravity-google-model-orchestrator-gemini-neon-reasoning-high"
+      ],
+      "prov:used": [
+        "pc:result/R-036",
+        "pc:file/reports/reviews/2026-12-25T0631-antigravity-review-r034-r036-repo/REPORT.md"
+      ],
+      "pc:method": "independent review of tag v0.3.0 from the public repository: metadata of all 56 rows, the six certified bounds and the counts checked; the large certified sums were not re-summed in full",
+      "pc:outcome": "unclear"
     },
     {
       "@id": "pc:activity/cycle-01",

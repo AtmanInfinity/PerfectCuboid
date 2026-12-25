@@ -27,12 +27,19 @@ if "$PY" -c 'import sys, sysconfig, pathlib; sys.exit(0 if (pathlib.Path(sysconf
     PIP+=(--break-system-packages)
 fi
 
+# cypari2 2.2.9 needs Python 3.13 or later; with an older system Python, run
+# `uv python install 3.13` and call this script with PYTHON set to that interpreter.
+if ! "$PY" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 13) else 1)'; then
+    echo "error: $PY is older than Python 3.13, which cypari2 2.2.9 requires (see the comment above)" >&2
+    exit 1
+fi
+
 # Required: PARI through cypari2 (its wheel ships PARI 2.19.1), and the check tools.
 "${PIP[@]}" \
     "cypari2==2.2.9" \
     "pytest==9.1.1" "ruff==0.17.7" "reuse==6.3.0" \
     "jsonschema==4.26.0" "frictionless==5.21.0" "pyshacl==0.40.2" "rdflib==7.6.0" \
-    "roc-validator==0.14.0" "PyYAML==6.0.3" "matplotlib==3.11.2"
+    "roc-validator==0.14.0" "PyYAML==6.0.3" "matplotlib==3.11.2" "sympy==1.14.0"
 
 EXTRAS=0 LEAN=0
 for arg in "$@"; do

@@ -101,8 +101,9 @@ First, declare exactly how you are running, as your product shows it:
 
 Before checking anything, install what the checks need, from official sources, checking the
 published SHA-256 where there is one, and record the exact version of each in your report:
-- Python 3 with pytest, SymPy and jsonschema, and cypari2 2.2.9, whose wheel ships PARI/GP 2.19.1
-  (tools/setup_cloud.sh installs these; older cypari2 releases do not build against PARI 2.19.1);
+- Python 3.13 or later with pytest, SymPy and jsonschema, and cypari2 2.2.9, whose wheel ships
+  PARI/GP 2.19.1 (tools/setup_cloud.sh installs these; cypari2 2.2.9 needs Python 3.13, and older
+  cypari2 releases do not build against PARI 2.19.1);
 - a C compiler and GMP, and ratpoints 3.2.0, if you rerun the point searches or L-value sums;
 - Lean 4 with the toolchain in lean/lean-toolchain and the Mathlib revision in lean/lakefile.toml,
   only if a claim involves Lean.

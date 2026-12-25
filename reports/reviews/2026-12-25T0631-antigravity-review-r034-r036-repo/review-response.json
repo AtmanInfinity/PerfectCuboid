@@ -1,0 +1,254 @@
+{
+  "reviewer": "Antigravity (Google)",
+  "model": "Orchestrator Gemini Neon",
+  "model_version": "not shown",
+  "reasoning_setting": "High",
+  "interface": "Antigravity remote agent (plan-execute mode)",
+  "tools": [
+    "shell execution (git, python3, uv, gcc)",
+    "local file reading and writing",
+    "web search (google_search)",
+    "web browsing (google:browse)"
+  ],
+  "custom_instructions_or_memory": "Workspace AGENTS.md rules and Antigravity system/agent instructions were active; no external user memory or prior review context beyond the repository was used.",
+  "date": "2026-12-25",
+  "started": "2026-12-25T06:31:57+00:00",
+  "commit": "22c773a916b2bd99549f653282907de867bc066f",
+  "read_all_files": true,
+  "report": "REPORT.md",
+  "verdicts": [
+    {
+      "id": "R-035",
+      "verdict": "confirmed",
+      "method": "Cloned v0.3.0 cleanly, ran tools/check_all.py, reran all five census stages (pair_census, e2_census, isogeny_rank, covering_census, covering_census --etr-only) into a separate directory, compared all sorted tables and logs, verified 400 reduced minimal model checks and all base/covering torsion orders and other_classes = 0 in PARI, checked all 182 L-value row metadata and all 39 certified exact rational tail/underflow bounds independently, ran 3 non-C PARI ellan + 128-bit fixed-point interval replays (uw, e2b, e_minus) and 6 lcert.c+apgen.c replays with PARI ellap spot-checks, verified canonical counts via src/fiber_status.py, and verified prior-work arXiv abstract pages.",
+      "evidence": [
+        "REPORT.md",
+        "evidence/check_all.log",
+        "evidence/pypi_wheel_sha256.json",
+        "evidence/q1_rerun_compare.json",
+        "evidence/q2_validity_and_models.json",
+        "evidence/q3_lcert_checks.json",
+        "evidence/q3_covering_direct_replay.json",
+        "evidence/q4_untracked_test.log",
+        "evidence/q5_and_evidence_manifest.json",
+        "evidence/scripts/check_validity_and_models.py",
+        "evidence/scripts/check_lcert_independent.py"
+      ],
+      "prior_work": [
+        "peschmann2026a",
+        "peschmann2026b",
+        "peschmann2026c",
+        "cipollini2026",
+        "degrey2024"
+      ],
+      "notes": "All five rerun census tables matched stored data byte-for-byte when sorted by key; counts 827 / 862 / 234 / 38 and 1,961 / 2,040 (79 not re-proved) reproduce identically. Reproduction attribution is verified. Note: standard theorems for rank 0 from L(E,1) != 0 and E_2b torsion (bcdt2001, grosszagier1986, kolyvagin1988, mazur1977) were cited second-hand via docs/math/*.md."
+    },
+    {
+      "id": "R-034",
+      "verdict": "confirmed",
+      "method": "Checked all 11 generator points in data/census/generators_m101_150.csv on minimal models in PARI (on curve, infinite order, unchanged up to sign by ellsaturation(..., 500)), replayed covering_qc_proved.py on all 8 rows of covering_qc_r034_m101_150.csv and both excluding rows of covering_qc_r034b_m101_150.csv, verified other_classes = 0 in covering_m101_150.csv, and recomputed canonical counts (2,497 / 2,542; 45 open; 41 conditional) via src/fiber_status.py.",
+      "evidence": [
+        "REPORT.md",
+        "evidence/r034_generators_and_counts.json",
+        "evidence/r034_qc_replay_compare.json",
+        "evidence/q2_validity_and_models.json",
+        "evidence/scripts/check_r034_generators.py"
+      ],
+      "prior_work": [
+        "perfectcuboid2026",
+        "peschmann2026b",
+        "cipollini2026",
+        "stoll2019"
+      ],
+      "notes": "All 8 r034 rows and both excluding r034b rows ((129, 128) X_muv p=11 and (139, 88) X_puv p=59) matched every non-timing column with final_surv = 0 and excluded = True. Confirmation is conditional on the repository's p-adic series/root-count and Theorem 2.1' local-set proofs, which were inspected in outline and exercised via pytest rather than rederived line-by-line. Stored log covering_qc_proved_r034_m101_150.csv.log.jsonl records pre-cb1dcd6 script hash 6075f21e993459ab (v0.3.0 has 7277936513991cc1), and v0.3.0 reproduces all 8 rows identically."
+    },
+    {
+      "id": "R-036",
+      "verdict": "unclear",
+      "method": "Recomputed conductor, required torsion order, and root number +1 in PARI for all 56 rows of data/lvalues/lcert_c18_batch5_m151_250.csv, verified all 6 certified rows against independent exact rational enclosures for pi, sqrt(N), q, Qd, tail bound, and normal-number guard, checked covering guard other_classes = 0 in covering_m151_250.csv, and recomputed canonical counts (7,580 / 8,125; 545 open) via src/fiber_status.py. Attempted a single-core replay of (239, 20, e_minus) (B = 1,325,684,704) with sjgen under a 4-minute cap, which timed out (exit 124).",
+      "evidence": [
+        "REPORT.md",
+        "evidence/q3_lcert_checks.json",
+        "evidence/q2_validity_and_models.json",
+        "evidence/r034_generators_and_counts.json",
+        "evidence/scripts/check_lcert_independent.py"
+      ],
+      "prior_work": [
+        "perfectcuboid2026",
+        "cremona1997",
+        "bcdt2001",
+        "grosszagier1986",
+        "kolyvagin1988",
+        "kedlayasutherland2008",
+        "smalljac2008"
+      ],
+      "notes": "Marked unclear solely because none of the 6 large (>1.3e9-term) sjgen partial sums was re-summed in full within our 4-minute single-core cap. All row metadata, torsions, root numbers +1, exact rational tail/underflow bounds, covering guards, and counts (7,580 / 8,125; 545 open) passed."
+    }
+  ],
+  "sources": [
+    {
+      "id": "perfectcuboid2026",
+      "authors": "AtmanInfinity",
+      "title": "PerfectCuboid repository at release tag v0.3.0",
+      "year": 2026,
+      "url": "https://github.com/AtmanInfinity/PerfectCuboid",
+      "urldate": "2026-12-25",
+      "version": "v0.3.0 (22c773a916b2bd99549f653282907de867bc066f)",
+      "used_for": "Primary repository reviewed: results/ledger.json, docs/math/*.md, docs/reproduce.md, src/*, data/*, tests/*, tools/*, README.md, site/*, docs/releases/v0.3.0.md, reports/."
+    },
+    {
+      "id": "peschmann2026a",
+      "authors": "René Peschmann",
+      "title": "Quartic reductions and elliptic obstructions for perfect Euler bricks",
+      "year": 2026,
+      "arxiv": "2604.09328v1",
+      "url": "https://arxiv.org/abs/2604.09328",
+      "urldate": "2026-12-25",
+      "used_for": "Verified arXiv abstract page (not withdrawn/retracted); companion reduction cited by peschmann2026b."
+    },
+    {
+      "id": "peschmann2026b",
+      "authors": "René Peschmann",
+      "title": "A torsion-intersection proof of perfect-cuboid nonexistence on 1,072 explicit master-tuple fibers",
+      "year": 2026,
+      "arxiv": "2604.28072v1",
+      "url": "https://arxiv.org/abs/2604.28072",
+      "urldate": "2026-12-25",
+      "used_for": "Verified arXiv abstract page (not withdrawn/retracted): establishes 1,072 fibers with max(m,n) <= 100."
+    },
+    {
+      "id": "peschmann2026c",
+      "authors": "René Peschmann",
+      "title": "Exponent-one blockers and a Mordell-Weil construction of Euler bricks",
+      "year": 2026,
+      "arxiv": "2605.00573v1",
+      "url": "https://arxiv.org/abs/2605.00573",
+      "urldate": "2026-12-25",
+      "used_for": "Verified arXiv abstract page (not withdrawn/retracted); companion blocker/construction paper."
+    },
+    {
+      "id": "cipollini2026",
+      "authors": "Ricky Cipollini",
+      "title": "Elimination of René Peschmann's 968 Remaining Hard Fibers for the Perfect Cuboid Problem",
+      "year": 2026,
+      "arxiv": "2609.14526v1",
+      "url": "https://arxiv.org/abs/2609.14526",
+      "urldate": "2026-12-25",
+      "used_for": "Verified arXiv abstract page (not withdrawn/retracted): eliminates remaining 968 fibers for all 2,040 admissible fibers with m <= 100."
+    },
+    {
+      "id": "degrey2024",
+      "authors": "Aubrey de Grey, Philip Gibbs, Louie Helm",
+      "title": "Novel required properties of, and efficient algorithms to seek, perfect cuboids",
+      "year": 2024,
+      "venue": "Geombinatorics, Vol. XXXIII, Issue 3, p. 107",
+      "arxiv": "2401.06784v1",
+      "url": "https://arxiv.org/abs/2401.06784",
+      "urldate": "2026-12-25",
+      "used_for": "Verified arXiv abstract page (not withdrawn/retracted); prior face/internal rectangle aspect-ratio curve exclusions referenced by docs/math/face-exclusion.md."
+    },
+    {
+      "id": "pari2191",
+      "authors": "The PARI Group",
+      "title": "PARI/GP",
+      "year": 2026,
+      "url": "https://pari.math.u-bordeaux.fr/",
+      "urldate": "2026-12-25",
+      "version": "2.19.1",
+      "used_for": "Executed via cypari2==2.2.9 for all elliptic curve, minimal model, torsion, conductor, root number, ellrank, ellsaturation, ellan, ellap, and covering QC computations."
+    },
+    {
+      "id": "cypari2026",
+      "authors": "The SageMath developers",
+      "title": "cypari2",
+      "year": 2026,
+      "url": "https://github.com/sagemath/cypari2",
+      "urldate": "2026-12-25",
+      "version": "2.2.9",
+      "used_for": "Installed Python interface bundling PARI/GP 2.19.1; official PyPI wheel SHA-256 verified."
+    },
+    {
+      "id": "cremona1997",
+      "authors": "J. E. Cremona",
+      "title": "Algorithms for Modular Elliptic Curves",
+      "year": 1997,
+      "venue": "Cambridge University Press, 2nd ed.",
+      "used_for": "Secondary citation (as cited in docs/math/certified-l-values.md, §2.11, not read directly): L(E, 1) series expansion for root number +1."
+    },
+    {
+      "id": "bcdt2001",
+      "authors": "Christophe Breuil, Brian Conrad, Fred Diamond, Richard Taylor",
+      "title": "On the modularity of elliptic curves over Q: wild 3-adic exercises",
+      "year": 2001,
+      "venue": "J. Amer. Math. Soc. 14(4), 843-939",
+      "doi": "10.1090/S0894-0347-01-00370-8",
+      "used_for": "Secondary citation (as cited in docs/math/certified-l-values.md, not read directly): modularity of elliptic curves over Q."
+    },
+    {
+      "id": "grosszagier1986",
+      "authors": "Benedict H. Gross, Don B. Zagier",
+      "title": "Heegner points and derivatives of L-series",
+      "year": 1986,
+      "venue": "Invent. Math. 84, 225-320",
+      "doi": "10.1007/BF01388809",
+      "used_for": "Secondary citation (as cited in docs/math/certified-l-values.md, not read directly): rank 0 when L(E, 1) != 0."
+    },
+    {
+      "id": "kolyvagin1988",
+      "authors": "V. A. Kolyvagin",
+      "title": "Finiteness of E(Q) and Sha(E, Q) for a subclass of Weil curves",
+      "year": 1988,
+      "venue": "Izv. Akad. Nauk SSSR Ser. Mat. 52(3), 522-540 (trans. Math. USSR-Izv. 32(3), 1989)",
+      "doi": "10.1070/IM1989v032n03ABEH000779",
+      "used_for": "Secondary citation (as cited in docs/math/certified-l-values.md, not read directly): rank 0 when L(E, 1) != 0."
+    },
+    {
+      "id": "higham2002",
+      "authors": "Nicholas J. Higham",
+      "title": "Accuracy and Stability of Numerical Algorithms",
+      "year": 2002,
+      "venue": "SIAM, Philadelphia, 2nd ed.",
+      "doi": "10.1137/1.9780898718027",
+      "used_for": "Secondary citation (as cited in docs/math/certified-l-values.md, ch. 3-4, not read directly): floating-point rounding error model."
+    },
+    {
+      "id": "mazur1977",
+      "authors": "B. Mazur",
+      "title": "Modular curves and the Eisenstein ideal",
+      "year": 1977,
+      "venue": "Publ. Math. IHES 47, 33-186",
+      "doi": "10.1007/BF02684339",
+      "used_for": "Secondary citation (as cited in docs/math/face-exclusion.md, not read directly): torsion classification for E_2b."
+    },
+    {
+      "id": "stoll2019",
+      "authors": "Michael Stoll",
+      "title": "Diagonal genus 5 curves, elliptic curves over Q(t), and rational diophantine quintuples",
+      "year": 2019,
+      "venue": "Acta Arith. 190, 239-261",
+      "doi": "10.4064/aa180416-4-10",
+      "arxiv": "1711.00500",
+      "used_for": "Secondary citation (as cited in docs/math/covering-exclusions.md, not read directly): diagonal genus-5 two-covering framework."
+    },
+    {
+      "id": "kedlayasutherland2008",
+      "authors": "Kiran S. Kedlaya, Andrew V. Sutherland",
+      "title": "Computing L-series of hyperelliptic curves",
+      "year": 2008,
+      "venue": "ANTS-VIII, LNCS 5011, Springer, 312-326",
+      "doi": "10.1007/978-3-540-79456-1_21",
+      "arxiv": "0801.2778",
+      "used_for": "Secondary citation (as cited in reports/literature/references.bib and cycle-20.md, not read directly): algorithmic basis for smalljac."
+    },
+    {
+      "id": "smalljac2008",
+      "authors": "Andrew V. Sutherland",
+      "title": "smalljac (genus-1 sources, vendored in PerfectCuboid)",
+      "year": 2008,
+      "url": "https://github.com/williamstein/psage",
+      "urldate": "2026-12-25",
+      "version": "psage commit 5adc61d280c949343b4ef661654611f01d8dcb19",
+      "used_for": "Compiled via src/lcert/sjgen.c in the attempted R-036 replay (timed out at 4-minute cap)."
+    }
+  ]
+}

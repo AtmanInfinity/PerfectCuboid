@@ -22,7 +22,7 @@ sources:
   title: Perfect Cuboid Results Ledger
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/results/ledger.json
   x-pc-path: results/ledger.json
-  x-pc-sha256: 395aa2f27579e05b53918fef011fb9998422934d57f913ad542d929b7088ddca
+  x-pc-sha256: fa60b8b97644f514cd380487c3f67ee2d33c736af57f4ae923eb2ad794f50e36
 - id: result-schema
   title: Result Record JSON Schema
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/schemas/result.schema.json
@@ -44,7 +44,7 @@ x-pc-counts-by-novelty:
 
 # Perfect Cuboid Results Ledger
 
-Canonical source: [`results/ledger.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/results/ledger.json) (SHA-256 `395aa2f27579e05b...`, updated `2026-12-25`).
+Canonical source: [`results/ledger.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/results/ledger.json) (SHA-256 `fa60b8b97644f514...`, updated `2026-12-25`).
 
 - **Total recorded results:** 36 (`R-001`–`R-036`)
 - **By scientific status:** `COMPUTATIONAL`: 26, `CONDITIONAL`: 1, `GAP-FOUND`: 3, `PROVED-LEAN`: 6

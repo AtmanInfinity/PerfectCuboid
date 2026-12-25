@@ -3326,6 +3326,12 @@
           "method": "independent review of commit ca5ff81: root numbers of all 2,542 fibers and the rank scan recomputed, the eleven generators checked and saturated to 500, the ten proved QC rows rerun with zero survivors, the saturation index argument checked",
           "outcome": "confirmed",
           "evidence": "reports/reviews/2026-12-24T2337-chatgpt-review-r034-r036/REPORT.md"
+        },
+        {
+          "by": "Antigravity (Google), model Orchestrator Gemini Neon, reasoning High",
+          "method": "independent review of tag v0.3.0 from the public repository: the 11 generators checked and saturated to 500, the ten excluding rows replayed identically",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-25T0631-antigravity-review-r034-r036-repo/REPORT.md"
         }
       ],
       "first_cycle": 19,
@@ -3527,6 +3533,12 @@
           "method": "independent review of commit ca5ff81: the E_2b stage rerun on all 1,213 fibers (identical), the counts and the literature attribution checked; the pair, isogeny and covering stages and the second-machine runs not rerun (their logs were missing from the commit and are now tracked)",
           "outcome": "unclear",
           "evidence": "reports/reviews/2026-12-24T2337-chatgpt-review-r034-r036/REPORT.md"
+        },
+        {
+          "by": "Antigravity (Google), model Orchestrator Gemini Neon, reasoning High",
+          "method": "independent review of tag v0.3.0 from the public repository: all five census stages rerun on the 1,213 fibers (identical tables), counts reproduced, models, torsion, other_classes and all L-value rows and certified bounds checked, three sums replayed outside the project's C code",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-25T0631-antigravity-review-r034-r036-repo/REPORT.md"
         }
       ],
       "first_cycle": 20,
@@ -3647,6 +3659,12 @@
           "method": "independent review of commit ca5ff81: conductor, torsion and root number of all 238 L-value rows recomputed, each certified sum checked against a recomputed tail bound, three sums replayed with rational enclosures, counts recomputed",
           "outcome": "confirmed",
           "evidence": "reports/reviews/2026-12-24T2337-chatgpt-review-r034-r036/REPORT.md"
+        },
+        {
+          "by": "Antigravity (Google), model Orchestrator Gemini Neon, reasoning High",
+          "method": "independent review of tag v0.3.0 from the public repository: metadata of all 56 rows, the six certified bounds and the counts checked; the large certified sums were not re-summed in full",
+          "outcome": "unclear",
+          "evidence": "reports/reviews/2026-12-25T0631-antigravity-review-r034-r036-repo/REPORT.md"
         }
       ],
       "first_cycle": 20,

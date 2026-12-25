@@ -99,7 +99,8 @@ def main(zpath, topic):
     except jsonschema.ValidationError as e:
         valid = f"no: {e.message[:200]}"
     start = datetime.datetime.fromisoformat(resp["started"])
-    reviewer = "chatgpt" if "ChatGPT" in resp.get("reviewer", "") else re.sub(r"\W+", "-", resp.get("reviewer", "x").lower())
+    # the product's first word ("ChatGPT (OpenAI)" -> chatgpt, "Antigravity (Google)" -> antigravity)
+    reviewer = re.sub(r"\W+", "-", resp.get("reviewer", "x").split("(")[0].strip().lower()).strip("-") or "x"
     dest = REPO / "reports/reviews" / f"{start:%Y-%m-%dT%H%M}-{reviewer}-review-{topic}"
     if dest.exists():
         sys.exit(f"exists: {dest}")
