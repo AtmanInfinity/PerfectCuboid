@@ -4,6 +4,7 @@ Independently cross-checks the three Lean 4 formalizations added in Cycle 22:
 - Pilot A: lean/PerfectCuboid/MasterTupleReduction.lean
 - Pilot B: lean/PerfectCuboid/FaceExclusion.lean
 - Pilot C: lean/PerfectCuboid/CurveEquivalences.lean
+- Pilot D: lean/PerfectCuboid/CoveringExclusions.lean
 
 Covers:
 1. Referee verification of Theorem 2.4 (master-tuple reduction) on all 416 primitive Euler
@@ -12,9 +13,11 @@ Covers:
    between the Lean Weierstrass models and src/fiber_curves.py.
 3. Exact PARI 2-isogeny equivalence between Peschmann's E_uV and E_2b, plus algebraic
    verification of the six finite rational points and negative lift discriminant on E_uV.
-4. Five planted-mistake (mutation) checks proving hypotheses and twists are non-vacuous.
-5. Static Lean auditor check confirming zero sorry/admit/axiom/native_decide and complete
-   #print axioms coverage.
+4. Exact verification of the Pilot D covering-exclusion map E_pm -> C_pm and visible torsion
+   degeneracy across multiple primitive Pythagorean fibers.
+5. Six planted-mistake (mutation) checks proving hypotheses and twists are non-vacuous.
+6. Static Lean auditor check confirming zero sorry/admit/axiom/native_decide and complete
+   #print axioms coverage across all four Lean modules.
 """
 
 import csv
@@ -31,6 +34,7 @@ LEAN_PILOTS = [
     ROOT / "lean/PerfectCuboid/MasterTupleReduction.lean",
     ROOT / "lean/PerfectCuboid/FaceExclusion.lean",
     ROOT / "lean/PerfectCuboid/CurveEquivalences.lean",
+    ROOT / "lean/PerfectCuboid/CoveringExclusions.lean",
 ]
 
 
@@ -277,6 +281,38 @@ def test_planted_mistake_5_non_primitive_brick_violates_unique_odd():
     assert Y * Y + Z * Z == f * f
     assert math.gcd(math.gcd(X, Y), Z) == 2
     assert X % 2 == 0 and Y % 2 == 0 and Z % 2 == 0
+
+
+def test_covering_exclusions_epm_map_and_torsion():
+    """Verify Pilot D E_pm -> C_pm map and visible torsion degeneracy across fibers."""
+    for m, n in [(2, 1), (3, 2), (4, 1), (5, 2)]:
+        U, V, W = Fraction(m * m - n * n), Fraction(2 * m * n), Fraction(m * m + n * n)
+        for Rpm in (U + V, U - V):
+            pts = [
+                (W * W + Rpm * Rpm, Fraction(0), Fraction(0)),
+                (2 * W * W, 2 * W * (W * W - Rpm * Rpm), Rpm / W),
+                (2 * W * W, -2 * W * (W * W - Rpm * Rpm), -Rpm / W),
+                (2 * Rpm * Rpm, 2 * Rpm * (Rpm * Rpm - W * W), Fraction(1)),
+                (2 * Rpm * Rpm, -2 * Rpm * (Rpm * Rpm - W * W), Fraction(-1)),
+            ]
+            for X, Y, expected_s in pts:
+                assert Y * Y == (X - 2 * W * Rpm) * (X + 2 * W * Rpm) * (X - (W * W + Rpm * Rpm))
+                den = X * X - (2 * W * Rpm) ** 2
+                assert den != 0
+                s = 2 * Rpm * Y / den
+                q = Rpm * (X - 2 * W * W) * (X - 2 * Rpm * Rpm) / (W * den)
+                assert s == expected_s
+                assert q * q == (s * s - 1) * (s * s - (Rpm / W) ** 2)
+
+
+def test_planted_mistake_6_degenerate_gaussian_ratio():
+    """Dropping V > 0 allows mu = (yW + T)/(U + iV) to equal 1 (degenerate E_0 point)."""
+    U, V = Fraction(3), Fraction(0)
+    yW_plus_T = Fraction(3)
+    den = U * U + V * V
+    mu_re = yW_plus_T * U / den
+    mu_im = -yW_plus_T * V / den
+    assert (mu_re, mu_im) == (Fraction(1), Fraction(0))
 
 
 # ---------------------------------------------------------------------------

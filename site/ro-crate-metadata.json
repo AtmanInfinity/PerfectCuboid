@@ -470,13 +470,13 @@
       "@id": "results/ledger.json",
       "@type": "File",
       "name": "PerfectCuboid Results Ledger",
-      "description": "Authoritative ledger of 40 verified results (R-001–R-040).",
+      "description": "Authoritative ledger of 41 verified results (R-001–R-041).",
       "encodingFormat": "application/json",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/results/ledger.json",
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "55ca4db9918c5b3e0672e8650fcf653b18771f337bbfbb6c74103c06b84473d2"
+      "sha256": "da557dd24a4c491707e3bef5961e77ab630f44fe5faeebef45145a67e95e1296"
     },
     {
       "@id": "data/datapackage.json",
@@ -506,7 +506,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "a2db39d6bbc2da9147e9e62f2ed125bd486cefcaecdff47e48f77d0ef28650d6"
+      "sha256": "edf0dcdbd9219a59eef0ecfb79d5fd65ffc673d842b22cd8567325432b385141"
     },
     {
       "@id": "site/okf/bundle.json",
@@ -518,7 +518,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "0a7c4a9719cf8eeef4f7b3fef213223e25c09da2c9bbc5cf2c32351a44e0e52a"
+      "sha256": "c02e72755ba9ce6d9ed172e969922e4fbdce3e6eddcc19b88e50425422ac145d"
     },
     {
       "@id": "codemeta.json",

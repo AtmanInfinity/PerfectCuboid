@@ -50,6 +50,7 @@ Status tags are explained in [docs/program.md](https://github.com/AtmanInfinity/
 | R-038 | 3 further fibers with 151 ≤ m ≤ 250 excluded by certified L-values (sixth batch) | `COMPUTATIONAL` | extension |
 | R-039 | Master-tuple reduction for primitive Euler bricks and perfect cuboids (Theorem 2.4) | `PROVED-LEAN` | known |
 | R-040 | Algebraic face-exclusion reduction and curve equivalences (Q_AB ↔ E_AB, E_3 ≅ Q_VW, E_uV ~_2 E_2b) | `PROVED-LEAN` | known |
+| R-041 | Algebraic covering-class exclusions in Lean 4 (E_0(Q(i)) infinity class and E_pm -> C_pm) | `PROVED-LEAN` | known |
 
 ## R-001: The Halcke brick is an Euler brick but not a perfect cuboid
 
@@ -978,3 +979,21 @@ Computer-checked Lean 4 proofs establish the exact algebraic maps linking a perf
 **Scope:** Classical algebraic reductions of docs/math/face-exclusion.md and [degrey2024] §7.1.3, plus exact symbolic equivalences with [peschmann2026b]'s E_3 and E_uV. Per-fiber rank/torsion certifications (PARI 2-descent, L(E, 1) != 0, Mazur's theorem) remain outside the Lean kernel.
   
 **Files:** [`lean/PerfectCuboid/FaceExclusion.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/FaceExclusion.lean), [`lean/PerfectCuboid/CurveEquivalences.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/CurveEquivalences.lean), [`tests/test_golden_library_pilots.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/tests/test_golden_library_pilots.py), [`docs/math/face-exclusion.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/face-exclusion.md), [`reports/cycles/cycle-22.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/reports/cycles/cycle-22.md)
+
+## R-041: Algebraic covering-class exclusions in Lean 4 (E_0(Q(i)) infinity class and E_pm -> C_pm)
+
+A computer-checked Lean 4 proof verifies the Gaussian-rational identity that rules out the infinity covering class uniformly on every fiber, and verifies the covering map and torsion degeneracy of the cross-cover elliptic curves E_+ and E_-.
+
+**Statement.** Formalizes the algebraic core of Sections 3 and 4.1 of docs/math/covering-exclusions.md in Lean 4 (lean/PerfectCuboid/CoveringExclusions.lean) over a self-contained Gaussian-rational CommRing Qi: (1) proves S^2 = 2(W y_U + U y_W)(W y_V + V y_W) W^4 ((y_W + T)^4 - (U + iV)^4) on the genus-5 cuboid fiber curve C_{U,V,W} via three factored lemmas, proves mu = (y_W + T)/(U + iV) is never in {0, +-1, +-i} for U, V > 0 and y_W + T != 0, and deduces uniform exclusion of the infinity covering class d_infty(P) = 1 assuming w^2 = mu^4 - 1 has only the degenerate Q(i)-solutions (from rk E_0(Q(i)) = 0, |E_0(Q(i))| = 8); (2) proves the Section 4.1 cross-cover identity R^2 = 2(y_U + y_W)(y_V + y_W)(y_U y_V - UV)(T^2 - UV + y_U y_V), the rational covering map E_pm -> C_pm away from X^2 = (2 W R_pm)^2, and that all seven finite visible torsion points of E_pm map exclusively to poles or degenerate values s in {0, +-1, +-R_pm/W}, with an anti-vacuity witness on (U, V, W) = (3, 4, 5).
+
+**Status:** `PROVED-LEAN`
+  
+**Sources:** M. Stoll, Acta Arith. 190 (2019), 239-261 [stoll2019]; R. Cipollini, arXiv:2609.14526 (2026), Sec. 2 [cipollini2026]
+  
+**Produced by:** Google Antigravity, model Orchestrator Gemini Neon, reasoning High
+  
+**Checked by:** Google Antigravity, model Orchestrator Gemini Neon, reasoning High: Lean 4.37.0 lake build and standalone lake env lean (#print axioms: only propext, Classical.choice, Quot.sound); tests/test_golden_library_pilots.py (E_pm -> C_pm and torsion checks across 4 fibers, Mutation 6 dropping V > 0, static Lean auditor hygiene check). Outcome: consistent (not an independent review).
+  
+**Scope:** Algebraic core of docs/math/covering-exclusions.md Sections 3 and 4.1. Kernel-checked in Lean 4.37.0 (Mathlib 863b4fa) with zero sorry and standard axioms only. The classical rank-0 structure of E_0(Q(i)) and per-fiber 2-Selmer/rank-0 certifications remain outside the Lean kernel.
+  
+**Files:** [`lean/PerfectCuboid/CoveringExclusions.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/CoveringExclusions.lean), [`tests/test_golden_library_pilots.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/tests/test_golden_library_pilots.py), [`docs/math/covering-exclusions.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/covering-exclusions.md), [`reports/cycles/cycle-23.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/reports/cycles/cycle-23.md)

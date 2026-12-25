@@ -1048,6 +1048,14 @@
       "pc:sha256": "860330ab42247d516696e0d6cffdd760ff8d75268f5eb54cd891b8a658f4ef61"
     },
     {
+      "@id": "pc:file/lean/PerfectCuboid/CoveringExclusions.lean",
+      "@type": "prov:Entity",
+      "rdfs:label": "lean/PerfectCuboid/CoveringExclusions.lean",
+      "pc:kind": "lean",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/lean/PerfectCuboid/CoveringExclusions.lean",
+      "pc:sha256": "663cf2b2f84888d2a4abdbad3db4e2d827c18daaeb8228554b86c760f069b32e"
+    },
+    {
       "@id": "pc:file/lean/PerfectCuboid/CurveEquivalences.lean",
       "@type": "prov:Entity",
       "rdfs:label": "lean/PerfectCuboid/CurveEquivalences.lean",
@@ -1246,6 +1254,14 @@
       "pc:kind": "report",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/cycles/cycle-22.md",
       "pc:sha256": "6e59a28d90dd856393aad3229c255ade6c0de255ca99a4c353faa1e61bfaae77"
+    },
+    {
+      "@id": "pc:file/reports/cycles/cycle-23.md",
+      "@type": "prov:Entity",
+      "rdfs:label": "reports/cycles/cycle-23.md",
+      "pc:kind": "report",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/cycles/cycle-23.md",
+      "pc:sha256": "def9d6c35a7db888b0b23702ffca4bc706827f3a1059daae0a06a09e534f66a0"
     },
     {
       "@id": "pc:file/reports/literature/2026-12-17-novelty-review-r012-r014.md",
@@ -1869,7 +1885,7 @@
       "rdfs:label": "tests/test_golden_library_pilots.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_golden_library_pilots.py",
-      "pc:sha256": "ff3db71299a7f88848dbd2ae618a2842fa6df81116cab45f84342a8884384a51"
+      "pc:sha256": "a9ec01285d04744a1f61058ee0b171d1ca51596adcee8f57923be47987c16e28"
     },
     {
       "@id": "pc:file/tests/test_isogeny_rank.py",
@@ -3063,6 +3079,25 @@
         "pc:file/tests/test_golden_library_pilots.py",
         "pc:file/docs/math/face-exclusion.md",
         "pc:file/reports/cycles/cycle-22.md"
+      ]
+    },
+    {
+      "@id": "pc:result/R-041",
+      "@type": "prov:Entity",
+      "rdfs:label": "R-041: Algebraic covering-class exclusions in Lean 4 (E_0(Q(i)) infinity class and E_pm -> C_pm)",
+      "pc:resultId": "R-041",
+      "pc:status": "PROVED-LEAN",
+      "pc:novelty": "known",
+      "dct:modified": "2026-12-25",
+      "prov:wasGeneratedBy": "pc:activity/cycle-23",
+      "prov:wasAttributedTo": [
+        "pc:agent/google-antigravity-model-orchestrator-gemini-neon-reasoning-high"
+      ],
+      "prov:wasDerivedFrom": [
+        "pc:file/lean/PerfectCuboid/CoveringExclusions.lean",
+        "pc:file/tests/test_golden_library_pilots.py",
+        "pc:file/docs/math/covering-exclusions.md",
+        "pc:file/reports/cycles/cycle-23.md"
       ]
     },
     {
@@ -4601,6 +4636,20 @@
       "pc:outcome": "consistent (not an independent review)"
     },
     {
+      "@id": "pc:activity/check-r-041-01",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #1 of R-041",
+      "prov:wasAssociatedWith": [
+        "pc:agent/google-antigravity-model-orchestrator-gemini-neon-reasoning-high"
+      ],
+      "prov:used": [
+        "pc:result/R-041",
+        "pc:file/tests/test_golden_library_pilots.py"
+      ],
+      "pc:method": "Lean 4.37.0 lake build and standalone lake env lean (#print axioms: only propext, Classical.choice, Quot.sound); tests/test_golden_library_pilots.py (E_pm -> C_pm and torsion checks across 4 fibers, Mutation 6 dropping V > 0, static Lean auditor hygiene check)",
+      "pc:outcome": "consistent (not an independent review)"
+    },
+    {
       "@id": "pc:activity/cycle-01",
       "@type": "prov:Activity",
       "rdfs:label": "Research Cycle 01",
@@ -4987,6 +5036,17 @@
       "@id": "pc:activity/cycle-22",
       "@type": "prov:Activity",
       "rdfs:label": "Research Cycle 22",
+      "prov:wasAssociatedWith": [
+        "pc:agent/google-antigravity-model-orchestrator-gemini-neon-reasoning-high"
+      ],
+      "prov:used": [
+        "pc:file/tests/test_golden_library_pilots.py"
+      ]
+    },
+    {
+      "@id": "pc:activity/cycle-23",
+      "@type": "prov:Activity",
+      "rdfs:label": "Research Cycle 23",
       "prov:wasAssociatedWith": [
         "pc:agent/google-antigravity-model-orchestrator-gemini-neon-reasoning-high"
       ],

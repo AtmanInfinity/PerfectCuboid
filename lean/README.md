@@ -16,10 +16,11 @@ A correct build prints only `propext`, `Classical.choice` and `Quot.sound`
 | `MasterTupleReduction.lean` | Unique odd edge, master-tuple parametrization (Theorem 2.4), uniqueness, scaling, and fiber-census reduction | R-039 |
 | `FaceExclusion.lean` | Birational map `Q_AB ↔ E_AB` (exact twist), 2-torsion distinctness, and algebraic face-exclusion theorem | R-040 |
 | `CurveEquivalences.lean` | Exact `E_3 ≅ Q_VW`, `E_uV ~_2 E_2b`, cuboid-to-`E_2b` 4-square map, and algebraic `k = 0` on `E_uV` | R-040 |
+| `CoveringExclusions.lean` | Gaussian-rational `E_0(ℚ(i))` infinity-class elimination, `R^2` cross-cover identity, `E_± → C_±` map and torsion degeneracy | R-041 |
 
 The checked a_p certificates are a separate package with its own pins: [`apcheck/`](apcheck/README.md).
 
-Toolchain: Lean 4.37.0; Mathlib pinned in `lakefile.toml` (used by `Korec.lean`, `E2bTorsion.lean`, `MasterTupleReduction.lean`, `FaceExclusion.lean`, and `CurveEquivalences.lean`).
+Toolchain: Lean 4.37.0; Mathlib pinned in `lakefile.toml` (used by `Korec.lean`, `E2bTorsion.lean`, `MasterTupleReduction.lean`, `FaceExclusion.lean`, `CurveEquivalences.lean`, and `CoveringExclusions.lean`).
 
 ```bash
 lake exe cache get

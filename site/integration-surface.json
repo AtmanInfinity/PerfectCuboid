@@ -17,22 +17,22 @@
     "okf_bundle_index": {
       "path": "site/okf/index.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/site/okf/index.md",
-      "sha256": "981cbce2aa17997241b1619ff79eb967988a797d01ca67061a624ae6e13439c7"
+      "sha256": "4c7f574a89e16e3268dcad3668d46c27667a58f21bbc554828f8f0f5ae4a7693"
     },
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "0a7c4a9719cf8eeef4f7b3fef213223e25c09da2c9bbc5cf2c32351a44e0e52a"
+      "sha256": "c02e72755ba9ce6d9ed172e969922e4fbdce3e6eddcc19b88e50425422ac145d"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/provenance/prov.jsonld",
-      "sha256": "a2db39d6bbc2da9147e9e62f2ed125bd486cefcaecdff47e48f77d0ef28650d6"
+      "sha256": "edf0dcdbd9219a59eef0ecfb79d5fd65ffc673d842b22cd8567325432b385141"
     },
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "76458da1438dcde5e3e88a33b92d348e0552f355d54043ee5060d97a62661aaf"
+      "sha256": "e25ac24f285667927c78edcb37ed9e74f41874a89a2e8e3db279ebb9f5119799"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -101,7 +101,7 @@
       "id": "program",
       "path": "docs/program.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/program.md",
-      "sha256": "580e642fe653dbc5efdb5d3ad259c5d0ac09629e0dc8a4aa96ab0a0299a1ef8a",
+      "sha256": "51fe876ea53b30175439137e896b7bd77f7de54e075b488fdb37117d81d27aed",
       "purpose": "Project aim, scientific status tags, work cycles, and open research directions."
     },
     {
@@ -1084,18 +1084,18 @@
   },
   "ledger_summary": {
     "path": "results/ledger.json",
-    "sha256": "55ca4db9918c5b3e0672e8650fcf653b18771f337bbfbb6c74103c06b84473d2",
-    "total_results": 40,
-    "latest_id": "R-040",
+    "sha256": "da557dd24a4c491707e3bef5961e77ab630f44fe5faeebef45145a67e95e1296",
+    "total_results": 41,
+    "latest_id": "R-041",
     "by_status": {
       "COMPUTATIONAL": 28,
       "CONDITIONAL": 1,
       "GAP-FOUND": 3,
-      "PROVED-LEAN": 8
+      "PROVED-LEAN": 9
     },
     "by_novelty": {
       "extension": 26,
-      "known": 9,
+      "known": 10,
       "reproduction": 5
     }
   },

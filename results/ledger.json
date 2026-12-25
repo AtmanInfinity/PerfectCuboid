@@ -3956,7 +3956,7 @@
         {
           "kind": "script",
           "path": "tests/test_golden_library_pilots.py",
-          "sha256": "ff3db71299a7f88848dbd2ae618a2842fa6df81116cab45f84342a8884384a51"
+          "sha256": "a9ec01285d04744a1f61058ee0b171d1ca51596adcee8f57923be47987c16e28"
         },
         {
           "kind": "report",
@@ -4009,7 +4009,7 @@
         {
           "kind": "script",
           "path": "tests/test_golden_library_pilots.py",
-          "sha256": "ff3db71299a7f88848dbd2ae618a2842fa6df81116cab45f84342a8884384a51"
+          "sha256": "a9ec01285d04744a1f61058ee0b171d1ca51596adcee8f57923be47987c16e28"
         },
         {
           "kind": "report",
@@ -4032,6 +4032,54 @@
         {
           "by": "Google Antigravity, model Orchestrator Gemini Neon, reasoning High",
           "method": "Lean 4.37.0 lake build and standalone lake env lean (#print axioms: only propext, Classical.choice, Quot.sound); tests/test_golden_library_pilots.py (PARI exact minimal-model & quadratic-twist match against src/fiber_curves.py, ellisomat 2-isogeny E_uV ~_2 E_2b, Halcke witness, 4 planted-mistake tests, static Lean auditor)",
+          "outcome": "consistent (not an independent review)",
+          "evidence": "tests/test_golden_library_pilots.py"
+        }
+      ]
+    },
+    {
+      "id": "R-041",
+      "title": "Algebraic covering-class exclusions in Lean 4 (E_0(Q(i)) infinity class and E_pm -> C_pm)",
+      "statement": "Formalizes the algebraic core of Sections 3 and 4.1 of docs/math/covering-exclusions.md in Lean 4 (lean/PerfectCuboid/CoveringExclusions.lean) over a self-contained Gaussian-rational CommRing Qi: (1) proves S^2 = 2(W y_U + U y_W)(W y_V + V y_W) W^4 ((y_W + T)^4 - (U + iV)^4) on the genus-5 cuboid fiber curve C_{U,V,W} via three factored lemmas, proves mu = (y_W + T)/(U + iV) is never in {0, +-1, +-i} for U, V > 0 and y_W + T != 0, and deduces uniform exclusion of the infinity covering class d_infty(P) = 1 assuming w^2 = mu^4 - 1 has only the degenerate Q(i)-solutions (from rk E_0(Q(i)) = 0, |E_0(Q(i))| = 8); (2) proves the Section 4.1 cross-cover identity R^2 = 2(y_U + y_W)(y_V + y_W)(y_U y_V - UV)(T^2 - UV + y_U y_V), the rational covering map E_pm -> C_pm away from X^2 = (2 W R_pm)^2, and that all seven finite visible torsion points of E_pm map exclusively to poles or degenerate values s in {0, +-1, +-R_pm/W}, with an anti-vacuity witness on (U, V, W) = (3, 4, 5).",
+      "plain": "A computer-checked Lean 4 proof verifies the Gaussian-rational identity that rules out the infinity covering class uniformly on every fiber, and verifies the covering map and torsion degeneracy of the cross-cover elliptic curves E_+ and E_-.",
+      "status": "PROVED-LEAN",
+      "novelty": "known",
+      "sources": [
+        "M. Stoll, Acta Arith. 190 (2019), 239-261 [stoll2019]",
+        "R. Cipollini, arXiv:2609.14526 (2026), Sec. 2 [cipollini2026]"
+      ],
+      "evidence": [
+        {
+          "kind": "lean",
+          "path": "lean/PerfectCuboid/CoveringExclusions.lean",
+          "sha256": "663cf2b2f84888d2a4abdbad3db4e2d827c18daaeb8228554b86c760f069b32e"
+        },
+        {
+          "kind": "script",
+          "path": "tests/test_golden_library_pilots.py",
+          "sha256": "a9ec01285d04744a1f61058ee0b171d1ca51596adcee8f57923be47987c16e28"
+        },
+        {
+          "kind": "report",
+          "path": "docs/math/covering-exclusions.md",
+          "sha256": "180197017e55e623db5e9bc2b225719f36f36fce0523ff59143f766ead20a12f"
+        },
+        {
+          "kind": "report",
+          "path": "reports/cycles/cycle-23.md",
+          "sha256": "def9d6c35a7db888b0b23702ffca4bc706827f3a1059daae0a06a09e534f66a0"
+        }
+      ],
+      "first_cycle": 23,
+      "updated": "2026-12-25",
+      "produced_by": [
+        "Google Antigravity, model Orchestrator Gemini Neon, reasoning High"
+      ],
+      "scope_note": "Algebraic core of docs/math/covering-exclusions.md Sections 3 and 4.1. Kernel-checked in Lean 4.37.0 (Mathlib 863b4fa) with zero sorry and standard axioms only. The classical rank-0 structure of E_0(Q(i)) and per-fiber 2-Selmer/rank-0 certifications remain outside the Lean kernel.",
+      "checked_by": [
+        {
+          "by": "Google Antigravity, model Orchestrator Gemini Neon, reasoning High",
+          "method": "Lean 4.37.0 lake build and standalone lake env lean (#print axioms: only propext, Classical.choice, Quot.sound); tests/test_golden_library_pilots.py (E_pm -> C_pm and torsion checks across 4 fibers, Mutation 6 dropping V > 0, static Lean auditor hygiene check)",
           "outcome": "consistent (not an independent review)",
           "evidence": "tests/test_golden_library_pilots.py"
         }
