@@ -10,6 +10,13 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 
 ### Added
 
+- `R-037`: 47 more fibers with m ≤ 100 re-proved by certified L-values (5) and covering-curve
+  quadratic Chabauty (42); 2,008 of 2,040 now checked by the project's own code (reproduction).
+- `R-038`: certified L-values exclude 3 more fibers with 151 ≤ m ≤ 250; 7,583 of 8,125 excluded.
+- The independent review of `v0.3.0` from the public repository
+  (`reports/reviews/2026-12-25T0631-antigravity-review-r034-r036-repo/`).
+- `tools/build_status.py`, and figures in bands of 100 values of m: a progress chart and one map
+  per band, larger, with the bins not yet started shown apart.
 - A literature review of symbolic regression, program evolution (FunSearch, AlphaEvolve), Lean
   proof automation and parametric search on the cuboid surface
   (`reports/literature/2026-12-25-ai-search-and-proving.md`), with three exact methods queued in
@@ -18,6 +25,13 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
   finds only the ten moduli already proved in Lean (`data/conditions/modular_scan_q1000.jsonl`).
 - `tools/release_check.py` and a rule in `AGENTS.md`: before each push, agents say whether the
   unreleased work holds a `new` or `extension` result, which calls for a release.
+
+### Changed
+
+- The census is reported in bands of 100 values of m (2–100, 101–200, 201–300) in the README and on
+  the site; the earlier per-range charts are replaced.
+- `tools/setup_cloud.sh` checks for Python 3.13 (needed by cypari2 2.2.9) and installs SymPy;
+  `tools/file_review.py` names review folders by the product's first word.
 
 ## [0.3.0] - 2026-12-25
 

@@ -21,7 +21,7 @@ def _status(batches):
 def test_r036_counts_and_open_list():
     status = _status((1, 2, 3, 4, 5))
     assert summary(status) == {"fibers": 8125, "settled": 7580, "open": 545}
-    with open(CENSUS / "open_fibers_m151_250.csv", newline="") as f:
+    with open(CENSUS / "jobs/undecided_after_r036_m151_250.csv", newline="") as f:
         listed = {(int(r["m"]), int(r["n"])) for r in csv.DictReader(f)}
     assert listed == {k for k, t in status.items() if not t}
     with open(CENSUS / "jobs/undecided_after_r033_m151_250.csv", newline="") as f:

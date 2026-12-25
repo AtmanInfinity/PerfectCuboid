@@ -51,8 +51,9 @@ Two directions, pursued with equal weight:
 1. **Every fiber in a range.** Settle each admissible fiber with 101 ≤ m ≤ 150, one by one,
    using several curves attached to the fiber and, for the hardest fibers, the methods of
    Cipollini (arXiv:2609.14526), a preprint that reports settling the range m ≤ 100.
-   Progress: 2,421 of the 2,542 fibers excluded, 121 open (R-013, R-015, R-016, R-020, R-021,
-   R-025); 109 open if the Magma computations of R-022 are correct.
+   Progress (bands of 100): 101–200, 5,833 of 6,116 fibers excluded, 283 open (279 if the Magma
+   computations of R-022 are correct); 201–300, 4,247 of the 4,551 with m ≤ 250 excluded, 304 open,
+   the rest not started; m ≤ 100, 2,008 of 2,040 re-proved with the project's own code (R-037).
 2. **Infinitely many fibers at once.** Look for a theorem that rules out perfect cuboids on an
    infinite family of fibers, guided by patterns in the per-fiber data.
 

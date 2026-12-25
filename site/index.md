@@ -22,22 +22,19 @@ to check it.
 
 Every possible perfect cuboid falls into one of infinitely many numbered bins (fibers). Showing
 a bin is empty rules out every perfect cuboid in it, but cannot settle the whole problem.
-So far 10,077 of the 10,667 bins with 101 ≤ m ≤ 250 are shown empty and 590 are open. The
-2,040 bins with m ≤ 100 were settled by earlier work; 1,961 of them are re-checked here with the
+So far 10,080 of the 10,667 bins with 101 ≤ m ≤ 250 are shown empty and 587 are open. The
+2,040 bins with m ≤ 100 were settled by earlier work; 2,008 of them are re-checked here with the
 project's own code.
 
 <figure>
-  <img src="{{ '/assets/img/fibers-101-150.svg' | relative_url }}" alt="Bar chart of the 2,542 bins with 101 ≤ m ≤ 150: 2,497 shown empty by eight kinds of test, 45 open.">
-  <figcaption>The 2,542 bins with 101 ≤ m ≤ 150, by the first test that shows each one empty
-  (E3 curve 1,052; pair curves 592; E_2b curve 263, of which 5 by certified L-values; isogenous curves 180; pair L-values 39;
-  covering descent 292; covering L-values 10; quadratic Chabauty on the covering curves 69); 45 are open.
-  A further 4 are excluded if a
-  computation in the closed-source Magma system is correct (R-022). All of these are computer results; the
-  tests are known methods. Details:
-  <a href="{{ '/results.html' | relative_url }}">results</a> R-013, R-015, R-016, R-020, R-021, R-022, R-025, R-029, R-030, R-032 and R-034.</figcaption>
+  <img src="{{ '/assets/img/fibers-bands.svg' | relative_url }}" alt="Bar chart of the census in bands of 100: 2–100, 2,008 of 2,040 bins re-checked here; 101–200, 5,833 of 6,116 shown empty and 283 open; 201–300, 4,247 shown empty, 304 open and 5,574 not started.">
+  <figcaption>The census in bands of 100 values of m: bins shown empty, open, and not yet started.
+  A further 4 open bins with m ≤ 150 are excluded if a computation in the closed-source Magma system
+  is correct (R-022). All of these are computer results; the tests are known methods. Details:
+  <a href="{{ '/results.html' | relative_url }}">results</a>.</figcaption>
 </figure>
 
-The bins with 151 ≤ m ≤ 250, the full table and the lists of open bins are on the
+A map of every bin in each band, the full table and the lists of open bins are on the
 [Census](census.html) page; [How the tests work](methods.html) explains each test in plain words.
 
 - [How this work is done](about.html): who does what, and why nobody has to be taken on trust.

@@ -11,55 +11,63 @@ many fibers. The tests are explained in plain words on [How the tests work](meth
 
 ## At a glance
 
-| Range of m | Fibers | Shown to hold no perfect cuboid | Open | Share settled |
-| --- | ---: | ---: | ---: | ---: |
-| m ≤ 100 | 2,040 | all, by earlier work of Peschmann and Cipollini (1,961 re-checked here) | 0 | earlier work |
-| 101 ≤ m ≤ 150 | 2,542 | 2,497 | 45 | 98.2 % |
-| 151 ≤ m ≤ 250 | 8,125 | 7,580 | 545 | 93.3 % |
-| **101 ≤ m ≤ 250** | **10,667** | **10,077** | **590** | **94.5 %** |
+The census is kept in bands of 100 values of m.
 
-In 101 ≤ m ≤ 150, 4 of the 45 open fibers are also excluded if a computation in the
-closed-source Magma system is correct (result R-022). All of these are computer results made
-with known methods. They depend on Peschmann's sorting of perfect cuboids into fibers, which is a
-preprint and has not been peer reviewed.
+| Band of m | Fibers | Shown to hold no perfect cuboid | Open | Not started | Share of computed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2–100 | 2,040 | all, by earlier work of Peschmann and Cipollini (2,008 re-checked here) | 0 | 0 | 98.4 % re-checked |
+| 101–200 | 6,116 | 5,833 | 283 | 0 | 95.4 % |
+| 201–300 | 10,125 | 4,247 | 304 | 5,574 | 93.3 % |
+| **101–300** | **16,241** | **10,080** | **587** | **5,574** | **94.5 %** |
 
-## 101 ≤ m ≤ 150
-
-<figure>
-  <img src="{{ '/assets/img/fibers-101-150.svg' | relative_url }}" alt="Bar chart of the 2,542 bins with 101 ≤ m ≤ 150: 2,497 shown empty by eight kinds of test, 45 open.">
-  <figcaption>The 2,542 fibers with 101 ≤ m ≤ 150, each counted under the first test that shows
-  it empty. Details: <a href="{{ '/results.html' | relative_url }}">results</a> R-013, R-015,
-  R-016, R-020, R-021, R-022, R-025, R-029, R-030, R-032 and R-034.</figcaption>
-</figure>
-
-## 151 ≤ m ≤ 250
+In 101–200, 4 of the 283 open fibers are also excluded if a computation in the closed-source Magma
+system is correct (result R-022). All of these are computer results made with known methods. They
+depend on Peschmann's sorting of perfect cuboids into fibers, which is a preprint and has not been
+peer reviewed.
 
 <figure>
-  <img src="{{ '/assets/img/fibers-151-250.svg' | relative_url }}" alt="Bar chart of the 8,125 bins with 151 ≤ m ≤ 250: 7,580 shown empty by six kinds of test, 545 open.">
-  <figcaption>The 8,125 fibers with 151 ≤ m ≤ 250, counted the same way. Quadratic Chabauty has
-  not yet been run on this range, and the L-value run on its largest curves continues. Details:
-  <a href="{{ '/results.html' | relative_url }}">results</a> R-023, R-024, R-026 to R-028, R-031,
-  R-033 and R-036.</figcaption>
+  <img src="{{ '/assets/img/fibers-bands.svg' | relative_url }}" alt="Bar chart of the census in bands of 100: 2–100, 2,008 of 2,040 re-checked here; 101–200, 5,833 of 6,116 shown empty and 283 open; 201–300, 4,247 shown empty, 304 open and 5,574 not started.">
+  <figcaption>The census in bands of 100 values of m.</figcaption>
 </figure>
 
-## m ≤ 100
+## 2–100
 
 Every fiber with m ≤ 100 was shown empty by Peschmann and by Cipollini. This project has checked
-1,961 of the 2,040 again with its own code (results R-008, R-010 and R-035); the other 79 rest on
-their work alone.
+2,008 of the 2,040 again with its own code (results R-008, R-010, R-035 and R-037); the other 32
+rest on their work alone for now.
 
 <figure>
-  <img src="{{ '/assets/img/fibers-map-m100.svg' | relative_url }}" alt="Map of the 2,040 bins with m ≤ 100: 1,961 re-checked here, by the E3 curve or by the tests used above m = 100, and 79 settled only in earlier work.">
-  <figcaption>The 2,040 fibers with m ≤ 100, coloured by how this project re-checked them; light
-  grey: not re-checked here.</figcaption>
+  <img src="{{ '/assets/img/fibers-map-m2-100.svg' | relative_url }}" alt="Map of the 2,040 bins with m ≤ 100: 2,008 re-checked here, by the E3 curve, by the tests used above m = 100 or by quadratic Chabauty on covering curves, and 32 settled only in earlier work (amber).">
+  <figcaption>The 2,040 fibers with 2 ≤ m ≤ 100, coloured by how this project re-checked them;
+  amber: not yet re-checked here.</figcaption>
+</figure>
+
+## 101–200
+
+<figure>
+  <img src="{{ '/assets/img/fibers-map-m101-200.svg' | relative_url }}" alt="Map of the 6,116 bins with 101 ≤ m ≤ 200, coloured by the first test that shows each empty; 283 open bins in black.">
+  <figcaption>The 6,116 fibers with 101 ≤ m ≤ 200, each coloured by the first test that shows it
+  empty; open fibers are black. Quadratic Chabauty has been run only up to m = 150. Details:
+  <a href="{{ '/results.html' | relative_url }}">results</a> R-013 to R-034, R-036 and R-038.</figcaption>
+</figure>
+
+## 201–300
+
+<figure>
+  <img src="{{ '/assets/img/fibers-map-m201-300.svg' | relative_url }}" alt="Map of the 10,125 bins with 201 ≤ m ≤ 300: up to m = 250 coloured by the first test that shows each empty, with 304 open bins in black; the 5,574 bins with m above 250 in light grey, not started.">
+  <figcaption>The 10,125 fibers with 201 ≤ m ≤ 300. Up to m = 250 they are coloured the same way;
+  the fibers beyond m = 250 (light grey) have not been started, and the L-value run on the largest
+  curves continues. Details: <a href="{{ '/results.html' | relative_url }}">results</a> R-023 to
+  R-028, R-031, R-033, R-036 and R-038.</figcaption>
 </figure>
 
 ## The open fibers
 
-The fibers still open are listed in these files, one row per fiber:
+The fibers still open are listed in these files, one row per fiber (by the ranges in which they were computed):
 
 - [101 ≤ m ≤ 150](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/open_fibers_m101_150.csv) (45 fibers)
 - [101 ≤ m ≤ 150, if the Magma results are accepted](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/open_fibers_conditional_m101_150.csv) (41 fibers)
-- [151 ≤ m ≤ 250](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/open_fibers_m151_250.csv) (545 fibers)
+- [151 ≤ m ≤ 250](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/open_fibers_m151_250.csv) (542 fibers)
+- [m ≤ 100, not yet re-checked here](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/not_reproved_m2_100.csv) (32 fibers, all settled by earlier work)
 
 The data are free to reuse (CC0); the lists are updated with each result.

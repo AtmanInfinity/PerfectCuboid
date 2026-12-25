@@ -1,7 +1,7 @@
 ---
 type: DatasetCatalog
 title: Perfect Cuboid Frictionless Data Package
-description: Frictionless Data Package indexing 101 tabular census, Euler-brick, and certified L-value
+description: Frictionless Data Package indexing 111 tabular census, Euler-brick, and certified L-value
   CSV files with column schemas.
 resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json
 status: stable
@@ -16,20 +16,20 @@ generated:
 verified:
 - by: process:frictionless-validate
   at: '2026-12-25'
-  x-pc-outcome: validated 101 resources
+  x-pc-outcome: validated 111 resources
 sources:
 - id: datapackage
   title: Frictionless Data Package
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json
   x-pc-path: data/datapackage.json
-  x-pc-sha256: 0cc36536a1a878211cb6f2f86dee4d98768dbb3620a1db9f2ea8cb83ae38180f
+  x-pc-sha256: eb87c28ce75d66e637e1013bec4e1278b28b5368948e947073f91d17367f3442
 x-pc-scientific-status: COMPUTATIONAL
-x-pc-resource-count: 101
+x-pc-resource-count: 111
 ---
 
 # Perfect Cuboid Frictionless Data Package
 
-Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/datapackage.json) (SHA-256 `0cc36536a1a87821...`; data license `CC0-1.0`, except the LMFDB-derived tables (`CC-BY-SA-4.0`) and the raw Magma replies (`CC-BY-4.0`), as `REUSE.toml` states).
+Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/datapackage.json) (SHA-256 `eb87c28ce75d66e6...`; data license `CC0-1.0`, except the LMFDB-derived tables (`CC-BY-SA-4.0`) and the raw Magma replies (`CC-BY-4.0`), as `REUSE.toml` states).
 
 | Resource | Path | Format |
 | --- | --- | --- |
@@ -134,5 +134,15 @@ Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity
 | `lcert_c18_batch5_m151_250` | `data/lvalues/lcert_c18_batch5_m151_250.csv` | `csv` |
 | `undecided_after_r033_m151_250` | `data/census/jobs/undecided_after_r033_m151_250.csv` | `csv` |
 | `modular_scan_q1000` | `data/conditions/modular_scan_q1000.jsonl` | `jsonl` |
+| `undecided_after_r035_m2_100` | `data/census/jobs/undecided_after_r035_m2_100.csv` | `csv` |
+| `undecided_after_r036_m151_250` | `data/census/jobs/undecided_after_r036_m151_250.csv` | `csv` |
+| `lcert_r037_batch2_m2_100` | `data/lvalues/lcert_r037_batch2_m2_100.csv` | `csv` |
+| `lcert_c18_batch6_m151_250` | `data/lvalues/lcert_c18_batch6_m151_250.csv` | `csv` |
+| `covering_qc_proved_m2_100` | `data/census/covering_qc_proved_m2_100.csv` | `csv` |
+| `covering_qc_r037_jobs_m2_100` | `data/census/jobs/covering_qc_r037_m2_100.csv` | `csv` |
+| `generators_m2_100` | `data/census/generators_m2_100.csv` | `csv` |
+| `rank1_scan_m2_100` | `data/census/jobs/rank1_scan_m2_100.jsonl` | `jsonl` |
+| `covering_qc_localsets_m2_100` | `data/census/covering_qc_localsets_m2_100.jsonl` | `jsonl` |
+| `covering_qc_proved_m2_100_log` | `data/census/covering_qc_proved_m2_100.csv.log.jsonl` | `jsonl` |
 
 See also [Results Ledger](results-ledger.md) and [Bundle Index](../index.md).

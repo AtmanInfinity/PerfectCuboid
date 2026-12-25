@@ -97,7 +97,7 @@ obstruction and leaving only higher-order $\mathrm{Sha}$ (order $\ge 16$).
 - Updated [`src/fiber_status.py`](../../src/fiber_status.py) (enforcing the `other_classes == 0`
   guard on `--covering-qc`), [`tools/make_site_figures.py`](../../tools/make_site_figures.py),
   [`data/datapackage.json`](../../data/datapackage.json), [`results/ledger.json`](../../results/ledger.json),
-  [`site/results.md`](../../site/results.md), [`site/assets/img/fibers-101-150.svg`](../../site/assets/img/fibers-101-150.svg),
+  [`site/results.md`](../../site/results.md), `site/assets/img/fibers-101-150.svg` (since replaced by the band maps),
   and discovery surfaces via [`tools/build_discovery.py`](../../tools/build_discovery.py).
 - Full verification suite `python3 tools/check_all.py` passes (all 12 checks and pytest).
 

@@ -36,35 +36,45 @@ The perfect cuboid problem is **open**. Nothing here claims to solve it.
 
 ### Fiber census at a glance
 
-| Range of m | Fibers | Shown to hold no perfect cuboid | Open | Settled |
-| --- | ---: | ---: | ---: | ---: |
-| m ≤ 100 | 2,040 | all, by Peschmann (arXiv:2604.28072) and Cipollini (arXiv:2609.14526); 1,961 re-proved here | 0 | earlier work |
-| 101 ≤ m ≤ 150 | 2,542 | 2,497 | 45 (41 if a Magma computation is correct) | 98.2 % |
-| 151 ≤ m ≤ 250 | 8,125 | 7,580 | 545 | 93.3 % |
-| **101 ≤ m ≤ 250** | **10,667** | **10,077** | **590** | **94.5 %** |
+The census is kept in bands of 100 values of m. Every bin with m ≤ 100 was settled earlier by
+Peschmann (arXiv:2604.28072) and Cipollini (arXiv:2609.14526); this project re-proves them with its
+own code and extends the census beyond m = 100.
+
+| Band of m | Bins | Shown to hold no perfect cuboid | Open | Not started | Share of computed bins |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2–100 | 2,040 | all, by earlier work; 2,008 re-proved here | 0 (32 not yet re-proved here) | 0 | 98.4 % re-proved |
+| 101–200 | 6,116 | 5,833 | 283 (279 if a Magma computation is correct) | 0 | 95.4 % |
+| 201–300 | 10,125 | 4,247 | 304 | 5,574 (m > 250) | 93.3 % of 4,551 |
+| **101–300** | **16,241** | **10,080** | **587** | **5,574** | **94.5 % of 10,667** |
 
 <p align="center">
-  <img src="site/assets/img/fibers-share.svg" width="560"
-       alt="Bar chart of the share of bins shown to hold no perfect cuboid: 98.2 % (2,497 of 2,542) for 101 ≤ m ≤ 150, 93.3 % (7,580 of 8,125) for 151 ≤ m ≤ 250, 94.5 % (10,077 of 10,667) for both.">
-  <br><em>Figure 2. Share of the bins shown to hold no perfect cuboid, by range of m.</em>
+  <img src="site/assets/img/fibers-bands.svg" width="900"
+       alt="Bar chart of the census in bands of 100: 2–100, 2,008 of 2,040 bins re-proved here and 32 settled only by earlier work; 101–200, 5,833 of 6,116 shown empty and 283 open; 201–300, 4,247 shown empty, 304 open and 5,574 not started.">
+  <br><em>Figure 2. The census in bands of 100 values of m.</em>
 </p>
 
 A *fiber* is one bin (m, n) of Peschmann's reduction; a perfect cuboid would have to lie in one
-of them. The open lists are in `data/census/open_fibers_*.csv`.
+of them. The open lists are in `data/census/open_fibers_*.csv` and `data/census/not_reproved_m2_100.csv`.
 
 <p align="center">
-  <img src="site/assets/img/fibers-map-m100.svg" width="640"
-       alt="Map of the 2,040 bins with m ≤ 100: 359 re-proved here by 2-descent on the E3 curve, 468 by certified L-values of E3, 1,096 by descent on other curves, 38 by certified L-values of other curves, and 79 settled by Peschmann and Cipollini and not re-proved here.">
-  <br><em>Figure 3. The bins with m ≤ 100, all settled by earlier work: the 1,961 this project
-  re-proved, by the E3 curve (R-008, R-010) or by the tests used above m = 100 (R-035), and the 79 it
-  has not re-proved (light grey).</em>
+  <img src="site/assets/img/fibers-map-m2-100.svg" width="900"
+       alt="Map of the 2,040 bins with m ≤ 100, each a square at (m, n): 359 re-proved here by 2-descent on the E3 curve, 468 by certified L-values of E3, 1,096 by descent on other curves, 43 by certified L-values of other curves, 42 by quadratic Chabauty on covering curves, and 32 settled by Peschmann and Cipollini and not yet re-proved here (amber).">
+  <br><em>Figure 3. The bins with 2 ≤ m ≤ 100, all settled by earlier work: the 2,008 this project
+  re-proved and how (R-008, R-010, R-035, R-037), and the 32 it has not yet re-proved (amber).</em>
 </p>
 
 <p align="center">
-  <img src="site/assets/img/fibers-map.svg" width="640"
-       alt="Map of all 10,667 bins with 101 ≤ m ≤ 250, each a small square at (m, n) coloured by the first test that shows it empty; the 590 open bins are black and spread across the whole range.">
-  <br><em>Figure 4. Every bin (m, n) with 101 ≤ m ≤ 250, coloured by the first test that shows it
-  empty; the open bins are black.</em>
+  <img src="site/assets/img/fibers-map-m101-200.svg" width="900"
+       alt="Map of the 6,116 bins with 101 ≤ m ≤ 200, each a square at (m, n) coloured by the first test that shows it empty: E3 curve 1,052, pair curves 2,280, E_2b curve 784, isogenous curves 609, pair L-values 83, covering descent 929, covering L-values 27, quadratic Chabauty 69; the 283 open bins are black.">
+  <br><em>Figure 4. The bins with 101 ≤ m ≤ 200, by the first test that shows each one empty; open
+  bins are black.</em>
+</p>
+
+<p align="center">
+  <img src="site/assets/img/fibers-map-m201-300.svg" width="900"
+       alt="Map of the 10,125 bins with 201 ≤ m ≤ 300: for m ≤ 250, coloured by the first test that shows each one empty (pair curves 2,092, E_2b curve 722, isogenous curves 561, pair L-values 71, covering descent 781, covering L-values 20) with the 304 open bins black; the 5,574 bins with m above 250 are light grey, not started.">
+  <br><em>Figure 5. The bins with 201 ≤ m ≤ 300: computed up to m = 250, by the same tests and
+  colours; the bins beyond m = 250 (light grey) have not been started.</em>
 </p>
 
 ### What has been done, area by area
@@ -73,21 +83,9 @@ of them. The open lists are in `data/census/open_fibers_*.csv`.
 | --- | --- | --- |
 | Necessary conditions | Lean proofs of classical facts: some edge of every perfect cuboid is divisible by 3, 5, 7, 9, 11 and 19 (and by 16 when the cuboid is primitive), the conditions for 13, 17, 29 and 37, and Korec's condition on the space diagonal. Comparable formalizations exist elsewhere. | Machine-checked (Lean 4) |
 | Euler bricks | The 416 primitive Euler bricks with odd edge below 1,000,000 (Rathbun, 2001); none is a perfect cuboid | Reproduction |
-| Fiber census, m ≤ 100 | Reproduces two of Peschmann's counts (359 fibers by 2-descent and 468 by the L-value test) and re-proves 1,134 more of the fibers settled by Peschmann and Cipollini with the tests used above m = 100; 1,961 of 2,040 checked by the project's own code, 79 not | Reproduction |
-| Fiber census, 101 ≤ m ≤ 150 | A per-fiber table: 2,497 of 2,542 fibers shown to hold no perfect cuboid, using five factor curves and three covering curves per fiber (2-descent, isogenous curves, covering-class 2-Selmer sieve, certified L-values, quadratic Chabauty on the covering curves); 45 open, and 4 more excluded if a computation in the closed-source Magma system is correct. The methods are known; closely related tests over this range were run earlier by others (see the results page) | Computed; extends earlier work |
-| Fiber census, 151 ≤ m ≤ 250 | 7,580 of 8,125 fibers shown to hold no perfect cuboid by 2-descent on the five factor curves, on their isogenous curves and on three covering curves per fiber, and by certified L-values (this includes 127 exact E3 certificates from an external review, checked here); 545 open. The L-value run on the largest curves continues | Computed; partial screen |
-
-<p align="center">
-  <img src="site/assets/img/fibers-101-150.svg" width="640"
-       alt="Bar chart of the 2,542 bins with 101 ≤ m ≤ 150: 2,497 shown empty by eight kinds of test, 45 open.">
-  <br><em>Figure 5. The bins with 101 ≤ m ≤ 150, by the first test that shows each one empty.</em>
-</p>
-
-<p align="center">
-  <img src="site/assets/img/fibers-151-250.svg" width="640"
-       alt="Bar chart of the 8,125 bins with 151 ≤ m ≤ 250: 7,580 shown empty by six kinds of test, 545 open.">
-  <br><em>Figure 6. The bins with 151 ≤ m ≤ 250, by the same tests and colours.</em>
-</p>
+| Fiber census, 2–100 | Reproduces two of Peschmann's counts (359 fibers by 2-descent and 468 by the L-value test) and re-proves 1,181 more of the fibers settled by Peschmann and Cipollini with the tests used above m = 100 and quadratic Chabauty on covering curves; 2,008 of 2,040 checked by the project's own code, 32 not yet | Reproduction |
+| Fiber census, 101–200 | A per-fiber table: 5,833 of 6,116 fibers shown to hold no perfect cuboid, using five factor curves and three covering curves per fiber (2-descent, isogenous curves, covering-class 2-Selmer sieve, certified L-values, and for m ≤ 150 quadratic Chabauty on the covering curves); 283 open, and 4 more excluded if a computation in the closed-source Magma system is correct. The methods are known; closely related tests for m ≤ 150 were run earlier by others (see the results page) | Computed; extends earlier work |
+| Fiber census, 201–300 | Computed up to m = 250: 4,247 of 4,551 fibers shown to hold no perfect cuboid by the same tests except quadratic Chabauty; 304 open; the 5,574 fibers with m > 250 not started. The L-value run on the largest curves continues | Computed; partial screen |
 
 The fiber census depends on Peschmann's reduction (arXiv:2604.28072), which is a preprint
 and has not been peer reviewed or formalized. Results that depend on it are labelled that way.

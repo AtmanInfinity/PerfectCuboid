@@ -227,27 +227,49 @@ evaluated (on six cores). `tests/test_r035_counts.py` checks the counts.
 The run of `R-028` on `data/lvalues/jobs/lcert_c18_large_jobs_m151_250.csv` continues;
 `data/lvalues/lcert_c18_batch5_m151_250.csv` is the 56 curves evaluated since `R-033`.
 
+## The rest of the fibers with m <= 100 (R-037)
+
+    python3 src/lcert_census.py data/lvalues/jobs/lcert_r035_jobs_m2_100.csv lcert_r035.csv \
+        --processes 5 --skip-settled --cheapest-first --memory-gb 6   # the run of R-035, finished
+    python3 src/generator_search.py data/census/jobs/undecided_after_r035_m2_100.csv \
+        --scan data/census/jobs/rank1_scan_m2_100.jsonl --log search.jsonl \
+        --generators data/census/generators_m2_100.csv --jobs data/census/jobs/covering_qc_r037_m2_100.csv
+    python3 src/covering_qc_proved.py data/census/jobs/covering_qc_r037_m2_100.csv --candidates \
+        --covering data/census/covering_m2_100.csv --open data/census/jobs/undecided_after_r035_m2_100.csv \
+        --out data/census/covering_qc_proved_m2_100.csv --generators data/census/generators_m2_100.csv \
+        --processes 1 --deadline 1800
+    python3 src/covering_qc_localsets.py data/census/covering_qc_localsets_m2_100.jsonl M,N,FAMILY ...
+
+`lcert_r037_batch2_m2_100.csv` is the last 8 curves of the L-value job list (24 more were skipped
+because their fiber was already certified). The rank scan covers the 75 fibers left after the
+L-values; the generator search ran ratpoints on one machine and the Magma calculator on the other,
+and only the Magma points (with ellrank's) are used here. The proved run was split across processes
+on subsets of the open list (its log records each subset) and took about two hours on one core;
+nine of its rows were first found on the other machine and rerun here with identical rows. The
+local-set checks (one excluded family per fiber, taken from the excluding rows) took about two and
+a half minutes. `tests/test_r037_counts.py` checks the counts.
+
+## Sixth batch of certified L-values for 151 <= m <= 250 (R-038)
+
+`data/lvalues/lcert_c18_batch6_m151_250.csv` is the 9 curves of the run of `R-028` evaluated since
+`R-036`. `tests/test_r038_counts.py` checks the counts.
+
 ## Certified E3 L-values (R-010, R-011)
 
     python3 src/lcert_census.py data/lvalues/jobs/e3_lcert_m2_150_jobs.csv e3_lcert.csv
 
-## Site figure
+## Site figures
 
-    python3 tools/make_site_figures.py r019.csv site/assets/img/fibers-101-150.svg
-    python3 src/fiber_status.py 151 250 r036.csv \
-        --pair-census data/census/pair_census_m151_250.csv \
-        --e2-census data/census/e2_census_undecided_m151_250.csv \
-        --isogeny-rank data/census/isogeny_rank_m151_250.csv \
-        --covering data/census/covering_m151_250.csv data/census/covering_etr_m151_250.csv \
-        --lcert data/lvalues/lcert_c18_batch{1,2,3,4,5}_m151_250.csv      # 7,580 settled, 545 open
-    python3 tools/make_site_figures.py r036.csv site/assets/img/fibers-151-250.svg "151 ≤ m ≤ 250"
-    python3 tools/make_site_figures.py --share r034.csv r036.csv site/assets/img/fibers-share.svg
-    python3 tools/make_site_figures.py --map r034.csv r036.csv site/assets/img/fibers-map.svg
-    python3 src/fiber_status.py 2 100 m2_100.csv ... (the R-035 inputs below)   # 1,961 settled
-    python3 tools/make_site_figures.py --map-m100 m2_100.csv site/assets/img/fibers-map-m100.svg
+    python3 tools/build_status.py st      # status tables from the inputs of the count tests
+    python3 tools/make_site_figures.py --bands site/assets/img/fibers-bands.svg st/status_m*.csv
+    python3 tools/make_site_figures.py --map-m100 st/status_m2_100.csv site/assets/img/fibers-map-m2-100.svg
+    python3 tools/make_site_figures.py --band 101 200 200 site/assets/img/fibers-map-m101-200.svg st/status_m*.csv
+    python3 tools/make_site_figures.py --band 201 300 250 site/assets/img/fibers-map-m201-300.svg st/status_m*.csv
 
-`r019.csv` above stands for the status table of the current 101 ≤ m ≤ 150 inputs (R-034:
-`tests/test_r034_counts.py` builds it).
+The census is shown in bands of 100 values of m; the third number of `--band` is the last m computed,
+and bins beyond it are drawn as not started. The status of 151 ≤ m ≤ 250 is built from
+`--lcert data/lvalues/lcert_c18_batch{1,...,6}_m151_250.csv` (7,583 settled, 542 open), that of
+m ≤ 100 from the inputs of R-037 (2,008 settled, 32 not yet).
 
 The illustration `site/assets/img/perfect-cuboid.svg` is drawn by hand (SVG source).
 

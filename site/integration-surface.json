@@ -17,22 +17,22 @@
     "okf_bundle_index": {
       "path": "site/okf/index.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/site/okf/index.md",
-      "sha256": "03207f60cc964852ca3301b65496857c36870b1018302f83ddee8857fa2022e9"
+      "sha256": "48f8b563c9bfde647257d1a422a807351f865b393c884d668e8992b5130ae077"
     },
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "13c968093a42614aabdd1caf325496ac93544eb9814d8646ae64c3815d42488c"
+      "sha256": "13b7c742b5d86e0c93cb833ef08603c6cddc3e75cbb7455f4c33ff19d55c9967"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/provenance/prov.jsonld",
-      "sha256": "bba5a8732500abded886c90e9d4e2061d904a832d6bed1d14c467f93945ad7a3"
+      "sha256": "09730e9cd07e212ee040c66ab66d813c62ec9afc35ecf92c73928244645d4e41"
     },
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "c6a5cd79b89ac1e06d28e0cd1b6daff4e7a4673d31b71c8d707a42d405289449"
+      "sha256": "e37ca030d6600ca9ec04e40262fadcac2b4ff342fe50d7ccd4950ec63c22b4af"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -101,14 +101,14 @@
       "id": "program",
       "path": "docs/program.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/program.md",
-      "sha256": "d4293eb0c38745577e02a726d5d0b88838c250fad7a8e06aab5d6d39a70b2919",
+      "sha256": "92fb28e14f23da83157cd29ba020cf7ba563d5dfeb6c7baf06dadc99bc7ca079",
       "purpose": "Project aim, scientific status tags, work cycles, and open research directions."
     },
     {
       "id": "reproduce",
       "path": "docs/reproduce.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/reproduce.md",
-      "sha256": "838948dec53286bbc9bb8dd428b428a33852479f3443464fac0108d74d1f3daf",
+      "sha256": "61af3f44a0b1e7e7e9256f253f77668e800359bba8abf098688517ef0ebffe87",
       "purpose": "Exact software versions and commands to reproduce every recorded result."
     }
   ],
@@ -300,8 +300,8 @@
   ],
   "datasets": {
     "datapackage_path": "data/datapackage.json",
-    "datapackage_sha256": "0cc36536a1a878211cb6f2f86dee4d98768dbb3620a1db9f2ea8cb83ae38180f",
-    "count": 101,
+    "datapackage_sha256": "eb87c28ce75d66e637e1013bec4e1278b28b5368948e947073f91d17367f3442",
+    "count": 111,
     "resources": [
       {
         "name": "excluded_fibers_m101_150",
@@ -664,8 +664,8 @@
         "name": "open_fibers_m151_250",
         "path": "data/census/open_fibers_m151_250.csv",
         "format": "csv",
-        "sha256": "8cbcef5a460492d4ae36ee38f159536fed69991e218e278d5fe735779a5e2957",
-        "description": "The fibers with 151 <= m <= 250 that no test settles (545 after R-036; current open list)."
+        "sha256": "fe4e9a18e5fd6b283fdb3d6332b5833907f9298f6d73d6a0ff80190fd70c33a2",
+        "description": "The fibers with 151 <= m <= 250 that no test settles (542 after R-038; current open list)."
       },
       {
         "name": "undecided_after_pairs_m151_250",
@@ -972,8 +972,8 @@
         "name": "not_reproved_m2_100",
         "path": "data/census/not_reproved_m2_100.csv",
         "format": "csv",
-        "sha256": "93acf3faf044d59cfc73226d2bdf6203674cd9b38d8f855074623da0ea4a5392",
-        "description": "The 79 fibers with m <= 100 not re-proved by this project after R-035; all are settled in the literature (Peschmann; Cipollini)."
+        "sha256": "9d44f82a021cf6e0379e3e6f200d50a8d1b0a7fb5e092bb3bbe5c7e912aba4ec",
+        "description": "The 32 fibers with m <= 100 not re-proved by this project after R-037; all are settled in the literature (Peschmann; Cipollini)."
       },
       {
         "name": "lcert_r035_jobs_m2_100",
@@ -1009,24 +1009,94 @@
         "format": "jsonl",
         "sha256": "7b42efe1298a3c305395eede4d9bd33cb472b17690c166a89496186aa810dffc",
         "description": "Residue scan (src/modular_scan.py): for every prime q <= 997 and every prime power q <= 150, the number of residue triples (a, b, c) mod q satisfying the four square conditions, and whether q must divide an edge (edge), an edge or the space diagonal (edge_g), or one of the seven lengths (any). Only q = 2, 3, 5, 7, 11, 13, 17, 19, 29, 37 give a condition, the ones proved in lean/PerfectCuboid/."
+      },
+      {
+        "name": "undecided_after_r035_m2_100",
+        "path": "data/census/jobs/undecided_after_r035_m2_100.csv",
+        "format": "csv",
+        "sha256": "93acf3faf044d59cfc73226d2bdf6203674cd9b38d8f855074623da0ea4a5392",
+        "description": "The 79 fibers with m <= 100 not re-proved by this project after R-035 (input of R-037); all are settled in the literature (Peschmann; Cipollini)."
+      },
+      {
+        "name": "undecided_after_r036_m151_250",
+        "path": "data/census/jobs/undecided_after_r036_m151_250.csv",
+        "format": "csv",
+        "sha256": "8cbcef5a460492d4ae36ee38f159536fed69991e218e278d5fe735779a5e2957",
+        "description": "The 545 fibers with 151 <= m <= 250 left open by R-036 (input of R-038)."
+      },
+      {
+        "name": "lcert_r037_batch2_m2_100",
+        "path": "data/lvalues/lcert_r037_batch2_m2_100.csv",
+        "format": "csv",
+        "sha256": "30597f28ad8eeab3252e7214de6abeeabe8f7e7e0ebe8bf23cef6848fab1529a",
+        "description": "Certified L(E,1) runs (src/lcert_census.py) on the last 8 curves of lcert_r035_jobs_m2_100 evaluated (24 more were skipped because their fiber was already certified); 5 certified (R-037)."
+      },
+      {
+        "name": "lcert_c18_batch6_m151_250",
+        "path": "data/lvalues/lcert_c18_batch6_m151_250.csv",
+        "format": "csv",
+        "sha256": "f1dc5a1f4a234f139a7051e65e589dd0f3bbdd14d931ed5fdec227c0b125a5fc",
+        "description": "Certified L(E,1) runs (src/lcert_census.py) since R-036: 9 more curves of lcert_c18_large_jobs_m151_250; 3 certified (R-038)."
+      },
+      {
+        "name": "covering_qc_proved_m2_100",
+        "path": "data/census/covering_qc_proved_m2_100.csv",
+        "format": "csv",
+        "sha256": "f01839af57a048465dcbe965586a697ae16c35302b1eee048f24aeb7dc956809",
+        "description": "R-037. The proved covering-curve quadratic Chabauty run (src/covering_qc_proved.py --candidates) on fibers with m <= 100 left by R-035 whose quotients have rank 1, with points from generators_m2_100.csv; settings from jobs/covering_qc_r037_m2_100.csv."
+      },
+      {
+        "name": "covering_qc_r037_jobs_m2_100",
+        "path": "data/census/jobs/covering_qc_r037_m2_100.csv",
+        "format": "csv",
+        "sha256": "d75dc6b2bfac634a148f1cea58c80e61bd1212434b6478d7deaab4981fe62092",
+        "description": "R-037 job list for src/covering_qc_proved.py --candidates: fiber, family, prime and settings of each run (written by src/generator_search.py from the rank scan)."
+      },
+      {
+        "name": "generators_m2_100",
+        "path": "data/census/generators_m2_100.csv",
+        "format": "csv",
+        "sha256": "a1748a71d5181b352d57535765294e742309a2f2d292d355775ad564567908ee",
+        "description": "R-037. The points used by the recorded proofs: points of infinite order on rank-1 quotient curves of fibers with m <= 100 for which PARI's ellrank finds none, found by 4-descent on the Magma calculator. Only the point is taken from that route: src/covering_qc_proved.py checks it on its curve and saturates it with ellsaturation."
+      },
+      {
+        "name": "rank1_scan_m2_100",
+        "path": "data/census/jobs/rank1_scan_m2_100.jsonl",
+        "format": "jsonl",
+        "sha256": "541c3d6a6a8bac71a69222d3a812e0ee769b724a560d21dd6242354ced71505c",
+        "description": "R-037 rank scan (src/generator_search.py): ellrank bounds and points for the quotient curves of every covering family of the 75 fibers with m <= 100 left after the L-value runs; one JSON line per fiber."
+      },
+      {
+        "name": "covering_qc_localsets_m2_100",
+        "path": "data/census/covering_qc_localsets_m2_100.jsonl",
+        "format": "jsonl",
+        "sha256": "692a1c18667d83eb76586249e0247afbff7fecdfc05a1b777c12fe4e739ef2a6",
+        "description": "R-037 bad-prime local-set checks (src/covering_qc_localsets.py, Theorem 2.1′) on each excluded family: nothing outside the claimed sets."
+      },
+      {
+        "name": "covering_qc_proved_m2_100_log",
+        "path": "data/census/covering_qc_proved_m2_100.csv.log.jsonl",
+        "format": "jsonl",
+        "sha256": "c2dc018f99897716e6a7b77f4a549feb9a922a64490a078a26b81c02230d2529",
+        "description": "Run log of covering_qc_proved_m2_100.csv (argv, per-job outcome and time)."
       }
     ]
   },
   "ledger_summary": {
     "path": "results/ledger.json",
-    "sha256": "fa60b8b97644f514cd380487c3f67ee2d33c736af57f4ae923eb2ad794f50e36",
-    "total_results": 36,
-    "latest_id": "R-036",
+    "sha256": "8d5ee73555e57cff68ee5169ae4484547884507c6ca90bfdf32f9f95a35e6fec",
+    "total_results": 38,
+    "latest_id": "R-038",
     "by_status": {
-      "COMPUTATIONAL": 26,
+      "COMPUTATIONAL": 28,
       "CONDITIONAL": 1,
       "GAP-FOUND": 3,
       "PROVED-LEAN": 6
     },
     "by_novelty": {
-      "extension": 25,
+      "extension": 26,
       "known": 7,
-      "reproduction": 4
+      "reproduction": 5
     }
   },
   "review_protocol": {

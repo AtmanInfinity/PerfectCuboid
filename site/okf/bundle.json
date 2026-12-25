@@ -6,21 +6,21 @@
   "updated": "2026-12-25",
   "repository": "https://github.com/AtmanInfinity/PerfectCuboid",
   "index_path": "site/okf/index.md",
-  "index_sha256": "03207f60cc964852ca3301b65496857c36870b1018302f83ddee8857fa2022e9",
+  "index_sha256": "48f8b563c9bfde647257d1a422a807351f865b393c884d668e8992b5130ae077",
   "ledger": {
     "path": "results/ledger.json",
-    "sha256": "fa60b8b97644f514cd380487c3f67ee2d33c736af57f4ae923eb2ad794f50e36",
-    "total_results": 36,
-    "latest_id": "R-036"
+    "sha256": "8d5ee73555e57cff68ee5169ae4484547884507c6ca90bfdf32f9f95a35e6fec",
+    "total_results": 38,
+    "latest_id": "R-038"
   },
   "datapackage": {
     "path": "data/datapackage.json",
-    "sha256": "0cc36536a1a878211cb6f2f86dee4d98768dbb3620a1db9f2ea8cb83ae38180f",
-    "resource_count": 101
+    "sha256": "eb87c28ce75d66e637e1013bec4e1278b28b5368948e947073f91d17367f3442",
+    "resource_count": 111
   },
   "prov_graph": {
     "path": "site/provenance/prov.jsonld",
-    "sha256": "bba5a8732500abded886c90e9d4e2061d904a832d6bed1d14c467f93945ad7a3"
+    "sha256": "09730e9cd07e212ee040c66ab66d813c62ec9afc35ecf92c73928244645d4e41"
   },
   "codemeta": {
     "path": "codemeta.json",
@@ -44,7 +44,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "MIXED-TAGGED",
-      "sha256": "8d342292b0a96c44d9fa532dc237cdb1fb9606f8b763f38837447fe5abf37d9f"
+      "sha256": "f07611c07c16e2ac6f2588a6d06668c3fd6f76b4e95da815e157e153dc32a042"
     },
     {
       "id": "concepts/data-package",
@@ -54,7 +54,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "COMPUTATIONAL",
-      "sha256": "ce027971e9ecbe672cc83d9f0bfe5dcf3a1ba702dd85833eeb359b9a52e7a198"
+      "sha256": "1a23571428eedb7b065bd1282de852da2c369a1527ca17729e457f912740ed65"
     },
     {
       "id": "concepts/fiber-status",
@@ -64,7 +64,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "COMPUTATIONAL",
-      "sha256": "734d10b7c8996b1d488a4cd7481c0d0b8f6dfeba57e882784688631faa8f3447"
+      "sha256": "b81919cbe304b7f47c2f66d658b8b41cfd750712554b90818cf16a3a74e9b816"
     },
     {
       "id": "concepts/certified-l-values",
@@ -114,7 +114,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "GOVERNANCE",
-      "sha256": "b9786a8473c63e4f5f7e2dd286f63ba15c7bbbb7fac53b41d50dd72ae0e88b5a"
+      "sha256": "3957191d2c636296cf8b9cc017f24cc618341a6e21815981f83cae6b3fabf766"
     },
     {
       "id": "concepts/agent-citizenship",

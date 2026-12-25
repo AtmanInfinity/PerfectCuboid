@@ -37,7 +37,7 @@ def test_r035_counts_and_lists():
     assert summary(quick) == {"fibers": 2040, "settled": 1961 - 38, "open": 79 + 38}
     status = _status()
     assert summary(status) == {"fibers": 2040, "settled": 1961, "open": 79}
-    assert {k for k, t in status.items() if not t} == _fibers(CENSUS / "not_reproved_m2_100.csv")
+    assert {k for k, t in status.items() if not t} == _fibers(CENSUS / "jobs/undecided_after_r035_m2_100.csv")
 
 
 def test_r035_method_counts():
