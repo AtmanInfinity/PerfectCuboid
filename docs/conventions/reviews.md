@@ -78,6 +78,66 @@ review-<YYYY-MM-DD>T<HHMM><zone>-<your product>.zip, for example
 review-2026-12-18T0115-0500-chatgpt.zip. Put the same date and time in your report.
 ```
 
+## Reviewing from the repository
+
+A reviewer that can clone the public repository needs no ZIP. Once a release is pushed and tagged,
+the request is the prompt below, unchanged except for the parts in angle brackets: the claims are
+named by their ledger IDs, and the reviewer reads them, their evidence and its checksums at the tag.
+The checklist below applies as for a package.
+
+```
+You are reviewing results of an open research project on the perfect cuboid problem.
+Repository: https://github.com/AtmanInfinity/PerfectCuboid, release tag <tag>.
+Work from a clone of that repository checked out at the tag, not from a copy found elsewhere.
+Run `git rev-parse <tag>^{commit}` and check that it prints <sha>; report the result.
+
+First, declare exactly how you are running, as your product shows it:
+- the product and mode (chat, deep research, agent, API);
+- the model name and version; never write "unknown" (ask first if you cannot see it);
+- the reasoning or effort setting (for example "Extra High"), or "none" if there is no such setting;
+- the tools you used (web search, code execution, file reading, others);
+- whether custom instructions, memory or other outside context were active;
+- the date and time you started, with time zone.
+
+Before checking anything, install what the checks need, from official sources, checking the
+published SHA-256 where there is one, and record the exact version of each in your report:
+- Python 3 with pytest, SymPy and jsonschema, and cypari2 2.2.9, whose wheel ships PARI/GP 2.19.1
+  (tools/setup_cloud.sh installs these; older cypari2 releases do not build against PARI 2.19.1);
+- a C compiler and GMP, and ratpoints 3.2.0, if you rerun the point searches or L-value sums;
+- Lean 4 with the toolchain in lean/lean-toolchain and the Mathlib revision in lean/lakefile.toml,
+  only if a claim involves Lean.
+If something cannot be installed, say so and say what you used instead.
+Then run `python3 tools/check_all.py` at the tag and report its result.
+
+The claims are the results <ids> in results/ledger.json. For each, read its statement, its
+evidence files (check each recorded SHA-256), the notes in docs/math/ that it cites, and its
+section of docs/reproduce.md. Answer the checklist in docs/conventions/reviews.md ("Checklist for
+reviewers") and these questions:
+<questions>
+
+Then, for each claim:
+1. Check it independently: recompute, reprove or find the error. Say what you ran or read.
+2. Give a verdict: "confirmed", "disputed" or "unclear".
+3. Give the evidence: files, commands, outputs, or sources with links.
+4. Name any prior work that already contains the claim.
+
+Cite every source to the project's standard (docs/conventions/writing.md, "Citing sources"):
+list each one in "sources" with a key (first author and year, e.g. bianchi2020), authors, title,
+year, and its DOI and/or arXiv ID; a web page or repository with its URL and the date you read it;
+software with its exact version or commit. Refer to sources in text by key, with the section or
+theorem used. Cite only what you read yourself; mark anything taken second-hand as such.
+
+Say whether you opened and read every evidence file of the claims. Answer as JSON that validates
+against schemas/review-response.schema.json in the repository, with "commit" set to the commit you
+checked out. Put any longer explanation in a Markdown report next to it. State only what you
+checked; mark guesses as such.
+
+Do not open issues or pull requests, comment, or push anything to the repository: return your
+results only to the person who gave you this prompt, as one ZIP named with the date and time you
+finished, with time zone: review-<YYYY-MM-DD>T<HHMM><zone>-<your product>.zip, for example
+review-2026-12-18T0115-0500-chatgpt.zip. Put the same date and time in your report.
+```
+
 ## Checklist for reviewers
 
 Built from past errors; every review of a fiber result answers each point.

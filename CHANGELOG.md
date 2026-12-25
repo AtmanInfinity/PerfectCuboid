@@ -45,6 +45,9 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 - Every run that may take more than about ten minutes resumes after an interruption, one-off checks
   included (`AGENTS.md`, `docs/conventions/code.md`).
 
+- `docs/conventions/reviews.md`: a prompt for reviewers who work from a clone of the public
+  repository at a release tag, instead of a review package.
+
 ### Fixed
 
 - `references.bib`: the ISBN of `cremona1997`, and the DOI of the English translation of
