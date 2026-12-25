@@ -32,6 +32,8 @@ results made with known methods.
   <figcaption>The census in bands of 100 values of m.</figcaption>
 </figure>
 
+---
+
 ## 2–100
 
 Every fiber with m ≤ 100 was shown empty by Peschmann and by Cipollini. This project has checked
@@ -50,6 +52,8 @@ now.
   three bands; amber: not yet re-checked here (Cipollini).</figcaption>
 </figure>
 
+---
+
 ## 101–200
 
 <figure>
@@ -63,6 +67,8 @@ now.
   empty; open fibers are black. Details:
   <a href="{{ '/results.html' | relative_url }}">results</a> R-013 to R-034, R-036, R-038 and R-042.</figcaption>
 </figure>
+
+---
 
 ## 201–300
 
@@ -78,6 +84,8 @@ now.
   curves continues. Details: <a href="{{ '/results.html' | relative_url }}">results</a> R-023 to
   R-028, R-031, R-033, R-036, R-038 and R-042.</figcaption>
 </figure>
+
+---
 
 ## The open fibers
 

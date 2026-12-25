@@ -132,7 +132,7 @@ def draw_band_map(paths, m1, m2, done_upto, path_out):
         handles.append(Line2D([], [], marker="s", linestyle="", markersize=9, color=NOT_STARTED,
                               markeredgecolor="#9aa3ad", label=f"not started ({len(todo[0]):,})"))
     _legend(fig, handles)
-    fig.savefig(path_out, bbox_inches="tight", dpi=150, metadata={"Date": None})
+    fig.savefig(path_out, bbox_inches="tight", pad_inches=0.22, dpi=150, metadata={"Date": None})
     plt.close(fig)
     print(m1, m2, "closed", closed, "open", len(open_pts[0]), "not started", len(todo[0]))
 
@@ -164,7 +164,7 @@ def draw_map_m100(path, path_out):
         handles.append(Line2D([], [], marker="s", linestyle="", markersize=9, color=EARLIER,
                               label=f"earlier work only\n(Cipollini) ({len(earlier_pts[0]):,})"))
     _legend(fig, handles)
-    fig.savefig(path_out, bbox_inches="tight", dpi=150, metadata={"Date": None})
+    fig.savefig(path_out, bbox_inches="tight", pad_inches=0.22, dpi=150, metadata={"Date": None})
     plt.close(fig)
     print({lab: len(groups[i][0]) for i, (lab, _, _) in enumerate(ORDER)}, "earlier", len(earlier_pts[0]))
 
@@ -214,7 +214,7 @@ def draw_bands(paths, path_out, done_upto=250):
     leg = ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.45, -0.22), ncols=4, frameon=False, fontsize=10)
     for t in leg.get_texts():
         t.set_color(INK)
-    fig.savefig(path_out, bbox_inches="tight", metadata={"Date": None})
+    fig.savefig(path_out, bbox_inches="tight", pad_inches=0.22, metadata={"Date": None})
     plt.close(fig)
 
 
@@ -362,7 +362,7 @@ def draw_method_bar(paths, m1, m2, done_upto, path_out):
     for side in ("left", "right", "top"):
         ax.spines[side].set_visible(False)
     ax.set_title(title, loc="left", fontsize=10.5, color=INK, pad=10)
-    fig.savefig(path_out, bbox_inches="tight", pad_inches=0.14, dpi=150, metadata={"Date": None})
+    fig.savefig(path_out, bbox_inches="tight", pad_inches=0.22, dpi=150, metadata={"Date": None})
     plt.close(fig)
     print(f"method-bar {m1}-{done_upto}:", dict(zip([o[0] for o in ORDER], c)),
           "tail", open_n, "not_started", todo)
