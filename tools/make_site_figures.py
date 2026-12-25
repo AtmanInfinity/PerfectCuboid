@@ -138,49 +138,41 @@ def draw_band_map(paths, m1, m2, done_upto, path_out):
 
 
 def draw_map_m100(path, path_out):
-    """The bins with m <= 100: which ones this project re-proved, and how, against those settled only in
-    the literature (Cipollini; all 1,072 Peschmann fibers are re-proved here)."""
+    """The bins with m <= 100 coloured by the exact same 8-method Paul Tol ORDER palette used in
+    every other band map and method bar chart, with the remaining Cipollini-only bins in EARLIER."""
     _style("map100")
-    groups = {"E3, 2-descent\n(R-008)": ("#332288", [], []),
-              "E3, L-value\n(R-010)": ("#8a84cc", [], []),
-              "other, descent\n(R-035)": ("#44aa99", [], []),
-              "other, L-value\n(R-035, R-037)": ("#cc6677", [], []),
-              "covering QC\n(R-037, R-044, R-045)": ("#882255", [], []),
-              "literature only\n(Cipollini)": (EARLIER, [], [])}
-    keys = list(groups)
     st = read_status([path])
+    groups = {i: ([], []) for i in range(len(ORDER))}
+    earlier_pts = ([], [])
     for (m, n), tests in st.items():
-        if "e3_descent" in tests:
-            k = keys[0]
-        elif any(t.startswith("e3_") for t in tests):
-            k = keys[1]
-        elif any(t.endswith("_Lcert") for t in tests):
-            k = keys[3]
-        elif any(t.startswith("covering_qc_") for t in tests):
-            k = keys[4]
-        elif tests:
-            k = keys[2]
-        else:
-            k = keys[5]
-        groups[k][1].append(m)
-        groups[k][2].append(n)
+        i = method(tests)
+        target = earlier_pts if i is None else groups[i]
+        target[0].append(m)
+        target[1].append(n)
     s = _square(103)
     fig, ax = plt.subplots(figsize=(12, 8), layout="constrained")
-    for k, (colour, ms, ns) in groups.items():
-        ax.scatter(ms, ns, s=s, marker="s", color=colour, linewidths=0, rasterized=True)
-    done = sum(len(v[1]) for k, v in groups.items() if k != keys[5])
+    for i, (_, _, colour) in enumerate(ORDER):
+        if groups[i][0]:
+            ax.scatter(*groups[i], s=s, marker="s", color=colour, linewidths=0, rasterized=True)
+    if earlier_pts[0]:
+        ax.scatter(*earlier_pts, s=s, marker="s", color=EARLIER, linewidths=0, zorder=3, rasterized=True)
+    done = sum(len(g[0]) for g in groups.values())
     _axes(ax, 2, 100, f"Bins with 2 ≤ m ≤ 100: all settled by earlier work; {done:,} of {len(st):,} re-proved here")
-    _legend(fig, [Line2D([], [], marker="s", linestyle="", markersize=9, color=c,
-                         label=f"{k.splitlines()[0]} ({len(ms):,})\n{k.splitlines()[1]}")
-                  for k, (c, ms, _) in groups.items()])
+    handles = [Line2D([], [], marker="s", linestyle="", markersize=9, color=c, label=f"{lab} ({len(groups[i][0]):,})")
+               for i, (lab, _, c) in enumerate(ORDER) if groups[i][0]]
+    if earlier_pts[0]:
+        handles.append(Line2D([], [], marker="s", linestyle="", markersize=9, color=EARLIER,
+                              label=f"earlier work only\n(Cipollini) ({len(earlier_pts[0]):,})"))
+    _legend(fig, handles)
     fig.savefig(path_out, bbox_inches="tight", dpi=150, metadata={"Date": None})
     plt.close(fig)
-    print({k.replace("\n", " "): len(v[1]) for k, v in groups.items()})
+    print({lab: len(groups[i][0]) for i, (lab, _, _) in enumerate(ORDER)}, "earlier", len(earlier_pts[0]))
 
 
 def draw_bands(paths, path_out, done_upto=250):
     """One bar per band of 100: closed, open and not started (for 2-100: re-proved here, and settled
-    only by earlier work)."""
+    only by earlier work), sharing the exact EARLIER, OPEN and NOT_STARTED colours with the maps
+    and method bar charts."""
     _style("bands")
     st = read_status(paths)
     plt.rcParams["hatch.color"] = "#9aa3ad"
@@ -193,8 +185,8 @@ def draw_bands(paths, path_out, done_upto=250):
         closed = sum(1 for f in fs if f[0] <= done_upto and st[f])
         opened = total - todo - closed
         parts = ([(closed, CLOSED, "re-proved here", "white"), (opened, EARLIER, "earlier work only", INK)] if m1 == 2 else
-                 [(closed, CLOSED, "shown empty", "white"), (opened, OPEN_BAR, "open", "white"),
-                  (todo, "white", "not started", INK)])
+                 [(closed, CLOSED, "shown empty", "white"), (opened, OPEN, "open", "white"),
+                  (todo, NOT_STARTED, "not started", INK)])
         left = 0
         for k, colour, label, txt in parts:
             if k:
@@ -216,9 +208,9 @@ def draw_bands(paths, path_out, done_upto=250):
     ax.set_title("The census in bands of 100 values of m", loc="left", fontsize=12, color=INK)
     from matplotlib.patches import Patch
     handles = [Patch(facecolor=CLOSED, edgecolor=INK, label="shown empty (2–100: re-proved here)"),
-               Patch(facecolor=EARLIER, edgecolor=INK, label="2–100: settled by earlier work only"),
-               Patch(facecolor=OPEN_BAR, edgecolor=INK, label="open"),
-               Patch(facecolor="white", edgecolor=INK, hatch="///", label="not started")]
+               Patch(facecolor=EARLIER, edgecolor=INK, label="2–100: earlier work only"),
+               Patch(facecolor=OPEN, edgecolor=INK, label="open"),
+               Patch(facecolor=NOT_STARTED, edgecolor=INK, hatch="///", label="not started")]
     leg = ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.45, -0.22), ncols=4, frameon=False, fontsize=10)
     for t in leg.get_texts():
         t.set_color(INK)
@@ -333,14 +325,18 @@ def draw_method_bar(paths, m1, m2, done_upto, path_out):
             ax.text(mid - pad, y_top, f"{label} ({k:,})", ha="right", va="bottom",
                     color=INK, fontsize=9.5)
 
-    # Trailing bar: earlier work only (for 2-100) or open (for 101-200 / 201-250).
+    # Trailing bar: earlier work only (for 2-100, EARLIER) or open (for 101-200 / 201-250, OPEN).
     if open_n > 0:
-        fill = "#f5d6a3" if is_m100 else "#e9ecef"
-        ax.bar(left, 1.0, width=open_n, align="edge", color=fill, edgecolor=INK,
-               linewidth=0.6, hatch="////")
-        tail_txt = f"earlier work\nonly ({open_n:,})" if is_m100 else f"open\n{open_n:,}"
-        ax.text(total + total * 0.014, 1.05, tail_txt, ha="left", va="top",
-                color=OPEN_BAR, fontsize=9.5, linespacing=1.15)
+        if is_m100:
+            ax.bar(left, 1.0, width=open_n, align="edge", color=EARLIER, edgecolor=INK,
+                   linewidth=0.6, hatch="////")
+            ax.text(total + total * 0.014, 1.05, f"earlier work\nonly ({open_n:,})", ha="left",
+                    va="top", color=OPEN_BAR, fontsize=9.5, linespacing=1.15)
+        else:
+            ax.bar(left, 1.0, width=open_n, align="edge", color=OPEN, edgecolor=INK,
+                   linewidth=0.6)
+            ax.text(total + total * 0.014, 1.05, f"open\n{open_n:,}", ha="left",
+                    va="top", color=INK, fontsize=9.5, fontweight="bold", linespacing=1.15)
 
     ax.set_xlim(0, total)
     ax.set_ylim(0, 4.10)

@@ -69,9 +69,8 @@ the corresponding bins at `(m, n)`.
 
 <p align="center">
   <img src="site/assets/img/fibers-map-m2-100.svg" width="900"
-       alt="Map of the 2,040 bins with m ≤ 100, each a square at (m, n): 359 re-proved here by 2-descent on the E3 curve, 468 by certified L-values of E3, 1,096 by descent on other curves, 43 by certified L-values of other curves, 50 by quadratic Chabauty on covering curves, and 24 settled by Cipollini and not yet re-proved here (amber).">
-  <br><em>Figure 4. The bins with 2 ≤ m ≤ 100, all settled by earlier work: the 2,016 this project
-  re-proved and how (R-008, R-010, R-035, R-037, R-044, R-045), and the 24 it has not yet re-proved (amber).</em>
+       alt="Map of the 2,040 bins with 2 ≤ m ≤ 100, each a square at (m, n) coloured by the first test that re-proves it: E3 curve 827, pair curves 544, E_2b curve 223, isogenous curves 117, pair L-values 15, covering descent 234, covering L-values 6, quadratic Chabauty 50; 24 settled by earlier work only (Cipollini, amber).">
+  <br><em>Figure 4. The bins with 2 ≤ m ≤ 100, coloured by the same eight tests as Figures 3, 5, 6, 7 and 8 (R-008, R-010, R-035, R-037, R-044, R-045); the 24 settled only by earlier work (Cipollini) are amber.</em>
 </p>
 
 <p align="center">

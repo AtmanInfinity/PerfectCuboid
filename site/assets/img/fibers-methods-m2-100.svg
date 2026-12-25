@@ -106,7 +106,7 @@ L 548.782187 213.782359
 L 548.782187 168.483823 
 L 542.48007 168.483823 
 z
-" clip-path="url(#p5c5e36ba32)" style="fill: url(#h6df5aa0a7e); stroke: #1d2433; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#p5c5e36ba32)" style="fill: url(#h20c5589ba6); stroke: #1d2433; stroke-width: 0.6; stroke-linejoin: miter"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
@@ -239,8 +239,8 @@ L 548.782187 213.782359
   </clipPath>
  </defs>
  <defs>
-  <pattern id="h6df5aa0a7e" patternUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
-   <rect x="0" y="0" width="73" height="73" fill="#f5d6a3"/>
+  <pattern id="h20c5589ba6" patternUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
+   <rect x="0" y="0" width="73" height="73" fill="#e6a03c"/>
    <path d="M -36 36 
 L 36 -36 
 M -33 39 

@@ -45,9 +45,9 @@ now.
 </figure>
 
 <figure>
-  <img src="{{ '/assets/img/fibers-map-m2-100.svg' | relative_url }}" alt="Map of the 2,040 bins with m ≤ 100: 2,016 re-checked here, by the E3 curve, by the tests used above m = 100 or by quadratic Chabauty on covering curves, and 24 settled only in earlier work (amber).">
-  <figcaption>The 2,040 fibers with 2 ≤ m ≤ 100, coloured by how this project re-checked them;
-  amber: not yet re-checked here.</figcaption>
+  <img src="{{ '/assets/img/fibers-map-m2-100.svg' | relative_url }}" alt="Map of the 2,040 bins with 2 ≤ m ≤ 100 coloured by the first test that re-checks each bin: E3 curve 827, pair curves 544, E_2b curve 223, isogenous curves 117, pair L-values 15, covering descent 234, covering L-values 6, quadratic Chabauty 50; 24 settled by earlier work only (Cipollini, amber).">
+  <figcaption>The 2,040 fibers with 2 ≤ m ≤ 100, coloured by the same eight tests used in all
+  three bands; amber: not yet re-checked here (Cipollini).</figcaption>
 </figure>
 
 ## 101–200
