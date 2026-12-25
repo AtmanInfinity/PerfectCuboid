@@ -10,8 +10,8 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 
 ### Added
 
-- `R-037`: 47 more fibers with m ≤ 100 re-proved by certified L-values (5) and covering-curve
-  quadratic Chabauty (42); 2,008 of 2,040 now checked by the project's own code (reproduction).
+- `R-037`: 48 more fibers with m ≤ 100 re-proved by certified L-values (5) and covering-curve
+  quadratic Chabauty (43); 2,009 of 2,040 now checked by the project's own code (reproduction).
 - `R-038`: certified L-values exclude 3 more fibers with 151 ≤ m ≤ 250; 7,583 of 8,125 excluded.
 - The independent review of `v0.3.0` from the public repository
   (`reports/reviews/2026-12-25T0631-antigravity-review-r034-r036-repo/`).

@@ -22,14 +22,14 @@ sources:
   title: Frictionless Data Package
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json
   x-pc-path: data/datapackage.json
-  x-pc-sha256: eb87c28ce75d66e637e1013bec4e1278b28b5368948e947073f91d17367f3442
+  x-pc-sha256: 54187481d8f5673ed2cdbcb06c5286f686abd1ed97d05de68ac871c756a931a7
 x-pc-scientific-status: COMPUTATIONAL
 x-pc-resource-count: 111
 ---
 
 # Perfect Cuboid Frictionless Data Package
 
-Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/datapackage.json) (SHA-256 `eb87c28ce75d66e6...`; data license `CC0-1.0`, except the LMFDB-derived tables (`CC-BY-SA-4.0`) and the raw Magma replies (`CC-BY-4.0`), as `REUSE.toml` states).
+Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/datapackage.json) (SHA-256 `54187481d8f5673e...`; data license `CC0-1.0`, except the LMFDB-derived tables (`CC-BY-SA-4.0`) and the raw Magma replies (`CC-BY-4.0`), as `REUSE.toml` states).
 
 | Resource | Path | Format |
 | --- | --- | --- |

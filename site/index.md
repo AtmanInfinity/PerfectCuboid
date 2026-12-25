@@ -23,11 +23,11 @@ to check it.
 Every possible perfect cuboid falls into one of infinitely many numbered bins (fibers). Showing
 a bin is empty rules out every perfect cuboid in it, but cannot settle the whole problem.
 So far 10,080 of the 10,667 bins with 101 ≤ m ≤ 250 are shown empty and 587 are open. The
-2,040 bins with m ≤ 100 were settled by earlier work; 2,008 of them are re-checked here with the
+2,040 bins with m ≤ 100 were settled by earlier work; 2,009 of them are re-checked here with the
 project's own code.
 
 <figure>
-  <img src="{{ '/assets/img/fibers-bands.svg' | relative_url }}" alt="Bar chart of the census in bands of 100: 2–100, 2,008 of 2,040 bins re-checked here; 101–200, 5,833 of 6,116 shown empty and 283 open; 201–300, 4,247 shown empty, 304 open and 5,574 not started.">
+  <img src="{{ '/assets/img/fibers-bands.svg' | relative_url }}" alt="Bar chart of the census in bands of 100: 2–100, 2,009 of 2,040 bins re-checked here; 101–200, 5,833 of 6,116 shown empty and 283 open; 201–300, 4,247 shown empty, 304 open and 5,574 not started.">
   <figcaption>The census in bands of 100 values of m: bins shown empty, open, and not yet started.
   A further 4 open bins with m ≤ 150 are excluded if a computation in the closed-source Magma system
   is correct (R-022). All of these are computer results; the tests are known methods. Details:

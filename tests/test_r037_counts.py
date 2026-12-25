@@ -1,4 +1,4 @@
-"""R-037: 47 more fibers with m <= 100 re-proved: 5 by certified L-values (second batch) and 42 by
+"""R-037: 48 more fibers with m <= 100 re-proved: 5 by certified L-values (second batch) and 43 by
 covering-curve quadratic Chabauty with proved root counts (Cycle 21)."""
 import csv
 import json
@@ -39,10 +39,10 @@ def test_r037_counts_and_lists():
     lv = status(qc=False)
     assert summary(lv)["settled"] == 1961 + 5
     now = status()
-    assert summary(now) == {"fibers": 2040, "settled": 2008, "open": 32}
+    assert summary(now) == {"fibers": 2040, "settled": 2009, "open": 31}
     assert {k for k, t in now.items() if not t} == _fibers(CENSUS / "not_reproved_m2_100.csv")
     qc_only = {k for k, t in now.items() if t and not lv[k]}
-    assert len(qc_only) == 42
+    assert len(qc_only) == 43
     assert all(any(x.startswith("covering_qc_proved_") for x in now[k]) for k in qc_only)
 
 

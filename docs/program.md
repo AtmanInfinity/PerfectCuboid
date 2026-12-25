@@ -53,7 +53,7 @@ Two directions, pursued with equal weight:
    Cipollini (arXiv:2609.14526), a preprint that reports settling the range m ≤ 100.
    Progress (bands of 100): 101–200, 5,833 of 6,116 fibers excluded, 283 open (279 if the Magma
    computations of R-022 are correct); 201–300, 4,247 of the 4,551 with m ≤ 250 excluded, 304 open,
-   the rest not started; m ≤ 100, 2,008 of 2,040 re-proved with the project's own code (R-037).
+   the rest not started; m ≤ 100, 2,009 of 2,040 re-proved with the project's own code (R-037).
 2. **Infinitely many fibers at once.** Look for a theorem that rules out perfect cuboids on an
    infinite family of fibers, guided by patterns in the per-fiber data.
 

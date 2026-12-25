@@ -3678,11 +3678,11 @@
     },
     {
       "id": "R-037",
-      "title": "47 more fibers with m ≤ 100 re-proved by certified L-values and covering-curve QC (reproduction)",
+      "title": "48 more fibers with m ≤ 100 re-proved by certified L-values and covering-curve QC (reproduction)",
       "status": "COMPUTATIONAL",
       "novelty": "reproduction",
-      "statement": "Of the 79 fibers with m ≤ 100 that R-035 left to the literature (data/census/jobs/undecided_after_r035_m2_100.csv), 47 are excluded again with this project's own code. Five, (65, 48), (69, 22), (74, 3), (86, 9) and (97, 24), by certified L(E_2b, 1) ≠ 0: the rest of the L-value job list of R-035 (data/lvalues/jobs/lcert_r035_jobs_m2_100.csv; 8 more curves, data/lvalues/lcert_r037_batch2_m2_100.csv, a_p for large primes counted by smalljac through src/lcert/sjgen.c) with the face argument of docs/math/face-exclusion.md and docs/math/certified-l-values.md. Forty-two by the covering-curve quadratic Chabauty of R-032 and R-034 with proved root counts and bad-prime target sets by Theorem 2.1′ (src/covering_qc_proved.py --candidates; jobs in data/census/jobs/covering_qc_r037_m2_100.csv from the rank scan data/census/jobs/rank1_scan_m2_100.jsonl; data/census/covering_qc_proved_m2_100.csv): on each, both quotients of one covering curve have rank 1 with generators saturated up to 500, taken from ellrank or, where it finds none, from 4-descent on the free Magma calculator [cfoss2008], [cfoss2015], [bosma1997] (data/census/generators_m2_100.csv; only the point is used, checked on its curve, of infinite order and saturated in PARI, so neither Magma nor GRH enters the result), the Bruin–Stoll sieve leaves no survivor, the bad-prime local sets hold with nothing outside them (data/census/covering_qc_localsets_m2_100.jsonl), and the covering census row has other_classes = 0 (docs/math/covering-exclusions.md). Nine of the 42 were first found on a second machine with points from ratpoints and rerun here with identical rows. Every one of these fibers is already settled in [peschmann2026a]–[peschmann2026c] and [cipollini2026]; this is an independent reproduction. Together with R-008, R-010 and R-035: 2,008 of the 2,040 fibers with m ≤ 100 re-proved by the project's own code, 32 not yet (data/census/not_reproved_m2_100.csv).",
-      "plain": "Two more methods re-prove 47 more of the bins with m ≤ 100: 2,008 of 2,040 are now checked by the project's own code, 32 not yet (all were already settled by others).",
+      "statement": "Of the 79 fibers with m ≤ 100 that R-035 left to the literature (data/census/jobs/undecided_after_r035_m2_100.csv), 48 are excluded again with this project's own code. Five, (65, 48), (69, 22), (74, 3), (86, 9) and (97, 24), by certified L(E_2b, 1) ≠ 0: the rest of the L-value job list of R-035 (data/lvalues/jobs/lcert_r035_jobs_m2_100.csv; 8 more curves, data/lvalues/lcert_r037_batch2_m2_100.csv, a_p for large primes counted by smalljac through src/lcert/sjgen.c) with the face argument of docs/math/face-exclusion.md and docs/math/certified-l-values.md. Forty-three by the covering-curve quadratic Chabauty of R-032 and R-034 with proved root counts and bad-prime target sets by Theorem 2.1′ (src/covering_qc_proved.py --candidates; jobs in data/census/jobs/covering_qc_r037_m2_100.csv from the rank scan data/census/jobs/rank1_scan_m2_100.jsonl; data/census/covering_qc_proved_m2_100.csv): on each, both quotients of one covering curve have rank 1 with generators saturated up to 500, taken from ellrank or, where it finds none, from 4-descent on the free Magma calculator [cfoss2008], [cfoss2015], [bosma1997] (data/census/generators_m2_100.csv; only the point is used, checked on its curve, of infinite order and saturated in PARI, so neither Magma nor GRH enters the result), the Bruin–Stoll sieve leaves no survivor, the bad-prime local sets hold with nothing outside them (data/census/covering_qc_localsets_m2_100.jsonl), and the covering census row has other_classes = 0 (docs/math/covering-exclusions.md). Nine of the 43 were first found on a second machine with points from ratpoints and rerun here with identical rows. Every one of these fibers is already settled in [peschmann2026a]–[peschmann2026c] and [cipollini2026]; this is an independent reproduction. Together with R-008, R-010 and R-035: 2,009 of the 2,040 fibers with m ≤ 100 re-proved by the project's own code, 31 not yet (data/census/not_reproved_m2_100.csv).",
+      "plain": "Two more methods re-prove 48 more of the bins with m ≤ 100: 2,009 of 2,040 are now checked by the project's own code, 31 not yet (all were already settled by others).",
       "sources": [
         "Peschmann (2026), perfect cuboid fibers [peschmann2026a], [peschmann2026b], [peschmann2026c]",
         "Cipollini (2026) [cipollini2026]",
@@ -3755,12 +3755,12 @@
         {
           "kind": "data",
           "path": "data/census/covering_qc_proved_m2_100.csv",
-          "sha256": "f01839af57a048465dcbe965586a697ae16c35302b1eee048f24aeb7dc956809"
+          "sha256": "53b5a976ea34bd7aeef3a5b1adf14356011fdb89f2824b4c56bd4dcb4b98e13e"
         },
         {
           "kind": "data",
           "path": "data/census/covering_qc_proved_m2_100.csv.log.jsonl",
-          "sha256": "c2dc018f99897716e6a7b77f4a549feb9a922a64490a078a26b81c02230d2529"
+          "sha256": "a49788f514083bc78f74f24b71df3d2cdbf48e945ec8a12dfb3fb4e29bfb1ce2"
         },
         {
           "kind": "data",
@@ -3770,12 +3770,12 @@
         {
           "kind": "data",
           "path": "data/census/covering_qc_localsets_m2_100.jsonl",
-          "sha256": "692a1c18667d83eb76586249e0247afbff7fecdfc05a1b777c12fe4e739ef2a6"
+          "sha256": "11e04d180280543d89167512a983710ba2c28d2385935ab9cf0d2ed2527dda4b"
         },
         {
           "kind": "data",
           "path": "data/census/not_reproved_m2_100.csv",
-          "sha256": "9d44f82a021cf6e0379e3e6f200d50a8d1b0a7fb5e092bb3bbe5c7e912aba4ec"
+          "sha256": "e3e8feff33af36cf290f7847c8c959c0f56cf820c3a5fe2cbda9e23b9123b55b"
         },
         {
           "kind": "script",
@@ -3805,7 +3805,7 @@
         {
           "kind": "script",
           "path": "tests/test_r037_counts.py",
-          "sha256": "0f07030e9fd0069b909c506e2df14a1948d73216c402cba39e4a69553a78acf7"
+          "sha256": "a53512041207849168fbb85bad59548d6ace0291192460fecae55650d6273531"
         }
       ],
       "produced_by": [

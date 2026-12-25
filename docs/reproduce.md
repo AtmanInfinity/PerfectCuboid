@@ -245,7 +245,7 @@ because their fiber was already certified). The rank scan covers the 75 fibers l
 L-values; the generator search ran ratpoints on one machine and the Magma calculator on the other,
 and only the Magma points (with ellrank's) are used here. The proved run was split across processes
 on subsets of the open list (its log records each subset) and took about two hours on one core;
-nine of its rows were first found on the other machine and rerun here with identical rows. The
+its last two fibers ran last, in a separate process; nine of its rows were first found on the other machine and rerun here with identical rows. The
 local-set checks (one excluded family per fiber, taken from the excluding rows) took about two and
 a half minutes. `tests/test_r037_counts.py` checks the counts.
 
@@ -269,7 +269,7 @@ a half minutes. `tests/test_r037_counts.py` checks the counts.
 The census is shown in bands of 100 values of m; the third number of `--band` is the last m computed,
 and bins beyond it are drawn as not started. The status of 151 ≤ m ≤ 250 is built from
 `--lcert data/lvalues/lcert_c18_batch{1,...,6}_m151_250.csv` (7,583 settled, 542 open), that of
-m ≤ 100 from the inputs of R-037 (2,008 settled, 32 not yet).
+m ≤ 100 from the inputs of R-037 (2,009 settled, 31 not yet).
 
 The illustration `site/assets/img/perfect-cuboid.svg` is drawn by hand (SVG source).
 

@@ -476,7 +476,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "8d5ee73555e57cff68ee5169ae4484547884507c6ca90bfdf32f9f95a35e6fec"
+      "sha256": "5a41ba52791e03d8ffb7f755fbe1a5373ddcaf6f8de7c8326248cd2fbd960262"
     },
     {
       "@id": "data/datapackage.json",
@@ -491,7 +491,7 @@
       "license": {
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "sha256": "eb87c28ce75d66e637e1013bec4e1278b28b5368948e947073f91d17367f3442"
+      "sha256": "54187481d8f5673ed2cdbcb06c5286f686abd1ed97d05de68ac871c756a931a7"
     },
     {
       "@id": "site/provenance/prov.jsonld",
@@ -506,7 +506,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "09730e9cd07e212ee040c66ab66d813c62ec9afc35ecf92c73928244645d4e41"
+      "sha256": "fbb7b0fb41d33cefdf543691ccb55bd16d6b84f03339c858a528fb5e841c3e63"
     },
     {
       "@id": "site/okf/bundle.json",
@@ -518,7 +518,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "13b7c742b5d86e0c93cb833ef08603c6cddc3e75cbb7455f4c33ff19d55c9967"
+      "sha256": "20aa1d061b2d12f9feb657e270974ae87da4ed8e35920c8fc23492682c14657d"
     },
     {
       "@id": "codemeta.json",
@@ -1703,13 +1703,13 @@
       "@id": "data/census/not_reproved_m2_100.csv",
       "@type": "File",
       "name": "not_reproved_m2_100",
-      "description": "The 32 fibers with m <= 100 not re-proved by this project after R-037; all are settled in the literature (Peschmann; Cipollini).",
+      "description": "The 31 fibers with m <= 100 not re-proved by this project after R-037; all are settled in the literature (Peschmann; Cipollini).",
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/not_reproved_m2_100.csv",
       "license": {
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "sha256": "9d44f82a021cf6e0379e3e6f200d50a8d1b0a7fb5e092bb3bbe5c7e912aba4ec"
+      "sha256": "e3e8feff33af36cf290f7847c8c959c0f56cf820c3a5fe2cbda9e23b9123b55b"
     },
     {
       "@id": "data/lvalues/jobs/lcert_r035_jobs_m2_100.csv",
@@ -1829,7 +1829,7 @@
       "license": {
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "sha256": "f01839af57a048465dcbe965586a697ae16c35302b1eee048f24aeb7dc956809"
+      "sha256": "53b5a976ea34bd7aeef3a5b1adf14356011fdb89f2824b4c56bd4dcb4b98e13e"
     },
     {
       "@id": "data/census/jobs/covering_qc_r037_m2_100.csv",
@@ -1877,7 +1877,7 @@
       "license": {
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "sha256": "692a1c18667d83eb76586249e0247afbff7fecdfc05a1b777c12fe4e739ef2a6"
+      "sha256": "11e04d180280543d89167512a983710ba2c28d2385935ab9cf0d2ed2527dda4b"
     },
     {
       "@id": "data/census/covering_qc_proved_m2_100.csv.log.jsonl",
@@ -1889,7 +1889,7 @@
       "license": {
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "sha256": "c2dc018f99897716e6a7b77f4a549feb9a922a64490a078a26b81c02230d2529"
+      "sha256": "a49788f514083bc78f74f24b71df3d2cdbf48e945ec8a12dfb3fb4e29bfb1ce2"
     },
     {
       "@id": "src/fiber_status.py",

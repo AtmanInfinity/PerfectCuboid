@@ -1,6 +1,6 @@
 ---
 cycle: 21
-title: 47 more fibers with m <= 100 re-proved (R-037), three more fibers with 151 <= m <= 250 (R-038), and the census in bands of 100
+title: 48 more fibers with m <= 100 re-proved (R-037), three more fibers with 151 <= m <= 250 (R-038), and the census in bands of 100
 date: 2026-12-25
 baseline_commit: "3485002"
 agents:
@@ -25,9 +25,9 @@ prior_cycles_checked: 20
 
 Perfect cuboid problem: **OPEN**.
 
-- **m ≤ 100 (no new exclusions).** Of the 79 fibers that `R-035` left to the literature, 47 are
-  re-proved: 5 by certified L-values and 42 by covering-curve quadratic Chabauty. **2,008 of 2,040**
-  fibers with m ≤ 100 are now checked by the project's own code; 32 are not yet.
+- **m ≤ 100 (no new exclusions).** Of the 79 fibers that `R-035` left to the literature, 48 are
+  re-proved: 5 by certified L-values and 43 by covering-curve quadratic Chabauty. **2,009 of 2,040**
+  fibers with m ≤ 100 are now checked by the project's own code; 31 are not yet.
 - **151 ≤ m ≤ 250.** Three more fibers excluded by certified L-values (`R-038`): **7,583 of 8,125**
   excluded, 542 open.
 - **The census is now kept in bands of 100** (2–100, 101–200, 201–300), the same unit as the
@@ -41,10 +41,10 @@ The L-value run of `R-035` finished: of its last 8 curves, 5 certify (`E_2b` on 
 small to certify. A rank scan of the 75 fibers left found a covering curve with two rank-1 quotients
 on 49 of them. Missing generators came from 4-descent on the free Magma calculator (39 of 43 curves
 in 34 minutes) and, on the second machine, from ratpoints; only the points are used, each checked
-and saturated in PARI. The proved run (`src/covering_qc_proved.py --candidates`) excluded 42 fibers;
+and saturated in PARI. The proved run (`src/covering_qc_proved.py --candidates`) excluded 43 fibers;
 the nine first found on the second machine were rerun here with identical rows, and the bad-prime
-local sets of all 42 families hold with nothing outside them. Two fibers, (83, 54) and (94, 71), were
-still running at the freeze; their results go into the next cycle. Of the 32 fibers left, 25 have no
+local sets of all 43 families hold with nothing outside them. The last two fibers, (83, 54) and (94, 71), ran last in a separate
+process: (94, 71) is excluded (on X_pm at p = 59), (83, 54) is not. Of the 31 fibers left, 25 have no
 covering curve with two quotients known to have rank 1 (on 4 of them a quotient's rank is not yet
 decided), so this method cannot reach them as it stands.
 
@@ -71,5 +71,5 @@ Nine more of the large curves of `R-028`'s run: L(E, 1) ≠ 0 certified on (228,
 
 ## 6. Next
 
-The 32 fibers with m ≤ 100 not yet re-proved (other methods for the 25 the covering-curve route cannot
+The 31 fibers with m ≤ 100 not yet re-proved (other methods for the 25 the covering-curve route cannot
 reach yet); quadratic Chabauty on 151 ≤ m ≤ 250; the band 251–300.

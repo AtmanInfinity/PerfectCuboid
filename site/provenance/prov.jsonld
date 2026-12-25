@@ -208,7 +208,7 @@
       "rdfs:label": "data/census/covering_qc_localsets_m2_100.jsonl",
       "pc:kind": "data",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_localsets_m2_100.jsonl",
-      "pc:sha256": "692a1c18667d83eb76586249e0247afbff7fecdfc05a1b777c12fe4e739ef2a6"
+      "pc:sha256": "11e04d180280543d89167512a983710ba2c28d2385935ab9cf0d2ed2527dda4b"
     },
     {
       "@id": "pc:file/data/census/covering_qc_m101_150.csv",
@@ -232,7 +232,7 @@
       "rdfs:label": "data/census/covering_qc_proved_m2_100.csv",
       "pc:kind": "data",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_proved_m2_100.csv",
-      "pc:sha256": "f01839af57a048465dcbe965586a697ae16c35302b1eee048f24aeb7dc956809"
+      "pc:sha256": "53b5a976ea34bd7aeef3a5b1adf14356011fdb89f2824b4c56bd4dcb4b98e13e"
     },
     {
       "@id": "pc:file/data/census/covering_qc_proved_m2_100.csv.log.jsonl",
@@ -240,7 +240,7 @@
       "rdfs:label": "data/census/covering_qc_proved_m2_100.csv.log.jsonl",
       "pc:kind": "data",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_proved_m2_100.csv.log.jsonl",
-      "pc:sha256": "c2dc018f99897716e6a7b77f4a549feb9a922a64490a078a26b81c02230d2529"
+      "pc:sha256": "a49788f514083bc78f74f24b71df3d2cdbf48e945ec8a12dfb3fb4e29bfb1ce2"
     },
     {
       "@id": "pc:file/data/census/covering_qc_proved_r034_m101_150.csv",
@@ -672,7 +672,7 @@
       "rdfs:label": "data/census/not_reproved_m2_100.csv",
       "pc:kind": "data",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/not_reproved_m2_100.csv",
-      "pc:sha256": "9d44f82a021cf6e0379e3e6f200d50a8d1b0a7fb5e092bb3bbe5c7e912aba4ec"
+      "pc:sha256": "e3e8feff33af36cf290f7847c8c959c0f56cf820c3a5fe2cbda9e23b9123b55b"
     },
     {
       "@id": "pc:file/data/census/open_fibers_conditional_m101_150.csv",
@@ -1392,7 +1392,7 @@
       "rdfs:label": "reports/literature/2026-12-25-novelty-review-r037-r038.md",
       "pc:kind": "novelty-review",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/literature/2026-12-25-novelty-review-r037-r038.md",
-      "pc:sha256": "1dcfb5964b539040a03fbef244398c0affa5f37e4731b54fcdc3e311aa3823b3"
+      "pc:sha256": "6c206247d911d9fcf5bc663865678d4976352aaaaec1b9d88c5a552e9a36b526"
     },
     {
       "@id": "pc:file/reports/reviews/2026-12-17-chatgpt-abc-and-descent/descent/screen_full_m101_150_certificates.json",
@@ -1952,7 +1952,7 @@
       "rdfs:label": "tests/test_r037_counts.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_r037_counts.py",
-      "pc:sha256": "0f07030e9fd0069b909c506e2df14a1948d73216c402cba39e4a69553a78acf7"
+      "pc:sha256": "a53512041207849168fbb85bad59548d6ace0291192460fecae55650d6273531"
     },
     {
       "@id": "pc:file/tests/test_r038_counts.py",
@@ -2913,7 +2913,7 @@
     {
       "@id": "pc:result/R-037",
       "@type": "prov:Entity",
-      "rdfs:label": "R-037: 47 more fibers with m ≤ 100 re-proved by certified L-values and covering-curve QC (reproduction)",
+      "rdfs:label": "R-037: 48 more fibers with m ≤ 100 re-proved by certified L-values and covering-curve QC (reproduction)",
       "pc:resultId": "R-037",
       "pc:status": "COMPUTATIONAL",
       "pc:novelty": "reproduction",
