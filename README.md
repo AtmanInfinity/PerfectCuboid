@@ -164,8 +164,9 @@ See [lean/README.md](lean/README.md) for details.
 }
 ```
 
-See [CITATION.cff](CITATION.cff) and [codemeta.json](codemeta.json). Version v0.3.0 is archived on
-Zenodo: [doi:10.5281/zenodo.25622138](https://doi.org/10.5281/zenodo.25622138) (v0.2.0:
+See [CITATION.cff](CITATION.cff) and [codemeta.json](codemeta.json). Version v0.4.0 is archived on
+Zenodo: [doi:10.5281/zenodo.25624638](https://doi.org/10.5281/zenodo.25624638) (v0.3.0:
+[doi:10.5281/zenodo.25622138](https://doi.org/10.5281/zenodo.25622138); v0.2.0:
 [doi:10.5281/zenodo.25590400](https://doi.org/10.5281/zenodo.25590400); v0.1.0:
 [doi:10.5281/zenodo.25508226](https://doi.org/10.5281/zenodo.25508226)). To cite all versions, use
 [doi:10.5281/zenodo.25508225](https://doi.org/10.5281/zenodo.25508225), which always points to the newest release.
