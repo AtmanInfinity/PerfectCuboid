@@ -1,23 +1,24 @@
 """Golden Library referee, cross-model, planted-mistake, and Lean auditor checks.
 
-Independently cross-checks the three Lean 4 formalizations added in Cycle 22:
+Independently cross-checks the five Lean 4 formalizations added in Cycles 22-24:
 - Pilot A: lean/PerfectCuboid/MasterTupleReduction.lean
 - Pilot B: lean/PerfectCuboid/FaceExclusion.lean
 - Pilot C: lean/PerfectCuboid/CurveEquivalences.lean
 - Pilot D: lean/PerfectCuboid/CoveringExclusions.lean
+- Pilot E: lean/PerfectCuboid/TraceCurve.lean
 
 Covers:
 1. Referee verification of Theorem 2.4 (master-tuple reduction) on all 416 primitive Euler
    bricks in data/bricks/euler_bricks_primitive_oddedge_lt_1e6.csv.
 2. Exact PARI minimal-model equivalence (including quadratic twists, not merely j-invariants)
-   between the Lean Weierstrass models and src/fiber_curves.py.
+   between the Lean Weierstrass models and src/fiber_curves.py / src/covering_census.py.
 3. Exact PARI 2-isogeny equivalence between Peschmann's E_uV and E_2b, plus algebraic
    verification of the six finite rational points and negative lift discriminant on E_uV.
 4. Exact verification of the Pilot D covering-exclusion map E_pm -> C_pm and visible torsion
    degeneracy across multiple primitive Pythagorean fibers.
-5. Six planted-mistake (mutation) checks proving hypotheses and twists are non-vacuous.
+5. Seven planted-mistake (mutation) checks proving hypotheses and twists are non-vacuous.
 6. Static Lean auditor check confirming zero sorry/admit/axiom/native_decide and complete
-   #print axioms coverage across all four Lean modules.
+   #print axioms coverage across all five Lean modules.
 """
 
 import csv
@@ -35,6 +36,7 @@ LEAN_PILOTS = [
     ROOT / "lean/PerfectCuboid/FaceExclusion.lean",
     ROOT / "lean/PerfectCuboid/CurveEquivalences.lean",
     ROOT / "lean/PerfectCuboid/CoveringExclusions.lean",
+    ROOT / "lean/PerfectCuboid/TraceCurve.lean",
 ]
 
 
@@ -313,6 +315,57 @@ def test_planted_mistake_6_degenerate_gaussian_ratio():
     mu_re = yW_plus_T * U / den
     mu_im = -yW_plus_T * V / den
     assert (mu_re, mu_im) == (Fraction(1), Fraction(0))
+
+
+def test_trace_curve_lean_model_matches_covering_census_exact_twist():
+    """Verify Pilot E Lean models E_tr and E_tr^{(-1)} match covering_census.py exact twists."""
+    pytest.importorskip("cypari2")
+    import covering_census as cc
+    import fiber_curves as fc
+
+    def sqfree_part(x: int) -> int:
+        res = 1
+        p = 2
+        while p * p <= x:
+            odd = 0
+            while x % p == 0:
+                x //= p
+                odd ^= 1
+            if odd:
+                res *= p
+            p += 1 if p == 2 else 2
+        return res * x
+
+    pari = fc.new_pari(stack=64 * 10**6)
+    for m, n in [(2, 1), (3, 2), (4, 1), (5, 2), (7, 4), (11, 2)]:
+        U, V, _W = fc.sides(m, n)
+        d = sqfree_part(2 * U * V)
+        r1 = -d * (U - V) ** 2
+        r2 = d * (U + V) ** 2
+        # Lean TraceCurve.OnEtrInt: Y^2 = X*(X + d*(U-V)^2)*(X - d*(U+V)^2)
+        E_tr_lean = pari.ellminimalmodel(pari.ellinit([0, -(r1 + r2), 0, r1 * r2, 0]))
+        E_tr_src = pari.ellminimalmodel(cc.covering_ell_curve(pari, m, n, "e_tr"))
+        assert list(E_tr_lean[:5]) == list(E_tr_src[:5])
+
+        # Lean TraceCurve.OnEtrM1Qi: Y^2 = X*(X - d*(U-V)^2)*(X + d*(U+V)^2)
+        E_m1_lean = pari.ellminimalmodel(pari.ellinit([0, (r1 + r2), 0, r1 * r2, 0]))
+        E_m1_src = pari.ellminimalmodel(cc.covering_ell_curve(pari, m, n, "e_tr_m1"))
+        assert list(E_m1_lean[:5]) == list(E_m1_src[:5])
+
+
+def test_planted_mistake_7_etr_untwisted_model_fails():
+    """Dropping d = sqfree(2UV) (the withdrawn R-017..R-019 bug) keeps j but changes the Q-model."""
+    pytest.importorskip("cypari2")
+    import covering_census as cc
+    import fiber_curves as fc
+
+    pari = fc.new_pari(stack=64 * 10**6)
+    U, V, _W = fc.sides(2, 1)  # (3, 4, 5), d = 6 != 1
+    r1, r2 = -(U - V) ** 2, (U + V) ** 2
+    E_untwisted = pari.ellminimalmodel(pari.ellinit([0, -(r1 + r2), 0, r1 * r2, 0]))
+    E_true = pari.ellminimalmodel(cc.covering_ell_curve(pari, 2, 1, "e_tr"))
+    assert E_untwisted[12] == E_true[12]
+    assert list(E_untwisted[:5]) != list(E_true[:5])
 
 
 # ---------------------------------------------------------------------------
