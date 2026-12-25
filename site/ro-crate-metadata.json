@@ -566,7 +566,7 @@
       "license": {
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "sha256": "0d508fd7744fb71e47dc01d9e0593768d3be8542acb3641ae50ea71009b7a8a5"
+      "sha256": "e38a4028ebfa80b4a09fa275da2110b269b952930ddcc73999f69daf6f9c8961"
     },
     {
       "@id": "site/provenance/prov.jsonld",
@@ -593,7 +593,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "796376c6bafcc41339cea30472c72dd0d440c6d3ea0b1c2392e9812f60d3d65f"
+      "sha256": "675acf0fec40b7142639fbf2997ed09280f4d62e6c638088f42d6155dd9b9491"
     },
     {
       "@id": "codemeta.json",
@@ -1250,7 +1250,7 @@
       "@id": "data/census/open_fibers_m151_250.csv",
       "@type": "File",
       "name": "open_fibers_m151_250",
-      "description": "The fibers with 151 <= m <= 250 that no test settles (542 after R-038; current open list).",
+      "description": "The fibers with 151 <= m <= 250 that no test settles (493 after R-042; current open list).",
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/open_fibers_m151_250.csv",
       "license": {
@@ -1778,7 +1778,7 @@
       "@id": "data/census/not_reproved_m2_100.csv",
       "@type": "File",
       "name": "not_reproved_m2_100",
-      "description": "The 31 fibers with m <= 100 not re-proved by this project after R-037; all are settled in the literature (Peschmann; Cipollini).",
+      "description": "The 24 fibers with m <= 100 not yet re-proved by this project after R-045; all are settled in the literature (Cipollini).",
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/not_reproved_m2_100.csv",
       "license": {

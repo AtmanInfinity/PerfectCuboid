@@ -292,7 +292,7 @@ open (`data/census/open_fibers_m151_250.csv`). `tests/test_r042_counts.py` check
     python3 src/magma_descent.py data/census/jobs/magma_c24_84_47.csv data/census/magma_descent_c24_m2_100.csv
 
 Excludes `(64, 49)` (`X_puv`, `p = 59`) and `(67, 66)` (`X_muv`, `p = 107`), bringing `2 ≤ m ≤ 100`
-to `2,011` re-proved and `29` remaining (`data/census/not_reproved_m2_100.csv`). The Magma 4-descent
+to `2,011` re-proved and `29` remaining (`data/census/jobs/undecided_after_r044_m2_100.csv`). The Magma 4-descent
 on `(84, 47) uv` returned `bounds = 2 2 2` (inconclusive). `tests/test_r044_counts.py` checks the
 counts.
 

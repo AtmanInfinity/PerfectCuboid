@@ -3,8 +3,8 @@
 usage: python3 tools/build_status.py OUT_DIR
 
 Writes status_m2_100.csv, status_m101_150.csv and status_m151_250.csv. The inputs of each range are
-the ones its count tests use (tests/test_r037_counts.py, tests/test_r034_counts.py,
-tests/test_r038_counts.py), so the figures and the tested counts cannot drift apart.
+the ones its count tests use (tests/test_r045_counts.py, tests/test_r034_counts.py,
+tests/test_r042_counts.py), so the figures and the tested counts cannot drift apart.
 """
 import csv
 import sys

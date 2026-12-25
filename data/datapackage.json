@@ -5216,7 +5216,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "The fibers with 151 <= m <= 250 that no test settles (542 after R-038; current open list).",
+      "description": "The fibers with 151 <= m <= 250 that no test settles (493 after R-042; current open list).",
       "schema": {
         "fields": [
           {
@@ -8743,7 +8743,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "The 31 fibers with m <= 100 not re-proved by this project after R-037; all are settled in the literature (Peschmann; Cipollini).",
+      "description": "The 24 fibers with m <= 100 not yet re-proved by this project after R-045; all are settled in the literature (Cipollini).",
       "schema": {
         "fields": [
           {

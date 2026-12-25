@@ -22,7 +22,7 @@
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "796376c6bafcc41339cea30472c72dd0d440c6d3ea0b1c2392e9812f60d3d65f"
+      "sha256": "675acf0fec40b7142639fbf2997ed09280f4d62e6c638088f42d6155dd9b9491"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
@@ -32,7 +32,7 @@
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "d0314be8573dba62fc7129c361bec2c4054a1843f7322b0374f30350077e4da2"
+      "sha256": "22dfdbcc4ee586ab21b28c1c89899ff21a19a1ed4df16e497e6d36766db1eded"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -108,7 +108,7 @@
       "id": "reproduce",
       "path": "docs/reproduce.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/reproduce.md",
-      "sha256": "93ca4cd9981dbd88c417cf4bed1c667d687b8dce9288e2e86955af95f9a4f006",
+      "sha256": "02f4f213afc1cdadd483a23a664c790eced2f486c95fb0dd65218f7a2d5f5853",
       "purpose": "Exact software versions and commands to reproduce every recorded result."
     }
   ],
@@ -300,7 +300,7 @@
   ],
   "datasets": {
     "datapackage_path": "data/datapackage.json",
-    "datapackage_sha256": "0d508fd7744fb71e47dc01d9e0593768d3be8542acb3641ae50ea71009b7a8a5",
+    "datapackage_sha256": "e38a4028ebfa80b4a09fa275da2110b269b952930ddcc73999f69daf6f9c8961",
     "count": 136,
     "resources": [
       {
@@ -665,7 +665,7 @@
         "path": "data/census/open_fibers_m151_250.csv",
         "format": "csv",
         "sha256": "a6f20b6e8bd4a81fbf235a6bc2ee8dbc32663b80e81266f7b09359e2b47c5609",
-        "description": "The fibers with 151 <= m <= 250 that no test settles (542 after R-038; current open list)."
+        "description": "The fibers with 151 <= m <= 250 that no test settles (493 after R-042; current open list)."
       },
       {
         "name": "undecided_after_pairs_m151_250",
@@ -973,7 +973,7 @@
         "path": "data/census/not_reproved_m2_100.csv",
         "format": "csv",
         "sha256": "c5ae28a1d53a923e0a2174f20413592e1cfe72ce19ff3f2e7f78f1879b4d441a",
-        "description": "The 31 fibers with m <= 100 not re-proved by this project after R-037; all are settled in the literature (Peschmann; Cipollini)."
+        "description": "The 24 fibers with m <= 100 not yet re-proved by this project after R-045; all are settled in the literature (Cipollini)."
       },
       {
         "name": "lcert_r035_jobs_m2_100",
