@@ -45,6 +45,11 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 - Every run that may take more than about ten minutes resumes after an interruption, one-off checks
   included (`AGENTS.md`, `docs/conventions/code.md`).
 
+### Fixed
+
+- `references.bib`: the ISBN of `cremona1997`, and the DOI of the English translation of
+  `kolyvagin1988`. All 41 DOIs in the bibliography resolve on OpenAlex; none is retracted.
+
 ## [0.2.0] - 2026-12-24
 
 Release notes: [`docs/releases/v0.2.0.md`](docs/releases/v0.2.0.md).

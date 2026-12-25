@@ -22,6 +22,9 @@ to check it.
 
 Every possible perfect cuboid falls into one of infinitely many numbered bins (fibers). Showing
 a bin is empty rules out every perfect cuboid in it, but cannot settle the whole problem.
+So far 10,077 of the 10,667 bins with 101 ≤ m ≤ 250 are shown empty and 590 are open. The
+2,040 bins with m ≤ 100 were settled by earlier work; 1,961 of them are re-checked here with the
+project's own code.
 
 <figure>
   <img src="{{ '/assets/img/fibers-101-150.svg' | relative_url }}" alt="Bar chart of the 2,542 bins with 101 ≤ m ≤ 150: 2,497 shown empty by eight kinds of test, 45 open.">
