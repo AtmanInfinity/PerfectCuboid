@@ -52,7 +52,7 @@ sources:
   title: Citation File Format 1.2 descriptor
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/CITATION.cff
   x-pc-path: CITATION.cff
-  x-pc-sha256: 50ef62ac417084c9de7a13d75095b582c44b78480bdf6cb9fe89e8f3c6124746
+  x-pc-sha256: feb94c91c1a1205ba850758c31f5841abc099697c80c058e7c9e33b4e38c5d5a
 - id: zenodo-json
   title: Zenodo archival metadata
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/.zenodo.json
