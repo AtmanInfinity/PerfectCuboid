@@ -114,7 +114,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "GOVERNANCE",
-      "sha256": "ee5665bc7861dcff29a670b1ae6406e1b37140acd38d9b780239a58459173dbe"
+      "sha256": "51e7e69efbe8ba9d0b9ec73277aa77cf43bd1c4e9f7f0760c1c97491d8ddffee"
     },
     {
       "id": "concepts/agent-citizenship",
