@@ -168,17 +168,29 @@ def draw_map(paths, path_out):
 
 def draw_map_m100(path, path_out):
     """The bins with m <= 100: which ones this project re-proved, and how (E3 2-descent, R-008; E3
-    certified L-value, R-010), against those settled only in the literature (Peschmann, Cipollini)."""
+    certified L-value, R-010; other curves by descent or certified L-value, R-035), against those settled
+    only in the literature (Peschmann, Cipollini)."""
     plt.rcParams.update({"font.size": 9, "svg.fonttype": "none", "svg.hashsalt": "map100",
                          "font.family": "DejaVu Sans"})
     groups = {"E3 by 2-descent (R-008)": ("#332288", [], []),
               "E3 by certified L-value (R-010)": ("#8a84cc", [], []),
+              "other curves, rank 0 by descent (R-035)": ("#44aa99", [], []),
+              "other curves, certified L-value (R-035)": ("#cc6677", [], []),
               "literature only:\nPeschmann, Cipollini": ("#d9dee3", [], [])}
     keys = list(groups)
     with open(path, newline="") as f:
         for r in csv.DictReader(f):
             tests = r["settled_by"].split()
-            k = keys[0] if "e3_descent" in tests else keys[1] if any(t.startswith("e3_") for t in tests) else keys[2]
+            if "e3_descent" in tests:
+                k = keys[0]
+            elif any(t.startswith("e3_") for t in tests):
+                k = keys[1]
+            elif any(t.endswith("_Lcert") for t in tests):
+                k = keys[3]
+            elif tests:
+                k = keys[2]
+            else:
+                k = keys[4]
             groups[k][1].append(int(r["m"]))
             groups[k][2].append(int(r["n"]))
     fig, ax = plt.subplots(figsize=(6.8, 4.2), layout="constrained")

@@ -1,7 +1,7 @@
 {
   "program": "PerfectCuboid",
   "schema": "schemas/result.schema.json",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "results": [
     {
       "id": "R-001",
@@ -2342,7 +2342,7 @@
         {
           "kind": "data",
           "path": "data/census/open_fibers_m151_250.csv",
-          "sha256": "c6f3b649e0621bf773c136cb3966564b012513fde4a3eb91dd0b44751a2d01fb"
+          "sha256": "8cbcef5a460492d4ae36ee38f159536fed69991e218e278d5fe735779a5e2957"
         },
         {
           "kind": "script",
@@ -2456,7 +2456,7 @@
         {
           "kind": "data",
           "path": "data/census/open_fibers_m151_250.csv",
-          "sha256": "c6f3b649e0621bf773c136cb3966564b012513fde4a3eb91dd0b44751a2d01fb"
+          "sha256": "8cbcef5a460492d4ae36ee38f159536fed69991e218e278d5fe735779a5e2957"
         },
         {
           "kind": "script",
@@ -3080,7 +3080,7 @@
       "title": "4 further fibers with 151 ≤ m ≤ 250 excluded by certified L-values (fourth batch)",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
-      "statement": "Continuing R-031 on the 555 fibers with 151 ≤ m ≤ 250 it left open (data/census/jobs/undecided_after_r031_m151_250.csv): 23 more of the 142 curves that need more than 10^9 terms (data/lvalues/jobs/lcert_c18_large_jobs_m151_250.csv; conductors up to 1.73 × 10^17, up to 1.66 × 10^9 terms; data/lvalues/lcert_c18_batch4_m151_250.csv). L(E, 1) ≠ 0 is certified for 4 of them (2 E_-, 1 E_+, 1 E_UV), so by modularity, Gross–Zagier and Kolyvagin they have rank 0 and the fibers (174, 103), (248, 67), (248, 225) and (249, 248) are excluded (docs/math/face-exclusion.md, docs/math/covering-exclusions.md with other_classes = 0, docs/math/certified-l-values.md). For the other 19 the sum is too small to certify; this does not show that L(E, 1) = 0. Together with earlier results: 7,574 of 8,125 fibers excluded, 551 undecided (data/census/open_fibers_m151_250.csv). The rest of the 142 large curves is still running.",
+      "statement": "Continuing R-031 on the 555 fibers with 151 ≤ m ≤ 250 it left open (data/census/jobs/undecided_after_r031_m151_250.csv): 23 more of the 142 curves that need more than 10^9 terms (data/lvalues/jobs/lcert_c18_large_jobs_m151_250.csv; conductors up to 1.73 × 10^17, up to 1.66 × 10^9 terms; data/lvalues/lcert_c18_batch4_m151_250.csv). L(E, 1) ≠ 0 is certified for 4 of them (2 E_-, 1 E_+, 1 E_UV), so by modularity, Gross–Zagier and Kolyvagin they have rank 0 and the fibers (174, 103), (248, 67), (248, 225) and (249, 248) are excluded (docs/math/face-exclusion.md, docs/math/covering-exclusions.md with other_classes = 0, docs/math/certified-l-values.md). For the other 19 the sum is too small to certify; this does not show that L(E, 1) = 0. Together with earlier results: 7,574 of 8,125 fibers excluded, 551 undecided (data/census/open_fibers_m151_250.csv at the time; kept as data/census/jobs/undecided_after_r033_m151_250.csv). The rest of the 142 large curves is still running.",
       "plain": "Certified L-values on the largest curves close 4 more bins in 151 to 250: 7,574 of 8,125 closed, 551 open.",
       "sources": [
         "Cremona (1997), Algorithms for Modular Elliptic Curves, 2nd ed. [cremona1997]",
@@ -3124,7 +3124,7 @@
         },
         {
           "kind": "data",
-          "path": "data/census/open_fibers_m151_250.csv",
+          "path": "data/census/jobs/undecided_after_r033_m151_250.csv",
           "sha256": "c6f3b649e0621bf773c136cb3966564b012513fde4a3eb91dd0b44751a2d01fb"
         },
         {
@@ -3330,6 +3330,315 @@
         "verdict": "extension"
       },
       "scope_note": "Same method as R-032 [bianchi2020], [bruinstoll2010]; generators by 4-descent [cfoss2008], [cfoss2015] and ratpoints [ratpoints2026]. No per-fiber results for 101 ≤ m ≤ 150 found besides this project's. See reports/literature/2026-12-24-novelty-review-r034.md."
+    },
+    {
+      "id": "R-035",
+      "title": "1,134 more fibers with m ≤ 100 re-proved with this project's own tests (reproduction)",
+      "status": "COMPUTATIONAL",
+      "novelty": "reproduction",
+      "statement": "Every fiber with m ≤ 100 is settled in the literature [peschmann2026a]–[peschmann2026c], [cipollini2026]; R-008 and R-010 re-proved 827 of the 2,040 by the E3 tests. The other 1,213 (data/census/jobs/undecided_after_e3_m2_100.csv) went through the stages used for 151 ≤ m ≤ 250 (R-023, R-024, R-026), with the same programs and settings: pair curves (data/census/pair_census_m2_100.csv), E_2b (data/census/e2_census_m2_100.csv) and isogenous curves (data/census/isogeny_rank_m2_100.csv) settle 862; on the remaining 351 (data/census/jobs/undecided_after_isogeny_m2_100.csv) every covering census row has other_classes = 0 and the covering and trace curves (data/census/covering_m2_100.csv, data/census/covering_etr_m2_100.csv) settle 234 more, so 1,096 in all (docs/math/face-exclusion.md, docs/math/covering-exclusions.md). On the 117 left, certified L-values (data/lvalues/jobs/lcert_r035_jobs_m2_100.csv: 214 curves with the required torsion, root number +1 and at most 4 × 10^9 terms; first batch of 182 evaluated curves in data/lvalues/lcert_r035_batch1_m2_100.csv) give L(E, 1) ≠ 0 on 39 curves of 38 fibers, so by modularity, Gross–Zagier and Kolyvagin those curves have rank 0 and the fibers are excluded (docs/math/certified-l-values.md). For the other 143 evaluated curves the sum is too small to certify; this does not show that L(E, 1) = 0. In all 1,961 of the 2,040 fibers with m ≤ 100 are re-proved by this project; the other 79 (data/census/not_reproved_m2_100.csv) rest on the literature alone. The four census stages were run on two machines with identical sorted tables. No fiber contradicts the published results.",
+      "plain": "The tests used above m = 100, run on the bins below it, re-prove 1,134 more of them: 1,961 of the 2,040 bins with m ≤ 100 are now checked by the project's own code (all were already settled by others).",
+      "sources": [
+        "Peschmann (2026), perfect cuboid fibers [peschmann2026a], [peschmann2026b], [peschmann2026c]",
+        "Cipollini (2026) [cipollini2026]",
+        "Cremona (1997), Algorithms for Modular Elliptic Curves, 2nd ed. [cremona1997]",
+        "Breuil, Conrad, Diamond, Taylor (2001), modularity [bcdt2001]",
+        "Gross, Zagier (1986) [grosszagier1986]",
+        "Kolyvagin (1988) [kolyvagin1988]",
+        "Kedlaya, Sutherland (2008); smalljac [kedlayasutherland2008], [smalljac2008]"
+      ],
+      "depends_on": [
+        {
+          "ref": "R-008",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "R-010",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "docs/math/face-exclusion.md",
+          "status": "PROVED-PREPRINT"
+        },
+        {
+          "ref": "docs/math/covering-exclusions.md",
+          "status": "PROVED-PREPRINT"
+        },
+        {
+          "ref": "docs/math/certified-l-values.md (Gross-Zagier, Kolyvagin; modularity)",
+          "status": "PROVED-PEER"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "data",
+          "path": "data/census/jobs/undecided_after_e3_m2_100.csv",
+          "sha256": "6176621384b3eb6362dd246bdda16358458fda4b1ae192b4182dec7e33555d30"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/pair_census_m2_100.csv",
+          "sha256": "37b881ce85b21e5e2e7701f5a37b674514be450c1847c227e8481ffda3b4d078"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/pair_census_m2_100.csv.log.jsonl",
+          "sha256": "cb0c00ce914b0987c8f7c88bd67f0589bd5491fbeaaf19b8d2b960b153b946ee"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/e2_census_m2_100.csv",
+          "sha256": "39fabcba8483783c3352aff6f233b150851b4936b409f713d19425a69eb490d3"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/e2_census_m2_100.csv.log.jsonl",
+          "sha256": "db0247c0985773d1da6f837f78c64ea0d84cbc00005d8505c27fb435c0c629ab"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/isogeny_rank_m2_100.csv",
+          "sha256": "e7daf9e8348dc96b9a04167cc12e65f1466dee629741d812334077ff46ca02d4"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/isogeny_rank_m2_100.csv.log.jsonl",
+          "sha256": "3accaf5443f41653511fba88616758ce000cc160b293d52a56381eba75d3106b"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/jobs/undecided_after_isogeny_m2_100.csv",
+          "sha256": "0739ebea8817a1f85bc98b645c6f5241b88569779371dbaefb61e05a5366d010"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_m2_100.csv",
+          "sha256": "6e6ba269fe0175b34ba4ec9eac0ba792bd454198c2c129fec72c08fe22ae4d09"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_m2_100.csv.log.jsonl",
+          "sha256": "98fcf9bededc53853cb8cb351dbe7f891b812b716747870c71b2d9440c781cbf"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_etr_m2_100.csv",
+          "sha256": "4f57ebdecde8f289a78207923efbe6eca35bcfe32aa01753c107f32d54b4f51b"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_etr_m2_100.csv.log.jsonl",
+          "sha256": "3b1126c4fec4bcb97dadfa820cccc9d23139bf2117e1659c83fc96a37c2462cc"
+        },
+        {
+          "kind": "data",
+          "path": "data/lvalues/jobs/lcert_r035_jobs_m2_100.csv",
+          "sha256": "cc2b898fd1fe7bf6306843b66b1b8a04a8fbaa67a0a214c5fb642864d0527017"
+        },
+        {
+          "kind": "data",
+          "path": "data/lvalues/lcert_r035_batch1_m2_100.csv",
+          "sha256": "6a837a448a0b7f911caad2f90ec67f5b9ebe6e132ec854f85c01806124cc790b"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/not_reproved_m2_100.csv",
+          "sha256": "93acf3faf044d59cfc73226d2bdf6203674cd9b38d8f855074623da0ea4a5392"
+        },
+        {
+          "kind": "script",
+          "path": "src/pair_census.py",
+          "sha256": "eb9394ae07562eac57089271421837a174ef0b9be9b6f9b0d87bc0bfafd14c91"
+        },
+        {
+          "kind": "script",
+          "path": "src/e2_census.py",
+          "sha256": "98a7ac35a8fba307a30461c38a0c71dd5e3a823abb65bccef0ba2e1ca2cfeb4f"
+        },
+        {
+          "kind": "script",
+          "path": "src/isogeny_rank.py",
+          "sha256": "14d24d22d1e66ec14cc93950826e93f11bddde920dd94e8d11833f2b630906ac"
+        },
+        {
+          "kind": "script",
+          "path": "src/covering_census.py",
+          "sha256": "6609ef78fe7f78d928513c67eafbe6ab621c94e2746abafbc1d1dc576c886d7d"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert_census.py",
+          "sha256": "3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert/__init__.py",
+          "sha256": "1c9585d3416884bb7f2c060f41ca58f19da928ead436faec04b11803bc0c414e"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert/lcert.c",
+          "sha256": "79dbe96d1474aeda8cab2fce95f500bd2a36bec8a51df809092720a4da8fa46f"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert/apgen.c",
+          "sha256": "396198fdfdb0be884024d4a6cade11cb58032fe91f4238329d3879fc002d2daf"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert/sjgen.c",
+          "sha256": "72bd6e80ffee448cdec65d3d728ab047bbacc2d84e8a573a8e1aebf8a56db654"
+        },
+        {
+          "kind": "script",
+          "path": "src/fiber_status.py",
+          "sha256": "ad4bb0a3bca9743e4576537b4c23dd2349859128a6ef81568340230be8a70699"
+        },
+        {
+          "kind": "report",
+          "path": "docs/math/certified-l-values.md",
+          "sha256": "ada051950d59f873c48960cf8e544dd39a5ae134e1cdf0dd2e41530093c3071b"
+        },
+        {
+          "kind": "report",
+          "path": "reports/cycles/cycle-20.md",
+          "sha256": "683c9aa4bbb67678073003433baf442f2eac6c25618463bfa969c815a0f6178d"
+        }
+      ],
+      "produced_by": [
+        "Claude (Anthropic), model Claude Opus 5.5"
+      ],
+      "checked_by": [
+        {
+          "by": "Claude (Anthropic), model Claude Opus 5.5",
+          "method": "the census stages were rerun on a second machine and the sorted tables compared (identical); tests/test_r035_counts.py reproduces the counts and lists; tests/test_lcert_exact_bounds.py rechecks every stored certificate with exact bounds",
+          "outcome": "consistent (not an independent review)",
+          "evidence": "tests/test_r035_counts.py"
+        }
+      ],
+      "first_cycle": 20,
+      "updated": "2026-12-25",
+      "novelty_review": {
+        "path": "reports/literature/2026-12-25-novelty-review-r035-r036.md",
+        "date": "2026-12-25",
+        "verdict": "known"
+      },
+      "scope_note": "An independent reproduction: all these fibers are settled in [peschmann2026a]–[peschmann2026c] and [cipollini2026]; no code or data was taken from them or from the cite-only archive mrricky22/968-fibers. See reports/literature/2026-12-25-novelty-review-r035-r036.md."
+    },
+    {
+      "id": "R-036",
+      "title": "6 further fibers with 151 ≤ m ≤ 250 excluded by certified L-values (fifth batch)",
+      "status": "COMPUTATIONAL",
+      "novelty": "extension",
+      "statement": "Continuing R-033 on the 551 fibers with 151 ≤ m ≤ 250 it left open (data/census/jobs/undecided_after_r033_m151_250.csv): 56 more of the 142 curves that need more than 10^9 terms (data/lvalues/jobs/lcert_c18_large_jobs_m151_250.csv; data/lvalues/lcert_c18_batch5_m151_250.csv; from 1.5 × 10^8 on, a_p counted by smalljac through src/lcert/sjgen.c, byte-identical to src/lcert/apgen.c). L(E, 1) ≠ 0 is certified for 6 of them (3 E_UV, 2 E_-, 1 E_+), so by modularity, Gross–Zagier and Kolyvagin they have rank 0 and the fibers (213, 68), (217, 120), (222, 203), (238, 211), (239, 20) and (244, 189) are excluded (docs/math/face-exclusion.md, docs/math/covering-exclusions.md with other_classes = 0, docs/math/certified-l-values.md). For the other 50 the sum is too small to certify; this does not show that L(E, 1) = 0. Together with earlier results: 7,580 of 8,125 fibers excluded, 545 undecided (data/census/open_fibers_m151_250.csv). The rest of the 142 large curves is still running.",
+      "plain": "Certified L-values on the largest curves close 6 more bins in 151 to 250: 7,580 of 8,125 closed, 545 open.",
+      "sources": [
+        "Cremona (1997), Algorithms for Modular Elliptic Curves, 2nd ed. [cremona1997]",
+        "Breuil, Conrad, Diamond, Taylor (2001), modularity [bcdt2001]",
+        "Gross, Zagier (1986) [grosszagier1986]",
+        "Kolyvagin (1988) [kolyvagin1988]",
+        "Kedlaya, Sutherland (2008); smalljac [kedlayasutherland2008], [smalljac2008]"
+      ],
+      "depends_on": [
+        {
+          "ref": "R-033",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "R-020",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "docs/math/covering-exclusions.md",
+          "status": "PROVED-PREPRINT"
+        },
+        {
+          "ref": "docs/math/certified-l-values.md (Gross-Zagier, Kolyvagin; modularity)",
+          "status": "PROVED-PEER"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "data",
+          "path": "data/lvalues/lcert_c18_batch5_m151_250.csv",
+          "sha256": "85a25d61da3b0573c0a6334c506c2a65b976e13469b2599763671c3b53c0d8ff"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/jobs/undecided_after_r033_m151_250.csv",
+          "sha256": "c6f3b649e0621bf773c136cb3966564b012513fde4a3eb91dd0b44751a2d01fb"
+        },
+        {
+          "kind": "data",
+          "path": "data/lvalues/jobs/lcert_c18_large_jobs_m151_250.csv",
+          "sha256": "c987898ec66210f7b613a6bd7c6dfff9408c7479cb4b4c57a7ba44fbbd754b3d"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/open_fibers_m151_250.csv",
+          "sha256": "8cbcef5a460492d4ae36ee38f159536fed69991e218e278d5fe735779a5e2957"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert/__init__.py",
+          "sha256": "1c9585d3416884bb7f2c060f41ca58f19da928ead436faec04b11803bc0c414e"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert/lcert.c",
+          "sha256": "79dbe96d1474aeda8cab2fce95f500bd2a36bec8a51df809092720a4da8fa46f"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert/apgen.c",
+          "sha256": "396198fdfdb0be884024d4a6cade11cb58032fe91f4238329d3879fc002d2daf"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert/sjgen.c",
+          "sha256": "72bd6e80ffee448cdec65d3d728ab047bbacc2d84e8a573a8e1aebf8a56db654"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert_census.py",
+          "sha256": "3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530"
+        },
+        {
+          "kind": "script",
+          "path": "src/fiber_status.py",
+          "sha256": "ad4bb0a3bca9743e4576537b4c23dd2349859128a6ef81568340230be8a70699"
+        },
+        {
+          "kind": "report",
+          "path": "docs/math/certified-l-values.md",
+          "sha256": "ada051950d59f873c48960cf8e544dd39a5ae134e1cdf0dd2e41530093c3071b"
+        },
+        {
+          "kind": "report",
+          "path": "reports/cycles/cycle-20.md",
+          "sha256": "683c9aa4bbb67678073003433baf442f2eac6c25618463bfa969c815a0f6178d"
+        }
+      ],
+      "produced_by": [
+        "Claude (Anthropic), model Claude Opus 5.5"
+      ],
+      "checked_by": [
+        {
+          "by": "Claude (Anthropic), model Claude Opus 5.5",
+          "method": "tests/test_lcert_exact_bounds.py rechecks every stored certificate with exact bounds (now including this batch); tests/test_r036_counts.py reproduces the counts",
+          "outcome": "consistent (not an independent review)",
+          "evidence": "tests/test_r036_counts.py"
+        }
+      ],
+      "first_cycle": 20,
+      "updated": "2026-12-25",
+      "novelty_review": {
+        "path": "reports/literature/2026-12-25-novelty-review-r035-r036.md",
+        "date": "2026-12-25",
+        "verdict": "extension"
+      },
+      "scope_note": "Certified central L-values follow [cremona1997], [bcdt2001], [grosszagier1986], [kolyvagin1988]; method as in R-027 to R-033. No per-fiber results for 151 <= m <= 250 found. See reports/literature/2026-12-25-novelty-review-r035-r036.md."
     }
   ]
 }

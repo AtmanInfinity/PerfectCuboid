@@ -13,17 +13,17 @@ tags:
 - stewardship
 generated:
   by: perfect-cuboid/build_discovery.py
-  at: '2026-12-24'
+  at: '2026-12-25'
 verified:
 - by: process:tools/check_reports.py
-  at: '2026-12-24'
+  at: '2026-12-25'
   x-pc-outcome: pass
 sources:
 - id: citizenship
   title: Agent citizenship convention
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/agent-citizenship.md
   x-pc-path: docs/conventions/agent-citizenship.md
-  x-pc-sha256: 17b916c3e5439294bde51274fbea6309ba07201bbb0012b6b7e390361f72a3cc
+  x-pc-sha256: f8ef070a3d05de0eb9c3637b460ab1627c3bb3df989b7a1a501009493545b096
 - id: reports-conv
   title: Cycle and literature report convention
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/reports.md

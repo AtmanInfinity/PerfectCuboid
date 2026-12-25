@@ -196,6 +196,37 @@ candidate curve; its `uw` column marks the 23 curves whose numerical L-value was
 precision ("L~0 numeric"). The first run skipped those 23; they were run afterwards and none was
 certified.
 
+## Fibers with m ≤ 100 with the tests used above 100 (R-035)
+
+    python3 src/pair_census.py 2 100 data/census/pair_census_m2_100.csv data/census/jobs/undecided_after_e3_m2_100.csv
+    python3 src/e2_census.py data/census/jobs/undecided_after_e3_m2_100.csv data/census/e2_census_m2_100.csv
+    python3 src/isogeny_rank.py data/census/jobs/undecided_after_e3_m2_100.csv \
+        data/census/pair_census_m2_100.csv data/census/e2_census_m2_100.csv data/census/isogeny_rank_m2_100.csv
+    python3 src/covering_census.py data/census/jobs/undecided_after_isogeny_m2_100.csv \
+        data/census/covering_m2_100.csv --processes 2 --timeout 30
+    python3 src/covering_census.py data/census/jobs/undecided_after_isogeny_m2_100.csv \
+        data/census/covering_etr_m2_100.csv --etr-only --processes 2
+    python3 src/lcert_census.py data/lvalues/jobs/lcert_r035_jobs_m2_100.csv lcert_r035.csv \
+        --processes 5 --skip-settled --cheapest-first --memory-gb 6
+    python3 src/fiber_status.py 2 100 m2_100.csv --e3-census data/census/fiber_census_m2_100.json \
+        --e3-lvalues data/lvalues/e3_lvalues_ambiguous_m2_150.csv \
+        --lcert data/lvalues/e3_lcert_m2_150.csv data/lvalues/lcert_r035_batch1_m2_100.csv \
+        --pair-census data/census/pair_census_m2_100.csv --e2-census data/census/e2_census_m2_100.csv \
+        --isogeny-rank data/census/isogeny_rank_m2_100.csv \
+        --covering data/census/covering_m2_100.csv data/census/covering_etr_m2_100.csv   # 1,961 settled, 79 not
+
+`undecided_after_e3_m2_100.csv` is the list of fibers the E3 inputs alone leave (827 settled), and
+`undecided_after_isogeny_m2_100.csv` the 351 left after the first three stages. The four census
+stages took about 45 minutes on two cores and gave the same sorted tables on a second machine. The
+L-value job list is every curve of the 117 fibers left with the required torsion, root number +1 and
+at most 4 · 10⁹ terms (cheapest first); `lcert_r035_batch1_m2_100.csv` is the first 182 curves
+evaluated (on six cores). `tests/test_r035_counts.py` checks the counts.
+
+## Fifth batch of certified L-values for 151 ≤ m ≤ 250 (R-036)
+
+The run of `R-028` on `data/lvalues/jobs/lcert_c18_large_jobs_m151_250.csv` continues;
+`data/lvalues/lcert_c18_batch5_m151_250.csv` is the 56 curves evaluated since `R-033`.
+
 ## Certified E3 L-values (R-010, R-011)
 
     python3 src/lcert_census.py data/lvalues/jobs/e3_lcert_m2_150_jobs.csv e3_lcert.csv
@@ -203,17 +234,16 @@ certified.
 ## Site figure
 
     python3 tools/make_site_figures.py r019.csv site/assets/img/fibers-101-150.svg
-    python3 src/fiber_status.py 151 250 r033.csv \
+    python3 src/fiber_status.py 151 250 r036.csv \
         --pair-census data/census/pair_census_m151_250.csv \
         --e2-census data/census/e2_census_undecided_m151_250.csv \
         --isogeny-rank data/census/isogeny_rank_m151_250.csv \
         --covering data/census/covering_m151_250.csv data/census/covering_etr_m151_250.csv \
-        --lcert data/lvalues/lcert_c18_batch{1,2,3,4}_m151_250.csv        # 7,574 settled, 551 open
-    python3 tools/make_site_figures.py r033.csv site/assets/img/fibers-151-250.svg "151 ≤ m ≤ 250"
-    python3 tools/make_site_figures.py --share r034.csv r033.csv site/assets/img/fibers-share.svg
-    python3 tools/make_site_figures.py --map r034.csv r033.csv site/assets/img/fibers-map.svg
-    python3 src/fiber_status.py 2 100 m2_100.csv --e3-census data/census/fiber_census_m2_100.json \
-        --e3-lvalues data/lvalues/e3_lvalues_ambiguous_m2_150.csv --lcert data/lvalues/e3_lcert_m2_150.csv   # 827 settled
+        --lcert data/lvalues/lcert_c18_batch{1,2,3,4,5}_m151_250.csv      # 7,580 settled, 545 open
+    python3 tools/make_site_figures.py r036.csv site/assets/img/fibers-151-250.svg "151 ≤ m ≤ 250"
+    python3 tools/make_site_figures.py --share r034.csv r036.csv site/assets/img/fibers-share.svg
+    python3 tools/make_site_figures.py --map r034.csv r036.csv site/assets/img/fibers-map.svg
+    python3 src/fiber_status.py 2 100 m2_100.csv ... (the R-035 inputs below)   # 1,961 settled
     python3 tools/make_site_figures.py --map-m100 m2_100.csv site/assets/img/fibers-map-m100.svg
 
 `r019.csv` above stands for the status table of the current 101 ≤ m ≤ 150 inputs (R-034:

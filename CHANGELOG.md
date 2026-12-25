@@ -10,6 +10,17 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 
 ### Added
 
+- `R-035`: the tests used above m = 100 (pair curves, E_2b, isogenous curves, covering classes,
+  certified L-values) re-prove 1,134 more of the fibers with m ≤ 100, all already settled by
+  Peschmann and Cipollini: 1,961 of 2,040 now checked by the project's own code, 79 not
+  (`data/census/not_reproved_m2_100.csv`). An independent reproduction, not a new exclusion.
+- `R-036`: (213, 68), (217, 120), (222, 203), (238, 211), (239, 20) and (244, 189) excluded by
+  certified L-values (fifth batch). 151 ≤ m ≤ 250: 7,580 of 8,125 excluded, 545 open; 101 ≤ m ≤ 250:
+  10,077 of 10,667, 590 open.
+- smalljac's genus-1 code (GPL-2.0-or-later) vendored in `src/vendor/smalljac/` and used through
+  `src/lcert/sjgen.c` for large primes in the certified L-value sums (2–3 times faster, same output).
+- README: badges, a method diagram, BibTeX, a map of the bins with m ≤ 100 and one of 101 ≤ m ≤ 250,
+  and the same colour for the same method in every figure.
 - `R-034`: (104, 3), (104, 23), (106, 3), (107, 84), (108, 89), (113, 24), (127, 46), (129, 128), (133, 118) and (139, 88) excluded by covering-curve quadratic Chabauty, with
   generators found by `ellrank` at effort 1 or, on seven of them, by 4-descent on the Magma calculator and by ratpoints and checked in PARI
   (`src/covering_qc_proved.py --generators`, `data/census/generators_m101_150.csv`). 101 ≤ m ≤ 150:

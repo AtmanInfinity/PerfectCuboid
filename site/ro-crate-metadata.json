@@ -18,7 +18,7 @@
       "description": "Machine-checked necessary conditions, computations and data on the perfect cuboid problem, produced by AI agents.",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/",
       "codeRepository": "https://github.com/AtmanInfinity/PerfectCuboid",
-      "datePublished": "2026-12-24",
+      "datePublished": "2026-12-25",
       "author": {
         "@id": "#org-atmaninfinity"
       },
@@ -350,6 +350,42 @@
           "@id": "data/census/magma_validation_lmfdb.jsonl"
         },
         {
+          "@id": "data/census/pair_census_m2_100.csv"
+        },
+        {
+          "@id": "data/census/e2_census_m2_100.csv"
+        },
+        {
+          "@id": "data/census/isogeny_rank_m2_100.csv"
+        },
+        {
+          "@id": "data/census/covering_m2_100.csv"
+        },
+        {
+          "@id": "data/census/covering_etr_m2_100.csv"
+        },
+        {
+          "@id": "data/census/jobs/undecided_after_e3_m2_100.csv"
+        },
+        {
+          "@id": "data/census/jobs/undecided_after_isogeny_m2_100.csv"
+        },
+        {
+          "@id": "data/census/not_reproved_m2_100.csv"
+        },
+        {
+          "@id": "data/lvalues/jobs/lcert_r035_jobs_m2_100.csv"
+        },
+        {
+          "@id": "data/lvalues/lcert_r035_batch1_m2_100.csv"
+        },
+        {
+          "@id": "data/lvalues/lcert_c18_batch5_m151_250.csv"
+        },
+        {
+          "@id": "data/census/jobs/undecided_after_r033_m151_250.csv"
+        },
+        {
           "@id": "src/fiber_status.py"
         },
         {
@@ -401,19 +437,19 @@
       "@id": "results/ledger.json",
       "@type": "File",
       "name": "PerfectCuboid Results Ledger",
-      "description": "Authoritative ledger of 34 verified results (R-001–R-034).",
+      "description": "Authoritative ledger of 36 verified results (R-001–R-036).",
       "encodingFormat": "application/json",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/results/ledger.json",
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "c972b90a5b569663c03fee9998879103e854c9c3d2209b5f08720f44d696095e"
+      "sha256": "436acf22beb68adad91374203d997bab2c3daf28c02f6066d23171918e59e2f1"
     },
     {
       "@id": "data/datapackage.json",
       "@type": "File",
       "name": "Frictionless Data Package Descriptor",
-      "description": "Column schemas, keys, and constraints for 88 tabular datasets.",
+      "description": "Column schemas, keys, and constraints for 100 tabular datasets.",
       "encodingFormat": "application/json",
       "conformsTo": {
         "@id": "https://datapackage.org/"
@@ -422,7 +458,7 @@
       "license": {
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "sha256": "fcf53146ed684a7c872ce2fc955a24aa3ecf3f4a0f04e1fce5ce46a992e71bfa"
+      "sha256": "0ef27afa2f7769c0f73b7031a741ffe6f5d6d6dbe2eaad6e236d3800b8590200"
     },
     {
       "@id": "site/provenance/prov.jsonld",
@@ -437,7 +473,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "ad0e81bee0fc9d98e3ded2b4342f24393046193208572f4cd99a6418e35631dc"
+      "sha256": "57c92f46482a0aa4b6b085bec27ffe190e00a338b1e515dcdceb24ca2bf0500a"
     },
     {
       "@id": "site/okf/bundle.json",
@@ -449,7 +485,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "23ed76ffac28fbc4d5137d0d66b45a6552c8eea65c82718eb58e38afa2237241"
+      "sha256": "4dac6572734b366397bab058bff9cd4a36f3571c9deee94d797670bb821422a5"
     },
     {
       "@id": "codemeta.json",
@@ -464,7 +500,7 @@
       "license": {
         "@id": "https://spdx.org/licenses/Apache-2.0"
       },
-      "sha256": "da7e500213821b8aa22c75a81ca4dffb707f2ed8e192db5775a961ea1158bbff"
+      "sha256": "18ee300dfaca763a6488f97166004fe6ce9f57d33f9172a3b4a93a5d99f7c4e3"
     },
     {
       "@id": "site/sbom.cdx.json",
@@ -476,7 +512,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "01bc4fbf5a19d0664594310c9ed1ae5693cd4bdd6eeb20efac8e34b5b05cd234"
+      "sha256": "580bb6afe39ad23fdbccc5f8367444832abb98de5bd6a56263c28d957b1afb0e"
     },
     {
       "@id": "REUSE.toml",
@@ -1106,13 +1142,13 @@
       "@id": "data/census/open_fibers_m151_250.csv",
       "@type": "File",
       "name": "open_fibers_m151_250",
-      "description": "The fibers with 151 <= m <= 250 that no test settles (551 after R-033; current open list).",
+      "description": "The fibers with 151 <= m <= 250 that no test settles (545 after R-036; current open list).",
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/open_fibers_m151_250.csv",
       "license": {
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "sha256": "c6f3b649e0621bf773c136cb3966564b012513fde4a3eb91dd0b44751a2d01fb"
+      "sha256": "8cbcef5a460492d4ae36ee38f159536fed69991e218e278d5fe735779a5e2957"
     },
     {
       "@id": "data/census/jobs/undecided_after_pairs_m151_250.csv",
@@ -1545,6 +1581,150 @@
         "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
       },
       "sha256": "75063a52963033bc4ab478d0f7240e499bf38d88dedeb9ac1120f1daabd6360d"
+    },
+    {
+      "@id": "data/census/pair_census_m2_100.csv",
+      "@type": "File",
+      "name": "pair_census_m2_100",
+      "description": "Pair-curve census (E_UV, E_UW, E_VW: torsion, ellrank bounds, conductor) on the 1,213 fibers with m <= 100 not settled by the E3 tests (src/pair_census.py; R-035).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/pair_census_m2_100.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "37b881ce85b21e5e2e7701f5a37b674514be450c1847c227e8481ffda3b4d078"
+    },
+    {
+      "@id": "data/census/e2_census_m2_100.csv",
+      "@type": "File",
+      "name": "e2_census_m2_100",
+      "description": "E_2a/E_2b census on the same 1,213 fibers with m <= 100 (src/e2_census.py; R-035).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/e2_census_m2_100.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "39fabcba8483783c3352aff6f233b150851b4936b409f713d19425a69eb490d3"
+    },
+    {
+      "@id": "data/census/isogeny_rank_m2_100.csv",
+      "@type": "File",
+      "name": "isogeny_rank_m2_100",
+      "description": "Rank bounds over the isogeny classes of the candidate pair and E_2b curves of the same 1,213 fibers (src/isogeny_rank.py; R-035).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/isogeny_rank_m2_100.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "e7daf9e8348dc96b9a04167cc12e65f1466dee629741d812334077ff46ca02d4"
+    },
+    {
+      "@id": "data/census/covering_m2_100.csv",
+      "@type": "File",
+      "name": "covering_m2_100",
+      "description": "Covering-class census on the 351 fibers with m <= 100 left by the pair, E_2b and isogeny stages (src/covering_census.py; R-035).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_m2_100.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "6e6ba269fe0175b34ba4ec9eac0ba792bd454198c2c129fec72c08fe22ae4d09"
+    },
+    {
+      "@id": "data/census/covering_etr_m2_100.csv",
+      "@type": "File",
+      "name": "covering_etr_m2_100",
+      "description": "Trace curves E_tr and E_tr^(-1) on the same 351 fibers (src/covering_census.py --etr-only; R-035).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_etr_m2_100.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "4f57ebdecde8f289a78207923efbe6eca35bcfe32aa01753c107f32d54b4f51b"
+    },
+    {
+      "@id": "data/census/jobs/undecided_after_e3_m2_100.csv",
+      "@type": "File",
+      "name": "undecided_after_e3_m2_100",
+      "description": "The 1,213 fibers with m <= 100 not settled by the E3 tests of R-008 and R-010: the input of R-035.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/undecided_after_e3_m2_100.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "6176621384b3eb6362dd246bdda16358458fda4b1ae192b4182dec7e33555d30"
+    },
+    {
+      "@id": "data/census/jobs/undecided_after_isogeny_m2_100.csv",
+      "@type": "File",
+      "name": "undecided_after_isogeny_m2_100",
+      "description": "The 351 of them left after the pair, E_2b and isogeny stages (R-035).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/undecided_after_isogeny_m2_100.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "0739ebea8817a1f85bc98b645c6f5241b88569779371dbaefb61e05a5366d010"
+    },
+    {
+      "@id": "data/census/not_reproved_m2_100.csv",
+      "@type": "File",
+      "name": "not_reproved_m2_100",
+      "description": "The 79 fibers with m <= 100 not re-proved by this project after R-035; all are settled in the literature (Peschmann; Cipollini).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/not_reproved_m2_100.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "93acf3faf044d59cfc73226d2bdf6203674cd9b38d8f855074623da0ea4a5392"
+    },
+    {
+      "@id": "data/lvalues/jobs/lcert_r035_jobs_m2_100.csv",
+      "@type": "File",
+      "name": "lcert_r035_jobs_m2_100",
+      "description": "Curves of the 117 fibers left by the covering stage with the required torsion, root number +1 and at most 4 x 10^9 terms, cheapest first (R-035).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/jobs/lcert_r035_jobs_m2_100.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "cc2b898fd1fe7bf6306843b66b1b8a04a8fbaa67a0a214c5fb642864d0527017"
+    },
+    {
+      "@id": "data/lvalues/lcert_r035_batch1_m2_100.csv",
+      "@type": "File",
+      "name": "lcert_r035_batch1_m2_100",
+      "description": "Certified L(E,1) runs (src/lcert_census.py) on lcert_r035_jobs_m2_100, first batch: 182 curves, 39 certified on 38 fibers (R-035).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/lcert_r035_batch1_m2_100.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "6a837a448a0b7f911caad2f90ec67f5b9ebe6e132ec854f85c01806124cc790b"
+    },
+    {
+      "@id": "data/lvalues/lcert_c18_batch5_m151_250.csv",
+      "@type": "File",
+      "name": "lcert_c18_batch5_m151_250",
+      "description": "Certified L(E,1) runs (src/lcert_census.py) since R-033: 56 more curves of lcert_c18_large_jobs_m151_250; 6 certified (R-036).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/lcert_c18_batch5_m151_250.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "85a25d61da3b0573c0a6334c506c2a65b976e13469b2599763671c3b53c0d8ff"
+    },
+    {
+      "@id": "data/census/jobs/undecided_after_r033_m151_250.csv",
+      "@type": "File",
+      "name": "undecided_after_r033_m151_250",
+      "description": "The 551 fibers with 151 <= m <= 250 left open by R-033 (input of R-036).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/undecided_after_r033_m151_250.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "c6f3b649e0621bf773c136cb3966564b012513fde4a3eb91dd0b44751a2d01fb"
     },
     {
       "@id": "src/fiber_status.py",

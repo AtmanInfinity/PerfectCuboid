@@ -3,7 +3,7 @@
   "project": "PerfectCuboid",
   "repository": "https://github.com/AtmanInfinity/PerfectCuboid",
   "site_url": "https://atmaninfinity.github.io/PerfectCuboid/",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "licenses": {
     "code_and_proofs": "Apache-2.0",
     "text_and_data": "CC-BY-4.0 (text, results ledger); CC0-1.0 (data tables; LMFDB-derived tables CC-BY-SA-4.0, raw Magma replies CC-BY-4.0; see REUSE.toml)"
@@ -17,32 +17,32 @@
     "okf_bundle_index": {
       "path": "site/okf/index.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/site/okf/index.md",
-      "sha256": "407d18ea599a3e24feb6b453d7ffc71174e161c73f8d71d99a9ecc7d22594ec1"
+      "sha256": "03207f60cc964852ca3301b65496857c36870b1018302f83ddee8857fa2022e9"
     },
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "23ed76ffac28fbc4d5137d0d66b45a6552c8eea65c82718eb58e38afa2237241"
+      "sha256": "4dac6572734b366397bab058bff9cd4a36f3571c9deee94d797670bb821422a5"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/provenance/prov.jsonld",
-      "sha256": "ad0e81bee0fc9d98e3ded2b4342f24393046193208572f4cd99a6418e35631dc"
+      "sha256": "57c92f46482a0aa4b6b085bec27ffe190e00a338b1e515dcdceb24ca2bf0500a"
     },
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "3e3907cd903f73c142771a53d3b96ffd9a9059a874cd03ec80f9d3b2892fb95e"
+      "sha256": "1ced97d6af56cfc314702c454dcad84bef8a48e563746f7c3ee92dcb0812202b"
     },
     "codemeta": {
       "path": "codemeta.json",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/codemeta.json",
-      "sha256": "da7e500213821b8aa22c75a81ca4dffb707f2ed8e192db5775a961ea1158bbff"
+      "sha256": "18ee300dfaca763a6488f97166004fe6ce9f57d33f9172a3b4a93a5d99f7c4e3"
     },
     "sbom": {
       "path": "site/sbom.cdx.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/sbom.cdx.json",
-      "sha256": "01bc4fbf5a19d0664594310c9ed1ae5693cd4bdd6eeb20efac8e34b5b05cd234"
+      "sha256": "580bb6afe39ad23fdbccc5f8367444832abb98de5bd6a56263c28d957b1afb0e"
     },
     "transport_note": "Static GitHub Pages serves .well-known/ard.json as application/json; IETF draft-bu-dawn-ard-discovery-00 proposes application/ard+json."
   },
@@ -73,7 +73,7 @@
       "id": "agent-citizenship",
       "path": "docs/conventions/agent-citizenship.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/agent-citizenship.md",
-      "sha256": "17b916c3e5439294bde51274fbea6309ba07201bbb0012b6b7e390361f72a3cc",
+      "sha256": "f8ef070a3d05de0eb9c3637b460ab1627c3bb3df989b7a1a501009493545b096",
       "purpose": "Multi-agent stewardship rules, discovery surfaces, OKF/PROV/RO-Crate/FAIR alignment, and A2A deferral policy."
     },
     {
@@ -108,7 +108,7 @@
       "id": "reproduce",
       "path": "docs/reproduce.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/reproduce.md",
-      "sha256": "b7eb8e6abe87c93d001c45703afd57b7b93f75242b9b2c016d7d940a8fb2cfd8",
+      "sha256": "838948dec53286bbc9bb8dd428b428a33852479f3443464fac0108d74d1f3daf",
       "purpose": "Exact software versions and commands to reproduce every recorded result."
     }
   ],
@@ -300,8 +300,8 @@
   ],
   "datasets": {
     "datapackage_path": "data/datapackage.json",
-    "datapackage_sha256": "fcf53146ed684a7c872ce2fc955a24aa3ecf3f4a0f04e1fce5ce46a992e71bfa",
-    "count": 88,
+    "datapackage_sha256": "0ef27afa2f7769c0f73b7031a741ffe6f5d6d6dbe2eaad6e236d3800b8590200",
+    "count": 100,
     "resources": [
       {
         "name": "excluded_fibers_m101_150",
@@ -664,8 +664,8 @@
         "name": "open_fibers_m151_250",
         "path": "data/census/open_fibers_m151_250.csv",
         "format": "csv",
-        "sha256": "c6f3b649e0621bf773c136cb3966564b012513fde4a3eb91dd0b44751a2d01fb",
-        "description": "The fibers with 151 <= m <= 250 that no test settles (551 after R-033; current open list)."
+        "sha256": "8cbcef5a460492d4ae36ee38f159536fed69991e218e278d5fe735779a5e2957",
+        "description": "The fibers with 151 <= m <= 250 that no test settles (545 after R-036; current open list)."
       },
       {
         "name": "undecided_after_pairs_m151_250",
@@ -918,24 +918,108 @@
         "format": "jsonl",
         "sha256": "75063a52963033bc4ab478d0f7240e499bf38d88dedeb9ac1120f1daabd6360d",
         "description": "R-022: raw Magma calculator runs on LMFDB curves of known rank (input and reply per run); summarized in magma_validation_lmfdb.csv."
+      },
+      {
+        "name": "pair_census_m2_100",
+        "path": "data/census/pair_census_m2_100.csv",
+        "format": "csv",
+        "sha256": "37b881ce85b21e5e2e7701f5a37b674514be450c1847c227e8481ffda3b4d078",
+        "description": "Pair-curve census (E_UV, E_UW, E_VW: torsion, ellrank bounds, conductor) on the 1,213 fibers with m <= 100 not settled by the E3 tests (src/pair_census.py; R-035)."
+      },
+      {
+        "name": "e2_census_m2_100",
+        "path": "data/census/e2_census_m2_100.csv",
+        "format": "csv",
+        "sha256": "39fabcba8483783c3352aff6f233b150851b4936b409f713d19425a69eb490d3",
+        "description": "E_2a/E_2b census on the same 1,213 fibers with m <= 100 (src/e2_census.py; R-035)."
+      },
+      {
+        "name": "isogeny_rank_m2_100",
+        "path": "data/census/isogeny_rank_m2_100.csv",
+        "format": "csv",
+        "sha256": "e7daf9e8348dc96b9a04167cc12e65f1466dee629741d812334077ff46ca02d4",
+        "description": "Rank bounds over the isogeny classes of the candidate pair and E_2b curves of the same 1,213 fibers (src/isogeny_rank.py; R-035)."
+      },
+      {
+        "name": "covering_m2_100",
+        "path": "data/census/covering_m2_100.csv",
+        "format": "csv",
+        "sha256": "6e6ba269fe0175b34ba4ec9eac0ba792bd454198c2c129fec72c08fe22ae4d09",
+        "description": "Covering-class census on the 351 fibers with m <= 100 left by the pair, E_2b and isogeny stages (src/covering_census.py; R-035)."
+      },
+      {
+        "name": "covering_etr_m2_100",
+        "path": "data/census/covering_etr_m2_100.csv",
+        "format": "csv",
+        "sha256": "4f57ebdecde8f289a78207923efbe6eca35bcfe32aa01753c107f32d54b4f51b",
+        "description": "Trace curves E_tr and E_tr^(-1) on the same 351 fibers (src/covering_census.py --etr-only; R-035)."
+      },
+      {
+        "name": "undecided_after_e3_m2_100",
+        "path": "data/census/jobs/undecided_after_e3_m2_100.csv",
+        "format": "csv",
+        "sha256": "6176621384b3eb6362dd246bdda16358458fda4b1ae192b4182dec7e33555d30",
+        "description": "The 1,213 fibers with m <= 100 not settled by the E3 tests of R-008 and R-010: the input of R-035."
+      },
+      {
+        "name": "undecided_after_isogeny_m2_100",
+        "path": "data/census/jobs/undecided_after_isogeny_m2_100.csv",
+        "format": "csv",
+        "sha256": "0739ebea8817a1f85bc98b645c6f5241b88569779371dbaefb61e05a5366d010",
+        "description": "The 351 of them left after the pair, E_2b and isogeny stages (R-035)."
+      },
+      {
+        "name": "not_reproved_m2_100",
+        "path": "data/census/not_reproved_m2_100.csv",
+        "format": "csv",
+        "sha256": "93acf3faf044d59cfc73226d2bdf6203674cd9b38d8f855074623da0ea4a5392",
+        "description": "The 79 fibers with m <= 100 not re-proved by this project after R-035; all are settled in the literature (Peschmann; Cipollini)."
+      },
+      {
+        "name": "lcert_r035_jobs_m2_100",
+        "path": "data/lvalues/jobs/lcert_r035_jobs_m2_100.csv",
+        "format": "csv",
+        "sha256": "cc2b898fd1fe7bf6306843b66b1b8a04a8fbaa67a0a214c5fb642864d0527017",
+        "description": "Curves of the 117 fibers left by the covering stage with the required torsion, root number +1 and at most 4 x 10^9 terms, cheapest first (R-035)."
+      },
+      {
+        "name": "lcert_r035_batch1_m2_100",
+        "path": "data/lvalues/lcert_r035_batch1_m2_100.csv",
+        "format": "csv",
+        "sha256": "6a837a448a0b7f911caad2f90ec67f5b9ebe6e132ec854f85c01806124cc790b",
+        "description": "Certified L(E,1) runs (src/lcert_census.py) on lcert_r035_jobs_m2_100, first batch: 182 curves, 39 certified on 38 fibers (R-035)."
+      },
+      {
+        "name": "lcert_c18_batch5_m151_250",
+        "path": "data/lvalues/lcert_c18_batch5_m151_250.csv",
+        "format": "csv",
+        "sha256": "85a25d61da3b0573c0a6334c506c2a65b976e13469b2599763671c3b53c0d8ff",
+        "description": "Certified L(E,1) runs (src/lcert_census.py) since R-033: 56 more curves of lcert_c18_large_jobs_m151_250; 6 certified (R-036)."
+      },
+      {
+        "name": "undecided_after_r033_m151_250",
+        "path": "data/census/jobs/undecided_after_r033_m151_250.csv",
+        "format": "csv",
+        "sha256": "c6f3b649e0621bf773c136cb3966564b012513fde4a3eb91dd0b44751a2d01fb",
+        "description": "The 551 fibers with 151 <= m <= 250 left open by R-033 (input of R-036)."
       }
     ]
   },
   "ledger_summary": {
     "path": "results/ledger.json",
-    "sha256": "c972b90a5b569663c03fee9998879103e854c9c3d2209b5f08720f44d696095e",
-    "total_results": 34,
-    "latest_id": "R-034",
+    "sha256": "436acf22beb68adad91374203d997bab2c3daf28c02f6066d23171918e59e2f1",
+    "total_results": 36,
+    "latest_id": "R-036",
     "by_status": {
-      "COMPUTATIONAL": 24,
+      "COMPUTATIONAL": 26,
       "CONDITIONAL": 1,
       "GAP-FOUND": 3,
       "PROVED-LEAN": 6
     },
     "by_novelty": {
-      "extension": 24,
+      "extension": 25,
       "known": 7,
-      "reproduction": 3
+      "reproduction": 4
     }
   },
   "review_protocol": {

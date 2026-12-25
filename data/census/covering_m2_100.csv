@@ -1,0 +1,352 @@
+m,n,selmer_dim,good_primes_used,survivors,id_classes,inf_classes,other_classes,e_plus_torsion,e_plus_pf_rank0,e_plus_iso_size,e_plus_iso_upper,e_plus_rank0,e_minus_torsion,e_minus_pf_rank0,e_minus_iso_size,e_minus_iso_upper,e_minus_rank0,e_tr_torsion,e_tr_pf_rank0,e_tr_iso_size,e_tr_iso_upper,e_tr_rank0,e_tr_m1_torsion,e_tr_m1_pf_rank0,e_tr_m1_iso_size,e_tr_m1_iso_upper,e_tr_m1_rank0,excluded_by,excluded
+15,8,3,11 13,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,False,6,1 1 1 1 3 3,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,e_plus,True
+17,16,2,13 19 23 29,2,1,1,0,8,False,6,0 2 0 0 2 2,True,8,True,6,0 0 0 0 0 0,True,4,False,4,2 2 2 2,False,4,False,4,3 3 3 3,False,e_plus e_minus,True
+22,1,2,13,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,True,6,0 0 0 0 2 2,True,4,False,4,1 1 1 1,False,4,False,4,1 1 1 1,False,e_minus,True
+22,13,1,,2,1,1,0,8,True,6,0 0 0 0 4 4,True,8,False,6,1 1 1 1 3 3,False,4,False,4,2 2 2 2,False,4,False,4,1 1 1 1,False,e_plus,True
+23,22,1,,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,1 1 1 1 3 3,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,,False
+24,1,2,11 13,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,1 1 1 1 1 1,False,4,False,4,1 1 1 1,False,4,False,4,1 1 3 1,False,,False
+25,4,3,11 13,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,1 1 1 1 1 1,False,4,False,4,1 1 1 1,False,4,False,4,1 1 1 3,False,,False
+24,17,3,11,2,1,1,0,8,False,6,0 0 0 0 4 2,True,8,False,6,0 0 2 0 2 4,True,4,False,4,2 2 2 2,False,4,False,4,2 2 2 2,False,e_plus e_minus,True
+25,14,1,,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,True,6,0 0 0 0 4 4,True,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,e_minus,True
+26,23,2,11,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,1 1 1 1 1 1,False,4,True,4,0 0 0 0,True,4,False,4,1 3 3 1,False,e_tr,True
+26,25,2,11,2,1,1,0,8,False,6,0 2 0 2 2 2,True,8,False,6,2 2 2 2 4 2,False,4,True,4,0 0 0 0,True,4,False,4,1 1 1 1,False,e_plus e_tr,True
+27,2,3,11 13,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,1 1 1 1 1 1,False,4,True,4,0 0 0 0,True,4,False,4,1 1 1 1,False,e_tr,True
+27,22,1,,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,True,6,0 0 0 0 2 2,True,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,e_plus e_minus,True
+28,5,3,13,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,1 1 1 1 3 3,False,4,False,4,2 2 2 2,False,4,False,4,2 2 4 4,False,,False
+28,27,2,13 19,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,1 1 1 1 1 1,False,4,False,4,2 2 2 2,False,4,False,4,1 1 3 3,False,,False
+29,18,1,,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,False,6,1 1 1 1 1 1,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,e_plus,True
+29,24,3,11 17,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,True,6,0 0 0 0 2 2,True,4,False,4,2 2 0 2,True,4,False,4,2 2 2 2,False,e_minus e_tr,True
+30,11,2,13,2,1,1,0,8,False,6,0 2 0 2 4 4,True,8,False,6,1 1 1 1 3 3,False,4,False,4,1 1 1 1,False,4,False,4,1 3 3 3,False,e_plus,True
+31,10,4,11 13,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,1 1 1 1 3 3,False,4,True,4,0 0 0 0,True,4,False,4,2 2 2 2,False,e_tr,True
+32,7,1,,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,False,6,1 1 1 1 1 1,False,4,False,4,1 1 1 1,False,4,False,4,3 3 3 3,False,e_plus,True
+32,9,2,11 19,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,False,6,2 2 2 2 2 2,False,4,False,4,2 2 0 2,True,4,False,4,3 3 3 3,False,e_tr,True
+32,13,1,,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,False,6,1 1 1 1 3 3,False,4,False,4,1 1 1 1,False,4,False,4,1 1 1 1,False,,False
+32,15,4,11 13,2,1,1,0,8,False,6,3 3 3 3 5 3,False,8,False,6,1 1 1 1 3 5,False,4,False,4,1 1 1 3,False,4,False,4,2 2 4 4,False,,False
+32,25,3,11 13 23 29 31 37,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,False,6,1 1 1 1 3 3,False,4,False,4,0 2 2 2,True,4,False,4,1 3 3 1,False,e_plus e_tr,True
+32,27,2,11,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,1 1 1 1 1 1,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,,False
+33,8,2,13 17 19 23 29,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,False,6,1 1 1 1 3 3,False,4,False,4,4 2 4 4,False,4,False,4,2 2 4 2,False,,False
+34,11,1,,2,1,1,0,8,True,6,0 0 0 0 4 4,True,8,False,6,1 1 1 1 3 3,False,4,True,4,0 0 0 0,True,4,False,4,2 2 2 2,False,e_plus e_tr,True
+34,15,3,11,2,1,1,0,8,True,6,0 0 0 0 4 4,True,8,False,6,1 1 1 1 3 3,False,4,True,4,0 0 0 0,True,4,False,4,3 3 3 3,False,e_plus e_tr,True
+34,21,1,,2,1,1,0,8,False,6,1 1 1 1 5 5,False,8,False,6,1 1 1 1 5 5,False,4,False,4,2 2 2 2,False,4,False,4,1 1 1 1,False,,False
+35,2,1,,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,True,6,0 0 0 0 4 4,True,4,False,4,1 1 1 1,False,4,False,4,1 1 1 1,False,e_minus,True
+35,4,1,,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,1 1 1 1 1 1,False,4,False,4,2 2 2 2,False,4,False,4,2 4 2 2,False,,False
+35,22,2,23 29,2,1,1,0,8,True,6,0 0 0 0 4 4,True,8,False,6,2 2 2 2 4 4,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,e_plus,True
+36,17,1,,2,1,1,0,8,True,6,0 0 0 0 0 0,True,8,False,6,1 1 1 1 1 1,False,4,False,4,0 2 0 2,True,4,False,4,1 1 1 1,False,e_plus e_tr,True
+37,28,4,11 17 19,2,1,1,0,8,False,6,2 2 2 2 4 4,False,8,False,6,1 1 1 1 3 3,False,4,False,4,2 2 2 4,False,4,False,4,3 3 3 3,False,,False
+38,23,5,11 13 29 31,2,1,1,0,8,False,6,2 2 2 2 4 4,False,8,False,6,3 3 3 3 3 3,False,4,False,4,1 1 1 1,False,4,False,4,1 3 3 3,False,,False
+38,25,1,,2,1,1,0,8,True,6,0 0 0 0 4 4,True,8,True,6,0 0 0 0 4 4,True,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,e_plus e_minus,True
+38,27,2,17,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,1 1 1 1 3 3,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,,False
+38,29,3,11 13 17,2,1,1,0,8,False,6,3 3 3 3 3 3,False,8,False,6,1 1 1 1 3 3,False,4,False,4,2 2 2 2,False,4,False,4,1 3 1 3,False,,False
+38,35,2,11,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,0 0 2 2 2 2,True,4,True,4,0 0 0 0,True,4,False,4,1 1 1 1,False,e_minus e_tr,True
+39,20,2,11,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,True,6,0 0 0 0 2 2,True,4,False,4,2 2 2 2,False,4,False,4,1 3 1 3,False,e_minus,True
+39,28,3,17 19 29,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,True,6,0 0 0 0 2 2,True,4,True,4,0 0 0 0,True,4,False,4,3 3 3 3,False,e_minus e_tr,True
+40,1,2,11 17,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,False,6,1 3 1 3 3 3,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,,False
+40,11,2,13,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,True,6,0 0 0 0 4 4,True,4,False,4,2 2 2 2,False,4,False,4,2 2 2 2,False,e_minus,True
+40,17,4,11 13,2,1,1,0,8,False,6,0 2 0 2 4 4,True,8,False,6,2 2 2 2 4 4,False,4,False,4,2 2 2 2,False,4,False,4,2 2 2 2,False,e_plus,True
+41,18,2,11,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,1 1 1 1 1 1,False,4,False,4,2 2 2 2,False,4,False,4,3 3 3 3,False,,False
+40,33,5,13 17 19 29 31,2,1,1,0,8,False,6,1 1 1 1 5 5,False,8,False,6,1 1 1 1 3 5,False,4,False,4,0 2 2 2,True,4,False,4,3 3 3 3,False,e_tr,True
+42,13,2,17,2,1,1,0,8,False,6,1 1 1 1 5 5,False,8,False,6,1 1 1 1 5 5,False,4,True,4,0 0 0 0,True,4,False,4,2 2 2 2,False,e_tr,True
+42,29,1,,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,1 1 1 1 1 1,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,,False
+42,41,3,11 17,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,2 2 2 2 2 2,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,,False
+43,8,3,11 13 19 23 29,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,1 1 1 1 3 3,False,4,False,4,2 2 2 2,False,4,False,4,2 2 2 2,False,,False
+43,36,2,11,2,1,1,0,8,False,6,2 2 4 2 2 2,False,8,False,6,0 2 2 0 0 2,True,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,e_minus,True
+43,10,1,,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,True,6,0 0 0 0 4 4,True,4,False,4,1 1 1 1,False,4,False,4,1 3 3 3,False,e_minus,True
+43,42,2,11 13,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,2 2 2 2 4 4,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,,False
+44,17,1,,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,False,6,1 1 1 1 1 1,False,4,True,4,0 0 0 0,True,4,False,4,2 2 2 2,False,e_tr,True
+44,27,2,19 23,2,1,1,0,8,False,6,0 0 0 0 2 0,True,8,False,6,2 2 2 2 2 2,False,4,False,4,0 2 0 2,True,4,False,4,3 3 3 3,False,e_plus e_tr,True
+44,29,2,13,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,False,6,1 1 1 1 3 3,False,4,False,4,0 2 0 2,True,4,False,4,3 3 3 3,False,e_plus e_tr,True
+44,35,2,13,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,True,6,0 0 0 0 2 2,True,4,False,4,2 2 2 2,False,4,False,4,3 3 3 3,False,e_minus,True
+44,37,4,13 17 19,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,0 0 2 0 2 0,True,4,False,4,1 3 1 1,False,4,False,4,2 2 2 4,False,e_minus,True
+44,39,2,17,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,1 1 1 1 3 3,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,,False
+46,43,1,,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,True,6,0 0 0 0 0 0,True,4,True,4,0 0 0 0,True,4,False,4,3 3 3 3,False,e_minus e_tr,True
+47,4,2,11 13 19 29,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,1 1 1 1 1 1,False,4,False,4,1 1 1 1,False,4,False,4,1 1 3 3,False,,False
+47,10,1,,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,True,6,0 0 0 0 4 4,True,4,False,4,1 1 1 1,False,4,False,4,3 3 3 3,False,e_minus,True
+47,18,3,11 19,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,True,6,0 0 0 0 2 2,True,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,e_plus e_minus,True
+47,28,1,,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,1 1 1 1 1 1,False,4,True,4,0 0 0 0,True,4,False,4,3 3 3 3,False,e_tr,True
+47,38,1,,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,True,6,0 0 0 0 2 2,True,4,True,4,0 0 0 0,True,4,False,4,3 3 3 3,False,e_plus e_minus e_tr,True
+47,46,2,11 13,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,True,6,0 0 0 0 2 2,True,4,True,4,0 0 0 0,True,4,False,4,1 1 1 1,False,e_plus e_minus e_tr,True
+48,17,2,11,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,0 0 0 2 4 4,True,4,False,4,1 1 1 1,False,4,False,4,1 3 1 1,False,e_minus,True
+48,25,3,11 13 17,2,1,1,0,8,False,6,2 2 2 2 4 2,False,8,False,6,2 2 2 2 2 4,False,4,False,4,1 1 1 3,False,4,False,4,2 2 4 2,False,,False
+48,29,2,13,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,1 1 1 1 1 1,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,,False
+48,31,3,11 13,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,2 2 2 2 2 4,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,,False
+48,37,2,13,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,1 1 1 1 5 5,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,,False
+49,30,3,11 13,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,2 2 2 2 4 4,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,,False
+49,48,2,11,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,False,6,2 2 2 2 2 2,False,4,False,4,2 2 2 2,False,4,False,4,3 3 3 3,False,,False
+50,29,2,11,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,False,6,1 1 1 1 1 1,False,4,True,4,0 0 0 0,True,4,False,4,3 3 3 3,False,e_tr,True
+51,26,1,,2,1,1,0,8,False,6,2 2 2 2 4 4,False,8,True,6,0 0 0 0 4 4,True,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,e_minus,True
+51,28,3,11 13,2,1,1,0,8,False,6,1 1 1 1 3 1,False,8,False,6,0 0 2 0 2 4,True,4,False,4,0 0 0 2,True,4,False,4,1 3 3 3,False,e_minus e_tr,True
+51,32,2,11,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,False,6,1 1 1 1 1 1,False,4,True,4,0 0 0 0,True,4,False,4,3 3 3 3,False,e_plus e_tr,True
+52,5,2,11,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,False,6,0 0 2 2 2 2,True,4,False,4,2 2 2 2,False,4,False,4,2 2 2 2,False,e_plus e_minus,True
+51,40,3,19 23 29 31,2,1,1,0,8,True,6,0 0 0 0 4 4,True,8,False,6,1 1 1 1 5 5,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,e_plus,True
+52,9,1,,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,True,6,0 0 0 0 0 0,True,4,False,4,1 1 1 1,False,4,False,4,3 3 3 3,False,e_minus,True
+52,17,1,,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,False,6,1 1 1 1 3 3,False,4,False,4,1 1 1 1,False,4,False,4,1 1 1 1,False,e_plus,True
+52,21,3,11,2,1,1,0,8,False,6,1 1 1 1 3 1,False,8,False,6,1 1 3 1 1 3,False,4,False,4,0 4 0 4,True,4,False,4,2 4 2 4,False,e_tr,True
+52,25,5,17 19 23,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,True,6,0 0 0 0 2 2,True,4,True,4,0 0 0 0,True,4,False,4,1 1 1 1,False,e_minus e_tr,True
+52,49,1,,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,True,6,0 0 0 0 0 0,True,4,False,4,3 3 1 3,False,4,False,4,2 4 2 4,False,e_minus,True
+52,35,3,11,2,1,1,0,8,False,6,2 2 2 2 4 4,False,8,False,6,1 1 1 1 3 3,False,4,False,4,2 2 2 2,False,4,False,4,1 3 1 3,False,,False
+52,51,4,11 19 23 29,2,1,1,0,8,False,6,1 1 1 1 3 1,False,8,False,6,1 3 1 3 3 3,False,4,False,4,2 2 0 2,True,4,False,4,1 1 1 1,False,e_tr,True
+53,8,4,11 19 23 29 31 37,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,True,6,0 0 0 0 2 2,True,4,False,4,1 3 1 3,False,4,False,4,3 3 1 3,False,e_minus,True
+53,12,2,11 17 19 23 29,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,1 1 1 1 3 3,False,4,False,4,0 4 0 4,True,4,False,4,2 2 2 2,False,e_tr,True
+53,30,2,11 13,2,1,1,0,8,False,6,2 2 2 2 4 4,False,8,False,6,1 1 1 1 3 3,False,4,False,4,1 1 1 1,False,4,False,4,2 4 4 2,False,,False
+53,52,1,,2,1,1,0,8,True,6,0 0 0 0 0 0,True,8,False,6,2 2 2 2 2 2,False,4,False,4,0 2 0 2,True,4,False,4,3 3 3 3,False,e_plus e_tr,True
+55,8,3,13 17,2,1,1,0,8,True,6,0 0 0 0 4 4,True,8,False,6,1 1 1 1 3 3,False,4,False,4,1 1 1 1,False,4,False,4,1 1 3 1,False,e_plus,True
+55,24,2,17,2,1,1,0,8,False,6,1 1 1 1 5 3,False,8,False,6,1 1 1 1 3 5,False,4,False,4,0 2 0 2,True,4,False,4,3 3 3 3,False,e_tr,True
+55,28,1,,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,False,6,2 2 2 2 2 2,False,4,True,4,0 0 0 0,True,4,False,4,1 1 1 1,False,e_tr,True
+55,52,2,19,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,False,6,2 2 2 2 2 2,False,4,False,4,2 2 2 2,False,4,False,4,1 1 1 1,False,e_plus,True
+56,41,3,11 13 17,2,1,1,0,8,False,6,2 2 2 2 4 4,False,8,False,6,1 1 3 1 5 5,False,4,False,4,2 4 2 2,False,4,False,4,3 3 3 3,False,,False
+56,43,1,,2,1,1,0,8,False,6,0 2 0 2 2 2,True,8,True,6,0 0 0 0 2 2,True,4,False,4,1 1 3 3,False,4,False,4,2 2 2 2,False,e_plus e_minus,True
+56,51,2,11 13 19 23 29,2,1,1,0,8,True,6,0 0 0 0 4 4,True,8,True,6,0 0 0 0 4 4,True,4,False,4,0 2 2 2,True,4,False,4,1 1 3 3,False,e_plus e_minus e_tr,True
+57,56,3,11 13 17,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,False,6,2 2 2 2 2 4,False,4,False,4,1 1 3 3,False,4,False,4,4 4 4 4,False,,False
+57,14,2,11,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,True,6,0 0 0 0 2 2,True,4,False,4,1 1 1 1,False,4,False,4,1 3 3 3,False,e_minus,True
+58,9,3,11,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,1 1 1 1 1 1,False,4,False,4,0 2 0 2,True,4,False,4,2 2 2 4,False,e_tr,True
+58,11,1,,2,1,1,0,8,False,6,0 2 2 2 2 2,True,8,False,6,1 1 1 1 1 1,False,4,True,4,0 0 0 0,True,4,False,4,2 2 4 4,False,e_plus e_tr,True
+58,37,2,11 13,2,1,1,0,8,False,6,1 1 1 1 5 5,False,8,True,6,0 0 0 0 4 4,True,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,e_minus,True
+58,41,2,13,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,False,6,1 1 1 1 3 3,False,4,True,4,0 0 0 0,True,4,False,4,1 3 3 3,False,e_tr,True
+59,22,2,19,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,False,6,0 2 2 0 0 2,True,4,False,4,1 1 1 1,False,4,False,4,1 3 3 3,False,e_minus,True
+59,28,1,,2,1,1,0,8,True,6,0 0 0 0 0 0,True,8,False,6,0 0 0 2 2 2,True,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,e_plus e_minus,True
+59,36,1,,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,False,6,0 0 0 2 2 2,True,4,False,4,2 2 2 2,False,4,False,4,3 3 3 3,False,e_minus,True
+59,56,1,,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,1 1 1 1 3 3,False,4,False,4,0 2 2 2,True,4,False,4,1 1 1 1,False,e_tr,True
+60,49,1,,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,True,6,0 0 0 0 2 2,True,4,False,4,0 4 0 4,True,4,False,4,3 3 3 3,False,e_minus e_tr,True
+61,12,5,11 13 17,2,1,1,0,8,False,6,1 1 1 1 3 1,False,8,False,6,0 0 0 0 0 2,True,4,False,4,0 4 0 2,True,4,False,4,3 3 3 3,False,e_minus e_tr,True
+61,14,1,,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,2 2 2 2 4 4,False,4,False,4,1 1 3 3,False,4,False,4,1 3 5 3,False,,False
+61,32,1,,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,True,6,0 0 0 0 0 0,True,4,False,4,1 3 3 3,False,4,False,4,2 2 2 2,False,e_minus,True
+61,38,3,13,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,2 2 2 2 2 2,False,4,True,4,0 0 0 0,True,4,False,4,1 1 1 1,False,e_tr,True
+61,40,2,11 13,2,1,1,0,8,False,6,0 0 2 0 4 4,True,8,True,6,0 0 0 0 2 2,True,4,True,4,0 0 0 0,True,4,False,4,1 1 1 1,False,e_plus e_minus e_tr,True
+61,54,1,,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,True,6,0 0 0 0 4 4,True,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,e_minus,True
+61,56,5,11 17 19,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,0 2 0 2 4 4,True,4,False,4,1 1 1 3,False,4,False,4,2 2 2 4,False,e_minus,True
+61,58,3,11,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,True,6,0 0 0 0 2 2,True,4,False,4,2 2 2 2,False,4,False,4,3 3 3 3,False,e_minus,True
+62,1,2,11 13,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,True,6,0 0 0 0 2 2,True,4,True,4,0 0 0 0,True,4,False,4,2 2 2 2,False,e_plus e_minus e_tr,True
+62,13,1,,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,True,6,0 0 0 0 4 4,True,4,True,4,0 0 0 0,True,4,False,4,2 2 2 2,False,e_minus e_tr,True
+62,17,1,,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,True,6,0 0 0 0 4 4,True,4,False,4,2 2 2 2,False,4,False,4,2 2 2 2,False,e_minus,True
+62,53,3,11 13,2,1,1,0,8,True,6,0 0 0 0 4 4,True,8,False,6,1 1 1 1 3 3,False,4,True,4,0 0 0 0,True,4,False,4,2 2 2 2,False,e_plus e_tr,True
+62,61,4,11 13,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,1 1 1 1 3 3,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,,False
+63,8,2,13,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,True,6,0 0 0 0 2 2,True,4,False,4,1 1 1 1,False,4,False,4,3 3 3 3,False,e_minus,True
+63,10,2,11,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,True,6,0 0 0 0 2 2,True,4,False,4,2 2 2 2,False,4,False,4,2 2 2 2,False,e_minus,True
+63,20,4,11 13,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,1 1 1 1 1 1,False,4,False,4,0 4 2 4,True,4,False,4,2 2 2 2,False,e_tr,True
+63,38,4,11 13,2,1,1,0,8,True,6,0 0 0 0 4 4,True,8,False,6,1 1 1 1 3 3,False,4,True,4,0 0 0 0,True,4,False,4,3 3 3 3,False,e_plus e_tr,True
+63,22,1,,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,2 2 2 2 4 4,False,4,False,4,1 1 1 1,False,4,False,4,1 1 1 1,False,,False
+63,52,4,19 29,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,1 1 1 1 3 3,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,,False
+63,40,4,11 13 17,2,1,1,0,8,False,6,0 0 0 0 6 4,True,8,False,6,0 0 0 0 4 6,True,4,False,4,0 0 2 2,True,4,False,4,1 1 3 1,False,e_plus e_minus e_tr,True
+64,7,2,11 13 17,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,False,6,1 1 1 1 1 1,False,4,False,4,1 1 1 1,False,4,False,4,1 1 3 3,False,,False
+64,17,1,,2,1,1,0,8,True,6,0 0 0 0 0 0,True,8,True,6,0 0 0 0 0 0,True,4,False,4,1 1 1 1,False,4,False,4,3 3 3 1,False,e_plus e_minus,True
+64,27,3,11 17,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,False,6,1 1 1 1 1 1,False,4,False,4,2 2 2 2,False,4,False,4,3 3 3 3,False,e_plus,True
+64,33,2,13,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,False,6,2 2 2 2 2 2,False,4,False,4,0 2 0 2,True,4,False,4,3 3 3 3,False,e_tr,True
+64,39,1,,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,False,6,1 1 1 1 1 1,False,4,False,4,1 3 1 3,False,4,False,4,2 2 4 2,False,,False
+64,49,1,,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,2 2 2 2 2 2,False,4,False,4,2 2 2 2,False,4,False,4,3 3 3 3,False,,False
+64,55,2,13,2,1,1,0,8,False,6,2 2 2 2 4 4,False,8,False,6,2 2 2 2 4 4,False,4,False,4,1 1 1 3,False,4,False,4,2 2 4 2,False,,False
+65,6,4,11 17 19 23 29 31 37,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,True,6,0 0 0 0 4 4,True,4,False,4,1 1 1 1,False,4,False,4,1 1 3 3,False,e_minus,True
+65,12,4,19 23 29,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,False,6,2 2 2 2 4 4,False,4,False,4,2 2 2 2,False,4,False,4,2 2 2 2,False,,False
+65,24,6,11 17 19 29 31 37,2,1,1,0,8,False,6,0 0 2 0 6 4,True,8,False,6,0 0 0 0 4 6,True,4,False,4,2 2 2 2,False,4,False,4,3 3 3 3,False,e_plus e_minus,True
+65,28,3,11 17 19 23 29,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,True,6,0 0 0 0 4 4,True,4,True,4,0 0 0 0,True,4,False,4,1 1 1 1,False,e_minus e_tr,True
+65,32,1,,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,2 2 2 2 2 2,False,4,False,4,1 1 1 1,False,4,False,4,4 4 4 4,False,,False
+65,34,2,19,2,1,1,0,8,False,6,2 2 2 2 4 6,False,8,False,6,2 2 2 2 4 4,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,,False
+65,38,2,11 23 29,2,1,1,0,8,True,6,0 0 0 0 4 4,True,8,False,6,1 1 1 1 3 3,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,e_plus,True
+65,42,2,11 17,2,1,1,0,8,False,6,3 3 3 3 3 3,False,8,True,6,0 0 0 0 4 4,True,4,False,4,1 1 1 3,False,4,False,4,2 4 4 4,False,e_minus,True
+65,48,7,11 19 23 29 31,2,1,1,0,8,False,6,3 3 3 3 5 5,False,8,False,6,1 1 1 1 5 5,False,4,False,4,1 3 3 3,False,4,False,4,4 4 4 6,False,,False
+65,54,2,19 23 29,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,True,6,0 0 0 0 4 4,True,4,False,4,0 2 2 2,True,4,False,4,3 3 3 3,False,e_minus e_tr,True
+65,62,3,11 17 19 29,2,1,1,0,8,True,6,0 0 0 0 4 4,True,8,False,6,1 1 1 1 3 3,False,4,False,4,1 1 1 1,False,4,False,4,2 4 4 4,False,e_plus,True
+67,12,1,,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,1 1 1 1 1 1,False,4,False,4,2 2 2 2,False,4,False,4,2 2 2 2,False,,False
+66,29,2,13,2,1,1,0,8,False,6,2 2 2 2 4 4,False,8,True,6,0 0 0 0 4 4,True,4,False,4,2 2 2 2,False,4,False,4,1 1 1 1,False,e_minus,True
+67,20,2,11 13,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,2 2 2 2 2 2,False,4,False,4,1 1 1 1,False,4,False,4,1 1 1 1,False,,False
+67,40,3,11 13 17 19,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,True,6,0 0 0 0 2 2,True,4,False,4,1 3 3 1,False,4,False,4,2 2 2 2,False,e_minus,True
+67,44,1,,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,2 2 2 2 2 2,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,,False
+67,48,3,11 13,2,1,1,0,8,True,6,0 0 0 0 4 4,True,8,False,6,1 1 1 1 3 3,False,4,True,4,0 0 0 0,True,4,False,4,1 1 1 1,False,e_plus e_tr,True
+67,56,1,,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,1 1 1 1 3 3,False,4,True,4,0 0 0 0,True,4,False,4,1 1 1 1,False,e_tr,True
+67,66,1,,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,False,6,1 1 1 1 1 1,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,,False
+68,7,6,11 13 19 23 29,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,1 1 1 1 3 3,False,4,False,4,1 1 1 3,False,4,False,4,1 1 1 3,False,,False
+68,23,1,,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,True,6,0 0 0 0 4 4,True,4,False,4,2 2 2 2,False,4,False,4,2 2 2 2,False,e_minus,True
+68,43,3,11 13,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,1 1 1 1 3 3,False,4,False,4,0 2 0 2,True,4,False,4,3 3 3 3,False,e_tr,True
+68,67,1,,2,1,1,0,8,True,6,0 0 0 0 0 0,True,8,False,6,1 1 1 1 1 1,False,4,False,4,0 2 0 2,True,4,False,4,1 3 1 3,False,e_plus e_tr,True
+69,8,1,,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,False,6,0 0 2 2 2 2,True,4,True,4,0 0 0 0,True,4,False,4,2 2 2 2,False,e_minus e_tr,True
+69,16,3,11 13 19 31 37 41 43 47 59 61 67,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,True,6,0 0 0 0 2 2,True,4,False,4,1 3 3 3,False,4,False,4,2 2 2 2,False,e_plus e_minus,True
+69,22,2,19 29,2,1,1,0,8,False,6,2 2 2 2 4 4,False,8,False,6,2 2 2 2 2 2,False,4,False,4,1 1 1 1,False,4,False,4,1 1 1 1,False,,False
+69,38,2,11 13,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,False,6,1 1 1 1 1 1,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,e_plus,True
+70,19,2,11 13,2,1,1,0,8,False,6,2 2 2 2 4 4,False,8,False,6,1 3 1 3 5 5,False,4,False,4,1 1 1 1,False,4,False,4,1 1 1 1,False,,False
+70,31,1,,2,1,1,0,8,True,6,0 0 0 0 4 4,True,8,False,6,0 0 2 2 4 4,True,4,True,4,0 0 0 0,True,4,False,4,1 1 1 1,False,e_plus e_minus e_tr,True
+70,43,1,,2,1,1,0,8,False,6,0 2 0 2 2 2,True,8,True,6,0 0 0 0 2 2,True,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,e_plus e_minus,True
+71,8,1,,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,True,6,0 0 0 0 2 2,True,4,False,4,2 2 2 2,False,4,False,4,2 2 4 4,False,e_minus,True
+71,12,2,11,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,True,6,0 0 0 0 0 0,True,4,False,4,1 1 1 1,False,4,False,4,1 1 1 1,False,e_minus,True
+71,46,1,,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,False,6,1 1 1 1 3 3,False,4,False,4,1 1 1 1,False,4,False,4,1 1 1 1,False,,False
+72,23,2,11 13,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,True,6,0 0 0 0 2 2,True,4,True,4,0 0 0 0,True,4,False,4,2 2 4 4,False,e_minus e_tr,True
+71,64,2,11,2,1,1,0,8,False,6,1 1 1 3 3 3,False,8,False,6,2 2 2 2 2 2,False,4,False,4,1 1 1 1,False,4,False,4,2 2 4 2,False,,False
+72,25,2,11 13,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,1 3 1 3 3 3,False,4,False,4,1 1 1 1,False,4,False,4,3 3 3 3,False,,False
+72,29,1,,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,0 2 0 2 2 2,True,4,False,4,0 2 0 2,True,4,False,4,2 2 2 2,False,e_minus e_tr,True
+72,37,2,11,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,2 2 2 2 4 4,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,,False
+72,41,3,11 13 17,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,2 0 2 2 4 4,True,4,False,4,0 2 2 2,True,4,False,4,2 2 2 2,False,e_minus e_tr,True
+72,43,1,,2,1,1,0,8,False,6,0 2 0 2 2 2,True,8,True,6,0 0 0 0 2 2,True,4,True,4,0 0 0 0,True,4,False,4,1 1 1 1,False,e_plus e_minus e_tr,True
+72,61,2,17,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,False,6,1 1 1 1 1 1,False,4,False,4,1 1 1 1,False,4,False,4,2 4 2 4,False,,False
+73,4,2,13 17,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,1 1 1 1 1 1,False,4,True,4,0 0 0 0,True,4,False,4,2 2 2 2,False,e_tr,True
+73,14,1,,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,1 1 1 1 1 1,False,4,False,4,2 2 2 2,False,4,False,4,2 2 2 2,False,,False
+73,24,4,11 13 17,2,1,1,0,8,False,6,2 2 2 2 4 2,False,8,False,6,1 1 3 3 3 3,False,4,False,4,2 4 2 4,False,4,False,4,2 2 4 4,False,,False
+73,38,1,,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,0 2 0 2 4 4,True,4,False,4,2 2 2 2,False,4,False,4,1 3 1 3,False,e_minus,True
+73,40,2,17,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,1 1 1 1 3 3,False,4,False,4,0 2 0 2,True,4,False,4,3 3 3 3,False,e_tr,True
+73,48,1,,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,False,6,1 1 1 1 1 1,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,e_plus,True
+73,50,3,11,2,1,1,0,8,False,6,2 2 2 2 4 4,False,8,False,6,1 1 1 1 3 3,False,4,False,4,2 2 2 2,False,4,False,4,1 1 3 1,False,,False
+73,52,1,,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,True,6,0 0 0 0 2 2,True,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,e_minus,True
+73,60,3,11,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,False,6,1 1 1 1 3 3,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,e_plus,True
+73,64,3,11,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,False,6,2 2 2 2 2 2,False,4,False,4,1 3 1 3,False,4,False,4,2 2 2 4,False,,False
+74,3,1,,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,False,6,1 1 1 1 3 3,False,4,False,4,1 1 1 1,False,4,False,4,1 3 3 3,False,,False
+74,11,2,13 19,2,1,1,0,8,True,6,0 0 0 0 4 4,True,8,True,6,0 0 0 0 4 4,True,4,True,4,0 0 0 0,True,4,False,4,2 2 2 2,False,e_plus e_minus e_tr,True
+74,13,1,,2,1,1,0,8,False,6,0 2 2 2 2 2,True,8,True,6,0 0 0 0 2 2,True,4,False,4,1 1 1 1,False,4,False,4,1 3 3 3,False,e_plus e_minus,True
+75,44,4,13 19 23,2,1,1,0,8,False,6,1 1 1 1 5 3,False,8,False,6,1 1 1 1 5 5,False,4,False,4,1 1 1 1,False,4,False,4,2 2 4 2,False,,False
+75,62,2,11 19 23 29,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,True,6,0 0 0 0 2 2,True,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,e_minus,True
+75,74,1,,2,1,1,0,8,False,6,0 2 2 2 2 2,True,8,False,6,1 1 1 1 1 1,False,4,False,4,0 2 0 2,True,4,False,4,3 3 3 3,False,e_plus e_tr,True
+76,29,1,,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,2 2 2 2 2 2,False,4,False,4,1 1 1 1,False,4,False,4,3 3 3 3,False,,False
+76,43,2,13 23 29,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,2 2 2 2 2 2,False,4,False,4,0 2 2 2,True,4,False,4,1 1 1 1,False,e_tr,True
+76,65,2,17,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,True,6,0 0 0 0 2 2,True,4,False,4,2 2 2 2,False,4,False,4,3 3 3 3,False,e_minus,True
+76,69,2,11,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,2 2 2 2 2 2,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,,False
+76,71,1,,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,True,6,0 0 0 0 0 0,True,4,True,4,0 0 0 0,True,4,False,4,3 3 3 3,False,e_plus e_minus e_tr,True
+77,20,3,13 17 23 29,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,2 2 2 2 4 4,False,4,False,4,0 2 2 4,True,4,False,4,2 2 2 4,False,e_tr,True
+77,26,3,19 23 29,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,1 1 1 1 3 3,False,4,False,4,0 2 2 2,True,4,False,4,2 2 2 2,False,e_tr,True
+77,54,2,13 17,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,True,6,0 0 0 0 2 2,True,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,e_minus,True
+77,64,1,,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,True,6,0 0 0 0 2 2,True,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,e_minus,True
+78,7,2,11 19 23 29,2,1,1,0,8,False,6,1 1 1 1 5 5,False,8,False,6,1 1 1 1 5 5,False,4,False,4,0 0 2 2,True,4,False,4,2 2 2 2,False,e_tr,True
+78,19,1,,2,1,1,0,8,False,6,1 3 3 1 3 3,False,8,True,6,0 0 0 0 2 2,True,4,True,4,0 0 0 0,True,4,False,4,2 2 2 2,False,e_minus e_tr,True
+78,35,4,11 19 23 29,2,1,1,0,8,True,6,0 0 0 0 4 4,True,8,True,6,0 0 0 0 4 4,True,4,False,4,2 2 2 2,False,4,False,4,3 3 3 3,False,e_plus e_minus,True
+79,12,1,,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,1 1 1 1 1 1,False,4,False,4,1 1 1 1,False,4,False,4,1 3 3 3,False,,False
+79,16,2,11 13 17,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,True,6,0 0 0 0 2 2,True,4,False,4,1 3 1 3,False,4,False,4,3 3 3 3,False,e_plus e_minus,True
+79,24,1,,2,1,1,0,8,False,6,0 0 2 2 2 2,True,8,False,6,2 2 2 2 2 2,False,4,True,4,0 0 0 0,True,4,False,4,1 3 3 1,False,e_plus e_tr,True
+79,54,1,,2,1,1,0,8,True,6,0 0 0 0 4 4,True,8,False,6,3 3 3 3 3 3,False,4,False,4,0 2 2 2,True,4,False,4,1 1 1 1,False,e_plus e_tr,True
+79,58,1,,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,2 2 2 2 2 2,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 4,False,,False
+79,60,1,,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,1 1 1 1 1 1,False,4,False,4,0 2 2 2,True,4,False,4,3 3 3 3,False,e_tr,True
+80,1,1,,2,1,1,0,8,True,6,0 0 0 0 0 0,True,8,True,6,0 0 0 0 0 0,True,4,True,4,0 0 0 0,True,4,False,4,2 2 2 2,False,e_plus e_minus e_tr,True
+80,17,4,11 13 19 23,2,1,1,0,8,False,6,2 2 2 2 4 4,False,8,False,6,2 2 2 2 4 4,False,4,False,4,3 3 3 3,False,4,False,4,3 3 3 3,False,,False
+80,21,3,11 13 17 19,2,1,1,0,8,True,6,0 0 0 0 4 4,True,8,False,6,1 1 1 1 3 3,False,4,False,4,1 3 1 3,False,4,False,4,1 1 1 3,False,e_plus,True
+80,51,4,11 13 19,2,1,1,0,8,True,6,0 0 0 0 4 4,True,8,False,6,1 1 1 1 3 3,False,4,False,4,2 4 2 4,False,4,False,4,2 2 2 2,False,e_plus,True
+80,33,4,13 19,2,1,1,0,8,False,6,2 2 2 2 4 4,False,8,False,6,2 2 2 2 4 6,False,4,False,4,1 1 1 1,False,4,False,4,3 3 3 3,False,,False
+80,69,2,13,2,1,1,0,8,False,6,1 1 1 1 5 5,False,8,False,6,1 1 1 1 3 3,False,4,True,4,0 0 0 0,True,4,False,4,1 1 1 1,False,e_tr,True
+80,57,4,11 13,2,1,1,0,8,False,6,1 1 1 1 5 5,False,8,False,6,0 0 0 0 4 6,True,4,False,4,2 2 2 2,False,4,False,4,5 5 5 3,False,e_minus,True
+81,20,1,,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,0 0 2 2 2 2,True,4,False,4,1 3 1 3,False,4,False,4,1 1 1 1,False,e_minus,True
+81,10,1,,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,2 2 2 2 4 4,False,4,False,4,2 2 2 2,False,4,False,4,2 2 2 2,False,,False
+81,64,2,11 13,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,True,6,0 0 0 0 2 2,True,4,False,4,2 2 0 2,True,4,False,4,3 3 3 3,False,e_minus e_tr,True
+81,56,2,11 13 17,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,False,6,1 1 1 1 3 3,False,4,False,4,1 1 1 3,False,4,False,4,2 2 4 2,False,,False
+82,19,1,,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,False,6,1 1 1 1 1 1,False,4,True,4,0 0 0 0,True,4,False,4,2 2 2 2,False,e_plus e_tr,True
+82,21,1,,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,False,6,0 2 2 2 2 2,True,4,False,4,1 1 1 1,False,4,False,4,1 1 1 1,False,e_minus,True
+82,47,1,,2,1,1,0,8,False,6,0 2 0 2 4 4,True,8,False,6,1 1 1 1 5 5,False,4,False,4,2 2 2 2,False,4,False,4,3 3 3 3,False,e_plus,True
+82,77,1,,2,1,1,0,8,True,6,0 0 0 0 4 4,True,8,True,6,0 0 0 0 4 4,True,4,False,4,2 2 2 2,False,4,False,4,1 3 3 3,False,e_plus e_minus,True
+83,12,1,,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,1 1 3 1 3 3,False,4,True,4,0 0 0 0,True,4,False,4,1 1 1 1,False,e_tr,True
+83,8,2,11,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,1 1 1 1 3 3,False,4,False,4,1 1 1 1,False,4,False,4,1 1 1 1,False,,False
+83,16,2,13,2,1,1,0,8,False,6,0 2 2 2 2 2,True,8,False,6,2 2 2 2 2 2,False,4,True,4,0 0 0 0,True,4,False,4,2 2 2 2,False,e_plus e_tr,True
+83,18,2,11,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,False,6,1 1 1 1 3 3,False,4,False,4,1 1 1 1,False,4,False,4,2 4 4 4,False,e_plus,True
+83,26,1,,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,True,6,0 0 0 0 2 2,True,4,False,4,1 1 1 1,False,4,False,4,1 1 1 1,False,e_minus,True
+83,28,1,,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,0 0 2 2 4 4,True,4,False,4,1 1 1 1,False,4,False,4,1 1 3 3,False,e_minus,True
+83,36,2,11 13,2,1,1,0,8,False,6,2 2 2 2 4 4,False,8,False,6,2 2 2 2 2 4,False,4,False,4,2 2 2 2,False,4,False,4,3 3 3 3,False,,False
+83,48,2,11,2,1,1,0,8,False,6,0 0 2 2 2 2,True,8,True,6,0 0 0 0 2 2,True,4,False,4,2 2 2 2,False,4,False,4,1 1 1 1,False,e_plus e_minus,True
+83,50,2,13,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,0 2 2 2 4 4,True,4,False,4,0 2 2 2,True,4,False,4,1 1 1 1,False,e_minus e_tr,True
+83,54,2,11 13,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,3 3 3 3 3 3,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,,False
+83,58,1,,2,1,1,0,8,False,6,2 2 2 2 4 4,False,8,False,6,1 1 1 1 3 3,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,,False
+83,66,1,,2,1,1,0,8,False,6,3 3 3 3 3 3,False,8,False,6,0 2 2 2 2 2,True,4,False,4,1 1 1 1,False,4,False,4,2 4 4 4,False,e_minus,True
+83,68,1,,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,1 1 1 1 3 3,False,4,False,4,0 2 0 2,True,4,False,4,3 3 3 3,False,e_tr,True
+83,70,1,,2,1,1,0,8,False,6,1 1 1 1 5 5,False,8,False,6,1 1 1 1 5 5,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,,False
+83,80,2,11,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,True,6,0 0 0 0 2 2,True,4,False,4,2 4 2 4,False,4,False,4,2 2 2 2,False,e_minus,True
+84,1,2,11 13,2,1,1,0,8,False,6,0 2 0 2 2 2,True,8,True,6,0 0 0 0 2 2,True,4,False,4,1 1 1 1,False,4,False,4,1 1 1 1,False,e_plus e_minus,True
+84,23,2,11 13,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,1 1 1 1 1 1,False,4,True,4,0 0 0 0,True,4,False,4,2 2 2 2,False,e_tr,True
+84,37,3,13 17,2,1,1,0,8,False,6,0 2 0 2 2 2,True,8,False,6,0 0 2 2 2 2,True,4,False,4,1 3 1 3,False,4,False,4,1 3 1 1,False,e_plus e_minus,True
+84,41,4,11 13 19,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,1 1 3 1 3 3,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 4,False,,False
+84,47,2,11 13,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,2 2 2 2 2 2,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,,False
+84,59,1,,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,True,6,0 0 0 0 2 2,True,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,e_minus,True
+84,65,6,11 17 23 31 37,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,0 0 2 0 4 4,True,4,False,4,1 3 1 3,False,4,False,4,2 4 2 4,False,e_minus,True
+84,83,2,11,2,1,1,0,8,False,6,0 2 0 0 2 2,True,8,False,6,1 1 1 1 3 3,False,4,False,4,1 1 1 1,False,4,False,4,2 2 4 4,False,e_plus,True
+85,6,2,11 19,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,2 2 2 2 4 4,False,4,True,4,0 0 0 0,True,4,False,4,2 2 2 2,False,e_tr,True
+85,44,3,13,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,1 1 1 1 3 3,False,4,False,4,2 2 2 2,False,4,False,4,3 3 3 3,False,,False
+85,54,3,11 13,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,0 0 2 2 4 4,True,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,e_minus,True
+85,66,3,13 23 29,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,False,6,1 1 1 1 3 3,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,,False
+86,5,2,11,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,True,6,0 0 0 0 2 2,True,4,False,4,1 1 1 1,False,4,False,4,3 3 3 3,False,e_minus,True
+86,7,2,11 13,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,False,6,1 1 1 1 3 3,False,4,True,4,0 0 0 0,True,4,False,4,2 2 2 2,False,e_tr,True
+86,9,2,13,2,1,1,0,8,False,6,1 1 1 1 5 5,False,8,False,6,2 2 2 2 4 4,False,4,False,4,2 2 2 2,False,4,False,4,2 2 2 2,False,,False
+86,19,1,,2,1,1,0,8,False,6,1 1 1 1 5 5,False,8,False,6,1 1 1 1 5 5,False,4,False,4,2 2 2 2,False,4,False,4,2 4 4 2,False,,False
+86,47,1,,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,True,6,0 0 0 0 2 2,True,4,True,4,0 0 0 0,True,4,False,4,1 1 1 1,False,e_minus e_tr,True
+86,53,1,,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,0 2 2 2 2 2,True,4,False,4,0 2 2 2,True,4,False,4,1 3 3 3,False,e_minus e_tr,True
+86,59,1,,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,False,6,1 1 1 1 3 3,False,4,False,4,2 2 2 2,False,4,False,4,1 3 3 3,False,e_plus,True
+87,8,1,,2,1,1,0,8,False,6,2 2 2 2 4 4,False,8,True,6,0 0 0 0 2 2,True,4,False,4,1 1 1 1,False,4,False,4,1 3 3 1,False,e_minus,True
+86,61,1,,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,True,6,0 0 0 0 2 2,True,4,False,4,2 4 4 2,False,4,False,4,3 3 3 3,False,e_minus,True
+87,26,1,,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,True,6,0 0 0 0 2 2,True,4,False,4,1 3 1 3,False,4,False,4,2 2 2 2,False,e_minus,True
+87,28,4,11 13 17 19 31 37 41 43 47 53,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,1 1 1 3 3 3,False,4,False,4,1 1 1 1,False,4,False,4,3 3 3 3,False,,False
+87,50,2,11 13,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,True,6,0 0 0 0 4 4,True,4,False,4,1 1 1 1,False,4,False,4,1 3 3 3,False,e_minus,True
+87,40,2,11,2,1,1,0,8,False,6,1 1 1 1 5 3,False,8,False,6,1 1 1 1 3 5,False,4,False,4,1 3 1 3,False,4,False,4,2 4 2 2,False,,False
+88,9,4,13 17 19 23 29,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,2 2 2 2 2 4,False,4,False,4,1 1 3 1,False,4,False,4,1 3 3 3,False,,False
+88,13,1,,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,True,6,0 0 0 0 2 2,True,4,True,4,0 0 0 0,True,4,False,4,2 2 2 2,False,e_plus e_minus e_tr,True
+88,17,1,,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,0 0 2 2 4 4,True,4,False,4,1 1 1 1,False,4,False,4,3 3 3 3,False,e_minus,True
+88,41,3,17 19 23 31,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,False,6,1 1 1 1 3 3,False,4,False,4,2 2 2 2,False,4,False,4,2 2 2 2,False,e_plus,True
+88,43,1,,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,1 1 3 3 3 3,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,,False
+88,49,1,,2,1,1,0,8,False,6,3 3 3 3 3 3,False,8,False,6,1 1 1 1 1 1,False,4,False,4,0 2 0 2,True,4,False,4,3 3 3 3,False,e_tr,True
+88,53,2,13,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,True,6,0 0 0 0 4 4,True,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,e_minus,True
+88,59,3,13 17 19 23 31 37 41 43 47,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,True,6,0 0 0 0 2 2,True,4,False,4,3 3 3 3,False,4,False,4,2 2 2 2,False,e_plus e_minus,True
+88,61,2,13 17,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,False,6,1 1 1 1 3 3,False,4,False,4,1 1 1 1,False,4,False,4,3 3 3 3,False,e_plus,True
+88,73,2,13 19 29,2,1,1,0,8,False,6,2 2 2 2 4 4,False,8,False,6,1 1 1 1 3 3,False,4,False,4,1 1 1 1,False,4,False,4,2 2 4 4,False,,False
+88,83,2,13,2,1,1,0,8,False,6,2 2 2 2 4 4,False,8,False,6,2 2 2 2 2 2,False,4,False,4,2 2 2 2,False,4,False,4,2 2 2 2,False,,False
+88,85,4,13 19 29,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,True,6,0 0 0 0 4 4,True,4,False,4,0 0 2 2,True,4,False,4,3 3 3 3,False,e_minus e_tr,True
+89,4,3,11 13 19 23 29,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,2 2 2 2 4 4,False,4,False,4,2 2 2 2,False,4,False,4,4 4 4 4,False,,False
+89,14,2,11,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,False,6,1 1 1 1 3 3,False,4,False,4,1 1 1 1,False,4,False,4,1 1 3 1,False,e_plus,True
+89,20,2,11 13,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,False,6,2 2 2 2 2 2,False,4,False,4,1 1 1 3,False,4,False,4,1 1 1 3,False,e_plus,True
+89,40,3,11 13 19,2,1,1,0,8,False,6,1 1 1 1 3 5,False,8,False,6,1 3 1 3 3 3,False,4,False,4,1 3 1 3,False,4,False,4,2 2 2 4,False,,False
+89,48,2,11,2,1,1,0,8,False,6,1 1 3 1 3 1,False,8,False,6,0 0 0 0 2 4,True,4,False,4,1 1 1 3,False,4,False,4,1 1 1 1,False,e_minus,True
+89,58,1,,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,False,6,1 1 1 1 1 1,False,4,False,4,0 2 0 2,True,4,False,4,1 1 1 3,False,e_tr,True
+89,60,4,11 13 17 19,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,False,6,0 2 0 2 2 2,True,4,False,4,1 5 1 5,False,4,False,4,2 4 2 4,False,e_minus,True
+89,72,3,11 13 19,2,1,1,0,8,False,6,1 1 1 1 5 5,False,8,False,6,1 3 1 1 3 5,False,4,False,4,2 2 2 2,False,4,False,4,3 3 5 3,False,,False
+90,43,1,,2,1,1,0,8,False,6,2 2 2 2 4 4,False,8,False,6,0 0 2 2 4 4,True,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,e_minus,True
+91,12,5,11 17 19 23 29,2,1,1,0,8,False,6,1 1 1 1 3 1,False,8,False,6,1 1 1 1 1 3,False,4,False,4,0 2 0 2,True,4,False,4,2 2 2 4,False,e_tr,True
+91,72,3,11 23 29 31,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,1 1 1 1 3 3,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,,False
+91,74,1,,2,1,1,0,8,False,6,1 1 1 1 5 5,False,8,True,6,0 0 0 0 6 6,True,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,e_minus,True
+91,80,1,,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,False,6,1 1 1 1 3 3,False,4,True,4,0 0 0 0,True,4,False,4,3 3 3 3,False,e_plus e_tr,True
+91,88,2,17,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,True,6,0 0 0 0 2 2,True,4,True,4,0 0 0 0,True,4,False,4,1 1 1 1,False,e_plus e_minus e_tr,True
+92,7,2,13,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,True,6,0 0 0 0 4 4,True,4,False,4,1 1 1 1,False,4,False,4,1 3 3 1,False,e_minus,True
+92,17,4,11 13 19 29 31 37 41,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,False,6,1 1 1 1 3 3,False,4,False,4,2 2 2 2,False,4,False,4,3 3 3 3,False,e_plus,True
+92,13,2,11,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,3 3 3 3 3 3,False,4,False,4,1 3 1 3,False,4,False,4,3 3 3 5,False,,False
+92,19,1,,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,1 1 3 1 3 3,False,4,True,4,0 0 0 0,True,4,False,4,2 4 4 4,False,e_tr,True
+92,41,2,11,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,True,6,0 0 0 0 2 2,True,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,e_minus,True
+92,21,4,11 17,2,1,1,0,8,False,6,1 3 1 1 3 1,False,8,False,6,1 1 3 1 1 3,False,4,False,4,2 2 2 4,False,4,False,4,4 4 4 4,False,,False
+92,47,1,,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,1 1 1 1 1 1,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,,False
+92,77,1,,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,True,6,0 0 0 0 2 2,True,4,True,4,0 0 0 0,True,4,False,4,1 3 3 3,False,e_minus e_tr,True
+92,83,1,,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,1 1 1 1 1 1,False,4,False,4,2 2 2 2,False,4,False,4,3 3 3 3,False,,False
+92,85,4,11 13 19 31 37 41,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,2 2 2 2 4 4,False,4,False,4,0 0 2 2,True,4,False,4,1 1 3 3,False,e_tr,True
+93,44,3,13 17,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,False,6,1 1 3 3 3 3,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,,False
+94,5,2,13,2,1,1,0,8,True,6,0 0 0 0 4 4,True,8,False,6,1 1 1 1 3 3,False,4,False,4,0 0 0 0,True,4,False,4,1 3 5 3,False,e_plus e_tr,True
+94,7,1,,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,0 2 0 2 2 2,True,4,True,4,0 0 0 0,True,4,False,4,2 2 2 2,False,e_minus e_tr,True
+94,29,1,,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,1 1 1 1 5 5,False,4,False,4,1 1 1 1,False,4,False,4,1 1 1 1,False,,False
+94,35,2,11 13 17,2,1,1,0,8,True,6,0 0 0 0 4 4,True,8,False,6,1 1 1 1 5 5,False,4,False,4,1 1 1 1,False,4,False,4,1 3 3 3,False,e_plus,True
+94,51,2,11,2,1,1,0,8,False,6,1 1 1 1 5 5,False,8,False,6,1 1 1 1 5 5,False,4,True,4,0 0 0 0,True,4,False,4,1 1 1 1,False,e_tr,True
+94,59,1,,2,1,1,0,8,True,6,0 0 0 0 4 4,True,8,False,6,1 1 1 1 3 3,False,4,False,4,0 2 2 0,True,4,False,4,3 3 3 3,False,e_plus e_tr,True
+94,77,2,13,2,1,1,0,8,True,6,0 0 0 0 4 4,True,8,True,6,0 0 0 0 4 4,True,4,True,4,0 0 0 0,True,4,False,4,1 1 1 1,False,e_plus e_minus e_tr,True
+94,71,2,13 17,2,1,1,0,8,False,6,1 1 1 1 5 5,False,8,False,6,1 1 1 1 3 3,False,4,False,4,2 2 2 2,False,4,False,4,3 3 3 3,False,,False
+94,85,5,11 13 19 23 29 31 37,2,1,1,0,8,False,6,0 0 2 2 4 4,True,8,False,6,1 1 1 1 3 3,False,4,False,4,2 2 2 2,False,4,False,4,2 2 2 2,False,e_plus,True
+94,89,1,,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,False,6,2 2 2 2 2 2,False,4,False,4,2 2 2 2,False,4,False,4,3 3 3 3,False,,False
+94,91,2,11,2,1,1,0,8,True,6,0 0 0 0 4 4,True,8,True,6,0 0 0 0 4 4,True,4,False,4,0 2 2 2,True,4,False,4,1 1 1 1,False,e_plus e_minus e_tr,True
+94,93,2,19 23 29,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,1 1 1 1 1 1,False,4,False,4,1 3 1 3,False,4,False,4,1 3 3 3,False,,False
+95,12,1,,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,1 1 1 1 1 1,False,4,False,4,1 1 1 1,False,4,False,4,1 1 1 1,False,,False
+95,18,1,,2,1,1,0,8,False,6,2 2 2 2 4 4,False,8,True,6,0 0 0 0 4 4,True,4,True,4,0 0 0 0,True,4,False,4,2 2 2 2,False,e_minus e_tr,True
+95,26,1,,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,False,6,2 2 2 2 4 4,False,4,False,4,1 1 1 1,False,4,False,4,1 1 1 1,False,,False
+95,72,2,11,2,1,1,0,8,False,6,1 1 3 1 5 3,False,8,False,6,1 1 1 1 3 5,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,,False
+96,7,3,11 13 19,2,1,1,0,8,False,6,0 2 2 0 2 2,True,8,False,6,1 1 1 1 1 3,False,4,False,4,1 1 1 1,False,4,False,4,1 1 3 3,False,e_plus,True
+96,11,2,13 19,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,0 2 0 2 4 4,True,4,False,4,1 1 1 1,False,4,False,4,3 3 3 3,False,e_minus,True
+96,23,5,11 13 19,2,1,1,0,8,False,6,1 1 1 1 5 3,False,8,False,6,1 1 1 1 3 5,False,4,False,4,1 1 1 3,False,4,False,4,1 1 3 3,False,,False
+96,37,3,11 13 17,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,True,6,0 0 0 0 2 2,True,4,False,4,1 1 1 1,False,4,False,4,1 1 1 1,False,e_plus e_minus,True
+96,47,3,19 29 31,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,2 2 2 2 2 2,False,4,True,4,0 0 0 0,True,4,False,4,1 1 1 1,False,e_tr,True
+96,65,6,11 17 19 29 37 41 43,2,1,1,0,8,False,6,1 3 1 1 7 5,False,8,False,6,2 2 2 2 4 6,False,4,False,4,2 2 2 2,False,4,False,4,5 5 5 5,False,,False
+96,73,1,,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,False,6,2 2 2 2 2 2,False,4,False,4,0 2 0 2,True,4,False,4,1 1 3 1,False,e_tr,True
+96,89,2,11,2,1,1,0,8,False,6,1 3 1 3 3 3,False,8,False,6,2 2 2 4 4 4,False,4,False,4,2 4 2 4,False,4,False,4,1 3 3 3,False,,False
+97,20,2,19 29,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,False,6,3 3 3 3 3 3,False,4,False,4,2 4 2 4,False,4,False,4,2 4 2 4,False,,False
+97,24,2,13,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,1 1 3 1 3 3,False,4,False,4,1 1 3 3,False,4,False,4,3 3 3 3,False,,False
+97,34,2,11,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,True,6,0 0 0 0 2 2,True,4,False,4,1 1 1 1,False,4,False,4,1 3 3 3,False,e_minus,True
+97,40,3,11 13 17 23,2,1,1,0,8,False,6,0 0 2 0 4 4,True,8,False,6,1 1 1 1 3 3,False,4,False,4,1 3 1 3,False,4,False,4,2 4 2 4,False,e_plus,True
+97,44,1,,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,False,6,2 2 2 2 2 2,False,4,False,4,2 4 2 4,False,4,False,4,1 3 1 3,False,e_plus,True
+97,66,2,13 17,2,1,1,0,8,False,6,1 1 3 3 3 3,False,8,False,6,2 2 2 2 2 2,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,,False
+97,68,4,13 19 23 31,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,1 1 1 1 3 3,False,4,False,4,1 3 1 3,False,4,False,4,2 2 4 4,False,,False
+97,96,4,11 13,2,1,1,0,8,False,6,1 1 1 3 3 3,False,8,False,6,2 2 2 2 2 2,False,4,False,4,0 2 0 2,True,4,False,4,1 3 1 3,False,e_tr,True
+98,9,2,11 17 19,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,1 1 1 1 1 1,False,4,False,4,0 2 0 2,True,4,False,4,2 2 2 4,False,e_tr,True
+98,13,1,,2,1,1,0,8,False,6,3 3 3 3 3 3,False,8,False,6,1 1 1 1 3 3,False,4,False,4,1 3 1 3,False,4,False,4,1 3 1 3,False,,False
+98,41,2,11,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,False,6,1 1 1 1 1 1,False,4,False,4,3 3 3 3,False,4,False,4,4 4 4 4,False,e_plus,True
+98,47,3,11 13 19,2,1,1,0,8,False,6,1 1 1 1 5 5,False,8,False,6,1 1 1 1 5 5,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,,False
+98,51,1,,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,False,6,1 1 1 1 3 3,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,e_plus,True
+98,53,1,,2,1,1,0,8,True,6,0 0 0 0 4 4,True,8,False,6,1 1 3 3 3 3,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,e_plus,True
+98,81,1,,2,1,1,0,8,False,6,1 1 1 1 1 1,False,8,False,6,1 1 3 1 1 1,False,4,False,4,2 2 2 2,False,4,False,4,1 1 1 3,False,,False
+99,14,3,19 23 29 31 37 41 43 47 53 59 61 67 71 73 79 83 89 97 101 103 107 109 127 131 137 139 149 151,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,1 1 1 1 3 3,False,4,True,4,0 0 0 0,True,4,False,4,2 2 2 2,False,e_tr,True
+99,28,4,13 17,2,1,1,0,8,False,6,2 2 2 2 4 2,False,8,False,6,1 1 1 1 3 3,False,4,False,4,1 1 1 3,False,4,False,4,1 1 3 3,False,,False
+99,56,2,13 19 23,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,True,6,0 0 0 0 4 4,True,4,True,4,0 0 0 0,True,4,False,4,3 3 3 3,False,e_minus e_tr,True
+99,68,2,13,2,1,1,0,8,False,6,2 2 2 2 4 4,False,8,False,6,0 0 0 0 2 4,True,4,False,4,2 2 2 2,False,4,False,4,3 3 3 3,False,e_minus,True
+99,70,1,,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,False,6,3 3 3 3 3 3,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,e_plus,True
+100,49,1,,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,False,6,1 1 1 1 3 3,False,4,False,4,1 1 1 1,False,4,False,4,2 2 2 2,False,,False
+100,63,1,,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,1 1 1 1 1 1,False,4,True,4,0 0 0 0,True,4,False,4,1 1 1 1,False,e_tr,True
+100,59,1,,2,1,1,0,8,False,6,2 2 2 2 2 2,False,8,False,6,2 2 2 2 2 2,False,4,False,4,2 2 2 2,False,4,False,4,3 3 3 3,False,,False
+100,67,2,13 17,2,1,1,0,8,False,6,1 1 1 1 3 3,False,8,False,6,1 1 1 1 3 3,False,4,False,4,0 2 2 2,True,4,False,4,3 3 3 3,False,e_tr,True
+100,89,4,13 17 19 23 29,2,1,1,0,8,True,6,0 0 0 0 2 2,True,8,False,6,1 1 1 1 3 3,False,4,False,4,1 1 1 1,False,4,False,4,4 4 4 4,False,e_plus,True

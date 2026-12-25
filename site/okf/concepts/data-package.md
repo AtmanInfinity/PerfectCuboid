@@ -1,7 +1,7 @@
 ---
 type: DatasetCatalog
 title: Perfect Cuboid Frictionless Data Package
-description: Frictionless Data Package indexing 88 tabular census, Euler-brick, and certified L-value
+description: Frictionless Data Package indexing 100 tabular census, Euler-brick, and certified L-value
   CSV files with column schemas.
 resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json
 status: stable
@@ -12,24 +12,24 @@ tags:
 - csv
 generated:
   by: perfect-cuboid/build_discovery.py
-  at: '2026-12-24'
+  at: '2026-12-25'
 verified:
 - by: process:frictionless-validate
-  at: '2026-12-24'
-  x-pc-outcome: validated 88 resources
+  at: '2026-12-25'
+  x-pc-outcome: validated 100 resources
 sources:
 - id: datapackage
   title: Frictionless Data Package
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json
   x-pc-path: data/datapackage.json
-  x-pc-sha256: fcf53146ed684a7c872ce2fc955a24aa3ecf3f4a0f04e1fce5ce46a992e71bfa
+  x-pc-sha256: 0ef27afa2f7769c0f73b7031a741ffe6f5d6d6dbe2eaad6e236d3800b8590200
 x-pc-scientific-status: COMPUTATIONAL
-x-pc-resource-count: 88
+x-pc-resource-count: 100
 ---
 
 # Perfect Cuboid Frictionless Data Package
 
-Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/datapackage.json) (SHA-256 `fcf53146ed684a7c...`; data license `CC0-1.0`, except the LMFDB-derived tables (`CC-BY-SA-4.0`) and the raw Magma replies (`CC-BY-4.0`), as `REUSE.toml` states).
+Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/datapackage.json) (SHA-256 `0ef27afa2f7769c0...`; data license `CC0-1.0`, except the LMFDB-derived tables (`CC-BY-SA-4.0`) and the raw Magma replies (`CC-BY-4.0`), as `REUSE.toml` states).
 
 | Resource | Path | Format |
 | --- | --- | --- |
@@ -121,5 +121,17 @@ Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity
 | `magma_descent_m101_150_raw` | `data/census/magma_descent_m101_150.jsonl` | `jsonl` |
 | `magma_isogenous_check_m101_150_raw` | `data/census/magma_isogenous_check_m101_150.jsonl` | `jsonl` |
 | `magma_validation_lmfdb_raw` | `data/census/magma_validation_lmfdb.jsonl` | `jsonl` |
+| `pair_census_m2_100` | `data/census/pair_census_m2_100.csv` | `csv` |
+| `e2_census_m2_100` | `data/census/e2_census_m2_100.csv` | `csv` |
+| `isogeny_rank_m2_100` | `data/census/isogeny_rank_m2_100.csv` | `csv` |
+| `covering_m2_100` | `data/census/covering_m2_100.csv` | `csv` |
+| `covering_etr_m2_100` | `data/census/covering_etr_m2_100.csv` | `csv` |
+| `undecided_after_e3_m2_100` | `data/census/jobs/undecided_after_e3_m2_100.csv` | `csv` |
+| `undecided_after_isogeny_m2_100` | `data/census/jobs/undecided_after_isogeny_m2_100.csv` | `csv` |
+| `not_reproved_m2_100` | `data/census/not_reproved_m2_100.csv` | `csv` |
+| `lcert_r035_jobs_m2_100` | `data/lvalues/jobs/lcert_r035_jobs_m2_100.csv` | `csv` |
+| `lcert_r035_batch1_m2_100` | `data/lvalues/lcert_r035_batch1_m2_100.csv` | `csv` |
+| `lcert_c18_batch5_m151_250` | `data/lvalues/lcert_c18_batch5_m151_250.csv` | `csv` |
+| `undecided_after_r033_m151_250` | `data/census/jobs/undecided_after_r033_m151_250.csv` | `csv` |
 
 See also [Results Ledger](results-ledger.md) and [Bundle Index](../index.md).

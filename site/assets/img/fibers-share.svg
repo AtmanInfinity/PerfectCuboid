@@ -47,16 +47,16 @@ z
    <g id="patch_4">
     <path d="M 196.891032 164.182594 
 L 271.811312 164.182594 
-L 271.811312 44.210434 
-L 196.891032 44.210434 
+L 271.811312 44.115394 
+L 196.891032 44.115394 
 z
 " clip-path="url(#paeefccf962)" style="fill: #6a9fc8; stroke: #1d2433; stroke-width: 0.6; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
     <path d="M 321.758165 164.182594 
 L 396.678445 164.182594 
-L 396.678445 42.673482 
-L 321.758165 42.673482 
+L 396.678445 42.60109 
+L 321.758165 42.60109 
 z
 " clip-path="url(#paeefccf962)" style="fill: #3d7fb0; stroke: #1d2433; stroke-width: 0.6; stroke-linejoin: miter"/>
    </g>
@@ -175,18 +175,18 @@ L 412.911172 164.182594
     <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(90.833648 108.710877)">of 2,542</text>
    </g>
    <g id="text_12">
-    <text style="font-weight: 600; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1d2433" x="234.351172" y="39.474324" transform="rotate(-0 234.351172 39.474324)">93.2 %</text>
+    <text style="font-weight: 600; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1d2433" x="234.351172" y="39.379284" transform="rotate(-0 234.351172 39.379284)">93.3 %</text>
    </g>
    <g id="text_13">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(221.468516 101.133174)">7,574</text>
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(215.700781 111.935635)">of 8,125</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(221.468516 101.085654)">7,580</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(215.700781 111.888115)">of 8,125</text>
    </g>
    <g id="text_14">
-    <text style="font-weight: 600; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1d2433" x="359.218305" y="37.937372" transform="rotate(-0 359.218305 37.937372)">94.4 %</text>
+    <text style="font-weight: 600; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1d2433" x="359.218305" y="37.864981" transform="rotate(-0 359.218305 37.864981)">94.5 %</text>
    </g>
    <g id="text_15">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(343.472523 100.364698)">10,071</text>
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(337.704789 111.167159)">of 10,667</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(343.472523 100.328502)">10,077</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(337.704789 111.130963)">of 10,667</text>
    </g>
    <g id="text_16">
     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1d2433" x="55.791172" y="14.038594" transform="rotate(-0 55.791172 14.038594)">Share of the bins (fibers) shown to hold no perfect cuboid</text>

@@ -5216,7 +5216,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "The fibers with 151 <= m <= 250 that no test settles (551 after R-033; current open list).",
+      "description": "The fibers with 151 <= m <= 250 that no test settles (545 after R-036; current open list).",
       "schema": {
         "fields": [
           {
@@ -7841,6 +7841,1247 @@
           "title": "Creative Commons Attribution-ShareAlike 4.0 (data taken from the LMFDB)"
         }
       ]
+    },
+    {
+      "name": "pair_census_m2_100",
+      "type": "table",
+      "path": "census/pair_census_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Pair-curve census (E_UV, E_UW, E_VW: torsion, ellrank bounds, conductor) on the 1,213 fibers with m <= 100 not settled by the E3 tests (src/pair_census.py; R-035).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "uv_torsion",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "uv_rank_lower",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "uv_rank_upper",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "uv_conductor",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "uw_torsion",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "uw_rank_lower",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "uw_rank_upper",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "uw_conductor",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "vw_torsion",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "vw_rank_lower",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "vw_rank_upper",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "vw_conductor",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "excluded_by",
+            "type": "string",
+            "description": "pairs whose curve has rank 0 and torsion 4 (see docs/math/face-exclusion.md)"
+          },
+          {
+            "name": "flag_extra_torsion",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "e2_census_m2_100",
+      "type": "table",
+      "path": "census/e2_census_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "E_2a/E_2b census on the same 1,213 fibers with m <= 100 (src/e2_census.py; R-035).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "e2a_torsion",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "e2a_rank_lower",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "e2a_rank_upper",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "e2a_conductor",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "e2a_square_torsion_x",
+            "type": "string",
+            "description": "torsion points whose X is a nonzero square (empty if none)"
+          },
+          {
+            "name": "e2b_torsion",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "e2b_rank_lower",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "e2b_rank_upper",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "e2b_conductor",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "e2b_square_torsion_x",
+            "type": "string",
+            "description": "torsion points whose X is a nonzero square (empty if none)"
+          },
+          {
+            "name": "excluded_by",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m2_100",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "isogeny_rank_m2_100",
+      "type": "table",
+      "path": "census/isogeny_rank_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Rank bounds over the isogeny classes of the candidate pair and E_2b curves of the same 1,213 fibers (src/isogeny_rank.py; R-035).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "uv",
+                "uw",
+                "e2b"
+              ]
+            }
+          },
+          {
+            "name": "class_size",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "upper_bounds",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "rank0",
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m2_100",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "covering_m2_100",
+      "type": "table",
+      "path": "census/covering_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Covering-class census on the 351 fibers with m <= 100 left by the pair, E_2b and isogeny stages (src/covering_census.py; R-035).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "selmer_dim",
+            "type": "integer",
+            "description": "F_2 dimension of coupled 5-curve affine 2-Selmer space before good-prime sieving",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "good_primes_used",
+            "type": "string",
+            "description": "space-separated good odd primes used to sieve the 5-curve Selmer space"
+          },
+          {
+            "name": "survivors",
+            "type": "integer",
+            "description": "number of surviving global covering classes after good-prime sieving",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "id_classes",
+            "type": "integer",
+            "description": "surviving classes with d_+ = 1 and delta_1(Q_B) = 1",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "inf_classes",
+            "type": "integer",
+            "description": "surviving classes with d_inf = 1 (eliminated uniformly by E_0(Q(i)))",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "other_classes",
+            "type": "integer",
+            "description": "surviving classes outside {id, inf} (must be 0 to exclude)",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "e_plus_torsion",
+            "type": "integer",
+            "description": "rational torsion order of E_+",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "e_plus_pf_rank0",
+            "type": "boolean",
+            "description": "True if PARI-free isogeny-graph 2-Selmer certifies rk E_+(Q) = 0",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "e_plus_iso_size",
+            "type": "integer",
+            "description": "size of the Q-isogeny class of E_+",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "e_plus_iso_upper",
+            "type": "string",
+            "description": "space-separated PARI ellrank upper bounds across the Q-isogeny class of E_+",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "e_plus_rank0",
+            "type": "boolean",
+            "description": "True if rk E_+(Q) = 0 proved",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "e_minus_torsion",
+            "type": "integer",
+            "description": "rational torsion order of E_-",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "e_minus_pf_rank0",
+            "type": "boolean",
+            "description": "True if PARI-free isogeny-graph 2-Selmer certifies rk E_-(Q) = 0",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "e_minus_iso_size",
+            "type": "integer",
+            "description": "size of the Q-isogeny class of E_-",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "e_minus_iso_upper",
+            "type": "string",
+            "description": "space-separated PARI ellrank upper bounds across the Q-isogeny class of E_-",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "e_minus_rank0",
+            "type": "boolean",
+            "description": "True if rk E_-(Q) = 0 proved",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "e_tr_torsion",
+            "type": "integer",
+            "description": "rational torsion order of E_tr",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "e_tr_pf_rank0",
+            "type": "boolean",
+            "description": "True if PARI-free isogeny-graph 2-Selmer certifies rk E_tr(Q) = 0",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "e_tr_iso_size",
+            "type": "integer",
+            "description": "size of the Q-isogeny class of E_tr",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "e_tr_iso_upper",
+            "type": "string",
+            "description": "space-separated PARI ellrank upper bounds across the Q-isogeny class of E_tr",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "e_tr_rank0",
+            "type": "boolean",
+            "description": "True if rk E_tr(Q) = 0 proved",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "e_tr_m1_torsion",
+            "type": "integer",
+            "description": "rational torsion order of the (-1)-twist E_tr^(-1) : Y^2 = X(X - d(U-V)^2)(X + d(U+V)^2)"
+          },
+          {
+            "name": "e_tr_m1_pf_rank0",
+            "type": "boolean",
+            "description": "True if PARI-free isogeny-graph 2-Selmer certifies rk E_tr^(-1)(Q) = 0"
+          },
+          {
+            "name": "e_tr_m1_iso_size",
+            "type": "integer",
+            "description": "size of the Q-isogeny class of E_tr^(-1)"
+          },
+          {
+            "name": "e_tr_m1_iso_upper",
+            "type": "string",
+            "description": "least 2-descent rank upper bound over the isogeny class of E_tr^(-1)"
+          },
+          {
+            "name": "e_tr_m1_rank0",
+            "type": "boolean",
+            "description": "True if rk E_tr^(-1)(Q) = 0 is proved by 2-descent over the isogeny class"
+          },
+          {
+            "name": "excluded_by",
+            "type": "string",
+            "description": "space-separated covering curves (e_plus, e_minus, e_tr) excluding the fiber"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean",
+            "description": "True if the fiber is excluded by covering-class descent",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m2_100",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "covering_etr_m2_100",
+      "type": "table",
+      "path": "census/covering_etr_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Trace curves E_tr and E_tr^(-1) on the same 351 fibers (src/covering_census.py --etr-only; R-035).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "other_classes",
+            "type": "integer",
+            "description": "surviving covering classes outside {id, inf}; must be 0 to exclude (copied from covering_m101_150.csv)"
+          },
+          {
+            "name": "e_tr_torsion",
+            "type": "integer",
+            "description": "rational torsion order of E_tr : Y^2 = X(X + d(U-V)^2)(X - d(U+V)^2), d = sqfree(2UV)"
+          },
+          {
+            "name": "e_tr_pf_rank0",
+            "type": "boolean",
+            "description": "True if PARI-free isogeny-graph 2-Selmer certifies rk E_tr(Q) = 0"
+          },
+          {
+            "name": "e_tr_iso_size",
+            "type": "integer",
+            "description": "size of the Q-isogeny class of E_tr"
+          },
+          {
+            "name": "e_tr_iso_upper",
+            "type": "string",
+            "description": "least 2-descent rank upper bound over the isogeny class of E_tr"
+          },
+          {
+            "name": "e_tr_rank0",
+            "type": "boolean",
+            "description": "True if rk E_tr(Q) = 0 is proved by 2-descent over the isogeny class"
+          },
+          {
+            "name": "e_tr_m1_torsion",
+            "type": "integer",
+            "description": "rational torsion order of the (-1)-twist E_tr^(-1) : Y^2 = X(X - d(U-V)^2)(X + d(U+V)^2)"
+          },
+          {
+            "name": "e_tr_m1_pf_rank0",
+            "type": "boolean",
+            "description": "True if PARI-free isogeny-graph 2-Selmer certifies rk E_tr^(-1)(Q) = 0"
+          },
+          {
+            "name": "e_tr_m1_iso_size",
+            "type": "integer",
+            "description": "size of the Q-isogeny class of E_tr^(-1)"
+          },
+          {
+            "name": "e_tr_m1_iso_upper",
+            "type": "string",
+            "description": "least 2-descent rank upper bound over the isogeny class of E_tr^(-1)"
+          },
+          {
+            "name": "e_tr_m1_rank0",
+            "type": "boolean",
+            "description": "True if rk E_tr^(-1)(Q) = 0 is proved by 2-descent over the isogeny class"
+          },
+          {
+            "name": "excluded_by",
+            "type": "string",
+            "description": "space-separated curves (e_tr, e_tr_m1) that exclude the fiber"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean",
+            "description": "True if other_classes = 0 and E_tr or E_tr^(-1) has rank 0 with torsion 4"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m2_100",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "undecided_after_e3_m2_100",
+      "type": "table",
+      "path": "census/jobs/undecided_after_e3_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "The 1,213 fibers with m <= 100 not settled by the E3 tests of R-008 and R-010: the input of R-035.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m2_100",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "undecided_after_isogeny_m2_100",
+      "type": "table",
+      "path": "census/jobs/undecided_after_isogeny_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "The 351 of them left after the pair, E_2b and isogeny stages (R-035).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m2_100",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "not_reproved_m2_100",
+      "type": "table",
+      "path": "census/not_reproved_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "The 79 fibers with m <= 100 not re-proved by this project after R-035; all are settled in the literature (Peschmann; Cipollini).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m2_100",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "lcert_r035_jobs_m2_100",
+      "type": "table",
+      "path": "lvalues/jobs/lcert_r035_jobs_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Curves of the 117 fibers left by the covering stage with the required torsion, root number +1 and at most 4 x 10^9 terms, cheapest first (R-035).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ]
+      }
+    },
+    {
+      "name": "lcert_r035_batch1_m2_100",
+      "type": "table",
+      "path": "lvalues/lcert_r035_batch1_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Certified L(E,1) runs (src/lcert_census.py) on lcert_r035_jobs_m2_100, first batch: 182 curves, 39 certified on 38 fibers (R-035).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "conductor",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "S",
+            "type": "number"
+          },
+          {
+            "name": "tail_bound",
+            "type": "number"
+          },
+          {
+            "name": "round_bound",
+            "type": "number"
+          },
+          {
+            "name": "certified",
+            "type": "boolean"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m2_100",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "lcert_c18_batch5_m151_250",
+      "type": "table",
+      "path": "lvalues/lcert_c18_batch5_m151_250.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Certified L(E,1) runs (src/lcert_census.py) since R-033: 56 more curves of lcert_c18_large_jobs_m151_250; 6 certified (R-036).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 151,
+              "maximum": 250
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "conductor",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "S",
+            "type": "number"
+          },
+          {
+            "name": "tail_bound",
+            "type": "number"
+          },
+          {
+            "name": "round_bound",
+            "type": "number"
+          },
+          {
+            "name": "certified",
+            "type": "boolean"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m151_250",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "undecided_after_r033_m151_250",
+      "type": "table",
+      "path": "census/jobs/undecided_after_r033_m151_250.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "The 551 fibers with 151 <= m <= 250 left open by R-033 (input of R-036).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 151,
+              "maximum": 250
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m151_250",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
     }
   ],
   "name": "perfect-cuboid-data",
