@@ -17,6 +17,32 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
   across all three bands (`site/assets/img/fibers-methods-m2-100.svg`,
   `fibers-methods-m101-200.svg`, `fibers-methods-m201-300.svg`) in `README.md` and `site/census.md`.
 
+### Changed
+
+- Wave 1 and Wave 2 performance, reuse, and shortcut improvements (all output-identical, measured
+  in `docs/performance.md`):
+  - `src/covering_qc_series.py` / `src/bseries.py`: cached `head_vals()`, `O(log m)` memoized
+    division-polynomial recurrence, per-curve/target caches, target congruence collapsing
+    (`t_rep + O(p^K)`), and `--no-compare` in `src/covering_qc_proved.py` (`(83, 54) X_puv p = 19`
+    Weierstrass disk `x0 = 1`: `263.934 s → 4.355 s` warm, `60.6×`).
+  - `src/mw_sieve_fast.py`: GP-batched Mordell–Weil sieve leaving R-019-pinned
+    `src/covering_qc.py` untouched.
+  - `src/lcert_census.py` / `src/isogeny_rank.py` / `src/parity_triage.py`: `ellisomat + ellrank(1)`
+    `--prescreen`, `--open` filter, `LCERT_WORKERS` / `--apgen-workers`, aligned
+    `CHUNK_PRIMES_SPAN = SMALLJAC_FROM = 100_000_000`, and `--stop-on-zero` (`38 / 48` remaining
+    large `lcert` jobs eliminated immediately).
+  - `src/covering_census.py`, `src/e2_census.py`, `src/pair_census.py`: `--fast` (PARI-free-first),
+    `--e2b-only`, `--stop-on-exclude`, and `--skip-vw` short-circuit modes (`2.64×` / `1.85×` /
+    `1.26×` on 10 `m = 251` fibers).
+  - `src/local_heights.py`, `src/cross_qc.py`, `src/bielliptic_qc.py`: generalized Weierstrass
+    ℘-recursion `sigma_series` (`32.6–37.6×` faster), deduplicated `_BasePoleQC` with precomputed
+    disk valuations, local quasi-parallelogram law and symmetry in `bielliptic_qc.py` (`3.24×`),
+    and `padic_zero` / `pari.Mod` cleanup.
+  - `src/fiber_curves.py`, `src/generator_search.py`, `src/e3_lvalues.py`, `src/pair_lvalues.py`,
+    `tools/check_all.py`: `mp.Pipe` wakeup in `run_resumable` (`2.87×` on 4 vCPUs),
+    `proc.wait(timeout=2)` replacing sleep polling, `--processes` flags, and parallel
+    `pytest-xdist` (`141.99 s → 41.72 s`).
+
 ## [0.5.0] - 2026-12-25
 
 ### Added
