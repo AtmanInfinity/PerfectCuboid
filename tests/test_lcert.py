@@ -182,3 +182,25 @@ def test_existing_cache_folder_is_made_private(tmp_path):
     os.chmod(d, 0o755)
     assert private_cache_dir(str(d)) == str(d)
     assert stat.S_IMODE(os.stat(d).st_mode) == 0o700
+
+
+def test_lcert_workers_env_and_settled_cache(monkeypatch, tmp_path):
+    """LCERT_WORKERS sets run_sum's worker count for B >= CHUNK; settled_fibers caches by file stat."""
+    import lcert
+    import lcert_census
+
+    seen = []
+    monkeypatch.setenv("LCERT_WORKERS", "4")
+    monkeypatch.setattr(lcert, "run_sum_apgen", lambda p, E, N, B, Qd, workers=1: seen.append((B, workers)) or ("", "", 0))
+    lcert.run_sum(None, None, 11, lcert.CHUNK - 1, 0)
+    lcert.run_sum(None, None, 11, lcert.CHUNK, 0)
+    assert seen == [(lcert.CHUNK - 1, 1), (lcert.CHUNK, 4)]
+
+    csv_path = tmp_path / "out.csv"
+    csv_path.write_text("m,n,certified\n1,2,True\n")
+    s1 = lcert_census.settled_fibers(str(csv_path))
+    s2 = lcert_census.settled_fibers(str(csv_path))
+    assert s1 == {(1, 2)} and s2 is s1
+    csv_path.write_text("m,n,certified\n1,2,True\n3,4,True\n")
+    assert lcert_census.settled_fibers(str(csv_path)) == {(1, 2), (3, 4)}
+

@@ -108,9 +108,19 @@ class BiellipticQC:
         z = pari.subst(pari.truncate(L), "t", t)
         return -2 * (self._slog(z) - pari.subst(pari.truncate(G), "z", z)), z
 
-    def rho(self, i, Pi, Pj, near_O=None):
+    def _lam_Q(self, i):
+        if not hasattr(self, "_lamQ"):
+            self._lamQ = {}
+        if i not in self._lamQ:
+            self._lamQ[i] = self._lam_log(i, self.Q[i])[0]
+        return self._lamQ[i]
+
+    def rho(self, i, Pi, Pj, near_O=None, use_qpl=True):
         """rho_i from points Pi on E_i and Pj on E_j (series or numbers). near_O = (k, t): the point on E_k is near O and
-        is given by its formal parameter t instead (then Pk is ignored)."""
+        is given by its formal parameter t instead (then Pk is ignored).
+
+        When use_qpl=True and x(Pi) - x(Q_i) is a p-adic unit, uses the local quasi-parallelogram law
+        lam(Pi+Q) + lam(Pi-Q) = 2 lam(Q) + 2 lam(Pi) - 2 log(x(Pi) - x(Q)) (2 fewer _lam_log calls)."""
         pari, j = self.pari, 3 - i
         Ei, Q = self.E[i], self.Q[i]
         if near_O and near_O[0] == j:
@@ -127,32 +137,42 @@ class BiellipticQC:
             z = pari.subst(pari.truncate(L), "t", t)
             z_over_t = pari.subst(pari.truncate(L) / pari("t"), "t", t)
             u = pari.subst(pari("t^2") * (Xs - Q[0]), "t", t)
-            lam_q, _ = self._lam_log(i, Q)
+            lam_q = self._lam_Q(i)
             la_plus_lb = (2 * lam_q - 4 * self._slog(z_over_t) + 4 * pari.subst(pari.truncate(G), "z", z)
                           - 2 * self._slog(u))
             Li = z
         else:
-            _, Li = self._lam_log(i, Pi)
-            la_plus_lb = self._lam_log(i, pari.elladd(Ei, Pi, Q))[0] + self._lam_log(i, pari.ellsub(Ei, Pi, Q))[0]
+            li, Li = self._lam_log(i, Pi)
+            dx = Pi[0] - Q[0]
+            d0 = dx.polcoef(0) if str(pari.type(dx)) == "t_SER" else dx
+            if use_qpl and d0 != 0 and int(pari.valuation(d0, self.p)) == 0:
+                la_plus_lb = 2 * self._lam_Q(i) + 2 * li - 2 * self._slog(dx)
+            else:
+                la_plus_lb = self._lam_log(i, pari.elladd(Ei, Pi, Q))[0] + self._lam_log(i, pari.ellsub(Ei, Pi, Q))[0]
         return 2 * lj - la_plus_lb - 2 * self.c[j] * Lj**2 + 2 * self.c[i] * Li**2 + 2 * self.hQ[i]
 
-    def disks(self):
-        """Residue disks of X(Q_p) as (label, kind, data). kinds: 'affine' (x0 != 0), 'zero' (x = 0), 'inf'."""
+    def disks(self, use_symmetry=False):
+        """Residue disks of X(Q_p) as (label, kind, data). kinds: 'affine' (x0 != 0), 'zero' (x = 0), 'inf'.
+
+        When use_symmetry=True, uses the (x, y) -> (+-x, +-y) automorphisms of y^2 = x^6 + a4 x^4 + a2 x^2 + a0
+        to emit one representative per orbit (~4x fewer disks)."""
         pari, p = self.pari, self.p
         out = []
-        for x0 in range(p):
+        x_end = (p - 1) // 2 + 1 if use_symmetry else p
+        for x0 in range(x_end):
             fx = pari.subst(self.f, "x", x0) % p
             if fx == 0:
                 raise ValueError(f"Weierstrass disk at x = {x0} mod {p}: not handled; choose another p")
             if pari.kronecker(int(fx), p) != 1:
                 continue
             y0 = int(pari.sqrt(pari(f"Mod({int(fx)},{p})")).lift())
-            for s in (1, -1):
+            sgns = (1,) if use_symmetry else (1, -1)
+            for s in sgns:
                 out.append((f"x={x0},y={s * y0 % p}", "zero" if x0 == 0 else "affine", (x0, s * y0 % p)))
-        out += [("inf+", "inf", 1), ("inf-", "inf", -1)]
+        out += [("inf+", "inf", 1)] if use_symmetry else [("inf+", "inf", 1), ("inf-", "inf", -1)]
         return out
 
-    def rho_series(self, i, kind, data):
+    def rho_series(self, i, kind, data, use_qpl=True):
         """rho_i on a disk as a power series in T (T in Z_p)."""
         pari, p, n = self.pari, self.p, self.n
         T = pari("T") + pari(f"O(T^{self.terms})")
@@ -167,10 +187,10 @@ class BiellipticQC:
                 Y = -Y
             P1 = [X**2, Y]
             if kind == "affine":
-                return self.rho(i, *((P1, self._phi2(X, Y)) if i == 1 else (self._phi2(X, Y), P1)))
+                return self.rho(i, *((P1, self._phi2(X, Y)) if i == 1 else (self._phi2(X, Y), P1)), use_qpl=use_qpl)
             # x = 0 disk: phi2(z) near O, formal parameter t2 = -x/y on E2 = -(a0/X^2)/(a0 Y/X^3) = -X/Y
             t2 = -X / Y
-            return self.rho(i, *((P1, None) if i == 1 else (None, P1)), near_O=(2, t2))
+            return self.rho(i, *((P1, None) if i == 1 else (None, P1)), near_O=(2, t2), use_qpl=use_qpl)
         # infinity disks: u = 1/x = p*T, y = s * u^-3 * sqrt(1 + a4 u^2 + a2 u^4 + a0 u^6)
         s = data
         u = (pari(p) + pari(f"O({p}^{n + 5})")) * T
@@ -178,7 +198,7 @@ class BiellipticQC:
         # phi1(z) = (x^2, y) near O on E1 with t1 = -x^2/y = -u^-2 / (s u^-3 r) = -s u / r
         t1 = -s * u / r
         P2 = [self.a0 * u**2, s * self.a0 * r]            # phi2(z) = (a0/x^2, a0 y/x^3)
-        return self.rho(i, *((None, P2) if i == 1 else (P2, None)), near_O=(1, t1))
+        return self.rho(i, *((None, P2) if i == 1 else (P2, None)), near_O=(1, t1), use_qpl=use_qpl)
 
     def _phi2(self, X, Y):
         return [self.a0 / X**2, self.a0 * Y / X**3]

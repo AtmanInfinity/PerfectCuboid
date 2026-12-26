@@ -189,13 +189,19 @@ SPLIT_TERMS = int(float(os.environ.get("LCERT_SPLIT_TERMS", "2.6e9")))   # two c
 # with --memory-gb 6.5 such sums run one at a time, so the second core would otherwise be idle
 
 
-def run_sum(pari, E, N, B, Qd):
+def run_sum(pari, E, N, B, Qd, workers=None):
     """S and ABSUM from lcert.c: a_p from apgen.c (fast; docs/math/certified-l-values.md, 'Computing
     a_p') fed into lcert.c, or from PARI if apgen cannot settle some a_p. From SPLIT_TERMS terms on,
-    two apgen processes count chunks of primes at the same time; lcert.c reads the same a_p in the
-    same order either way, so the output is the same.
+    two apgen processes count chunks of primes at the same time (or LCERT_WORKERS when set and > 0);
+    lcert.c reads the same a_p in the same order either way, so the output is the same.
     Returns (stdout, stderr, returncode)."""
-    out = run_sum_apgen(pari, E, N, B, Qd, workers=2 if B >= SPLIT_TERMS else 1)
+    if workers is None:
+        env_w = os.environ.get("LCERT_WORKERS")
+        if env_w and int(env_w) > 0:
+            workers = int(env_w) if B >= CHUNK else 1
+        else:
+            workers = 2 if B >= SPLIT_TERMS else 1
+    out = run_sum_apgen(pari, E, N, B, Qd, workers=workers)
     return out if out is not None else run_sum_pari(pari, E, N, B, Qd)
 
 
@@ -209,8 +215,8 @@ def short_model_roots(pari, Em):
     return ["-r", *(str(int(r)) for r in roots)]
 
 
-CHUNK_PRIMES_SPAN = 125_000_000     # integers per apgen chunk: a killed sum loses at most this much counting
-SMALLJAC_FROM = 150_000_000         # chunks from here on are counted by sjgen.c (smalljac), when it builds
+CHUNK_PRIMES_SPAN = 100_000_000     # integers per apgen chunk: aligned with SMALLJAC_FROM so [100M,200M) uses sjgen
+SMALLJAC_FROM = 100_000_000         # chunks from here on are counted by sjgen.c (smalljac), when it builds
 VENDOR = os.path.join(os.path.dirname(HERE), "vendor", "smalljac")
 SMALLJAC_SOURCES = ("smalljac.c", "smalljactab.c", "jacorder.c", "jacstructure.c", "jac.c", "hecurve.c",
                     "hecurve1.c", "hecurve1x.c", "pointcount.c", "ffpoly.c", "ffpolyext.c", "ff.c", "ffext.c",

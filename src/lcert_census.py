@@ -80,13 +80,24 @@ def jobs_from(path):
     return sorted(jobs, key=lambda j: (COST[j[2]], j[0], j[1]))
 
 
+_SETTLED_CACHE = {}
+
+
 def settled_fibers(out_csv):
-    """Fibers with a certified curve in out_csv (empty if it does not exist yet)."""
+    """Fibers with a certified curve in out_csv (empty if it does not exist yet), cached by (mtime_ns, size)."""
     import os
-    if not os.path.exists(out_csv):
+    try:
+        st = os.stat(out_csv)
+    except FileNotFoundError:
         return set()
+    sig = (st.st_mtime_ns, st.st_size)
+    hit = _SETTLED_CACHE.get(out_csv)
+    if hit is not None and hit[0] == sig:
+        return hit[1]
     with open(out_csv, newline="") as f:
-        return {(int(r["m"]), int(r["n"])) for r in csv.DictReader(f) if r["certified"] == "True"}
+        res = {(int(r["m"]), int(r["n"])) for r in csv.DictReader(f) if r["certified"] == "True"}
+    _SETTLED_CACHE[out_csv] = (sig, res)
+    return res
 
 
 def terms_needed(jobs, cache_path):
@@ -147,10 +158,13 @@ def hold_machine_lock():
 
 
 def main():
+    import os
     ap = argparse.ArgumentParser(description="Certified L(E, 1) != 0 census via src/lcert.")
     ap.add_argument("jobs_csv")
     ap.add_argument("out_csv")
     ap.add_argument("--processes", type=int, default=2)
+    ap.add_argument("--apgen-workers", type=int, default=None,
+                    help="apgen/sjgen chunk worker threads per curve (sets LCERT_WORKERS)")
     ap.add_argument("--skip-settled", action="store_true",
                     help="skip curves of fibers that already have a certified curve in out_csv "
                          "(saves time only; src/fiber_status.py decides what is excluded)")
@@ -159,6 +173,8 @@ def main():
     ap.add_argument("--memory-gb", type=float, default=None,
                     help="start a job only while the running jobs' estimated memory fits")
     args = ap.parse_args()
+    if args.apgen_workers is not None:
+        os.environ["LCERT_WORKERS"] = str(args.apgen_workers)
     lock = hold_machine_lock()  # noqa: F841 - held until the process ends
     build(), build_apgen()     # read and compile the C sources once, here: every job inherits this snapshot
     jobs = jobs_from(args.jobs_csv)

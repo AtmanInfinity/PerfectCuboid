@@ -49,3 +49,39 @@ def test_pari_type_is_a_gen_not_a_str():
     pari = new_pari(10**7, 38)
     assert (pari.type(pari(0)) in ("t_INT", "t_FRAC")) is False
     assert str(pari.type(pari(0))) in ("t_INT", "t_FRAC")
+
+
+def test_quasi_parallelogram_matches_direct(setup):
+    """rho_series with use_qpl=True matches direct Pi+Q, Pi-Q evaluation coefficient-for-coefficient."""
+    pari, p, qc, _ = setup
+    for label, kind, data in qc.disks(use_symmetry=True):
+        if kind != "affine":
+            continue
+        for i in qc.which_rho(kind):
+            fast = qc.rho_series(i, kind, data, use_qpl=True)
+            ref = qc.rho_series(i, kind, data, use_qpl=False)
+            for k in range(qc.terms - 1):
+                d = fast.polcoef(k) - ref.polcoef(k)
+                assert d == 0 or int(pari.valuation(d, p)) >= qc.n, (label, i, k, d)
+
+
+def test_disks_symmetry_invariance(setup):
+    """disks(use_symmetry=True) emits ~1/4 of the disks and rho matches across (+-x0, +-y0) orbits."""
+    pari, p, qc, _ = setup
+    full = qc.disks(use_symmetry=False)
+    sym = qc.disks(use_symmetry=True)
+    assert len(sym) < len(full) and len(full) <= 4 * len(sym)
+    for _, kind, data in sym:
+        if kind != "affine":
+            continue
+        x0, y0 = data
+        base = qc.rho_series(1, kind, (x0, y0))
+        # (x, -y) fixes the disk coordinate T; (-x, +-y) sends x0 + pT to (p - x0) + p(-1 - T)
+        for alt, T_map in (((x0, (-y0) % p), pari("T")),
+                           (((-x0) % p, y0), pari("-1 - T")),
+                           (((-x0) % p, (-y0) % p), pari("-1 - T"))):
+            other = qc.rho_series(1, kind, alt)
+            other_0 = pari.subst(pari.truncate(other), "T", T_map).polcoef(0)
+            d = base.polcoef(0) - other_0
+            assert d == 0 or int(pari.valuation(d, p)) >= qc.n, (data, alt, d)
+

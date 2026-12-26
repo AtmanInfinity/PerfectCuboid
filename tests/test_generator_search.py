@@ -51,3 +51,15 @@ def test_wanted_skips_solved_and_single_rank1():
                {"m": 2, "n": 1, "curves": {"d": {"lo": 1, "hi": 1, "points": False},
                                            "e": {"lo": 0, "hi": 2, "points": False}}}]
     assert gs.wanted(scanned, T()) == [(1, 1, "a")]
+
+
+def test_rank_entry_tightens_via_ellisomat():
+    """On (40, 1) X_muv, _rank_entry tightens bounds across the isogeny class to rank (1, 1)."""
+    from covering_qc import build_quotients, curve_spec
+    pari = new_pari(10**8, 38)
+    c, roots, _, _ = curve_spec(40, 1, "X_muv")
+    _, E1m, _, _, E2m, _ = build_quotients(pari, c, roots)
+    for E in (E1m, E2m):
+        entry = gs._rank_entry(pari, E)
+        assert entry["lo"] == entry["hi"] == 1
+

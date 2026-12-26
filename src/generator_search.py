@@ -34,6 +34,7 @@ import json
 import math
 import os
 import queue
+import shutil
 import subprocess
 import threading
 import time
@@ -50,15 +51,36 @@ GEN_FIELDS = ["m", "n", "curve", "x", "y", "height", "route"]
 JOB_FIELDS = ["m", "n", "family", "p", "prec", "terms", "sat_B", "effort", "sieve_primes", "excluded"]
 MAGMA_CODE = """SetClassGroupBounds("GRH");
 E:=EllipticCurve(%s);
-T,mp:=TwoDescent(E : RemoveTorsion:=true);
+cands:=[E] cat [C : C in IsogenousCurves(E) | not IsIsomorphic(C,E)];
 found:=false;
-for i in [1..#T] do F:=FourDescent(T[i]);
-  for D in F do pts:=PointSearch(D, %d);
-    if #pts gt 0 then E1,m:=AssociatedEllipticCurve(D); b,iso:=IsIsomorphic(E1,E);
-      P:=iso(m(pts[1])); if Order(P) eq 0 then printf "POINT %%o %%o\\n", P[1], P[2]; found:=true; break; end if; end if;
-  end for; if found then break; end if; end for;
+for C in cands do
+  T,mp:=TwoDescent(C : RemoveTorsion:=true);
+  for i in [1..#T] do F:=FourDescent(T[i]);
+    for D in F do pts:=PointSearch(D, %d);
+      if #pts gt 0 then E1,m:=AssociatedEllipticCurve(D); b,iso:=IsIsomorphic(E1,C);
+        P:=iso(m(pts[1]));
+        if C ne E then _,phi:=IsIsogenous(C,E); P:=phi(P); end if;
+        if Order(P) eq 0 then printf "POINT %%o %%o\\n", P[1], P[2]; found:=true; break; end if;
+      end if;
+    end for; if found then break; end if;
+  end for; if found then break; end if;
+end for;
 if not found then print "NONE"; end if;"""
-DEFAULT_RATPOINTS = os.environ.get("RATPOINTS", "/home/claude/ext/ratpoints/ratpoints")
+
+
+def _default_ratpoints():
+    for cand in (
+        os.environ.get("RATPOINTS"),
+        shutil.which("ratpoints"),
+        "/home/antigravity/ext/ratpoints/ratpoints",
+        "/home/claude/ext/ratpoints/ratpoints",
+    ):
+        if cand and os.path.exists(cand):
+            return cand
+    return "/home/claude/ext/ratpoints/ratpoints"
+
+
+DEFAULT_RATPOINTS = _default_ratpoints()
 
 
 def _jsonl(path):
@@ -116,6 +138,24 @@ class Table:
         return True
 
 
+def _rank_entry(pari, E):
+    """{'lo', 'hi', 'points'} for E, tightening bounds via ellisomat when ellrank(E, 1) leaves lo < hi."""
+    pari.setrand(1)
+    rk = pari.ellrank(E, 1)
+    lo, hi = int(rk[0]), int(rk[1])
+    has_pt = len(rk) > 3 and len(rk[3]) > 0
+    if lo < hi:
+        for e in list(pari.ellisomat(E)[0])[1:]:
+            C = pari.ellinit(e[0])
+            pari.setrand(1)
+            rkc = pari.ellrank(C, 1)
+            lo = max(lo, int(rkc[0]))
+            hi = min(hi, int(rkc[1]))
+            if lo == hi:
+                break
+    return {"lo": lo, "hi": hi, "points": has_pt}
+
+
 def scan(pari, fibers, path):
     """Rank bounds and ellrank points of every quotient, one JSON line per fiber (resumable)."""
     done = {(r["m"], r["n"]): r for r in _jsonl(path)}
@@ -130,9 +170,7 @@ def scan(pari, fibers, path):
                 k = key_of(E)
                 if k in curves:
                     continue
-                pari.setrand(1)
-                rk = pari.ellrank(E, 1)
-                curves[k] = {"lo": int(rk[0]), "hi": int(rk[1]), "points": len(rk) > 3 and len(rk[3]) > 0}
+                curves[k] = _rank_entry(pari, E)
         row = {"m": m, "n": n, "curves": curves}
         _append(path, row)
         done[(m, n)] = row
