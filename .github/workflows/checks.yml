@@ -21,7 +21,7 @@ jobs:
             -c conda-forge python=3.13 pari=2.19.1 cypari2 cysignals
             jsonschema pyyaml frictionless ruff pytest pip
       - name: Install semantic and licensing validators
-        run: pip install --no-input reuse roc-validator pyshacl rdflib
+        run: pip install --no-input reuse roc-validator pyshacl rdflib pytest-xdist
       - name: PARI version
         run: python3 -c "import cypari2; v = cypari2.Pari().version(); print(v); assert tuple(v) == (2, 19, 1)"
       - name: layout
@@ -47,7 +47,7 @@ jobs:
       - name: code style
         run: ruff check --target-version py313 src tests tools   # CI runs Python 3.13
       - name: Tests
-        run: PYTHONPATH=src python3 -m pytest -q tests
+        run: PYTHONPATH=src python3 -m pytest -q -n auto tests
   commits:
     runs-on: ubuntu-latest
     steps:

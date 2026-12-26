@@ -126,9 +126,10 @@ def test_cross_qc_and_dual_t2_live_replays(pari) -> None:
     U1, V1, W1 = sides(104, 23)
     _, Em1a, _, _, _ = pm_curve(pari, U1, V1, W1, "e_plus")
     _, Em1b, _ = ij_curve(pari, U1, V1, W1, "uv")
+    pari.setrand(1)
     u1a, G1a, _ = find_saturated_generator(pari, Em1a, max_effort=2, sat_B=100)
     u1b, G1b, _ = find_saturated_generator(pari, Em1b, max_effort=0, sat_B=100)
-    assert (u1a, u1b) == (1, 1)
+    assert (u1a, u1b) == (1, 1) and G1a is not None and G1b is not None
     res1 = CrossQC(pari, U1, V1, W1, "e_plus", "uv", 11, sat_B=100, gens={1: G1a, 2: G1b}).solve()
     assert res1["excluded"] is True
     assert res1["final_surv"] == 0
@@ -136,9 +137,10 @@ def test_cross_qc_and_dual_t2_live_replays(pari) -> None:
     U2, V2, W2 = sides(109, 38)
     _, Em2a, _ = ij_curve(pari, U2, V2, W2, "uw")
     _, Em2b, _ = e2b_curve(pari, U2, V2, W2)
+    pari.setrand(1)
     u2a, G2a, _ = find_saturated_generator(pari, Em2a, max_effort=0, sat_B=100)
     u2b, G2b, _ = find_saturated_generator(pari, Em2b, max_effort=1, sat_B=100)
-    assert (u2a, u2b) == (1, 1)
+    assert (u2a, u2b) == (1, 1) and G2a is not None and G2b is not None
     res2 = DualT2QC(pari, U2, V2, W2, "uw", 11, sat_B=100, gens={1: G2a, 2: G2b}).solve()
     assert res2["excluded"] is True
     assert res2["final_surv"] == 0

@@ -37,7 +37,7 @@ fi
 # Required: PARI through cypari2 (its wheel ships PARI 2.19.1), and the check tools.
 "${PIP[@]}" \
     "cypari2==2.2.9" \
-    "pytest==9.1.1" "ruff==0.17.7" "reuse==6.3.0" \
+    "pytest==9.1.1" "pytest-xdist==3.9.0" "ruff==0.17.7" "reuse==6.3.0" \
     "jsonschema==4.26.0" "frictionless==5.21.0" "pyshacl==0.40.2" "rdflib==7.6.0" \
     "roc-validator==0.14.0" "PyYAML==6.0.3" "matplotlib==3.11.2" "sympy==1.14.0"
 

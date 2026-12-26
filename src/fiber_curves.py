@@ -148,13 +148,15 @@ def l_value(pari, E):
     return str(v), abs(float(v)) < 1e-20, time.time() - t
 
 
-def _child(work, job, queue):
+def _child(work, job, conn):
     import traceback
     try:
-        queue.put(("ok", work(job)))
+        conn.send(("ok", work(job)))
     except Exception as e:  # noqa: BLE001 -- recorded, never swallowed: logged and written as an error row
-        queue.put(("error", f"{type(e).__name__}: {e}".splitlines()[0][:300] + " | " +
+        conn.send(("error", f"{type(e).__name__}: {e}".splitlines()[0][:300] + " | " +
                    traceback.format_exc().strip().splitlines()[-2].strip()[:200]))
+    finally:
+        conn.close()
 
 
 def _versions():
@@ -239,6 +241,7 @@ def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadl
     import json as _json
     import multiprocessing as mp
     import sys
+    from multiprocessing.connection import wait
     log = log or out + ".log.jsonl"
     lock = open(out + ".lock", "w")  # noqa: SIM115 -- held for the whole run: one writer per output
     try:
@@ -291,26 +294,49 @@ def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadl
                     if capacity is not None and running and sum(weights.values()) + wt > capacity:
                         break                                  # wait until enough jobs finish
                     todo.pop(0)
-                    q = mp.Queue()
-                    proc = mp.Process(target=_child, args=(work, job, q))
+                    recv_c, send_c = mp.Pipe(duplex=False)
+                    proc = mp.Process(target=_child, args=(work, job, send_c))
                     proc.start()
-                    running[proc] = (job, q, time.time())
+                    send_c.close()                             # parent detects EOF immediately if child dies
+                    running[proc] = (job, recv_c, time.time())
                     weights[proc] = wt
-                time.sleep(0.2)
-                for proc, (job, q, start) in list(running.items()):
+                ready = set()
+                if running:
+                    timeout_w = 0.2
+                    if deadline:
+                        earliest = min(start + deadline for _, _, start in running.values())
+                        timeout_w = max(0.0, min(timeout_w, earliest - time.time()))
+                    ready = set(wait([c for _, c, _ in running.values()], timeout=timeout_w))
+                for proc, (job, conn, start) in list(running.items()):
                     outcome, row, detail = None, None, ""
-                    if not q.empty():
-                        status, payload = q.get()
-                        if status == "ok":
-                            outcome, row = "ok", payload
-                        else:
-                            outcome, detail = "error", payload
-                    elif not proc.is_alive():
-                        attempts[job] = attempts.get(job, 0) + 1
-                        if attempts[job] <= retries:
+                    if conn in ready or conn.poll(0):
+                        try:
+                            status, payload = conn.recv()
+                        except EOFError:
+                            attempts[job] = attempts.get(job, 0) + 1
+                            conn.close()
                             proc.join()
                             del running[proc]
                             weights.pop(proc, None)
+                            if attempts[job] <= retries:
+                                todo.insert(0, job)
+                                counts["retried"] += 1
+                                event("retry", job=job, exitcode=proc.exitcode, attempt=attempts[job])
+                                continue
+                            outcome, detail = "error", f"process died, exit code {proc.exitcode}"
+                            # fall through to record error row
+                        else:
+                            if status == "ok":
+                                outcome, row = "ok", payload
+                            else:
+                                outcome, detail = "error", payload
+                    elif not proc.is_alive():
+                        attempts[job] = attempts.get(job, 0) + 1
+                        conn.close()
+                        proc.join()
+                        del running[proc]
+                        weights.pop(proc, None)
+                        if attempts[job] <= retries:
                             todo.insert(0, job)
                             counts["retried"] += 1
                             event("retry", job=job, exitcode=proc.exitcode, attempt=attempts[job])
@@ -321,9 +347,11 @@ def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadl
                         outcome, detail = "timeout", f"deadline {deadline} s"
                     else:
                         continue
-                    proc.join()
-                    del running[proc]
-                    weights.pop(proc, None)
+                    if proc in running:
+                        conn.close()
+                        proc.join()
+                        del running[proc]
+                        weights.pop(proc, None)
                     in_a_row = 0 if outcome == "ok" else in_a_row + 1
                     if outcome != "ok" and on_timeout:
                         row = on_timeout(job, outcome)
@@ -335,13 +363,15 @@ def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadl
                     event("job", job=job, outcome=outcome, seconds=round(time.time() - start, 1), detail=detail)
                     finished = counts["ok"] + counts["timeout"] + counts["error"]
                     if fail_fast and finished == fail_fast and counts["ok"] == 0:
-                        for p in running:
+                        for p, (_, c, _) in running.items():
                             p.kill()
+                            c.close()
                         event("abort", reason=f"first {fail_fast} jobs all failed", counts=counts)
                         raise SystemExit(f"first {fail_fast} jobs all failed; see {log}")
                     if max_failures_in_a_row and in_a_row >= max_failures_in_a_row:
-                        for p in running:
+                        for p, (_, c, _) in running.items():
                             p.kill()
+                            c.close()
                         event("abort", reason=f"{in_a_row} jobs in a row failed", counts=counts)
                         raise SystemExit(f"{in_a_row} jobs in a row failed (last: {detail[:200]}); see {log}")
                     if finished % progress == 0:

@@ -5,6 +5,7 @@
 
 Stops at the first failing check and prints what failed.
 """
+import importlib.util
 import subprocess
 import sys
 from pathlib import Path
@@ -30,9 +31,12 @@ CHECKS = [
 
 
 def main(argv: list[str]) -> int:
+    use_xdist = importlib.util.find_spec("xdist") is not None
     for name, cmd in CHECKS:
         if name == "tests" and "--no-tests" in argv:
             continue
+        if name == "tests" and use_xdist:
+            cmd = ["sh", "-c", "PYTHONPATH=src python3 -m pytest -q -n auto tests"]
         r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, check=False)
         tail = (r.stdout + r.stderr).strip().splitlines()[-1:] or [""]
         print(f"{'ok  ' if r.returncode == 0 else 'FAIL'} {name}: {tail[0]}")

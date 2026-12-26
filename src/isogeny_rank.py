@@ -14,7 +14,6 @@ Output: one CSV row per candidate curve, written as computed; an interrupted run
     PYTHONPATH=src python3 src/isogeny_rank.py fibers.csv pair_census.csv e2_census.csv out.csv
 """
 import csv
-import sys
 
 from fiber_curves import (
     e2_curve,
@@ -66,5 +65,13 @@ def work(job):
 
 
 if __name__ == "__main__":
-    jobs = candidates(read_fibers(sys.argv[1]), sys.argv[2], sys.argv[3])
-    run_resumable(jobs, ("m", "n", "curve"), work, sys.argv[4], FIELDS, processes=2, progress=100)
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("fibers_csv")
+    ap.add_argument("pair_census")
+    ap.add_argument("e2_census")
+    ap.add_argument("out_csv")
+    ap.add_argument("--processes", type=int, default=2)
+    args = ap.parse_args()
+    jobs = candidates(read_fibers(args.fibers_csv), args.pair_census, args.e2_census)
+    run_resumable(jobs, ("m", "n", "curve"), work, args.out_csv, FIELDS, processes=args.processes, progress=100)

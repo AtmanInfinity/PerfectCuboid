@@ -13,8 +13,6 @@ Output: one CSV row per fiber, written as computed; an interrupted run resumes.
 An optional fourth argument, a CSV with columns m, n, restricts the run to those fibers (for
 example a random sample used to time a new range before running all of it).
 """
-import sys
-
 from fiber_curves import (
     PAIRS,
     conductor,
@@ -49,8 +47,16 @@ def work(mn):
 
 
 if __name__ == "__main__":
-    jobs = fibers(int(sys.argv[1]), int(sys.argv[2]))
-    if len(sys.argv) > 4:
-        keep = set(read_fibers(sys.argv[4]))
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("m1", type=int)
+    ap.add_argument("m2", type=int)
+    ap.add_argument("out_csv")
+    ap.add_argument("fibers_csv", nargs="?")
+    ap.add_argument("--processes", type=int, default=2)
+    args = ap.parse_args()
+    jobs = fibers(args.m1, args.m2)
+    if args.fibers_csv:
+        keep = set(read_fibers(args.fibers_csv))
         jobs = [j for j in jobs if j in keep]
-    run_resumable(jobs, ("m", "n"), work, sys.argv[3], FIELDS, processes=2, progress=250)
+    run_resumable(jobs, ("m", "n"), work, args.out_csv, FIELDS, processes=args.processes, progress=250)

@@ -9,8 +9,6 @@ Output: one CSV row per fiber, written as computed; an interrupted run resumes.
 
     PYTHONPATH=src python3 src/e2_census.py fibers.csv out.csv
 """
-import sys
-
 from fiber_curves import (
     conductor,
     e2_curve,
@@ -58,4 +56,10 @@ def work(mn):
 
 
 if __name__ == "__main__":
-    run_resumable(read_fibers(sys.argv[1]), ("m", "n"), work, sys.argv[2], FIELDS)
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("fibers_csv")
+    ap.add_argument("out_csv")
+    ap.add_argument("--processes", type=int, default=1)
+    args = ap.parse_args()
+    run_resumable(read_fibers(args.fibers_csv), ("m", "n"), work, args.out_csv, FIELDS, processes=args.processes)
