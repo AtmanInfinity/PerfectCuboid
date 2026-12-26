@@ -33,9 +33,35 @@ def isogeny_class(pari, E):
     return list(pari("(E)->apply(c->ellinit(c), ellisomat(E,,1)[1])")(E))
 
 
-def class_rank_bounds(pari, E, seconds=TIMEOUT_S):
-    """2-descent upper bounds on every curve of the isogeny class of E (-1 = timeout)."""
-    return [rank_bounds(pari, Ec, seconds)[1] for Ec in isogeny_class(pari, E)]
+def class_rank_bounds(pari, E, seconds=TIMEOUT_S, stop_on_zero=False):
+    """2-descent upper bounds on every curve of the isogeny class of E (-1 = timeout).
+
+    When stop_on_zero=True, stop as soon as any isogenous curve achieves upper bound 0."""
+    ups = []
+    for Ec in isogeny_class(pari, E):
+        up = rank_bounds(pari, Ec, seconds)[1]
+        ups.append(up)
+        if stop_on_zero and up == 0:
+            break
+    return ups
+
+
+def isogeny_rank_prescreen(pari, E, effort=1, seconds=15):
+    """Fast (lower, upper) rank bound across the Q-isogeny class of E with early exit.
+
+    Stops as soon as any isogenous curve proves rank >= 1 (lower >= 1, implying L(E, 1) = 0)
+    or rank == 0 (upper == 0). Returns (best_lower, best_upper), with -1 if no finite upper
+    bound finished before timeout."""
+    best_lo, best_hi = 0, None
+    for Ec in isogeny_class(pari, E):
+        lo, up = rank_bounds(pari, Ec, seconds, effort=effort)
+        if lo >= 0 and lo > best_lo:
+            best_lo = lo
+        if up >= 0 and (best_hi is None or up < best_hi):
+            best_hi = up
+        if best_lo >= 1 or best_hi == 0:
+            break
+    return best_lo, -1 if best_hi is None else best_hi
 
 
 def candidates(fibers, pair_census, e2_census):
@@ -55,23 +81,27 @@ def candidates(fibers, pair_census, e2_census):
     return sorted(out)
 
 
-def work(job):
+def work(job, stop_on_zero=False):
     m, n, curve = job
     pari = new_pari()
     E = e2_curve(pari, m, n, "e2b") if curve == "e2b" else pair_curve(pari, m, n, curve)
-    ups = class_rank_bounds(pari, E)
+    ups = class_rank_bounds(pari, E, stop_on_zero=stop_on_zero)
     return {"m": m, "n": n, "curve": curve, "class_size": len(ups), "upper_bounds": " ".join(map(str, ups)),
             "rank0": 0 in ups}
 
 
 if __name__ == "__main__":
     import argparse
+    from functools import partial
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("fibers_csv")
     ap.add_argument("pair_census")
     ap.add_argument("e2_census")
     ap.add_argument("out_csv")
     ap.add_argument("--processes", type=int, default=2)
+    ap.add_argument("--stop-on-zero", action="store_true",
+                    help="stop scanning an isogeny class once a curve reaches upper bound 0")
     args = ap.parse_args()
     jobs = candidates(read_fibers(args.fibers_csv), args.pair_census, args.e2_census)
-    run_resumable(jobs, ("m", "n", "curve"), work, args.out_csv, FIELDS, processes=args.processes, progress=100)
+    run_resumable(jobs, ("m", "n", "curve"), partial(work, stop_on_zero=args.stop_on_zero),
+                  args.out_csv, FIELDS, processes=args.processes, progress=100)

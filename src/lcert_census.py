@@ -138,6 +138,57 @@ def skip_settled(jobs, out_csv):
     return kept
 
 
+def read_open_fibers(path):
+    """Read open (m, n) fibers from either an m,n CSV or a fiber_status.py CSV (m,n,settled_by)."""
+    with open(path, newline="") as f:
+        rows = list(csv.DictReader(f))
+    if not rows:
+        return set()
+    if "settled_by" in rows[0]:
+        return {(int(r["m"]), int(r["n"])) for r in rows if not r["settled_by"].strip()}
+    return {(int(r["m"]), int(r["n"])) for r in rows}
+
+
+def filter_open(jobs, open_set, out_csv):
+    """Keep finished jobs in out_csv and jobs whose fiber is in open_set."""
+    import os
+    done = set()
+    if os.path.exists(out_csv):
+        with open(out_csv, newline="") as f:
+            done = {(int(r["m"]), int(r["n"]), r["curve"]) for r in csv.DictReader(f)}
+    kept = [j for j in jobs if j in done or (j[0], j[1]) in open_set]
+    print(f"open-filter: {len(jobs) - len(kept)} curves of already-settled fibers skipped")
+    return kept
+
+
+def prescreen_jobs(jobs, out_csv, effort=1, seconds=15):
+    """Drop unfinished jobs whose Q-isogeny class already proves rank >= 1 via ellisomat+ellrank."""
+    import os
+    from isogeny_rank import isogeny_rank_prescreen
+
+    done = set()
+    if os.path.exists(out_csv):
+        with open(out_csv, newline="") as f:
+            done = {(int(r["m"]), int(r["n"]), r["curve"]) for r in csv.DictReader(f)}
+    pari = new_pari()
+    kept, skipped_pos, proved_zero = [], 0, 0
+    for j in jobs:
+        if j in done:
+            kept.append(j)
+            continue
+        E = pari.ellminimalmodel(curve_for(pari, *j))
+        lo, up = isogeny_rank_prescreen(pari, E, effort=effort, seconds=seconds)
+        if lo >= 1:
+            skipped_pos += 1
+            continue
+        if up == 0:
+            proved_zero += 1
+        kept.append(j)
+    print(f"prescreen (effort={effort}): skipped {skipped_pos}/{skipped_pos + len(kept) - len([j for j in jobs if j in done])} "
+          f"curves with proved rank >= 1 (L(E,1)=0), {proved_zero} proved rank 0, {len(kept) - len([j for j in jobs if j in done])} remaining")
+    return kept
+
+
 def hold_machine_lock():
     """Refuse to start while another census run is active on this machine (fail fast).
 
@@ -168,6 +219,12 @@ def main():
     ap.add_argument("--skip-settled", action="store_true",
                     help="skip curves of fibers that already have a certified curve in out_csv "
                          "(saves time only; src/fiber_status.py decides what is excluded)")
+    ap.add_argument("--open", dest="open_csv", default=None,
+                    help="keep only fibers present in this open-fibers CSV (m,n) or fiber_status CSV (empty settled_by)")
+    ap.add_argument("--prescreen", action="store_true",
+                    help="run fast ellisomat+ellrank prescreen and skip curves with proved rank >= 1 (L(E,1)=0)")
+    ap.add_argument("--prescreen-effort", type=int, default=1,
+                    help="ellrank effort level for --prescreen (default: 1)")
     ap.add_argument("--cheapest-first", action="store_true",
                     help="run the curves needing the fewest terms first (order only)")
     ap.add_argument("--memory-gb", type=float, default=None,
@@ -178,8 +235,12 @@ def main():
     lock = hold_machine_lock()  # noqa: F841 - held until the process ends
     build(), build_apgen()     # read and compile the C sources once, here: every job inherits this snapshot
     jobs = jobs_from(args.jobs_csv)
+    if args.open_csv:
+        jobs = filter_open(jobs, read_open_fibers(args.open_csv), args.out_csv)
     if args.skip_settled:
         jobs = skip_settled(jobs, args.out_csv)
+    if args.prescreen:
+        jobs = prescreen_jobs(jobs, args.out_csv, effort=args.prescreen_effort)
     weight = None
     if args.cheapest_first or args.memory_gb:
         import os

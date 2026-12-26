@@ -48,7 +48,7 @@ def best_sums(paths):
     return {k: v[1] for k, v in best.items()}
 
 
-def work(job, sums=None):
+def work(job, sums=None, prescreen=False, prescreen_effort=1):
     m, n, curve = job
     pari = new_pari()
     E = pari.ellinit(pari.ellminimalmodel(curve_for(pari, m, n, curve)))
@@ -56,6 +56,11 @@ def work(job, sums=None):
     tors = int(pari.elltors(E)[0])
     N = int(pari.ellglobalred(E)[0])
     usable = w == 1 and tors == EXPECTED_TORSION[curve]
+    if usable and prescreen:
+        from isogeny_rank import isogeny_rank_prescreen
+        lo, _ = isogeny_rank_prescreen(pari, E, effort=prescreen_effort)
+        if lo >= 1:
+            usable = False
     s = (sums or {}).get(job)
     return {"m": m, "n": n, "curve": curve, "root_number": w, "torsion": tors,
             "required_torsion": EXPECTED_TORSION[curve], "conductor": N, "terms_needed": terms_for(N, 1e-3),
@@ -69,13 +74,19 @@ def main():
     ap.add_argument("out_csv")
     ap.add_argument("--lcert", nargs="*", default=[])
     ap.add_argument("--processes", type=int, default=2)
+    ap.add_argument("--prescreen", action="store_true",
+                    help="mark rank0_route=False when ellisomat+ellrank proves rank >= 1")
+    ap.add_argument("--prescreen-effort", type=int, default=1,
+                    help="ellrank effort level for --prescreen (default: 1)")
     args = ap.parse_args()
     from functools import partial
     with open(args.fibers_csv, newline="") as f:
         fibs = [(int(r["m"]), int(r["n"])) for r in csv.DictReader(f)]
     jobs = [(m, n, c) for m, n in fibs for c in CURVES]
-    run_resumable(jobs, ("m", "n", "curve"), partial(work, sums=best_sums(args.lcert)), args.out_csv, FIELDS,
-                  processes=args.processes, progress=100, deadline=600)
+    run_resumable(jobs, ("m", "n", "curve"),
+                  partial(work, sums=best_sums(args.lcert), prescreen=args.prescreen,
+                          prescreen_effort=args.prescreen_effort),
+                  args.out_csv, FIELDS, processes=args.processes, progress=100, deadline=600)
 
 
 if __name__ == "__main__":
