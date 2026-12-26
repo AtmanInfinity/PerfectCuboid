@@ -22,17 +22,17 @@
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "3cf5238dc856515320cdcc569b6f55e49fd84dffb4159d1dd8779560fa11deba"
+      "sha256": "e62b2afb8ddb197afc4da95457197cdca196487c4b870c7d2d191d014c52a7db"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/provenance/prov.jsonld",
-      "sha256": "f87fd3f2dd2fa63d3aeaf29c639bbc6a4d3dac48a978ae11f523ac3f24b762ca"
+      "sha256": "d535d4a559690ce8b6ef0471eb7e0580e270bc5c07779aa3de4f32435b64a200"
     },
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "e56b5ca08872df3d1b60e69260c6a284aac8ba7072161b0637a9f228498862b4"
+      "sha256": "4a75a0e2d7cea35caa6978f798763b898f84d2b4baf02df2fb68bf8f2c5bd9dd"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -186,7 +186,7 @@
     {
       "id": "descent-cert",
       "path": "src/descent_cert.py",
-      "sha256": "0e1ad74a052168ab839cfa2efe0dd1ad2042675184efd14503ddf253c010ed16",
+      "sha256": "369694189a15382ed6709f2babf3f33d872436353fa0849a65a203764c65af3d",
       "category": "verification",
       "invocation": "PYTHONPATH=src python3 src/descent_cert.py --certify-census OUT.csv",
       "purpose": "PARI-free positive-witness 2-Selmer rank-zero certificate generator and verifier."
@@ -1357,7 +1357,7 @@
   },
   "ledger_summary": {
     "path": "results/ledger.json",
-    "sha256": "00df0d27a01fa11dfc2dd471e120b9bdcd8db127b3fae00d0d2c1ac10c4cff23",
+    "sha256": "7ee28f39be84d485a76226d3a48030f87d2384e7d56d8e5d001cc68ae26c8fa5",
     "total_results": 46,
     "latest_id": "R-046",
     "by_status": {

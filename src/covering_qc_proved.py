@@ -193,10 +193,16 @@ def main(argv=None):
         os.environ[GEN_ENV] = x.generators
     key = ("m", "n", "family", "p") if x.candidates else ("m", "n", "family")
 
+    excluded_cache = [None, set()]
+
     def skip(job):
         if x.candidates and os.path.exists(x.out):
-            done = {(int(r["m"]), int(r["n"])) for r in _rows(x.out) if r["excluded"] == "True"}
-            if (job[0], job[1]) in done:
+            st = os.stat(x.out)
+            sig = (st.st_mtime_ns, st.st_size)
+            if excluded_cache[0] != sig:
+                excluded_cache[1] = {(int(r["m"]), int(r["n"])) for r in _rows(x.out) if r["excluded"] == "True"}
+                excluded_cache[0] = sig
+            if (job[0], job[1]) in excluded_cache[1]:
                 return "fiber already excluded"
         return None
 

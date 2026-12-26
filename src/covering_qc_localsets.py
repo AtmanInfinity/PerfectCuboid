@@ -30,11 +30,10 @@ TAMAGAWA_N = True  # n = c_q(E): valid for points of E(Q_q), the only ones evalu
 Q2K = 0  # > 0: only q = 2, every odd u mod 2^K (set by --q2-depth)
 
 
-def vq(x, q):
-    x = Fraction(x)
-    if x == 0:
+def _vq_int(a, b, q):
+    if a == 0:
         return 10**9
-    v, a, b = 0, x.numerator, x.denominator
+    v = 0
     while a % q == 0:
         a //= q
         v += 1
@@ -44,60 +43,106 @@ def vq(x, q):
     return v
 
 
+def vq(x, q):
+    if not isinstance(x, Fraction):
+        x = Fraction(x)
+    return _vq_int(x.numerator, x.denominator, q)
+
+
+def _is_sq_int(a, b, q):
+    """Exact check whether nonzero a/b is a square in Q_q."""
+    if a == 0:
+        return False
+    v = 0
+    while a % q == 0:
+        a //= q
+        v += 1
+    while b % q == 0:
+        b //= q
+        v -= 1
+    if v & 1:
+        return False
+    if q == 2:
+        return (a * b) & 7 == 1
+    return pow((a % q) * pow(b % q, -1, q) % q, (q - 1) // 2, q) == 1
+
+
 def is_sq(a, q):
     """a in Q, nonzero, is a square in Q_q."""
-    v = vq(a, q)
-    if v % 2:
-        return False
-    a = Fraction(a) / Fraction(q) ** v
-    if q == 2:
-        return (a.numerator * a.denominator) % 8 == 1
-    return pow(a.numerator % q * pow(a.denominator % q, -1, q) % q, (q - 1) // 2, q) == 1
+    if not isinstance(a, Fraction):
+        a = Fraction(a)
+    return _is_sq_int(a.numerator, a.denominator, q)
 
 
 def leg(a, q):
     return pow(a % q, (q - 1) // 2, q) == 1
 
 
-def realised_reps(q, z, t, pts, cc):
+def realised_reps(q, z, t, pts, cc, _cl=None, _c_info=None):
     """Exhaustive over u mod q (q odd): one u for each V(s) of s = z + q^t u that a point of X(Q_q) can
     have (s and c prod(s - r_i) squares; leading unit residues decide, by Hensel). u with a cancellation
     (v(s - r) > t) is skipped: those s are enumerated around r itself."""
-    cl = []
-    for r in pts:  # pts = (0, r1, r2, r3)
-        d = z - r
-        if d == 0:
-            cl.append(None)
-        else:
-            vd = vq(d, q)
-            du = d / Fraction(q) ** vd
-            cl.append((vd, du.numerator % q * pow(du.denominator % q, -1, q) % q))
-    vc = vq(cc, q)
-    cu = cc / Fraction(q) ** vc
-    cres = cu.numerator % q * pow(cu.denominator % q, -1, q) % q
-    reps = {}
-    for u in range(1, q):
-        V, R, ok = [], [], True
-        for c_ in cl:
-            if c_ is None or c_[0] > t:
-                V.append(t)
-                R.append(u)
-            elif c_[0] < t:
-                V.append(c_[0])
-                R.append(c_[1])
+    if _cl is None:
+        cl = []
+        for r in pts:  # pts = (0, r1, r2, r3)
+            d = z - r
+            if d == 0:
+                cl.append(None)
             else:
-                w = (c_[1] + u) % q
-                if w == 0:
-                    ok = False
-                    break
-                V.append(t)
-                R.append(w)
-        if not ok:
+                vd = vq(d, q)
+                du = d / Fraction(q) ** vd if vd >= 0 else d * Fraction(q) ** (-vd)
+                cl.append((vd, du.numerator % q * pow(du.denominator % q, -1, q) % q))
+    else:
+        cl = _cl
+    if _c_info is None:
+        vc = vq(cc, q)
+        cu = cc / Fraction(q) ** vc if vc >= 0 else cc * Fraction(q) ** (-vc)
+        cres = cu.numerator % q * pow(cu.denominator % q, -1, q) % q
+    else:
+        vc, cres = _c_info
+    half = (q - 1) // 2
+    v_fixed = [None if c_ is None else (c_[0] if c_[0] < t else None) for c_ in cl]
+    r_fixed = [None if c_ is None else (c_[1] if c_[0] < t else None) for c_ in cl]
+    v_eq = [c_ is not None and c_[0] == t for c_ in cl]
+    r_eq = [c_[1] if c_ is not None and c_[0] == t else 0 for c_ in cl]
+    v_tpl = tuple(v_fixed[i] if v_fixed[i] is not None else t for i in range(4))
+    if (v_tpl[0] & 1) or ((vc + v_tpl[1] + v_tpl[2] + v_tpl[3]) & 1):
+        return []
+    eq_indices = [i for i in range(4) if v_eq[i]]
+    # Precompute constant product factor for indices < t
+    c_prod = cres
+    for i in range(1, 4):
+        if r_fixed[i] is not None:
+            c_prod = (c_prod * r_fixed[i]) % q
+    # Common case: no index has v(z - r) == t, so all u in [1, q-1] share the same V tuple.
+    if not eq_indices:
+        r0_is_u = r_fixed[0] is None
+        u_count = sum(1 for i in range(1, 4) if r_fixed[i] is None)
+        for u in range(1, q):
+            r0 = u if r0_is_u else r_fixed[0]
+            if pow(r0, half, q) != 1:
+                continue
+            p_rest = c_prod * (pow(u, u_count, q) if u_count else 1) % q
+            if pow(p_rest, half, q) == 1:
+                return [u]
+        return []
+    for u in range(1, q):
+        ok = True
+        r0 = r_fixed[0] if r_fixed[0] is not None else ((r_eq[0] + u) % q if v_eq[0] else u)
+        if r0 == 0 or pow(r0, half, q) != 1:
             continue
-        if V[0] % 2 or (vc + sum(V[1:])) % 2 or not leg(R[0], q) or not leg(cres * R[1] * R[2] * R[3], q):
-            continue
-        reps.setdefault(tuple(V), u)
-    return sorted(reps.values())
+        p_rest = c_prod
+        for i in range(1, 4):
+            if r_fixed[i] is not None:
+                continue
+            ri = (r_eq[i] + u) % q if v_eq[i] else u
+            if ri == 0:
+                ok = False
+                break
+            p_rest = (p_rest * ri) % q
+        if ok and pow(p_rest, half, q) == 1:
+            return [u]
+    return []
 
 
 def enum(pari, m, n, fam):
@@ -107,11 +152,14 @@ def enum(pari, m, n, fam):
     primes = [int(q) for q in pari.factor(abs(2 * U * V * W * (U + V) * (U - V)))[0]]
     rts = tuple(Fraction(int(r)) for r in roots)
     r1, r2, r3 = rts
+    r1_i, r2_i, r3_i = int(roots[0]), int(roots[1]), int(roots[2])
     cc = Fraction(c)
+    vc_cache = {}
     Fr = lambda x: Fraction(str(x))
     u1, rr1, u2, rr2 = Fr(ch1[0]), Fr(ch1[1]), Fr(ch2[0]), Fr(ch2[1])
     e1 = [cc * r for r in rts]
     cache = {}
+    eval_gp = pari("(A,B,v)->[subst(A,'x,v),subst(B,'x,v)]")
 
     def lam_x(Em, key, X, q, nl):
         if (key, nl) not in cache:
@@ -120,11 +168,14 @@ def enum(pari, m, n, fam):
                 raise RuntimeError("ellxn denominator is not psi_n^2")
             cache[(key, nl)] = (A, B)
         A, B = cache[(key, nl)]
-        Xp = pari(f"{X.numerator}/{X.denominator}")
-        a, b = Fr(pari.subst(A, "x", Xp)), Fr(pari.subst(B, "x", Xp))
-        if b == 0:
+        Xp = pari(X.numerator) / pari(X.denominator) if X.denominator != 1 else pari(X.numerator)
+        a, b = eval_gp(A, B, Xp)
+        a_f, b_f = Fr(a), Fr(b)
+        if b_f == 0:
             return None
-        return Fraction(max(0, -vq(a / b, q)) - vq(b, q), nl * nl)
+        vb = _vq_int(b_f.numerator, b_f.denominator, q)
+        va = _vq_int(a_f.numerator, a_f.denominator, q)
+        return Fraction(max(0, vb - va) - vb, nl * nl)
 
     def X1m(s, k):
         e = e1[k]
@@ -140,13 +191,14 @@ def enum(pari, m, n, fam):
         return (xt - rr2) / (u2 * u2)
 
     pts = (Fraction(0),) + rts
+    pts_int = (0, r1_i, r2_i, r3_i)
 
-    def u_list(q, z, t):
+    def u_list(q, z, t, z_cl=None, c_info=None):
         if q == 2 and Q2K:
             return range(1, 2 ** Q2K, 2)  # every odd residue mod 2^K
         if q < 60:
             return range(1, q)
-        return sorted(set(range(1, 60)) | set(realised_reps(q, z, t, pts, cc)))
+        return sorted(set(range(1, 60)) | set(realised_reps(q, z, t, pts, cc, _cl=z_cl, _c_info=c_info)))
 
     rows = []
     if Q2K:
@@ -161,27 +213,65 @@ def enum(pari, m, n, fam):
         nl = max(2, 2 * ex * (2 if q == 2 else 1))
         # for points of E(Q_q) the Tamagawa number c_q = |E(Q_q)/E_0(Q_q)| suffices (Bianchi Lemma 2.1)
         n1, n2 = (int(pari.elllocalred(Em, q)[3]) for Em in (E1m, E2m))
-        vdiff = [vq(a - b, q) for a, b in itertools.combinations((Fraction(0),) + rts, 2)]
+        vdiff = [_vq_int(a - b, 1, q) for a, b in itertools.combinations(pts_int, 2)]
         nmax = max([int(pari.elllocalred(Em, q)[1]) - 4 for Em in (E1m, E2m)] + [0])
         thi = max(v for v in vdiff if v < 10**8) + max(7, (nmax + 1) // 2 + 3)  # affine-tail margin
+        vc = _vq_int(c, 1, q)
+        vc_cache[q] = vc
+        cu = Fraction(c) / Fraction(q) ** vc if vc >= 0 else Fraction(c) * Fraction(q) ** (-vc)
+        c_info = (vc, cu.numerator % q * pow(cu.denominator % q, -1, q) % q)
+        z_cls = []
+        for z in pts:
+            cl = []
+            for r in pts:
+                d = z - r
+                if d == 0:
+                    cl.append(None)
+                else:
+                    vd = _vq_int(d.numerator, d.denominator, q)
+                    du = d / Fraction(q) ** vd if vd >= 0 else d * Fraction(q) ** (-vd)
+                    cl.append((vd, du.numerator % q * pow(du.denominator % q, -1, q) % q))
+            z_cls.append(cl)
+        qt_map = {t: (Fraction(q**t) if t >= 0 else Fraction(1, q ** (-t))) for t in range(-7, thi + 1)}
         for k in (kA, kB):
             claimed = set(exact_local_W_q(pari, E1m, ch1, E2m, ch2, c, roots, k, q))
             seen, byV, tails, unconf = set(), {}, {}, {}
             tail_bad = []
-            for zi, z in enumerate((Fraction(0),) + rts):
+            for zi, z in enumerate(pts):
+                z_i = pts_int[zi]
+                z_cl = z_cls[zi]
                 last, by_t = [], {}
                 for t in range(-7, thi + 1):
+                    qt = qt_map[t]
+                    qt_n, qt_d = qt.numerator, qt.denominator
                     vt = set()
-                    for uu in u_list(q, z, t):
-                        s = z + Fraction(q) ** t * uu
-                        if s == 0 or s in rts:
+                    for uu in u_list(q, z, t, z_cl=z_cl, c_info=c_info):
+                        s_n = z_i * qt_d + qt_n * uu
+                        s_d = qt_d
+                        if s_n == 0:
                             continue
-                        Vs = (vq(s, q),) + tuple(vq(s - r, q) for r in rts)
-                        if Vs[0] % 2 or (vq(cc, q) + sum(Vs[1:])) % 2:
+                        d1_n = s_n - r1_i * s_d
+                        if d1_n == 0:
                             continue
-                        real = (is_sq(s, q) and is_sq(cc * (s - r1) * (s - r2) * (s - r3), q))
+                        d2_n = s_n - r2_i * s_d
+                        if d2_n == 0:
+                            continue
+                        d3_n = s_n - r3_i * s_d
+                        if d3_n == 0:
+                            continue
+                        v0 = _vq_int(s_n, s_d, q)
+                        if v0 & 1:
+                            continue
+                        v1 = _vq_int(d1_n, s_d, q)
+                        v2 = _vq_int(d2_n, s_d, q)
+                        v3 = _vq_int(d3_n, s_d, q)
+                        if (vc + v1 + v2 + v3) & 1:
+                            continue
+                        real = _is_sq_int(s_n, s_d, q) and _is_sq_int(c * d1_n * d2_n * d3_n * s_d, 1, q)
                         if TAMAGAWA_N and not real:
                             continue  # n = c_q is valid only for points over Q_q itself
+                        s = Fraction(s_n, s_d)
+                        Vs = (v0, v1, v2, v3)
                         a = lam_x(E1m, 1, X1m(s, k), q, n1 if TAMAGAWA_N else nl)
                         b = lam_x(E2m, 2, X2m(s, k), q, n2 if TAMAGAWA_N else nl)
                         if a is None or b is None:
@@ -337,25 +427,48 @@ def tail_check(pari, mm, nn, fam):
     return worst
 
 
+def _run_spec(args):
+    spec, q2k = args
+    global Q2K
+    Q2K = q2k
+    m, n, fam = spec.split(",")
+    pari = new_pari(10**9, 38)
+    try:
+        rows = enum(pari, int(m), int(n), fam)
+    except Exception as exc:  # noqa: BLE001 -- record and go on: one failure must not stop the batch
+        rows = [{"m": int(m), "n": int(n), "family": fam, "error": repr(exc)}]
+    return spec, rows
+
+
 def main(argv=None):
     global Q2K
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("out")
     ap.add_argument("specs", nargs="+", help="m,n,family")
     ap.add_argument("--q2-depth", type=int, default=0)
+    ap.add_argument("--processes", type=int, default=1)
     a = ap.parse_args(argv)
     Q2K = a.q2_depth
-    pari = new_pari(10**9, 38)
-    with open(a.out, "a") as fh:
-        for spec in a.specs:
-            m, n, fam = spec.split(",")
-            try:
-                rows = enum(pari, int(m), int(n), fam)
-            except Exception as exc:  # noqa: BLE001 -- record and go on: one failure must not stop the batch
-                rows = [{"m": int(m), "n": int(n), "family": fam, "error": repr(exc)}]
-            fh.writelines(json.dumps(r) + "\n" for r in rows)
-            bad = sum(len(r.get("outside", [])) for r in rows)
-            print(spec, "rows", len(rows), "outside", bad, "errors", sum("error" in r for r in rows), flush=True)
+    if a.processes > 1 and len(a.specs) > 1:
+        import multiprocessing as mp
+        with mp.Pool(min(a.processes, len(a.specs))) as pool, open(a.out, "a") as fh:
+            for spec, rows in pool.imap_unordered(_run_spec, [(sp_, Q2K) for sp_ in a.specs]):
+                fh.writelines(json.dumps(r) + "\n" for r in rows)
+                fh.flush()
+                bad = sum(len(r.get("outside", [])) for r in rows)
+                print(spec, "rows", len(rows), "outside", bad, "errors", sum("error" in r for r in rows), flush=True)
+    else:
+        pari = new_pari(10**9, 38)
+        with open(a.out, "a") as fh:
+            for spec in a.specs:
+                m, n, fam = spec.split(",")
+                try:
+                    rows = enum(pari, int(m), int(n), fam)
+                except Exception as exc:  # noqa: BLE001 -- record and go on: one failure must not stop the batch
+                    rows = [{"m": int(m), "n": int(n), "family": fam, "error": repr(exc)}]
+                fh.writelines(json.dumps(r) + "\n" for r in rows)
+                bad = sum(len(r.get("outside", [])) for r in rows)
+                print(spec, "rows", len(rows), "outside", bad, "errors", sum("error" in r for r in rows), flush=True)
 
 
 if __name__ == "__main__":

@@ -1994,7 +1994,7 @@
       "rdfs:label": "src/covering_qc_localsets.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/covering_qc_localsets.py",
-      "pc:sha256": "c990cbf481b7fe0c1c89a3a053441339678732c0b583e19739aa36cb1218e582"
+      "pc:sha256": "8ed836246db244be20a827048c0f9f4d1d1d8e6ac90ab317c82443401773c3e4"
     },
     {
       "@id": "pc:file/src/covering_qc_proved.py",
@@ -2002,7 +2002,7 @@
       "rdfs:label": "src/covering_qc_proved.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/covering_qc_proved.py",
-      "pc:sha256": "08d8978221838a11866c36477ff888ff7b396e4dc679df172d41d18106628c5a"
+      "pc:sha256": "6c4ca9c92196ea6e291ace6f643fff5d48ed89856c594eadbb8ec9645b412ed8"
     },
     {
       "@id": "pc:file/src/covering_qc_q2.py",
@@ -2026,7 +2026,7 @@
       "rdfs:label": "src/descent_cert.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/descent_cert.py",
-      "pc:sha256": "0e1ad74a052168ab839cfa2efe0dd1ad2042675184efd14503ddf253c010ed16"
+      "pc:sha256": "369694189a15382ed6709f2babf3f33d872436353fa0849a65a203764c65af3d"
     },
     {
       "@id": "pc:file/src/e2_census.py",
@@ -2194,7 +2194,7 @@
       "rdfs:label": "src/ratio_descent.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/ratio_descent.py",
-      "pc:sha256": "e42874b80b3fd7281af33b90b5fd583e7039375864d7c677b8a81d8517dfafed"
+      "pc:sha256": "bc4f8b0997093649f05b7bc976bd4d386dba91b38f6301f674278a08af2f7004"
     },
     {
       "@id": "pc:file/src/t2_qc.py",

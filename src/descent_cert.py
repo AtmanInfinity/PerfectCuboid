@@ -396,33 +396,43 @@ def certify_split_cubic(e1: int, e2: int, e3: int, max_primes: int = 12) -> dict
 # ---------------------------------------------------------------------------
 
 
-def is_qv_square(q: Fraction, p: int) -> bool:
-    """Exact check whether nonzero Fraction q is a square in Q_v (p == 0 means R)."""
-    if q == 0:
+def _is_qv_square_int(num: int, den: int, p: int) -> bool:
+    """Exact check whether nonzero num/den is a square in Q_v (p == 0 means R)."""
+    if num == 0:
         return False
     if p == 0:
-        return q > 0
-    num, den = q.numerator, q.denominator
+        return (num > 0) == (den > 0)
     vn, vd = vp(num, p), vp(den, p)
-    if (vn - vd) % 2 != 0:
+    if (vn - vd) & 1:
         return False
-    un, ud = num // (p**vn), den // (p**vd)
+    un = num // (p**vn) if vn else num
+    ud = den // (p**vd) if vd else den
     if p == 2:
-        return (un * ud) % 8 == 1
+        return (un * ud) & 7 == 1
     return legendre(un * ud, p) == 1
+
+
+def _qv_class_int(num: int, den: int, p: int) -> tuple[int, ...]:
+    """Map nonzero num/den to F2^{d_v} representing Q_v*/Q_v^{*2} (d=1 for R, 3 for 2, 2 for odd p)."""
+    if p == 0:
+        return (1 if (num < 0) != (den < 0) else 0,)
+    vn, vd = vp(num, p), vp(den, p)
+    un = num // (p**vn) if vn else num
+    ud = den // (p**vd) if vd else den
+    if p == 2:
+        m = (un * ud) & 7
+        return ((vn - vd) & 1, 1 if m in (3, 7) else 0, 1 if m in (3, 5) else 0)
+    return ((vn - vd) & 1, 1 if legendre(un * ud, p) == -1 else 0)
+
+
+def is_qv_square(q: Fraction, p: int) -> bool:
+    """Exact check whether nonzero Fraction q is a square in Q_v (p == 0 means R)."""
+    return _is_qv_square_int(q.numerator, q.denominator, p)
 
 
 def qv_class(q: Fraction, p: int) -> tuple[int, ...]:
     """Map nonzero Fraction q to F2^{d_v} representing Q_v*/Q_v^{*2} (d=1 for R, 3 for 2, 2 for odd p)."""
-    if p == 0:
-        return (1 if q < 0 else 0,)
-    num, den = q.numerator, q.denominator
-    vn, vd = vp(num, p), vp(den, p)
-    un, ud = num // (p**vn), den // (p**vd)
-    if p == 2:
-        m = (un * ud) % 8
-        return ((vn - vd) & 1, 1 if m in (3, 7) else 0, 1 if m in (3, 5) else 0)
-    return ((vn - vd) & 1, 1 if legendre(un * ud, p) == -1 else 0)
+    return _qv_class_int(q.numerator, q.denominator, p)
 
 
 def _parse_local_point(token: str) -> str | Fraction:
@@ -518,6 +528,19 @@ def find_local_image_witnesses(e1: int, e2: int, e3: int, p: int) -> tuple[list[
             return True
         return False
 
+    def try_add_int(num: int, den: int) -> bool:
+        d1 = num - den * e1
+        d2 = num - den * e2
+        d3 = num - den * e3
+        if not _is_qv_square_int(d1 * d2 * d3 * den, 1, p):
+            return False
+        v = _qv_class_int(d1, den, p) + _qv_class_int(d2, den, p)
+        if f2_rank(vecs + [v]) > len(vecs):
+            chosen.append(Fraction(num, den))
+            vecs.append(v)
+            return True
+        return False
+
     for tok in ("e1", "e2", "e3"):
         try_add(tok)
         if len(vecs) == target_dim:
@@ -525,34 +548,55 @@ def find_local_image_witnesses(e1: int, e2: int, e3: int, p: int) -> tuple[list[
 
     roots = sorted((e1, e2, e3))
     if p == 0:
-        for cand in (Fraction(roots[2] + 1), Fraction(roots[0] + roots[1], 2)):
-            if try_add(cand) and len(vecs) == target_dim:
+        for num, den in ((roots[2] + 1, 1), (roots[0] + roots[1], 2)):
+            if try_add_int(num, den) and len(vecs) == target_dim:
                 return chosen, vecs
 
     if p > 2:
         for ei, ej, ek in ((e1, e2, e3), (e2, e1, e3), (e3, e1, e2)):
             dj, dk = ei - ej, ei - ek
-            if is_qv_square(Fraction(dj), p) and is_qv_square(Fraction(dk), p):
+            if _is_qv_square_int(dj, 1, p) and _is_qv_square_int(dk, 1, p):
                 prec = max(4, (vp(dj, p) + vp(dk, p)) // 2 + 4)
                 rj = _hensel_sqrt_odd(dj, p, prec)
                 rk = _hensel_sqrt_odd(dk, p, prec)
                 for sgn in (1, -1):
-                    if try_add(Fraction(ei + sgn * rj * rk)) and len(vecs) == target_dim:
+                    if try_add_int(ei + sgn * rj * rk, 1) and len(vecs) == target_dim:
                         return chosen, vecs
 
     v_scale = max(vp(e2 - e1, p), vp(e3 - e1, p), vp(e3 - e2, p)) if p > 0 else 0
+    ts_small = (1, -1, 2, -2, 3, -3, 5, -5, 7, -7, 11, -11, 13, 17, 19, 23)
     for k in range(-2, v_scale + 6):
-        pk = Fraction(p**k) if k >= 0 else Fraction(1, p ** (-k))
-        for base in (e1, e2, e3, 0):
-            for t in (1, -1, 2, -2, 3, -3, 5, -5, 7, -7, 11, -11, 13, 17, 19, 23):
-                if try_add(Fraction(base) + t * pk) and len(vecs) == target_dim:
-                    return chosen, vecs
+        if k >= 0:
+            pk = p**k
+            for base in (e1, e2, e3, 0):
+                for t in ts_small:
+                    if try_add_int(base + t * pk, 1) and len(vecs) == target_dim:
+                        return chosen, vecs
+        else:
+            den = p ** (-k)
+            for base in (e1, e2, e3, 0):
+                bden = base * den
+                for t in ts_small:
+                    if try_add_int(bden + t, den) and len(vecs) == target_dim:
+                        return chosen, vecs
     for k in range(-1, v_scale + 8):
-        pk = Fraction(p**k) if k >= 0 else Fraction(1, p ** (-k))
-        for base in (e1, e2, e3):
-            for t in range(1, 80):
-                for sgn in (1, -1):
-                    if try_add(Fraction(base) + sgn * t * pk) and len(vecs) == target_dim:
+        if k >= 0:
+            pk = p**k
+            for base in (e1, e2, e3):
+                for t in range(1, 80):
+                    dt = t * pk
+                    if try_add_int(base + dt, 1) and len(vecs) == target_dim:
+                        return chosen, vecs
+                    if try_add_int(base - dt, 1) and len(vecs) == target_dim:
+                        return chosen, vecs
+        else:
+            den = p ** (-k)
+            for base in (e1, e2, e3):
+                bden = base * den
+                for t in range(1, 80):
+                    if try_add_int(bden + t, den) and len(vecs) == target_dim:
+                        return chosen, vecs
+                    if try_add_int(bden - t, den) and len(vecs) == target_dim:
                         return chosen, vecs
     raise RuntimeError(f"could not span local image L_{p} for {(e1, e2, e3)}")
 
