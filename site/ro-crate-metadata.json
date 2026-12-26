@@ -494,6 +494,48 @@
           "@id": "data/census/generators_c25_m2_100.csv"
         },
         {
+          "@id": "data/opposite_edge/generator_15_8_17.json"
+        },
+        {
+          "@id": "data/opposite_edge/generator_32_255_257.json"
+        },
+        {
+          "@id": "data/opposite_edge/ratio_128_4095_4097.json"
+        },
+        {
+          "@id": "data/opposite_edge/ratio_12_5_13.json"
+        },
+        {
+          "@id": "data/opposite_edge/ratio_15_8_17.json"
+        },
+        {
+          "@id": "data/opposite_edge/ratio_16_63_65.json"
+        },
+        {
+          "@id": "data/opposite_edge/ratio_256_16383_16385.json"
+        },
+        {
+          "@id": "data/opposite_edge/ratio_32_255_257.json"
+        },
+        {
+          "@id": "data/opposite_edge/ratio_3_4_5.json"
+        },
+        {
+          "@id": "data/opposite_edge/ratio_4_3_5.json"
+        },
+        {
+          "@id": "data/opposite_edge/ratio_5_12_13.json"
+        },
+        {
+          "@id": "data/opposite_edge/ratio_64_1023_1025.json"
+        },
+        {
+          "@id": "data/opposite_edge/ratio_8_15_17.json"
+        },
+        {
+          "@id": "data/opposite_edge/verifier_summary.json"
+        },
+        {
           "@id": "src/fiber_status.py"
         },
         {
@@ -545,19 +587,19 @@
       "@id": "results/ledger.json",
       "@type": "File",
       "name": "PerfectCuboid Results Ledger",
-      "description": "Authoritative ledger of 45 verified results (R-001–R-045).",
+      "description": "Authoritative ledger of 46 verified results (R-001–R-046).",
       "encodingFormat": "application/json",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/results/ledger.json",
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "eb8c5e7a30f4c505e828169990e2ea5d655f1314a83bf634ddc8fb4360cd2d12"
+      "sha256": "00df0d27a01fa11dfc2dd471e120b9bdcd8db127b3fae00d0d2c1ac10c4cff23"
     },
     {
       "@id": "data/datapackage.json",
       "@type": "File",
       "name": "Frictionless Data Package Descriptor",
-      "description": "Column schemas, keys, and constraints for 136 tabular datasets.",
+      "description": "Column schemas, keys, and constraints for 150 tabular datasets.",
       "encodingFormat": "application/json",
       "conformsTo": {
         "@id": "https://datapackage.org/"
@@ -566,7 +608,7 @@
       "license": {
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "sha256": "e38a4028ebfa80b4a09fa275da2110b269b952930ddcc73999f69daf6f9c8961"
+      "sha256": "623e6f2158310928d508500931bc229affc9828dc353ab72541a91808fd7d7c7"
     },
     {
       "@id": "site/provenance/prov.jsonld",
@@ -581,7 +623,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "520f71ee82f71888d2d3502fddd52fa54ff65be90670d048f05785e12279b7f3"
+      "sha256": "f87fd3f2dd2fa63d3aeaf29c639bbc6a4d3dac48a978ae11f523ac3f24b762ca"
     },
     {
       "@id": "site/okf/bundle.json",
@@ -593,7 +635,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "8c7801917beecb0f5054d0b5a52f42fb96eb7be934cc075f00b859c2c0866e32"
+      "sha256": "3cf5238dc856515320cdcc569b6f55e49fd84dffb4159d1dd8779560fa11deba"
     },
     {
       "@id": "codemeta.json",
@@ -2265,6 +2307,174 @@
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "6abc9340fdebd877243197db19b679e4a79dd13a1f9357001db047f0c31839b7"
+    },
+    {
+      "@id": "data/opposite_edge/generator_15_8_17.json",
+      "@type": "File",
+      "name": "generator_15_8_17",
+      "description": "Saturated rank-one generator record.",
+      "encodingFormat": "application/json",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/opposite_edge/generator_15_8_17.json",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "a64f5ad8a8785868fa59c9547880d86a0ceefae885d5a1f98e98f4ca34d0527e"
+    },
+    {
+      "@id": "data/opposite_edge/generator_32_255_257.json",
+      "@type": "File",
+      "name": "generator_32_255_257",
+      "description": "Saturated rank-one generator record.",
+      "encodingFormat": "application/json",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/opposite_edge/generator_32_255_257.json",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "a9f5087e95cc4eba24821e2547dcfc0323776df5df76d8605de43757e4fedc0c"
+    },
+    {
+      "@id": "data/opposite_edge/ratio_128_4095_4097.json",
+      "@type": "File",
+      "name": "ratio_128_4095_4097",
+      "description": "Exact opposite-edge descent certificate.",
+      "encodingFormat": "application/json",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/opposite_edge/ratio_128_4095_4097.json",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "6018a71715f8e4580d04871365203179cbffcfc33fcf9683172783d4d6e1d68a"
+    },
+    {
+      "@id": "data/opposite_edge/ratio_12_5_13.json",
+      "@type": "File",
+      "name": "ratio_12_5_13",
+      "description": "Exact opposite-edge descent certificate.",
+      "encodingFormat": "application/json",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/opposite_edge/ratio_12_5_13.json",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "5f5d7f1ece7a2830e1780c1fe7d55ae377331b5953699d7240d4539d90d0b697"
+    },
+    {
+      "@id": "data/opposite_edge/ratio_15_8_17.json",
+      "@type": "File",
+      "name": "ratio_15_8_17",
+      "description": "Exact opposite-edge descent certificate.",
+      "encodingFormat": "application/json",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/opposite_edge/ratio_15_8_17.json",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "85d00c708b80146f3b2c2f34ae44a907bb4c8900c694e086a325969ae8c29d68"
+    },
+    {
+      "@id": "data/opposite_edge/ratio_16_63_65.json",
+      "@type": "File",
+      "name": "ratio_16_63_65",
+      "description": "Exact opposite-edge descent certificate.",
+      "encodingFormat": "application/json",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/opposite_edge/ratio_16_63_65.json",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "6c948ee2d11686e9a844a74fa3b6d997a707386428ad6bfd72cdd7bd33c4bc41"
+    },
+    {
+      "@id": "data/opposite_edge/ratio_256_16383_16385.json",
+      "@type": "File",
+      "name": "ratio_256_16383_16385",
+      "description": "Exact opposite-edge descent certificate.",
+      "encodingFormat": "application/json",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/opposite_edge/ratio_256_16383_16385.json",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "fe0a86a940304c6e0480f12b31c5ad50ace627a97dd16ff45d28338fc8bf275f"
+    },
+    {
+      "@id": "data/opposite_edge/ratio_32_255_257.json",
+      "@type": "File",
+      "name": "ratio_32_255_257",
+      "description": "Exact opposite-edge descent certificate.",
+      "encodingFormat": "application/json",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/opposite_edge/ratio_32_255_257.json",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "888e2baba8a1db0ed57c04b215820b35c85fd46bad79365a91ce8a769cf58971"
+    },
+    {
+      "@id": "data/opposite_edge/ratio_3_4_5.json",
+      "@type": "File",
+      "name": "ratio_3_4_5",
+      "description": "Exact opposite-edge descent certificate.",
+      "encodingFormat": "application/json",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/opposite_edge/ratio_3_4_5.json",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "190ab5a43d3560466f3196e497af9e53ce96cc153433f8b7141b85e13063981a"
+    },
+    {
+      "@id": "data/opposite_edge/ratio_4_3_5.json",
+      "@type": "File",
+      "name": "ratio_4_3_5",
+      "description": "Exact opposite-edge descent certificate.",
+      "encodingFormat": "application/json",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/opposite_edge/ratio_4_3_5.json",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "c789d18736c1a684698266dfbfe5f8707e6205bf1b086de1033748700bb8bc34"
+    },
+    {
+      "@id": "data/opposite_edge/ratio_5_12_13.json",
+      "@type": "File",
+      "name": "ratio_5_12_13",
+      "description": "Exact opposite-edge descent certificate.",
+      "encodingFormat": "application/json",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/opposite_edge/ratio_5_12_13.json",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "a5df812dfec633955560d74761bd211e3e9ecb2c9bd8493b3a5f5dce186aca46"
+    },
+    {
+      "@id": "data/opposite_edge/ratio_64_1023_1025.json",
+      "@type": "File",
+      "name": "ratio_64_1023_1025",
+      "description": "Exact opposite-edge descent certificate.",
+      "encodingFormat": "application/json",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/opposite_edge/ratio_64_1023_1025.json",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "a188882a1bb0e22396b80247e68dc1b5e5b477e2abffd053b20c90bac448af1c"
+    },
+    {
+      "@id": "data/opposite_edge/ratio_8_15_17.json",
+      "@type": "File",
+      "name": "ratio_8_15_17",
+      "description": "Exact opposite-edge descent certificate.",
+      "encodingFormat": "application/json",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/opposite_edge/ratio_8_15_17.json",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "c357abb8d505268a3c8ced3a32381fbe42c6f9519520e5752126347043f12493"
+    },
+    {
+      "@id": "data/opposite_edge/verifier_summary.json",
+      "@type": "File",
+      "name": "verifier_summary",
+      "description": "Verified rank bounds and original-model torsion controls.",
+      "encodingFormat": "application/json",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/opposite_edge/verifier_summary.json",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "1aabfa1a31b47124da3db8c1606b26f92cb6f5b1903b3b4044710cd235346940"
     },
     {
       "@id": "src/fiber_status.py",

@@ -1,0 +1,73 @@
+{
+  "certificate": {
+    "certificate": {
+      "kind": "full_2selmer_positive_witness",
+      "odd_primes": [
+        3,
+        5,
+        7,
+        13,
+        17,
+        241
+      ],
+      "proved_rank0": true,
+      "rank_upper": 0,
+      "roots": [
+        0,
+        16769025,
+        16785409
+      ],
+      "selmer_dim": 2,
+      "witnesses": {
+        "0": [
+          "e1"
+        ],
+        "13": [
+          "16785410",
+          "16785405"
+        ],
+        "17": [
+          "3",
+          "17"
+        ],
+        "2": [
+          "e1",
+          "1/4",
+          "-7"
+        ],
+        "241": [
+          "7",
+          "16769021"
+        ],
+        "3": [
+          "e1",
+          "-1"
+        ],
+        "5": [
+          "-2",
+          "16785410"
+        ],
+        "7": [
+          "e1",
+          "-1"
+        ]
+      }
+    },
+    "initial_roots": [
+      0,
+      -4,
+      -67108864
+    ],
+    "isogeny_path": [
+      2
+    ],
+    "kind": "isogeny_graph_full_2selmer",
+    "proved_rank0": true,
+    "rank_upper": 0
+  },
+  "ratio": [
+    128,
+    4095,
+    4097
+  ]
+}

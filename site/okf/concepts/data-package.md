@@ -1,7 +1,7 @@
 ---
 type: DatasetCatalog
 title: Perfect Cuboid Frictionless Data Package
-description: Frictionless Data Package indexing 136 tabular census, Euler-brick, and certified L-value
+description: Frictionless Data Package indexing 150 tabular census, Euler-brick, and certified L-value
   CSV files with column schemas.
 resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json
 status: stable
@@ -16,20 +16,20 @@ generated:
 verified:
 - by: process:frictionless-validate
   at: '2026-12-25'
-  x-pc-outcome: validated 136 resources
+  x-pc-outcome: validated 150 resources
 sources:
 - id: datapackage
   title: Frictionless Data Package
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json
   x-pc-path: data/datapackage.json
-  x-pc-sha256: e38a4028ebfa80b4a09fa275da2110b269b952930ddcc73999f69daf6f9c8961
+  x-pc-sha256: 623e6f2158310928d508500931bc229affc9828dc353ab72541a91808fd7d7c7
 x-pc-scientific-status: COMPUTATIONAL
-x-pc-resource-count: 136
+x-pc-resource-count: 150
 ---
 
 # Perfect Cuboid Frictionless Data Package
 
-Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/datapackage.json) (SHA-256 `e38a4028ebfa80b4...`; data license `CC0-1.0`, except the LMFDB-derived tables (`CC-BY-SA-4.0`) and the raw Magma replies (`CC-BY-4.0`), as `REUSE.toml` states).
+Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/datapackage.json) (SHA-256 `623e6f2158310928...`; data license `CC0-1.0`, except the LMFDB-derived tables (`CC-BY-SA-4.0`) and the raw Magma replies (`CC-BY-4.0`), as `REUSE.toml` states).
 
 | Resource | Path | Format |
 | --- | --- | --- |
@@ -169,5 +169,19 @@ Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity
 | `covering_qc_proved_c25_m2_100_log` | `data/census/covering_qc_proved_c25_m2_100.csv.log.jsonl` | `jsonl` |
 | `covering_qc_localsets_c25_m2_100` | `data/census/covering_qc_localsets_c25_m2_100.jsonl` | `jsonl` |
 | `generators_c25_m2_100` | `data/census/generators_c25_m2_100.csv` | `csv` |
+| `generator_15_8_17` | `data/opposite_edge/generator_15_8_17.json` | `json` |
+| `generator_32_255_257` | `data/opposite_edge/generator_32_255_257.json` | `json` |
+| `ratio_128_4095_4097` | `data/opposite_edge/ratio_128_4095_4097.json` | `json` |
+| `ratio_12_5_13` | `data/opposite_edge/ratio_12_5_13.json` | `json` |
+| `ratio_15_8_17` | `data/opposite_edge/ratio_15_8_17.json` | `json` |
+| `ratio_16_63_65` | `data/opposite_edge/ratio_16_63_65.json` | `json` |
+| `ratio_256_16383_16385` | `data/opposite_edge/ratio_256_16383_16385.json` | `json` |
+| `ratio_32_255_257` | `data/opposite_edge/ratio_32_255_257.json` | `json` |
+| `ratio_3_4_5` | `data/opposite_edge/ratio_3_4_5.json` | `json` |
+| `ratio_4_3_5` | `data/opposite_edge/ratio_4_3_5.json` | `json` |
+| `ratio_5_12_13` | `data/opposite_edge/ratio_5_12_13.json` | `json` |
+| `ratio_64_1023_1025` | `data/opposite_edge/ratio_64_1023_1025.json` | `json` |
+| `ratio_8_15_17` | `data/opposite_edge/ratio_8_15_17.json` | `json` |
+| `verifier_summary` | `data/opposite_edge/verifier_summary.json` | `json` |
 
 See also [Results Ledger](results-ledger.md) and [Bundle Index](../index.md).

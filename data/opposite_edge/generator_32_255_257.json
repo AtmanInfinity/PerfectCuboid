@@ -1,0 +1,50 @@
+{
+  "automatic_saturation": true,
+  "basis_confirmation": "The rank and full Mordell-Weil basis have been determined unconditionally.",
+  "basis_projective": [
+    13152256,
+    -6765584384,
+    6859
+  ],
+  "coefficients": [
+    0,
+    262148,
+    0,
+    1048576,
+    0
+  ],
+  "generator": [
+    "692224/361",
+    "-6765584384/6859"
+  ],
+  "mwrank_version": "20250122",
+  "options": [
+    "-q",
+    "-v",
+    "2",
+    "-p",
+    "100",
+    "-S",
+    "-1",
+    "-b",
+    "20"
+  ],
+  "rank": 1,
+  "ratio": [
+    32,
+    255,
+    257
+  ],
+  "saturation_confirmation": "Saturating (with bound = -1)...done:",
+  "torsion_reductions": [
+    [
+      7,
+      8
+    ],
+    [
+      11,
+      16
+    ]
+  ],
+  "unconditional_basis_reported": true
+}

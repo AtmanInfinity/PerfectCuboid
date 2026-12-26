@@ -81,6 +81,11 @@
       "rdfs:label": "Claude (Anthropic), model Claude Opus 5.5 (corrected E_tr census and counts)"
     },
     {
+      "@id": "pc:agent/codex-openai-gpt-6-luna-selector-6-luna-extra-high",
+      "@type": "prov:SoftwareAgent",
+      "rdfs:label": "Codex (OpenAI), GPT-6 Luna (selector 6 Luna, Extra High)"
+    },
+    {
       "@id": "pc:agent/google-antigravity-gemini-neon-high",
       "@type": "prov:SoftwareAgent",
       "rdfs:label": "Google Antigravity (Gemini Neon High)"
@@ -1152,6 +1157,118 @@
       "pc:sha256": "30597f28ad8eeab3252e7214de6abeeabe8f7e7e0ebe8bf23cef6848fab1529a"
     },
     {
+      "@id": "pc:file/data/opposite_edge/generator_15_8_17.json",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/opposite_edge/generator_15_8_17.json",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/opposite_edge/generator_15_8_17.json",
+      "pc:sha256": "a64f5ad8a8785868fa59c9547880d86a0ceefae885d5a1f98e98f4ca34d0527e"
+    },
+    {
+      "@id": "pc:file/data/opposite_edge/generator_32_255_257.json",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/opposite_edge/generator_32_255_257.json",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/opposite_edge/generator_32_255_257.json",
+      "pc:sha256": "a9f5087e95cc4eba24821e2547dcfc0323776df5df76d8605de43757e4fedc0c"
+    },
+    {
+      "@id": "pc:file/data/opposite_edge/ratio_128_4095_4097.json",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/opposite_edge/ratio_128_4095_4097.json",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/opposite_edge/ratio_128_4095_4097.json",
+      "pc:sha256": "6018a71715f8e4580d04871365203179cbffcfc33fcf9683172783d4d6e1d68a"
+    },
+    {
+      "@id": "pc:file/data/opposite_edge/ratio_12_5_13.json",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/opposite_edge/ratio_12_5_13.json",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/opposite_edge/ratio_12_5_13.json",
+      "pc:sha256": "5f5d7f1ece7a2830e1780c1fe7d55ae377331b5953699d7240d4539d90d0b697"
+    },
+    {
+      "@id": "pc:file/data/opposite_edge/ratio_15_8_17.json",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/opposite_edge/ratio_15_8_17.json",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/opposite_edge/ratio_15_8_17.json",
+      "pc:sha256": "85d00c708b80146f3b2c2f34ae44a907bb4c8900c694e086a325969ae8c29d68"
+    },
+    {
+      "@id": "pc:file/data/opposite_edge/ratio_16_63_65.json",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/opposite_edge/ratio_16_63_65.json",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/opposite_edge/ratio_16_63_65.json",
+      "pc:sha256": "6c948ee2d11686e9a844a74fa3b6d997a707386428ad6bfd72cdd7bd33c4bc41"
+    },
+    {
+      "@id": "pc:file/data/opposite_edge/ratio_256_16383_16385.json",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/opposite_edge/ratio_256_16383_16385.json",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/opposite_edge/ratio_256_16383_16385.json",
+      "pc:sha256": "fe0a86a940304c6e0480f12b31c5ad50ace627a97dd16ff45d28338fc8bf275f"
+    },
+    {
+      "@id": "pc:file/data/opposite_edge/ratio_32_255_257.json",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/opposite_edge/ratio_32_255_257.json",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/opposite_edge/ratio_32_255_257.json",
+      "pc:sha256": "888e2baba8a1db0ed57c04b215820b35c85fd46bad79365a91ce8a769cf58971"
+    },
+    {
+      "@id": "pc:file/data/opposite_edge/ratio_3_4_5.json",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/opposite_edge/ratio_3_4_5.json",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/opposite_edge/ratio_3_4_5.json",
+      "pc:sha256": "190ab5a43d3560466f3196e497af9e53ce96cc153433f8b7141b85e13063981a"
+    },
+    {
+      "@id": "pc:file/data/opposite_edge/ratio_4_3_5.json",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/opposite_edge/ratio_4_3_5.json",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/opposite_edge/ratio_4_3_5.json",
+      "pc:sha256": "c789d18736c1a684698266dfbfe5f8707e6205bf1b086de1033748700bb8bc34"
+    },
+    {
+      "@id": "pc:file/data/opposite_edge/ratio_5_12_13.json",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/opposite_edge/ratio_5_12_13.json",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/opposite_edge/ratio_5_12_13.json",
+      "pc:sha256": "a5df812dfec633955560d74761bd211e3e9ecb2c9bd8493b3a5f5dce186aca46"
+    },
+    {
+      "@id": "pc:file/data/opposite_edge/ratio_64_1023_1025.json",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/opposite_edge/ratio_64_1023_1025.json",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/opposite_edge/ratio_64_1023_1025.json",
+      "pc:sha256": "a188882a1bb0e22396b80247e68dc1b5e5b477e2abffd053b20c90bac448af1c"
+    },
+    {
+      "@id": "pc:file/data/opposite_edge/ratio_8_15_17.json",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/opposite_edge/ratio_8_15_17.json",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/opposite_edge/ratio_8_15_17.json",
+      "pc:sha256": "c357abb8d505268a3c8ced3a32381fbe42c6f9519520e5752126347043f12493"
+    },
+    {
+      "@id": "pc:file/data/opposite_edge/verifier_summary.json",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/opposite_edge/verifier_summary.json",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/opposite_edge/verifier_summary.json",
+      "pc:sha256": "1aabfa1a31b47124da3db8c1606b26f92cb6f5b1903b3b4044710cd235346940"
+    },
+    {
       "@id": "pc:file/docs/math/certified-l-values.md",
       "@type": "prov:Entity",
       "rdfs:label": "docs/math/certified-l-values.md",
@@ -1350,6 +1467,14 @@
       "pc:kind": "lean",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/lean/PerfectCuboid/Nine.lean",
       "pc:sha256": "b91615fff80f823a148d1c66f698a716c1b4d964a51b6641ae5b25f04738d469"
+    },
+    {
+      "@id": "pc:file/lean/PerfectCuboid/OppositeEdgeCertificates.lean",
+      "@type": "prov:Entity",
+      "rdfs:label": "lean/PerfectCuboid/OppositeEdgeCertificates.lean",
+      "pc:kind": "lean",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/lean/PerfectCuboid/OppositeEdgeCertificates.lean",
+      "pc:sha256": "2425613d56c3e912a5dc3be9ebd9ea955f3cda5ca3221e2c2650cf98530f39c6"
     },
     {
       "@id": "pc:file/lean/PerfectCuboid/Sixteen.lean",
@@ -1646,6 +1771,22 @@
       "pc:kind": "report",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/literature/2026-12-25-peschmann-2604-28072-audit.md",
       "pc:sha256": "db4c096863ed0f7b673f16760831baa799505ce848b93d72b445df17d12022d9"
+    },
+    {
+      "@id": "pc:file/reports/literature/2026-12-26-novelty-review-r046.md",
+      "@type": "prov:Entity",
+      "rdfs:label": "reports/literature/2026-12-26-novelty-review-r046.md",
+      "pc:kind": "novelty-review",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/literature/2026-12-26-novelty-review-r046.md",
+      "pc:sha256": "4c6801dfc408614f14fe1c57f071ba3860909067aee3554ec9cf013957ef44bb"
+    },
+    {
+      "@id": "pc:file/reports/literature/2026-12-26-opposite-edge-certificates.md",
+      "@type": "prov:Entity",
+      "rdfs:label": "reports/literature/2026-12-26-opposite-edge-certificates.md",
+      "pc:kind": "report",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/literature/2026-12-26-opposite-edge-certificates.md",
+      "pc:sha256": "1f6501513825c228c52a91ba9f784720ed7d710ca5378141172dbf8b0b360428"
     },
     {
       "@id": "pc:file/reports/reviews/2026-12-17-chatgpt-abc-and-descent/descent/screen_full_m101_150_certificates.json",
@@ -1992,6 +2133,14 @@
       "pc:sha256": "19c9adeb3e607dcf15cb775e67a59e0a504ac1e8f5af5aff1a4c9aecb3e0e02f"
     },
     {
+      "@id": "pc:file/src/local_square_classes.py",
+      "@type": "prov:Entity",
+      "rdfs:label": "src/local_square_classes.py",
+      "pc:kind": "script",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/local_square_classes.py",
+      "pc:sha256": "3fbeb415f35e6442ad4bf24485c460de1ba47abb84977c63a5ac5b5538eae7f1"
+    },
+    {
       "@id": "pc:file/src/magma_descent.py",
       "@type": "prov:Entity",
       "rdfs:label": "src/magma_descent.py",
@@ -2006,6 +2155,14 @@
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/open_invariants.py",
       "pc:sha256": "902037fd0fdadafdd2695363f8f61987729b9e71bcbe4d75ea6a0b2eb6b5140f"
+    },
+    {
+      "@id": "pc:file/src/opposite_edge_curve.py",
+      "@type": "prov:Entity",
+      "rdfs:label": "src/opposite_edge_curve.py",
+      "pc:kind": "script",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/opposite_edge_curve.py",
+      "pc:sha256": "ea23d5399fc2599c5bfa79c67e263dc17a5ec24444b42f43e0c4adea9659f783"
     },
     {
       "@id": "pc:file/src/pair_census.py",
@@ -2032,6 +2189,14 @@
       "pc:sha256": "95dabcad61f94f042fb5409546ed267e897095db88288d8b8c500d26084f77e4"
     },
     {
+      "@id": "pc:file/src/ratio_descent.py",
+      "@type": "prov:Entity",
+      "rdfs:label": "src/ratio_descent.py",
+      "pc:kind": "script",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/ratio_descent.py",
+      "pc:sha256": "e42874b80b3fd7281af33b90b5fd583e7039375864d7c677b8a81d8517dfafed"
+    },
+    {
       "@id": "pc:file/src/t2_qc.py",
       "@type": "prov:Entity",
       "rdfs:label": "src/t2_qc.py",
@@ -2046,6 +2211,14 @@
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/triage_open.py",
       "pc:sha256": "4299db16b70d9c80ec7aadded40b489668ee92af67ebfe07a8d628f5a7561092"
+    },
+    {
+      "@id": "pc:file/src/verify_ratio_certificates.py",
+      "@type": "prov:Entity",
+      "rdfs:label": "src/verify_ratio_certificates.py",
+      "pc:kind": "script",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/verify_ratio_certificates.py",
+      "pc:sha256": "14b3c131d337ef4dd546f0462ed3977e4e0273bf5bee06620aa1847f147a267f"
     },
     {
       "@id": "pc:file/tests/test_covering_census.py",
@@ -2110,6 +2283,14 @@
       "pc:kind": "verification-evidence",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_magma_descent.py",
       "pc:sha256": "f2e9752db73d054292e3dd83f193e3c404a7ae92e3db37d9a1ab239e3711ab6c"
+    },
+    {
+      "@id": "pc:file/tests/test_opposite_edge_certificates.py",
+      "@type": "prov:Entity",
+      "rdfs:label": "tests/test_opposite_edge_certificates.py",
+      "pc:kind": "script",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_opposite_edge_certificates.py",
+      "pc:sha256": "36ce07073274923695b4ccc549c607be5953244095a5fe6d5e9209b98254aea9"
     },
     {
       "@id": "pc:file/tests/test_r024_counts.py",
@@ -3422,6 +3603,44 @@
         "pc:result/R-037",
         "pc:result/R-034"
       ]
+    },
+    {
+      "@id": "pc:result/R-046",
+      "@type": "prov:Entity",
+      "rdfs:label": "R-046: Eight opposite-edge ratios c:d:g excluded by PARI-free 2-Selmer descent",
+      "pc:resultId": "R-046",
+      "pc:status": "COMPUTATIONAL",
+      "pc:novelty": "extension",
+      "dct:modified": "2026-12-26",
+      "prov:wasGeneratedBy": "pc:activity/cycle-25",
+      "prov:wasAttributedTo": [
+        "pc:agent/codex-openai-gpt-6-luna-selector-6-luna-extra-high"
+      ],
+      "prov:wasDerivedFrom": [
+        "pc:file/data/opposite_edge/ratio_3_4_5.json",
+        "pc:file/data/opposite_edge/ratio_4_3_5.json",
+        "pc:file/data/opposite_edge/ratio_5_12_13.json",
+        "pc:file/data/opposite_edge/ratio_12_5_13.json",
+        "pc:file/data/opposite_edge/ratio_8_15_17.json",
+        "pc:file/data/opposite_edge/ratio_16_63_65.json",
+        "pc:file/data/opposite_edge/ratio_64_1023_1025.json",
+        "pc:file/data/opposite_edge/ratio_128_4095_4097.json",
+        "pc:file/data/opposite_edge/ratio_15_8_17.json",
+        "pc:file/data/opposite_edge/ratio_32_255_257.json",
+        "pc:file/data/opposite_edge/ratio_256_16383_16385.json",
+        "pc:file/data/opposite_edge/generator_15_8_17.json",
+        "pc:file/data/opposite_edge/generator_32_255_257.json",
+        "pc:file/data/opposite_edge/verifier_summary.json",
+        "pc:file/src/opposite_edge_curve.py",
+        "pc:file/src/local_square_classes.py",
+        "pc:file/src/ratio_descent.py",
+        "pc:file/src/verify_ratio_certificates.py",
+        "pc:file/src/descent_cert.py",
+        "pc:file/tests/test_opposite_edge_certificates.py",
+        "pc:file/lean/PerfectCuboid/OppositeEdgeCertificates.lean",
+        "pc:file/reports/literature/2026-12-26-opposite-edge-certificates.md"
+      ],
+      "pc:noveltyReview": "pc:file/reports/literature/2026-12-26-novelty-review-r046.md"
     },
     {
       "@id": "pc:activity/check-r-001-01",
@@ -5029,6 +5248,20 @@
       "pc:outcome": "consistent (not an independent review)"
     },
     {
+      "@id": "pc:activity/check-r-046-01",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #1 of R-046",
+      "prov:wasAssociatedWith": [
+        "pc:agent/google-antigravity-model-orchestrator-gemini-neon-reasoning-high"
+      ],
+      "prov:used": [
+        "pc:result/R-046",
+        "pc:file/tests/test_opposite_edge_certificates.py"
+      ],
+      "pc:method": "Replayed all 11/11 certificates via src/descent_cert.py:verify_isogeny_graph_certificate, recomputed F_p torsion bounds for all 10 ratios, verified both rank-1 generators and torsion 8 in PARI/GP 2.19.1, verified K3 invariants and positive-rank family in SymPy 1.14.0 and PARI/GP 2.19.1, and compiled lean/PerfectCuboid/OppositeEdgeCertificates.lean under Lean 4.37.0 (standard axioms only).",
+      "pc:outcome": "confirmed"
+    },
+    {
       "@id": "pc:activity/cycle-01",
       "@type": "prov:Activity",
       "rdfs:label": "Research Cycle 01",
@@ -5469,7 +5702,8 @@
       "@type": "prov:Activity",
       "rdfs:label": "Research Cycle 25",
       "prov:wasAssociatedWith": [
-        "pc:agent/google-antigravity-model-orchestrator-gemini-neon-reasoning-high"
+        "pc:agent/google-antigravity-model-orchestrator-gemini-neon-reasoning-high",
+        "pc:agent/codex-openai-gpt-6-luna-selector-6-luna-extra-high"
       ],
       "prov:used": [
         "pc:file/data/census/covering_qc_proved_c25_m2_100.csv",
@@ -5481,7 +5715,27 @@
         "pc:file/data/census/not_reproved_m2_100.csv",
         "pc:file/src/covering_qc_proved.py",
         "pc:file/src/covering_qc_localsets.py",
-        "pc:file/tests/test_r045_counts.py"
+        "pc:file/tests/test_r045_counts.py",
+        "pc:file/data/opposite_edge/ratio_3_4_5.json",
+        "pc:file/data/opposite_edge/ratio_4_3_5.json",
+        "pc:file/data/opposite_edge/ratio_5_12_13.json",
+        "pc:file/data/opposite_edge/ratio_12_5_13.json",
+        "pc:file/data/opposite_edge/ratio_8_15_17.json",
+        "pc:file/data/opposite_edge/ratio_16_63_65.json",
+        "pc:file/data/opposite_edge/ratio_64_1023_1025.json",
+        "pc:file/data/opposite_edge/ratio_128_4095_4097.json",
+        "pc:file/data/opposite_edge/ratio_15_8_17.json",
+        "pc:file/data/opposite_edge/ratio_32_255_257.json",
+        "pc:file/data/opposite_edge/ratio_256_16383_16385.json",
+        "pc:file/data/opposite_edge/generator_15_8_17.json",
+        "pc:file/data/opposite_edge/generator_32_255_257.json",
+        "pc:file/data/opposite_edge/verifier_summary.json",
+        "pc:file/src/opposite_edge_curve.py",
+        "pc:file/src/local_square_classes.py",
+        "pc:file/src/ratio_descent.py",
+        "pc:file/src/verify_ratio_certificates.py",
+        "pc:file/src/descent_cert.py",
+        "pc:file/tests/test_opposite_edge_certificates.py"
       ]
     }
   ]

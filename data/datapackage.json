@@ -11484,6 +11484,146 @@
           "doubleQuote": true
         }
       }
+    },
+    {
+      "description": "Saturated rank-one generator record.",
+      "encoding": "utf-8",
+      "format": "json",
+      "mediatype": "application/json",
+      "name": "generator_15_8_17",
+      "path": "opposite_edge/generator_15_8_17.json",
+      "scheme": "file",
+      "type": "file"
+    },
+    {
+      "description": "Saturated rank-one generator record.",
+      "encoding": "utf-8",
+      "format": "json",
+      "mediatype": "application/json",
+      "name": "generator_32_255_257",
+      "path": "opposite_edge/generator_32_255_257.json",
+      "scheme": "file",
+      "type": "file"
+    },
+    {
+      "description": "Exact opposite-edge descent certificate.",
+      "encoding": "utf-8",
+      "format": "json",
+      "mediatype": "application/json",
+      "name": "ratio_128_4095_4097",
+      "path": "opposite_edge/ratio_128_4095_4097.json",
+      "scheme": "file",
+      "type": "file"
+    },
+    {
+      "description": "Exact opposite-edge descent certificate.",
+      "encoding": "utf-8",
+      "format": "json",
+      "mediatype": "application/json",
+      "name": "ratio_12_5_13",
+      "path": "opposite_edge/ratio_12_5_13.json",
+      "scheme": "file",
+      "type": "file"
+    },
+    {
+      "description": "Exact opposite-edge descent certificate.",
+      "encoding": "utf-8",
+      "format": "json",
+      "mediatype": "application/json",
+      "name": "ratio_15_8_17",
+      "path": "opposite_edge/ratio_15_8_17.json",
+      "scheme": "file",
+      "type": "file"
+    },
+    {
+      "description": "Exact opposite-edge descent certificate.",
+      "encoding": "utf-8",
+      "format": "json",
+      "mediatype": "application/json",
+      "name": "ratio_16_63_65",
+      "path": "opposite_edge/ratio_16_63_65.json",
+      "scheme": "file",
+      "type": "file"
+    },
+    {
+      "description": "Exact opposite-edge descent certificate.",
+      "encoding": "utf-8",
+      "format": "json",
+      "mediatype": "application/json",
+      "name": "ratio_256_16383_16385",
+      "path": "opposite_edge/ratio_256_16383_16385.json",
+      "scheme": "file",
+      "type": "file"
+    },
+    {
+      "description": "Exact opposite-edge descent certificate.",
+      "encoding": "utf-8",
+      "format": "json",
+      "mediatype": "application/json",
+      "name": "ratio_32_255_257",
+      "path": "opposite_edge/ratio_32_255_257.json",
+      "scheme": "file",
+      "type": "file"
+    },
+    {
+      "description": "Exact opposite-edge descent certificate.",
+      "encoding": "utf-8",
+      "format": "json",
+      "mediatype": "application/json",
+      "name": "ratio_3_4_5",
+      "path": "opposite_edge/ratio_3_4_5.json",
+      "scheme": "file",
+      "type": "file"
+    },
+    {
+      "description": "Exact opposite-edge descent certificate.",
+      "encoding": "utf-8",
+      "format": "json",
+      "mediatype": "application/json",
+      "name": "ratio_4_3_5",
+      "path": "opposite_edge/ratio_4_3_5.json",
+      "scheme": "file",
+      "type": "file"
+    },
+    {
+      "description": "Exact opposite-edge descent certificate.",
+      "encoding": "utf-8",
+      "format": "json",
+      "mediatype": "application/json",
+      "name": "ratio_5_12_13",
+      "path": "opposite_edge/ratio_5_12_13.json",
+      "scheme": "file",
+      "type": "file"
+    },
+    {
+      "description": "Exact opposite-edge descent certificate.",
+      "encoding": "utf-8",
+      "format": "json",
+      "mediatype": "application/json",
+      "name": "ratio_64_1023_1025",
+      "path": "opposite_edge/ratio_64_1023_1025.json",
+      "scheme": "file",
+      "type": "file"
+    },
+    {
+      "description": "Exact opposite-edge descent certificate.",
+      "encoding": "utf-8",
+      "format": "json",
+      "mediatype": "application/json",
+      "name": "ratio_8_15_17",
+      "path": "opposite_edge/ratio_8_15_17.json",
+      "scheme": "file",
+      "type": "file"
+    },
+    {
+      "description": "Verified rank bounds and original-model torsion controls.",
+      "encoding": "utf-8",
+      "format": "json",
+      "mediatype": "application/json",
+      "name": "verifier_summary",
+      "path": "opposite_edge/verifier_summary.json",
+      "scheme": "file",
+      "type": "file"
     }
   ],
   "name": "perfect-cuboid-data",

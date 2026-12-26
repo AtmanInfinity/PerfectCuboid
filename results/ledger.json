@@ -4472,6 +4472,161 @@
           "evidence": "tests/test_r045_counts.py"
         }
       ]
+    },
+    {
+      "id": "R-046",
+      "title": "Eight opposite-edge ratios c:d:g excluded by PARI-free 2-Selmer descent",
+      "statement": "Under the opposite-edge projection c:d:g = H:K:L (H^2 + K^2 = L^2, primitive positive integers), a positive perfect cuboid requires a rational point with 0 < Z < H^2 (and Z/H^2 a rational square) on E_{H,K,L} : R^2 = Z(Z + (L - K)^2)(Z + (L + K)^2) = Z(Z^2 + (4K^2 + 2H^2)Z + H^4). Positive-witness full 2-Selmer descent along split 2-isogeny graphs (src/ratio_descent.py, zero PARI pairing), independently verified by src/descent_cert.py:verify_isogeny_graph_certificate, proves rank 0 for the 8 ratios 3:4:5, 4:3:5, 5:12:13, 12:5:13, 8:15:17, 16:63:65, 64:1023:1025, and 128:4095:4097 (the last via 2-isogeny path [2]). Two good-reduction F_p point counts bound rational torsion by 8 on each model, exhausted by infinity, the three 2-torsion points, and (H^2, +-2H^2L), (-H^2, +-2H^2K), none with 0 < Z < H^2; hence no positive perfect cuboid has c:d:g equal to any of these 8 ratios. Separately, 32:255:257 and 15:8:17 have exact rank 1 with saturated mwrank 20250122 generators verified in PARI/GP 2.19.1, and 256:16383:16385 has Selmer rank upper bound 1 (inconclusive). The polynomial identities and generator substitutions are kernel-checked in lean/PerfectCuboid/OppositeEdgeCertificates.lean. This transverse exclusion closes 0 entire canonical master-tuple (m, n) fibers.",
+      "plain": "An independent check using a different way of slicing the cuboid equations proves that no perfect cuboid can have the ratio of an edge, its opposite face diagonal, and the space diagonal equal to 3:4:5, 4:3:5, 5:12:13, 12:5:13, 8:15:17, 16:63:65, 64:1023:1025, or 128:4095:4097. This does not close any whole master-tuple bin.",
+      "status": "COMPUTATIONAL",
+      "novelty": "extension",
+      "sources": [
+        "Stoll and Testa (2026), Curves on the surface of cuboids, Math. Comp. [stolltesta2010]",
+        "Silverman (2009), The Arithmetic of Elliptic Curves, 2nd ed., Ch. VII & X [silverman2009]",
+        "Kloosterman (2007), Elliptic K3 Surfaces with Geometric Mordell-Weil Rank 15, Canad. Math. Bull. 50(2), 215-226 [kloosterman2007]",
+        "Cremona (2025), eclib and mwrank 20250122 [cremona2025]"
+      ],
+      "depends_on": [
+        {
+          "ref": "silverman2009 (VII.6.3, X.1 full 2-descent with rational 2-torsion)",
+          "status": "PROVED-PEER"
+        },
+        {
+          "ref": "stolltesta2010 (Sec. 5 rank-3 quadric fibration)",
+          "status": "PROVED-PEER"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "data",
+          "path": "data/opposite_edge/ratio_3_4_5.json",
+          "sha256": "190ab5a43d3560466f3196e497af9e53ce96cc153433f8b7141b85e13063981a"
+        },
+        {
+          "kind": "data",
+          "path": "data/opposite_edge/ratio_4_3_5.json",
+          "sha256": "c789d18736c1a684698266dfbfe5f8707e6205bf1b086de1033748700bb8bc34"
+        },
+        {
+          "kind": "data",
+          "path": "data/opposite_edge/ratio_5_12_13.json",
+          "sha256": "a5df812dfec633955560d74761bd211e3e9ecb2c9bd8493b3a5f5dce186aca46"
+        },
+        {
+          "kind": "data",
+          "path": "data/opposite_edge/ratio_12_5_13.json",
+          "sha256": "5f5d7f1ece7a2830e1780c1fe7d55ae377331b5953699d7240d4539d90d0b697"
+        },
+        {
+          "kind": "data",
+          "path": "data/opposite_edge/ratio_8_15_17.json",
+          "sha256": "c357abb8d505268a3c8ced3a32381fbe42c6f9519520e5752126347043f12493"
+        },
+        {
+          "kind": "data",
+          "path": "data/opposite_edge/ratio_16_63_65.json",
+          "sha256": "6c948ee2d11686e9a844a74fa3b6d997a707386428ad6bfd72cdd7bd33c4bc41"
+        },
+        {
+          "kind": "data",
+          "path": "data/opposite_edge/ratio_64_1023_1025.json",
+          "sha256": "a188882a1bb0e22396b80247e68dc1b5e5b477e2abffd053b20c90bac448af1c"
+        },
+        {
+          "kind": "data",
+          "path": "data/opposite_edge/ratio_128_4095_4097.json",
+          "sha256": "6018a71715f8e4580d04871365203179cbffcfc33fcf9683172783d4d6e1d68a"
+        },
+        {
+          "kind": "data",
+          "path": "data/opposite_edge/ratio_15_8_17.json",
+          "sha256": "85d00c708b80146f3b2c2f34ae44a907bb4c8900c694e086a325969ae8c29d68"
+        },
+        {
+          "kind": "data",
+          "path": "data/opposite_edge/ratio_32_255_257.json",
+          "sha256": "888e2baba8a1db0ed57c04b215820b35c85fd46bad79365a91ce8a769cf58971"
+        },
+        {
+          "kind": "data",
+          "path": "data/opposite_edge/ratio_256_16383_16385.json",
+          "sha256": "fe0a86a940304c6e0480f12b31c5ad50ace627a97dd16ff45d28338fc8bf275f"
+        },
+        {
+          "kind": "data",
+          "path": "data/opposite_edge/generator_15_8_17.json",
+          "sha256": "a64f5ad8a8785868fa59c9547880d86a0ceefae885d5a1f98e98f4ca34d0527e"
+        },
+        {
+          "kind": "data",
+          "path": "data/opposite_edge/generator_32_255_257.json",
+          "sha256": "a9f5087e95cc4eba24821e2547dcfc0323776df5df76d8605de43757e4fedc0c"
+        },
+        {
+          "kind": "data",
+          "path": "data/opposite_edge/verifier_summary.json",
+          "sha256": "1aabfa1a31b47124da3db8c1606b26f92cb6f5b1903b3b4044710cd235346940"
+        },
+        {
+          "kind": "script",
+          "path": "src/opposite_edge_curve.py",
+          "sha256": "ea23d5399fc2599c5bfa79c67e263dc17a5ec24444b42f43e0c4adea9659f783"
+        },
+        {
+          "kind": "script",
+          "path": "src/local_square_classes.py",
+          "sha256": "3fbeb415f35e6442ad4bf24485c460de1ba47abb84977c63a5ac5b5538eae7f1"
+        },
+        {
+          "kind": "script",
+          "path": "src/ratio_descent.py",
+          "sha256": "e42874b80b3fd7281af33b90b5fd583e7039375864d7c677b8a81d8517dfafed"
+        },
+        {
+          "kind": "script",
+          "path": "src/verify_ratio_certificates.py",
+          "sha256": "14b3c131d337ef4dd546f0462ed3977e4e0273bf5bee06620aa1847f147a267f"
+        },
+        {
+          "kind": "script",
+          "path": "src/descent_cert.py",
+          "sha256": "0e1ad74a052168ab839cfa2efe0dd1ad2042675184efd14503ddf253c010ed16"
+        },
+        {
+          "kind": "script",
+          "path": "tests/test_opposite_edge_certificates.py",
+          "sha256": "36ce07073274923695b4ccc549c607be5953244095a5fe6d5e9209b98254aea9"
+        },
+        {
+          "kind": "lean",
+          "path": "lean/PerfectCuboid/OppositeEdgeCertificates.lean",
+          "sha256": "2425613d56c3e912a5dc3be9ebd9ea955f3cda5ca3221e2c2650cf98530f39c6"
+        },
+        {
+          "kind": "report",
+          "path": "reports/literature/2026-12-26-opposite-edge-certificates.md",
+          "sha256": "1f6501513825c228c52a91ba9f784720ed7d710ca5378141172dbf8b0b360428"
+        }
+      ],
+      "first_cycle": 25,
+      "updated": "2026-12-26",
+      "produced_by": [
+        "Codex (OpenAI), GPT-6 Luna (selector 6 Luna, Extra High)"
+      ],
+      "checked_by": [
+        {
+          "by": "Google Antigravity, model Orchestrator Gemini Neon, reasoning High",
+          "method": "Replayed all 11/11 certificates via src/descent_cert.py:verify_isogeny_graph_certificate, recomputed F_p torsion bounds for all 10 ratios, verified both rank-1 generators and torsion 8 in PARI/GP 2.19.1, verified K3 invariants and positive-rank family in SymPy 1.14.0 and PARI/GP 2.19.1, and compiled lean/PerfectCuboid/OppositeEdgeCertificates.lean under Lean 4.37.0 (standard axioms only).",
+          "outcome": "confirmed",
+          "evidence": "tests/test_opposite_edge_certificates.py"
+        }
+      ],
+      "novelty_review": {
+        "path": "reports/literature/2026-12-26-novelty-review-r046.md",
+        "date": "2026-12-26",
+        "verdict": "extension"
+      },
+      "scope_note": "The projection c^2+d^2=g^2 is classified in [stolltesta2010, Sec. 5]; E_{H,K,L} is the negative quadratic twist of the pair curve E_{KL} (R-040), isomorphic over Q to E_{UW}^{(-1)} on 6 of the 8 ratios and 2-isogenous to E_{UW} on 3:4:5 and 5:12:13. The 8 explicit opposite-edge ratio exclusions were not found in the literature searched (reports/literature/2026-12-26-novelty-review-r046.md); no priority is claimed. Closes 0 canonical master-tuple (m, n) fibers."
     }
   ]
 }

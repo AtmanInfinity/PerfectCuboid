@@ -17,22 +17,22 @@
     "okf_bundle_index": {
       "path": "site/okf/index.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/site/okf/index.md",
-      "sha256": "6857d49eed89ac0481d8c425c67ccbaaca16bb17eeec3bd110537649551d3ffb"
+      "sha256": "32b5d6a24d8141b9e5c03878d89d0328af8cc3929d031cc475e21c95f24fc997"
     },
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "8c7801917beecb0f5054d0b5a52f42fb96eb7be934cc075f00b859c2c0866e32"
+      "sha256": "3cf5238dc856515320cdcc569b6f55e49fd84dffb4159d1dd8779560fa11deba"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/provenance/prov.jsonld",
-      "sha256": "520f71ee82f71888d2d3502fddd52fa54ff65be90670d048f05785e12279b7f3"
+      "sha256": "f87fd3f2dd2fa63d3aeaf29c639bbc6a4d3dac48a978ae11f523ac3f24b762ca"
     },
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "dc507f90a768adb097756c2e5b9ee60b808ee406a716ce56679efeef9a05c80b"
+      "sha256": "e56b5ca08872df3d1b60e69260c6a284aac8ba7072161b0637a9f228498862b4"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -300,8 +300,8 @@
   ],
   "datasets": {
     "datapackage_path": "data/datapackage.json",
-    "datapackage_sha256": "e38a4028ebfa80b4a09fa275da2110b269b952930ddcc73999f69daf6f9c8961",
-    "count": 136,
+    "datapackage_sha256": "623e6f2158310928d508500931bc229affc9828dc353ab72541a91808fd7d7c7",
+    "count": 150,
     "resources": [
       {
         "name": "excluded_fibers_m101_150",
@@ -1254,22 +1254,120 @@
         "format": "csv",
         "sha256": "6abc9340fdebd877243197db19b679e4a79dd13a1f9357001db047f0c31839b7",
         "description": "R-045 verified rank-1 generators for (61,14) X_puv E1m, (79,58) X_puv E1m, and (79,58) X_puv E2m, found via Magma 2.30-1 TwoDescent+FourDescent (2-isogenous curves for the first and third), mapped back and 500-saturated in PARI."
+      },
+      {
+        "name": "generator_15_8_17",
+        "path": "data/opposite_edge/generator_15_8_17.json",
+        "format": "json",
+        "sha256": "a64f5ad8a8785868fa59c9547880d86a0ceefae885d5a1f98e98f4ca34d0527e",
+        "description": "Saturated rank-one generator record."
+      },
+      {
+        "name": "generator_32_255_257",
+        "path": "data/opposite_edge/generator_32_255_257.json",
+        "format": "json",
+        "sha256": "a9f5087e95cc4eba24821e2547dcfc0323776df5df76d8605de43757e4fedc0c",
+        "description": "Saturated rank-one generator record."
+      },
+      {
+        "name": "ratio_128_4095_4097",
+        "path": "data/opposite_edge/ratio_128_4095_4097.json",
+        "format": "json",
+        "sha256": "6018a71715f8e4580d04871365203179cbffcfc33fcf9683172783d4d6e1d68a",
+        "description": "Exact opposite-edge descent certificate."
+      },
+      {
+        "name": "ratio_12_5_13",
+        "path": "data/opposite_edge/ratio_12_5_13.json",
+        "format": "json",
+        "sha256": "5f5d7f1ece7a2830e1780c1fe7d55ae377331b5953699d7240d4539d90d0b697",
+        "description": "Exact opposite-edge descent certificate."
+      },
+      {
+        "name": "ratio_15_8_17",
+        "path": "data/opposite_edge/ratio_15_8_17.json",
+        "format": "json",
+        "sha256": "85d00c708b80146f3b2c2f34ae44a907bb4c8900c694e086a325969ae8c29d68",
+        "description": "Exact opposite-edge descent certificate."
+      },
+      {
+        "name": "ratio_16_63_65",
+        "path": "data/opposite_edge/ratio_16_63_65.json",
+        "format": "json",
+        "sha256": "6c948ee2d11686e9a844a74fa3b6d997a707386428ad6bfd72cdd7bd33c4bc41",
+        "description": "Exact opposite-edge descent certificate."
+      },
+      {
+        "name": "ratio_256_16383_16385",
+        "path": "data/opposite_edge/ratio_256_16383_16385.json",
+        "format": "json",
+        "sha256": "fe0a86a940304c6e0480f12b31c5ad50ace627a97dd16ff45d28338fc8bf275f",
+        "description": "Exact opposite-edge descent certificate."
+      },
+      {
+        "name": "ratio_32_255_257",
+        "path": "data/opposite_edge/ratio_32_255_257.json",
+        "format": "json",
+        "sha256": "888e2baba8a1db0ed57c04b215820b35c85fd46bad79365a91ce8a769cf58971",
+        "description": "Exact opposite-edge descent certificate."
+      },
+      {
+        "name": "ratio_3_4_5",
+        "path": "data/opposite_edge/ratio_3_4_5.json",
+        "format": "json",
+        "sha256": "190ab5a43d3560466f3196e497af9e53ce96cc153433f8b7141b85e13063981a",
+        "description": "Exact opposite-edge descent certificate."
+      },
+      {
+        "name": "ratio_4_3_5",
+        "path": "data/opposite_edge/ratio_4_3_5.json",
+        "format": "json",
+        "sha256": "c789d18736c1a684698266dfbfe5f8707e6205bf1b086de1033748700bb8bc34",
+        "description": "Exact opposite-edge descent certificate."
+      },
+      {
+        "name": "ratio_5_12_13",
+        "path": "data/opposite_edge/ratio_5_12_13.json",
+        "format": "json",
+        "sha256": "a5df812dfec633955560d74761bd211e3e9ecb2c9bd8493b3a5f5dce186aca46",
+        "description": "Exact opposite-edge descent certificate."
+      },
+      {
+        "name": "ratio_64_1023_1025",
+        "path": "data/opposite_edge/ratio_64_1023_1025.json",
+        "format": "json",
+        "sha256": "a188882a1bb0e22396b80247e68dc1b5e5b477e2abffd053b20c90bac448af1c",
+        "description": "Exact opposite-edge descent certificate."
+      },
+      {
+        "name": "ratio_8_15_17",
+        "path": "data/opposite_edge/ratio_8_15_17.json",
+        "format": "json",
+        "sha256": "c357abb8d505268a3c8ced3a32381fbe42c6f9519520e5752126347043f12493",
+        "description": "Exact opposite-edge descent certificate."
+      },
+      {
+        "name": "verifier_summary",
+        "path": "data/opposite_edge/verifier_summary.json",
+        "format": "json",
+        "sha256": "1aabfa1a31b47124da3db8c1606b26f92cb6f5b1903b3b4044710cd235346940",
+        "description": "Verified rank bounds and original-model torsion controls."
       }
     ]
   },
   "ledger_summary": {
     "path": "results/ledger.json",
-    "sha256": "eb8c5e7a30f4c505e828169990e2ea5d655f1314a83bf634ddc8fb4360cd2d12",
-    "total_results": 45,
-    "latest_id": "R-045",
+    "sha256": "00df0d27a01fa11dfc2dd471e120b9bdcd8db127b3fae00d0d2c1ac10c4cff23",
+    "total_results": 46,
+    "latest_id": "R-046",
     "by_status": {
-      "COMPUTATIONAL": 31,
+      "COMPUTATIONAL": 32,
       "CONDITIONAL": 1,
       "GAP-FOUND": 3,
       "PROVED-LEAN": 10
     },
     "by_novelty": {
-      "extension": 27,
+      "extension": 28,
       "known": 11,
       "reproduction": 7
     }

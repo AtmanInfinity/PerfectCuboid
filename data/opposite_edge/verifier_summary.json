@@ -1,0 +1,576 @@
+[
+  {
+    "isogeny_path": [],
+    "rank_upper": 0,
+    "rank_zero_exclusion": true,
+    "ratio": [
+      3,
+      4,
+      5
+    ],
+    "torsion_reductions": [
+      [
+        7,
+        8
+      ],
+      [
+        11,
+        8
+      ]
+    ],
+    "verified": true,
+    "visible_torsion": [
+      null,
+      [
+        0,
+        0
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        -81,
+        0
+      ],
+      [
+        9,
+        90
+      ],
+      [
+        9,
+        -90
+      ],
+      [
+        -9,
+        72
+      ],
+      [
+        -9,
+        -72
+      ]
+    ]
+  },
+  {
+    "isogeny_path": [],
+    "rank_upper": 0,
+    "rank_zero_exclusion": true,
+    "ratio": [
+      4,
+      3,
+      5
+    ],
+    "torsion_reductions": [
+      [
+        7,
+        8
+      ],
+      [
+        11,
+        16
+      ]
+    ],
+    "verified": true,
+    "visible_torsion": [
+      null,
+      [
+        0,
+        0
+      ],
+      [
+        -4,
+        0
+      ],
+      [
+        -64,
+        0
+      ],
+      [
+        16,
+        160
+      ],
+      [
+        16,
+        -160
+      ],
+      [
+        -16,
+        96
+      ],
+      [
+        -16,
+        -96
+      ]
+    ]
+  },
+  {
+    "isogeny_path": [],
+    "rank_upper": 0,
+    "rank_zero_exclusion": true,
+    "ratio": [
+      5,
+      12,
+      13
+    ],
+    "torsion_reductions": [
+      [
+        7,
+        8
+      ],
+      [
+        11,
+        16
+      ]
+    ],
+    "verified": true,
+    "visible_torsion": [
+      null,
+      [
+        0,
+        0
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        -625,
+        0
+      ],
+      [
+        25,
+        650
+      ],
+      [
+        25,
+        -650
+      ],
+      [
+        -25,
+        600
+      ],
+      [
+        -25,
+        -600
+      ]
+    ]
+  },
+  {
+    "isogeny_path": [],
+    "rank_upper": 0,
+    "rank_zero_exclusion": true,
+    "ratio": [
+      12,
+      5,
+      13
+    ],
+    "torsion_reductions": [
+      [
+        7,
+        8
+      ],
+      [
+        11,
+        8
+      ]
+    ],
+    "verified": true,
+    "visible_torsion": [
+      null,
+      [
+        0,
+        0
+      ],
+      [
+        -64,
+        0
+      ],
+      [
+        -324,
+        0
+      ],
+      [
+        144,
+        3744
+      ],
+      [
+        144,
+        -3744
+      ],
+      [
+        -144,
+        1440
+      ],
+      [
+        -144,
+        -1440
+      ]
+    ]
+  },
+  {
+    "isogeny_path": [],
+    "rank_upper": 0,
+    "rank_zero_exclusion": true,
+    "ratio": [
+      8,
+      15,
+      17
+    ],
+    "torsion_reductions": [
+      [
+        7,
+        8
+      ],
+      [
+        11,
+        8
+      ]
+    ],
+    "verified": true,
+    "visible_torsion": [
+      null,
+      [
+        0,
+        0
+      ],
+      [
+        -4,
+        0
+      ],
+      [
+        -1024,
+        0
+      ],
+      [
+        64,
+        2176
+      ],
+      [
+        64,
+        -2176
+      ],
+      [
+        -64,
+        1920
+      ],
+      [
+        -64,
+        -1920
+      ]
+    ]
+  },
+  {
+    "isogeny_path": [],
+    "rank_upper": 0,
+    "rank_zero_exclusion": true,
+    "ratio": [
+      16,
+      63,
+      65
+    ],
+    "torsion_reductions": [
+      [
+        11,
+        8
+      ],
+      [
+        17,
+        16
+      ]
+    ],
+    "verified": true,
+    "visible_torsion": [
+      null,
+      [
+        0,
+        0
+      ],
+      [
+        -4,
+        0
+      ],
+      [
+        -16384,
+        0
+      ],
+      [
+        256,
+        33280
+      ],
+      [
+        256,
+        -33280
+      ],
+      [
+        -256,
+        32256
+      ],
+      [
+        -256,
+        -32256
+      ]
+    ]
+  },
+  {
+    "isogeny_path": [],
+    "rank_upper": 0,
+    "rank_zero_exclusion": true,
+    "ratio": [
+      64,
+      1023,
+      1025
+    ],
+    "torsion_reductions": [
+      [
+        7,
+        8
+      ],
+      [
+        13,
+        16
+      ]
+    ],
+    "verified": true,
+    "visible_torsion": [
+      null,
+      [
+        0,
+        0
+      ],
+      [
+        -4,
+        0
+      ],
+      [
+        -4194304,
+        0
+      ],
+      [
+        4096,
+        8396800
+      ],
+      [
+        4096,
+        -8396800
+      ],
+      [
+        -4096,
+        8380416
+      ],
+      [
+        -4096,
+        -8380416
+      ]
+    ]
+  },
+  {
+    "isogeny_path": [
+      2
+    ],
+    "rank_upper": 0,
+    "rank_zero_exclusion": true,
+    "ratio": [
+      128,
+      4095,
+      4097
+    ],
+    "torsion_reductions": [
+      [
+        11,
+        16
+      ],
+      [
+        19,
+        24
+      ]
+    ],
+    "verified": true,
+    "visible_torsion": [
+      null,
+      [
+        0,
+        0
+      ],
+      [
+        -4,
+        0
+      ],
+      [
+        -67108864,
+        0
+      ],
+      [
+        16384,
+        134250496
+      ],
+      [
+        16384,
+        -134250496
+      ],
+      [
+        -16384,
+        134184960
+      ],
+      [
+        -16384,
+        -134184960
+      ]
+    ]
+  },
+  {
+    "isogeny_path": [],
+    "rank_upper": 1,
+    "rank_zero_exclusion": false,
+    "ratio": [
+      32,
+      255,
+      257
+    ],
+    "torsion_reductions": [
+      [
+        7,
+        8
+      ],
+      [
+        11,
+        16
+      ]
+    ],
+    "verified": true,
+    "visible_torsion": [
+      null,
+      [
+        0,
+        0
+      ],
+      [
+        -4,
+        0
+      ],
+      [
+        -262144,
+        0
+      ],
+      [
+        1024,
+        526336
+      ],
+      [
+        1024,
+        -526336
+      ],
+      [
+        -1024,
+        522240
+      ],
+      [
+        -1024,
+        -522240
+      ]
+    ]
+  },
+  {
+    "isogeny_path": [],
+    "rank_upper": 1,
+    "rank_zero_exclusion": false,
+    "ratio": [
+      15,
+      8,
+      17
+    ],
+    "torsion_reductions": [
+      [
+        7,
+        8
+      ],
+      [
+        11,
+        16
+      ]
+    ],
+    "verified": true,
+    "visible_torsion": [
+      null,
+      [
+        0,
+        0
+      ],
+      [
+        -81,
+        0
+      ],
+      [
+        -625,
+        0
+      ],
+      [
+        225,
+        7650
+      ],
+      [
+        225,
+        -7650
+      ],
+      [
+        -225,
+        3600
+      ],
+      [
+        -225,
+        -3600
+      ]
+    ]
+  },
+  {
+    "isogeny_path": [],
+    "rank_upper": 1,
+    "rank_zero_exclusion": false,
+    "ratio": [
+      256,
+      16383,
+      16385
+    ],
+    "torsion_reductions": [
+      [
+        7,
+        8
+      ],
+      [
+        11,
+        8
+      ]
+    ],
+    "verified": true,
+    "visible_torsion": [
+      null,
+      [
+        0,
+        0
+      ],
+      [
+        -4,
+        0
+      ],
+      [
+        -1073741824,
+        0
+      ],
+      [
+        65536,
+        2147614720
+      ],
+      [
+        65536,
+        -2147614720
+      ],
+      [
+        -65536,
+        2147352576
+      ],
+      [
+        -65536,
+        -2147352576
+      ]
+    ]
+  }
+]
