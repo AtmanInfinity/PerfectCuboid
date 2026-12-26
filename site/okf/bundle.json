@@ -9,7 +9,7 @@
   "index_sha256": "6857d49eed89ac0481d8c425c67ccbaaca16bb17eeec3bd110537649551d3ffb",
   "ledger": {
     "path": "results/ledger.json",
-    "sha256": "8fe86777a269196e24498427e1326fdb75b38bf8e7c9ff122dc75695d9adb8ff",
+    "sha256": "d8891ed975318748bd84d0284591da3dbd2ee0708e1961dbaaa041a2a518ec0d",
     "total_results": 45,
     "latest_id": "R-045"
   },
@@ -20,7 +20,7 @@
   },
   "prov_graph": {
     "path": "site/provenance/prov.jsonld",
-    "sha256": "1522e56ee9cf7da868c7a6f86d36e1be4c51e1a6b39dd8ed72a4591f0277786f"
+    "sha256": "893bdfa744481514f888267abd5992d97c262c8d5abe89e33dd183f7f045d9e3"
   },
   "codemeta": {
     "path": "codemeta.json",
@@ -44,7 +44,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "MIXED-TAGGED",
-      "sha256": "e6e75fe69b61b5890b4991eb8f647bbdb514a903a170166133d818d5a80eaec1"
+      "sha256": "a124bbb7602a81c3eadcedd4c826ec22742cdb44702ab79b81e7ee89919b354b"
     },
     {
       "id": "concepts/data-package",
@@ -74,7 +74,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "COMPUTATIONAL",
-      "sha256": "a26f11ead49940ea81faf90f3371189df6d2a740f91bf2abffd3a6e523e8b74b"
+      "sha256": "90b7f0783d24f89b8df48b65843616d561c77ae485d7eabd9ba49b0fa2094c2b"
     },
     {
       "id": "concepts/covering-exclusions",
@@ -94,7 +94,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "PROVED-LEAN",
-      "sha256": "7df9c3e79452651d5e44717cac76cdad83d2a638054db7753f9d7072b72152a8"
+      "sha256": "cf03211bd63337f95c7d44a9562276df4f6262789095392e42088bf101112be4"
     },
     {
       "id": "concepts/review-protocol",
@@ -114,7 +114,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "GOVERNANCE",
-      "sha256": "3eb591af81590dac6be4b1a0df17a8fd93d6d81e9eb3f05ef66b29db4a925953"
+      "sha256": "f923b3b519b40fdbe68fa884ede1c408a63f666b9686024672de629872fa0157"
     },
     {
       "id": "concepts/agent-citizenship",

@@ -6,7 +6,7 @@
     {
       "id": "R-001",
       "title": "The Halcke brick is an Euler brick but not a perfect cuboid",
-      "statement": "(44,117,240) has face diagonals 125, 244, 267; 44\u00b2+117\u00b2+240\u00b2 = 73225 is not a perfect square.",
+      "statement": "(44,117,240) has face diagonals 125, 244, 267; 44²+117²+240² = 73225 is not a perfect square.",
       "plain": "The oldest known Euler brick (Halcke, 1719) has whole-number face diagonals, but its space diagonal is not a whole number.",
       "status": "PROVED-LEAN",
       "novelty": "known",
@@ -41,12 +41,12 @@
     {
       "id": "R-002",
       "title": "Every Euler brick has two edges divisible by 3, and edges divisible by 5 and 11",
-      "statement": "If a\u00b2+b\u00b2, a\u00b2+c\u00b2, b\u00b2+c\u00b2 are squares, then 3 divides two of a, b, c, and 5 and 11 each divide at least one.",
+      "statement": "If a²+b², a²+c², b²+c² are squares, then 3 divides two of a, b, c, and 5 and 11 each divide at least one.",
       "plain": "In any brick with whole-number face diagonals, two sides are multiples of 3, one side is a multiple of 5, and one side is a multiple of 11.",
       "status": "PROVED-LEAN",
       "novelty": "known",
       "sources": [
-        "W. Sierpi\u0144ski, Pythagorean Triangles, 1962, p. 106",
+        "W. Sierpiński, Pythagorean Triangles, 1962, p. 106",
         "M. Kraitchik, Scripta Math. 11 (1945)"
       ],
       "evidence": [
@@ -77,7 +77,7 @@
     {
       "id": "R-003",
       "title": "Every Euler brick has an edge divisible by 9",
-      "statement": "If a\u00b2+b\u00b2, a\u00b2+c\u00b2, b\u00b2+c\u00b2 are squares, then 9 divides one of a, b, c.",
+      "statement": "If a²+b², a²+c², b²+c² are squares, then 9 divides one of a, b, c.",
       "plain": "In any brick with whole-number face diagonals, some side is a multiple of 9.",
       "status": "PROVED-LEAN",
       "novelty": "known",
@@ -115,7 +115,7 @@
     {
       "id": "R-004",
       "title": "Every primitive Euler brick has an edge divisible by 16",
-      "statement": "If gcd(a,b,c)=1 and a\u00b2+b\u00b2, a\u00b2+c\u00b2, b\u00b2+c\u00b2 are squares, then 16 divides one of a, b, c.",
+      "statement": "If gcd(a,b,c)=1 and a²+b², a²+c², b²+c² are squares, then 16 divides one of a, b, c.",
       "plain": "In any brick with whole-number face diagonals and no common factor, some side is a multiple of 16.",
       "status": "PROVED-LEAN",
       "novelty": "known",
@@ -222,7 +222,7 @@
     {
       "id": "R-006",
       "title": "Korec: the space diagonal has no prime factor of the form 4k+3",
-      "statement": "In a primitive perfect cuboid, no prime p \u2261 3 (mod 4) divides the space diagonal g.",
+      "statement": "In a primitive perfect cuboid, no prime p ≡ 3 (mod 4) divides the space diagonal g.",
       "plain": "If a perfect cuboid exists, its space diagonal can only be built from primes like 5, 13, 17, 29 (one more than a multiple of 4).",
       "status": "PROVED-LEAN",
       "novelty": "known",
@@ -255,7 +255,7 @@
     {
       "id": "R-007",
       "title": "All primitive Euler bricks with odd edge below one million; none is perfect",
-      "statement": "There are exactly 416 primitive Euler bricks whose odd edge is below 10^6; none has a square a\u00b2+b\u00b2+c\u00b2.",
+      "statement": "There are exactly 416 primitive Euler bricks whose odd edge is below 10^6; none has a square a²+b²+c².",
       "plain": "The agents listed every small Euler brick of a certain kind (416 of them). None of them is a perfect cuboid.",
       "status": "COMPUTATIONAL",
       "novelty": "reproduction",
@@ -292,8 +292,8 @@
     },
     {
       "id": "R-008",
-      "title": "Fiber census, m \u2264 100: E3 rank-zero test by 2-descent (reproduction)",
-      "statement": "Of the 2040 admissible fibers with m \u2264 100, exactly 359 have E3 of rank 0 by PARI's 2-descent (ellrank) with torsion of order 4, so they contain no perfect cuboid. This reproduces the E3/ellrank subset of Peschmann's 1072 proven fibers (1072 = 359 by E3 ellrank + 468 by E3 L-value certification + 245 by the E_uV lift refinement).",
+      "title": "Fiber census, m ≤ 100: E3 rank-zero test by 2-descent (reproduction)",
+      "statement": "Of the 2040 admissible fibers with m ≤ 100, exactly 359 have E3 of rank 0 by PARI's 2-descent (ellrank) with torsion of order 4, so they contain no perfect cuboid. This reproduces the E3/ellrank subset of Peschmann's 1072 proven fibers (1072 = 359 by E3 ellrank + 468 by E3 L-value certification + 245 by the E_uV lift refinement).",
       "plain": "For bins labelled up to 100, the agents re-did the first of the paper's three tests and got exactly the paper's count, 359.",
       "status": "COMPUTATIONAL",
       "novelty": "reproduction",
@@ -331,7 +331,7 @@
         {
           "kind": "script",
           "path": "src/fiber_curves.py",
-          "sha256": "b9bbdc40cd8b317c8173a5cfad1d3dd8009440a51657a05f73975e747b889301"
+          "sha256": "1b52ddaea18acd4d968c2104bb4733f68d1cd4d33bdeb30858ab3f091c7a8cac"
         }
       ],
       "first_cycle": 5,
@@ -368,8 +368,8 @@
     },
     {
       "id": "R-009",
-      "title": "Fiber census, 101 \u2264 m \u2264 150: 370 fibers ruled out by 2-descent",
-      "statement": "Of the 2542 admissible fibers with 101 \u2264 m \u2264 150, 370 have E3 of rank 0 with torsion of order 4, so they contain no perfect cuboid.",
+      "title": "Fiber census, 101 ≤ m ≤ 150: 370 fibers ruled out by 2-descent",
+      "statement": "Of the 2542 admissible fibers with 101 ≤ m ≤ 150, 370 have E3 of rank 0 with torsion of order 4, so they contain no perfect cuboid.",
       "plain": "For bins labelled 101 to 150, the agents' computations indicate 370 bins with no perfect cuboid by the 2-descent test. Others have run closely related tests over this range.",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
@@ -412,7 +412,7 @@
         {
           "kind": "script",
           "path": "src/fiber_curves.py",
-          "sha256": "b9bbdc40cd8b317c8173a5cfad1d3dd8009440a51657a05f73975e747b889301"
+          "sha256": "1b52ddaea18acd4d968c2104bb4733f68d1cd4d33bdeb30858ab3f091c7a8cac"
         }
       ],
       "first_cycle": 5,
@@ -466,8 +466,8 @@
     },
     {
       "id": "R-010",
-      "title": "Fiber census, m \u2264 100: 468 more fibers ruled out by the L-value test (reproduction)",
-      "statement": "Of the 524 fibers with m \u2264 100 where 2-descent left the rank of E3 undecided (torsion 4, rank bounds 0 and > 0), exactly 468 have L(E3,1) \u2260 0, hence rank 0, so they contain no perfect cuboid. The other 56 have L(E3,1) = 0 numerically.",
+      "title": "Fiber census, m ≤ 100: 468 more fibers ruled out by the L-value test (reproduction)",
+      "statement": "Of the 524 fibers with m ≤ 100 where 2-descent left the rank of E3 undecided (torsion 4, rank bounds 0 and > 0), exactly 468 have L(E3,1) ≠ 0, hence rank 0, so they contain no perfect cuboid. The other 56 have L(E3,1) = 0 numerically.",
       "plain": "For bins up to 100 that the first test could not decide, a second test proved 468 empty: exactly the number in Peschmann's paper.",
       "status": "COMPUTATIONAL",
       "novelty": "reproduction",
@@ -476,7 +476,7 @@
       ],
       "depends_on": [
         {
-          "ref": "Gross-Zagier, Kolyvagin and modularity: L(E,1) \u2260 0 implies rank 0",
+          "ref": "Gross-Zagier, Kolyvagin and modularity: L(E,1) ≠ 0 implies rank 0",
           "status": "PROVED-PEER"
         },
         {
@@ -504,7 +504,7 @@
         {
           "kind": "script",
           "path": "src/fiber_curves.py",
-          "sha256": "b9bbdc40cd8b317c8173a5cfad1d3dd8009440a51657a05f73975e747b889301"
+          "sha256": "1b52ddaea18acd4d968c2104bb4733f68d1cd4d33bdeb30858ab3f091c7a8cac"
         },
         {
           "kind": "data",
@@ -519,7 +519,7 @@
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "1c9585d3416884bb7f2c060f41ca58f19da928ead436faec04b11803bc0c414e"
+          "sha256": "c81c677ec53904333fc4944171a006cccdfe5e4c26eddc65bb73e26069a77c2a"
         },
         {
           "kind": "report",
@@ -547,8 +547,8 @@
         },
         {
           "by": "Claude (Anthropic)",
-          "method": "certified sum for L(E3,1) with explicit tail and rounding bounds (src/lcert, docs/math/certified-l-values.md) on all 468 curves (m \u2264 100)",
-          "outcome": "L(E3,1) \u2260 0 certified on all 468; the sums agree with the earlier numerical values to within the stated bounds (largest difference 0.0044)",
+          "method": "certified sum for L(E3,1) with explicit tail and rounding bounds (src/lcert, docs/math/certified-l-values.md) on all 468 curves (m ≤ 100)",
+          "outcome": "L(E3,1) ≠ 0 certified on all 468; the sums agree with the earlier numerical values to within the stated bounds (largest difference 0.0044)",
           "evidence": "data/lvalues/e3_lcert_m2_150.csv"
         },
         {
@@ -560,7 +560,7 @@
         {
           "by": "Claude (Anthropic)",
           "method": "all certified sums recomputed with proved tail and rounding bounds (exact dyadic q, rounding bound under checked floating-point conditions; docs/math/certified-l-values.md), after the external review found the earlier rounding allowance unproved",
-          "outcome": "L(E3,1) \u2260 0 certified again on all 468; sums agree with the earlier ones to within 4e-14",
+          "outcome": "L(E3,1) ≠ 0 certified again on all 468; sums agree with the earlier ones to within 4e-14",
           "evidence": "data/lvalues/e3_lcert_m2_150.csv"
         },
         {
@@ -573,8 +573,8 @@
     },
     {
       "id": "R-011",
-      "title": "Fiber census, 101 \u2264 m \u2264 150: 682 more fibers ruled out by the L-value test",
-      "statement": "Of the 831 fibers with 101 \u2264 m \u2264 150 where 2-descent left the rank of E3 undecided, 682 have L(E3,1) \u2260 0, hence rank 0, so they contain no perfect cuboid. The other 149 have L(E3,1) = 0 numerically. With R-009, 1052 of the 2542 admissible fibers in this range are ruled out.",
+      "title": "Fiber census, 101 ≤ m ≤ 150: 682 more fibers ruled out by the L-value test",
+      "statement": "Of the 831 fibers with 101 ≤ m ≤ 150 where 2-descent left the rank of E3 undecided, 682 have L(E3,1) ≠ 0, hence rank 0, so they contain no perfect cuboid. The other 149 have L(E3,1) = 0 numerically. With R-009, 1052 of the 2542 admissible fibers in this range are ruled out.",
       "plain": "For bins labelled 101 to 150, the L-value test shows 682 more bins with no perfect cuboid (1,052 in total); each L-value is now certified with a guaranteed error bound. The L-value for every bin is listed; no such list was found published elsewhere.",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
@@ -585,7 +585,7 @@
       ],
       "depends_on": [
         {
-          "ref": "Gross-Zagier, Kolyvagin and modularity: L(E,1) \u2260 0 implies rank 0",
+          "ref": "Gross-Zagier, Kolyvagin and modularity: L(E,1) ≠ 0 implies rank 0",
           "status": "PROVED-PEER"
         },
         {
@@ -612,7 +612,7 @@
         {
           "kind": "script",
           "path": "src/fiber_curves.py",
-          "sha256": "b9bbdc40cd8b317c8173a5cfad1d3dd8009440a51657a05f73975e747b889301"
+          "sha256": "1b52ddaea18acd4d968c2104bb4733f68d1cd4d33bdeb30858ab3f091c7a8cac"
         },
         {
           "kind": "data",
@@ -627,7 +627,7 @@
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "1c9585d3416884bb7f2c060f41ca58f19da928ead436faec04b11803bc0c414e"
+          "sha256": "c81c677ec53904333fc4944171a006cccdfe5e4c26eddc65bb73e26069a77c2a"
         },
         {
           "kind": "report",
@@ -659,8 +659,8 @@
         },
         {
           "by": "Claude (Anthropic)",
-          "method": "certified sum for L(E3,1) with explicit tail and rounding bounds (src/lcert, docs/math/certified-l-values.md) on all 682 curves (101 \u2264 m \u2264 150)",
-          "outcome": "L(E3,1) \u2260 0 certified on all 682; the sums agree with the earlier numerical values to within the stated bounds (largest difference 0.0044)",
+          "method": "certified sum for L(E3,1) with explicit tail and rounding bounds (src/lcert, docs/math/certified-l-values.md) on all 682 curves (101 ≤ m ≤ 150)",
+          "outcome": "L(E3,1) ≠ 0 certified on all 682; the sums agree with the earlier numerical values to within the stated bounds (largest difference 0.0044)",
           "evidence": "data/lvalues/e3_lcert_m2_150.csv"
         },
         {
@@ -672,7 +672,7 @@
         {
           "by": "Claude (Anthropic)",
           "method": "all certified sums recomputed with proved tail and rounding bounds (exact dyadic q, rounding bound under checked floating-point conditions; docs/math/certified-l-values.md), after the external review found the earlier rounding allowance unproved",
-          "outcome": "L(E3,1) \u2260 0 certified again on all 682; sums agree with the earlier ones to within 4e-14",
+          "outcome": "L(E3,1) ≠ 0 certified again on all 682; sums agree with the earlier ones to within 4e-14",
           "evidence": "data/lvalues/e3_lcert_m2_150.csv"
         },
         {
@@ -685,8 +685,8 @@
     },
     {
       "id": "R-012",
-      "title": "E3 rank zero on 127 fibers with 151 \u2264 m \u2264 250 (exact certificates)",
-      "statement": "For 127 admissible fibers with 151 \u2264 m \u2264 250, E3 has rank 0 and torsion of order 4, by exact 2-isogeny descent certificates; hence no perfect cuboid has two edges in ratio (m\u00b2\u2212n\u00b2):2mn for these fibers. The screen is incomplete: the other 7,998 fibers in this range are not decided.",
+      "title": "E3 rank zero on 127 fibers with 151 ≤ m ≤ 250 (exact certificates)",
+      "statement": "For 127 admissible fibers with 151 ≤ m ≤ 250, E3 has rank 0 and torsion of order 4, by exact 2-isogeny descent certificates; hence no perfect cuboid has two edges in ratio (m²−n²):2mn for these fibers. The screen is incomplete: the other 7,998 fibers in this range are not decided.",
       "plain": "For 127 more bins, labelled 151 to 250, exact whole-number certificates show the bin contains no perfect cuboid. Most bins in this range are not decided.",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
@@ -761,8 +761,8 @@
     },
     {
       "id": "R-013",
-      "title": "1,902 of 2,542 fibers with 101 \u2264 m \u2264 150 excluded by five factor curves",
-      "statement": "Among the 2,542 admissible fibers with 101 \u2264 m \u2264 150, 1,902 are excluded: 1,052 by E3 (2-descent or L(E3,1) \u2260 0), a further 592 by 2-descent on the pair curves E_UV or E_UW (rank 0, torsion 4), and a further 258 by 2-descent on E_2b (rank 0, no torsion point with X a nonzero square). 640 fibers remain undecided by these tests.",
+      "title": "1,902 of 2,542 fibers with 101 ≤ m ≤ 150 excluded by five factor curves",
+      "statement": "Among the 2,542 admissible fibers with 101 ≤ m ≤ 150, 1,902 are excluded: 1,052 by E3 (2-descent or L(E3,1) ≠ 0), a further 592 by 2-descent on the pair curves E_UV or E_UW (rank 0, torsion 4), and a further 258 by 2-descent on E_2b (rank 0, no torsion point with X a nonzero square). 640 fibers remain undecided by these tests.",
       "plain": "About three in four bins from 101 to 150 are shown to hold no perfect cuboid, using five related curves instead of one. These tests left 640 bins open; later results (R-015, R-016) close more.",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
@@ -795,12 +795,12 @@
         {
           "kind": "script",
           "path": "src/pair_census.py",
-          "sha256": "eb9394ae07562eac57089271421837a174ef0b9be9b6f9b0d87bc0bfafd14c91"
+          "sha256": "e4a9ff2faeda44b989aee87f6bd801219e62f7081d243c6fde5e9ac801d6b7ab"
         },
         {
           "kind": "script",
           "path": "src/e2_census.py",
-          "sha256": "98a7ac35a8fba307a30461c38a0c71dd5e3a823abb65bccef0ba2e1ca2cfeb4f"
+          "sha256": "1aeeca2cfa01d87ac8fafa49ff8f3a254681399a1fd7633faf3cfc5606820fae"
         },
         {
           "kind": "report",
@@ -815,7 +815,7 @@
         {
           "kind": "script",
           "path": "src/fiber_curves.py",
-          "sha256": "b9bbdc40cd8b317c8173a5cfad1d3dd8009440a51657a05f73975e747b889301"
+          "sha256": "1b52ddaea18acd4d968c2104bb4733f68d1cd4d33bdeb30858ab3f091c7a8cac"
         }
       ],
       "produced_by": [
@@ -824,7 +824,7 @@
       "checked_by": [
         {
           "by": "Claude (Anthropic)",
-          "method": "the (V,W) pair curve reproduces the 370 E3 exclusions exactly; the E_2 maps checked symbolically; on all 258 E_2b exclusions the point (0, U\u00b2V\u00b2W\u00b2) is torsion, as rank 0 requires",
+          "method": "the (V,W) pair curve reproduces the 370 E3 exclusions exactly; the E_2 maps checked symbolically; on all 258 E_2b exclusions the point (0, U²V²W²) is torsion, as rank 0 requires",
           "outcome": "consistent",
           "evidence": "data/census/e2_census_undecided_m101_150.csv"
         },
@@ -863,12 +863,12 @@
     },
     {
       "id": "R-014",
-      "title": "E_2b has torsion Z/2 \u00d7 Z/8 on every fiber; rank 0 excludes the fiber (known; checked here)",
-      "statement": "For every primitive Pythagorean triple (U, V, W) = (m\u00b2\u2212n\u00b2, 2mn, m\u00b2+n\u00b2), the curve E_2b: Y\u00b2 = (X + V\u00b2W\u00b2)(X + U\u00b2W\u00b2)(X + U\u00b2V\u00b2) has rational torsion subgroup Z/2 \u00d7 Z/8, generated by an explicit point of order 8 and a 2-torsion point; and if E_2b(Q) has rank 0 then no perfect cuboid has two edges in ratio U : V.",
+      "title": "E_2b has torsion Z/2 × Z/8 on every fiber; rank 0 excludes the fiber (known; checked here)",
+      "statement": "For every primitive Pythagorean triple (U, V, W) = (m²−n², 2mn, m²+n²), the curve E_2b: Y² = (X + V²W²)(X + U²W²)(X + U²V²) has rational torsion subgroup Z/2 × Z/8, generated by an explicit point of order 8 and a 2-torsion point; and if E_2b(Q) has rank 0 then no perfect cuboid has two edges in ratio U : V.",
       "plain": "A known fact (Ono 1996, Kubert 1976; used for cuboids by de Grey, Gibbs and Helm): one of the five curves of every bin always has the same 16 special points, none of which can come from a perfect cuboid. This project re-checked it by computer, and its key identities in Lean.",
       "status": "COMPUTATIONAL",
       "novelty": "known",
-      "scope_note": "Known: torsion by Ono (Acta Arith. 1996) and Kubert (1976), see also Halbeisen\u2013Hungerb\u00fchler arXiv:2101.08163; exclusion criterion is de Grey\u2013Gibbs\u2013Helm EF2 (arXiv:2401.06784, Thm 1); formalized in yachi/lean-playground PR #27. See reports/literature/2026-12-17-novelty-review-r012-r014.md.",
+      "scope_note": "Known: torsion by Ono (Acta Arith. 1996) and Kubert (1976), see also Halbeisen–Hungerbühler arXiv:2101.08163; exclusion criterion is de Grey–Gibbs–Helm EF2 (arXiv:2401.06784, Thm 1); formalized in yachi/lean-playground PR #27. See reports/literature/2026-12-17-novelty-review-r012-r014.md.",
       "sources": [
         "K. Ono, Euler's concordant forms, Acta Arith. 78 (1996)",
         "D. S. Kubert, Proc. London Math. Soc. (3) 33 (1976)",
@@ -910,7 +910,7 @@
         },
         {
           "by": "Claude (Anthropic)",
-          "method": "Lean 4.37 + Mathlib: the three polynomial identities (Q\u2088 on the curve, X(2Q\u2088) = 0, X(4Q\u2088) = -U\u00b2V\u00b2) proved by ring; axioms propext, Quot.sound only",
+          "method": "Lean 4.37 + Mathlib: the three polynomial identities (Q₈ on the curve, X(2Q₈) = 0, X(4Q₈) = -U²V²) proved by ring; axioms propext, Quot.sound only",
           "outcome": "identities verified; the deduction via 2-descent and Mazur is not formalized",
           "evidence": "lean/PerfectCuboid/E2bTorsion.lean"
         },
@@ -937,8 +937,8 @@
     },
     {
       "id": "R-015",
-      "title": "180 further fibers with 101 \u2264 m \u2264 150 excluded by 2-descent on isogenous curves",
-      "statement": "Rank is the same on isogenous curves. For each of the 640 fibers with 101 \u2264 m \u2264 150 left undecided by R-013, PARI's 2-descent (ellrank, setrand(1), 60 s limit) was run on every curve isogenous to the pair curves E_UV and E_UW with torsion of order 4, and to E_2b with no torsion point whose X is a nonzero square (1,920 candidate curves in total). On 180 fibers (194 positive curves: 103 E_UV, 86 E_UW, 5 E_2b) some isogenous curve has rank upper bound 0, so the factor curve has rank 0 and the fiber is excluded by the argument of R-013. Together with R-013: 2,082 of 2,542 fibers excluded, 460 undecided by these tests.",
+      "title": "180 further fibers with 101 ≤ m ≤ 150 excluded by 2-descent on isogenous curves",
+      "statement": "Rank is the same on isogenous curves. For each of the 640 fibers with 101 ≤ m ≤ 150 left undecided by R-013, PARI's 2-descent (ellrank, setrand(1), 60 s limit) was run on every curve isogenous to the pair curves E_UV and E_UW with torsion of order 4, and to E_2b with no torsion point whose X is a nonzero square (1,920 candidate curves in total). On 180 fibers (194 positive curves: 103 E_UV, 86 E_UW, 5 E_2b) some isogenous curve has rank upper bound 0, so the factor curve has rank 0 and the fiber is excluded by the argument of R-013. Together with R-013: 2,082 of 2,542 fibers excluded, 460 undecided by these tests.",
       "plain": "A quicker way to show a curve has no extra points: check its 'relatives' (curves linked to it by an isogeny), which share the answer and are often easier. Across all 640 bins left open by R-013, this closes 180 more bins from 101 to 150, leaving 460 open at this step.",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
@@ -972,7 +972,7 @@
         {
           "kind": "script",
           "path": "src/isogeny_rank.py",
-          "sha256": "14d24d22d1e66ec14cc93950826e93f11bddde920dd94e8d11833f2b630906ac"
+          "sha256": "8b9cf0230e0a7034dc49df48c262146c7d75abc64ce55a205626d8392a9fb74b"
         },
         {
           "kind": "script",
@@ -982,7 +982,7 @@
         {
           "kind": "script",
           "path": "src/fiber_curves.py",
-          "sha256": "b9bbdc40cd8b317c8173a5cfad1d3dd8009440a51657a05f73975e747b889301"
+          "sha256": "1b52ddaea18acd4d968c2104bb4733f68d1cd4d33bdeb30858ab3f091c7a8cac"
         }
       ],
       "produced_by": [
@@ -1037,8 +1037,8 @@
     },
     {
       "id": "R-016",
-      "title": "125 fibers (37 beyond R-015) with 101 \u2264 m \u2264 150 excluded by certified L(E,1) \u2260 0",
-      "statement": "For the 548 fibers with 101 \u2264 m \u2264 150 left undecided by R-013 and the initial 519-fiber R-015 table, a direct sum for L(E,1) with proved tail and rounding bounds (docs/math/certified-l-values.md) was run on 257 candidate pair curves (torsion of order 4, root number +1, no point found by 2-descent): 146 E_UW, 49 E_UV and 62 E_VW curves. L(E,1) \u2260 0 was certified for 123 E_UW and 10 E_UV curves, so these curves have rank 0 (modularity, Gross\u2013Zagier, Kolyvagin) and 125 fibers are excluded by the argument of R-013 (88 of these are also independently excluded by the complete 640-fiber R-015 table, and 37 are newly excluded by R-016 alone). Together with R-013 and R-015: 2,119 of 2,542 fibers excluded, 423 undecided by these tests. The other 124 sums did not certify; that does not show L(E,1) = 0. 77 further E_UV candidate curves (54 on the 423 still-open fibers, conductors up to about 10^16) were not tested in this run.",
+      "title": "125 fibers (37 beyond R-015) with 101 ≤ m ≤ 150 excluded by certified L(E,1) ≠ 0",
+      "statement": "For the 548 fibers with 101 ≤ m ≤ 150 left undecided by R-013 and the initial 519-fiber R-015 table, a direct sum for L(E,1) with proved tail and rounding bounds (docs/math/certified-l-values.md) was run on 257 candidate pair curves (torsion of order 4, root number +1, no point found by 2-descent): 146 E_UW, 49 E_UV and 62 E_VW curves. L(E,1) ≠ 0 was certified for 123 E_UW and 10 E_UV curves, so these curves have rank 0 (modularity, Gross–Zagier, Kolyvagin) and 125 fibers are excluded by the argument of R-013 (88 of these are also independently excluded by the complete 640-fiber R-015 table, and 37 are newly excluded by R-016 alone). Together with R-013 and R-015: 2,119 of 2,542 fibers excluded, 423 undecided by these tests. The other 124 sums did not certify; that does not show L(E,1) = 0. 77 further E_UV candidate curves (54 on the 423 still-open fibers, conductors up to about 10^16) were not tested in this run.",
       "plain": "For 125 bins, a carefully bounded calculation shows a key number (the L-value) is not zero, which proves the curve has no extra points. 88 of these are also confirmed by the completed isogeny-descent table (R-015), and 37 are closed uniquely by this test. 423 bins from 101 to 150 are still open.",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
@@ -1080,12 +1080,12 @@
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "1c9585d3416884bb7f2c060f41ca58f19da928ead436faec04b11803bc0c414e"
+          "sha256": "c81c677ec53904333fc4944171a006cccdfe5e4c26eddc65bb73e26069a77c2a"
         },
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530"
+          "sha256": "fe70a98a70e4376218511dff35171656c405da0910763b6b6fdb5b005797fbf4"
         },
         {
           "kind": "script",
@@ -1164,10 +1164,10 @@
     },
     {
       "id": "R-017",
-      "title": "Covering-class exclusions: 295 further fibers with 101 \u2264 m \u2264 150",
+      "title": "Covering-class exclusions: 295 further fibers with 101 ≤ m ≤ 150",
       "status": "GAP-FOUND",
       "novelty": "extension",
-      "statement": "Withdrawn 2026-12-21 (GAP-FOUND). The code built E_tr as Y^2 = X(X - (U-V)^2)(X + (U+V)^2), which is the quadratic twist by 2UV (up to squares) of the trace curve in docs/math/covering-exclusions.md (section 4.2), not that curve; the proof needs Y^2 = X(X + d(U-V)^2)(X - d(U+V)^2) with d = sqfree(2UV). On the correct curve, 251 of the 295 claimed exclusions still hold (by E_+ or E_-, or by the correct E_tr), 44 do not, and 41 other fibers are excluded instead. The corrected result is R-020. Original statement, kept for the record: On all 423 fibers with 101 \u2264 m \u2264 150 left undecided by R-013, R-015, and R-016, a PARI-free 5-curve coupled 2-Selmer computation intersected with exact good-prime local images (at most 15 good odd primes per fiber) reduces every fiber's positive covering classes to exactly the identity class (d_+ = 1, delta_1(Q_B) = 1) and the infinity class (d_inf = 1). The infinity class is excluded uniformly via E_0(Q(i)). On 295 of the 423 fibers, rank 0 is proved by 2-descent across the Q-isogeny class of at least one of the three covering curves (139 E_+ with torsion 8, 117 E_- with torsion 8, 177 E_tr with torsion 4; 210 via E_+ or E_-, 85 uniquely via E_tr; 187 of the 295 fibers certified PARI-free end-to-end by src/descent_cert.py), excluding 295 further fibers (docs/math/covering-exclusions.md). Together with R-013, R-015, and R-016: 2,414 of 2,542 fibers excluded (94.96%), 128 undecided.",
+      "statement": "Withdrawn 2026-12-21 (GAP-FOUND). The code built E_tr as Y^2 = X(X - (U-V)^2)(X + (U+V)^2), which is the quadratic twist by 2UV (up to squares) of the trace curve in docs/math/covering-exclusions.md (section 4.2), not that curve; the proof needs Y^2 = X(X + d(U-V)^2)(X - d(U+V)^2) with d = sqfree(2UV). On the correct curve, 251 of the 295 claimed exclusions still hold (by E_+ or E_-, or by the correct E_tr), 44 do not, and 41 other fibers are excluded instead. The corrected result is R-020. Original statement, kept for the record: On all 423 fibers with 101 ≤ m ≤ 150 left undecided by R-013, R-015, and R-016, a PARI-free 5-curve coupled 2-Selmer computation intersected with exact good-prime local images (at most 15 good odd primes per fiber) reduces every fiber's positive covering classes to exactly the identity class (d_+ = 1, delta_1(Q_B) = 1) and the infinity class (d_inf = 1). The infinity class is excluded uniformly via E_0(Q(i)). On 295 of the 423 fibers, rank 0 is proved by 2-descent across the Q-isogeny class of at least one of the three covering curves (139 E_+ with torsion 8, 117 E_- with torsion 8, 177 E_tr with torsion 4; 210 via E_+ or E_-, 85 uniquely via E_tr; 187 of the 295 fibers certified PARI-free end-to-end by src/descent_cert.py), excluding 295 further fibers (docs/math/covering-exclusions.md). Together with R-013, R-015, and R-016: 2,414 of 2,542 fibers excluded (94.96%), 128 undecided.",
       "plain": "Withdrawn: the third helper curve was built with the wrong twist. Most of the bins still close; the corrected count is R-020. Original summary: By linking all five elliptic curves attached to each fiber and checking small primes, every remaining fiber splits into just two cases: one is ruled out once and for all, and the other maps to three auxiliary curves (E_+, E_-, E_tr). Showing at least one of those curves has rank 0 closes 295 more bins from 101 to 150, bringing the total to 2,414 of 2,542 closed and leaving 128 open.",
       "depends_on": [
         {
@@ -1261,16 +1261,16 @@
       "scope_note": "Covering-class method (diagonal genus-5 two-coverings, E_0(Q(i)), E_+, E_-, E_tr) is known from Stoll [stoll2019] and Cipollini [cipollini2026, Sec. 2] (who applied it to m <= 100). Per-fiber covering-class exclusions for 101 <= m <= 150 were not found in the literature searched (arXiv, journals, GitHub; see reports/literature/2026-12-18-novelty-review-r017.md).",
       "sources": [
         "Stoll (2019), Diagonal genus 5 curves, elliptic curves over Q(t), and rational diophantine quintuples, Acta Arith. 190, 239-261 [stoll2019]",
-        "Cipollini (2026), Elimination of Ren\u00e9 Peschmann's 968 remaining hard fibers for the perfect cuboid problem, arXiv:2609.14526, Sec. 2 [cipollini2026]",
+        "Cipollini (2026), Elimination of René Peschmann's 968 remaining hard fibers for the perfect cuboid problem, arXiv:2609.14526, Sec. 2 [cipollini2026]",
         "Silverman (2009), The Arithmetic of Elliptic Curves, 2nd ed., Ch. VII & X [silverman2009]"
       ]
     },
     {
       "id": "R-018",
-      "title": "Certified L-values on covering curves: 22 further fibers with 101 \u2264 m \u2264 150",
+      "title": "Certified L-values on covering curves: 22 further fibers with 101 ≤ m ≤ 150",
       "status": "GAP-FOUND",
       "novelty": "extension",
-      "statement": "Withdrawn 2026-12-21 (GAP-FOUND). Twenty of the 22 certified L-values are on the wrongly twisted E_tr of R-017, so they do not exclude their fibers. The two on E_+ (136,135) and E_- (101,92) are correct and are carried into R-020. Original statement, kept for the record: On the 128 fibers with 101 \u2264 m \u2264 150 left undecided by R-017 (all already certified to have other_classes = 0 without PARI, with the infinity class excluded uniformly by E_0(Q(i))), evaluating the certified central L-value sum (src/lcert, docs/math/certified-l-values.md) on all 31 live even-parity candidates (w = +1, rk_lo = 0, exact required torsion, conductor N \u2264 4.807 \u00d7 10^14; 26 E_tr, 1 E_+, 1 E_-, 3 E_UV) certifies L(E, 1) \u2260 0 unconditionally on 22 curves (20 E_tr with torsion 4, 1 E_+ with torsion 8 on (136, 135), and 1 E_- with torsion 8 on (101, 92); 9 curves have |S| < 10^-6). By modularity and Gross\u2013Zagier / Kolyvagin, each certified curve has rank 0, excluding 22 further fibers. Together with R-013, R-015, R-016, and R-017: 2,436 of 2,542 fibers excluded (95.83%), 106 undecided.",
+      "statement": "Withdrawn 2026-12-21 (GAP-FOUND). Twenty of the 22 certified L-values are on the wrongly twisted E_tr of R-017, so they do not exclude their fibers. The two on E_+ (136,135) and E_- (101,92) are correct and are carried into R-020. Original statement, kept for the record: On the 128 fibers with 101 ≤ m ≤ 150 left undecided by R-017 (all already certified to have other_classes = 0 without PARI, with the infinity class excluded uniformly by E_0(Q(i))), evaluating the certified central L-value sum (src/lcert, docs/math/certified-l-values.md) on all 31 live even-parity candidates (w = +1, rk_lo = 0, exact required torsion, conductor N ≤ 4.807 × 10^14; 26 E_tr, 1 E_+, 1 E_-, 3 E_UV) certifies L(E, 1) ≠ 0 unconditionally on 22 curves (20 E_tr with torsion 4, 1 E_+ with torsion 8 on (136, 135), and 1 E_- with torsion 8 on (101, 92); 9 curves have |S| < 10^-6). By modularity and Gross–Zagier / Kolyvagin, each certified curve has rank 0, excluding 22 further fibers. Together with R-013, R-015, R-016, and R-017: 2,436 of 2,542 fibers excluded (95.83%), 106 undecided.",
       "plain": "Withdrawn: 20 of the 22 certified L-values were computed on the wrongly twisted curve. The other 2 are correct and are counted in R-020. Original summary: For 31 of the remaining open bins from 101 to 150 where a covering curve looked likely to have rank 0 despite 2-descent being stuck, a certified sum for L(E, 1) proved 22 of them nonzero (hence rank 0). This closes 22 more bins, bringing the total to 2,436 of 2,542 closed and leaving 106 open.",
       "depends_on": [
         {
@@ -1305,12 +1305,12 @@
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "1c9585d3416884bb7f2c060f41ca58f19da928ead436faec04b11803bc0c414e"
+          "sha256": "c81c677ec53904333fc4944171a006cccdfe5e4c26eddc65bb73e26069a77c2a"
         },
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530"
+          "sha256": "fe70a98a70e4376218511dff35171656c405da0910763b6b6fdb5b005797fbf4"
         },
         {
           "kind": "script",
@@ -1352,21 +1352,21 @@
         "date": "2026-12-19",
         "verdict": "extension"
       },
-      "scope_note": "Certified central L(E, 1) enclosures follow Cremona [cremona1997], modularity [bcdt2001], and Gross\u2013Zagier / Kolyvagin [grosszagier1986], [kolyvagin1988]; covering curves E_+, E_-, E_tr follow Stoll [stoll2019] and Cipollini [cipollini2026] (who applied covering methods and Method 12 L-values to m <= 100). No per-fiber certified L-value exclusions on E_tr, E_+, or E_- for 101 <= m <= 150 were found in the literature searched (see reports/literature/2026-12-19-novelty-review-r018.md).",
+      "scope_note": "Certified central L(E, 1) enclosures follow Cremona [cremona1997], modularity [bcdt2001], and Gross–Zagier / Kolyvagin [grosszagier1986], [kolyvagin1988]; covering curves E_+, E_-, E_tr follow Stoll [stoll2019] and Cipollini [cipollini2026] (who applied covering methods and Method 12 L-values to m <= 100). No per-fiber certified L-value exclusions on E_tr, E_+, or E_- for 101 <= m <= 150 were found in the literature searched (see reports/literature/2026-12-19-novelty-review-r018.md).",
       "sources": [
         "Cremona (1997), Algorithms for Modular Elliptic Curves, 2nd ed., Sec. 2.11 [cremona1997]",
         "Breuil, Conrad, Diamond, Taylor (2001), J. Amer. Math. Soc. 14, 843-939 [bcdt2001]",
         "Gross and Zagier (1986), Invent. Math. 84, 225-320 [grosszagier1986]",
         "Kolyvagin (1988), Izv. Akad. Nauk SSSR Ser. Mat. 52, 522-540 [kolyvagin1988]",
-        "Cipollini (2026), Elimination of Ren\u00e9 Peschmann's 968 remaining hard fibers for the perfect cuboid problem, arXiv:2609.14526 [cipollini2026]"
+        "Cipollini (2026), Elimination of René Peschmann's 968 remaining hard fibers for the perfect cuboid problem, arXiv:2609.14526 [cipollini2026]"
       ]
     },
     {
       "id": "R-019",
-      "title": "Quadratic Chabauty, Mordell-Weil sieving, and L-values: 84 fibers (101 \u2264 m \u2264 150)",
+      "title": "Quadratic Chabauty, Mordell-Weil sieving, and L-values: 84 fibers (101 ≤ m ≤ 150)",
       "status": "GAP-FOUND",
       "novelty": "extension",
-      "statement": "Withdrawn 2026-12-21 (GAP-FOUND). The four E_tr L-values are on the wrongly twisted curve; the E_- L-value on (145,48) is correct and is carried into R-020. The 79 quadratic Chabauty exclusions are not established: the p-adic root counts are not proved complete (roots_of_series checks only the last three computed coefficients, which does not bound the series tail), and the closed-form local height set fails at q = 17 on (107,84), where E_UV has type I_4 and the point reduces to the singular point. Original statement, kept for the record: On the 106 fibers with 101 \u2264 m \u2264 150 left undecided by R-018, three clean-room methods exclude 84 further fibers: (1) certified central L-values (src/lcert, N \u2264 1.83 \u00d7 10^15) exclude 5 fibers (4 E_tr, 1 E_-); (2) 2-torsion translated covering bielliptic quadratic Chabauty on X_pm, X_puv, X_muv with closed-form minimal-model local-height sets and full-group B-saturated Bruin-Stoll Mordell-Weil sieving (src/covering_qc.py, guarded by R-017 other_classes = 0) excludes 53 fibers (29 X_pm, 14 X_muv, 10 X_puv); (3) unified X = T^2 quadratic Chabauty on pairs in {E_UV, E_UW, E_VW, E_2a} with C_{U,V,W}(F_ell) Mordell-Weil sieving (src/t2_qc.py, unconditional on C_{U,V,W}) excludes 26 fibers (12 uw_vw, 5 vw_e2a, 4 uv_vw, 2 uv_uw, 2 uw_e2a, 1 uv_e2a). Together with R-013, R-015, R-016, R-017, and R-018: 2,520 of 2,542 fibers excluded (99.13%), 22 undecided.",
+      "statement": "Withdrawn 2026-12-21 (GAP-FOUND). The four E_tr L-values are on the wrongly twisted curve; the E_- L-value on (145,48) is correct and is carried into R-020. The 79 quadratic Chabauty exclusions are not established: the p-adic root counts are not proved complete (roots_of_series checks only the last three computed coefficients, which does not bound the series tail), and the closed-form local height set fails at q = 17 on (107,84), where E_UV has type I_4 and the point reduces to the singular point. Original statement, kept for the record: On the 106 fibers with 101 ≤ m ≤ 150 left undecided by R-018, three clean-room methods exclude 84 further fibers: (1) certified central L-values (src/lcert, N ≤ 1.83 × 10^15) exclude 5 fibers (4 E_tr, 1 E_-); (2) 2-torsion translated covering bielliptic quadratic Chabauty on X_pm, X_puv, X_muv with closed-form minimal-model local-height sets and full-group B-saturated Bruin-Stoll Mordell-Weil sieving (src/covering_qc.py, guarded by R-017 other_classes = 0) excludes 53 fibers (29 X_pm, 14 X_muv, 10 X_puv); (3) unified X = T^2 quadratic Chabauty on pairs in {E_UV, E_UW, E_VW, E_2a} with C_{U,V,W}(F_ell) Mordell-Weil sieving (src/t2_qc.py, unconditional on C_{U,V,W}) excludes 26 fibers (12 uw_vw, 5 vw_e2a, 4 uv_vw, 2 uv_uw, 2 uw_e2a, 1 uv_e2a). Together with R-013, R-015, R-016, R-017, and R-018: 2,520 of 2,542 fibers excluded (99.13%), 22 undecided.",
       "plain": "Withdrawn: the L-values on the twisted curve do not count, and the p-adic method is not proved complete. One L-value is correct and is counted in R-020. Original summary: Using certified L-values plus two p-adic height (quadratic Chabauty) and Mordell-Weil sieve tests on the 106 remaining bins from 101 to 150, we rule out 84 more bins (5 by L-values, 53 by covering bielliptic curves, and 26 by pairs of fiber curves sharing X = T^2). That brings 101 to 150 to 2,520 of 2,542 bins closed (99.13%), leaving 22 open.",
       "depends_on": [
         {
@@ -1420,7 +1420,7 @@
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530"
+          "sha256": "fe70a98a70e4376218511dff35171656c405da0910763b6b6fdb5b005797fbf4"
         },
         {
           "kind": "script",
@@ -1496,20 +1496,20 @@
         "Bianchi (2020), Quadratic Chabauty for (bi)elliptic curves and Kim's conjecture, Algebra Number Theory 14, 2369-2416 [bianchi2020]",
         "Bruin and Stoll (2010), The Mordell-Weil sieve: proving non-existence of rational points on curves, LMS J. Comput. Math. 13, 272-306 [bruinstoll2010]",
         "Stoll (2019), Diagonal genus 5 curves, elliptic curves over Q(t), and rational diophantine quintuples, Acta Arith. 190, 239-261 [stoll2019]",
-        "Cipollini (2026), Elimination of Ren\u00e9 Peschmann's 968 remaining hard fibers for the perfect cuboid problem, arXiv:2609.14526 [cipollini2026]",
+        "Cipollini (2026), Elimination of René Peschmann's 968 remaining hard fibers for the perfect cuboid problem, arXiv:2609.14526 [cipollini2026]",
         "Cremona (1997), Algorithms for Modular Elliptic Curves, 2nd ed., Sec. 2.11 [cremona1997]"
       ]
     },
     {
       "id": "R-020",
-      "title": "Covering-class exclusions with corrected trace curves: 295 further fibers with 101 \u2264 m \u2264 150",
+      "title": "Covering-class exclusions with corrected trace curves: 295 further fibers with 101 ≤ m ≤ 150",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
-      "statement": "On the 423 fibers with 101 \u2264 m \u2264 150 left undecided by R-013, R-015 and R-016, the 5-curve coupled 2-Selmer computation with good-prime local images leaves only the identity and infinity covering classes on every fiber (other_classes = 0), and the infinity class is excluded uniformly via E_0(Q(i)) (docs/math/covering-exclusions.md). A fiber is then excluded when one of these curves has rank 0 over Q with the stated torsion: E_+ or E_- (torsion 8), or the trace curve E_tr : Y^2 = X(X + d(U-V)^2)(X - d(U+V)^2), d = sqfree(2UV) (torsion 4). Rank 0 is proved by 2-descent over the Q-isogeny class (PARI 2.19.1) on 292 fibers (139 via E_+, 117 via E_-, 153 via E_tr; 82 only via E_tr; 178 also certified PARI-free by src/descent_cert.py), and by certified L(E, 1) \u2260 0 with modularity, Gross\u2013Zagier and Kolyvagin on 3 more: E_+ on (136,135), E_- on (101,92) and (145,48). The (-1)-twist of E_tr settles none. Together with R-013, R-015 and R-016: 2,414 of 2,542 fibers excluded, 128 undecided.",
+      "statement": "On the 423 fibers with 101 ≤ m ≤ 150 left undecided by R-013, R-015 and R-016, the 5-curve coupled 2-Selmer computation with good-prime local images leaves only the identity and infinity covering classes on every fiber (other_classes = 0), and the infinity class is excluded uniformly via E_0(Q(i)) (docs/math/covering-exclusions.md). A fiber is then excluded when one of these curves has rank 0 over Q with the stated torsion: E_+ or E_- (torsion 8), or the trace curve E_tr : Y^2 = X(X + d(U-V)^2)(X - d(U+V)^2), d = sqfree(2UV) (torsion 4). Rank 0 is proved by 2-descent over the Q-isogeny class (PARI 2.19.1) on 292 fibers (139 via E_+, 117 via E_-, 153 via E_tr; 82 only via E_tr; 178 also certified PARI-free by src/descent_cert.py), and by certified L(E, 1) ≠ 0 with modularity, Gross–Zagier and Kolyvagin on 3 more: E_+ on (136,135), E_- on (101,92) and (145,48). The (-1)-twist of E_tr settles none. Together with R-013, R-015 and R-016: 2,414 of 2,542 fibers excluded, 128 undecided.",
       "plain": "Linking the five elliptic curves of each remaining bin leaves two cases; one is ruled out once and for all, and the other is ruled out whenever one of three helper curves has no infinite family of points. With the third helper curve now built correctly, this closes 295 more bins from 101 to 150. That makes 2,414 of 2,542 closed, with 128 still open. It replaces the withdrawn R-017, R-018 and R-019.",
       "sources": [
         "Stoll (2019), Diagonal genus 5 curves, elliptic curves over Q(t), and rational diophantine quintuples, Acta Arith. 190, 239-261 [stoll2019]",
-        "Cipollini (2026), Elimination of Ren\u00e9 Peschmann's 968 remaining hard fibers for the perfect cuboid problem, arXiv:2609.14526, Sec. 2 [cipollini2026]",
+        "Cipollini (2026), Elimination of René Peschmann's 968 remaining hard fibers for the perfect cuboid problem, arXiv:2609.14526, Sec. 2 [cipollini2026]",
         "Silverman (2009), The Arithmetic of Elliptic Curves, 2nd ed., Ch. VII & X [silverman2009]",
         "Cremona (1997), Algorithms for Modular Elliptic Curves, 2nd ed. [cremona1997]",
         "Breuil, Conrad, Diamond, Taylor (2001), modularity [bcdt2001]",
@@ -1572,7 +1572,7 @@
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530"
+          "sha256": "fe70a98a70e4376218511dff35171656c405da0910763b6b6fdb5b005797fbf4"
         },
         {
           "kind": "script",
@@ -1634,10 +1634,10 @@
     },
     {
       "id": "R-021",
-      "title": "Certified L-values on the open fibers: 2 further fibers with 101 \u2264 m \u2264 150",
+      "title": "Certified L-values on the open fibers: 2 further fibers with 101 ≤ m ≤ 150",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
-      "statement": "On the 128 fibers left open by R-020, every test curve was classified by conductor, root number, torsion and 2-descent rank bounds (data/census/open_invariants_m101_150.csv). Of the 125 curves with root number +1, the required torsion, conductor below 2^64 and no earlier L-value run, the 82 with the smallest conductors (up to 3.36 \u00d7 10^15) were evaluated with src/lcert. L(E, 1) \u2260 0 is certified for E_- on (109, 84) (torsion 8; the fiber has other_classes = 0) and for the pair curve E_UV on (144, 137) (torsion 4), so both fibers are excluded (docs/math/covering-exclusions.md, docs/math/face-exclusion.md, docs/math/certified-l-values.md). For the other 80 the computed sum is below 10^-4, too small for the certificate to prove L(E, 1) \u2260 0; this does not show that L(E, 1) = 0, and those fibers stay open. Together with earlier results: 2,416 of 2,542 fibers excluded, 126 undecided (data/census/open_fibers_m101_150.csv). (These are the first 82 rows of data/lvalues/lcert_c15_open_m101_150.csv; the later rows are R-025.)",
+      "statement": "On the 128 fibers left open by R-020, every test curve was classified by conductor, root number, torsion and 2-descent rank bounds (data/census/open_invariants_m101_150.csv). Of the 125 curves with root number +1, the required torsion, conductor below 2^64 and no earlier L-value run, the 82 with the smallest conductors (up to 3.36 × 10^15) were evaluated with src/lcert. L(E, 1) ≠ 0 is certified for E_- on (109, 84) (torsion 8; the fiber has other_classes = 0) and for the pair curve E_UV on (144, 137) (torsion 4), so both fibers are excluded (docs/math/covering-exclusions.md, docs/math/face-exclusion.md, docs/math/certified-l-values.md). For the other 80 the computed sum is below 10^-4, too small for the certificate to prove L(E, 1) ≠ 0; this does not show that L(E, 1) = 0, and those fibers stay open. Together with earlier results: 2,416 of 2,542 fibers excluded, 126 undecided (data/census/open_fibers_m101_150.csv). (These are the first 82 rows of data/lvalues/lcert_c15_open_m101_150.csv; the later rows are R-025.)",
       "plain": "For the 128 bins still open, a certified L-value test was run on 82 of the 125 helper curves where it could work. It closes 2 more bins; for the other 80 curves the test could not decide. That makes 2,416 of 2,542 closed, with 126 open.",
       "sources": [
         "Cremona (1997), Algorithms for Modular Elliptic Curves, 2nd ed. [cremona1997]",
@@ -1688,7 +1688,7 @@
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530"
+          "sha256": "fe70a98a70e4376218511dff35171656c405da0910763b6b6fdb5b005797fbf4"
         },
         {
           "kind": "script",
@@ -1745,7 +1745,7 @@
     },
     {
       "id": "R-022",
-      "title": "Higher 2-power isogeny descent (Magma): 16 further fibers with 101 \u2264 m \u2264 150, conditional on Magma",
+      "title": "Higher 2-power isogeny descent (Magma): 16 further fibers with 101 ≤ m ≤ 150, conditional on Magma",
       "status": "CONDITIONAL",
       "novelty": "extension",
       "statement": "On the open fibers, 38 test curves with the required torsion were left undecided by PARI 2.19.1 ellrank (2-descent and the 2-part of the Cassels pairing) at search effort 3 (data/census/open_rank_effort3_m101_150.csv): 36 with rank bound 0 or 2, and 2 with bound 0 to 4 (E_UV on (140, 137), bound 0 or 2 in the earlier isogeny-class run, and E_tr^(-1) on (129, 80)); Magma gives bound 2 for both, so neither is excluded. Magma V2.30-1 TwoPowerIsogenyDescentRankBound [fisher2015], [bosma1997], run from each rational 2-torsion point on the free online calculator (src/magma_descent.py; every input and reply stored in data/census/magma_descent_m101_150.jsonl), gives rank bound 0 for 19 of them: 10 E_tr, 5 E_+, 3 E_-, 1 E_UV, on 18 fibers. With the torsion checked on the same curves and other_classes = 0 for the covering curves, these fibers are excluded. Two of them, (109, 84) and (144, 137), are also excluded unconditionally by R-021, and four more, (109, 30), (123, 116), (125, 102) and (149, 18), by R-025, and two more, (127, 106) and (149, 142), by R-029, so 10 rest on Magma alone. Controls: two curves with two independent points found by PARI get bound 2; E_+ on (136, 135), of rank 0 by a certified L-value, gets bound 0. If the Magma computations are correct: 2,432 of 2,542 fibers excluded at the time (110 undecided); with R-025, 2,433 excluded and 109 undecided (data/census/open_fibers_conditional_m101_150.csv).",
@@ -1896,10 +1896,10 @@
     },
     {
       "id": "R-023",
-      "title": "5,023 of 8,125 fibers with 151 \u2264 m \u2264 250 excluded by five factor curves",
+      "title": "5,023 of 8,125 fibers with 151 ≤ m ≤ 250 excluded by five factor curves",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
-      "statement": "For each of the 8,125 admissible fibers with 151 \u2264 m \u2264 250, PARI 2.19.1 ellrank (fixed seed, time limit; the run log, which is not kept in the repository, records no timeouts) gives rank upper bound 0 together with rational torsion of order 4 on at least one pair curve E_UV, E_UW or E_VW for 3,780 fibers (data/census/pair_census_m151_250.csv), and on E_2b for 1,243 of the remaining 4,345 (data/census/e2_census_undecided_m151_250.csv). By the argument of docs/math/face-exclusion.md these 5,023 fibers hold no perfect cuboid; 3,102 remain open (data/census/jobs/undecided_after_r023_m151_250.csv). The 127 fibers of R-012 are all among those excluded by E_VW.",
+      "statement": "For each of the 8,125 admissible fibers with 151 ≤ m ≤ 250, PARI 2.19.1 ellrank (fixed seed, time limit; the run log, which is not kept in the repository, records no timeouts) gives rank upper bound 0 together with rational torsion of order 4 on at least one pair curve E_UV, E_UW or E_VW for 3,780 fibers (data/census/pair_census_m151_250.csv), and on E_2b for 1,243 of the remaining 4,345 (data/census/e2_census_undecided_m151_250.csv). By the argument of docs/math/face-exclusion.md these 5,023 fibers hold no perfect cuboid; 3,102 remain open (data/census/jobs/undecided_after_r023_m151_250.csv). The 127 fibers of R-012 are all among those excluded by E_VW.",
       "plain": "For the next range of bins, m from 151 to 250, the same five-curve test as for 101 to 150 closes 5,023 of the 8,125 bins; 3,102 are still open there.",
       "sources": [
         "A. de Grey, P. Gibbs, L. Helm, arXiv:2401.06784",
@@ -1935,17 +1935,17 @@
         {
           "kind": "script",
           "path": "src/pair_census.py",
-          "sha256": "eb9394ae07562eac57089271421837a174ef0b9be9b6f9b0d87bc0bfafd14c91"
+          "sha256": "e4a9ff2faeda44b989aee87f6bd801219e62f7081d243c6fde5e9ac801d6b7ab"
         },
         {
           "kind": "script",
           "path": "src/e2_census.py",
-          "sha256": "98a7ac35a8fba307a30461c38a0c71dd5e3a823abb65bccef0ba2e1ca2cfeb4f"
+          "sha256": "1aeeca2cfa01d87ac8fafa49ff8f3a254681399a1fd7633faf3cfc5606820fae"
         },
         {
           "kind": "script",
           "path": "src/fiber_curves.py",
-          "sha256": "b9bbdc40cd8b317c8173a5cfad1d3dd8009440a51657a05f73975e747b889301"
+          "sha256": "1b52ddaea18acd4d968c2104bb4733f68d1cd4d33bdeb30858ab3f091c7a8cac"
         },
         {
           "kind": "script",
@@ -1997,10 +1997,10 @@
     },
     {
       "id": "R-024",
-      "title": "990 further fibers with 151 \u2264 m \u2264 250 excluded by 2-descent on isogenous curves",
+      "title": "990 further fibers with 151 ≤ m ≤ 250 excluded by 2-descent on isogenous curves",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
-      "statement": "Rank is the same on isogenous curves. For each of the 3,102 fibers with 151 \u2264 m \u2264 250 left undecided by R-023, PARI 2.19.1 ellrank (setrand(1), 60 s limit; the run log records no timeouts) was run on every curve isogenous to the pair curves E_UV and E_UW with torsion of order 4, and to E_2b with no torsion point whose X is a nonzero square (9,306 candidate curves, data/census/isogeny_rank_m151_250.csv). On 990 fibers some isogenous curve has rank upper bound 0 (1,074 positive curves: 562 E_UV, 493 E_UW, 19 E_2b), so the factor curve has rank 0 and the fiber is excluded by the argument of R-023. Together with R-023: 6,013 of 8,125 fibers excluded, 2,112 undecided by these tests (data/census/jobs/undecided_after_r024_m151_250.csv).",
+      "statement": "Rank is the same on isogenous curves. For each of the 3,102 fibers with 151 ≤ m ≤ 250 left undecided by R-023, PARI 2.19.1 ellrank (setrand(1), 60 s limit; the run log records no timeouts) was run on every curve isogenous to the pair curves E_UV and E_UW with torsion of order 4, and to E_2b with no torsion point whose X is a nonzero square (9,306 candidate curves, data/census/isogeny_rank_m151_250.csv). On 990 fibers some isogenous curve has rank upper bound 0 (1,074 positive curves: 562 E_UV, 493 E_UW, 19 E_2b), so the factor curve has rank 0 and the fiber is excluded by the argument of R-023. Together with R-023: 6,013 of 8,125 fibers excluded, 2,112 undecided by these tests (data/census/jobs/undecided_after_r024_m151_250.csv).",
       "plain": "A second test, on curves related to the ones R-023 used, closes 990 more bins in the range 151 to 250: 6,013 of 8,125 closed, 2,112 open.",
       "sources": [
         "R. Cipollini, arXiv:2609.14526",
@@ -2035,7 +2035,7 @@
         {
           "kind": "script",
           "path": "src/isogeny_rank.py",
-          "sha256": "14d24d22d1e66ec14cc93950826e93f11bddde920dd94e8d11833f2b630906ac"
+          "sha256": "8b9cf0230e0a7034dc49df48c262146c7d75abc64ce55a205626d8392a9fb74b"
         },
         {
           "kind": "script",
@@ -2045,7 +2045,7 @@
         {
           "kind": "script",
           "path": "src/fiber_curves.py",
-          "sha256": "b9bbdc40cd8b317c8173a5cfad1d3dd8009440a51657a05f73975e747b889301"
+          "sha256": "1b52ddaea18acd4d968c2104bb4733f68d1cd4d33bdeb30858ab3f091c7a8cac"
         },
         {
           "kind": "report",
@@ -2081,10 +2081,10 @@
     },
     {
       "id": "R-025",
-      "title": "5 further fibers with 101 \u2264 m \u2264 150 excluded by certified L-values",
+      "title": "5 further fibers with 101 ≤ m ≤ 150 excluded by certified L-values",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
-      "statement": "Continuing R-021 on the remaining 43 of the 125 candidate curves (data/lvalues/jobs/lcert_c15_open_jobs.csv), src/lcert evaluated 37 more (conductors up to 1.04 \u00d7 10^17); the other 6 need more than 10^9 terms, beyond what the certificate covers, and are not evaluated. L(E, 1) \u2260 0 is certified for 6 more curves: E_- and E_+ on (123, 116), E_+ on (125, 102), E_+ on (149, 18) and E_+ on (109, 30) (torsion 8; other_classes = 0), and E_UV on (140, 137) (torsion 4), so 5 more fibers are excluded (docs/math/covering-exclusions.md, docs/math/face-exclusion.md, docs/math/certified-l-values.md). For the other 31 the sum is below 10^-4, too small to certify; this does not show that L(E, 1) = 0. Together with earlier results: 2,421 of 2,542 fibers excluded, 121 undecided (data/census/open_fibers_m101_150.csv). Four of the five, (109, 30), (123, 116), (125, 102) and (149, 18), were already excluded conditionally by Magma in R-022, so the two methods agree there.",
+      "statement": "Continuing R-021 on the remaining 43 of the 125 candidate curves (data/lvalues/jobs/lcert_c15_open_jobs.csv), src/lcert evaluated 37 more (conductors up to 1.04 × 10^17); the other 6 need more than 10^9 terms, beyond what the certificate covers, and are not evaluated. L(E, 1) ≠ 0 is certified for 6 more curves: E_- and E_+ on (123, 116), E_+ on (125, 102), E_+ on (149, 18) and E_+ on (109, 30) (torsion 8; other_classes = 0), and E_UV on (140, 137) (torsion 4), so 5 more fibers are excluded (docs/math/covering-exclusions.md, docs/math/face-exclusion.md, docs/math/certified-l-values.md). For the other 31 the sum is below 10^-4, too small to certify; this does not show that L(E, 1) = 0. Together with earlier results: 2,421 of 2,542 fibers excluded, 121 undecided (data/census/open_fibers_m101_150.csv). Four of the five, (109, 30), (123, 116), (125, 102) and (149, 18), were already excluded conditionally by Magma in R-022, so the two methods agree there.",
       "plain": "The rest of the certified L-value run closes 5 more bins in 101 to 150, four of which only Magma had closed before. That makes 2,421 of 2,542 closed, with 121 open; 6 curves were too large for the method.",
       "sources": [
         "Cremona (1997), Algorithms for Modular Elliptic Curves, 2nd ed. [cremona1997]",
@@ -2129,7 +2129,7 @@
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "1c9585d3416884bb7f2c060f41ca58f19da928ead436faec04b11803bc0c414e"
+          "sha256": "c81c677ec53904333fc4944171a006cccdfe5e4c26eddc65bb73e26069a77c2a"
         },
         {
           "kind": "script",
@@ -2139,7 +2139,7 @@
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530"
+          "sha256": "fe70a98a70e4376218511dff35171656c405da0910763b6b6fdb5b005797fbf4"
         },
         {
           "kind": "script",
@@ -2191,14 +2191,14 @@
     },
     {
       "id": "R-026",
-      "title": "1,418 further fibers with 151 \u2264 m \u2264 250 excluded by covering classes",
+      "title": "1,418 further fibers with 151 ≤ m ≤ 250 excluded by covering classes",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
-      "statement": "On the 2,112 fibers with 151 \u2264 m \u2264 250 left undecided by R-023 and R-024 (data/census/jobs/undecided_after_r024_m151_250.csv), the 5-curve coupled 2-Selmer computation with good-prime local images leaves only the identity and infinity covering classes on every fiber (other_classes = 0), and the infinity class is excluded uniformly via E_0(Q(i)) (docs/math/covering-exclusions.md). A fiber is then excluded when one of these curves has rank 0 over Q with the stated torsion: E_+ or E_- (torsion 8), or the trace curve E_tr : Y^2 = X(X + d(U-V)^2)(X - d(U+V)^2), d = sqfree(2UV) (torsion 4). Rank 0 is proved by 2-descent over the Q-isogeny class (PARI 2.19.1; 30 s limit; the run logs record no timeouts or errors) on 1,418 fibers (669 via E_+, 640 via E_-, 673 via E_tr; 322 only via E_tr; 887 also certified PARI-free by src/descent_cert.py). The (-1)-twist of E_tr settles none. A second run of the trace curves alone (data/census/covering_etr_m151_250.csv) gives the same values on every fiber. Together with R-023 and R-024: 7,431 of 8,125 fibers excluded, 694 undecided (data/census/jobs/undecided_after_r026_m151_250.csv).",
+      "statement": "On the 2,112 fibers with 151 ≤ m ≤ 250 left undecided by R-023 and R-024 (data/census/jobs/undecided_after_r024_m151_250.csv), the 5-curve coupled 2-Selmer computation with good-prime local images leaves only the identity and infinity covering classes on every fiber (other_classes = 0), and the infinity class is excluded uniformly via E_0(Q(i)) (docs/math/covering-exclusions.md). A fiber is then excluded when one of these curves has rank 0 over Q with the stated torsion: E_+ or E_- (torsion 8), or the trace curve E_tr : Y^2 = X(X + d(U-V)^2)(X - d(U+V)^2), d = sqfree(2UV) (torsion 4). Rank 0 is proved by 2-descent over the Q-isogeny class (PARI 2.19.1; 30 s limit; the run logs record no timeouts or errors) on 1,418 fibers (669 via E_+, 640 via E_-, 673 via E_tr; 322 only via E_tr; 887 also certified PARI-free by src/descent_cert.py). The (-1)-twist of E_tr settles none. A second run of the trace curves alone (data/census/covering_etr_m151_250.csv) gives the same values on every fiber. Together with R-023 and R-024: 7,431 of 8,125 fibers excluded, 694 undecided (data/census/jobs/undecided_after_r026_m151_250.csv).",
       "plain": "The covering test that closed most of the hard bins in 101 to 150 closes 1,418 more in 151 to 250: 7,431 of 8,125 closed, 694 open.",
       "sources": [
         "Stoll (2019), Diagonal genus 5 curves, elliptic curves over Q(t), and rational diophantine quintuples, Acta Arith. 190, 239-261 [stoll2019]",
-        "Cipollini (2026), Elimination of Ren\u00e9 Peschmann's 968 remaining hard fibers for the perfect cuboid problem, arXiv:2609.14526, Sec. 2 [cipollini2026]",
+        "Cipollini (2026), Elimination of René Peschmann's 968 remaining hard fibers for the perfect cuboid problem, arXiv:2609.14526, Sec. 2 [cipollini2026]",
         "Silverman (2009), The Arithmetic of Elliptic Curves, 2nd ed., Ch. VII & X [silverman2009]",
         "Cremona (1997), Algorithms for Modular Elliptic Curves, 2nd ed. [cremona1997]",
         "Breuil, Conrad, Diamond, Taylor (2001), modularity [bcdt2001]",
@@ -2294,10 +2294,10 @@
     },
     {
       "id": "R-027",
-      "title": "97 further fibers with 151 \u2264 m \u2264 250 excluded by certified L-values (first batch)",
+      "title": "97 further fibers with 151 ≤ m ≤ 250 excluded by certified L-values (first batch)",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
-      "statement": "On the 694 fibers with 151 \u2264 m \u2264 250 left undecided by R-026, every test curve with the required torsion (E_UV and E_UW: 4; E_+ and E_-: 8; E_tr: 4) and root number +1 whose sum needs at most 10^9 terms was listed, smallest conductor first: 496 curves on 356 fibers (data/lvalues/jobs/lcert_c18_open_jobs_m151_250.csv). This first batch is the 246 curves evaluated so far with src/lcert (conductors up to 2.84 \u00d7 10^15; data/lvalues/lcert_c18_batch1_m151_250.csv). L(E, 1) \u2260 0 is certified for 101 of them (89 E_UW, 3 E_UV, 6 E_-, 3 E_+), so by modularity, Gross\u2013Zagier and Kolyvagin they have rank 0 and 97 more fibers are excluded (docs/math/face-exclusion.md, docs/math/covering-exclusions.md with other_classes = 0, docs/math/certified-l-values.md). For the other 145 the sum is below 10^-4, too small to certify; this does not show that L(E, 1) = 0. Together with earlier results: 7,528 of 8,125 fibers excluded, 597 undecided (data/census/open_fibers_m151_250.csv). The remaining 250 curves are still running.",
+      "statement": "On the 694 fibers with 151 ≤ m ≤ 250 left undecided by R-026, every test curve with the required torsion (E_UV and E_UW: 4; E_+ and E_-: 8; E_tr: 4) and root number +1 whose sum needs at most 10^9 terms was listed, smallest conductor first: 496 curves on 356 fibers (data/lvalues/jobs/lcert_c18_open_jobs_m151_250.csv). This first batch is the 246 curves evaluated so far with src/lcert (conductors up to 2.84 × 10^15; data/lvalues/lcert_c18_batch1_m151_250.csv). L(E, 1) ≠ 0 is certified for 101 of them (89 E_UW, 3 E_UV, 6 E_-, 3 E_+), so by modularity, Gross–Zagier and Kolyvagin they have rank 0 and 97 more fibers are excluded (docs/math/face-exclusion.md, docs/math/covering-exclusions.md with other_classes = 0, docs/math/certified-l-values.md). For the other 145 the sum is below 10^-4, too small to certify; this does not show that L(E, 1) = 0. Together with earlier results: 7,528 of 8,125 fibers excluded, 597 undecided (data/census/open_fibers_m151_250.csv). The remaining 250 curves are still running.",
       "plain": "Certified L-values on the smaller half of the in-reach curves close 97 more bins in 151 to 250: 7,528 of 8,125 closed, 597 open. The bigger half is still running.",
       "sources": [
         "Cremona (1997), Algorithms for Modular Elliptic Curves, 2nd ed. [cremona1997]",
@@ -2347,7 +2347,7 @@
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "1c9585d3416884bb7f2c060f41ca58f19da928ead436faec04b11803bc0c414e"
+          "sha256": "c81c677ec53904333fc4944171a006cccdfe5e4c26eddc65bb73e26069a77c2a"
         },
         {
           "kind": "script",
@@ -2357,7 +2357,7 @@
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530"
+          "sha256": "fe70a98a70e4376218511dff35171656c405da0910763b6b6fdb5b005797fbf4"
         },
         {
           "kind": "script",
@@ -2403,10 +2403,10 @@
     },
     {
       "id": "R-028",
-      "title": "20 further fibers with 151 \u2264 m \u2264 250 excluded by certified L-values (second batch)",
+      "title": "20 further fibers with 151 ≤ m ≤ 250 excluded by certified L-values (second batch)",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
-      "statement": "Continuing R-027 on the 597 fibers with 151 \u2264 m \u2264 250 it left open (data/census/jobs/undecided_after_r027_m151_250.csv): the remaining curves of data/lvalues/jobs/lcert_c18_open_jobs_m151_250.csv evaluated since, and two of the 142 curves that need more than 10^9 terms (data/lvalues/jobs/lcert_c18_large_jobs_m151_250.csv), the first and the third in that list (the second stopped on a build error before its sum began, so it has no row and is run again later), 132 curves in all (conductors up to 1.13 \u00d7 10^17, up to 1.02 \u00d7 10^9 terms; data/lvalues/lcert_c18_batch2_m151_250.csv). L(E, 1) \u2260 0 is certified for 20 of them (9 E_UV, 6 E_-, 5 E_+), so by modularity, Gross\u2013Zagier and Kolyvagin they have rank 0 and 20 more fibers are excluded (docs/math/face-exclusion.md, docs/math/covering-exclusions.md with other_classes = 0, docs/math/certified-l-values.md). For the other 112 the sum is too small to certify; this does not show that L(E, 1) = 0. The a_p came from src/lcert/apgen.c (proved by the Hasse bound, torsion congruences and an exhaustive search; several faster versions, each with the same output as PARI on the 1,405,629 test primes). Together with earlier results: 7,548 of 8,125 fibers excluded, 577 undecided (data/census/open_fibers_m151_250.csv). The rest of the 142 large curves is still running.",
+      "statement": "Continuing R-027 on the 597 fibers with 151 ≤ m ≤ 250 it left open (data/census/jobs/undecided_after_r027_m151_250.csv): the remaining curves of data/lvalues/jobs/lcert_c18_open_jobs_m151_250.csv evaluated since, and two of the 142 curves that need more than 10^9 terms (data/lvalues/jobs/lcert_c18_large_jobs_m151_250.csv), the first and the third in that list (the second stopped on a build error before its sum began, so it has no row and is run again later), 132 curves in all (conductors up to 1.13 × 10^17, up to 1.02 × 10^9 terms; data/lvalues/lcert_c18_batch2_m151_250.csv). L(E, 1) ≠ 0 is certified for 20 of them (9 E_UV, 6 E_-, 5 E_+), so by modularity, Gross–Zagier and Kolyvagin they have rank 0 and 20 more fibers are excluded (docs/math/face-exclusion.md, docs/math/covering-exclusions.md with other_classes = 0, docs/math/certified-l-values.md). For the other 112 the sum is too small to certify; this does not show that L(E, 1) = 0. The a_p came from src/lcert/apgen.c (proved by the Hasse bound, torsion congruences and an exhaustive search; several faster versions, each with the same output as PARI on the 1,405,629 test primes). Together with earlier results: 7,548 of 8,125 fibers excluded, 577 undecided (data/census/open_fibers_m151_250.csv). The rest of the 142 large curves is still running.",
       "plain": "More certified L-values close 20 more bins in 151 to 250: 7,548 of 8,125 closed, 577 open.",
       "sources": [
         "Cremona (1997), Algorithms for Modular Elliptic Curves, 2nd ed. [cremona1997]",
@@ -2461,7 +2461,7 @@
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "1c9585d3416884bb7f2c060f41ca58f19da928ead436faec04b11803bc0c414e"
+          "sha256": "c81c677ec53904333fc4944171a006cccdfe5e4c26eddc65bb73e26069a77c2a"
         },
         {
           "kind": "script",
@@ -2471,7 +2471,7 @@
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530"
+          "sha256": "fe70a98a70e4376218511dff35171656c405da0910763b6b6fdb5b005797fbf4"
         },
         {
           "kind": "script",
@@ -2528,10 +2528,10 @@
     },
     {
       "id": "R-029",
-      "title": "The six largest test curves with 101 \u2264 m \u2264 150: two more fibers excluded unconditionally",
+      "title": "The six largest test curves with 101 ≤ m ≤ 150: two more fibers excluded unconditionally",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
-      "statement": "R-025 left six test curves on the fibers with 101 \u2264 m \u2264 150 that needed more than 10^9 terms (data/lvalues/jobs/lcert_c18_large_jobs_m101_150.csv). With the term cap raised to 4 \u00d7 10^9 (docs/math/certified-l-values.md, Limits) all six were evaluated with src/lcert (conductors up to 3.24 \u00d7 10^17, up to 1.79 \u00d7 10^9 terms; data/lvalues/lcert_c18_large_m101_150.csv). L(E, 1) \u2260 0 is certified for E_- on (127, 106) and E_+ on (149, 142) (torsion 8; other_classes = 0), so by modularity, Gross\u2013Zagier and Kolyvagin they have rank 0 and these 2 fibers are excluded (docs/math/covering-exclusions.md, docs/math/certified-l-values.md). For the other 4 the sum is too small to certify; this does not show that L(E, 1) = 0. Both fibers were already excluded if the Magma results of R-022 are accepted; they no longer depend on Magma. Together with earlier results: 2,423 of 2,542 fibers excluded, 119 undecided (data/census/open_fibers_m101_150.csv; the list after R-025 is data/census/jobs/undecided_after_r025_m101_150.csv); 109 undecided if the Magma results are accepted (data/census/open_fibers_conditional_m101_150.csv), unchanged.",
+      "statement": "R-025 left six test curves on the fibers with 101 ≤ m ≤ 150 that needed more than 10^9 terms (data/lvalues/jobs/lcert_c18_large_jobs_m101_150.csv). With the term cap raised to 4 × 10^9 (docs/math/certified-l-values.md, Limits) all six were evaluated with src/lcert (conductors up to 3.24 × 10^17, up to 1.79 × 10^9 terms; data/lvalues/lcert_c18_large_m101_150.csv). L(E, 1) ≠ 0 is certified for E_- on (127, 106) and E_+ on (149, 142) (torsion 8; other_classes = 0), so by modularity, Gross–Zagier and Kolyvagin they have rank 0 and these 2 fibers are excluded (docs/math/covering-exclusions.md, docs/math/certified-l-values.md). For the other 4 the sum is too small to certify; this does not show that L(E, 1) = 0. Both fibers were already excluded if the Magma results of R-022 are accepted; they no longer depend on Magma. Together with earlier results: 2,423 of 2,542 fibers excluded, 119 undecided (data/census/open_fibers_m101_150.csv; the list after R-025 is data/census/jobs/undecided_after_r025_m101_150.csv); 109 undecided if the Magma results are accepted (data/census/open_fibers_conditional_m101_150.csv), unchanged.",
       "plain": "The six biggest L-value sums in 101 to 150 close 2 more bins without Magma: 2,423 of 2,542 closed, 119 open (109 if Magma is trusted).",
       "sources": [
         "Cremona (1997), Algorithms for Modular Elliptic Curves, 2nd ed. [cremona1997]",
@@ -2591,7 +2591,7 @@
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "1c9585d3416884bb7f2c060f41ca58f19da928ead436faec04b11803bc0c414e"
+          "sha256": "c81c677ec53904333fc4944171a006cccdfe5e4c26eddc65bb73e26069a77c2a"
         },
         {
           "kind": "script",
@@ -2601,7 +2601,7 @@
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530"
+          "sha256": "fe70a98a70e4376218511dff35171656c405da0910763b6b6fdb5b005797fbf4"
         },
         {
           "kind": "script",
@@ -2652,10 +2652,10 @@
     },
     {
       "id": "R-030",
-      "title": "5 more fibers with 101 \u2264 m \u2264 150 excluded by certified L-values on E_2b",
+      "title": "5 more fibers with 101 ≤ m ≤ 150 excluded by certified L-values on E_2b",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
-      "statement": "On the 119 fibers with 101 \u2264 m \u2264 150 left open by R-029 (data/census/jobs/undecided_after_r029_m101_150.csv), the curve E_2b has root number +1 and needs at most 4 \u00d7 10^9 terms on six (data/lvalues/jobs/lcert_c18_e2b_jobs_m101_150.csv, from data/census/parity_triage_m101_150.csv). All six were evaluated with src/lcert (conductors up to 6.9 \u00d7 10^17, up to 2.66 \u00d7 10^9 terms; data/lvalues/lcert_c18_e2b_m101_150.csv). L(E_2b, 1) \u2260 0 is certified for 5 of them, with torsion Z/2 \u00d7 Z/8, so by modularity, Gross\u2013Zagier and Kolyvagin E_2b has rank 0 there, and rank 0 of E_2b alone excludes the fiber (docs/math/face-exclusion.md, docs/math/certified-l-values.md): (104, 31), (104, 81), (108, 37), (142, 65), (147, 4). For the sixth, (112, 57), the sum is too small to certify; this does not show that L(E_2b, 1) = 0. Together with earlier results: 2,428 of 2,542 fibers excluded, 114 undecided (data/census/open_fibers_m101_150.csv); 104 undecided if the Magma results of R-022 are accepted (data/census/open_fibers_conditional_m101_150.csv).",
+      "statement": "On the 119 fibers with 101 ≤ m ≤ 150 left open by R-029 (data/census/jobs/undecided_after_r029_m101_150.csv), the curve E_2b has root number +1 and needs at most 4 × 10^9 terms on six (data/lvalues/jobs/lcert_c18_e2b_jobs_m101_150.csv, from data/census/parity_triage_m101_150.csv). All six were evaluated with src/lcert (conductors up to 6.9 × 10^17, up to 2.66 × 10^9 terms; data/lvalues/lcert_c18_e2b_m101_150.csv). L(E_2b, 1) ≠ 0 is certified for 5 of them, with torsion Z/2 × Z/8, so by modularity, Gross–Zagier and Kolyvagin E_2b has rank 0 there, and rank 0 of E_2b alone excludes the fiber (docs/math/face-exclusion.md, docs/math/certified-l-values.md): (104, 31), (104, 81), (108, 37), (142, 65), (147, 4). For the sixth, (112, 57), the sum is too small to certify; this does not show that L(E_2b, 1) = 0. Together with earlier results: 2,428 of 2,542 fibers excluded, 114 undecided (data/census/open_fibers_m101_150.csv); 104 undecided if the Magma results of R-022 are accepted (data/census/open_fibers_conditional_m101_150.csv).",
       "plain": "A curve not tried before with L-values closes 5 more bins in 101 to 150: 2,428 of 2,542 closed, 114 open (104 if Magma is trusted).",
       "sources": [
         "Cremona (1997), Algorithms for Modular Elliptic Curves, 2nd ed. [cremona1997]",
@@ -2720,7 +2720,7 @@
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "1c9585d3416884bb7f2c060f41ca58f19da928ead436faec04b11803bc0c414e"
+          "sha256": "c81c677ec53904333fc4944171a006cccdfe5e4c26eddc65bb73e26069a77c2a"
         },
         {
           "kind": "script",
@@ -2730,7 +2730,7 @@
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530"
+          "sha256": "fe70a98a70e4376218511dff35171656c405da0910763b6b6fdb5b005797fbf4"
         },
         {
           "kind": "script",
@@ -2796,10 +2796,10 @@
     },
     {
       "id": "R-031",
-      "title": "22 further fibers with 151 \u2264 m \u2264 250 excluded by certified L-values (third batch)",
+      "title": "22 further fibers with 151 ≤ m ≤ 250 excluded by certified L-values (third batch)",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
-      "statement": "Continuing R-028 on the 577 fibers with 151 \u2264 m \u2264 250 it left open (data/census/jobs/undecided_after_r028_m151_250.csv): the rest of data/lvalues/jobs/lcert_c18_open_jobs_m151_250.csv and 4 more of the 142 curves that need more than 10^9 terms (data/lvalues/jobs/lcert_c18_large_jobs_m151_250.csv), 81 curves in all (conductors up to 1.16 \u00d7 10^17, up to 1.04 \u00d7 10^9 terms; data/lvalues/lcert_c18_batch3_m151_250.csv). The 43 curves of the open list that have no row were skipped because their fibers were already excluded. L(E, 1) \u2260 0 is certified for 22 of them (10 E_UV, 7 E_-, 5 E_+), so by modularity, Gross\u2013Zagier and Kolyvagin they have rank 0 and 22 more fibers are excluded (docs/math/face-exclusion.md, docs/math/covering-exclusions.md with other_classes = 0, docs/math/certified-l-values.md). For the other 59 the sum is too small to certify; this does not show that L(E, 1) = 0. The a_p came from src/lcert/apgen.c, counted in chunks kept on disk (src/lcert/__init__.py). Together with earlier results: 7,570 of 8,125 fibers excluded, 555 undecided (data/census/open_fibers_m151_250.csv). The rest of the 142 large curves is still running.",
+      "statement": "Continuing R-028 on the 577 fibers with 151 ≤ m ≤ 250 it left open (data/census/jobs/undecided_after_r028_m151_250.csv): the rest of data/lvalues/jobs/lcert_c18_open_jobs_m151_250.csv and 4 more of the 142 curves that need more than 10^9 terms (data/lvalues/jobs/lcert_c18_large_jobs_m151_250.csv), 81 curves in all (conductors up to 1.16 × 10^17, up to 1.04 × 10^9 terms; data/lvalues/lcert_c18_batch3_m151_250.csv). The 43 curves of the open list that have no row were skipped because their fibers were already excluded. L(E, 1) ≠ 0 is certified for 22 of them (10 E_UV, 7 E_-, 5 E_+), so by modularity, Gross–Zagier and Kolyvagin they have rank 0 and 22 more fibers are excluded (docs/math/face-exclusion.md, docs/math/covering-exclusions.md with other_classes = 0, docs/math/certified-l-values.md). For the other 59 the sum is too small to certify; this does not show that L(E, 1) = 0. The a_p came from src/lcert/apgen.c, counted in chunks kept on disk (src/lcert/__init__.py). Together with earlier results: 7,570 of 8,125 fibers excluded, 555 undecided (data/census/open_fibers_m151_250.csv). The rest of the 142 large curves is still running.",
       "plain": "More certified L-values close 22 more bins in 151 to 250: 7,570 of 8,125 closed, 555 open.",
       "sources": [
         "Cremona (1997), Algorithms for Modular Elliptic Curves, 2nd ed. [cremona1997]",
@@ -2854,7 +2854,7 @@
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "1c9585d3416884bb7f2c060f41ca58f19da928ead436faec04b11803bc0c414e"
+          "sha256": "c81c677ec53904333fc4944171a006cccdfe5e4c26eddc65bb73e26069a77c2a"
         },
         {
           "kind": "script",
@@ -2864,7 +2864,7 @@
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530"
+          "sha256": "fe70a98a70e4376218511dff35171656c405da0910763b6b6fdb5b005797fbf4"
         },
         {
           "kind": "script",
@@ -2915,16 +2915,16 @@
     },
     {
       "id": "R-032",
-      "title": "59 fibers with 101 \u2264 m \u2264 150 excluded by covering-curve quadratic Chabauty (proved)",
+      "title": "59 fibers with 101 ≤ m ≤ 150 excluded by covering-curve quadratic Chabauty (proved)",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
-      "statement": "On the 114 fibers with 101 \u2264 m \u2264 150 left open by R-030 (data/census/jobs/undecided_after_r030_m101_150.csv), 59 had a covering-curve quadratic Chabauty exclusion in the withdrawn R-019 or in R-020's exploratory runs (data/census/covering_qc_m101_150.csv, data/census/covering_qc_r020_m101_150.csv). Each is rerun by src/covering_qc_proved.py with that row's settings (prime p, precision, saturation bound, ellrank effort with the seed fixed, sieve range), with the two steps for which R-019 was withdrawn replaced: proved root counts on every residue disk (src/covering_qc_series.py, src/bseries.py; docs/math/covering-qc-root-counts.md) and bad-prime target sets checked by complete enumeration (Theorem 2.1\u2032, docs/math/covering-qc-local-sets.md; src/covering_qc_localsets.py, src/covering_qc_q2.py). Every fiber's covering census row has other_classes = 0 (docs/math/covering-exclusions.md), both quotients have rank 1 with generators whose index has no prime factor below the saturation bound, and the Bruin\u2013Stoll Mordell\u2013Weil sieve on the proved candidates leaves no survivor on any of the 59 (31 X_pm, 16 X_puv, 12 X_muv; data/census/covering_qc_proved_m101_150.csv). So X has no rational point other than its four Weierstrass points and the 59 fibers are excluded. On 55 the proved candidates equal the old ones; on (113, 58), (121, 42), (124, 41) and (131, 100) the old root finder had put k\u2082 \u2261 0 (mod p\u00b2) on one quotient, and only the proved candidates are used. Seven of the eight fibers on which no attached curve has root number +1 (docs/math/parity-triage.md) are among the 59; (127, 46) remains. Together with earlier results: 2,487 of 2,542 fibers excluded, 55 undecided (data/census/jobs/undecided_after_r032_m101_150.csv); 50 if the Magma results of R-022 are accepted (data/census/jobs/undecided_after_r032_conditional_m101_150.csv).",
+      "statement": "On the 114 fibers with 101 ≤ m ≤ 150 left open by R-030 (data/census/jobs/undecided_after_r030_m101_150.csv), 59 had a covering-curve quadratic Chabauty exclusion in the withdrawn R-019 or in R-020's exploratory runs (data/census/covering_qc_m101_150.csv, data/census/covering_qc_r020_m101_150.csv). Each is rerun by src/covering_qc_proved.py with that row's settings (prime p, precision, saturation bound, ellrank effort with the seed fixed, sieve range), with the two steps for which R-019 was withdrawn replaced: proved root counts on every residue disk (src/covering_qc_series.py, src/bseries.py; docs/math/covering-qc-root-counts.md) and bad-prime target sets checked by complete enumeration (Theorem 2.1′, docs/math/covering-qc-local-sets.md; src/covering_qc_localsets.py, src/covering_qc_q2.py). Every fiber's covering census row has other_classes = 0 (docs/math/covering-exclusions.md), both quotients have rank 1 with generators whose index has no prime factor below the saturation bound, and the Bruin–Stoll Mordell–Weil sieve on the proved candidates leaves no survivor on any of the 59 (31 X_pm, 16 X_puv, 12 X_muv; data/census/covering_qc_proved_m101_150.csv). So X has no rational point other than its four Weierstrass points and the 59 fibers are excluded. On 55 the proved candidates equal the old ones; on (113, 58), (121, 42), (124, 41) and (131, 100) the old root finder had put k₂ ≡ 0 (mod p²) on one quotient, and only the proved candidates are used. Seven of the eight fibers on which no attached curve has root number +1 (docs/math/parity-triage.md) are among the 59; (127, 46) remains. Together with earlier results: 2,487 of 2,542 fibers excluded, 55 undecided (data/census/jobs/undecided_after_r032_m101_150.csv); 50 if the Magma results of R-022 are accepted (data/census/jobs/undecided_after_r032_conditional_m101_150.csv).",
       "plain": "A p-adic method on curves that cover each bin closes 59 more bins in 101 to 150, now with every step proved: 2,487 of 2,542 closed, 55 open (50 if Magma is trusted).",
       "sources": [
         "Bianchi (2020), p-adic sigma functions and heights on bielliptic curves [bianchi2020]",
         "Bianchi, Padurariu (2022), rank 2 genus 2 bielliptic curves in the LMFDB [bianchipadurariu2022]",
-        "Bruin, Stoll (2010), the Mordell\u2013Weil sieve [bruinstoll2010]",
-        "Cipollini (2026), covering curves on the fibers with m \u2264 100 [cipollini2026]"
+        "Bruin, Stoll (2010), the Mordell–Weil sieve [bruinstoll2010]",
+        "Cipollini (2026), covering curves on the fibers with m ≤ 100 [cipollini2026]"
       ],
       "depends_on": [
         {
@@ -2944,7 +2944,7 @@
           "status": "COMPUTATIONAL"
         },
         {
-          "ref": "docs/math/covering-qc-local-sets.md (Theorem 2.1\u2032; corrected after two reviews; confirmed in the review of R-032)",
+          "ref": "docs/math/covering-qc-local-sets.md (Theorem 2.1′; corrected after two reviews; confirmed in the review of R-032)",
           "status": "COMPUTATIONAL"
         },
         {
@@ -2991,17 +2991,17 @@
         {
           "kind": "script",
           "path": "src/covering_qc_proved.py",
-          "sha256": "7277936513991cc144a7349fa79d43eeb5ed29e4162dd03af930cc837d99cedd"
+          "sha256": "08d8978221838a11866c36477ff888ff7b396e4dc679df172d41d18106628c5a"
         },
         {
           "kind": "script",
           "path": "src/covering_qc_series.py",
-          "sha256": "34ce9fdadefdd81d8f62c3d96b8dbe9d5220c379a65027d003b6c1e1cb66030a"
+          "sha256": "214f56cb0baa794cfc2203f7ad87ef097cd708fca3bbd05dc04adb482036ae67"
         },
         {
           "kind": "script",
           "path": "src/bseries.py",
-          "sha256": "ced335812d01b4ff3a18ca38285931553511ae4b32d86ed493a9e872143be6f3"
+          "sha256": "02832ee19d23a384e293638b21664d0488b341be1eae61544256823451c6bbcb"
         },
         {
           "kind": "script",
@@ -3073,14 +3073,14 @@
         "date": "2026-12-23",
         "verdict": "extension"
       },
-      "scope_note": "Bielliptic quadratic Chabauty follows [bianchi2020] and [bianchipadurariu2022], the sieve [bruinstoll2010]; covering curves for m \u2264 100 are in [cipollini2026]. No per-fiber results for 101 \u2264 m \u2264 150 found besides this project's. See reports/literature/2026-12-23-novelty-review-r032.md."
+      "scope_note": "Bielliptic quadratic Chabauty follows [bianchi2020] and [bianchipadurariu2022], the sieve [bruinstoll2010]; covering curves for m ≤ 100 are in [cipollini2026]. No per-fiber results for 101 ≤ m ≤ 150 found besides this project's. See reports/literature/2026-12-23-novelty-review-r032.md."
     },
     {
       "id": "R-033",
-      "title": "4 further fibers with 151 \u2264 m \u2264 250 excluded by certified L-values (fourth batch)",
+      "title": "4 further fibers with 151 ≤ m ≤ 250 excluded by certified L-values (fourth batch)",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
-      "statement": "Continuing R-031 on the 555 fibers with 151 \u2264 m \u2264 250 it left open (data/census/jobs/undecided_after_r031_m151_250.csv): 23 more of the 142 curves that need more than 10^9 terms (data/lvalues/jobs/lcert_c18_large_jobs_m151_250.csv; conductors up to 1.73 \u00d7 10^17, up to 1.66 \u00d7 10^9 terms; data/lvalues/lcert_c18_batch4_m151_250.csv). L(E, 1) \u2260 0 is certified for 4 of them (2 E_-, 1 E_+, 1 E_UV), so by modularity, Gross\u2013Zagier and Kolyvagin they have rank 0 and the fibers (174, 103), (248, 67), (248, 225) and (249, 248) are excluded (docs/math/face-exclusion.md, docs/math/covering-exclusions.md with other_classes = 0, docs/math/certified-l-values.md). For the other 19 the sum is too small to certify; this does not show that L(E, 1) = 0. Together with earlier results: 7,574 of 8,125 fibers excluded, 551 undecided (data/census/open_fibers_m151_250.csv at the time; kept as data/census/jobs/undecided_after_r033_m151_250.csv). The rest of the 142 large curves is still running.",
+      "statement": "Continuing R-031 on the 555 fibers with 151 ≤ m ≤ 250 it left open (data/census/jobs/undecided_after_r031_m151_250.csv): 23 more of the 142 curves that need more than 10^9 terms (data/lvalues/jobs/lcert_c18_large_jobs_m151_250.csv; conductors up to 1.73 × 10^17, up to 1.66 × 10^9 terms; data/lvalues/lcert_c18_batch4_m151_250.csv). L(E, 1) ≠ 0 is certified for 4 of them (2 E_-, 1 E_+, 1 E_UV), so by modularity, Gross–Zagier and Kolyvagin they have rank 0 and the fibers (174, 103), (248, 67), (248, 225) and (249, 248) are excluded (docs/math/face-exclusion.md, docs/math/covering-exclusions.md with other_classes = 0, docs/math/certified-l-values.md). For the other 19 the sum is too small to certify; this does not show that L(E, 1) = 0. Together with earlier results: 7,574 of 8,125 fibers excluded, 551 undecided (data/census/open_fibers_m151_250.csv at the time; kept as data/census/jobs/undecided_after_r033_m151_250.csv). The rest of the 142 large curves is still running.",
       "plain": "Certified L-values on the largest curves close 4 more bins in 151 to 250: 7,574 of 8,125 closed, 551 open.",
       "sources": [
         "Cremona (1997), Algorithms for Modular Elliptic Curves, 2nd ed. [cremona1997]",
@@ -3130,7 +3130,7 @@
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "1c9585d3416884bb7f2c060f41ca58f19da928ead436faec04b11803bc0c414e"
+          "sha256": "c81c677ec53904333fc4944171a006cccdfe5e4c26eddc65bb73e26069a77c2a"
         },
         {
           "kind": "script",
@@ -3145,7 +3145,7 @@
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530"
+          "sha256": "fe70a98a70e4376218511dff35171656c405da0910763b6b6fdb5b005797fbf4"
         },
         {
           "kind": "script",
@@ -3185,14 +3185,14 @@
     },
     {
       "id": "R-034",
-      "title": "10 more fibers with 101 \u2264 m \u2264 150 excluded by covering-curve QC with new generators",
+      "title": "10 more fibers with 101 ≤ m ≤ 150 excluded by covering-curve QC with new generators",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
-      "statement": "Of the 55 fibers with 101 \u2264 m \u2264 150 left open by R-032 (data/census/jobs/undecided_after_r032_m101_150.csv), 52 had been marked no_rank1_pair and 3 had ended with sieve survivors or a timeout in the earlier covering-QC runs (data/census/covering_qc_m101_150.csv, data/census/covering_qc_r020_m101_150.csv). A rescan with ellrank at effort 1 (data/census/jobs/rank1_scan_m101_150.jsonl) and a search for the missing generators show that ten of them, (104, 3), (104, 23), (106, 3), (107, 84), (108, 89), (113, 24), (127, 46), (129, 128), (133, 118) and (139, 88), have a covering curve whose two quotients have rank 1 with generators. On (106, 3) and (133, 118) ellrank finds both; on the other eight it finds none on one or both quotients, and the points come from other routes, raced by src/generator_search.py (its working files are not kept; the points used are) (data/census/generators_m101_150.csv): 4-descent and point search on the free Magma calculator [cfoss2008], [cfoss2015], [bosma1997] (with class groups bounded under GRH where the unconditional class-group step does not finish), ratpoints 3.2.0 on a two-cover of an isogenous curve [ratpoints2026], and mwrank. Only the point is taken: src/covering_qc_proved.py --generators checks each on its curve and that it has infinite order, and saturates it with ellsaturation up to 500, so neither Magma nor GRH enters the result. The same proved run as R-032 (proved root counts on every residue disk, bad-prime target sets by Theorem 2.1\u2032, the Bruin\u2013Stoll sieve; settings in data/census/jobs/covering_qc_r034_m101_150.csv) leaves no survivor on any of the ten (data/census/covering_qc_proved_r034_m101_150.csv; for (129, 128) at p = 11 and (139, 88) at p = 59, data/census/covering_qc_proved_r034b_m101_150.csv, run on data/census/jobs/covering_qc_r034b_m101_150.csv, which also records the primes that left survivors), and each fiber's covering census row has other_classes = 0 (docs/math/covering-exclusions.md). So the ten fibers are excluded; (127, 46) was the last of the eight fibers on which no attached curve has root number +1. Together with earlier results: 2,497 of 2,542 fibers excluded, 45 undecided (data/census/open_fibers_m101_150.csv); 41 if the Magma results of R-022 are accepted (data/census/open_fibers_conditional_m101_150.csv).",
+      "statement": "Of the 55 fibers with 101 ≤ m ≤ 150 left open by R-032 (data/census/jobs/undecided_after_r032_m101_150.csv), 52 had been marked no_rank1_pair and 3 had ended with sieve survivors or a timeout in the earlier covering-QC runs (data/census/covering_qc_m101_150.csv, data/census/covering_qc_r020_m101_150.csv). A rescan with ellrank at effort 1 (data/census/jobs/rank1_scan_m101_150.jsonl) and a search for the missing generators show that ten of them, (104, 3), (104, 23), (106, 3), (107, 84), (108, 89), (113, 24), (127, 46), (129, 128), (133, 118) and (139, 88), have a covering curve whose two quotients have rank 1 with generators. On (106, 3) and (133, 118) ellrank finds both; on the other eight it finds none on one or both quotients, and the points come from other routes, raced by src/generator_search.py (its working files are not kept; the points used are) (data/census/generators_m101_150.csv): 4-descent and point search on the free Magma calculator [cfoss2008], [cfoss2015], [bosma1997] (with class groups bounded under GRH where the unconditional class-group step does not finish), ratpoints 3.2.0 on a two-cover of an isogenous curve [ratpoints2026], and mwrank. Only the point is taken: src/covering_qc_proved.py --generators checks each on its curve and that it has infinite order, and saturates it with ellsaturation up to 500, so neither Magma nor GRH enters the result. The same proved run as R-032 (proved root counts on every residue disk, bad-prime target sets by Theorem 2.1′, the Bruin–Stoll sieve; settings in data/census/jobs/covering_qc_r034_m101_150.csv) leaves no survivor on any of the ten (data/census/covering_qc_proved_r034_m101_150.csv; for (129, 128) at p = 11 and (139, 88) at p = 59, data/census/covering_qc_proved_r034b_m101_150.csv, run on data/census/jobs/covering_qc_r034b_m101_150.csv, which also records the primes that left survivors), and each fiber's covering census row has other_classes = 0 (docs/math/covering-exclusions.md). So the ten fibers are excluded; (127, 46) was the last of the eight fibers on which no attached curve has root number +1. Together with earlier results: 2,497 of 2,542 fibers excluded, 45 undecided (data/census/open_fibers_m101_150.csv); 41 if the Magma results of R-022 are accepted (data/census/open_fibers_conditional_m101_150.csv).",
       "plain": "A rescan, and points found by two other programs, let the proved p-adic method close 10 more bins in 101 to 150: 2,497 of 2,542 closed, 45 open (41 if Magma is trusted).",
       "sources": [
         "Bianchi (2020), p-adic sigma functions and heights on bielliptic curves [bianchi2020]",
-        "Bruin, Stoll (2010), the Mordell\u2013Weil sieve [bruinstoll2010]",
+        "Bruin, Stoll (2010), the Mordell–Weil sieve [bruinstoll2010]",
         "Cremona, Fisher, O'Neil, Simon, Stoll (2008, 2015), explicit n-descent [cfoss2008], [cfoss2015]",
         "Stoll, ratpoints 3.2.0 [ratpoints2026]",
         "Bosma, Cannon, Playoust (1997), the Magma algebra system [bosma1997]"
@@ -3211,7 +3211,7 @@
           "status": "COMPUTATIONAL"
         },
         {
-          "ref": "docs/math/covering-qc-local-sets.md (Theorem 2.1\u2032; confirmed in the review of R-032)",
+          "ref": "docs/math/covering-qc-local-sets.md (Theorem 2.1′; confirmed in the review of R-032)",
           "status": "COMPUTATIONAL"
         },
         {
@@ -3273,17 +3273,17 @@
         {
           "kind": "script",
           "path": "src/covering_qc_proved.py",
-          "sha256": "7277936513991cc144a7349fa79d43eeb5ed29e4162dd03af930cc837d99cedd"
+          "sha256": "08d8978221838a11866c36477ff888ff7b396e4dc679df172d41d18106628c5a"
         },
         {
           "kind": "script",
           "path": "src/covering_qc_series.py",
-          "sha256": "34ce9fdadefdd81d8f62c3d96b8dbe9d5220c379a65027d003b6c1e1cb66030a"
+          "sha256": "214f56cb0baa794cfc2203f7ad87ef097cd708fca3bbd05dc04adb482036ae67"
         },
         {
           "kind": "script",
           "path": "src/bseries.py",
-          "sha256": "ced335812d01b4ff3a18ca38285931553511ae4b32d86ed493a9e872143be6f3"
+          "sha256": "02832ee19d23a384e293638b21664d0488b341be1eae61544256823451c6bbcb"
         },
         {
           "kind": "script",
@@ -3308,7 +3308,7 @@
         {
           "kind": "script",
           "path": "src/generator_search.py",
-          "sha256": "5f93a3d0543a85376bb27c2fbe5604fbfff7cd4c3e35106ca3687076634688fe"
+          "sha256": "d17002de62830eff826472d50b3916c0906a98d41ccfeee9945a982f76249821"
         }
       ],
       "produced_by": [
@@ -3341,15 +3341,15 @@
         "date": "2026-12-24",
         "verdict": "extension"
       },
-      "scope_note": "Same method as R-032 [bianchi2020], [bruinstoll2010]; generators by 4-descent [cfoss2008], [cfoss2015] and ratpoints [ratpoints2026]. No per-fiber results for 101 \u2264 m \u2264 150 found besides this project's. See reports/literature/2026-12-24-novelty-review-r034.md."
+      "scope_note": "Same method as R-032 [bianchi2020], [bruinstoll2010]; generators by 4-descent [cfoss2008], [cfoss2015] and ratpoints [ratpoints2026]. No per-fiber results for 101 ≤ m ≤ 150 found besides this project's. See reports/literature/2026-12-24-novelty-review-r034.md."
     },
     {
       "id": "R-035",
-      "title": "1,134 more fibers with m \u2264 100 re-proved with this project's own tests (reproduction)",
+      "title": "1,134 more fibers with m ≤ 100 re-proved with this project's own tests (reproduction)",
       "status": "COMPUTATIONAL",
       "novelty": "reproduction",
-      "statement": "Every fiber with m \u2264 100 is settled in the literature [peschmann2026a]\u2013[peschmann2026c], [cipollini2026]; R-008 and R-010 re-proved 827 of the 2,040 by the E3 tests. The other 1,213 (data/census/jobs/undecided_after_e3_m2_100.csv) went through the stages used for 151 \u2264 m \u2264 250 (R-023, R-024, R-026), with the same programs and settings: pair curves (data/census/pair_census_m2_100.csv), E_2b (data/census/e2_census_m2_100.csv) and isogenous curves (data/census/isogeny_rank_m2_100.csv) settle 862; on the remaining 351 (data/census/jobs/undecided_after_isogeny_m2_100.csv) every covering census row has other_classes = 0 and the covering and trace curves (data/census/covering_m2_100.csv, data/census/covering_etr_m2_100.csv) settle 234 more, so 1,096 in all (docs/math/face-exclusion.md, docs/math/covering-exclusions.md). On the 117 left, certified L-values (data/lvalues/jobs/lcert_r035_jobs_m2_100.csv: 214 curves with the required torsion, root number +1 and at most 4 \u00d7 10^9 terms; first batch of 182 evaluated curves in data/lvalues/lcert_r035_batch1_m2_100.csv) give L(E, 1) \u2260 0 on 39 curves of 38 fibers, so by modularity, Gross\u2013Zagier and Kolyvagin those curves have rank 0 and the fibers are excluded (docs/math/certified-l-values.md). For the other 143 evaluated curves the sum is too small to certify; this does not show that L(E, 1) = 0. In all 1,961 of the 2,040 fibers with m \u2264 100 are re-proved by this project; the other 79 (data/census/jobs/undecided_after_r035_m2_100.csv) rest on the literature alone. The four census stages were run on two machines with identical sorted tables. No fiber contradicts the published results.",
-      "plain": "The tests used above m = 100, run on the bins below it, re-prove 1,134 more of them: 1,961 of the 2,040 bins with m \u2264 100 are now checked by the project's own code (all were already settled by others).",
+      "statement": "Every fiber with m ≤ 100 is settled in the literature [peschmann2026a]–[peschmann2026c], [cipollini2026]; R-008 and R-010 re-proved 827 of the 2,040 by the E3 tests. The other 1,213 (data/census/jobs/undecided_after_e3_m2_100.csv) went through the stages used for 151 ≤ m ≤ 250 (R-023, R-024, R-026), with the same programs and settings: pair curves (data/census/pair_census_m2_100.csv), E_2b (data/census/e2_census_m2_100.csv) and isogenous curves (data/census/isogeny_rank_m2_100.csv) settle 862; on the remaining 351 (data/census/jobs/undecided_after_isogeny_m2_100.csv) every covering census row has other_classes = 0 and the covering and trace curves (data/census/covering_m2_100.csv, data/census/covering_etr_m2_100.csv) settle 234 more, so 1,096 in all (docs/math/face-exclusion.md, docs/math/covering-exclusions.md). On the 117 left, certified L-values (data/lvalues/jobs/lcert_r035_jobs_m2_100.csv: 214 curves with the required torsion, root number +1 and at most 4 × 10^9 terms; first batch of 182 evaluated curves in data/lvalues/lcert_r035_batch1_m2_100.csv) give L(E, 1) ≠ 0 on 39 curves of 38 fibers, so by modularity, Gross–Zagier and Kolyvagin those curves have rank 0 and the fibers are excluded (docs/math/certified-l-values.md). For the other 143 evaluated curves the sum is too small to certify; this does not show that L(E, 1) = 0. In all 1,961 of the 2,040 fibers with m ≤ 100 are re-proved by this project; the other 79 (data/census/jobs/undecided_after_r035_m2_100.csv) rest on the literature alone. The four census stages were run on two machines with identical sorted tables. No fiber contradicts the published results.",
+      "plain": "The tests used above m = 100, run on the bins below it, re-prove 1,134 more of them: 1,961 of the 2,040 bins with m ≤ 100 are now checked by the project's own code (all were already settled by others).",
       "sources": [
         "Peschmann (2026), perfect cuboid fibers [peschmann2026a], [peschmann2026b], [peschmann2026c]",
         "Cipollini (2026) [cipollini2026]",
@@ -3460,17 +3460,17 @@
         {
           "kind": "script",
           "path": "src/pair_census.py",
-          "sha256": "eb9394ae07562eac57089271421837a174ef0b9be9b6f9b0d87bc0bfafd14c91"
+          "sha256": "e4a9ff2faeda44b989aee87f6bd801219e62f7081d243c6fde5e9ac801d6b7ab"
         },
         {
           "kind": "script",
           "path": "src/e2_census.py",
-          "sha256": "98a7ac35a8fba307a30461c38a0c71dd5e3a823abb65bccef0ba2e1ca2cfeb4f"
+          "sha256": "1aeeca2cfa01d87ac8fafa49ff8f3a254681399a1fd7633faf3cfc5606820fae"
         },
         {
           "kind": "script",
           "path": "src/isogeny_rank.py",
-          "sha256": "14d24d22d1e66ec14cc93950826e93f11bddde920dd94e8d11833f2b630906ac"
+          "sha256": "8b9cf0230e0a7034dc49df48c262146c7d75abc64ce55a205626d8392a9fb74b"
         },
         {
           "kind": "script",
@@ -3480,12 +3480,12 @@
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530"
+          "sha256": "fe70a98a70e4376218511dff35171656c405da0910763b6b6fdb5b005797fbf4"
         },
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "1c9585d3416884bb7f2c060f41ca58f19da928ead436faec04b11803bc0c414e"
+          "sha256": "c81c677ec53904333fc4944171a006cccdfe5e4c26eddc65bb73e26069a77c2a"
         },
         {
           "kind": "script",
@@ -3548,14 +3548,14 @@
         "date": "2026-12-25",
         "verdict": "known"
       },
-      "scope_note": "An independent reproduction: all these fibers are settled in [peschmann2026a]\u2013[peschmann2026c] and [cipollini2026]; no code or data was taken from them or from the cite-only archive mrricky22/968-fibers. See reports/literature/2026-12-25-novelty-review-r035-r036.md."
+      "scope_note": "An independent reproduction: all these fibers are settled in [peschmann2026a]–[peschmann2026c] and [cipollini2026]; no code or data was taken from them or from the cite-only archive mrricky22/968-fibers. See reports/literature/2026-12-25-novelty-review-r035-r036.md."
     },
     {
       "id": "R-036",
-      "title": "6 further fibers with 151 \u2264 m \u2264 250 excluded by certified L-values (fifth batch)",
+      "title": "6 further fibers with 151 ≤ m ≤ 250 excluded by certified L-values (fifth batch)",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
-      "statement": "Continuing R-033 on the 551 fibers with 151 \u2264 m \u2264 250 it left open (data/census/jobs/undecided_after_r033_m151_250.csv): 56 more of the 142 curves that need more than 10^9 terms (data/lvalues/jobs/lcert_c18_large_jobs_m151_250.csv; data/lvalues/lcert_c18_batch5_m151_250.csv; from 1.5 \u00d7 10^8 on, a_p counted by smalljac through src/lcert/sjgen.c, byte-identical to src/lcert/apgen.c). L(E, 1) \u2260 0 is certified for 6 of them (3 E_UV, 2 E_-, 1 E_+), so by modularity, Gross\u2013Zagier and Kolyvagin they have rank 0 and the fibers (213, 68), (217, 120), (222, 203), (238, 211), (239, 20) and (244, 189) are excluded (docs/math/face-exclusion.md, docs/math/covering-exclusions.md with other_classes = 0, docs/math/certified-l-values.md). For the other 50 the sum is too small to certify; this does not show that L(E, 1) = 0. Together with earlier results: 7,580 of 8,125 fibers excluded, 545 undecided (data/census/jobs/undecided_after_r036_m151_250.csv). The rest of the 142 large curves is still running.",
+      "statement": "Continuing R-033 on the 551 fibers with 151 ≤ m ≤ 250 it left open (data/census/jobs/undecided_after_r033_m151_250.csv): 56 more of the 142 curves that need more than 10^9 terms (data/lvalues/jobs/lcert_c18_large_jobs_m151_250.csv; data/lvalues/lcert_c18_batch5_m151_250.csv; from 1.5 × 10^8 on, a_p counted by smalljac through src/lcert/sjgen.c, byte-identical to src/lcert/apgen.c). L(E, 1) ≠ 0 is certified for 6 of them (3 E_UV, 2 E_-, 1 E_+), so by modularity, Gross–Zagier and Kolyvagin they have rank 0 and the fibers (213, 68), (217, 120), (222, 203), (238, 211), (239, 20) and (244, 189) are excluded (docs/math/face-exclusion.md, docs/math/covering-exclusions.md with other_classes = 0, docs/math/certified-l-values.md). For the other 50 the sum is too small to certify; this does not show that L(E, 1) = 0. Together with earlier results: 7,580 of 8,125 fibers excluded, 545 undecided (data/census/jobs/undecided_after_r036_m151_250.csv). The rest of the 142 large curves is still running.",
       "plain": "Certified L-values on the largest curves close 6 more bins in 151 to 250: 7,580 of 8,125 closed, 545 open.",
       "sources": [
         "Cremona (1997), Algorithms for Modular Elliptic Curves, 2nd ed. [cremona1997]",
@@ -3606,7 +3606,7 @@
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "1c9585d3416884bb7f2c060f41ca58f19da928ead436faec04b11803bc0c414e"
+          "sha256": "c81c677ec53904333fc4944171a006cccdfe5e4c26eddc65bb73e26069a77c2a"
         },
         {
           "kind": "script",
@@ -3626,7 +3626,7 @@
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530"
+          "sha256": "fe70a98a70e4376218511dff35171656c405da0910763b6b6fdb5b005797fbf4"
         },
         {
           "kind": "script",
@@ -3678,11 +3678,11 @@
     },
     {
       "id": "R-037",
-      "title": "48 more fibers with m \u2264 100 re-proved by certified L-values and covering-curve QC (reproduction)",
+      "title": "48 more fibers with m ≤ 100 re-proved by certified L-values and covering-curve QC (reproduction)",
       "status": "COMPUTATIONAL",
       "novelty": "reproduction",
-      "statement": "Of the 79 fibers with m \u2264 100 that R-035 left to the literature (data/census/jobs/undecided_after_r035_m2_100.csv), 48 are excluded again with this project's own code. Five, (65, 48), (69, 22), (74, 3), (86, 9) and (97, 24), by certified L(E_2b, 1) \u2260 0: the rest of the L-value job list of R-035 (data/lvalues/jobs/lcert_r035_jobs_m2_100.csv; 8 more curves, data/lvalues/lcert_r037_batch2_m2_100.csv, a_p for large primes counted by smalljac through src/lcert/sjgen.c) with the face argument of docs/math/face-exclusion.md and docs/math/certified-l-values.md. Forty-three by the covering-curve quadratic Chabauty of R-032 and R-034 with proved root counts and bad-prime target sets by Theorem 2.1\u2032 (src/covering_qc_proved.py --candidates; jobs in data/census/jobs/covering_qc_r037_m2_100.csv from the rank scan data/census/jobs/rank1_scan_m2_100.jsonl; data/census/covering_qc_proved_m2_100.csv): on each, both quotients of one covering curve have rank 1 with generators saturated up to 500, taken from ellrank or, where it finds none, from 4-descent on the free Magma calculator [cfoss2008], [cfoss2015], [bosma1997] (data/census/generators_m2_100.csv; only the point is used, checked on its curve, of infinite order and saturated in PARI, so neither Magma nor GRH enters the result), the Bruin\u2013Stoll sieve leaves no survivor, the bad-prime local sets hold with nothing outside them (data/census/covering_qc_localsets_m2_100.jsonl), and the covering census row has other_classes = 0 (docs/math/covering-exclusions.md). Nine of the 43 were first found on a second machine with points from ratpoints and rerun here with identical rows. Every one of these fibers is already settled in [peschmann2026a]\u2013[peschmann2026c] and [cipollini2026]; this is an independent reproduction. Together with R-008, R-010 and R-035: 2,009 of the 2,040 fibers with m \u2264 100 re-proved by the project's own code, 31 not yet (data/census/not_reproved_m2_100.csv).",
-      "plain": "Two more methods re-prove 48 more of the bins with m \u2264 100: 2,009 of 2,040 are now checked by the project's own code, 31 not yet (all were already settled by others).",
+      "statement": "Of the 79 fibers with m ≤ 100 that R-035 left to the literature (data/census/jobs/undecided_after_r035_m2_100.csv), 48 are excluded again with this project's own code. Five, (65, 48), (69, 22), (74, 3), (86, 9) and (97, 24), by certified L(E_2b, 1) ≠ 0: the rest of the L-value job list of R-035 (data/lvalues/jobs/lcert_r035_jobs_m2_100.csv; 8 more curves, data/lvalues/lcert_r037_batch2_m2_100.csv, a_p for large primes counted by smalljac through src/lcert/sjgen.c) with the face argument of docs/math/face-exclusion.md and docs/math/certified-l-values.md. Forty-three by the covering-curve quadratic Chabauty of R-032 and R-034 with proved root counts and bad-prime target sets by Theorem 2.1′ (src/covering_qc_proved.py --candidates; jobs in data/census/jobs/covering_qc_r037_m2_100.csv from the rank scan data/census/jobs/rank1_scan_m2_100.jsonl; data/census/covering_qc_proved_m2_100.csv): on each, both quotients of one covering curve have rank 1 with generators saturated up to 500, taken from ellrank or, where it finds none, from 4-descent on the free Magma calculator [cfoss2008], [cfoss2015], [bosma1997] (data/census/generators_m2_100.csv; only the point is used, checked on its curve, of infinite order and saturated in PARI, so neither Magma nor GRH enters the result), the Bruin–Stoll sieve leaves no survivor, the bad-prime local sets hold with nothing outside them (data/census/covering_qc_localsets_m2_100.jsonl), and the covering census row has other_classes = 0 (docs/math/covering-exclusions.md). Nine of the 43 were first found on a second machine with points from ratpoints and rerun here with identical rows. Every one of these fibers is already settled in [peschmann2026a]–[peschmann2026c] and [cipollini2026]; this is an independent reproduction. Together with R-008, R-010 and R-035: 2,009 of the 2,040 fibers with m ≤ 100 re-proved by the project's own code, 31 not yet (data/census/not_reproved_m2_100.csv).",
+      "plain": "Two more methods re-prove 48 more of the bins with m ≤ 100: 2,009 of 2,040 are now checked by the project's own code, 31 not yet (all were already settled by others).",
       "sources": [
         "Peschmann (2026), perfect cuboid fibers [peschmann2026a], [peschmann2026b], [peschmann2026c]",
         "Cipollini (2026) [cipollini2026]",
@@ -3692,7 +3692,7 @@
         "Kolyvagin (1988) [kolyvagin1988]",
         "Kedlaya, Sutherland (2008); smalljac [kedlayasutherland2008], [smalljac2008]",
         "Bianchi (2020), p-adic sigma functions and heights on bielliptic curves [bianchi2020]",
-        "Bruin, Stoll (2010), the Mordell\u2013Weil sieve [bruinstoll2010]",
+        "Bruin, Stoll (2010), the Mordell–Weil sieve [bruinstoll2010]",
         "Cremona, Fisher, O'Neil, Simon, Stoll (2008, 2015), explicit n-descent [cfoss2008], [cfoss2015]",
         "Bosma, Cannon, Playoust (1997), the Magma algebra system [bosma1997]"
       ],
@@ -3714,7 +3714,7 @@
           "status": "COMPUTATIONAL"
         },
         {
-          "ref": "docs/math/covering-qc-local-sets.md (Theorem 2.1\u2032; confirmed in the review of R-032)",
+          "ref": "docs/math/covering-qc-local-sets.md (Theorem 2.1′; confirmed in the review of R-032)",
           "status": "COMPUTATIONAL"
         },
         {
@@ -3780,12 +3780,12 @@
         {
           "kind": "script",
           "path": "src/covering_qc_proved.py",
-          "sha256": "7277936513991cc144a7349fa79d43eeb5ed29e4162dd03af930cc837d99cedd"
+          "sha256": "08d8978221838a11866c36477ff888ff7b396e4dc679df172d41d18106628c5a"
         },
         {
           "kind": "script",
           "path": "src/generator_search.py",
-          "sha256": "5f93a3d0543a85376bb27c2fbe5604fbfff7cd4c3e35106ca3687076634688fe"
+          "sha256": "d17002de62830eff826472d50b3916c0906a98d41ccfeee9945a982f76249821"
         },
         {
           "kind": "script",
@@ -3818,7 +3818,7 @@
         "date": "2026-12-25",
         "verdict": "known"
       },
-      "scope_note": "An independent reproduction: all these fibers are settled in [peschmann2026a]\u2013[peschmann2026c] and [cipollini2026]; no code or data was taken from them or from the cite-only archive mrricky22/968-fibers. See reports/literature/2026-12-25-novelty-review-r037-r038.md.",
+      "scope_note": "An independent reproduction: all these fibers are settled in [peschmann2026a]–[peschmann2026c] and [cipollini2026]; no code or data was taken from them or from the cite-only archive mrricky22/968-fibers. See reports/literature/2026-12-25-novelty-review-r037-r038.md.",
       "checked_by": [
         {
           "by": "Claude (Anthropic), model Claude Opus 5.5",
@@ -3830,10 +3830,10 @@
     },
     {
       "id": "R-038",
-      "title": "3 further fibers with 151 \u2264 m \u2264 250 excluded by certified L-values (sixth batch)",
+      "title": "3 further fibers with 151 ≤ m ≤ 250 excluded by certified L-values (sixth batch)",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
-      "statement": "Continuing R-036 on the 545 fibers with 151 \u2264 m \u2264 250 it left open (data/census/jobs/undecided_after_r036_m151_250.csv): 9 more of the curves that need more than 10^9 terms (data/lvalues/jobs/lcert_c18_large_jobs_m151_250.csv; data/lvalues/lcert_c18_batch6_m151_250.csv; a_p for large primes counted by smalljac through src/lcert/sjgen.c). L(E, 1) \u2260 0 is certified for 3 of them (1 E_UV, 1 E_+, 1 E_-), so by modularity, Gross\u2013Zagier and Kolyvagin they have rank 0 and the fibers (228, 109), (249, 100) and (197, 166) are excluded (docs/math/face-exclusion.md, docs/math/covering-exclusions.md with other_classes = 0, docs/math/certified-l-values.md). For the other 6 the sum is too small to certify; this does not show that L(E, 1) = 0. Together with earlier results: 7,583 of 8,125 fibers excluded, 542 undecided (data/census/open_fibers_m151_250.csv). The rest of the large curves is still running.",
+      "statement": "Continuing R-036 on the 545 fibers with 151 ≤ m ≤ 250 it left open (data/census/jobs/undecided_after_r036_m151_250.csv): 9 more of the curves that need more than 10^9 terms (data/lvalues/jobs/lcert_c18_large_jobs_m151_250.csv; data/lvalues/lcert_c18_batch6_m151_250.csv; a_p for large primes counted by smalljac through src/lcert/sjgen.c). L(E, 1) ≠ 0 is certified for 3 of them (1 E_UV, 1 E_+, 1 E_-), so by modularity, Gross–Zagier and Kolyvagin they have rank 0 and the fibers (228, 109), (249, 100) and (197, 166) are excluded (docs/math/face-exclusion.md, docs/math/covering-exclusions.md with other_classes = 0, docs/math/certified-l-values.md). For the other 6 the sum is too small to certify; this does not show that L(E, 1) = 0. Together with earlier results: 7,583 of 8,125 fibers excluded, 542 undecided (data/census/open_fibers_m151_250.csv). The rest of the large curves is still running.",
       "plain": "Certified L-values on the largest curves close 3 more bins in 151 to 250: 7,583 of 8,125 closed, 542 open.",
       "sources": [
         "Cremona (1997), Algorithms for Modular Elliptic Curves, 2nd ed. [cremona1997]",
@@ -3884,7 +3884,7 @@
         {
           "kind": "script",
           "path": "src/lcert/__init__.py",
-          "sha256": "1c9585d3416884bb7f2c060f41ca58f19da928ead436faec04b11803bc0c414e"
+          "sha256": "c81c677ec53904333fc4944171a006cccdfe5e4c26eddc65bb73e26069a77c2a"
         },
         {
           "kind": "script",
@@ -3904,7 +3904,7 @@
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530"
+          "sha256": "fe70a98a70e4376218511dff35171656c405da0910763b6b6fdb5b005797fbf4"
         },
         {
           "kind": "script",
@@ -3986,7 +3986,7 @@
     },
     {
       "id": "R-040",
-      "title": "Algebraic face-exclusion reduction and curve equivalences (Q_AB \u2194 E_AB, E_3 \u2245 Q_VW, E_uV ~_2 E_2b)",
+      "title": "Algebraic face-exclusion reduction and curve equivalences (Q_AB ↔ E_AB, E_3 ≅ Q_VW, E_uV ~_2 E_2b)",
       "statement": "For positive rationals U, V, W with U^2 + V^2 = W^2 and U != V, the explicit rational maps phi(t, z) = (2t^2 + A^2 + B^2 - 2z, -2t x) and psi(x, y) = (-y/(2x), (y/(2x))^2 + (A^2+B^2-x)/2) give a bijection over Q between Q_AB : z^2 = (t^2+A^2)(t^2+B^2) and {(x, y) in E_AB(Q) | x != 0} where E_AB : y^2 = x(x - (A+B)^2)(x - (A-B)^2). Any perfect cuboid with edges in ratio U : V yields an affine point (x, y) on E_AB with y != 0 (distinct from the three pairwise distinct 2-torsion points); hence if every affine point on E_UV, E_UW, or E_VW has y = 0, no such cuboid exists. In addition, Q_VW is birationally equivalent over Q to Peschmann's E_3 via w = 2U/t, Y = 4U^2 z / t^2; Peschmann's E_uV is 2-isogenous over Q to E_2b; a cuboid yields a point on E_2b with four rational squares whose X-coordinate cannot equal 0 or -U^2 V^2; and E_uV carries six distinct finite rational points (+-2, +-4U^2) and (+-2V/W, 0) with (+-2V/W)^2 - 4 = -4U^2/W^2 < 0 never a rational square. Formalized in Lean 4 (lean/PerfectCuboid/FaceExclusion.lean and lean/PerfectCuboid/CurveEquivalences.lean) using only Lean's standard axioms.",
       "plain": "Computer-checked Lean 4 proofs establish the exact algebraic maps linking a perfect cuboid in a fiber to points on the pair curves and E_2b, and prove symbolically that Peschmann's E_3 and E_uV match the project's curves on every fiber.",
       "status": "PROVED-LEAN",
@@ -4027,7 +4027,7 @@
       "produced_by": [
         "Google Antigravity, model Orchestrator Gemini Neon, reasoning High"
       ],
-      "scope_note": "Classical algebraic reductions of docs/math/face-exclusion.md and [degrey2024] \u00a77.1.3, plus exact symbolic equivalences with [peschmann2026b]'s E_3 and E_uV. Per-fiber rank/torsion certifications (PARI 2-descent, L(E, 1) != 0, Mazur's theorem) remain outside the Lean kernel.",
+      "scope_note": "Classical algebraic reductions of docs/math/face-exclusion.md and [degrey2024] §7.1.3, plus exact symbolic equivalences with [peschmann2026b]'s E_3 and E_uV. Per-fiber rank/torsion certifications (PARI 2-descent, L(E, 1) != 0, Mazur's theorem) remain outside the Lean kernel.",
       "checked_by": [
         {
           "by": "Google Antigravity, model Orchestrator Gemini Neon, reasoning High",
@@ -4179,7 +4179,7 @@
         {
           "kind": "script",
           "path": "src/covering_qc_proved.py",
-          "sha256": "7277936513991cc144a7349fa79d43eeb5ed29e4162dd03af930cc837d99cedd"
+          "sha256": "08d8978221838a11866c36477ff888ff7b396e4dc679df172d41d18106628c5a"
         },
         {
           "kind": "script",
@@ -4328,7 +4328,7 @@
         {
           "kind": "script",
           "path": "src/covering_qc_proved.py",
-          "sha256": "7277936513991cc144a7349fa79d43eeb5ed29e4162dd03af930cc837d99cedd"
+          "sha256": "08d8978221838a11866c36477ff888ff7b396e4dc679df172d41d18106628c5a"
         },
         {
           "kind": "script",
@@ -4440,7 +4440,7 @@
         {
           "kind": "script",
           "path": "src/covering_qc_proved.py",
-          "sha256": "7277936513991cc144a7349fa79d43eeb5ed29e4162dd03af930cc837d99cedd"
+          "sha256": "08d8978221838a11866c36477ff888ff7b396e4dc679df172d41d18106628c5a"
         },
         {
           "kind": "script",

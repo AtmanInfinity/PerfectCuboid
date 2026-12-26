@@ -24,11 +24,11 @@ runtime: python3.13+pari2.19.1+gcc
 executor:
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/lcert_census.py
   command: PYTHONPATH=src python3 src/lcert_census.py JOBS.csv OUT.csv --processes 4
-  x-pc-sha256: 3c29ba6657612bdcc766cbeeeefd630a5114fe81a584c6639ef249f20f418530
+  x-pc-sha256: fe70a98a70e4376218511dff35171656c405da0910763b6b6fdb5b005797fbf4
 attester:
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_lcert.py
   command: PYTHONPATH=src python3 -m pytest -q tests/test_lcert.py tests/test_covering_lcert.py
-  x-pc-sha256: 2b9c415bf941af5b1db459a9eede8be385711e03ed997f86ccbca504faf24ec3
+  x-pc-sha256: 4b0616db838124e4bf43018d8fdf10d4e13f324958105972140281a533862b00
 sources:
 - id: lcert-c
   title: C certified L-value evaluator
