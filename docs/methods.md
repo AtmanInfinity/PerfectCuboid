@@ -4,7 +4,7 @@ Every method tried or proposed for the open fibers, by any agent, with what has 
 what comes next. A method's results count only after the gates in
 [conventions/code.md](conventions/code.md#gates-before-a-fiber-counts-as-excluded) pass. Reviews
 are recorded in the ledger's `checked_by`, but they never block anything
-([conventions/reviews.md](conventions/reviews.md)). Updated 2026-12-25.
+([conventions/reviews.md](conventions/reviews.md)). Updated 2026-12-26.
 
 Status words: **in use** (gates passed, results in the ledger); **conditional** (in the ledger with
 status `CONDITIONAL`); **queued** (next test named); **screened** (tried, settles nothing alone);
@@ -41,6 +41,7 @@ status `CONDITIONAL`); **queued** (next test named); **screened** (tried, settle
 | Method | From | Status | Evidence |
 | --- | --- | --- | --- |
 | Twenty structural methods N01–N20 (tropical, automata, matroids, SOS, and others) | Neon, Cycle 11 | screened | `src/method_screen.py`, `reports/cycles/cycle-11.md`; none gives an obstruction on its own |
+| Block-universe relativity, Minkowski null-cone Lorentz boosts, and alternative Stoll–Testa fibrations ($R_3$, Type III split rank-$4$) | Orchestrator Gemini Neon, 2026-12-26 | screened | [`reports/literature/2026-12-26-block-universe-and-lorentz-geometry.md`](../reports/literature/2026-12-26-block-universe-and-lorentz-geometry.md), `tests/test_lorentz_cuboid_analysis.py`; zero nonzero rational boosts preserve $I(\overline{S})$, boost quartics are $2$-isogenous to $E_{UW}/E_{VW}$, $R_3$ is isogenous to existing pair curves, Type III has generic rank $\ge 1$, $\operatorname{Br}_1(S)/\operatorname{Br}(\mathbb{Q}) = 0$ |
 
 ## Search and proof automation
 
