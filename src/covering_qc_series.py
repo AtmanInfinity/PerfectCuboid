@@ -369,8 +369,22 @@ def refine_for_k(p, g, Ls, logGs, a, j, j_max=12):
         for L, lg in zip(Ls, logGs):
             h = shift(L, a, j)
             need = int(pari.valuation(lg, p)) + 2
-            if h.err[0] < need or any(h.vlow(n) < need for n in range(1, h.N)) or \
-                    h.env_min_from(h.N) < need:
+            h_vals = h.head_vals()
+            if h.err[0] < need or h.s + h.b < need or h.env_min_from(h.N) < need:
+                ok = False
+                break
+            bad_head = False
+            for n_idx in range(1, h.N):
+                vn = h_vals[n_idx]
+                if vn is None:
+                    cn = h.c[n_idx]
+                    if str(pari.type(cn)) == "t_PADIC" and int(pari.padicprec(cn, p)) < need:
+                        bad_head = True
+                        break
+                elif vn < need:
+                    bad_head = True
+                    break
+            if bad_head:
                 ok = False
                 break
             # the constant term is known to absolute precision min(its own precision, the tail error);
@@ -520,6 +534,91 @@ def _filter_targets(p, rho, cache_entry):
     return buckets[M].get(key, [])
 
 
+def _eval_targets_collapsed(p, rho, Ls, logGs, targets, t_entry, is_weierstrass=False):
+    """Evaluate strassmann + verify_roots + refine_for_k across targets by collapsing targets
+    congruent mod p^K into a single representative t_rep = rk + O(p^K).
+
+    Because PARI propagates the O(p^K) uncertainty through every valuation, Strassmann,
+    isolation, and Hensel refinement step, any bucket that finishes without raising ValueError
+    or returning None proves the exact same k_pairs for every target in that bucket. Any bucket
+    that hits a precision limit (or g.c[0] == 0 mod p^K) is split to K + 1, falling back to
+    full-precision per-target evaluation at K_max or singleton buckets. On Weierstrass disks,
+    any exact T = 0 target (rho.c[0] - t == 0) is handled first with exact T^2 division so an
+    inexact bucket representative never enters the T^2 division branch."""
+    out = []
+
+    def eval_exact(targ, allow_w_zero):
+        g = target_series(rho, targ)
+        bound, _why = strassmann(p, g)
+        if allow_w_zero and g.c[0] == 0:
+            # T = 0 is the rational Weierstrass point W; see comment in weierstrass_disk.
+            assert all(g.c[k] == 0 for k in range(1, g.N, 2)), "rho not even to precision"
+            if g.e != 0:
+                raise ValueError("dividing by T^2 needs e = 0 (flog(k + 2) > flog(k) otherwise)")
+            g = BSeries(pari, p, g.c[2:], g.s, g.b + 2 * g.s, g.e)
+            assert g.c[0] != 0, "H(0) not provably nonzero: W may not be a simple double root"
+        rts, msg = verify_roots(p, g)
+        mine = sorted(tuple(refine_for_k(p, g, Ls, logGs, a, j)[2]) for a, j in (rts or []))
+        out.append({"k_pairs": list(mine), "bound": bound, "classes": rts, "message": msg,
+                    "k_proved": sorted(map(str, mine)), "k_old": None, "same": None})
+
+    rem = targets
+    if is_weierstrass:
+        exact_zeros = [t for t in targets if (rho.c[0] - t) == 0]
+        if len(exact_zeros) > 1:
+            raise AssertionError("targets not distinct at T = 0")
+        if exact_zeros:
+            eval_exact(exact_zeros[0], allow_w_zero=True)
+            rem = [t for t in targets if (rho.c[0] - t) != 0]
+
+    K_min = min(3, t_entry["prec_min"])
+    K_max = min(6, t_entry["prec_min"])
+    if K_min < 1 or len(rem) <= 16:
+        for t in rem:
+            eval_exact(t, allow_w_zero=False)
+        return out
+
+    def process_bucket(bucket, K):
+        if len(bucket) == 1 or K > K_max:
+            for t in bucket:
+                eval_exact(t, allow_w_zero=False)
+            return
+        mod = p ** K
+        pz = padic_zero(pari, p, K)
+        groups = {}
+        for t in bucket:
+            rk = int(pari.lift(t + pz)) % mod
+            groups.setdefault(rk, []).append(t)
+        for rk, sub in groups.items():
+            if len(sub) == 1:
+                eval_exact(sub[0], allow_w_zero=False)
+                continue
+            t_rep = pari(rk) + pz
+            g = target_series(rho, t_rep)
+            # Never pass an inexact zero (rho.c[0] == rk mod p^K) into strassmann or T^2 division.
+            if g.c[0] == 0:
+                process_bucket(sub, K + 1)
+                continue
+            try:
+                bound, _why = strassmann(p, g)
+                if bound is None:
+                    process_bucket(sub, K + 1)
+                    continue
+                rts, msg = verify_roots(p, g)
+                if rts is None:
+                    process_bucket(sub, K + 1)
+                    continue
+                mine = sorted(tuple(refine_for_k(p, g, Ls, logGs, a, j)[2]) for a, j in rts)
+            except ValueError:
+                process_bucket(sub, K + 1)
+                continue
+            out.append({"k_pairs": list(mine), "bound": bound, "classes": rts, "message": msg,
+                        "k_proved": sorted(map(str, mine)), "k_old": None, "same": None})
+
+    process_bucket(rem, K_min)
+    return out
+
+
 def ordinary_disk(m, n, family, p, x0, ys=None, gens=None):
     """Proved root classes and k pairs on an ordinary residue disk x = x0 + pT, with the old code's for comparison.
     ys: if given, the branch of Y with Y(0) = ys mod p (as covering_qc.run_qc chooses it).
@@ -562,6 +661,11 @@ def ordinary_disk(m, n, family, p, x0, ys=None, gens=None):
     out["envelope"] = (str(rho.s), str(rho.b), rho.e)
     t_entry = _cached_targets(m, n, family, qc, kA, p)
     targets = _filter_targets(p, rho, t_entry)
+    if not COMPARE and len(targets) > 16 and t_entry.get("all_int", False):
+        out["targets"] = _eval_targets_collapsed(
+            p, rho, (L1, L2), (qc.logG[1], qc.logG[2]), targets, t_entry, is_weierstrass=False
+        )
+        return out
     for targ in targets:
         g = target_series(rho, targ)
         bound, _why = strassmann(p, g)
@@ -642,6 +746,11 @@ def weierstrass_disk(m, n, family, p, x0, gens=None):
     out["envelope"] = (str(rho.s), str(rho.b), rho.e)
     t_entry = _cached_targets(m, n, family, qc, k_use, p)
     targets = _filter_targets(p, rho, t_entry)
+    if not COMPARE and len(targets) > 16 and t_entry.get("all_int", False):
+        out["targets"] = _eval_targets_collapsed(
+            p, rho, (L1, L2), (qc.logG[1], qc.logG[2]), targets, t_entry, is_weierstrass=True
+        )
+        return out
     for targ in targets:
         g = target_series(rho, targ)
         bound, _why = strassmann(p, g)

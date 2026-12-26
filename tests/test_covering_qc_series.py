@@ -176,3 +176,45 @@ def test_proved_matches_old_on_40_1(pari):
     M1, M2, new, _ = cs.run_qc_proved(qc)
     assert (M1, M2) == (M1o, M2o) and new == old
 
+
+def test_collapsed_targets_match_uncollapsed(pari):
+    """Target congruence collapsing gives identical k_pairs to uncollapsed per-target evaluation."""
+    from covering_qc import build_quotients, curve_spec, find_saturated_generator
+
+    cs.configure(pari, n_terms=24, prec=30)
+    # 1. Exact collapsed vs uncollapsed comparison on (40, 1) X_muv p=11 (ordinary & Weierstrass)
+    c, roots, _, _ = curve_spec(40, 1, "X_muv")
+    _, E1m, _, _, E2m, _ = build_quotients(pari, c, roots)
+    pari.setrand(1)
+    _, G1, _ = find_saturated_generator(pari, E1m, max_effort=1, sat_B=100)
+    _, G2, _ = find_saturated_generator(pari, E2m, max_effort=1, sat_B=100)
+    gens = {1: G1, 2: G2}
+    prev = cs.COMPARE
+    try:
+        cs.COMPARE = True
+        ref_ord = cs.ordinary_disk(40, 1, "X_muv", 11, 2, gens=gens)
+        cs.COMPARE = False
+        got_ord = cs.ordinary_disk(40, 1, "X_muv", 11, 2, gens=gens)
+    finally:
+        cs.COMPARE = prev
+    assert {p for t in got_ord["targets"] for p in t["k_pairs"]} == {
+        p for t in ref_ord["targets"] for p in t["k_pairs"]
+    }
+    assert all(t["classes"] is not None and t["bound"] is not None for t in got_ord["targets"])
+
+    # 2. Large Weierstrass disk (83, 54) X_puv p=19 x0=1 (82,944 targets)
+    c2, roots2, _, _ = curve_spec(83, 54, "X_puv")
+    _, E1m2, _, _, E2m2, _ = build_quotients(pari, c2, roots2)
+    pari.setrand(1)
+    _, G1b, _ = find_saturated_generator(pari, E1m2, max_effort=1, sat_B=100)
+    _, G2b, _ = find_saturated_generator(pari, E2m2, max_effort=1, sat_B=100)
+    try:
+        cs.COMPARE = False
+        res = cs.weierstrass_disk(83, 54, "X_puv", 19, 1, gens={1: G1b, 2: G2b})
+    finally:
+        cs.COMPARE = prev
+    kp = {p for t in res["targets"] for p in t["k_pairs"]}
+    assert all(t["classes"] is not None and t["bound"] is not None for t in res["targets"])
+    assert len(kp) == 360
+
+
