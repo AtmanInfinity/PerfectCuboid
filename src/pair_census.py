@@ -29,18 +29,27 @@ FIELDS = ["m", "n"] + [f"{p}_{k}" for p in PAIRS for k in ("torsion", "rank_lowe
     + ["excluded_by", "flag_extra_torsion"]
 
 
-def work(mn):
+def work(mn, stop_on_exclude=False, skip_vw=False):
     pari = new_pari()
     row = {"m": mn[0], "n": mn[1]}
     excluded, flag = [], []
+    done = False
     for name in PAIRS:
+        if (skip_vw and name == "vw") or (stop_on_exclude and done):
+            for k in ("torsion", "rank_lower", "rank_upper", "conductor"):
+                row[f"{name}_{k}"] = ""
+            continue
         E = pair_curve(pari, *mn, name)
         lo, up = rank_bounds(pari, E, TIMEOUT_S)
         tors = int(pari.elltors(E)[0])
         row.update({f"{name}_torsion": tors, f"{name}_rank_lower": lo, f"{name}_rank_upper": up,
                     f"{name}_conductor": conductor(pari, E)})
         if up == 0:
-            (excluded if tors == 4 else flag).append(name)
+            if tors == 4:
+                excluded.append(name)
+                done = True
+            else:
+                flag.append(name)
     row["excluded_by"] = " ".join(excluded)
     row["flag_extra_torsion"] = " ".join(flag)
     return row
@@ -48,15 +57,22 @@ def work(mn):
 
 if __name__ == "__main__":
     import argparse
+    from functools import partial
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("m1", type=int)
     ap.add_argument("m2", type=int)
     ap.add_argument("out_csv")
     ap.add_argument("fibers_csv", nargs="?")
     ap.add_argument("--processes", type=int, default=2)
+    ap.add_argument("--stop-on-exclude", action="store_true",
+                    help="skip remaining pairs on a fiber once an earlier pair excludes it")
+    ap.add_argument("--skip-vw", action="store_true",
+                    help="skip vw (identical to e3_census.py)")
     args = ap.parse_args()
     jobs = fibers(args.m1, args.m2)
     if args.fibers_csv:
         keep = set(read_fibers(args.fibers_csv))
         jobs = [j for j in jobs if j in keep]
-    run_resumable(jobs, ("m", "n"), work, args.out_csv, FIELDS, processes=args.processes, progress=250)
+    run_resumable(jobs, ("m", "n"),
+                  partial(work, stop_on_exclude=args.stop_on_exclude, skip_vw=args.skip_vw),
+                  args.out_csv, FIELDS, processes=args.processes, progress=250)

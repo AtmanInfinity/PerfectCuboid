@@ -423,14 +423,20 @@ def covering_ell_curve(pari, m: int, n: int, name: str):
     return pari.ellminimalmodel(pari.ellinit([0, a2, 0, a4, a6]))
 
 
-def isogeny_class_bounds(pari, E, seconds: int = TIMEOUT_S) -> tuple[int, list[int], list[int]]:
-    """Return (class_size, lower_bounds, upper_bounds) over the Q-isogeny class of E."""
+def isogeny_class_bounds(
+    pari, E, seconds: int = TIMEOUT_S, stop_on_zero: bool = False
+) -> tuple[int, list[int], list[int]]:
+    """Return (class_size, lower_bounds, upper_bounds) over the Q-isogeny class of E.
+
+    When stop_on_zero=True, stop scanning the class as soon as a curve reaches upper bound 0."""
     curves = list(pari("(E)->apply(c->ellinit(c), ellisomat(E,,1)[1])")(E))
     lows, ups = [], []
     for Ec in curves:
         lo, up = rank_bounds(pari, Ec, seconds)
         lows.append(lo)
         ups.append(up)
+        if stop_on_zero and up == 0:
+            break
     return len(curves), lows, ups
 
 
@@ -453,39 +459,92 @@ ETR_FIELDS = [
 ]
 
 
-def evaluate_etr_only(job: tuple[int, int], seconds: int = TIMEOUT_S) -> dict:
-    """Run corrected E_tr and Galois anti-trace E_tr^{(-1)} 2-descent audit on a fiber (m, n)."""
-    m, n = job
-    sieve = verify_covering_classes(m, n)
-    pari = new_pari()
-    row: dict = {"m": m, "n": n, "other_classes": sieve["other_classes"]}
-    excluded_by: list[str] = []
-    for cname in ("e_tr", "e_tr_m1"):
+def _eval_curves(pari, m: int, n: int, sieve: dict, curves: tuple[str, ...], row: dict,
+                 seconds: int, fast: bool) -> dict:
+    """Evaluate a tuple of covering curves onto row; fast=True runs PARI-free 2-Selmer first
+    and skips PARI isogeny_class_bounds whenever already excluded or rank-0 certified."""
+    if not fast:
+        excluded_by: list[str] = []
+        for cname in curves:
+            roots = covering_curve_roots(m, n, cname)
+            pf_cert = certify_isogeny_graph_2selmer(*roots)
+            pf_r0 = bool(pf_cert["proved_rank0"])
+
+            E = covering_ell_curve(pari, m, n, cname)
+            tors = int(pari.elltors(E)[0])
+
+            csize, lows, ups = isogeny_class_bounds(pari, E, seconds=seconds)
+            iso_r0 = 0 in ups
+            if pf_r0 and any(lo > 0 for lo in lows):
+                raise RuntimeError(
+                    f"Contradiction on ({m},{n}) {cname}: PARI-free rank 0 vs PARI lower bound {lows}"
+                )
+
+            rank0 = pf_r0 or iso_r0
+            row[f"{cname}_torsion"] = tors
+            row[f"{cname}_pf_rank0"] = pf_r0
+            row[f"{cname}_iso_size"] = csize
+            row[f"{cname}_iso_upper"] = " ".join(map(str, ups))
+            row[f"{cname}_rank0"] = rank0
+
+            if sieve["other_classes"] == 0 and rank0 and tors == EXPECTED_TORSION[cname]:
+                excluded_by.append(cname)
+        row["excluded_by"] = " ".join(excluded_by)
+        row["excluded"] = bool(excluded_by)
+        return row
+
+    # fast=True: run PARI-free 2-Selmer across all curves first, then skip PARI rank bounds
+    # whenever a curve already excludes the fiber (or is already PARI-free rank 0).
+    pf_map: dict[str, bool] = {}
+    ell_map: dict[str, object] = {}
+    tors_map: dict[str, int] = {}
+    excluded_by = []
+    for cname in curves:
         roots = covering_curve_roots(m, n, cname)
-        pf_cert = certify_isogeny_graph_2selmer(*roots)
-        pf_r0 = bool(pf_cert["proved_rank0"])
+        pf_r0 = bool(certify_isogeny_graph_2selmer(*roots)["proved_rank0"])
+        pf_map[cname] = pf_r0
         E = covering_ell_curve(pari, m, n, cname)
         tors = int(pari.elltors(E)[0])
-        csize, lows, ups = isogeny_class_bounds(pari, E, seconds=seconds)
-        iso_r0 = 0 in ups
-        if pf_r0 and any(lo > 0 for lo in lows):
-            raise RuntimeError(
-                f"Contradiction on ({m},{n}) {cname}: PARI-free rank 0 vs PARI lower bound {lows}"
-            )
-        rank0 = pf_r0 or iso_r0
+        ell_map[cname] = E
+        tors_map[cname] = tors
         row[f"{cname}_torsion"] = tors
         row[f"{cname}_pf_rank0"] = pf_r0
-        row[f"{cname}_iso_size"] = csize
-        row[f"{cname}_iso_upper"] = " ".join(map(str, ups))
-        row[f"{cname}_rank0"] = rank0
-        if sieve["other_classes"] == 0 and rank0 and tors == EXPECTED_TORSION[cname]:
+        row[f"{cname}_iso_size"] = ""
+        row[f"{cname}_iso_upper"] = ""
+        row[f"{cname}_rank0"] = pf_r0
+        if sieve["other_classes"] == 0 and pf_r0 and tors == EXPECTED_TORSION[cname]:
             excluded_by.append(cname)
+
+    if not excluded_by:
+        for cname in curves:
+            if pf_map[cname]:
+                continue
+            csize, _lows, ups = isogeny_class_bounds(
+                pari, ell_map[cname], seconds=seconds, stop_on_zero=True
+            )
+            iso_r0 = 0 in ups
+            row[f"{cname}_iso_size"] = csize
+            row[f"{cname}_iso_upper"] = " ".join(map(str, ups))
+            row[f"{cname}_rank0"] = iso_r0
+            if sieve["other_classes"] == 0 and iso_r0 and tors_map[cname] == EXPECTED_TORSION[cname]:
+                excluded_by.append(cname)
+                break
+
     row["excluded_by"] = " ".join(excluded_by)
     row["excluded"] = bool(excluded_by)
     return row
 
 
-def evaluate_fiber(job: tuple[int, int], seconds: int = TIMEOUT_S) -> dict:
+def evaluate_etr_only(job: tuple[int, int], seconds: int = TIMEOUT_S, fast: bool = False) -> dict:
+    """Run corrected E_tr and Galois anti-trace E_tr^{(-1)} 2-descent audit on a fiber (m, n)."""
+    m, n = job
+    sieve = verify_covering_classes(m, n)
+    pari = new_pari()
+    row: dict = {"m": m, "n": n, "other_classes": sieve["other_classes"]}
+    return _eval_curves(pari, m, n, sieve, ("e_tr", "e_tr_m1"), row, seconds=seconds, fast=fast)
+
+
+def evaluate_fiber(job: tuple[int, int], seconds: int = TIMEOUT_S, fast: bool = False) -> dict:
     """Run full covering-class exclusion check on a single fiber (m, n)."""
     m, n = job
     sieve = verify_covering_classes(m, n)
@@ -501,36 +560,7 @@ def evaluate_fiber(job: tuple[int, int], seconds: int = TIMEOUT_S) -> dict:
         "inf_classes": sieve["inf_classes"],
         "other_classes": sieve["other_classes"],
     }
-
-    excluded_by: list[str] = []
-    for cname in COVERING_CURVES:
-        roots = covering_curve_roots(m, n, cname)
-        pf_cert = certify_isogeny_graph_2selmer(*roots)
-        pf_r0 = bool(pf_cert["proved_rank0"])
-
-        E = covering_ell_curve(pari, m, n, cname)
-        tors = int(pari.elltors(E)[0])
-
-        csize, lows, ups = isogeny_class_bounds(pari, E, seconds=seconds)
-        iso_r0 = 0 in ups
-        if pf_r0 and any(lo > 0 for lo in lows):
-            raise RuntimeError(
-                f"Contradiction on ({m},{n}) {cname}: PARI-free rank 0 vs PARI lower bound {lows}"
-            )
-
-        rank0 = pf_r0 or iso_r0
-        row[f"{cname}_torsion"] = tors
-        row[f"{cname}_pf_rank0"] = pf_r0
-        row[f"{cname}_iso_size"] = csize
-        row[f"{cname}_iso_upper"] = " ".join(map(str, ups))
-        row[f"{cname}_rank0"] = rank0
-
-        if sieve["other_classes"] == 0 and rank0 and tors == EXPECTED_TORSION[cname]:
-            excluded_by.append(cname)
-
-    row["excluded_by"] = " ".join(excluded_by)
-    row["excluded"] = bool(excluded_by)
-    return row
+    return _eval_curves(pari, m, n, sieve, COVERING_CURVES, row, seconds=seconds, fast=fast)
 
 
 def main() -> None:
@@ -540,10 +570,13 @@ def main() -> None:
     ap.add_argument("--processes", type=int, default=4, help="Parallel worker count")
     ap.add_argument("--timeout", type=int, default=TIMEOUT_S, help="Per-curve PARI ellrank timeout")
     ap.add_argument("--etr-only", action="store_true", help="Evaluate only corrected E_tr and E_tr^{(-1)}")
+    ap.add_argument("--fast", action="store_true",
+                    help="Run PARI-free 2-Selmer first and short-circuit PARI ellrank once excluded")
     args = ap.parse_args()
 
     jobs = read_fibers(args.fibers_csv)
-    worker = partial(evaluate_etr_only if args.etr_only else evaluate_fiber, seconds=args.timeout)
+    worker = partial(evaluate_etr_only if args.etr_only else evaluate_fiber,
+                     seconds=args.timeout, fast=args.fast)
     fields = ETR_FIELDS if args.etr_only else FIELDS
 
     run_resumable(

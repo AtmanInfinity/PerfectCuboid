@@ -38,11 +38,15 @@ def torsion_points(pari, E):
     return int(t[0]), pts
 
 
-def work(mn):
+def work(mn, e2b_only=False):
     pari = new_pari()
     row = {"m": mn[0], "n": mn[1]}
     excluded = []
     for name in CURVES:
+        if e2b_only and name == "e2a":
+            for k in ("torsion", "rank_lower", "rank_upper", "conductor", "square_torsion_x"):
+                row[f"{name}_{k}"] = ""
+            continue
         E = e2_curve(pari, *mn, name)
         lo, up = rank_bounds(pari, E, TIMEOUT_S)
         order, pts = torsion_points(pari, E)
@@ -57,9 +61,13 @@ def work(mn):
 
 if __name__ == "__main__":
     import argparse
+    from functools import partial
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("fibers_csv")
     ap.add_argument("out_csv")
     ap.add_argument("--processes", type=int, default=1)
+    ap.add_argument("--e2b-only", action="store_true",
+                    help="skip e2a (which has 0 exclusions across m <= 250) and evaluate only e2b")
     args = ap.parse_args()
-    run_resumable(read_fibers(args.fibers_csv), ("m", "n"), work, args.out_csv, FIELDS, processes=args.processes)
+    run_resumable(read_fibers(args.fibers_csv), ("m", "n"), partial(work, e2b_only=args.e2b_only),
+                  args.out_csv, FIELDS, processes=args.processes)
