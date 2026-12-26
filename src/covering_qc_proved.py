@@ -73,6 +73,7 @@ def jobs_from(sources, covering, open_fibers, candidates=False):
 
 
 ELL_ENV = "COVERING_QC_ELL_MAX"     # --ell-max, passed to the worker processes
+NO_COMPARE_ENV = "COVERING_QC_NO_COMPARE"
 GENERATORS = {}
 GEN_ENV = "COVERING_QC_GENERATORS"
 
@@ -98,16 +99,19 @@ def _from_file(pari, Em, sat_B):
     return G
 
 
-def prove(pari, m, n, family, s):
-    """One fiber and family: the row for FIELDS (without seconds)."""
+def prove(pari, m, n, family, s, compare=True):
+    """One fiber and family: the row for FIELDS (without seconds).
+
+    When compare=False, skip the withdrawn R-019 approximate root finder (old_qc) and leave
+    candidates_old and same_as_old blank; the proved root counts and sieve are unchanged."""
     import covering_qc_series as cs
     from covering_qc import (
         CoveringQC,
         build_quotients,
         curve_spec,
         find_saturated_generator,
-        mw_sieve,
     )
+    from mw_sieve_fast import mw_sieve_fast
     cs.configure(pari)
     effort, sat_B = int(s["effort"]), int(s["sat_B"])
     gens = None
@@ -127,23 +131,28 @@ def prove(pari, m, n, family, s):
         if (u1, u2) != (1, 1) or G1 is None or G2 is None:
             raise ValueError(f"no rank-1 generators up to effort {effort + 2}: u = ({u1}, {u2})")
         gens = {1: G1, 2: G2}
-    qc = CoveringQC(pari, m, n, family, int(s["p"]), prec=int(s["prec"]), terms=int(s["terms"]),
+    qc_terms = int(s["terms"]) if compare else 1
+    qc = CoveringQC(pari, m, n, family, int(s["p"]), prec=int(s["prec"]), terms=qc_terms,
                     sat_B=sat_B, gens=gens)
-    M1o, M2o, old, _ = qc.run_qc(use_symmetry=True)
+    if compare:
+        M1o, M2o, old, _ = qc.run_qc(use_symmetry=True)
     M1, M2, new, _ = cs.run_qc_proved(qc)
     ell_max = max(sieve_bound(s["sieve_primes"]), int(os.environ.get(ELL_ENV, "0")))
-    surv = mw_sieve(qc, M1, M2, new, ell_max=ell_max)[2]
+    surv = mw_sieve_fast(qc, M1, M2, new, ell_max=ell_max)[2]
     return {"m": m, "n": n, "family": family, "p": s["p"], "prec": s["prec"], "terms": s["terms"],
             "sat_B": sat_B, "effort": effort, "ell_max": ell_max, "M1": M1, "M2": M2,
-            "candidates_old": len(old), "candidates": len(new),
-            "same_as_old": new == old and (M1, M2) == (M1o, M2o), "final_surv": len(surv),
+            "candidates_old": len(old) if compare else "",
+            "candidates": len(new),
+            "same_as_old": (new == old and (M1, M2) == (M1o, M2o)) if compare else "",
+            "final_surv": len(surv),
             "excluded": len(surv) == 0, "note": ""}
 
 
 def _work(job):
     m, n, family, settings = job[0], job[1], job[2], job[-1]
     t0 = time.time()
-    row = prove(new_pari(10**9, 38), m, n, family, json.loads(settings))
+    compare = os.environ.get(NO_COMPARE_ENV) != "1"
+    row = prove(new_pari(10**9, 38), m, n, family, json.loads(settings), compare=compare)
     row["seconds"] = round(time.time() - t0, 1)
     return row
 
@@ -172,9 +181,13 @@ def main(argv=None):
                         "a fiber already excluded in OUT is not run at its other primes")
     a.add_argument("--ell-max", type=int, default=0,
                    help="sieve at least this far (default: the row's range, at least 5000)")
+    a.add_argument("--no-compare", action="store_true",
+                   help="skip the old approximate root finder comparison (leaves candidates_old/same_as_old blank)")
     x = a.parse_args(argv)
     if x.ell_max:
         os.environ[ELL_ENV] = str(x.ell_max)
+    if x.no_compare:
+        os.environ[NO_COMPARE_ENV] = "1"
     if x.generators:
         GENERATORS.update(load_generators(x.generators))
         os.environ[GEN_ENV] = x.generators

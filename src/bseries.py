@@ -44,6 +44,10 @@ def _gp(pari, name):
             "vals": "(c,p)->vector(#c,k,if(c[k]==0,-1,valuation(c[k],p)))",
             # [nz, v]: nz[k] = 1 if c[k] != 0, and then v[k] = ord_p(c[k]) (v[k] = 0 for a zero)
             "nzvals": "(c,p)->my(nz=vectorsmall(#c,k,c[k]!=0)); [nz, vectorsmall(#c,k,if(nz[k],valuation(c[k],p),0))]",
+            # digits d in 0..p-1 where sum_k c[k] d^k is zero or has valuation > vmin (conservative: skips only provably N_0 = 0 digits)
+            "zero_digits": "(c,p,vmin)->my(N=#c); select(d->my(s=c[N]); forstep(k=N-1,1,-1, s=s*d+c[k]); if(s==0,1,valuation(s,p)>vmin), [0..p-1])",
+            # target indices i where valuation(r0 - ts[i], p) >= vmin (or r0 == ts[i])
+            "filter_targets": "(r0,ts,p,vmin)->select(i->my(d=r0-ts[i]); d==0||valuation(d,p)>=vmin, [1..#ts])",
         }[name]
         _GP[key] = pari(src)
     return _GP[key]
@@ -123,8 +127,10 @@ class BSeries:
         """The head may be better than the envelope, never worse: lower b by the largest deficit
         max_k (env(k) - ord(c_k)) over the nonzero stored coefficients (integer arithmetic: s = sn/sd)."""
         if not self.c:
+            self._vals = []
             return
         vals = head_vals(self.pari, self.c, self.p)
+        self._vals = vals
         sn, sd, e, p = self.s.numerator, self.s.denominator, self.e, self.p
         worst = None
         for k, v in enumerate(vals):
@@ -137,6 +143,10 @@ class BSeries:
             deficit = Fraction(worst, sd) + self.b
             if deficit > 0:
                 self.b -= deficit
+
+    def head_vals(self):
+        """Cached [ord_p(c_k) or None] computed at construction (safe because BSeries.c is never mutated)."""
+        return self._vals
 
     @property
     def N(self):
@@ -238,10 +248,11 @@ def inv(g):
     if g0 == 0:
         raise ValueError("inv: constant term is zero")
     h = g.scale(1 / g0)
-    h.c[0] = h.c[0] - 1
-    h.c[0] = pari(0) if h.c[0] == 0 else h.c[0]
-    if h.c[0] != 0:
+    c0 = h.c[0] - 1
+    c0 = pari(0) if c0 == 0 else c0
+    if c0 != 0:
         raise ValueError("inv: constant term not cancelled")
+    h = BSeries(pari, g.p, [c0] + h.c[1:], h.s, h.b, h.e)
     return h.compose_unit_series(recip_coeff(pari), a_e=0).scale(1 / g0)
 
 

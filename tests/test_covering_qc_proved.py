@@ -48,6 +48,12 @@ def test_one_fiber_is_excluded_with_the_old_candidates():
     pytest.importorskip("cypari2")
     from fiber_curves import new_pari
     m, n, fam, s = cqp.jobs_from(SOURCES, COVERING, OPEN)[0]
-    row = cqp.prove(new_pari(10**9, 38), m, n, fam, json.loads(s))
+    pari = new_pari(10**9, 38)
+    row = cqp.prove(pari, m, n, fam, json.loads(s))
     assert row["excluded"] and row["final_surv"] == 0
     assert row["same_as_old"] and row["candidates"] == row["candidates_old"] == 84
+    row_nc = cqp.prove(pari, m, n, fam, json.loads(s), compare=False)
+    assert row_nc["candidates_old"] == "" and row_nc["same_as_old"] == ""
+    for k in ("M1", "M2", "candidates", "final_surv", "excluded"):
+        assert row_nc[k] == row[k]
+

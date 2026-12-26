@@ -20,12 +20,12 @@ from fractions import Fraction
 
 from bseries import (
     BSeries,
+    _gp,
     add_const_point,
     change_point,
     clear_shift_memo,
     compose_small,
     const,
-    head_vals,
     inv,
     log1p_coeff,
     padic_zero,
@@ -40,7 +40,7 @@ pari = None
 N, PREC, NT = 18, 30, 120
 
 
-_SIGMA, _DISK_QC = {}, {}
+_SIGMA, _DISK_QC, _CURVE_CACHE, _TARGETS_CACHE = {}, {}, {}, {}
 COMPARE = True      # also run the old code's root finder on each disk, for comparison only (not used in the proof)
 
 
@@ -137,10 +137,9 @@ def log_unit(p, g):
     g0 = g.c[0]
     assert int(pari.valuation(g0, p)) == 0
     h = g.scale(1 / g0)
-    h.c[0] = pari(0)
+    h = BSeries(pari, p, [pari(0)] + h.c[1:], h.s, h.b, h.e)
     out = compose_small(refit_pos(h), log1p_coeff(pari, p))
-    out.c[0] = out.c[0] + pari.log(g0)
-    return out
+    return BSeries(pari, p, [out.c[0] + pari.log(g0)] + out.c[1:], out.s, out.b, out.e)
 
 
 def check_c_models(p, Em, Es, ch, D):
@@ -189,8 +188,64 @@ def c_error(L, D):
     return BSeries(pari, p, coeffs, LL.s, LL.b + D, LL.e)
 
 
-def lam_and_log(p, Em, qx, qy):
-    """(lambda_p(Q), L(t(mQ))/m) as BSeries, m = #E(F_p); Q = (qx, qy) on the minimal model Em."""
+def _curve_data(Em, p):
+    """Per-curve objects independent of the disk: (Es, ch, mm, FL, psi14), with check_c_models run once."""
+    key = (id(pari), tuple(str(Em[i]) for i in range(5)), p, PREC, NT)
+    hit = _CURVE_CACHE.get(key)
+    if hit is None:
+        Es, ch = short_model(Em)
+        mm = int(pari.ellcard(Em, p))
+        check_c_models(p, Em, Es, ch, PREC - 6)
+        FL = pari.ellformallog(Es, NT, "t")       # sum a_k t^k / k with a_k integral (invariant differential)
+        psi14 = {k: psi_xy(Es, k) for k in (1, 2, 3, 4)}
+        hit = (Es, ch, mm, FL, psi14)
+        _CURVE_CACHE[key] = hit
+    return hit
+
+
+def _divpol_vals(p, Es, sx, sy, two_y_inv, indices):
+    """psi_k(sx, sy) for k in indices on the short model Es: y^2 = x^3 + a4 x + a6, via the O(log k)
+    division-polynomial recurrence (memoized top-down)."""
+    a4, a6 = Es[3], Es[4]
+    memo = {}
+
+    def get(k):
+        if k in memo:
+            return memo[k]
+        if k == 0:
+            v = const(pari, p, 0, N, PREC)
+        elif k == 1:
+            v = const(pari, p, 1, N, PREC)
+        elif k == 2:
+            v = sy.scale(2)
+        elif k == 3:
+            x2 = sx * sx
+            v = (x2 * x2).scale(3) + x2.scale(6 * a4) + sx.scale(12 * a6) - const(pari, p, a4 * a4, N, PREC)
+        elif k == 4:
+            x2 = sx * sx
+            x3 = x2 * sx
+            x4 = x2 * x2
+            poly = (x4 * x2 + x4.scale(5 * a4) + x3.scale(20 * a6) - x2.scale(5 * a4 * a4)
+                    - sx.scale(4 * a4 * a6) - const(pari, p, a4 * a4 * a4 + 8 * a6 * a6, N, PREC))
+            v = sy.scale(4) * poly
+        elif k % 2 == 1:
+            n = k // 2
+            pn = get(n)
+            pn1 = get(n + 1)
+            v = get(n + 2) * (pn * pn * pn) - get(n - 1) * (pn1 * pn1 * pn1)
+        else:
+            n = k // 2
+            pn1 = get(n - 1)
+            pnp1 = get(n + 1)
+            v = get(n) * (get(n + 2) * (pn1 * pn1) - get(n - 2) * (pnp1 * pnp1)) * two_y_inv
+        memo[k] = v
+        return v
+
+    return {k: get(k) for k in indices}
+
+
+def _lam_and_log_divpol(p, Em, qx, qy):
+    """Reference lam_and_log using PARI elldivpol + Horner poly_at (kept for equivalence testing)."""
     Es, ch = short_model(Em)
     sx, sy = change_point(pari, p, qx, qy, ch, PREC)
     mm = int(pari.ellcard(Em, p))
@@ -208,7 +263,26 @@ def lam_and_log(p, Em, qx, qy):
     eps = sigma_envelope(p, PREC - 6)
     S1 = compose_small(tsmall, lambda n: Sser.polcoef(n), a_e=0, drop_constant=True, n_avail=NT - 1, a_s=-eps)
     lam = (log_unit(p, ratio) + compose_small(S1, log1p_coeff(pari, p))).scale(pari(-2) / (mm * mm))
-    FL = pari.ellformallog(Es, NT, "t")       # sum a_k t^k / k with a_k integral (invariant differential)
+    FL = pari.ellformallog(Es, NT, "t")
+    z = compose_small(tsmall, lambda n: FL.polcoef(n), a_e=1, n_avail=NT - 1)
+    return lam, z.scale(pari(1) / mm)
+
+
+def lam_and_log(p, Em, qx, qy):
+    """(lambda_p(Q), L(t(mQ))/m) as BSeries, m = #E(F_p); Q = (qx, qy) on the minimal model Em."""
+    Es, ch, mm, FL, _ = _curve_data(Em, p)
+    sx, sy = change_point(pari, p, qx, qy, ch, PREC)
+    two_y_inv = inv(sy.scale(2))
+    psis = _divpol_vals(p, Es, sx, sy, two_y_inv, range(max(0, mm - 2), mm + 3))
+    psis.setdefault(0, const(pari, p, 0, N, PREC))
+    omega = (psis[mm + 2] * psis[mm - 1] * psis[mm - 1] - psis[mm - 2] * psis[mm + 1] * psis[mm + 1]) * two_y_inv.scale(pari("1/2"))
+    ratio = -((sx * psis[mm] * psis[mm] - psis[mm - 1] * psis[mm + 1]) * inv(omega))
+    tR = ratio * psis[mm]
+    Sser = _sigma_over_t(Es, p)
+    tsmall = refit(tR, Fraction(1, 2))
+    eps = sigma_envelope(p, PREC - 6)
+    S1 = compose_small(tsmall, lambda n: Sser.polcoef(n), a_e=0, drop_constant=True, n_avail=NT - 1, a_s=-eps)
+    lam = (log_unit(p, ratio) + compose_small(S1, log1p_coeff(pari, p))).scale(pari(-2) / (mm * mm))
     z = compose_small(tsmall, lambda n: FL.polcoef(n), a_e=1, n_avail=NT - 1)
     return lam, z.scale(pari(1) / mm)
 
@@ -216,7 +290,7 @@ def lam_and_log(p, Em, qx, qy):
 def strassmann(p, g):
     """Proved bound on the number of zeros of g in Z_p: the largest index attaining the minimum valuation,
     provided every coefficient beyond the head is proved larger (envelope) and the head valuations are exact."""
-    vals = head_vals(pari, g.c, p)
+    vals = g.head_vals()
     known = [v for v in vals if v is not None]
     vmin = min(known)
     # a head zero must be proved above vmin by its precision
@@ -232,7 +306,7 @@ def strassmann(p, g):
 def strassmann_err(p, h):
     """As strassmann, also requiring the head coefficients that decide the bound to be known beyond
     the error h.err[n] left by the omitted tail of the series h was shifted from."""
-    vals = head_vals(pari, h.c, p)
+    vals = h.head_vals()
     known = [v for v in vals if v is not None]
     if not known:
         return None, "all zero"
@@ -258,6 +332,7 @@ def verify_roots(p, g, j_max=6):
     if total == 0:
         return [], "ok"
     out = []
+    zero_digits = _gp(pari, "zero_digits")
 
     def rec(a, j):
         h = shift(g, a, j)
@@ -271,8 +346,10 @@ def verify_roots(p, g, j_max=6):
             return
         if j >= j_max:
             raise ValueError(f"class {a} mod p^{j}: {cnt} roots not separated")
-        for d in range(p):
-            rec(a + d * p**j, j + 1)
+        vmin = min(v for v in h.head_vals() if v is not None)
+        digits = zero_digits(pari(h.c), p, vmin)
+        for d in digits:
+            rec(a + int(d) * p**j, j + 1)
     try:
         rec(0, 0)
     except ValueError as e:
@@ -318,7 +395,25 @@ def refine_for_k(p, g, Ls, logGs, a, j, j_max=12):
             return a, j, ks
         if j >= j_max:
             raise ValueError(f"k not constant by depth {j_max}")
-        nxt = [a + d * p**j for d in range(p) if strassmann_err(p, shift(g, a + d * p**j, j + 1))[0] == 1]
+        # Since (a, j) holds a unique root, one Hensel step predicts the next digit d mod p;
+        # we verify strassmann_err == 1 directly and fall back to scanning all p digits otherwise.
+        h = shift(g, a, j)
+        cnt, _ = strassmann_err(p, h)
+        nxt = []
+        if cnt == 1:
+            vals = h.head_vals()
+            vmin = min(v for v in vals if v is not None)
+            if len(vals) > 1 and vals[1] == vmin:
+                pv = pari(p) ** vmin
+                h0 = h.c[0] / pv
+                h1 = h.c[1] / pv
+                if int(pari.padicprec(h0, p)) >= 1 and int(pari.padicprec(h1, p)) >= 1:
+                    d = int(pari.lift((-h0 / h1) + padic_zero(pari, p, 1))) % p
+                    cand = a + d * p**j
+                    if strassmann_err(p, shift(g, cand, j + 1))[0] == 1:
+                        nxt = [cand]
+        if not nxt:
+            nxt = [a + d * p**j for d in range(p) if strassmann_err(p, shift(g, a + d * p**j, j + 1))[0] == 1]
         if len(nxt) != 1:
             raise ValueError(f"root not isolated in a unique sub-class at depth {j + 1}: {len(nxt)}")
         a, j = nxt[0], j + 1
@@ -348,24 +443,81 @@ def ev(p, AB, sx, sy):
 
 def lam_and_log_w(p, Em, qx, qy):
     """lambda_p(Q) and L(t(2Q))/2 when Q reduces to a nonzero 2-torsion point (y not a unit)."""
-    Es, ch = short_model(Em)
+    Es, ch, _, FL, psi14 = _curve_data(Em, p)
     sx, sy = change_point(pari, p, qx, qy, ch, PREC)
-    psi = {k: ev(p, psi_xy(Es, k), sx, sy) for k in (1, 2, 3)}
-    A4, B4 = psi_xy(Es, 4)
+    psi = {k: ev(p, psi14[k], sx, sy) for k in (1, 2, 3)}
+    A4, B4 = psi14[4]
     assert A4 == 0
     omega = poly_at(p, B4, sx).scale(pari("1/4"))          # omega_2 = psi_4 psi_1^2 / (4y) = B_4 / 4
     ratio = -((sx * psi[2] * psi[2] - psi[1] * psi[3]) * inv(omega))
     tR = ratio * psi[2]
-    check_c_models(p, Em, Es, ch, PREC - 6)
     Sser = _sigma_over_t(Es, p)
     tsmall = refit_pos(tR)
     eps = sigma_envelope(p, PREC - 6)
     S1 = compose_small(tsmall, lambda n: Sser.polcoef(n), a_e=0, drop_constant=True, n_avail=NT - 1, a_s=-eps)
     lam = (log_unit(p, ratio) + compose_small(S1, log1p_coeff(pari, p))).scale(pari(-2) / 4)
-    FL = pari.ellformallog(Es, NT, "t")
     z = compose_small(tsmall, lambda n: FL.polcoef(n), a_e=1, n_avail=NT - 1)
     return lam, z.scale(pari(1) / 2), int(pari.valuation(ratio.c[0], p)), int(pari.valuation(psi[2].c[0], p))
 
+
+
+def _cached_targets(m, n, family, qc, k_idx, p):
+    """Cached (targets, gp_vec, precs, min_prec, neg_flag) for build_W_targets on one curve/k_idx."""
+    key = (id(pari), m, n, family, k_idx, p, qc.prec)
+    hit = _TARGETS_CACHE.get(key)
+    if hit is None:
+        targets, _ = build_W_targets(pari, m, n, qc.E1m, qc.ch1, qc.E2m, qc.ch2, qc.c, qc.roots, k_idx, p, qc.prec)
+        hit = {"targets": targets, "buckets": {}, "gp_vec": None, "prec_min": None}
+        if targets:
+            # Minimum p-adic precision across all targets and whether every target is p-integral.
+            # (If any target has negative valuation, fall back to the GP vector filter or full scan.)
+            vals = [None if t == 0 else int(pari.valuation(t, p)) for t in targets]
+            all_int = all(v is None or v >= 0 for v in vals)
+            precs = [int(pari.padicprec(t, p)) if str(pari.type(t)) == "t_PADIC" else 10**9 for t in targets]
+            hit["all_int"] = all_int
+            hit["prec_min"] = min(precs)
+            hit["precs"] = precs
+        _TARGETS_CACHE[key] = hit
+    return hit
+
+
+def _filter_targets(p, rho, cache_entry):
+    """Return the subset of targets that are NOT provably Strassmann-bound-0 at this disk's rho.
+
+    Every skipped target t is p-integral, has v_p(rho_0 - t) < M where
+      M <= min(v_p(rho_k) for k>=1, floor(rho.s*N + min(rho.b, 0)), padicprec(rho_0), padicprec(t)),
+    so strassmann(p, rho - t) is mathematically guaranteed to return (0, 'ok')."""
+    targets = cache_entry["targets"]
+    if COMPARE or len(targets) <= 16 or not cache_entry.get("all_int", False):
+        return targets
+    r0 = rho.c[0]
+    if r0 != 0 and int(pari.valuation(r0, p)) < 0:
+        return targets
+    vals = rho.head_vals()
+    # Minimum proved valuation among coefficients k >= 1 (using padicprec for exact/inexact zeros).
+    v_pos = []
+    for k in range(1, rho.N):
+        if vals[k] is None:
+            v_pos.append(int(pari.padicprec(rho.c[k], p)) if str(pari.type(rho.c[k])) == "t_PADIC" else 10**9)
+        else:
+            v_pos.append(vals[k])
+    prec0 = int(pari.padicprec(r0, p)) if str(pari.type(r0)) == "t_PADIC" else 10**9
+    tail_bound = math.floor(rho.s * rho.N + min(rho.b, 0))
+    M = min(v_pos + [tail_bound, prec0, cache_entry["prec_min"]])
+    if M < 1:
+        return targets
+    buckets = cache_entry["buckets"]
+    if M not in buckets:
+        mod = p ** M
+        pz = padic_zero(pari, p, M)
+        bk = {}
+        for t in targets:
+            rk = int(pari.lift(t + pz)) % mod
+            bk.setdefault(rk, []).append(t)
+        buckets[M] = bk
+    mod = p ** M
+    key = int(pari.lift(r0 + padic_zero(pari, p, M))) % mod
+    return buckets[M].get(key, [])
 
 
 def ordinary_disk(m, n, family, p, x0, ys=None, gens=None):
@@ -408,7 +560,8 @@ def ordinary_disk(m, n, family, p, x0, ys=None, gens=None):
         agree = [99 if rho.c[k] == rho_ref.polcoef(k) else int(pari.valuation(rho.c[k] - rho_ref.polcoef(k), p)) for k in range(N - 4)]
         out["rho_agreement"] = min(agree)
     out["envelope"] = (str(rho.s), str(rho.b), rho.e)
-    targets, _ = build_W_targets(pari, m, n, qc.E1m, qc.ch1, qc.E2m, qc.ch2, c, roots, kA, p, qc.prec)
+    t_entry = _cached_targets(m, n, family, qc, kA, p)
+    targets = _filter_targets(p, rho, t_entry)
     for targ in targets:
         g = target_series(rho, targ)
         bound, _why = strassmann(p, g)
@@ -487,7 +640,8 @@ def weierstrass_disk(m, n, family, p, x0, gens=None):
         agree = [99 if rho.c[k] == rho_ref.polcoef(k) else int(pari.valuation(rho.c[k] - rho_ref.polcoef(k), p)) for k in range(N - 4)]
         out["rho_agreement"] = min(agree)
     out["envelope"] = (str(rho.s), str(rho.b), rho.e)
-    targets, _ = build_W_targets(pari, m, n, qc.E1m, qc.ch1, qc.E2m, qc.ch2, c, roots, k_use, p, qc.prec)
+    t_entry = _cached_targets(m, n, family, qc, k_use, p)
+    targets = _filter_targets(p, rho, t_entry)
     for targ in targets:
         g = target_series(rho, targ)
         bound, _why = strassmann(p, g)
@@ -555,6 +709,8 @@ def _run_qc_proved(qc, use_symmetry=True):
     pari = qc.pari                   # the caller's PARI instance (review of 2026-12-23: no hidden setup)
     _SIGMA.clear()
     _DISK_QC.clear()                 # caches hold one fiber's disk settings at a time
+    _CURVE_CACHE.clear()
+    _TARGETS_CACHE.clear()
     clear_shift_memo()
     from covering_qc import _crt_combine
     from qc_common import mw_tables
