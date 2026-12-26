@@ -22,7 +22,7 @@ executor:
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/covering_census.py
   command: PYTHONPATH=src python3 src/covering_census.py OPEN.csv data/census/covering_m101_150.csv --processes
     4
-  x-pc-sha256: 6609ef78fe7f78d928513c67eafbe6ab621c94e2746abafbc1d1dc576c886d7d
+  x-pc-sha256: 0b554ce774f507645d9eaaee44a8ce9061783fd84515d40ae7dd0db332fb4a50
 attester:
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/descent_cert.py
   command: PYTHONPATH=src python3 -m pytest -q tests/test_covering_census.py

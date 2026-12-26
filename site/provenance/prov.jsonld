@@ -1837,7 +1837,7 @@
       "rdfs:label": "src/covering_census.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/covering_census.py",
-      "pc:sha256": "6609ef78fe7f78d928513c67eafbe6ab621c94e2746abafbc1d1dc576c886d7d"
+      "pc:sha256": "0b554ce774f507645d9eaaee44a8ce9061783fd84515d40ae7dd0db332fb4a50"
     },
     {
       "@id": "pc:file/src/covering_qc.py",
@@ -1877,7 +1877,7 @@
       "rdfs:label": "src/covering_qc_series.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/covering_qc_series.py",
-      "pc:sha256": "214f56cb0baa794cfc2203f7ad87ef097cd708fca3bbd05dc04adb482036ae67"
+      "pc:sha256": "5583ede55e25bdf09592ff5f52dc9fe327bb770d396f00cec8dd884cc2ddc40d"
     },
     {
       "@id": "pc:file/src/descent_cert.py",
@@ -1893,7 +1893,7 @@
       "rdfs:label": "src/e2_census.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/e2_census.py",
-      "pc:sha256": "1aeeca2cfa01d87ac8fafa49ff8f3a254681399a1fd7633faf3cfc5606820fae"
+      "pc:sha256": "beec2ff24929766fcaeea9a31d5cae5700657a8717198347eb161b66185ee04a"
     },
     {
       "@id": "pc:file/src/e2b_torsion.py",
@@ -1917,7 +1917,7 @@
       "rdfs:label": "src/e3_lvalues.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/e3_lvalues.py",
-      "pc:sha256": "cdd9d4e0b6e2ea6bb250300c7b3e550898328a390531de8c92a309478290476a"
+      "pc:sha256": "3ad384ff662418adaee57ca63c1564c1aa0ed40478908dfa9387d615999e706a"
     },
     {
       "@id": "pc:file/src/fiber_curves.py",
@@ -1941,7 +1941,7 @@
       "rdfs:label": "src/generator_search.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/generator_search.py",
-      "pc:sha256": "d17002de62830eff826472d50b3916c0906a98d41ccfeee9945a982f76249821"
+      "pc:sha256": "278d8ed9521fc79504f9d363f7187004d3f8dbd679abc6b04915b092dccab14f"
     },
     {
       "@id": "pc:file/src/isogeny_rank.py",
@@ -1949,7 +1949,7 @@
       "rdfs:label": "src/isogeny_rank.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/isogeny_rank.py",
-      "pc:sha256": "8b9cf0230e0a7034dc49df48c262146c7d75abc64ce55a205626d8392a9fb74b"
+      "pc:sha256": "f088f0f4f160518b968d0be832e3de9d967914a20c8b9509a05a83eac6a819d0"
     },
     {
       "@id": "pc:file/src/lcert/__init__.py",
@@ -1989,7 +1989,7 @@
       "rdfs:label": "src/lcert_census.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/lcert_census.py",
-      "pc:sha256": "fe70a98a70e4376218511dff35171656c405da0910763b6b6fdb5b005797fbf4"
+      "pc:sha256": "19c9adeb3e607dcf15cb775e67a59e0a504ac1e8f5af5aff1a4c9aecb3e0e02f"
     },
     {
       "@id": "pc:file/src/magma_descent.py",
@@ -2013,7 +2013,7 @@
       "rdfs:label": "src/pair_census.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/pair_census.py",
-      "pc:sha256": "e4a9ff2faeda44b989aee87f6bd801219e62f7081d243c6fde5e9ac801d6b7ab"
+      "pc:sha256": "85f162af2d5417b679813c3b9b761caa20047887abb7e916c588175b728d3243"
     },
     {
       "@id": "pc:file/src/parity_triage.py",
@@ -2021,7 +2021,7 @@
       "rdfs:label": "src/parity_triage.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/parity_triage.py",
-      "pc:sha256": "2c0a8e6edccb3e279ad17f30a43ef50f10475dc86f379261371291878c6a0916"
+      "pc:sha256": "97bfe466e415218f570199cce1201f4cbeae24aa820d51764f0ae0f30bb25bf3"
     },
     {
       "@id": "pc:file/src/qc_common.py",

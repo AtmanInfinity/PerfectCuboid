@@ -24,7 +24,7 @@ runtime: python3.13+pari2.19.1+gcc
 executor:
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/lcert_census.py
   command: PYTHONPATH=src python3 src/lcert_census.py JOBS.csv OUT.csv --processes 4
-  x-pc-sha256: fe70a98a70e4376218511dff35171656c405da0910763b6b6fdb5b005797fbf4
+  x-pc-sha256: 19c9adeb3e607dcf15cb775e67a59e0a504ac1e8f5af5aff1a4c9aecb3e0e02f
 attester:
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_lcert.py
   command: PYTHONPATH=src python3 -m pytest -q tests/test_lcert.py tests/test_covering_lcert.py

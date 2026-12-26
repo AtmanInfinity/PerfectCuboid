@@ -551,7 +551,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "d8891ed975318748bd84d0284591da3dbd2ee0708e1961dbaaa041a2a518ec0d"
+      "sha256": "eb8c5e7a30f4c505e828169990e2ea5d655f1314a83bf634ddc8fb4360cd2d12"
     },
     {
       "@id": "data/datapackage.json",
@@ -581,7 +581,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "893bdfa744481514f888267abd5992d97c262c8d5abe89e33dd183f7f045d9e3"
+      "sha256": "520f71ee82f71888d2d3502fddd52fa54ff65be90670d048f05785e12279b7f3"
     },
     {
       "@id": "site/okf/bundle.json",
@@ -593,7 +593,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "ad4ad4bdaf94f2fd51f1175de61734ec938b6e065a22fed6d74b4bb47f3d261b"
+      "sha256": "8c7801917beecb0f5054d0b5a52f42fb96eb7be934cc075f00b859c2c0866e32"
     },
     {
       "@id": "codemeta.json",
@@ -2296,7 +2296,7 @@
       "license": {
         "@id": "https://spdx.org/licenses/Apache-2.0"
       },
-      "sha256": "6609ef78fe7f78d928513c67eafbe6ab621c94e2746abafbc1d1dc576c886d7d"
+      "sha256": "0b554ce774f507645d9eaaee44a8ce9061783fd84515d40ae7dd0db332fb4a50"
     },
     {
       "@id": "src/descent_cert.py",
@@ -2328,7 +2328,7 @@
       "license": {
         "@id": "https://spdx.org/licenses/Apache-2.0"
       },
-      "sha256": "fe70a98a70e4376218511dff35171656c405da0910763b6b6fdb5b005797fbf4"
+      "sha256": "19c9adeb3e607dcf15cb775e67a59e0a504ac1e8f5af5aff1a4c9aecb3e0e02f"
     },
     {
       "@id": "tools/check_all.py",

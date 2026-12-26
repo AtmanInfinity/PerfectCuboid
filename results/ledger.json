@@ -494,7 +494,7 @@
         {
           "kind": "script",
           "path": "src/e3_lvalues.py",
-          "sha256": "cdd9d4e0b6e2ea6bb250300c7b3e550898328a390531de8c92a309478290476a"
+          "sha256": "3ad384ff662418adaee57ca63c1564c1aa0ed40478908dfa9387d615999e706a"
         },
         {
           "kind": "report",
@@ -602,7 +602,7 @@
         {
           "kind": "script",
           "path": "src/e3_lvalues.py",
-          "sha256": "cdd9d4e0b6e2ea6bb250300c7b3e550898328a390531de8c92a309478290476a"
+          "sha256": "3ad384ff662418adaee57ca63c1564c1aa0ed40478908dfa9387d615999e706a"
         },
         {
           "kind": "report",
@@ -795,12 +795,12 @@
         {
           "kind": "script",
           "path": "src/pair_census.py",
-          "sha256": "e4a9ff2faeda44b989aee87f6bd801219e62f7081d243c6fde5e9ac801d6b7ab"
+          "sha256": "85f162af2d5417b679813c3b9b761caa20047887abb7e916c588175b728d3243"
         },
         {
           "kind": "script",
           "path": "src/e2_census.py",
-          "sha256": "1aeeca2cfa01d87ac8fafa49ff8f3a254681399a1fd7633faf3cfc5606820fae"
+          "sha256": "beec2ff24929766fcaeea9a31d5cae5700657a8717198347eb161b66185ee04a"
         },
         {
           "kind": "report",
@@ -972,7 +972,7 @@
         {
           "kind": "script",
           "path": "src/isogeny_rank.py",
-          "sha256": "8b9cf0230e0a7034dc49df48c262146c7d75abc64ce55a205626d8392a9fb74b"
+          "sha256": "f088f0f4f160518b968d0be832e3de9d967914a20c8b9509a05a83eac6a819d0"
         },
         {
           "kind": "script",
@@ -1085,7 +1085,7 @@
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "fe70a98a70e4376218511dff35171656c405da0910763b6b6fdb5b005797fbf4"
+          "sha256": "19c9adeb3e607dcf15cb775e67a59e0a504ac1e8f5af5aff1a4c9aecb3e0e02f"
         },
         {
           "kind": "script",
@@ -1204,7 +1204,7 @@
         {
           "kind": "script",
           "path": "src/covering_census.py",
-          "sha256": "6609ef78fe7f78d928513c67eafbe6ab621c94e2746abafbc1d1dc576c886d7d"
+          "sha256": "0b554ce774f507645d9eaaee44a8ce9061783fd84515d40ae7dd0db332fb4a50"
         },
         {
           "kind": "script",
@@ -1310,7 +1310,7 @@
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "fe70a98a70e4376218511dff35171656c405da0910763b6b6fdb5b005797fbf4"
+          "sha256": "19c9adeb3e607dcf15cb775e67a59e0a504ac1e8f5af5aff1a4c9aecb3e0e02f"
         },
         {
           "kind": "script",
@@ -1420,7 +1420,7 @@
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "fe70a98a70e4376218511dff35171656c405da0910763b6b6fdb5b005797fbf4"
+          "sha256": "19c9adeb3e607dcf15cb775e67a59e0a504ac1e8f5af5aff1a4c9aecb3e0e02f"
         },
         {
           "kind": "script",
@@ -1562,7 +1562,7 @@
         {
           "kind": "script",
           "path": "src/covering_census.py",
-          "sha256": "6609ef78fe7f78d928513c67eafbe6ab621c94e2746abafbc1d1dc576c886d7d"
+          "sha256": "0b554ce774f507645d9eaaee44a8ce9061783fd84515d40ae7dd0db332fb4a50"
         },
         {
           "kind": "script",
@@ -1572,7 +1572,7 @@
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "fe70a98a70e4376218511dff35171656c405da0910763b6b6fdb5b005797fbf4"
+          "sha256": "19c9adeb3e607dcf15cb775e67a59e0a504ac1e8f5af5aff1a4c9aecb3e0e02f"
         },
         {
           "kind": "script",
@@ -1688,7 +1688,7 @@
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "fe70a98a70e4376218511dff35171656c405da0910763b6b6fdb5b005797fbf4"
+          "sha256": "19c9adeb3e607dcf15cb775e67a59e0a504ac1e8f5af5aff1a4c9aecb3e0e02f"
         },
         {
           "kind": "script",
@@ -1935,12 +1935,12 @@
         {
           "kind": "script",
           "path": "src/pair_census.py",
-          "sha256": "e4a9ff2faeda44b989aee87f6bd801219e62f7081d243c6fde5e9ac801d6b7ab"
+          "sha256": "85f162af2d5417b679813c3b9b761caa20047887abb7e916c588175b728d3243"
         },
         {
           "kind": "script",
           "path": "src/e2_census.py",
-          "sha256": "1aeeca2cfa01d87ac8fafa49ff8f3a254681399a1fd7633faf3cfc5606820fae"
+          "sha256": "beec2ff24929766fcaeea9a31d5cae5700657a8717198347eb161b66185ee04a"
         },
         {
           "kind": "script",
@@ -2035,7 +2035,7 @@
         {
           "kind": "script",
           "path": "src/isogeny_rank.py",
-          "sha256": "8b9cf0230e0a7034dc49df48c262146c7d75abc64ce55a205626d8392a9fb74b"
+          "sha256": "f088f0f4f160518b968d0be832e3de9d967914a20c8b9509a05a83eac6a819d0"
         },
         {
           "kind": "script",
@@ -2139,7 +2139,7 @@
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "fe70a98a70e4376218511dff35171656c405da0910763b6b6fdb5b005797fbf4"
+          "sha256": "19c9adeb3e607dcf15cb775e67a59e0a504ac1e8f5af5aff1a4c9aecb3e0e02f"
         },
         {
           "kind": "script",
@@ -2243,7 +2243,7 @@
         {
           "kind": "script",
           "path": "src/covering_census.py",
-          "sha256": "6609ef78fe7f78d928513c67eafbe6ab621c94e2746abafbc1d1dc576c886d7d"
+          "sha256": "0b554ce774f507645d9eaaee44a8ce9061783fd84515d40ae7dd0db332fb4a50"
         },
         {
           "kind": "script",
@@ -2357,7 +2357,7 @@
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "fe70a98a70e4376218511dff35171656c405da0910763b6b6fdb5b005797fbf4"
+          "sha256": "19c9adeb3e607dcf15cb775e67a59e0a504ac1e8f5af5aff1a4c9aecb3e0e02f"
         },
         {
           "kind": "script",
@@ -2471,7 +2471,7 @@
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "fe70a98a70e4376218511dff35171656c405da0910763b6b6fdb5b005797fbf4"
+          "sha256": "19c9adeb3e607dcf15cb775e67a59e0a504ac1e8f5af5aff1a4c9aecb3e0e02f"
         },
         {
           "kind": "script",
@@ -2601,7 +2601,7 @@
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "fe70a98a70e4376218511dff35171656c405da0910763b6b6fdb5b005797fbf4"
+          "sha256": "19c9adeb3e607dcf15cb775e67a59e0a504ac1e8f5af5aff1a4c9aecb3e0e02f"
         },
         {
           "kind": "script",
@@ -2730,7 +2730,7 @@
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "fe70a98a70e4376218511dff35171656c405da0910763b6b6fdb5b005797fbf4"
+          "sha256": "19c9adeb3e607dcf15cb775e67a59e0a504ac1e8f5af5aff1a4c9aecb3e0e02f"
         },
         {
           "kind": "script",
@@ -2760,7 +2760,7 @@
         {
           "kind": "script",
           "path": "src/parity_triage.py",
-          "sha256": "2c0a8e6edccb3e279ad17f30a43ef50f10475dc86f379261371291878c6a0916"
+          "sha256": "97bfe466e415218f570199cce1201f4cbeae24aa820d51764f0ae0f30bb25bf3"
         },
         {
           "kind": "report",
@@ -2864,7 +2864,7 @@
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "fe70a98a70e4376218511dff35171656c405da0910763b6b6fdb5b005797fbf4"
+          "sha256": "19c9adeb3e607dcf15cb775e67a59e0a504ac1e8f5af5aff1a4c9aecb3e0e02f"
         },
         {
           "kind": "script",
@@ -2996,7 +2996,7 @@
         {
           "kind": "script",
           "path": "src/covering_qc_series.py",
-          "sha256": "214f56cb0baa794cfc2203f7ad87ef097cd708fca3bbd05dc04adb482036ae67"
+          "sha256": "5583ede55e25bdf09592ff5f52dc9fe327bb770d396f00cec8dd884cc2ddc40d"
         },
         {
           "kind": "script",
@@ -3145,7 +3145,7 @@
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "fe70a98a70e4376218511dff35171656c405da0910763b6b6fdb5b005797fbf4"
+          "sha256": "19c9adeb3e607dcf15cb775e67a59e0a504ac1e8f5af5aff1a4c9aecb3e0e02f"
         },
         {
           "kind": "script",
@@ -3278,7 +3278,7 @@
         {
           "kind": "script",
           "path": "src/covering_qc_series.py",
-          "sha256": "214f56cb0baa794cfc2203f7ad87ef097cd708fca3bbd05dc04adb482036ae67"
+          "sha256": "5583ede55e25bdf09592ff5f52dc9fe327bb770d396f00cec8dd884cc2ddc40d"
         },
         {
           "kind": "script",
@@ -3308,7 +3308,7 @@
         {
           "kind": "script",
           "path": "src/generator_search.py",
-          "sha256": "d17002de62830eff826472d50b3916c0906a98d41ccfeee9945a982f76249821"
+          "sha256": "278d8ed9521fc79504f9d363f7187004d3f8dbd679abc6b04915b092dccab14f"
         }
       ],
       "produced_by": [
@@ -3460,27 +3460,27 @@
         {
           "kind": "script",
           "path": "src/pair_census.py",
-          "sha256": "e4a9ff2faeda44b989aee87f6bd801219e62f7081d243c6fde5e9ac801d6b7ab"
+          "sha256": "85f162af2d5417b679813c3b9b761caa20047887abb7e916c588175b728d3243"
         },
         {
           "kind": "script",
           "path": "src/e2_census.py",
-          "sha256": "1aeeca2cfa01d87ac8fafa49ff8f3a254681399a1fd7633faf3cfc5606820fae"
+          "sha256": "beec2ff24929766fcaeea9a31d5cae5700657a8717198347eb161b66185ee04a"
         },
         {
           "kind": "script",
           "path": "src/isogeny_rank.py",
-          "sha256": "8b9cf0230e0a7034dc49df48c262146c7d75abc64ce55a205626d8392a9fb74b"
+          "sha256": "f088f0f4f160518b968d0be832e3de9d967914a20c8b9509a05a83eac6a819d0"
         },
         {
           "kind": "script",
           "path": "src/covering_census.py",
-          "sha256": "6609ef78fe7f78d928513c67eafbe6ab621c94e2746abafbc1d1dc576c886d7d"
+          "sha256": "0b554ce774f507645d9eaaee44a8ce9061783fd84515d40ae7dd0db332fb4a50"
         },
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "fe70a98a70e4376218511dff35171656c405da0910763b6b6fdb5b005797fbf4"
+          "sha256": "19c9adeb3e607dcf15cb775e67a59e0a504ac1e8f5af5aff1a4c9aecb3e0e02f"
         },
         {
           "kind": "script",
@@ -3626,7 +3626,7 @@
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "fe70a98a70e4376218511dff35171656c405da0910763b6b6fdb5b005797fbf4"
+          "sha256": "19c9adeb3e607dcf15cb775e67a59e0a504ac1e8f5af5aff1a4c9aecb3e0e02f"
         },
         {
           "kind": "script",
@@ -3785,7 +3785,7 @@
         {
           "kind": "script",
           "path": "src/generator_search.py",
-          "sha256": "d17002de62830eff826472d50b3916c0906a98d41ccfeee9945a982f76249821"
+          "sha256": "278d8ed9521fc79504f9d363f7187004d3f8dbd679abc6b04915b092dccab14f"
         },
         {
           "kind": "script",
@@ -3904,7 +3904,7 @@
         {
           "kind": "script",
           "path": "src/lcert_census.py",
-          "sha256": "fe70a98a70e4376218511dff35171656c405da0910763b6b6fdb5b005797fbf4"
+          "sha256": "19c9adeb3e607dcf15cb775e67a59e0a504ac1e8f5af5aff1a4c9aecb3e0e02f"
         },
         {
           "kind": "script",
