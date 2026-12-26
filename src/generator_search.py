@@ -285,13 +285,16 @@ def ratpoints_search(pari, m, n, key, H, table, log, tried, exe, found, threads=
             t = time.time()
             proc = subprocess.Popen([exe, coeffs, str(H), "-q"] + (["-t", str(threads)] if threads > 1 else []),
                                     stdout=subprocess.PIPE, text=True)
-            while proc.poll() is None:
-                drain(pari, found, table)
-                if table.has(key):
-                    proc.kill()
-                    proc.wait()
-                    return True
-                time.sleep(2)
+            while True:
+                try:
+                    proc.wait(timeout=2)
+                    break
+                except subprocess.TimeoutExpired:
+                    drain(pari, found, table)
+                    if table.has(key):
+                        proc.kill()
+                        proc.wait()
+                        return True
             P = ratpoints_point(pari, E, Q, M, phi, proc.stdout.read())
             row = {"m": m, "n": n, "curve": key, "route": f"ratpoints {name}", "setting": H,
                    "x": str(P[0]) if P else None, "y": str(P[1]) if P else None,

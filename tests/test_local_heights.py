@@ -189,3 +189,22 @@ def test_w_image_x_contains_trivial_point_values_cuboid_100_49():
     a4, a2, a0 = U*U + V*V + W*W, U*U*V*V + U*U*W*W + V*V*W*W, (U*V*W)**2
     for q, val in ((2, -10), (3, -3), (5, -6), (7, -6)):
         assert val in w_image_x(pari, a4, a2, a0, q, 2, K=1, J=0)
+
+
+def test_sigma_series_matches_ref_on_general_models():
+    """Fast Weierstrass P-recursion sigma_series equals _sigma_series_ref coefficient by coefficient."""
+    from fiber_curves import e2_curve, pair_curve
+    from local_heights import _sigma_series_ref, sigma_series
+
+    pari = new_pari(10**8, 38)
+    curves = [
+        pari.ellminimalmodel(pair_curve(pari, 104, 23, "uv")),
+        pari.ellminimalmodel(e2_curve(pari, 40, 1, "e2b")),
+        pari.ellinit([1, -1, 1, -10, -20]),  # non-short [a1, a2, a3, a4, a6]
+    ]
+    for E in curves:
+        L_ref, G_ref = _sigma_series_ref(pari, E, 11, 16, 48)
+        L_new, G_new = sigma_series(pari, E, 11, 16, 48)
+        assert L_new == L_ref
+        assert G_new == G_ref
+

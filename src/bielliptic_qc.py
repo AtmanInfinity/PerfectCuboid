@@ -13,6 +13,7 @@ residue disk of X(Q_p) and its roots for each target value; the rational points 
 Scope (checked in code, never silently skipped): p good and ordinary for E1 and E2, p odd, p not dividing a0; disks with
 y = 0 mod p (Weierstrass disks) are not handled and raise an error, so choose p with none (e.g. p = 3 mod 4 for cuboid curves).
 """
+from bseries import padic_zero
 from local_heights import psi, sigma_series
 
 
@@ -51,7 +52,7 @@ class BiellipticQC:
         c0 = f.polcoef(0) if is_ser else f
         v = int(pari.valuation(c0, p))
         # force a p-adic number: an exact rational constant would give a REAL log (t_REAL + t_PADIC error seen)
-        out = pari.log(c0 / pari(p) ** v + pari(f"O({p}^{self.n + 4})"))
+        out = pari.log(c0 / pari(p) ** v + padic_zero(pari, p, self.n + 4))
         return out + pari.log(f / c0) if is_ser else out
 
     def _lam_log(self, i, P):
@@ -69,10 +70,11 @@ class BiellipticQC:
                 m = 1
             else:
                 Ep = pari.ellinit(Ei, self.p)
-                m = int(pari.ellorder(Ep, [pari(f"Mod({c},{self.p})") for c in P]))
+                m = int(pari.ellorder(Ep, [pari.Mod(c, self.p) for c in P]))
             # do the multiple in p-adic arithmetic: exact rational multiples of a large point blow up (segfault seen)
+            pz12 = padic_zero(pari, self.p, self.n + 12)
             P = [pari(c) if pari(c) == 0 else
-                 pari(c) + pari(f"O({self.p}^{self.n + 12})") * (pari(self.p) ** min(0, int(pari.valuation(c, self.p))))
+                 pari(c) + pz12 * (pari(self.p) ** min(0, int(pari.valuation(c, self.p))))
                  for c in P]
         R = pari.ellmul(Ei, P, m) if m > 1 else P
         L, G = self.S[i]
@@ -98,7 +100,7 @@ class BiellipticQC:
         lam = lambda R: self._lam_log(i, R)[0]
         d = pari(G[0]) - pari(P[0])
         v = int(pari.valuation(d, self.p))
-        logd = pari.log(d / pari(self.p) ** v + pari(f"O({self.p}^{self.n + 4})"))
+        logd = pari.log(d / pari(self.p) ** v + padic_zero(pari, self.p, self.n + 4))
         return (lam(pari.elladd(Ei, G, P)) + lam(pari.ellsub(Ei, G, P)) - 2 * lam(G) + 2 * logd) / 2
 
     def _lam_log_formal(self, i, t):
@@ -165,7 +167,7 @@ class BiellipticQC:
                 raise ValueError(f"Weierstrass disk at x = {x0} mod {p}: not handled; choose another p")
             if pari.kronecker(int(fx), p) != 1:
                 continue
-            y0 = int(pari.sqrt(pari(f"Mod({int(fx)},{p})")).lift())
+            y0 = int(pari.sqrt(pari.Mod(int(fx), p)).lift())
             sgns = (1,) if use_symmetry else (1, -1)
             for s in sgns:
                 out.append((f"x={x0},y={s * y0 % p}", "zero" if x0 == 0 else "affine", (x0, s * y0 % p)))
@@ -180,8 +182,8 @@ class BiellipticQC:
             x0, y0 = data
             # an exact 0 constant term for the x = 0 disk (a p-adic "O(p^k)" constant makes PARI treat the series as having
             # an unknown leading term, and later logs of such series fail)
-            pp = pari(p) + pari(f"O({p}^{n + 5})")      # p-adic p: keeps coefficients p-adic (exact rationals blow up)
-            X = (pari(x0) + pari(f"O({p}^{n + 4})") + pp * T) if x0 else pp * T
+            pp = pari(p) + padic_zero(pari, p, n + 5)      # p-adic p: keeps coefficients p-adic (exact rationals blow up)
+            X = (pari(x0) + padic_zero(pari, p, n + 4) + pp * T) if x0 else pp * T
             Y = pari.sqrt(pari.subst(self.f, "x", X))
             if (Y.polcoef(0) - y0).valuation(p) < 1:
                 Y = -Y
@@ -193,7 +195,7 @@ class BiellipticQC:
             return self.rho(i, *((P1, None) if i == 1 else (None, P1)), near_O=(2, t2), use_qpl=use_qpl)
         # infinity disks: u = 1/x = p*T, y = s * u^-3 * sqrt(1 + a4 u^2 + a2 u^4 + a0 u^6)
         s = data
-        u = (pari(p) + pari(f"O({p}^{n + 5})")) * T
+        u = (pari(p) + padic_zero(pari, p, n + 5)) * T
         r = pari.sqrt(1 + self.a4 * u**2 + self.a2 * u**4 + self.a0 * u**6)
         # phi1(z) = (x^2, y) near O on E1 with t1 = -x^2/y = -u^-2 / (s u^-3 r) = -s u / r
         t1 = -s * u / r

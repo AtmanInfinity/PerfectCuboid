@@ -36,6 +36,7 @@ import time
 from fractions import Fraction
 from functools import partial
 
+from bseries import padic_zero
 from covering_qc import _crt_combine, _max_prime_factor, find_saturated_generator
 from fiber_curves import (
     new_pari,
@@ -468,7 +469,7 @@ class _TargetIndex:
                 pv = -pari(f"{v.numerator}/{v.denominator}") * logq
                 if pv != 0 and int(pari.valuation(pv, p)) < 0:
                     raise ValueError(f"negative p-adic valuation in target term at q={q}, p={p}")
-                vals_int.append(int(pari.lift(pv + pari(f"O({p}^{self.mod_exp})"))) % self.P)
+                vals_int.append(int(pari.lift(pv + padic_zero(pari, p, self.mod_exp))) % self.P)
             factors.append(sorted(set(vals_int)))
 
         # Balance-partition factors into two halves L and R (greedy by size descending)
@@ -508,7 +509,7 @@ class _TargetIndex:
         c0_int_ok = (c0 == 0) or (int(pari.valuation(c0, p)) >= 0)
         if k >= 1 and c0_int_ok:
             pk = p ** k
-            c0_mod = 0 if c0 == 0 else int(pari.lift(c0 + pari(f"O({p}^{k})"))) % pk
+            c0_mod = 0 if c0 == 0 else int(pari.lift(c0 + padic_zero(pari, p, k))) % pk
             bk = self.R_by_mod[k]
             for l_val in self.L:
                 need = (c0_mod - l_val) % pk
@@ -520,7 +521,7 @@ class _TargetIndex:
             for l_val in self.L:
                 for r_val in self.R:
                     matches_int.add((l_val + r_val) % P)
-        oh = pari(f"O({p}^{self.mod_exp})")
+        oh = padic_zero(pari, p, self.mod_exp)
         return [pari(val) + oh for val in matches_int]
 
 
@@ -641,7 +642,7 @@ class _BasePoleQC:
         is_ser = str(pari.type(f)) == "t_SER"
         c0 = f.polcoef(0) if is_ser else f
         v = int(pari.valuation(c0, p))
-        out = pari.log(c0 / pari(p) ** v + pari(f"O({p}^{self.prec + 4})"))
+        out = pari.log(c0 / pari(p) ** v + padic_zero(pari, p, self.prec + 4))
         return out + pari.log(f / c0) if is_ser else out
 
     def _lam_log_min(self, i: int, Pm, m_use: int | None = None):
@@ -673,15 +674,29 @@ class _BasePoleQC:
         lam_reg = -2 * (self._slog(z / pari("T")) - pari.subst(pari.truncate(G_ser), "z", z))
         return lam_reg, z
 
-    def roots_of_series(self, series, target):
+    def roots_of_series(self, series, target, precomp=None):
         pari, p = self.pari, self.p
-        g = pari.truncate(series - target)
-        coeffs = [g.polcoef(k) for k in range(self.terms)]
-        vals = [int(pari.valuation(c, p)) if c != 0 else 10**6 for c in coeffs]
-        vmin = min(vals)
-        bound = max(k for k, v in enumerate(vals) if v == vmin)
-        if vals[-1] <= vmin + 1 or any(v <= vmin for v in vals[-3:]):
-            raise ValueError("series too short to bound roots; raise terms")
+        if precomp is not None:
+            g_tr, c0, vals_pos, vmin_pos = precomp
+            d0 = c0 - target
+            v0 = int(pari.valuation(d0, p)) if d0 != 0 else 10**6
+            vmin = min(vmin_pos, v0)
+            if vals_pos[-1] <= vmin + 1 or vals_pos[-2] <= vmin or vals_pos[-3] <= vmin:
+                raise ValueError("series too short to bound roots; raise terms")
+            bound = 0
+            for idx in range(len(vals_pos) - 1, -1, -1):
+                if vals_pos[idx] == vmin:
+                    bound = idx + 1
+                    break
+            g = g_tr - target
+        else:
+            g = pari.truncate(series - target)
+            coeffs = [g.polcoef(k) for k in range(self.terms)]
+            vals = [int(pari.valuation(c, p)) if c != 0 else 10**6 for c in coeffs]
+            vmin = min(vals)
+            bound = max(k for k, v in enumerate(vals) if v == vmin)
+            if vals[-1] <= vmin + 1 or any(v <= vmin for v in vals[-3:]):
+                raise ValueError("series too short to bound roots; raise terms")
         if bound == 0:
             return 0, [], self.prec
         r_prec = self.prec - vmin - 2
@@ -779,6 +794,102 @@ class _BasePoleQC:
             ell += 2
         return M1, M2, surv, used_primes
 
+    def _add_4signs(self, candidates, a1, t1, a2, t2, M1, M2):
+        na1, nt1 = (-a1) % M1, self.tors_neg[1][t1]
+        na2, nt2 = (-a2) % M2, self.tors_neg[2][t2]
+        candidates.add((a1 % M1, t1, a2 % M2, t2))
+        candidates.add((a1 % M1, t1, na2, nt2))
+        candidates.add((na1, nt1, a2 % M2, t2))
+        candidates.add((na1, nt1, na2, nt2))
+
+    def _extract_k_mod_pe(self, L_ser, rt, i, r_prec, pe):
+        pari, p = self.pari, self.p
+        val = pari.subst(pari.truncate(L_ser), "T", rt)
+        k_pad = val / self.logG[i]
+        if k_pad == 0:
+            if r_prec - self.v_logG[i] < 2:
+                raise ValueError(f"insufficient precision for k_{i} mod p^2")
+            return 0
+        if int(pari.valuation(k_pad, p)) < 0:
+            return None
+        if int(pari.padicprec(k_pad, p)) < 2:
+            raise ValueError(f"k_{i} p-adic precision < 2; raise prec")
+        return int(pari.lift(k_pad + padic_zero(pari, p, 2))) % pe
+
+    def _process_disk(self, rho, L1, L2, P1_0_list, P2_0, target_idx, pt_to_kt,
+                      ord_Gp, M1, M2, pe, candidates, skip_zero=False):
+        pari, p = self.pari, self.p
+        kt2_list = pt_to_kt[2].get(str(P2_0), [])
+        if not kt2_list:
+            return 0
+        kt1_list = []
+        for P1_0 in P1_0_list:
+            kt1_list.extend(pt_to_kt[1].get(str(P1_0), []))
+        if not kt1_list:
+            return 0
+        g_tr = pari.truncate(rho)
+        c0 = g_tr.polcoef(0)
+        vals_pos = [
+            int(pari.valuation(ck, p)) if (ck := g_tr.polcoef(k)) != 0 else 10**6
+            for k in range(1, self.terms)
+        ]
+        vmin_pos = min(vals_pos) if vals_pos else self.prec
+        v_tail = vmin_pos if vals_pos and vmin_pos < 10**6 else self.prec
+        precomp = (g_tr, c0, vals_pos, vmin_pos)
+        active_targs = target_idx.matching_targets(c0, v_tail)
+        raw_roots_added = 0
+        for targ in active_targs:
+            _, rts, r_prec = self.roots_of_series(rho, targ, precomp=precomp)
+            for rt in rts:
+                if skip_zero and (rt == 0 or int(pari.valuation(rt, p)) >= r_prec - 1):
+                    continue
+                raw_roots_added += 1
+                k1_pe = self._extract_k_mod_pe(L1, rt, 1, r_prec, pe)
+                k2_pe = self._extract_k_mod_pe(L2, rt, 2, r_prec, pe)
+                if k1_pe is None or k2_pe is None:
+                    continue
+                c1s = _crt_combine(k1_pe, pe, kt1_list, ord_Gp[1], M1)
+                c2s = _crt_combine(k2_pe, pe, kt2_list, ord_Gp[2], M2)
+                for a1, t1 in c1s:
+                    for a2, t2 in c2s:
+                        self._add_4signs(candidates, a1, t1, a2, t2, M1, M2)
+        return raw_roots_added
+
+    def _mod_change_map(self, idx: int, ell: int):
+        """Return X, Y -> ellchangepoint([Mod(X, ell), Mod(Y, ell)], ch[idx] mod ell)."""
+        pari = self.pari
+        ch_mod = [pari.Mod(c, ell) if c != 0 else pari.Mod(0, ell) for c in self.ch[idx]]
+
+        def to_m(X, Y):
+            return pari.ellchangepoint([pari.Mod(X % ell, ell), pari.Mod(Y % ell, ell)], ch_mod)
+
+        return to_m
+
+    def _solve_common(self, mode: str, pair: str, max_ell: int = 4000, max_primes: int = 60):
+        t0 = time.time()
+        M1, M2, init_surv, meta = self.run_qc()
+        fM1, fM2, fsurv, used = self._sieve_loop(
+            M1, M2, set(init_surv), self.image_mod_ell, max_ell=max_ell, max_primes=max_primes
+        )
+        return {
+            "mode": mode,
+            "pair": pair,
+            "p": self.p,
+            "prec": self.prec,
+            "terms": self.terms,
+            "sat_B": self.sat_B,
+            "targets": meta["targets"],
+            "raw_roots": meta["raw_roots"],
+            "init_surv": len(init_surv),
+            "final_M1": fM1,
+            "final_M2": fM2,
+            "final_surv": len(fsurv),
+            "sieve_primes": " ".join(map(str, used)),
+            "seconds": round(time.time() - t0, 2),
+            "excluded": len(fsurv) == 0,
+            "survivors": fsurv,
+        }
+
 
 class CrossQC(_BasePoleQC):
     """4-translate Cross-Curve QC pairing E_pm (e_plus/e_minus) with E_ij (uv/uw/vw)."""
@@ -871,63 +982,18 @@ class CrossQC(_BasePoleQC):
         M2 = math.lcm(pe, ord_Gp[2])
 
         T_var = pari("T") + pari(f"O(T^{self.terms})")
-        pp = pari(p) + pari(f"O({p}^{self.prec + 5})")
+        pp = pari(p) + padic_zero(pari, p, self.prec + 5)
+        pz_p4 = padic_zero(pari, p, self.prec + 4)
+        pz_1 = padic_zero(pari, p, 1)
         candidates: set[tuple[int, int, int, int]] = set()
         raw_roots_count = 0
 
-        def add_4signs(a1, t1, a2, t2):
-            na1, nt1 = (-a1) % M1, self.tors_neg[1][t1]
-            na2, nt2 = (-a2) % M2, self.tors_neg[2][t2]
-            candidates.add((a1 % M1, t1, a2 % M2, t2))
-            candidates.add((a1 % M1, t1, na2, nt2))
-            candidates.add((na1, nt1, a2 % M2, t2))
-            candidates.add((na1, nt1, na2, nt2))
-
-        def extract_k_mod_pe(L_ser, rt, i, r_prec):
-            val = pari.subst(pari.truncate(L_ser), "T", rt)
-            k_pad = val / self.logG[i]
-            if k_pad == 0:
-                if r_prec - self.v_logG[i] < 2:
-                    raise ValueError(f"insufficient precision for k_{i} mod p^2")
-                return 0
-            if int(pari.valuation(k_pad, p)) < 0:
-                return None
-            if int(pari.padicprec(k_pad, p)) < 2:
-                raise ValueError(f"k_{i} p-adic precision < 2; raise prec")
-            return int(pari.lift(k_pad + pari(f"O({p}^2)"))) % pe
-
         def process_disk(rho, L1, L2, P1_0_list, P2_0, skip_zero=False):
             nonlocal raw_roots_count
-            kt2_list = pt_to_kt[2].get(str(P2_0), [])
-            if not kt2_list:
-                return
-            kt1_list = []
-            for P1_0 in P1_0_list:
-                kt1_list.extend(pt_to_kt[1].get(str(P1_0), []))
-            if not kt1_list:
-                return
-            g_tr = pari.truncate(rho)
-            c0 = g_tr.polcoef(0)
-            v_tail = min(
-                (int(pari.valuation(g_tr.polcoef(k), p)) for k in range(1, self.terms) if g_tr.polcoef(k) != 0),
-                default=self.prec,
+            raw_roots_count += self._process_disk(
+                rho, L1, L2, P1_0_list, P2_0, target_idx, pt_to_kt,
+                ord_Gp, M1, M2, pe, candidates, skip_zero=skip_zero,
             )
-            active_targs = target_idx.matching_targets(c0, v_tail)
-            for targ in active_targs:
-                _, rts, r_prec = self.roots_of_series(rho, targ)
-                for rt in rts:
-                    if skip_zero and (rt == 0 or int(pari.valuation(rt, p)) >= r_prec - 1):
-                        continue
-                    raw_roots_count += 1
-                    k1_pe = extract_k_mod_pe(L1, rt, 1, r_prec)
-                    k2_pe = extract_k_mod_pe(L2, rt, 2, r_prec)
-                    if k1_pe is None or k2_pe is None:
-                        continue
-                    c1s = _crt_combine(k1_pe, pe, kt1_list, ord_Gp[1], M1)
-                    c2s = _crt_combine(k2_pe, pe, kt2_list, ord_Gp[2], M2)
-                    for a1, t1 in c1s:
-                        for a2, t2 in c2s:
-                            add_4signs(a1, t1, a2, t2)
 
         # 1. Affine disks: T0 in 1..(p-1)//2
         for T0 in range(1, (p - 1) // 2 + 1):
@@ -937,7 +1003,7 @@ class CrossQC(_BasePoleQC):
                 continue
             if self.require_yW and pari.kronecker(sW, p) != 1:
                 continue
-            Tv = pari(T0) + pari(f"O({p}^{self.prec + 4})") + pp * T_var
+            Tv = pari(T0) + pz_p4 + pp * T_var
             yU0 = pari.sqrt(Tv**2 + U * U)
             yV0 = pari.sqrt(Tv**2 + V * V)
             yW0 = pari.sqrt(Tv**2 + W * W) if self.require_yW else None
@@ -947,7 +1013,7 @@ class CrossQC(_BasePoleQC):
             for sV_sgn in (1, -1):
                 s_ser = (U * (sV_sgn * yV0) - V * yU0) / (W * Tv)
                 rhs_ser = (s_ser * s_ser - 1) * (s_ser * s_ser - pari(R * R) / (W * W))
-                rhs0 = int(pari.lift(rhs_ser.polcoef(0) + pari(f"O({p})"))) % p
+                rhs0 = int(pari.lift(rhs_ser.polcoef(0) + pz_1)) % p
                 if pari.kronecker(rhs0, p) != 1:
                     continue
                 q_ser = pari.sqrt(rhs_ser)
@@ -1031,10 +1097,8 @@ class CrossQC(_BasePoleQC):
                 s4_inf, L1_inf = self._s4_lam_log_affine(P1m_inf)
                 rho_inf = (s4_inf - 4 * self.c_ht[1] * L1_inf**2) - (l2_inf - self.c_ht[2] * L2_inf**2)
                 P1_0_a = red_pt(1, [P1m_inf[0].polcoef(0), P1m_inf[1].polcoef(0)])
-                P1_0_b = red_pt(1, [
-                    pari.elladd(self.Em[1], [P1m_inf[0].polcoef(0), P1m_inf[1].polcoef(0)], self.T2_pm_m[3])[0],
-                    pari.elladd(self.Em[1], [P1m_inf[0].polcoef(0), P1m_inf[1].polcoef(0)], self.T2_pm_m[3])[1],
-                ])
+                P1_0_b_pt = pari.elladd(self.Em[1], [P1m_inf[0].polcoef(0), P1m_inf[1].polcoef(0)], self.T2_pm_m[3])
+                P1_0_b = red_pt(1, [P1_0_b_pt[0], P1_0_b_pt[1]])
                 process_disk(rho_inf, L1_inf, L2_inf, [P1_0_a, P1_0_b], P2_0_inf, skip_zero=True)
 
         return M1, M2, candidates, {"targets": target_idx.total, "raw_roots": raw_roots_count, "per_q": per_q}
@@ -1049,14 +1113,8 @@ class CrossQC(_BasePoleQC):
         inv2R = pow((2 * R) % ell, ell - 2, ell)
         d2 = (self.di * self.di * self.dj * self.dj) % ell
 
-        ch1_mod = [pari(f"Mod({int(pari.lift(c + pari(f'O({ell})'))) % ell},{ell})") if c != 0 else pari(f"Mod(0,{ell})") for c in self.ch[1]]
-        ch2_mod = [pari(f"Mod({int(pari.lift(c + pari(f'O({ell})'))) % ell},{ell})") if c != 0 else pari(f"Mod(0,{ell})") for c in self.ch[2]]
-
-        def to_m1(X, Y):
-            return pari.ellchangepoint([pari(f"Mod({X % ell},{ell})"), pari(f"Mod({Y % ell},{ell})")], ch1_mod)
-
-        def to_m2(X, Y):
-            return pari.ellchangepoint([pari(f"Mod({X % ell},{ell})"), pari(f"Mod({Y % ell},{ell})")], ch2_mod)
+        to_m1 = self._mod_change_map(1, ell)
+        to_m2 = self._mod_change_map(2, ell)
 
         # Precompute square roots mod ell
         sq = {}
@@ -1115,11 +1173,7 @@ class CrossQC(_BasePoleQC):
         # 2. T = 0 mod ell: P_ij -> O, P_pm -> E_pm[2]
         P2_O = pari("[0]")
         for Tk in self.T2_pm_m:
-            Tk_l = pari("[0]") if list(Tk) == [0] else pari([
-                pari(f"Mod({int(pari.lift(Tk[0] + pari(f'O({ell})'))) % ell},{ell})"),
-                pari(f"Mod({int(pari.lift(Tk[1] + pari(f'O({ell})'))) % ell},{ell})"),
-            ])
-            pts.add((Tk_l, P2_O))
+            pts.add((pari(reduce_point(pari, Tk, ell)), P2_O))
 
         # 3. T = inf mod ell (only if 2 is a square mod ell!)
         if pari.kronecker(2, ell) == 1:
@@ -1146,28 +1200,7 @@ class CrossQC(_BasePoleQC):
         return pts
 
     def solve(self, max_ell: int = 4000, max_primes: int = 60):
-        t0 = time.time()
-        M1, M2, init_surv, meta = self.run_qc()
-        fM1, fM2, fsurv, used = self._sieve_loop(M1, M2, set(init_surv), self.image_mod_ell,
-                                                 max_ell=max_ell, max_primes=max_primes)
-        return {
-            "mode": "cross",
-            "pair": f"{self.pm}_{self.ij}",
-            "p": self.p,
-            "prec": self.prec,
-            "terms": self.terms,
-            "sat_B": self.sat_B,
-            "targets": meta["targets"],
-            "raw_roots": meta["raw_roots"],
-            "init_surv": len(init_surv),
-            "final_M1": fM1,
-            "final_M2": fM2,
-            "final_surv": len(fsurv),
-            "sieve_primes": " ".join(map(str, used)),
-            "seconds": round(time.time() - t0, 2),
-            "excluded": len(fsurv) == 0,
-            "survivors": fsurv,
-        }
+        return self._solve_common("cross", f"{self.pm}_{self.ij}", max_ell=max_ell, max_primes=max_primes)
 
 
 class DualT2QC(_BasePoleQC):
@@ -1205,59 +1238,17 @@ class DualT2QC(_BasePoleQC):
         M2 = math.lcm(pe, ord_Gp[2])
 
         T_var = pari("T") + pari(f"O(T^{self.terms})")
-        pp = pari(p) + pari(f"O({p}^{self.prec + 5})")
+        pp = pari(p) + padic_zero(pari, p, self.prec + 5)
+        pz_p4 = padic_zero(pari, p, self.prec + 4)
         candidates: set[tuple[int, int, int, int]] = set()
         raw_roots_count = 0
 
-        def add_4signs(a1, t1, a2, t2):
-            na1, nt1 = (-a1) % M1, self.tors_neg[1][t1]
-            na2, nt2 = (-a2) % M2, self.tors_neg[2][t2]
-            candidates.add((a1 % M1, t1, a2 % M2, t2))
-            candidates.add((a1 % M1, t1, na2, nt2))
-            candidates.add((na1, nt1, a2 % M2, t2))
-            candidates.add((na1, nt1, na2, nt2))
-
-        def extract_k_mod_pe(L_ser, rt, i, r_prec):
-            val = pari.subst(pari.truncate(L_ser), "T", rt)
-            k_pad = val / self.logG[i]
-            if k_pad == 0:
-                if r_prec - self.v_logG[i] < 2:
-                    raise ValueError(f"insufficient precision for k_{i} mod p^2")
-                return 0
-            if int(pari.valuation(k_pad, p)) < 0:
-                return None
-            if int(pari.padicprec(k_pad, p)) < 2:
-                raise ValueError(f"k_{i} p-adic precision < 2; raise prec")
-            return int(pari.lift(k_pad + pari(f"O({p}^2)"))) % pe
-
         def process_disk(rho, L1, L2, P1_0, P2_0, skip_zero=False):
             nonlocal raw_roots_count
-            kt1_list = pt_to_kt[1].get(str(P1_0), [])
-            kt2_list = pt_to_kt[2].get(str(P2_0), [])
-            if not kt1_list or not kt2_list:
-                return
-            g_tr = pari.truncate(rho)
-            c0 = g_tr.polcoef(0)
-            v_tail = min(
-                (int(pari.valuation(g_tr.polcoef(k), p)) for k in range(1, self.terms) if g_tr.polcoef(k) != 0),
-                default=self.prec,
+            raw_roots_count += self._process_disk(
+                rho, L1, L2, [P1_0], P2_0, target_idx, pt_to_kt,
+                ord_Gp, M1, M2, pe, candidates, skip_zero=skip_zero,
             )
-            active_targs = target_idx.matching_targets(c0, v_tail)
-            for targ in active_targs:
-                _, rts, r_prec = self.roots_of_series(rho, targ)
-                for rt in rts:
-                    if skip_zero and (rt == 0 or int(pari.valuation(rt, p)) >= r_prec - 1):
-                        continue
-                    raw_roots_count += 1
-                    k1_pe = extract_k_mod_pe(L1, rt, 1, r_prec)
-                    k2_pe = extract_k_mod_pe(L2, rt, 2, r_prec)
-                    if k1_pe is None or k2_pe is None:
-                        continue
-                    c1s = _crt_combine(k1_pe, pe, kt1_list, ord_Gp[1], M1)
-                    c2s = _crt_combine(k2_pe, pe, kt2_list, ord_Gp[2], M2)
-                    for a1, t1 in c1s:
-                        for a2, t2 in c2s:
-                            add_4signs(a1, t1, a2, t2)
 
         # 1. Affine disks: T0 in 1..(p-1)//2
         for T0 in range(1, (p - 1) // 2 + 1):
@@ -1266,7 +1257,7 @@ class DualT2QC(_BasePoleQC):
                     or pari.kronecker((t2 + V * V) % p, p) != 1
                     or pari.kronecker((t2 + W * W) % p, p) != 1):
                 continue
-            Tv = pari(T0) + pari(f"O({p}^{self.prec + 4})") + pp * T_var
+            Tv = pari(T0) + pz_p4 + pp * T_var
             yU, yV, yW = pari.sqrt(Tv**2 + U * U), pari.sqrt(Tv**2 + V * V), pari.sqrt(Tv**2 + W * W)
             P1m = self._p1_from_T(Tv, yU, yV, yW)
             P2m = self._p2_from_T(Tv, yU, yV, yW)
@@ -1313,14 +1304,8 @@ class DualT2QC(_BasePoleQC):
         U2, V2, W2 = (U * U) % ell, (V * V) % ell, (W * W) % ell
         d2 = (self.di * self.di * self.dj * self.dj) % ell
         c2 = pow((U * V * W) % ell, 2, ell)
-        ch1_mod = [pari(f"Mod({int(pari.lift(c + pari(f'O({ell})'))) % ell},{ell})") if c != 0 else pari(f"Mod(0,{ell})") for c in self.ch[1]]
-        ch2_mod = [pari(f"Mod({int(pari.lift(c + pari(f'O({ell})'))) % ell},{ell})") if c != 0 else pari(f"Mod(0,{ell})") for c in self.ch[2]]
-
-        def to_m1(X, Y):
-            return pari.ellchangepoint([pari(f"Mod({X % ell},{ell})"), pari(f"Mod({Y % ell},{ell})")], ch1_mod)
-
-        def to_m2(X, Y):
-            return pari.ellchangepoint([pari(f"Mod({X % ell},{ell})"), pari(f"Mod({Y % ell},{ell})")], ch2_mod)
+        to_m1 = self._mod_change_map(1, ell)
+        to_m2 = self._mod_change_map(2, ell)
 
         sq = {}
         for x in range(ell):
@@ -1354,28 +1339,7 @@ class DualT2QC(_BasePoleQC):
         return pts
 
     def solve(self, max_ell: int = 4000, max_primes: int = 60):
-        t0 = time.time()
-        M1, M2, init_surv, meta = self.run_qc()
-        fM1, fM2, fsurv, used = self._sieve_loop(M1, M2, set(init_surv), self.image_mod_ell,
-                                                 max_ell=max_ell, max_primes=max_primes)
-        return {
-            "mode": "dual_t2",
-            "pair": f"{self.ij}_e2b",
-            "p": self.p,
-            "prec": self.prec,
-            "terms": self.terms,
-            "sat_B": self.sat_B,
-            "targets": meta["targets"],
-            "raw_roots": meta["raw_roots"],
-            "init_surv": len(init_surv),
-            "final_M1": fM1,
-            "final_M2": fM2,
-            "final_surv": len(fsurv),
-            "sieve_primes": " ".join(map(str, used)),
-            "seconds": round(time.time() - t0, 2),
-            "excluded": len(fsurv) == 0,
-            "survivors": fsurv,
-        }
+        return self._solve_common("dual_t2", f"{self.ij}_e2b", max_ell=max_ell, max_primes=max_primes)
 
 
 def evaluate_fiber(job: tuple[int, int], max_effort: int = 3, sat_B: int = 100,

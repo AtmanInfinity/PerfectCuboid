@@ -164,6 +164,7 @@ def filter_open(jobs, open_set, out_csv):
 def prescreen_jobs(jobs, out_csv, effort=1, seconds=15):
     """Drop unfinished jobs whose Q-isogeny class already proves rank >= 1 via ellisomat+ellrank."""
     import os
+
     from isogeny_rank import isogeny_rank_prescreen
 
     done = set()

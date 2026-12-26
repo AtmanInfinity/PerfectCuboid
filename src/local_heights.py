@@ -50,9 +50,10 @@ def lambda_q(pari, E, q, P):
 
 def plog(pari, a, p, n):
     """Iwasawa p-adic logarithm of a nonzero rational a (log_p(p) = 0), to n p-adic digits."""
+    from bseries import padic_zero
     a = pari(a)
     v = int(pari.valuation(a, p))
-    return pari.log(a / pari(p) ** v + pari(f"O({p}^{n})"))
+    return pari.log(a / pari(p) ** v + padic_zero(pari, p, n))
 
 
 def lambda_p_rational(pari, E, p, n, P):
@@ -70,20 +71,50 @@ def lambda_p_rational(pari, E, p, n, P):
     return (lam_r + 2 * plog(pari, psi(pari, E, m, P), p, n)) / (m * m)
 
 
-def sigma_series(pari, E, p, n, terms=40):
-    """[L(t), G(z)] with sigma(z) = z * exp(-G(z)) the canonical p-adic sigma function (c = s2 = ellpadics2(E, p, n)):
-    d^2/dz^2 log sigma = -(x(z) + c), z = L(t) the formal logarithm, t = -x/y. Checked against lambda_p_rational in tests."""
+_SIGMA_WP_GP = {}
+
+
+def _sigma_series_ref(pari, E, p, n, terms=40):
+    """Reference implementation using PARI serreverse + subst (used for p <= 3 and tests)."""
     c = pari.ellpadics2(E, p, n)
     f = pari("(E,c,N)->my(L=ellformallog(E,N,'t), X=ellformalpoint(E,N,'t)[1], tz=subst(serreverse(L),'t,'z),"
              " xz=subst(X,'t,tz), g=xz-'z^-2+c); [L, intformal(intformal(g,'z),'z)]")
     return f(E, c, terms)
 
 
+def sigma_series(pari, E, p, n, terms=40):
+    """[L(t), G(z)] with sigma(z) = z * exp(-G(z)) the canonical p-adic sigma function (c = s2 = ellpadics2(E, p, n)):
+    d^2/dz^2 log sigma = -(x(z) + c), z = L(t) the formal logarithm, t = -x/y.
+
+    For p > 3, transforms E by a u=1 shift to its short model Es (preserving dz and shifting x(z) and s2
+    by the same constant r = -b2/12) and uses the Weierstrass P-function recurrence instead of two series
+    compositions (~33-38x faster in benchmarks; exact coefficient-for-coefficient match)."""
+    if p <= 3:
+        return _sigma_series_ref(pari, E, p, n, terms)
+    b2 = E[0] ** 2 + 4 * E[1]
+    r, s = -b2 / 12, -E[0] / 2
+    t = -(E[0] * r + E[2]) / 2
+    Es = pari.ellchangecurve(E, [1, r, s, t])
+    c = pari.ellpadics2(E, p, n) + r
+    key = id(pari)
+    fn = _SIGMA_WP_GP.get(key)
+    if fn is None:
+        fn = pari(
+            "(E,Es,c,N)->my(g2=-4*Es[4], g3=-4*Es[5], K=N\\2+1, ck=vector(K));"
+            " if(K>=1, ck[1]=g2/20); if(K>=2, ck[2]=g3/28);"
+            " for(k=3,K, ck[k]=3/((2*k+3)*(k-2))*sum(m=1,k-2,ck[m]*ck[k-1-m]));"
+            " [ellformallog(E,N,'t), c*'z^2/2 + sum(k=1,K, ck[k]*'z^(2*k+2)/((2*k+1)*(2*k+2))) + O('z^(N+2))]"
+        )
+        _SIGMA_WP_GP[key] = fn
+    return fn(E, Es, c, terms)
+
+
 def lambda_p_kernel(pari, E, p, n, t0, series=None):
     """lambda_p at a p-adic point of the formal group with parameter t0 = -x/y (v_p(t0) >= 1): -2 log_p sigma(z0), z0 = L(t0).
     Works for non-rational points too (the residue-disk step needs this)."""
+    from bseries import padic_zero
     L, G = series if series is not None else sigma_series(pari, E, p, n)
-    t0 = t0 + pari(f"O({p}^{n + 4})")
+    t0 = t0 + padic_zero(pari, p, n + 4)
     z0 = pari.subst(pari.truncate(L), "t", t0)
     return -2 * (pari.log(z0 / pari(p) ** int(pari.valuation(z0, p))) - pari.subst(pari.truncate(G), "z", z0))
 

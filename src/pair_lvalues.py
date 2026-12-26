@@ -13,7 +13,6 @@ Output: one CSV row per (fiber, pair), written as computed; an interrupted run r
     PYTHONPATH=src python3 src/pair_lvalues.py data/census/pair_census_m101_150.csv undecided.csv out.csv
 """
 import csv
-import sys
 
 from fiber_curves import (
     conductor,
@@ -47,13 +46,20 @@ def timed_out(job, reason):
 
 
 if __name__ == "__main__":
-    undecided = set(read_fibers(sys.argv[2]))
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("pair_census_csv")
+    ap.add_argument("undecided_csv")
+    ap.add_argument("out_csv")
+    ap.add_argument("--processes", type=int, default=2)
+    args = ap.parse_args()
+    undecided = set(read_fibers(args.undecided_csv))
     jobs = []
-    with open(sys.argv[1], newline="") as f:
+    with open(args.pair_census_csv, newline="") as f:
         for r in csv.DictReader(f):
             mn = (int(r["m"]), int(r["n"]))
             if mn in undecided:
                 jobs += [(*mn, p) for p in ("uw", "uv") if r[f"{p}_rank_lower"] == "0" and r[f"{p}_torsion"] == "4"]
     jobs.sort(key=lambda j: (j[2] != "uw", j[0], j[1]))  # smaller conductors (uw) first
-    run_resumable(jobs, ("m", "n", "pair"), work, sys.argv[3], FIELDS, processes=2, progress=50,
+    run_resumable(jobs, ("m", "n", "pair"), work, args.out_csv, FIELDS, processes=args.processes, progress=50,
                   deadline=TIMEOUT_S, on_timeout=timed_out)

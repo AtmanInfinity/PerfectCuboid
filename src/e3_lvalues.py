@@ -20,7 +20,6 @@ Selections:
 Output is written row by row and the run resumes from an existing output file.
 """
 import csv
-import sys
 
 from fiber_curves import conductor, l_value, new_pari, pair_curve, run_resumable
 
@@ -41,7 +40,14 @@ def work(mn):
 
 
 if __name__ == "__main__":
-    with open(sys.argv[1], newline="") as f:
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("census_csv")
+    ap.add_argument("selection", choices=sorted(SELECT))
+    ap.add_argument("out_csv")
+    ap.add_argument("--processes", type=int, default=2)
+    args = ap.parse_args()
+    with open(args.census_csv, newline="") as f:
         rows = [{k: int(v) for k, v in r.items()} for r in csv.DictReader(f)]
-    chosen = [(r["m"], r["n"]) for r in sorted(rows, key=lambda r: r["conductor"]) if SELECT[sys.argv[2]](r)]
-    run_resumable(chosen, ("m", "n"), work, sys.argv[3], FIELDS, processes=2)
+    chosen = [(r["m"], r["n"]) for r in sorted(rows, key=lambda r: r["conductor"]) if SELECT[args.selection](r)]
+    run_resumable(chosen, ("m", "n"), work, args.out_csv, FIELDS, processes=args.processes)
