@@ -61,9 +61,11 @@ def work_effort(job, effort, seconds):
 
 def main():
     from fiber_curves import (
+        add_curve_filter_args,
         add_run_control_args,
         apply_common_filters,
         default_processes,
+        run_control_kwargs,
     )
 
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -78,10 +80,11 @@ def main():
                     help="keep only fibers listed as open in this (m,n) or fiber_status CSV")
     ap.add_argument("--deadline", type=int, default=None,
                     help="per-job deadline in seconds (passed to run_resumable)")
+    add_curve_filter_args(ap)
     add_run_control_args(ap)
     args = ap.parse_args()
     procs = default_processes(args.processes)
-    tb = args.time_budget * 60 if args.time_budget is not None else None
+    rck = run_control_kwargs(args)
     if args.jobs:
         from functools import partial
         with open(args.jobs, newline="") as f:
@@ -89,21 +92,23 @@ def main():
         bad = [j for j in jobs if j[2] not in CURVES]
         if bad:
             raise ValueError(f"unknown curve in jobs list: {bad[:3]}")
-        jobs = apply_common_filters(jobs, open_csv=args.open_csv, m_range=args.m_range, limit=args.limit)
+        jobs = apply_common_filters(
+            jobs, open_csv=args.open_csv, m_range=args.m_range,
+            only_curves=args.only_curves, exclude_curves=args.exclude_curves, limit=args.limit,
+        )
         run_resumable(jobs, ("m", "n", "curve"), partial(work_effort, effort=args.effort, seconds=args.seconds),
                       args.out_csv, EFFORT_FIELDS, processes=procs, progress=10,
-                      deadline=args.deadline or (args.seconds + 120),
-                      time_budget=tb, dry_run=args.dry_run, retry_failed=args.retry_failed)
+                      deadline=args.deadline or (args.seconds + 120), **rck)
         return
     with open(args.fibers_csv, newline="") as f:
         fibs = [(int(r["m"]), int(r["n"])) for r in csv.DictReader(f)]
     jobs = apply_common_filters(
         [(m, n, c) for m, n in fibs for c in CURVES],
-        open_csv=args.open_csv, m_range=args.m_range, limit=args.limit,
+        open_csv=args.open_csv, m_range=args.m_range,
+        only_curves=args.only_curves, exclude_curves=args.exclude_curves, limit=args.limit,
     )
     run_resumable(jobs, ("m", "n", "curve"), work, args.out_csv, FIELDS, processes=procs,
-                  progress=50, deadline=args.deadline or (20 * SECONDS * 8),
-                  time_budget=tb, dry_run=args.dry_run, retry_failed=args.retry_failed)
+                  progress=50, deadline=args.deadline or (20 * SECONDS * 8), **rck)
 
 
 if __name__ == "__main__":

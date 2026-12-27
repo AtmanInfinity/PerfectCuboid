@@ -62,9 +62,11 @@ if __name__ == "__main__":
     from concurrent.futures import ProcessPoolExecutor
 
     from fiber_curves import (
+        add_curve_filter_args,
         add_run_control_args,
         apply_common_filters,
         default_processes,
+        run_control_kwargs,
     )
 
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -89,6 +91,7 @@ if __name__ == "__main__":
                     help="ellrank effort level for --prescreen (default: 1)")
     ap.add_argument("--memory-gb", type=float, default=None,
                     help="limit concurrent jobs by estimated RAM (~1.0 GB per PARI ellL1 worker)")
+    add_curve_filter_args(ap)
     add_run_control_args(ap)
     args = ap.parse_args()
     procs = default_processes(args.processes, mem_per_worker_gb=1.0)
@@ -112,8 +115,9 @@ if __name__ == "__main__":
         jobs.sort(key=lambda j: (conds[j], j))
     else:
         jobs.sort(key=lambda j: (j[2] != "uw", j[0], j[1]))  # smaller conductors (uw) first
-    if args.limit is not None:
-        jobs = jobs[:max(0, args.limit)]
+    jobs = apply_common_filters(
+        jobs, only_curves=args.only_curves, exclude_curves=args.exclude_curves, limit=args.limit,
+    )
     if args.prescreen and jobs and not args.dry_run:
         with ProcessPoolExecutor(max_workers=procs) as ex:
             kept = [j for j, lo in ex.map(
@@ -139,5 +143,4 @@ if __name__ == "__main__":
     run_resumable(jobs, ("m", "n", "pair"), work, args.out_csv, FIELDS, processes=procs,
                   progress=50, deadline=args.deadline, on_timeout=timed_out,
                   skip=skip if args.skip_settled else None, weight=weight, capacity=args.memory_gb,
-                  time_budget=args.time_budget * 60 if args.time_budget is not None else None,
-                  dry_run=args.dry_run, retry_failed=args.retry_failed)
+                  **run_control_kwargs(args))

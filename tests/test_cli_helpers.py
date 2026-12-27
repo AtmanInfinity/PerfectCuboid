@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 PerfectCuboid contributors
 # SPDX-License-Identifier: Apache-2.0
 """Tests for shared CLI helpers, run-control options, and flag parity across pipeline scripts."""
+import argparse
 import csv
 import os
 import subprocess
@@ -9,9 +10,12 @@ import time
 from pathlib import Path
 
 from fiber_curves import (
+    add_curve_filter_args,
+    add_run_control_args,
     apply_common_filters,
     default_processes,
     read_open_fibers,
+    run_control_kwargs,
     run_resumable,
     write_open_fibers,
 )
@@ -21,6 +25,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def _slow_echo(job):
     time.sleep(0.05)
+    return {"m": job[0], "n": job[1], "status": "ok"}
+
+
+def _hang_echo(job):
+    time.sleep(2.0)
     return {"m": job[0], "n": job[1], "status": "ok"}
 
 
@@ -40,14 +49,41 @@ def test_read_open_fibers_both_formats(tmp_path):
     assert read_open_fibers(st_csv) == {(7, 4), (9, 2)}
 
 
-def test_apply_common_filters_and_write_open(tmp_path):
+def test_apply_common_filters_curve_filters_and_write_open(tmp_path):
     open_csv = tmp_path / "open.csv"
     assert write_open_fibers(open_csv, [(7, 4), (5, 2), (7, 4), (11, 2)]) == 3
-    jobs = [(5, 2, "uv"), (6, 1, "uv"), (7, 4, "uw"), (11, 2, "uv")]
-    assert apply_common_filters(jobs, open_csv=open_csv, m_range=(5, 8), limit=1) == [(5, 2, "uv")]
+    jobs = [(5, 2, "uv"), (5, 2, "uw"), (6, 1, "uv"), (7, 4, "uw"), (11, 2, "uv")]
+    assert apply_common_filters(jobs, open_csv=open_csv, m_range=(5, 8), only_curves=["uw"]) == [
+        (5, 2, "uw"), (7, 4, "uw"),
+    ]
+    assert apply_common_filters(jobs, open_csv=open_csv, m_range=(5, 8), exclude_curves=["uw"], limit=1) == [
+        (5, 2, "uv"),
+    ]
 
 
-def test_run_resumable_dry_run_retry_failed_and_time_budget(tmp_path, capsys):
+def test_run_control_kwargs():
+    ap = argparse.ArgumentParser()
+    add_curve_filter_args(ap)
+    add_run_control_args(ap)
+    args = ap.parse_args([
+        "--time-budget", "2.5", "--dry-run", "--retry-failed",
+        "--retries", "3", "--fail-fast", "0", "--heartbeat", "15",
+        "--stall-timeout", "90", "--only-curves", "uw", "e_minus",
+    ])
+    kw = run_control_kwargs(args)
+    assert kw == {
+        "time_budget": 150.0,
+        "dry_run": True,
+        "retry_failed": True,
+        "retries": 3,
+        "fail_fast": 0,
+        "heartbeat": 15,
+        "stall_timeout": 90,
+    }
+    assert args.only_curves == ["uw", "e_minus"]
+
+
+def test_run_resumable_dry_run_retry_failed_time_budget_and_stall(tmp_path, capsys):
     out = tmp_path / "out.csv"
     with open(out, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["m", "n", "status"])
@@ -73,29 +109,50 @@ def test_run_resumable_dry_run_retry_failed_and_time_budget(tmp_path, capsys):
         rows = list(csv.DictReader(f))
     assert rows == [{"m": "5", "n": "2", "status": "ok"}]
 
+    out2 = tmp_path / "stall.csv"
+    run_resumable(
+        [(5, 2)], ("m", "n"), _hang_echo, str(out2), ["m", "n", "status"],
+        processes=1, stall_timeout=0.15, fail_fast=0,
+        on_timeout=lambda j, o: {"m": j[0], "n": j[1], "status": o},
+    )
+    with open(out2, newline="") as f:
+        rows2 = list(csv.DictReader(f))
+    assert rows2 == [{"m": "5", "n": "2", "status": "timeout"}]
+
 
 def test_pipeline_scripts_help_flags():
-    ctrl = ("--time-budget", "--dry-run", "--retry-failed", "--m-range", "--limit")
+    ctrl = (
+        "--time-budget", "--dry-run", "--retry-failed", "--m-range", "--limit",
+        "--retries", "--fail-fast", "--heartbeat", "--stall-timeout",
+    )
+    cfilt = ("--only-curves", "--exclude-curves")
     expected = {
-        "isogeny_rank.py": ("--processes", "--deadline", "--skip-settled", "--open", "--write-open", *ctrl),
+        "isogeny_rank.py": (
+            "--processes", "--deadline", "--skip-settled", "--open",
+            "--write-open", "--write-settled", *cfilt, *ctrl,
+        ),
         "pair_census.py": ("--processes", "--deadline", "--open", *ctrl),
         "e2_census.py": ("--processes", "--deadline", "--open", *ctrl),
-        "covering_census.py": ("--processes", "--deadline", "--open", "--write-open", *ctrl),
+        "covering_census.py": (
+            "--processes", "--deadline", "--open",
+            "--write-open", "--write-settled", *ctrl,
+        ),
         "pair_lvalues.py": (
-            "--processes", "--deadline", "--skip-settled",
-            "--cheapest-first", "--max-conductor", "--open", "--prescreen", "--memory-gb", *ctrl,
+            "--processes", "--deadline", "--skip-settled", "--cheapest-first",
+            "--max-conductor", "--open", "--prescreen", "--memory-gb", *cfilt, *ctrl,
         ),
         "e3_lvalues.py": ("--processes", "--deadline", "--max-conductor", "--open", "--prescreen", *ctrl),
         "lcert_census.py": (
-            "--processes", "--deadline", "--skip-settled",
-            "--cheapest-first", "--max-terms", "--open", "--prescreen", "--memory-gb", *ctrl,
+            "--processes", "--deadline", "--skip-settled", "--cheapest-first",
+            "--max-terms", "--plan", "--apgen-workers", "--open",
+            "--prescreen", "--memory-gb", *cfilt, *ctrl,
         ),
-        "parity_triage.py": ("--processes", "--deadline", "--prescreen", *ctrl),
-        "magma_descent.py": ("--processes", "--deadline", *ctrl),
+        "parity_triage.py": ("--processes", "--deadline", "--prescreen", *cfilt, *ctrl),
+        "magma_descent.py": ("--processes", "--deadline", *cfilt, *ctrl),
         "covering_qc_proved.py": ("--processes", "--deadline", "--skip-settled", "--memory-gb", *ctrl),
         "covering_qc_localsets.py": ("--processes", "--from-csv", "--limit"),
         "cross_qc.py": ("--processes", "--deadline", "--open", "--memory-gb", *ctrl),
-        "open_invariants.py": ("--processes", "--deadline", "--open", *ctrl),
+        "open_invariants.py": ("--processes", "--deadline", "--open", *cfilt, *ctrl),
         "generator_search.py": ("--threads", "--open", "--time-budget"),
     }
     env = dict(os.environ, PYTHONPATH=str(ROOT / "src"))

@@ -172,6 +172,7 @@ def main(argv=None):
         add_run_control_args,
         apply_common_filters,
         default_processes,
+        run_control_kwargs,
     )
 
     a = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -228,8 +229,7 @@ def main(argv=None):
         processes=default_processes(x.processes, mem_per_worker_gb=1.0),
         progress=5, deadline=x.deadline, on_timeout=_on_timeout, skip=skip,
         weight=weight, capacity=x.memory_gb,
-        time_budget=x.time_budget * 60 if x.time_budget is not None else None,
-        dry_run=x.dry_run, retry_failed=x.retry_failed,
+        **run_control_kwargs(x),
     )
 
 

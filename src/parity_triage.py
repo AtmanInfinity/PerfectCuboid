@@ -72,9 +72,11 @@ def main():
     from functools import partial
 
     from fiber_curves import (
+        add_curve_filter_args,
         add_run_control_args,
         apply_common_filters,
         default_processes,
+        run_control_kwargs,
     )
 
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -89,21 +91,24 @@ def main():
                     help="ellrank effort level for --prescreen (default: 1)")
     ap.add_argument("--deadline", type=int, default=600,
                     help="per-job deadline in seconds (default: 600)")
+    add_curve_filter_args(ap)
     add_run_control_args(ap)
     args = ap.parse_args()
     with open(args.fibers_csv, newline="") as f:
         fibs = [(int(r["m"]), int(r["n"])) for r in csv.DictReader(f)]
     jobs = apply_common_filters(
         [(m, n, c) for m, n in fibs for c in CURVES],
-        m_range=args.m_range, limit=args.limit,
+        m_range=args.m_range,
+        only_curves=args.only_curves,
+        exclude_curves=args.exclude_curves,
+        limit=args.limit,
     )
     run_resumable(jobs, ("m", "n", "curve"),
                   partial(work, sums=best_sums(args.lcert), prescreen=args.prescreen,
                           prescreen_effort=args.prescreen_effort),
                   args.out_csv, FIELDS, processes=default_processes(args.processes),
                   progress=100, deadline=args.deadline,
-                  time_budget=args.time_budget * 60 if args.time_budget is not None else None,
-                  dry_run=args.dry_run, retry_failed=args.retry_failed)
+                  **run_control_kwargs(args))
 
 
 if __name__ == "__main__":

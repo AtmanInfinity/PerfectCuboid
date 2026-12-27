@@ -568,6 +568,7 @@ def main() -> None:
         add_run_control_args,
         apply_common_filters,
         default_processes,
+        run_control_kwargs,
         write_open_fibers,
     )
 
@@ -586,6 +587,8 @@ def main() -> None:
                     help="per-job deadline in seconds (passed to run_resumable)")
     ap.add_argument("--write-open", dest="write_open", default=None,
                     help="write still-open (m, n) fibers to this CSV after the run finishes")
+    ap.add_argument("--write-settled", dest="write_settled", default=None,
+                    help="write settled (m, n) fibers to this CSV after the run finishes")
     add_run_control_args(ap)
     args = ap.parse_args()
 
@@ -606,9 +609,7 @@ def main() -> None:
         processes=default_processes(args.processes),
         progress=25,
         deadline=args.deadline,
-        time_budget=args.time_budget * 60 if args.time_budget is not None else None,
-        dry_run=args.dry_run,
-        retry_failed=args.retry_failed,
+        **run_control_kwargs(args),
     )
     if args.dry_run:
         return
@@ -625,6 +626,9 @@ def main() -> None:
     if args.write_open:
         still = [(int(r["m"]), int(r["n"])) for r in rows if r["excluded"] != "True"]
         print(f"wrote {write_open_fibers(args.write_open, still)} open fibers to {args.write_open}")
+    if args.write_settled:
+        settled = [(int(r["m"]), int(r["n"])) for r in rows if r["excluded"] == "True"]
+        print(f"wrote {write_open_fibers(args.write_settled, settled)} settled fibers to {args.write_settled}")
 
 
 if __name__ == "__main__":

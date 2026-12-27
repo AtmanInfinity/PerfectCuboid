@@ -96,9 +96,11 @@ if __name__ == "__main__":
     from functools import partial
 
     from fiber_curves import (
+        add_curve_filter_args,
         add_run_control_args,
         apply_common_filters,
         default_processes,
+        run_control_kwargs,
         write_open_fibers,
     )
 
@@ -119,12 +121,18 @@ if __name__ == "__main__":
                     help="per-job deadline in seconds (passed to run_resumable)")
     ap.add_argument("--write-open", dest="write_open", default=None,
                     help="write still-open (m, n) fibers to this CSV after the run finishes")
+    ap.add_argument("--write-settled", dest="write_settled", default=None,
+                    help="write settled (m, n) fibers to this CSV after the run finishes")
+    add_curve_filter_args(ap)
     add_run_control_args(ap)
     args = ap.parse_args()
     fibs = apply_common_filters(read_fibers(args.fibers_csv), open_csv=args.open_csv, m_range=args.m_range)
-    jobs = candidates(fibs, args.pair_census, args.e2_census)
-    if args.limit is not None:
-        jobs = jobs[:max(0, args.limit)]
+    jobs = apply_common_filters(
+        candidates(fibs, args.pair_census, args.e2_census),
+        only_curves=args.only_curves,
+        exclude_curves=args.exclude_curves,
+        limit=args.limit,
+    )
 
     def _settled():
         if not os.path.exists(args.out_csv):
@@ -141,8 +149,10 @@ if __name__ == "__main__":
     run_resumable(jobs, ("m", "n", "curve"), partial(work, stop_on_zero=args.stop_on_zero),
                   args.out_csv, FIELDS, processes=default_processes(args.processes), progress=100,
                   deadline=args.deadline, skip=skip if args.skip_settled else None,
-                  time_budget=args.time_budget * 60 if args.time_budget is not None else None,
-                  dry_run=args.dry_run, retry_failed=args.retry_failed)
-    if args.write_open and not args.dry_run:
-        still = set(fibs) - _settled()
-        print(f"wrote {write_open_fibers(args.write_open, still)} open fibers to {args.write_open}")
+                  **run_control_kwargs(args))
+    if not args.dry_run:
+        if args.write_open:
+            still = set(fibs) - _settled()
+            print(f"wrote {write_open_fibers(args.write_open, still)} open fibers to {args.write_open}")
+        if args.write_settled:
+            print(f"wrote {write_open_fibers(args.write_settled, _settled())} settled fibers to {args.write_settled}")

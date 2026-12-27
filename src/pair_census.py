@@ -63,6 +63,7 @@ if __name__ == "__main__":
         add_run_control_args,
         apply_common_filters,
         default_processes,
+        run_control_kwargs,
     )
 
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -91,5 +92,4 @@ if __name__ == "__main__":
                   partial(work, stop_on_exclude=args.stop_on_exclude, skip_vw=args.skip_vw),
                   args.out_csv, FIELDS, processes=default_processes(args.processes),
                   progress=250, deadline=args.deadline,
-                  time_budget=args.time_budget * 60 if args.time_budget is not None else None,
-                  dry_run=args.dry_run, retry_failed=args.retry_failed)
+                  **run_control_kwargs(args))

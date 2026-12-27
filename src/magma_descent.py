@@ -88,9 +88,11 @@ def main():
     from functools import partial
 
     from fiber_curves import (
+        add_curve_filter_args,
         add_run_control_args,
         apply_common_filters,
         default_processes,
+        run_control_kwargs,
     )
 
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -100,6 +102,7 @@ def main():
                     help="worker count (0 = auto from CPU and available RAM)")
     ap.add_argument("--deadline", type=int, default=360,
                     help="per-job deadline in seconds (default: 360)")
+    add_curve_filter_args(ap)
     add_run_control_args(ap)
     args = ap.parse_args()
     with open(args.jobs_csv, newline="") as f:
@@ -107,7 +110,10 @@ def main():
     bad = [j for j in jobs if j[2] not in CURVES]
     if bad:
         raise ValueError(f"unknown curve in jobs list: {bad[:3]}")
-    jobs = apply_common_filters(jobs, m_range=args.m_range, limit=args.limit)
+    jobs = apply_common_filters(
+        jobs, m_range=args.m_range,
+        only_curves=args.only_curves, exclude_curves=args.exclude_curves, limit=args.limit,
+    )
     archive = args.out_csv.removesuffix(".csv") + ".jsonl"
 
     def on_fail(job, outcome):
@@ -115,9 +121,8 @@ def main():
 
     run_resumable(jobs, ("m", "n", "curve"), partial(work, archive=archive), args.out_csv, FIELDS,
                   processes=default_processes(args.processes), progress=5,
-                  deadline=args.deadline, on_timeout=on_fail, fail_fast=3,
-                  time_budget=args.time_budget * 60 if args.time_budget is not None else None,
-                  dry_run=args.dry_run, retry_failed=args.retry_failed)
+                  deadline=args.deadline, on_timeout=on_fail,
+                  **run_control_kwargs(args, default_fail_fast=3))
 
 
 if __name__ == "__main__":

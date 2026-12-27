@@ -1441,6 +1441,7 @@ def main() -> None:
         add_run_control_args,
         apply_common_filters,
         default_processes,
+        run_control_kwargs,
     )
 
     ap = argparse.ArgumentParser(description="Pole-at-T=0 CrossQC + DualT2QC census.")
@@ -1480,8 +1481,7 @@ def main() -> None:
         processes=default_processes(args.processes, mem_per_worker_gb=1.0),
         deadline=args.timeout, on_timeout=_on_timeout, progress=5,
         weight=weight, capacity=args.memory_gb,
-        time_budget=args.time_budget * 60 if args.time_budget is not None else None,
-        dry_run=args.dry_run, retry_failed=args.retry_failed,
+        **run_control_kwargs(args),
     )
 
 

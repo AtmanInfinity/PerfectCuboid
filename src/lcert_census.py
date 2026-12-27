@@ -262,34 +262,65 @@ def main():
                     help="per-job deadline in seconds (passed to run_resumable)")
     ap.add_argument("--max-terms", type=int, default=None,
                     help="skip curves estimated to need more than this many terms")
+    ap.add_argument("--plan", action="store_true",
+                    help="print a bucketed term-tier histogram and peak RAM estimate, then exit")
     from fiber_curves import (
+        add_curve_filter_args,
         add_run_control_args,
         apply_common_filters,
         default_processes,
+        run_control_kwargs,
     )
+    add_curve_filter_args(ap)
     add_run_control_args(ap)
     args = ap.parse_args()
     procs = default_processes(args.processes)
-    if args.apgen_workers is not None:
+    readonly = args.dry_run or args.plan
+    if args.apgen_workers is not None and args.apgen_workers > 0:
         os.environ["LCERT_WORKERS"] = str(args.apgen_workers)
-    lock = None if args.dry_run else hold_machine_lock()  # noqa: F841 - held until the process ends
-    if not args.dry_run:
+    lock = None if readonly else hold_machine_lock()  # noqa: F841 - held until the process ends
+    if not readonly:
         build(), build_apgen()     # read and compile the C sources once, here: every job inherits this snapshot
-    jobs = apply_common_filters(jobs_from(args.jobs_csv), m_range=args.m_range)
+    jobs = apply_common_filters(
+        jobs_from(args.jobs_csv),
+        m_range=args.m_range,
+        only_curves=args.only_curves,
+        exclude_curves=args.exclude_curves,
+    )
     if args.open_csv:
         jobs = filter_open(jobs, read_open_fibers(args.open_csv), args.out_csv)
     if args.skip_settled:
         jobs = skip_settled(jobs, args.out_csv)
-    if args.prescreen and not args.dry_run:
+    if args.prescreen and not readonly:
         jobs = prescreen_jobs(
             jobs, args.out_csv, effort=args.prescreen_effort, processes=procs
         )
     weight = None
-    if args.cheapest_first or args.memory_gb or args.max_terms is not None:
-        import os
+    if args.cheapest_first or args.memory_gb or args.max_terms is not None or args.plan:
         import tempfile
         cache = os.path.join(os.environ.get("TMPDIR", tempfile.gettempdir()), "lcert_conductors.csv")
         terms = terms_needed(jobs, cache)
+        if args.plan:
+            done_keys = set()
+            if os.path.exists(args.out_csv):
+                with open(args.out_csv, newline="") as f:
+                    done_keys = {(int(r["m"]), int(r["n"]), r["curve"]) for r in csv.DictReader(f)}
+            pending = [j for j in jobs if j not in done_keys]
+            tiers = [
+                ("<=100M", 10**8),
+                ("<=500M", 5 * 10**8),
+                ("<=2B", 2 * 10**9),
+                ("<=10B", 10**10),
+                (">10B", float("inf")),
+            ]
+            lo_prev = -1
+            print(f"[plan] {len(jobs)} jobs ({len(done_keys)} done, {len(pending)} pending)")
+            for label, hi in tiers:
+                sub = [j for j in pending if lo_prev < terms[j] <= hi]
+                peak_gb = max((0.4 + 1.1e-9 * min(terms[j], MAX_TERMS) for j in sub), default=0.0)
+                print(f"  {label:8s}  {len(sub):5d} curves  (max est {peak_gb:.2f} GB/curve)")
+                lo_prev = hi
+            return
         if args.max_terms is not None:
             kept = [j for j in jobs if terms[j] <= args.max_terms]
             print(f"max-terms {args.max_terms}: kept {len(kept)}/{len(jobs)} curves", flush=True)
@@ -297,6 +328,21 @@ def main():
         if args.cheapest_first:
             jobs = sorted(jobs, key=lambda j: (terms[j], j))
         weight = lambda j: 0.4 + 1.1e-9 * min(terms[j], MAX_TERMS)   # GB: lcert.c tables + PARI
+        if args.apgen_workers == 0 and jobs:
+            cpus = os.cpu_count() or 1
+            if args.memory_gb:
+                max_wt = max(weight(j) for j in jobs[:procs])
+                est_conc = max(1, min(procs, int(args.memory_gb // max(max_wt, 0.4))))
+            else:
+                est_conc = max(1, min(procs, len(jobs)))
+            auto_w = max(1, cpus // est_conc)
+            os.environ["LCERT_WORKERS"] = str(auto_w)
+            print(f"auto LCERT_WORKERS={auto_w} (cores={cpus}, est_concurrent={est_conc})", flush=True)
+    elif args.apgen_workers == 0 and jobs:
+        cpus = os.cpu_count() or 1
+        auto_w = max(1, cpus // max(1, min(procs, len(jobs))))
+        os.environ["LCERT_WORKERS"] = str(auto_w)
+        print(f"auto LCERT_WORKERS={auto_w} (cores={cpus})", flush=True)
     if args.limit is not None:
         jobs = jobs[:max(0, args.limit)]
 
@@ -317,9 +363,7 @@ def main():
         weight=weight,
         capacity=args.memory_gb,
         deadline=args.deadline,
-        time_budget=args.time_budget * 60 if args.time_budget is not None else None,
-        dry_run=args.dry_run,
-        retry_failed=args.retry_failed,
+        **run_control_kwargs(args),
     )
 
 

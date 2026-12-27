@@ -212,12 +212,15 @@ def _code_digest():
 
 def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadline=None, on_timeout=None,
                   retries=1, fail_fast=5, log=None, heartbeat=60, skip=None, weight=None, capacity=None,
-                  max_failures_in_a_row=10, time_budget=None, dry_run=False, retry_failed=False):
+                  max_failures_in_a_row=10, time_budget=None, dry_run=False, retry_failed=False,
+                  stall_timeout=None):
     """Run work(job) for each job whose key is not yet in the CSV `out`; append rows as they come.
 
     Reliability (the same for every script that uses it):
     - isolation: each job runs in its own process, so a crash or hang affects one job only;
     - deadline: a job still running after `deadline` seconds is killed -> on_timeout(job, "timeout");
+    - stall_timeout: optional fallback wall-clock limit (seconds) per running job when `deadline`
+      is unset or larger;
     - time_budget: if set (seconds), stop starting new jobs once elapsed >= time_budget and let
       in-flight jobs finish and flush cleanly;
     - dry_run: if True, report total/done/todo counts without taking the lock or writing files;
@@ -399,6 +402,9 @@ def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadl
                     elif deadline and time.time() - start > deadline:
                         proc.kill()
                         outcome, detail = "timeout", f"deadline {deadline} s"
+                    elif stall_timeout and time.time() - start > stall_timeout:
+                        proc.kill()
+                        outcome, detail = "timeout", f"stall_timeout {stall_timeout} s"
                     else:
                         continue
                     if proc in running:
@@ -469,7 +475,8 @@ def default_processes(requested=0, mem_per_worker_gb=0.6):
 
 
 def add_run_control_args(ap):
-    """Add shared run-control flags (--time-budget, --dry-run, --retry-failed, --m-range, --limit)."""
+    """Add shared run-control flags (--time-budget, --dry-run, --retry-failed, --m-range, --limit,
+    --retries, --fail-fast, --heartbeat, --stall-timeout)."""
     ap.add_argument("--time-budget", type=float, default=None,
                     help="global wall-clock soft limit in minutes (stops dispatching new jobs)")
     ap.add_argument("--dry-run", action="store_true",
@@ -480,16 +487,52 @@ def add_run_control_args(ap):
                     help="restrict jobs to M1 <= m <= M2")
     ap.add_argument("--limit", type=int, default=None,
                     help="cap the number of jobs processed (useful for pilot/timing runs)")
+    ap.add_argument("--retries", type=int, default=None,
+                    help="override run_resumable retry count for died/killed child processes")
+    ap.add_argument("--fail-fast", dest="fail_fast", type=int, default=None,
+                    help="abort if the first N finished jobs all fail (0 disables)")
+    ap.add_argument("--heartbeat", type=int, default=None,
+                    help="seconds between heartbeat events in the JSONL log")
+    ap.add_argument("--stall-timeout", dest="stall_timeout", type=int, default=None,
+                    help="fallback per-job timeout in seconds when --deadline is unset or larger")
 
 
-def apply_common_filters(jobs, open_csv=None, m_range=None, limit=None):
-    """Apply --open, --m-range, and --limit filters to jobs whose first two items are (m, n)."""
+def add_curve_filter_args(ap):
+    """Add --only-curves and --exclude-curves filters for multi-curve scripts."""
+    ap.add_argument("--only-curves", dest="only_curves", nargs="+", default=None,
+                    help="keep only jobs whose curve name is in this list")
+    ap.add_argument("--exclude-curves", dest="exclude_curves", nargs="+", default=None,
+                    help="drop jobs whose curve name is in this list")
+
+
+def run_control_kwargs(args, default_retries=1, default_fail_fast=5, default_heartbeat=60):
+    """Build keyword arguments for run_resumable() from parsed add_run_control_args()."""
+    return {
+        "time_budget": args.time_budget * 60 if args.time_budget is not None else None,
+        "dry_run": args.dry_run,
+        "retry_failed": args.retry_failed,
+        "retries": default_retries if args.retries is None else args.retries,
+        "fail_fast": default_fail_fast if args.fail_fast is None else args.fail_fast,
+        "heartbeat": default_heartbeat if args.heartbeat is None else args.heartbeat,
+        "stall_timeout": args.stall_timeout,
+    }
+
+
+def apply_common_filters(jobs, open_csv=None, m_range=None, limit=None,
+                         only_curves=None, exclude_curves=None):
+    """Apply --open, --m-range, curve filters, and --limit to jobs starting with (m, n[, curve])."""
     if open_csv:
         open_set = read_open_fibers(open_csv)
         jobs = [j for j in jobs if (j[0], j[1]) in open_set]
     if m_range is not None:
         m1, m2 = m_range
         jobs = [j for j in jobs if m1 <= j[0] <= m2]
+    if only_curves:
+        keep = set(only_curves)
+        jobs = [j for j in jobs if len(j) >= 3 and j[2] in keep]
+    if exclude_curves:
+        drop = set(exclude_curves)
+        jobs = [j for j in jobs if len(j) < 3 or j[2] not in drop]
     if limit is not None:
         jobs = jobs[:max(0, limit)]
     return jobs
