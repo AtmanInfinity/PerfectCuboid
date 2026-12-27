@@ -275,6 +275,58 @@ def stage2_from_stage1(s1: Stage1Cover, xi2: int, pari) -> Stage2Cover | None:
     return Stage2Cover(stage1=s1, xi2=xi2, p1=p1, p2=p2, p3=p3, q1=q1, q2=q2, q3=q3)
 
 
+def apply_sl2_bqf(q: BQF, u: tuple[int, int, int, int]) -> BQF:
+    """Apply unimodular variable substitution (l, m)^T = U * (l', m')^T to BQF q."""
+    a, b, c = q
+    u00, u01, u10, u11 = u
+    return (
+        a * u00 * u00 + b * u00 * u10 + c * u10 * u10,
+        2 * a * u00 * u01 + b * (u00 * u11 + u01 * u10) + 2 * c * u10 * u11,
+        a * u01 * u01 + b * u01 * u11 + c * u11 * u11,
+    )
+
+
+def _lll_reduce_definite_triple(
+    q1: BQF, q2: BQF, q3: BQF, ref: BQF, pari
+) -> tuple[BQF, BQF, BQF]:
+    """LLL-reduce (q1, q2, q3) using a definite reference form ``ref`` via pari.qflllgram."""
+    if bqf_disc(ref) >= 0 or ref[0] == 0:
+        return q1, q2, q3
+    sgn = 1 if ref[0] > 0 else -1
+    G = pari.matrix(2, 2, [2 * sgn * ref[0], sgn * ref[1], sgn * ref[1], 2 * sgn * ref[2]])
+    U = pari.qflllgram(G)
+    u = (int(U[0, 0]), int(U[0, 1]), int(U[1, 0]), int(U[1, 1]))
+    return apply_sl2_bqf(q1, u), apply_sl2_bqf(q2, u), apply_sl2_bqf(q3, u)
+
+
+def reduce_stage2_forms(
+    s2: Stage2Cover,
+    pari,
+    p_scale: tuple[int, int] = (1, 1),
+    q_scale: tuple[int, int] = (1, 1),
+) -> Stage2Cover:
+    """Optionally remove common diagonal content and LLL-reduce Stage 2 forms."""
+
+    def _scale_and_div(qs: tuple[BQF, BQF, BQF], sc: int, sd: int) -> tuple[BQF, BQF, BQF]:
+        scaled = tuple((q[0] * sc * sc, q[1] * sc * sd, q[2] * sd * sd) for q in qs)
+        g = 0
+        for q in scaled[:2]:
+            for c in q:
+                g = gcd(g, abs(c))
+        if g > 1 and all(c % g == 0 for c in scaled[2]):
+            return tuple((q[0] // g, q[1] // g, q[2] // g) for q in scaled)  # type: ignore[return-value]
+        return scaled  # type: ignore[return-value]
+
+    p1, p2, p3 = _scale_and_div((s2.p1, s2.p2, s2.p3), p_scale[0], p_scale[1])
+    q1, q2, q3 = _scale_and_div((s2.q1, s2.q2, s2.q3), q_scale[0], q_scale[1])
+
+    p_ref = next((q for q in (p3, p1, p2) if bqf_disc(q) < 0), p3)
+    q_ref = next((q for q in (q1, q2, q3) if bqf_disc(q) < 0), q1)
+    p1, p2, p3 = _lll_reduce_definite_triple(p1, p2, p3, p_ref, pari)
+    q1, q2, q3 = _lll_reduce_definite_triple(q1, q2, q3, q_ref, pari)
+    return Stage2Cover(stage1=s2.stage1, xi2=s2.xi2, p1=p1, p2=p2, p3=p3, q1=q1, q2=q2, q3=q3)
+
+
 def stage3_from_stage2(s2: Stage2Cover, xi3: int) -> Stage3Cover:
     """Construct Fisher Stage 3 quadric intersection C_3 = {p1 = xi3*q1, p2 = xi3*q2}."""
     A = quad4_from_bqf_diff(s2.p1, s2.q1, xi=xi3)

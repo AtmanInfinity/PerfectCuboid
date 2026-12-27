@@ -103,3 +103,27 @@ def test_65_12_stage1_stage2_stage3(pari):
     assert s2.p3 == (5641, 0, 10288201)
     s3 = ft.stage3_from_stage2(s2, 1)
     assert ft.quad4_is_nonsingular(s3.A, s3.B)
+
+
+def test_65_12_stage2_lll_reduction(pari):
+    """(65, 12) E_r^(795795): content removal + LLL reduction shrinks 24-digit forms to <=9 digits."""
+    import sympy as sp
+
+    g_tw = 795795
+    a65, b65 = -25465440 * g_tw, -202235731763521 * g_tw * g_tw
+    s1 = ft.stage1_from_xi1(a65, b65, 58035741841, pari)
+    assert s1 is not None
+    xi2 = -5546174790
+    s2 = ft.stage2_from_stage1(s1, xi2, pari)
+    assert s2 is not None
+    red = ft.reduce_stage2_forms(s2, pari, p_scale=(5641, 2521), q_scale=(2521, 5641))
+    assert max(abs(c) for c in red.p1 + red.p2 + red.p3) < 10**8
+    assert max(abs(c) for c in red.q1 + red.q2) < 10**9
+    l, m = sp.symbols("l m")
+
+    def _ev(q, u, v):
+        return q[0] * u * u + q[1] * u * v + q[2] * v * v
+
+    assert sp.expand(_ev(s1.f, _ev(red.p1, l, m), _ev(red.p2, l, m)) - xi2 * _ev(red.p3, l, m) ** 2) == 0
+    assert sp.expand(_ev(s1.g, _ev(red.q1, l, m), _ev(red.q2, l, m)) - xi2 * _ev(red.q3, l, m) ** 2) == 0
+
