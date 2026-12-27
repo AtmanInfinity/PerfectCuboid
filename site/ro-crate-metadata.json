@@ -635,7 +635,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "fb22a025c12b530026633e2077e8ff437ad5f9270ac42752648d63ef5d49fbcf"
+      "sha256": "c1cf7b9c6827a3e968ac4dc1fe84875201d543c8dbfbc7b546b09b8ca5e6d149"
     },
     {
       "@id": "codemeta.json",

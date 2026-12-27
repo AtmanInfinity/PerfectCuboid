@@ -312,6 +312,15 @@ bad-prime local-set rows (`0` outside, `0` errors) and Claim E `q = 2` checks ve
 five. Brings `2 ≤ m ≤ 100` to `2,016` re-proved and `24` remaining
 (`data/census/not_reproved_m2_100.csv`). `tests/test_r045_counts.py` checks the counts.
 
+## Opposite-edge ratio certificates (R-046)
+
+    python3 src/verify_ratio_certificates.py
+    PYTHONPATH=src python3 -m pytest tests/test_opposite_edge_certificates.py
+    cd lean && lake env lean PerfectCuboid/OppositeEdgeCertificates.lean
+
+Replays all 11 certificates under `data/opposite_edge/` through `src/descent_cert.py` (8 excluded
+ratios, 2 rank-1 generator certificates, 1 inconclusive bound) and checks the Lean 4 identities.
+
 ## Certified E3 L-values (R-010, R-011)
 
     python3 src/lcert_census.py data/lvalues/jobs/e3_lcert_m2_150_jobs.csv e3_lcert.csv

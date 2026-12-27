@@ -171,6 +171,7 @@ and the certified L-value run on the largest curves continues.
 | **Fiber census, `2–100`** | `2,016 / 2,040` bins re-proved (`827` via `E3`, `1,189` via pair/isogeny/covering/QC; `24` left) | `R-008`, `R-010`, `R-035`, `R-037`, `R-044`, `R-045` | `COMPUTATIONAL` *(reproduction)* |
 | **Fiber census, `101–200`** | `5,861 / 6,116` bins shown empty across 5 factor curves & 3 covering curves (`255` open) | [Results page](https://atmaninfinity.github.io/PerfectCuboid/results.html) | `COMPUTATIONAL` *(extension)* |
 | **Fiber census, `201–300`** | `4,268 / 4,551` bins shown empty up to `m = 250` (`283` open; `5,574` not started) | [Results page](https://atmaninfinity.github.io/PerfectCuboid/results.html) | `COMPUTATIONAL` *(partial screen)* |
+| **Opposite-edge ratios** | 8 ratios `c:d:g` excluded by PARI-free 2-Selmer descent (`0` whole `(m, n)` bins closed) | `R-046` | `COMPUTATIONAL` *(extension)* |
 
 The master-tuple fiber sorting (Theorem 2.4 of Peschmann, `arXiv:2604.28072`), face-exclusion
 and curve-equivalence reductions, covering-class exclusions, and `E_tr` trace-curve reduction are
