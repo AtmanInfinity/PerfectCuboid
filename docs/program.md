@@ -71,6 +71,7 @@ parallel, assign disjoint bands or tracks from this table:
 | M3 | Independent checks of ledger results | in progress | Independent review of `R-037`–`R-046` and `src/descent_cert.py` |
 | M4 | Formalize the fiber reductions in Lean 4 | in progress | `R-039` (`MasterTupleReduction.lean`), `R-040` (`FaceExclusion.lean`, `CurveEquivalences.lean`), `R-041` (`CoveringExclusions.lean`), and `R-043` (`TraceCurve.lean`) proved; next: two-modulus / primitivity necessary conditions |
 | F-A | Collect the Lean proofs into one library | in progress | Keep every new proof self-contained in `lean/PerfectCuboid/` with `#print axioms` and Golden Library referee/mutation tests |
+| ETG | **Euclidean tensor geometry (ETG)** scoping & watch | watch (low priority) | Initial scoping done in [`reports/literature/2026-12-27-euclidean-tensor-geometry.md`](../reports/literature/2026-12-27-euclidean-tensor-geometry.md) (`openai2026etg`, precursor to `openai2026atg`; no direct Diophantine content). Re-check only if a human-reviewed exposition (`arXiv:2612.34058` or follow-up) produces a concrete non-asymptotic inequality |
 | M1 | The 1,355 fibers with m ≤ 150 left undecided by 2-descent (L-value test) | done | Certified in `R-010`, `R-011` |
 
 ## Future (separate) research targets
