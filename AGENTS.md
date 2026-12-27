@@ -47,6 +47,8 @@ Measured results behind these points are in [`docs/performance.md`](docs/perform
    Whenever reviewing speed, reuse, or efficiency opportunities, also audit CLI flag parity and
    parallelism across pipeline scripts (auto-scaling `--processes 0`, `--deadline`, `--skip-settled`,
    `--cheapest-first`, parallel `--prescreen`, `--open`, and `--memory-gb`).
+   Use `tools/fiber_history.py` at cycle start (`--write-open`, `--write-conditional`, `--write-jobs --skip-tried`)
+   and end (`--json`, `pytest tests/test_fiber_history.py`); see [`docs/reproduce.md`](docs/reproduce.md).
 7. **A new machine or session** is set up with `bash tools/setup_cloud.sh` (pinned packages and a
    short self-test; `--extras` adds the cross-check tools). It installs with uv where uv is present
    (pip otherwise); use one shared environment, not one per experiment. Tests that need PARI need cypari2 in the
