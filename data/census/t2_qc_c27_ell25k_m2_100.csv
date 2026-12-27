@@ -1,0 +1,2 @@
+m,n,pair,p,prec,terms,sat_B,effort,targets,raw_roots,init_surv,final_M1,final_M2,final_surv,sieve_primes,seconds,excluded,note
+63,22,uw_vw,19,14,18,500,0,1620,3072,11008,2166,2888,0,281 313 1237 11437,1.9,True,
