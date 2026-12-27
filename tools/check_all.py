@@ -2,8 +2,9 @@
 
     python3 tools/check_all.py            # also checks commit messages not yet on origin/main
     python3 tools/check_all.py --no-tests # skip the test suite (quick check of text-only changes)
+    python3 tools/check_all.py --keep-going # run every check instead of stopping at first failure
 
-Stops at the first failing check and prints what failed.
+Stops at the first failing check (unless --keep-going is passed) and prints what failed.
 """
 import importlib.util
 import subprocess

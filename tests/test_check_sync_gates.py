@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 AtmanInfinity
+# SPDX-License-Identifier: Apache-2.0
+"""Tests for tools/check_census_sync.py and tools/check_release_sync.py."""
+
+from __future__ import annotations
+
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_check_release_sync_passes():
+    r = subprocess.run(
+        [sys.executable, "tools/check_release_sync.py"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "release sync: OK" in r.stdout
+
+
+def test_check_census_sync_passes():
+    r = subprocess.run(
+        [sys.executable, "tools/check_census_sync.py"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "census sync: OK" in r.stdout
+
+
+def test_check_release_sync_parses_all_workflows():
+    import yaml
+
+    wf_dir = ROOT / ".github/workflows"
+    files = sorted(wf_dir.glob("*.yml"))
+    assert len(files) >= 4
+    for wf in files:
+        data = yaml.safe_load(wf.read_text(encoding="utf-8"))
+        assert isinstance(data, dict)

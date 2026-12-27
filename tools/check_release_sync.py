@@ -107,12 +107,21 @@ def main() -> int:
     if cff_ver != cm_ver:
         errors.append(f"version mismatch: CITATION.cff={cff_ver!r} vs codemeta.json={cm_ver!r}")
 
+    # 7. Lean 4 zero-sorry / zero-admit scan (ignores single-line '--' comments)
+    lean_dir = ROOT / "lean/PerfectCuboid"
+    if lean_dir.is_dir():
+        for lp in sorted(lean_dir.glob("*.lean")):
+            for lineno, line in enumerate(lp.read_text(encoding="utf-8").splitlines(), 1):
+                code = line.split("--", 1)[0]
+                if re.search(r"\b(sorry|admit)\b", code):
+                    errors.append(f"Lean proof hole in {lp.relative_to(ROOT)}:{lineno}: {code.strip()}")
+
     if errors:
         for e in errors:
             print(f"FAIL: {e}")
         return 1
     latest_label = f"v{releases[-1][0][0]}.{releases[-1][0][1]}.{releases[-1][0][2]}" if releases else "none"
-    print(f"release sync: OK (latest={latest_label}, CHANGELOG/post/locks/workflows/versions clean)")
+    print(f"release sync: OK (latest={latest_label}, CHANGELOG/post/locks/workflows/versions/lean clean)")
     return 0
 
 
