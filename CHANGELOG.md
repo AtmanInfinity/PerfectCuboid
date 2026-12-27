@@ -8,23 +8,52 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-26
+
 ### Added
 
 - `R-045` (`COMPUTATIONAL`, `reproduction`): proved covering-curve quadratic Chabauty re-proves 5
   more fibers with `m ≤ 100` (`(40, 1)`, `(61, 14)`, `(79, 58)`, `(83, 54)`, `(87, 28)`), bringing
   `2 ≤ m ≤ 100` to `2,016 / 2,040` re-proved (`24` remaining, all from Cipollini).
+- `R-046` (`COMPUTATIONAL`, `extension`): opposite-edge ratio certificates excluding 8 explicit
+  ratios (`c:d:g = 3:4:5, 4:3:5, 5:12:13, 12:5:13, 8:15:17, 16:63:65, 64:1023:1025, 128:4095:4097`;
+  0 canonical `(m, n)` fibers closed), with 14 JSON certificates under `data/opposite_edge/`,
+  `src/opposite_edge_curve.py`, `src/local_square_classes.py`, `src/ratio_descent.py`,
+  `src/verify_ratio_certificates.py`, Lean 4 module
+  `lean/PerfectCuboid/OppositeEdgeCertificates.lean` (zero `sorry`, standard axioms only), tests in
+  `tests/test_opposite_edge_certificates.py`, report
+  `reports/literature/2026-12-26-opposite-edge-certificates.md`, and novelty review
+  `reports/literature/2026-12-26-novelty-review-r046.md`.
+- Block-universe and Lorentz cuboid geometry investigation
+  (`reports/literature/2026-12-26-block-universe-and-lorentz-geometry.md`,
+  `tests/test_lorentz_cuboid_analysis.py`), establishing that no nonzero rational boost preserves the
+  cuboid ideal and mapping `R_3` and boost quartics to existing pair curves.
 - Restored per-band stacked horizontal method-breakdown bar charts with matching Paul Tol colours
   across all three bands (`site/assets/img/fibers-methods-m2-100.svg`,
   `fibers-methods-m101-200.svg`, `fibers-methods-m201-300.svg`) in `README.md` and `site/census.md`.
+- Added bibliography entries `delsantogisin2021`, `kocik2007`, `minkowski1909`, `cremona2025`, and
+  `kloosterman2007` to `reports/literature/references.bib` (133 entries total) and logged both
+  2026-12-26 searches in `reports/literature/search-log.md`.
 
 ### Changed
 
-- Wave 1 and Wave 2 performance, reuse, and shortcut improvements (all output-identical, measured
-  in `docs/performance.md`):
+- Waves 1–12 performance, reuse, and shortcut improvements (all output-identical, measured in
+  `docs/performance.md`):
   - `src/covering_qc_series.py` / `src/bseries.py`: cached `head_vals()`, `O(log m)` memoized
     division-polynomial recurrence, per-curve/target caches, target congruence collapsing
-    (`t_rep + O(p^K)`), and `--no-compare` in `src/covering_qc_proved.py` (`(83, 54) X_puv p = 19`
-    Weierstrass disk `x0 = 1`: `263.934 s → 4.355 s` warm, `60.6×`).
+    (`t_rep + O(p^K)`), `--no-compare` in `src/covering_qc_proved.py`, even-poly Horner and
+    `t²`-compression in `_sigma_over_t()`, fused `mul_nzv`/`shift_nzv` (`libpari` `subst`),
+    `compose_small` (`t_SER` + optional `python-flint 0.9.0` `fmpz_mod_poly` backend), fused
+    `compose_unit_series()`, integer envelope checks, `_K_CLASS_CACHE` (caching both `True` and
+    `None`), and zero-allocation `strassmann_shift_base()` (`(83, 54) X_puv p = 19`:
+    `263.934 s → 3.082 s`; `(101, 56) X_puv p = 11`: `275 s → 1.040 s`; `(40, 1) X_muv p = 11`:
+    `1.711 s → 0.465 s`).
+  - `src/descent_cert.py` / `src/ratio_descent.py`: pure-integer local square-class helpers
+    (`15.15×` across 110 calls), `O(1)` bit-length `vp(n, 2)`, and delegating `ratio_descent.py`
+    to `descent_cert.certify_isogeny_graph_2selmer` (`30.8–35.6×`).
+  - `src/covering_qc_localsets.py` / `src/covering_qc_q2.py`: pure-integer `X1m_int`/`X2m_int`,
+    integer-numerator set accumulation (`lcm_d`), GP-batched `lam_x_batch` (`enum(40, 1, 'X_muv')`:
+    `3.526 s → 0.200 s`, `17.63×`), `--processes`, and cached `_class_vals()` metadata.
   - `src/mw_sieve_fast.py`: GP-batched Mordell–Weil sieve leaving R-019-pinned
     `src/covering_qc.py` untouched.
   - `src/lcert_census.py` / `src/isogeny_rank.py` / `src/parity_triage.py`: `ellisomat + ellrank(1)`
@@ -41,7 +70,9 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
   - `src/fiber_curves.py`, `src/generator_search.py`, `src/e3_lvalues.py`, `src/pair_lvalues.py`,
     `tools/check_all.py`: `mp.Pipe` wakeup in `run_resumable` (`2.87×` on 4 vCPUs),
     `proc.wait(timeout=2)` replacing sleep polling, `--processes` flags, and parallel
-    `pytest-xdist` (`141.99 s → 41.72 s`).
+    `pytest-xdist` (`141.99 s → ~43 s`).
+- Registered all 14 `data/opposite_edge/*.json` files in `data/datapackage.json` (150 resources
+  total) and rebuilt `site/results.md` (46 results) and all 17 discovery/interoperability surfaces.
 
 ## [0.5.0] - 2026-12-25
 
