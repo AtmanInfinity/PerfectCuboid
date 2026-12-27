@@ -85,9 +85,9 @@ Measured results behind these points are in [`docs/performance.md`](docs/perform
     Before relying on a source, check that it has not been retracted, withdrawn or corrected (the
     OpenAlex reference resolver flags retractions; arXiv abstract pages show withdrawals and new
     versions); the daily literature watch repeats this for every entry of `references.bib`.
-13. **Before every push, run the pre-push check and say whether it is a release milestone.** Follow
+13. **Before every push, run the pre-push check (including the staleness check) and say whether it is a release milestone.** Follow
     the **Pre-push and release checklist** in [`docs/conventions/releases.md`](docs/conventions/releases.md)
-    (including `python3 tools/release_check.py`, regenerating figures/docs/discovery surfaces, and
-    passing `python3 tools/check_all.py`), and give the owner its verdict with the push request: a
+    (including `git fetch --tags`, `python3 tools/release_check.py`, staleness checks on remote/locks/figures/discovery,
+    and passing `python3 tools/check_all.py`), and give the owner its verdict with the push request: a
     result labelled `new` or `extension` since the last release tag calls for a release. The owner
     may release anyway, or not.

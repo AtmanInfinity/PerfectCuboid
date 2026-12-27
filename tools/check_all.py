@@ -32,6 +32,8 @@ CHECKS = [
 
 def main(argv: list[str]) -> int:
     use_xdist = importlib.util.find_spec("xdist") is not None
+    keep_going = "--keep-going" in argv
+    failed: list[str] = []
     for name, cmd in CHECKS:
         if name == "tests" and "--no-tests" in argv:
             continue
@@ -42,7 +44,12 @@ def main(argv: list[str]) -> int:
         print(f"{'ok  ' if r.returncode == 0 else 'FAIL'} {name}: {tail[0]}")
         if r.returncode != 0:
             print((r.stdout + r.stderr)[-3000:])
-            return 1
+            failed.append(name)
+            if not keep_going:
+                return 1
+    if failed:
+        print(f"failed checks ({len(failed)}): {', '.join(failed)}")
+        return 1
     print("all checks passed")
     return 0
 

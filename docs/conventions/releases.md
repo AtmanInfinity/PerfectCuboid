@@ -41,18 +41,40 @@ or release request, run every step below and report the exact verdict:
    connected to GitHub) first so you never compare against a stale local tag, then run
    `python3 tools/release_check.py` and state whether the unreleased work holds a `new` or
    `extension` milestone (and which ledger IDs).
-2. **Status and figures**: regenerate the census status CSVs and all 7 SVGs via
+2. **Staleness check**: verify nothing in the working tree or checkout is stale before pushing
+   or launching a run:
+   - local `main` vs `origin/main` (ahead/behind after `git fetch --tags`),
+   - no stale `*.lock` files or orphaned background worker processes left behind in `data/`,
+   - generated status CSVs, SVG figures (`site/assets/img/fibers-*.svg`), `site/results.md`, and
+     discovery files (`python3 tools/build_discovery.py --check`) are up to date relative to the
+     latest `data/census/` and `data/lvalues/` files,
+   - `tools/fiber_history.py` and `tools/build_status.py` agree on every fiber (`diff = 0`).
+3. **Status and figures**: regenerate the census status CSVs and all 7 SVGs via
    `tools/build_status.py` and `tools/make_site_figures.py` (`site/assets/img/fibers-*.svg`).
-3. **Human-facing docs and release notes**: verify that `README.md`, `site/index.md`,
+4. **Human-facing docs and release notes**: verify that `README.md`, `site/index.md`,
    `site/census.md` (tables, footnotes, headings, and SVG `alt` texts/captions),
    `docs/releases/vMAJOR.MINOR.PATCH.md`, and `site/_posts/YYYY-MM-DD-release-vMAJOR-MINOR-PATCH.md`
    all match the regenerated status numbers exactly.
-4. **Voice and citing check**: confirm edited/new public text follows
+5. **Voice and citing check**: confirm edited/new public text follows
    [`writing.md`](writing.md) (plain language first, agents named rather than "we" outside proofs,
    explicit limits/conditional labels, every citation key in `reports/literature/references.bib`).
-5. **Discovery surfaces**: run `python3 tools/build_discovery.py` so `site/`, `codemeta.json`,
+6. **Discovery surfaces**: run `python3 tools/build_discovery.py` so `site/`, `codemeta.json`,
    `CITATION.cff`, RO-Crate, PROV-O, and SBOM files match the current state.
-6. **Full repository check**: run `python3 tools/check_all.py` and verify all 12 checks pass
+7. **Full repository check**: run `python3 tools/check_all.py` and verify all 12 checks pass
    (including `ruff`, `reuse lint`, layout, reports, Frictionless, semantic validation, commits,
-   and `pytest`).
-
+   and `pytest`). Use `--keep-going` when you want to see every failing check in one pass.
+8. **Git hygiene & stray-artifact scan**: check `git status --short` for unintended untracked
+   files (partial runs, leftover `*.log.jsonl`, scratch files), run `git diff --check` for conflict
+   markers or trailing whitespace, and confirm no large unintended binaries or secrets are staged.
+9. **Fast-forward & remote-bot/tag-collision check**: after `git fetch --tags`, verify local
+   `main` can fast-forward onto `origin/main` (because `github-actions[bot]` pushes DOI commits
+   automatically), and check `git ls-remote --tags origin` / `gh release list` so the target
+   `vMAJOR.MINOR.PATCH` does not already exist as a tag or published release.
+10. **CI / workflow dependency parity** (when `.github/workflows/` or CI-invoked imports change):
+    confirm workflow YAML parses cleanly and every Python package imported by CI-invoked scripts is
+    installed in that workflow.
+11. **Lean 4 build & zero-`sorry` gate** (when `lean/` changes): run `lake build` inside `lean/`
+    and confirm zero `sorry`/`admit` and clean axioms (`#print axioms`).
+12. **Literature retraction / withdrawal check** (when `reports/literature/references.bib` changes):
+    confirm no newly added or relied-upon source has been retracted, withdrawn, or superseded
+    (see `AGENTS.md`, rule 12).
