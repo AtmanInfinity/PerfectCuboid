@@ -346,8 +346,69 @@ def collect_data(repo_root: Path):
                 "date": dt,
             })
 
-    # Load authoritative open list hints if present (informational cross-check)
-    return fibers, active + [(p, "e3_descent", False) for p in json_paths]
+    # Attach exact run timestamps / retry counts from *.log.jsonl sidecars where present
+    log_meta: dict[tuple[int, int, str], dict] = {}
+    for lp in sorted(glob.glob(str(repo_root / "data/census/*.csv.log.jsonl"))):
+        src_csv = os.path.basename(lp).removesuffix(".log.jsonl")
+        try:
+            with open(lp, encoding="utf-8") as f:
+                for line in f:
+                    if '"event": "job"' not in line and '"event":"job"' not in line:
+                        continue
+                    try:
+                        ev = json.loads(line)
+                    except json.JSONDecodeError:
+                        continue
+                    job = ev.get("job")
+                    if not isinstance(job, list) or len(job) < 2:
+                        continue
+                    try:
+                        jm, jn = int(job[0]), int(job[1])
+                    except (TypeError, ValueError):
+                        continue
+                    key = (jm, jn, src_csv)
+                    prev = log_meta.get(key)
+                    retries = (prev["retries"] + 1) if prev else 0
+                    log_meta[key] = {"t": ev.get("t", ""), "retries": retries, "outcome": ev.get("outcome", "")}
+        except OSError:
+            continue
+    for (m, n), by_m in fibers.items():
+        for atts in by_m.values():
+            for a in atts:
+                lm = log_meta.get((m, n, a["src"]))
+                if lm:
+                    if lm["t"]:
+                        a["ts"] = lm["t"]
+                        if not a["date"]:
+                            a["date"] = lm["t"][:10]
+                    if lm["retries"]:
+                        a["retries"] = lm["retries"]
+
+    # Attach generator provenance from generators_*.csv (informational, not an exclusion method)
+    gen_paths = sorted(glob.glob(str(repo_root / "data/census/generators_*.csv")))
+    g_dates = git_dates(gen_paths, repo_root)
+    generators: dict[tuple[int, int], list[dict]] = defaultdict(list)
+    for gp in gen_paths:
+        src = os.path.basename(gp)
+        dt = g_dates.get(gp, "")
+        try:
+            with open(gp, newline="") as f:
+                for r in csv.DictReader(f):
+                    try:
+                        m, n = int(r["m"]), int(r["n"])
+                    except (KeyError, TypeError, ValueError):
+                        continue
+                    generators[(m, n)].append({
+                        "curve": (r.get("curve") or "")[:48],
+                        "height": _f(r.get("height")),
+                        "route": (r.get("route") or "")[:80],
+                        "src": src,
+                        "date": dt,
+                    })
+        except (OSError, csv.Error):
+            continue
+
+    return fibers, active + [(p, "e3_descent", False) for p in json_paths], generators
 
 
 def best_status(attempts: list[dict]) -> str:
@@ -367,7 +428,22 @@ def best_status(attempts: list[dict]) -> str:
     return "not_tried"
 
 
-def build_analytics(fibers: dict[tuple[int, int], dict[str, list[dict]]]):
+def _v2(x: int) -> int:
+    if x == 0:
+        return 0
+    k = 0
+    x = abs(x)
+    while x % 2 == 0:
+        x //= 2
+        k += 1
+    return k
+
+
+def build_analytics(
+    fibers: dict[tuple[int, int], dict[str, list[dict]]],
+    generators: dict[tuple[int, int], list[dict]] | None = None,
+):
+    generators = generators or {}
     # Sort methods by overall hit rate later for recommendation
     method_stats = {
         meth: {
@@ -376,6 +452,8 @@ def build_analytics(fibers: dict[tuple[int, int], dict[str, list[dict]]]):
         }
         for meth in METHODS
     }
+    feat_v2v: dict[int, dict] = defaultdict(lambda: {"total": 0, "open": 0, "timeouts": 0, "reasons": Counter()})
+    feat_mpn8: dict[int, dict] = defaultdict(lambda: {"total": 0, "open": 0, "timeouts": 0, "reasons": Counter()})
     band_stats: dict[str, dict] = {}
     pair_overlap = Counter()  # (m1, m2) both succeeded
     pair_complement = Counter()  # m1 succeeded, m2 failed/timeout
@@ -440,6 +518,20 @@ def build_analytics(fibers: dict[tuple[int, int], dict[str, list[dict]]]):
                 if meth != w and st_map[meth] in ("failed", "timeout", "error"):
                     pair_complement[(w, meth)] += 1
 
+        # Feature-conditioned failure tracking (v2(V) and (m+n) mod 8)
+        v2v = _v2(2 * m * n)
+        mpn8 = (m + n) % 8
+        for bucket in (feat_v2v[v2v], feat_mpn8[mpn8]):
+            bucket["total"] += 1
+            if overall == "open":
+                bucket["open"] += 1
+            for meth in METHODS:
+                if st_map[meth] == "timeout":
+                    bucket["timeouts"] += 1
+                for a in by_m.get(meth, []):
+                    if a["status"] != "succeeded" and a["reason"]:
+                        bucket["reasons"][a["reason"]] += 1
+
         # Pick untried recommendations ordered by global effectiveness (updated below)
         untried = [meth for meth in METHODS if st_map[meth] == "not_tried" and meth != "magma_4descent"]
         fiber_rows.append({
@@ -452,6 +544,7 @@ def build_analytics(fibers: dict[tuple[int, int], dict[str, list[dict]]]):
             "tried": tried_count,
             "status": st_map,
             "untried": untried,
+            "generators": generators.get((m, n), []),
             "attempts": {meth: by_m[meth] for meth in METHODS if meth in by_m},
         })
 
@@ -509,12 +602,30 @@ def build_analytics(fibers: dict[tuple[int, int], dict[str, list[dict]]]):
             "avg_tried": round(d["tried_sum"] / t, 2),
         }
 
+    def _fmt_feat(tbl: dict[int, dict]) -> dict[str, dict]:
+        out = {}
+        for k in sorted(tbl):
+            d = tbl[k]
+            t = max(d["total"], 1)
+            out[str(k)] = {
+                "total": d["total"],
+                "open": d["open"],
+                "open_pct": round(100.0 * d["open"] / t, 2),
+                "timeouts": d["timeouts"],
+                "top_reasons": d["reasons"].most_common(4),
+            }
+        return out
+
     return {
         "total_fibers": len(fiber_rows),
         "bands": bands,
         "methods": scorecard,
         "edges": edges,
         "complement_edges": comp_edges,
+        "failure_features": {
+            "v2_V": _fmt_feat(feat_v2v),
+            "m_plus_n_mod8": _fmt_feat(feat_mpn8),
+        },
         "fibers": fiber_rows,
     }
 
@@ -863,14 +974,30 @@ def main():
     ap.add_argument("--out-html", help="write self-contained interactive HTML dashboard")
     ap.add_argument("--write-open", help="write open (m,n) fibers CSV (compatible with pipeline --open)")
     ap.add_argument("--write-conditional", help="write conditional-only (m,n) fibers CSV needing confirmation")
-    ap.add_argument("--band", help="restrict HTML/open/conditional exports to a single band (e.g. 2-100)")
+    ap.add_argument(
+        "--write-jobs",
+        nargs=2,
+        metavar=("METHOD", "PATH"),
+        help="write open (m,n) fibers CSV targeted for METHOD",
+    )
+    ap.add_argument(
+        "--skip-tried",
+        action="store_true",
+        help="with --write-jobs, omit fibers where METHOD already has an attempt",
+    )
+    ap.add_argument(
+        "--only-status",
+        choices=["not_tried", "failed", "timeout", "error", "withdrawn", "succeeded"],
+        help="with --write-jobs, keep only fibers with this status for METHOD",
+    )
+    ap.add_argument("--band", help="restrict HTML/open/conditional/jobs exports to a single band (e.g. 2-100)")
     ap.add_argument("--top-failures", type=int, default=6, help="top failure reasons per method (default: 6)")
     ap.add_argument("--json", action="store_true", help="emit compact summary JSON to stdout")
     args = ap.parse_args()
 
     repo_root = Path(args.repo_root).resolve()
-    fibers, active = collect_data(repo_root)
-    data = build_analytics(fibers)
+    fibers, active, generators = collect_data(repo_root)
+    data = build_analytics(fibers, generators=generators)
     for ms in data["methods"].values():
         ms["top_reasons"] = ms["top_reasons"][: max(0, args.top_failures)]
 
@@ -881,6 +1008,7 @@ def main():
         "methods": data["methods"],
         "edges": data["edges"],
         "complement_edges": data["complement_edges"],
+        "failure_features": data["failure_features"],
     }
 
     if args.json:
@@ -930,6 +1058,25 @@ def main():
         _write_mn_csv(Path(args.write_conditional), rows)
         if not args.json:
             print(f"Wrote conditional CSV ({len(rows)} fibers): {args.write_conditional}")
+    if args.write_jobs:
+        meth, out_path = args.write_jobs
+        if meth not in METHODS:
+            raise ValueError(f"unknown method {meth!r}; choose from {METHODS}")
+        rows = []
+        for fr in data["fibers"]:
+            if fr["overall"] != "open":
+                continue
+            if args.band and fr["band"] != args.band:
+                continue
+            st = fr["status"][meth]
+            if args.skip_tried and st != "not_tried":
+                continue
+            if args.only_status and st != args.only_status:
+                continue
+            rows.append((fr["m"], fr["n"]))
+        _write_mn_csv(Path(out_path), rows)
+        if not args.json:
+            print(f"Wrote jobs CSV for {meth} ({len(rows)} fibers): {out_path}")
 
 
 if __name__ == "__main__":
