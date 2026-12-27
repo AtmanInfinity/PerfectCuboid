@@ -213,7 +213,7 @@ def _code_digest():
 def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadline=None, on_timeout=None,
                   retries=1, fail_fast=5, log=None, heartbeat=60, skip=None, weight=None, capacity=None,
                   max_failures_in_a_row=10, time_budget=None, dry_run=False, retry_failed=False,
-                  stall_timeout=None, shard=None, json_summary=None):
+                  stall_timeout=None, shard=None, json_summary=None, json_output=False, seed=None):
     """Run work(job) for each job whose key is not yet in the CSV `out`; append rows as they come.
 
     Reliability (the same for every script that uses it):
@@ -223,6 +223,9 @@ def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadl
       is unset or larger;
     - shard: optional (k, n) tuple (0 <= k < n) to process only jobs with index % n == k;
     - json_summary: optional path where a machine-readable JSON summary is written atomically at finish;
+    - json_output: if True, emit machine-readable JSON on stdout for --dry-run (and diagnostics to stderr);
+    - seed: optional RNG seed recorded in the manifest and json_summary for provenance;
+    - signals: first SIGTERM/SIGINT drains in-flight jobs and flushes cleanly; second kills immediately;
     - time_budget: if set (seconds), stop starting new jobs once elapsed >= time_budget and let
       in-flight jobs finish and flush cleanly;
     - dry_run: if True, report total/done/todo counts without taking the lock or writing files;
@@ -250,6 +253,7 @@ def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadl
     import fcntl
     import json as _json
     import multiprocessing as mp
+    import signal
     import sys
     from multiprocessing.connection import wait
 
@@ -277,10 +281,25 @@ def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadl
                         continue
                     done.add(tuple(r[k] for k in key))
         todo = [j for j in jobs if tuple(str(x) for x in j[:len(key)]) not in done]
-        print(f"[dry-run] {len(jobs)} jobs, {len(jobs) - len(todo)} done"
-              f"{f' ({retrying} failed to retry)' if retrying else ''}, "
-              f"{len(todo)} to do, processes={processes}, deadline={deadline}, "
-              f"time_budget={time_budget}", flush=True)
+        if json_output:
+            print(_json.dumps({
+                "dry_run": True,
+                "out": out,
+                "jobs": len(jobs),
+                "done": len(jobs) - len(todo),
+                "retrying": retrying,
+                "todo": len(todo),
+                "processes": processes,
+                "deadline": deadline,
+                "time_budget": time_budget,
+                "shard": list(shard) if shard is not None else None,
+                "seed": seed,
+            }), flush=True)
+        else:
+            print(f"[dry-run] {len(jobs)} jobs, {len(jobs) - len(todo)} done"
+                  f"{f' ({retrying} failed to retry)' if retrying else ''}, "
+                  f"{len(todo)} to do, processes={processes}, deadline={deadline}, "
+                  f"time_budget={time_budget}", flush=True)
         return
 
     log = log or out + ".log.jsonl"
@@ -327,57 +346,100 @@ def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadl
         todo = [j for j in jobs if tuple(str(x) for x in j[:len(key)]) not in done]
         event("start", argv=sys.argv, out=out, jobs=len(jobs), done=len(jobs) - len(todo), todo=len(todo),
               processes=processes, deadline=deadline, time_budget=time_budget, retrying=retrying,
-              retries=retries, versions=_versions(), code=_code_digest())
-        print(f"{len(jobs)} jobs, {len(jobs) - len(todo)} done, {len(todo)} to do (log: {log})", flush=True)
+              retries=retries, seed=seed, versions=_versions(), code=_code_digest())
+        msg_stream = sys.stderr if json_output else sys.stdout
+        print(f"{len(jobs)} jobs, {len(jobs) - len(todo)} done, {len(todo)} to do (log: {log})",
+              file=msg_stream, flush=True)
         new = not os.path.exists(out) or os.path.getsize(out) == 0   # an empty file left by a run killed at once
         t0 = last_beat = time.time()
         budget_stopped = False
+        stop_signal = [None]
         running, attempts = {}, {}
         counts = {"ok": 0, "timeout": 0, "error": 0, "retried": 0, "skipped": 0}
         in_a_row = 0
         weights = {}
-        with open(out, "a", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=fields)
-            if new:
-                w.writeheader()
-            while todo or running:
-                if time_budget is not None and not budget_stopped and time.time() - t0 >= time_budget:
-                    budget_stopped = True
-                    event("time_budget_reached", elapsed=round(time.time() - t0, 1), remaining=len(todo))
-                    print(f"time budget {time_budget}s reached; draining {len(running)} running "
-                          f"({len(todo)} deferred)", flush=True)
-                    todo.clear()
-                while todo and len(running) < processes:
-                    job = todo[0]
-                    reason = skip(job) if skip else None
-                    if reason:
+        prev_sigterm = prev_sigint = None
+
+        def _handle_signal(signum, _frame):
+            if stop_signal[0] is not None:
+                for p, (_, c, _) in list(running.items()):
+                    p.kill()
+                    c.close()
+                raise SystemExit(128 + signum)
+            stop_signal[0] = signal.Signals(signum).name
+            print(f"received {stop_signal[0]}; draining {len(running)} running "
+                  f"({len(todo)} deferred)", file=sys.stderr, flush=True)
+
+        try:
+            prev_sigterm = signal.signal(signal.SIGTERM, _handle_signal)
+            prev_sigint = signal.signal(signal.SIGINT, _handle_signal)
+        except ValueError:
+            pass  # not in main thread
+
+        try:
+            with open(out, "a", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=fields)
+                if new:
+                    w.writeheader()
+                while todo or running:
+                    if stop_signal[0] is not None and todo:
+                        event("signal_drain", signal=stop_signal[0], remaining=len(todo))
+                        todo.clear()
+                    if time_budget is not None and not budget_stopped and time.time() - t0 >= time_budget:
+                        budget_stopped = True
+                        event("time_budget_reached", elapsed=round(time.time() - t0, 1), remaining=len(todo))
+                        print(f"time budget {time_budget}s reached; draining {len(running)} running "
+                              f"({len(todo)} deferred)", file=msg_stream, flush=True)
+                        todo.clear()
+                    while todo and len(running) < processes:
+                        job = todo[0]
+                        reason = skip(job) if skip else None
+                        if reason:
+                            todo.pop(0)
+                            counts["skipped"] += 1
+                            event("skip", job=job, reason=reason)
+                            continue
+                        wt = weight(job) if weight else 0.0
+                        if capacity is not None and running and sum(weights.values()) + wt > capacity:
+                            break                                  # wait until enough jobs finish
                         todo.pop(0)
-                        counts["skipped"] += 1
-                        event("skip", job=job, reason=reason)
-                        continue
-                    wt = weight(job) if weight else 0.0
-                    if capacity is not None and running and sum(weights.values()) + wt > capacity:
-                        break                                  # wait until enough jobs finish
-                    todo.pop(0)
-                    recv_c, send_c = mp.Pipe(duplex=False)
-                    proc = mp.Process(target=_child, args=(work, job, send_c))
-                    proc.start()
-                    send_c.close()                             # parent detects EOF immediately if child dies
-                    running[proc] = (job, recv_c, time.time())
-                    weights[proc] = wt
-                ready = set()
-                if running:
-                    timeout_w = 0.2
-                    if deadline:
-                        earliest = min(start + deadline for _, _, start in running.values())
-                        timeout_w = max(0.0, min(timeout_w, earliest - time.time()))
-                    ready = set(wait([c for _, c, _ in running.values()], timeout=timeout_w))
-                for proc, (job, conn, start) in list(running.items()):
-                    outcome, row, detail = None, None, ""
-                    if conn in ready or conn.poll(0):
-                        try:
-                            status, payload = conn.recv()
-                        except EOFError:
+                        recv_c, send_c = mp.Pipe(duplex=False)
+                        proc = mp.Process(target=_child, args=(work, job, send_c))
+                        proc.start()
+                        send_c.close()                             # parent detects EOF immediately if child dies
+                        running[proc] = (job, recv_c, time.time())
+                        weights[proc] = wt
+                    ready = set()
+                    if running:
+                        timeout_w = 0.2
+                        if deadline:
+                            earliest = min(start + deadline for _, _, start in running.values())
+                            timeout_w = max(0.0, min(timeout_w, earliest - time.time()))
+                        ready = set(wait([c for _, c, _ in running.values()], timeout=timeout_w))
+                    for proc, (job, conn, start) in list(running.items()):
+                        outcome, row, detail = None, None, ""
+                        if conn in ready or conn.poll(0):
+                            try:
+                                status, payload = conn.recv()
+                            except EOFError:
+                                attempts[job] = attempts.get(job, 0) + 1
+                                conn.close()
+                                proc.join()
+                                del running[proc]
+                                weights.pop(proc, None)
+                                if attempts[job] <= retries:
+                                    todo.insert(0, job)
+                                    counts["retried"] += 1
+                                    event("retry", job=job, exitcode=proc.exitcode, attempt=attempts[job])
+                                    continue
+                                outcome, detail = "error", f"process died, exit code {proc.exitcode}"
+                                # fall through to record error row
+                            else:
+                                if status == "ok":
+                                    outcome, row = "ok", payload
+                                else:
+                                    outcome, detail = "error", payload
+                        elif not proc.is_alive():
                             attempts[job] = attempts.get(job, 0) + 1
                             conn.close()
                             proc.join()
@@ -389,86 +451,81 @@ def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadl
                                 event("retry", job=job, exitcode=proc.exitcode, attempt=attempts[job])
                                 continue
                             outcome, detail = "error", f"process died, exit code {proc.exitcode}"
-                            # fall through to record error row
+                        elif deadline and time.time() - start > deadline:
+                            proc.kill()
+                            outcome, detail = "timeout", f"deadline {deadline} s"
+                        elif stall_timeout and time.time() - start > stall_timeout:
+                            proc.kill()
+                            outcome, detail = "timeout", f"stall_timeout {stall_timeout} s"
                         else:
-                            if status == "ok":
-                                outcome, row = "ok", payload
-                            else:
-                                outcome, detail = "error", payload
-                    elif not proc.is_alive():
-                        attempts[job] = attempts.get(job, 0) + 1
-                        conn.close()
-                        proc.join()
-                        del running[proc]
-                        weights.pop(proc, None)
-                        if attempts[job] <= retries:
-                            todo.insert(0, job)
-                            counts["retried"] += 1
-                            event("retry", job=job, exitcode=proc.exitcode, attempt=attempts[job])
                             continue
-                        outcome, detail = "error", f"process died, exit code {proc.exitcode}"
-                    elif deadline and time.time() - start > deadline:
-                        proc.kill()
-                        outcome, detail = "timeout", f"deadline {deadline} s"
-                    elif stall_timeout and time.time() - start > stall_timeout:
-                        proc.kill()
-                        outcome, detail = "timeout", f"stall_timeout {stall_timeout} s"
-                    else:
-                        continue
-                    if proc in running:
-                        conn.close()
-                        proc.join()
-                        del running[proc]
-                        weights.pop(proc, None)
-                    in_a_row = 0 if outcome == "ok" else in_a_row + 1
-                    if outcome != "ok" and on_timeout:
-                        row = on_timeout(job, outcome)
-                    if row is not None:
-                        w.writerow(row)                   # one row per write; then made durable
-                        f.flush()
-                        os.fsync(f.fileno())
-                    counts[outcome] += 1
-                    event("job", job=job, outcome=outcome, seconds=round(time.time() - start, 1), detail=detail)
-                    finished = counts["ok"] + counts["timeout"] + counts["error"]
-                    if fail_fast and finished == fail_fast and counts["ok"] == 0:
-                        for p, (_, c, _) in running.items():
-                            p.kill()
-                            c.close()
-                        event("abort", reason=f"first {fail_fast} jobs all failed", counts=counts)
-                        raise SystemExit(f"first {fail_fast} jobs all failed; see {log}")
-                    if max_failures_in_a_row and in_a_row >= max_failures_in_a_row:
-                        for p, (_, c, _) in running.items():
-                            p.kill()
-                            c.close()
-                        event("abort", reason=f"{in_a_row} jobs in a row failed", counts=counts)
-                        raise SystemExit(f"{in_a_row} jobs in a row failed (last: {detail[:200]}); see {log}")
-                    if finished % progress == 0:
-                        print(f"{finished} {job} {outcome} {time.time() - t0:.0f}s", flush=True)
-                if time.time() - last_beat > heartbeat:
-                    event("heartbeat", counts=counts, running=[j for j, _, _ in running.values()], todo=len(todo))
-                    last_beat = time.time()
+                        if proc in running:
+                            conn.close()
+                            proc.join()
+                            del running[proc]
+                            weights.pop(proc, None)
+                        in_a_row = 0 if outcome == "ok" else in_a_row + 1
+                        if outcome != "ok" and on_timeout:
+                            row = on_timeout(job, outcome)
+                        if row is not None:
+                            w.writerow(row)                   # one row per write; then made durable
+                            f.flush()
+                            os.fsync(f.fileno())
+                        counts[outcome] += 1
+                        event("job", job=job, outcome=outcome, seconds=round(time.time() - start, 1), detail=detail)
+                        finished = counts["ok"] + counts["timeout"] + counts["error"]
+                        if fail_fast and finished == fail_fast and counts["ok"] == 0:
+                            for p, (_, c, _) in running.items():
+                                p.kill()
+                                c.close()
+                            event("abort", reason=f"first {fail_fast} jobs all failed", counts=counts)
+                            raise SystemExit(f"first {fail_fast} jobs all failed; see {log}")
+                        if max_failures_in_a_row and in_a_row >= max_failures_in_a_row:
+                            for p, (_, c, _) in running.items():
+                                p.kill()
+                                c.close()
+                            event("abort", reason=f"{in_a_row} jobs in a row failed", counts=counts)
+                            raise SystemExit(f"{in_a_row} jobs in a row failed (last: {detail[:200]}); see {log}")
+                        if finished % progress == 0:
+                            print(f"{finished} {job} {outcome} {time.time() - t0:.0f}s",
+                                  file=msg_stream, flush=True)
+                    if time.time() - last_beat > heartbeat:
+                        event("heartbeat", counts=counts, running=[j for j, _, _ in running.values()], todo=len(todo))
+                        last_beat = time.time()
+        finally:
+            if prev_sigterm is not None:
+                signal.signal(signal.SIGTERM, prev_sigterm)
+            if prev_sigint is not None:
+                signal.signal(signal.SIGINT, prev_sigint)
         elapsed = round(time.time() - t0, 1)
-        event("finish", counts=counts, seconds=round(elapsed))
+        event("finish", counts=counts, seconds=round(elapsed),
+              interrupted=stop_signal[0] is not None, signal=stop_signal[0])
+        summary = {
+            "out": out,
+            "log": log,
+            "argv": sys.argv,
+            "jobs": len(jobs),
+            "counts": counts,
+            "budget_stopped": budget_stopped,
+            "interrupted": stop_signal[0] is not None,
+            "signal": stop_signal[0],
+            "seconds": elapsed,
+            "shard": list(shard) if shard is not None else None,
+            "seed": seed,
+            "versions": _versions(),
+            "code": _code_digest(),
+        }
         if json_summary:
-            summary = {
-                "out": out,
-                "log": log,
-                "argv": sys.argv,
-                "jobs": len(jobs),
-                "counts": counts,
-                "budget_stopped": budget_stopped,
-                "seconds": elapsed,
-                "shard": list(shard) if shard is not None else None,
-                "versions": _versions(),
-                "code": _code_digest(),
-            }
             tmp = json_summary + ".tmp"
             with open(tmp, "w") as sf:
                 sf.write(_json.dumps(summary, indent=2) + "\n")
                 sf.flush()
                 os.fsync(sf.fileno())
             os.replace(tmp, json_summary)
-        print("finished", counts, flush=True)
+        if json_output:
+            print(_json.dumps(summary), flush=True)
+        else:
+            print("finished", counts, flush=True)
 
 
 def read_fibers(path):
@@ -529,6 +586,12 @@ def add_run_control_args(ap):
                     help="override JSONL event log path (default: OUT.log.jsonl)")
     ap.add_argument("--json-summary", dest="json_summary", default=None,
                     help="write a machine-readable JSON summary at completion")
+    ap.add_argument("--json", dest="json_output", action="store_true",
+                    help="emit machine-readable JSON on stdout (diagnostics to stderr)")
+    ap.add_argument("--seed", type=int, default=None,
+                    help="optional seed recorded in the run manifest and JSON summary")
+    ap.add_argument("--config", default=None,
+                    help="TOML or JSON file providing default flag values (CLI flags override)")
 
 
 def add_curve_filter_args(ap):
@@ -537,6 +600,28 @@ def add_curve_filter_args(ap):
                     help="keep only jobs whose curve name is in this list")
     ap.add_argument("--exclude-curves", dest="exclude_curves", nargs="+", default=None,
                     help="drop jobs whose curve name is in this list")
+
+
+def parse_args_with_config(ap, argv=None):
+    """Parse argparse args with optional --config TOML/JSON defaults (CLI flags always override)."""
+    import argparse as _ap
+    import json as _json
+    import tomllib
+
+    pre = _ap.ArgumentParser(add_help=False)
+    pre.add_argument("--config", default=None)
+    known, _ = pre.parse_known_args(argv)
+    if known.config:
+        path = str(known.config)
+        if path.endswith(".json"):
+            with open(path) as cf:
+                cfg = _json.load(cf)
+        else:
+            with open(path, "rb") as cf:
+                cfg = tomllib.load(cf)
+        defaults = {k.replace("-", "_"): v for k, v in cfg.items()}
+        ap.set_defaults(**defaults)
+    return ap.parse_args(argv)
 
 
 def _parse_shard(spec):
@@ -564,6 +649,8 @@ def run_control_kwargs(args, default_retries=1, default_fail_fast=5, default_hea
         "shard": _parse_shard(args.shard),
         "log": args.log,
         "json_summary": args.json_summary,
+        "json_output": args.json_output,
+        "seed": args.seed,
     }
 
 

@@ -269,11 +269,12 @@ def main():
         add_run_control_args,
         apply_common_filters,
         default_processes,
+        parse_args_with_config,
         run_control_kwargs,
     )
     add_curve_filter_args(ap)
     add_run_control_args(ap)
-    args = ap.parse_args()
+    args = parse_args_with_config(ap)
     procs = default_processes(args.processes)
     readonly = args.dry_run or args.plan
     if args.apgen_workers is not None and args.apgen_workers > 0:
@@ -297,6 +298,7 @@ def main():
         )
     weight = None
     if args.cheapest_first or args.memory_gb or args.max_terms is not None or args.plan:
+        import json as _json
         import tempfile
         cache = os.path.join(os.environ.get("TMPDIR", tempfile.gettempdir()), "lcert_conductors.csv")
         terms = terms_needed(jobs, cache)
@@ -314,12 +316,24 @@ def main():
                 (">10B", float("inf")),
             ]
             lo_prev = -1
-            print(f"[plan] {len(jobs)} jobs ({len(done_keys)} done, {len(pending)} pending)")
+            tier_rows = []
             for label, hi in tiers:
                 sub = [j for j in pending if lo_prev < terms[j] <= hi]
-                peak_gb = max((0.4 + 1.1e-9 * min(terms[j], MAX_TERMS) for j in sub), default=0.0)
-                print(f"  {label:8s}  {len(sub):5d} curves  (max est {peak_gb:.2f} GB/curve)")
+                peak_gb = round(max((0.4 + 1.1e-9 * min(terms[j], MAX_TERMS) for j in sub), default=0.0), 2)
+                tier_rows.append({"tier": label, "curves": len(sub), "max_est_gb": peak_gb})
                 lo_prev = hi
+            if args.json_output:
+                print(_json.dumps({
+                    "plan": True,
+                    "jobs": len(jobs),
+                    "done": len(done_keys),
+                    "pending": len(pending),
+                    "tiers": tier_rows,
+                }), flush=True)
+            else:
+                print(f"[plan] {len(jobs)} jobs ({len(done_keys)} done, {len(pending)} pending)")
+                for tr in tier_rows:
+                    print(f"  {tr['tier']:8s}  {tr['curves']:5d} curves  (max est {tr['max_est_gb']:.2f} GB/curve)")
             return
         if args.max_terms is not None:
             kept = [j for j in jobs if terms[j] <= args.max_terms]

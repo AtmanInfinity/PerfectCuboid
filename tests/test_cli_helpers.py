@@ -69,7 +69,8 @@ def test_run_control_kwargs():
         "--time-budget", "2.5", "--dry-run", "--retry-failed",
         "--retries", "3", "--fail-fast", "0", "--heartbeat", "15",
         "--stall-timeout", "90", "--shard", "1/3", "--log", "run.jsonl",
-        "--json-summary", "summary.json", "--only-curves", "uw", "e_minus",
+        "--json-summary", "summary.json", "--json", "--seed", "42",
+        "--only-curves", "uw", "e_minus",
     ])
     kw = run_control_kwargs(args)
     assert kw == {
@@ -83,8 +84,30 @@ def test_run_control_kwargs():
         "shard": (1, 3),
         "log": "run.jsonl",
         "json_summary": "summary.json",
+        "json_output": True,
+        "seed": 42,
     }
     assert args.only_curves == ["uw", "e_minus"]
+
+
+def test_parse_args_with_config_toml_and_json(tmp_path):
+    from fiber_curves import parse_args_with_config
+
+    ap = argparse.ArgumentParser()
+    add_run_control_args(ap)
+    toml_p = tmp_path / "preset.toml"
+    toml_p.write_text('seed = 7\nshard = "0/2"\ntime-budget = 12.5\n')
+    parsed = parse_args_with_config(ap, ["--config", str(toml_p), "--seed", "99"])
+    assert parsed.seed == 99  # CLI overrides config
+    assert parsed.shard == "0/2"
+    assert parsed.time_budget == 12.5
+
+    ap2 = argparse.ArgumentParser()
+    add_run_control_args(ap2)
+    json_p = tmp_path / "preset.json"
+    json_p.write_text('{"seed": 11, "json-output": true}')
+    parsed2 = parse_args_with_config(ap2, ["--config", str(json_p)])
+    assert parsed2.seed == 11 and parsed2.json_output is True
 
 
 def test_run_resumable_dry_run_retry_failed_time_budget_and_stall(tmp_path, capsys):
@@ -100,6 +123,13 @@ def test_run_resumable_dry_run_retry_failed_time_budget_and_stall(tmp_path, caps
     jobs = [(5, 2), (7, 4), (9, 2)]
     run_resumable(jobs, ("m", "n"), _slow_echo, str(out), ["m", "n", "status"], dry_run=True)
     assert "2 done, 1 to do" in capsys.readouterr().out
+
+    run_resumable(
+        jobs, ("m", "n"), _slow_echo, str(out), ["m", "n", "status"],
+        dry_run=True, json_output=True, seed=13,
+    )
+    dj = json.loads(capsys.readouterr().out)
+    assert dj["dry_run"] is True and dj["todo"] == 1 and dj["seed"] == 13
 
     run_resumable(
         jobs, ("m", "n"), _slow_echo, str(out), ["m", "n", "status"],
@@ -130,7 +160,8 @@ def test_run_resumable_dry_run_retry_failed_time_budget_and_stall(tmp_path, caps
     sum3 = tmp_path / "summary.json"
     run_resumable(
         [(5, 2), (7, 4), (9, 2), (11, 2)], ("m", "n"), _slow_echo, str(out3),
-        ["m", "n", "status"], processes=1, shard=(1, 2), log=str(log3), json_summary=str(sum3),
+        ["m", "n", "status"], processes=1, shard=(1, 2), log=str(log3),
+        json_summary=str(sum3), seed=42,
     )
     with open(out3, newline="") as f:
         rows3 = list(csv.DictReader(f))
@@ -138,13 +169,14 @@ def test_run_resumable_dry_run_retry_failed_time_budget_and_stall(tmp_path, caps
     assert log3.exists()
     summary = json.loads(sum3.read_text())
     assert summary["jobs"] == 2 and summary["shard"] == [1, 2] and summary["counts"]["ok"] == 2
+    assert summary["seed"] == 42 and summary["interrupted"] is False
 
 
 def test_pipeline_scripts_help_flags():
     ctrl = (
         "--time-budget", "--dry-run", "--retry-failed", "--m-range", "--limit",
         "--retries", "--fail-fast", "--heartbeat", "--stall-timeout",
-        "--shard", "--log", "--json-summary",
+        "--shard", "--log", "--json-summary", "--json", "--seed", "--config",
     )
     cfilt = ("--only-curves", "--exclude-curves")
     expected = {
