@@ -635,7 +635,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "4a5b6be6516efd1fecfce82fd9581e32e2c9af996ef43b4b5f1b4317c49150c1"
+      "sha256": "9f45cd5313d8593bc7549309edbe2fed3da610efcf94bc781f03f576c20ff206"
     },
     {
       "@id": "codemeta.json",
@@ -2554,7 +2554,7 @@
       "license": {
         "@id": "https://spdx.org/licenses/Apache-2.0"
       },
-      "sha256": "9d2b05cadb12ca8262df9ef99528b4ffcdfe67d30887c2c0b98cd188d666d163"
+      "sha256": "285915ceb9223369b8969e6b9a32507af5f7528220eeefcfbf766196914a195a"
     },
     {
       "@id": "tools/check_reports.py",
