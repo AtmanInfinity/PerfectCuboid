@@ -22,7 +22,7 @@
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "5133bfda594aff2cc60ec425f961ca2b13ba8e5cf0f8debd6be7fe198165f947"
+      "sha256": "b5144f33ae10d5544c7cf9285638156ae2a29b99afbd2f4cd47de23557edd647"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
@@ -32,7 +32,7 @@
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "7be2c8d00c9519f5660bb22eaf7a750714ebaf4dfb906af630a93d28facebcc7"
+      "sha256": "4fb970dc189ead3ab141916e3069ee49a828a62ec1efd53396ed31aa1ebda694"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -202,7 +202,7 @@
     {
       "id": "check-all",
       "path": "tools/check_all.py",
-      "sha256": "13221a232fd4d7bbefb0d3a3ee531bbad67b13bf0c73aee92c190f6b6e855a4f",
+      "sha256": "9d2b05cadb12ca8262df9ef99528b4ffcdfe67d30887c2c0b98cd188d666d163",
       "category": "verification",
       "invocation": "python3 tools/check_all.py",
       "purpose": "Master CI verification suite checking layout, reports, ledger, novelty gate, generated pages/surfaces, semantics, REUSE licensing, data package, lint, commits, and pytest."

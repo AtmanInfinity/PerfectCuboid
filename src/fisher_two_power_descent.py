@@ -105,12 +105,44 @@ def _get_padic_closure(pari):
     return fn
 
 
-def _padic_soluble_quartic(d: int, a: int, c: int, p: int, pari) -> bool:
-    """Return True iff w^2 = d u^4 + a u^2 v^2 + c v^4 has a nonzero Q_p point.
+_BATCH_CLOSURES: dict[int, object] = {}
 
-    Uses a cached GP closure checking both affine charts (v = 1 and u = 1)
-    modulo p^k and Q_p roots up to the discriminant Hensel bound.
-    """
+
+def _get_batch_closure(pari):
+    """Cached GP closure checking all candidates (d, c) across all support primes in one crossing."""
+    key = id(pari)
+    fn = _BATCH_CLOSURES.get(key)
+    if fn is None:
+        fn = pari(
+            "(ds, a, cs, ps) -> "
+            "my(out = List()); "
+            "for(idx = 1, #ds, "
+            "  my(d = ds[idx], c = cs[idx], good = 1); "
+            "  for(ip = 1, #ps, "
+            "    my(p = ps[ip]); "
+            "    my(chk(t) = if(t == 0, 1, my(v = valuation(t, p)); "
+            "      if(v % 2, 0, if(p == 2, (t / 2^v) % 8 == 1, kronecker(t / p^v, p) == 1)))); "
+            "    my(kmax = if(p == 2, 16, 10)); "
+            "    my(ok(F) = "
+            "      if(chk(subst(F, x, 0)) || chk(polcoeff(F, 4)), return(1)); "
+            "      my(m = min(p^2, 200)); "
+            "      for(u = 0, m - 1, if(chk(subst(F, x, u)), return(1))); "
+            "      my(R = if(F % p == 0, [], polrootsmod(F, p))); "
+            "      for(i = 1, #R, my(r = lift(R[i])); "
+            "        if(chk(subst(F, x, r)), return(1)); "
+            "        for(j = 1, kmax, if(chk(subst(F, x, r + p^j)), return(1)))); "
+            "      my(P = if(F == 0, [], polrootspadic(F, p, 1 + 2*valuation(d*c*(a^2 - 4*d*c), p) + 6))); "
+            "      if(#P > 0, return(1)); 0); "
+            "    if(!(ok(d*x^4 + a*x^2 + c) || ok(c*x^4 + a*x^2 + d)), good = 0; break)); "
+            "  if(good, listput(out, d))); "
+            "Vec(out)"
+        )
+        _BATCH_CLOSURES[key] = fn
+    return fn
+
+
+def _padic_soluble_quartic(d: int, a: int, c: int, p: int, pari) -> bool:
+    """Return True iff w^2 = d u^4 + a u^2 v^2 + c v^4 has a nonzero Q_p point."""
     return bool(int(_get_padic_closure(pari)(d, a, c, p)))
 
 
@@ -154,21 +186,22 @@ def _signed_divisors_from_primes(primes: list[int]) -> list[int]:
 
 
 def compute_two_isogeny_selmer_phi(a: int, b: int, pari, support: list[int]) -> tuple[int, ...]:
-    """Compute Sel^(phi)(E) for E: y^2 = x^3 + a x^2 + b x."""
+    """Compute Sel^(phi)(E) for E: y^2 = x^3 + a x^2 + b x in one batched GP call."""
     b_primes = _prime_factors(b, pari)
     candidates = _signed_divisors_from_primes(b_primes)
-    # Known image of 2-torsion: {1, b_sqfree}
-    sel: list[int] = []
+    ds: list[int] = []
+    cs: list[int] = []
     for d in candidates:
         if b % d != 0:
-            # Since d is squarefree and divides b_rad, b / d is still an integer!
             raise ArithmeticError(f"internal error: {d} does not divide {b}")
         c = b // d
-        if not _real_soluble_quartic(d, a, c):
-            continue
-        if all(_padic_soluble_quartic(d, a, c, p, pari) for p in support):
-            sel.append(d)
-    return tuple(sel)
+        if _real_soluble_quartic(d, a, c):
+            ds.append(d)
+            cs.append(c)
+    if not ds:
+        return ()
+    res = _get_batch_closure(pari)(ds, a, cs, support)
+    return tuple(int(v) for v in res)
 
 
 def two_isogeny_selmer(a: int, b: int, pari) -> TwoIsogenySelmerResult:

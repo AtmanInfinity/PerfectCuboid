@@ -1090,9 +1090,14 @@ class CrossQC(_BasePoleQC):
                 if int(pari.valuation(diff_R, "T")) >= 2:
                     # Smooth double zero: q_pm = u * sqrt((s^2 - 1) * (diff_R / u^2))
                     inner = (s_inf * s_inf - 1) * (diff_R / (u * u))
+                    if not pari.issquare(inner.polcoef(0)):
+                        continue
                     q_inf = u * pari.sqrt(inner)
                 else:
-                    q_inf = pari.sqrt((s_inf * s_inf - 1) * diff_R)
+                    rad = (s_inf * s_inf - 1) * diff_R
+                    if not pari.issquare(rad.polcoef(0)):
+                        continue
+                    q_inf = pari.sqrt(rad)
                 P1m_inf = self._pm_from_s_q(s_inf, q_inf)
                 s4_inf, L1_inf = self._s4_lam_log_affine(P1m_inf)
                 rho_inf = (s4_inf - 4 * self.c_ht[1] * L1_inf**2) - (l2_inf - self.c_ht[2] * L2_inf**2)
@@ -1477,9 +1482,8 @@ def main() -> None:
                 _done = {(int(r["m"]), int(r["n"])) for r in _csv.DictReader(_f) if r.get("excluded") == "True"}
             jobs = [j for j in jobs if j not in _done]
     if args.cheapest_first:
-        def _v2(x: int) -> int:
-            return (x & -x).bit_length() - 1
-        jobs.sort(key=lambda mn: (_v2(2 * mn[0] * mn[1]), mn[0] * mn[0] + mn[1] * mn[1]))
+        jobs.sort(key=lambda mn: ((2 * mn[0] * mn[1] & -2 * mn[0] * mn[1]).bit_length() - 1,
+                                  mn[0] * mn[0] + mn[1] * mn[1]))
 
     def _on_timeout(job, outcome="timeout"):
         return {

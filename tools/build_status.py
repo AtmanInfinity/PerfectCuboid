@@ -126,11 +126,14 @@ def main(out):
     _overlay_excl(s_151_250, "data/census/t2_qc_c27_m101_200.csv", "t2_qc_c27")
     _overlay_excl(s_151_250, "data/census/t2_qc_c28_untried_m2_300.csv", "t2_qc_c27", m_lo=151, m_hi=250)
     _overlay_excl(s_151_250, "data/census/cross_qc_c28_untried_m2_300.csv", "cross_qc_c27", m_lo=151, m_hi=250)
+    _overlay_excl(s_151_250, "data/census/cross_qc_c29_166_133_m101_200.csv", "cross_qc_c27", m_lo=151, m_hi=250)
+    _overlay_excl(s_151_250, "data/census/t2_qc_c29_nearmiss_m201_300.csv", "t2_qc_c27", m_lo=151, m_hi=250)
     write(s_151_250, out / "status_m151_250.csv")
 
     s_251_300 = _status_251_300()
     _overlay_excl(s_251_300, "data/census/t2_qc_c28_untried_m2_300.csv", "t2_qc_c27", m_lo=251, m_hi=300)
     _overlay_excl(s_251_300, "data/census/cross_qc_c28_untried_m2_300.csv", "cross_qc_c27", m_lo=251, m_hi=300)
+    _overlay_excl(s_251_300, "data/census/t2_qc_c29_nearmiss_m201_300.csv", "t2_qc_c27", m_lo=251, m_hi=300)
     write(s_251_300, out / "status_m251_300.csv")
 
 
