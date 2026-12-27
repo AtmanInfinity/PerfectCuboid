@@ -35,7 +35,7 @@ sources:
   title: Reproduction commands
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/reproduce.md
   x-pc-path: docs/reproduce.md
-  x-pc-sha256: 5aaf8af22eb847ac658a40f656ec59dc110e3735c6d2fa886291ea2ff65c1651
+  x-pc-sha256: 27232fade0a501347e7d19c52c37d939d8b580f5808e4d11115eee3ea1729b30
 x-pc-scientific-status: COMPUTATIONAL
 ---
 

@@ -22,17 +22,17 @@
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "05d9ee31a034ba8d979a8fad397674d333accd92da9fe276307258a11f1be873"
+      "sha256": "ef0aa09e9e5da6224ffb83586b4329d111f498827dec61d9d5f92b0a90c7f4c5"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/provenance/prov.jsonld",
-      "sha256": "33ef59214dc95d8a6cd8f5fe08771d170eed3d900cf236d1a8e8cb239e1e91a9"
+      "sha256": "2be7c25bcad3de55c246daf21e9f813c1810c985c5f2d171b2be5cd25f88e7c2"
     },
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "b4006f6a9d41b1ec7a19e12cfae503bd4d587e68ffa37d5fcc494ce9d63f40e4"
+      "sha256": "76a809477b87d4bb1a101a6aa997d3ca869a29bedab2342df581e419faef9332"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -101,14 +101,14 @@
       "id": "program",
       "path": "docs/program.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/program.md",
-      "sha256": "08fa2b7b122c1333de4ef2f2c2e78124ff8a8ecb84c3b9bceed211eeb3a5e119",
+      "sha256": "b13e229386b0fc30cefb536e536fd3bf1f1b945c2419c4c5b604bcddaaca7c0a",
       "purpose": "Project aim, scientific status tags, work cycles, and open research directions."
     },
     {
       "id": "reproduce",
       "path": "docs/reproduce.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/reproduce.md",
-      "sha256": "5aaf8af22eb847ac658a40f656ec59dc110e3735c6d2fa886291ea2ff65c1651",
+      "sha256": "27232fade0a501347e7d19c52c37d939d8b580f5808e4d11115eee3ea1729b30",
       "purpose": "Exact software versions and commands to reproduce every recorded result."
     }
   ],
@@ -178,7 +178,7 @@
     {
       "id": "covering-census",
       "path": "src/covering_census.py",
-      "sha256": "0b554ce774f507645d9eaaee44a8ce9061783fd84515d40ae7dd0db332fb4a50",
+      "sha256": "bbf61d7dfbb45b0d7ca7346e9a0c998e6d95f85652e4cc3b38dfbf8cbfbbeee0",
       "category": "research",
       "invocation": "PYTHONPATH=src python3 src/covering_census.py OPEN.csv OUT.csv --processes 4 --timeout 30",
       "purpose": "PARI-free 5-curve coupled 2-Selmer sieve plus E_+, E_-, E_tr rank-0 covering-class exclusions."
@@ -194,7 +194,7 @@
     {
       "id": "lcert-census",
       "path": "src/lcert_census.py",
-      "sha256": "19c9adeb3e607dcf15cb775e67a59e0a504ac1e8f5af5aff1a4c9aecb3e0e02f",
+      "sha256": "4a1c41c2f3ce7fb1a25c9cc7b8ce8b60ea63c73e089185ee48775b845e0d59e2",
       "category": "research",
       "invocation": "PYTHONPATH=src python3 src/lcert_census.py JOBS.csv OUT.csv --processes 4",
       "purpose": "Certified central L(E, 1) partial-sum runner with explicit proved tail and rounding bounds."
@@ -1357,7 +1357,7 @@
   },
   "ledger_summary": {
     "path": "results/ledger.json",
-    "sha256": "c5b8c42163d203d7a7034875f7c5a4d911c918ffc6912e37d28b791e8f1d80d0",
+    "sha256": "dbbf5e29c93cf5ce4aafc30ef1fcd273a5a9b6daa1f21a85758122cdd69f1170",
     "total_results": 46,
     "latest_id": "R-046",
     "by_status": {
