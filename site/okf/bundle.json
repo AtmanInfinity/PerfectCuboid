@@ -94,7 +94,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "PROVED-LEAN",
-      "sha256": "51b10880948a03eca0e921c329e67258b8dc0cbc49e43a971ad78e068f2d04cb"
+      "sha256": "abc28b0f70ff043e538ccc486f3c5c3d4fe12c6ebfc400601dda6cbeac76c8b6"
     },
     {
       "id": "concepts/review-protocol",

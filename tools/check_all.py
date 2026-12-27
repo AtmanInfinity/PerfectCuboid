@@ -33,6 +33,15 @@ CHECKS = [
 ]
 
 
+def _with_active_python(cmd: list[str]) -> list[str]:
+    py = sys.executable
+    if cmd[0] == "python3":
+        return [py, *cmd[1:]]
+    if cmd[0] == "sh" and len(cmd) == 3 and cmd[1] == "-c":
+        return ["sh", "-c", cmd[2].replace("python3 ", f"{py} ")]
+    return cmd
+
+
 def main(argv: list[str]) -> int:
     use_xdist = importlib.util.find_spec("xdist") is not None
     keep_going = "--keep-going" in argv
@@ -42,6 +51,7 @@ def main(argv: list[str]) -> int:
             continue
         if name == "tests" and use_xdist:
             cmd = ["sh", "-c", "PYTHONPATH=src python3 -m pytest -q -n auto tests"]
+        cmd = _with_active_python(cmd)
         r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, check=False)
         tail = (r.stdout + r.stderr).strip().splitlines()[-1:] or [""]
         print(f"{'ok  ' if r.returncode == 0 else 'FAIL'} {name}: {tail[0]}")
