@@ -416,13 +416,14 @@ def _shifted(g, a, j):
     if hit is None or hit[0] is not g:
         c, nz, v = _gp(g.pari, "shift_nzv")(g.pari(g.c), g.pari(a), j, g.pari(g.p), g.N)
         vals = [int(b) if flag else None for flag, b in zip(nz, v)]
-        hit = (g, c, vals, None, None, False)
+        hit = (g, c, vals, None, None, None, False)
         _SHIFT_MEMO[key] = hit
     return hit
 
 
 def _shifted_with_tail(g, a, j):
-    """As _shifted, also lazily caching tail_evals and tail_worst (for k >= 1) for base-delta0 targets."""
+    """As _shifted, also lazily caching tail_evals, tail_worst, and k>=1 Strassmann summary
+    (t_min_val, t_max_idx, t_zero_min_prec) for base-delta0 targets."""
     key = (id(g), a, j)
     hit = _SHIFT_MEMO.get(key)
     if hit is None or hit[0] is not g:
@@ -431,24 +432,81 @@ def _shifted_with_tail(g, a, j):
         has_tail = False
         td = None
         tw = None
+        tstr = None
     else:
-        _, c, vals, td, tw, has_tail = hit
+        _, c, vals, td, tw, tstr, has_tail = hit
     if not has_tail:
         s = g.s + j
         sn, sd = s.numerator, s.denominator
+        p = g.p
         worst = None
+        t_min = None
+        t_max_i = None
+        t_zprec = 10**9
         for k in range(1, len(vals)):
             vk = vals[k]
             if vk is None:
+                zp = int(g.pari.padicprec(c[k], p))
+                t_zprec = min(t_zprec, zp)
                 continue
             t = sn * k - sd * vk
             if worst is None or t > worst:
                 worst = t
+            if t_min is None or vk < t_min:
+                t_min = vk
+                t_max_i = k
+            elif vk == t_min:
+                t_max_i = k
         tw = worst
-        td = _gp(g.pari, "tail_evals")(c, g.p)
-        hit = (g, c, vals, td, tw, True)
+        tstr = (t_min, t_max_i, t_zprec)
+        td = _gp(g.pari, "tail_evals")(c, p)
+        hit = (g, c, vals, td, tw, tstr, True)
         _SHIFT_MEMO[key] = hit
     return hit
+
+
+def strassmann_shift_base(g, a, j):
+    """Zero-allocation strassmann_err(p, shift(g, a, j)) for g = shift_base - shift_delta0 (e == 0).
+    Returns (cnt, why, info) where info = (h0, h1, v1, vmin, td) when cnt is not None."""
+    base = g.shift_base
+    pari, p, N = g.pari, g.p, g.N
+    a_i, j_i = int(a), int(j)
+    _, base_c, base_vals, td, tw, (t_min, t_max_i, t_zprec), _ = _shifted_with_tail(base, a_i, j_i)
+    h0 = base_c[0] - g.shift_delta0
+    v0 = None if h0 == 0 else int(pari.valuation(h0, p))
+    if v0 is None:
+        vmin = t_min
+    elif t_min is None:
+        vmin = v0
+    else:
+        vmin = min(t_min, v0)
+    if vmin is None:
+        return None, "all zero", None
+    gsn, gsd = g.s.numerator, g.s.denominator
+    gbn, gbd = g.b.numerator, g.b.denominator
+    if gsn * N * gbd + gbn * gsd <= vmin * gsd * gbd:
+        return None, f"tail error not above {vmin}", None
+    if v0 is None and int(pari.padicprec(h0, p)) <= vmin:
+        return None, f"coefficient 0 not known above {vmin}", None
+    if t_zprec <= vmin:
+        return None, "coefficient not known above vmin", None
+    # b_new after _check_head on k = 0 vs cached tail_worst tw (slope s_new = g.s + j_i)
+    snew_n = gsn + j_i * gsd
+    if v0 is not None:
+        t0 = -gsd * v0
+        worst = t0 if tw is None or t0 > tw else tw
+    else:
+        worst = tw
+    if worst is not None and worst * gbd + gsd * gbn > 0:
+        bnew_n, bnew_d = -worst, gsd
+    else:
+        bnew_n, bnew_d = gbn, gbd
+    if snew_n * N * bnew_d + bnew_n * gsd <= vmin * gsd * bnew_d:
+        return None, "tail envelope", None
+    cnt = t_max_i if (t_min is not None and t_min == vmin) else 0
+    v1 = base_vals[1] if len(base_vals) > 1 else None
+    h1 = base_c[1] if N > 1 else None
+    return cnt, "ok", (h0, h1, v1, vmin, td)
 
 
 def shift(g, a, j):
@@ -469,7 +527,7 @@ def shift(g, a, j):
     if base is not None:
         # g = base - delta0 (constant): by linearity g(a + p^j U) = base(a + p^j U) - delta0, and only
         # the constant coefficient changes; base's shifts, valuations, tail_evals and tail_worst are shared
-        _, base_c, base_vals, td, tw, _ = _shifted_with_tail(base, a_i, j_i)
+        _, base_c, base_vals, td, tw, _, _ = _shifted_with_tail(base, a_i, j_i)
         h = list(base_c)
         h0 = h[0] - g.shift_delta0
         h[0] = h0
@@ -488,7 +546,7 @@ def shift(g, a, j):
         out.err = tail_err
         out._tail_evals = td
         return out
-    _, base_c, base_vals, _, _, _ = _shifted(g, a_i, j_i)
+    _, base_c, base_vals, _, _, _, _ = _shifted(g, a_i, j_i)
     h = list(base_c)
     tail_err = _TailErr(g.s * N + g.b, j_i)
     out = BSeries(pari, p, h, s_new, b_new, 0, _vals=base_vals)

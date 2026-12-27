@@ -33,6 +33,7 @@ from bseries import (
     refit_pos,
     shift,
     sqrt1p_coeff,
+    strassmann_shift_base,
 )
 from covering_qc import CoveringQC, build_W_targets
 
@@ -374,26 +375,41 @@ def verify_roots(p, g, j_max=6):
     out = []
     zero_digits = _gp(pari, "zero_digits")
     zero_digits_tail = _gp(pari, "zero_digits_tail")
+    has_base = getattr(g, "shift_base", None) is not None and g.e == 0
 
     def rec(a, j):
-        h = shift(g, a, j)
-        cnt, why = strassmann_err(p, h)
-        if cnt is None:
-            raise ValueError(f"class {a} mod p^{j}: {why}")
-        if cnt == 0:
-            return
-        if cnt == 1 and j > 0:
-            out.append((a, j))
-            return
-        if j >= j_max:
-            raise ValueError(f"class {a} mod p^{j}: {cnt} roots not separated")
-        vmin = min(v for v in h.head_vals() if v is not None)
-        td = getattr(h, "_tail_evals", None)
-        if td is not None:
-            digits = zero_digits_tail(h.c[0], td, p, vmin)
+        if has_base:
+            cnt, why, info = strassmann_shift_base(g, a, j)
+            if cnt is None:
+                raise ValueError(f"class {a} mod p^{j}: {why}")
+            if cnt == 0:
+                return
+            if cnt == 1 and j > 0:
+                out.append((a, j))
+                return
+            if j >= j_max:
+                raise ValueError(f"class {a} mod p^{j}: {cnt} roots not separated")
+            h0, _, _, vmin, td = info
+            digits = zero_digits_tail(h0, td, p, vmin)
         else:
-            pc = getattr(h, "_pari_c", None)
-            digits = zero_digits(pari(h.c) if pc is None else pc, p, vmin)
+            h = shift(g, a, j)
+            cnt, why = strassmann_err(p, h)
+            if cnt is None:
+                raise ValueError(f"class {a} mod p^{j}: {why}")
+            if cnt == 0:
+                return
+            if cnt == 1 and j > 0:
+                out.append((a, j))
+                return
+            if j >= j_max:
+                raise ValueError(f"class {a} mod p^{j}: {cnt} roots not separated")
+            vmin = min(v for v in h.head_vals() if v is not None)
+            td = getattr(h, "_tail_evals", None)
+            if td is not None:
+                digits = zero_digits_tail(h.c[0], td, p, vmin)
+            else:
+                pc = getattr(h, "_pari_c", None)
+                digits = zero_digits(pari(h.c) if pc is None else pc, p, vmin)
         for d in digits:
             rec(a + int(d) * p**j, j + 1)
     try:
@@ -412,88 +428,109 @@ def refine_for_k(p, g, Ls, logGs, a, j, j_max=12):
     ls_t = tuple(Ls)
     lgs_t = tuple(logGs)
     ls_key = tuple(id(L) for L in ls_t) + tuple(id(lg) for lg in lgs_t)
+    has_base = getattr(g, "shift_base", None) is not None and g.e == 0
     vlgs = None
     needs = None
     while True:
         hit = _K_CLASS_CACHE.get((ls_key, a, j))
         if hit is not None and hit[0] == ls_t and hit[1] == lgs_t:
-            return a, j, list(hit[2])
-        if vlgs is None:
-            vlgs = [int(pari.valuation(lg, p)) for lg in lgs_t]
-            needs = [vlg + 2 for vlg in vlgs]
-        ok = True
-        ks = []
-        for L, lg, vlg, need in zip(ls_t, lgs_t, vlgs, needs):
-            if _env_lin_lt(L.s, L.b, L.N, need - j) or _env_lin_lt(L.s, L.b, 1, need - j):
-                ok = False
-                break
-            h = shift(L, a, j)
-            h_vals = h.head_vals()
-            if _lt_frac_int(h.err.base, need) or _env_lin_lt(h.s, h.b, 1, need):
-                ok = False
-                break
-            if h.e == 0:
-                if _env_lin_lt(h.s, h.b, h.N, need):
+            if hit[2] is not None:
+                return a, j, list(hit[2])
+            ok = False
+        else:
+            if vlgs is None:
+                vlgs = [int(pari.valuation(lg, p)) for lg in lgs_t]
+                needs = [vlg + 2 for vlg in vlgs]
+            ok = True
+            ks = []
+            for L, lg, vlg, need in zip(ls_t, lgs_t, vlgs, needs):
+                if _env_lin_lt(L.s, L.b, L.N, need - j) or _env_lin_lt(L.s, L.b, 1, need - j):
                     ok = False
                     break
-            elif h.env_min_from(h.N) < need:
-                ok = False
-                break
-            bad_head = False
-            for n_idx in range(1, h.N):
-                vn = h_vals[n_idx]
-                if vn is None:
-                    cn = h.c[n_idx]
-                    if str(pari.type(cn)) == "t_PADIC" and int(pari.padicprec(cn, p)) < need:
+                h = shift(L, a, j)
+                h_vals = h.head_vals()
+                if _lt_frac_int(h.err.base, need) or _env_lin_lt(h.s, h.b, 1, need):
+                    ok = False
+                    break
+                if h.e == 0:
+                    if _env_lin_lt(h.s, h.b, h.N, need):
+                        ok = False
+                        break
+                elif h.env_min_from(h.N) < need:
+                    ok = False
+                    break
+                bad_head = False
+                for n_idx in range(1, h.N):
+                    vn = h_vals[n_idx]
+                    if vn is None:
+                        cn = h.c[n_idx]
+                        if str(pari.type(cn)) == "t_PADIC" and int(pari.padicprec(cn, p)) < need:
+                            bad_head = True
+                            break
+                    elif vn < need:
                         bad_head = True
                         break
-                elif vn < need:
-                    bad_head = True
+                if bad_head:
+                    ok = False
                     break
-            if bad_head:
-                ok = False
-                break
-            # the constant term is known to absolute precision min(its own precision, the tail error);
-            # k mod p^2 needs the quotient to 2 digits, and "not integral" needs its valuation exact
-            # (review of 2026-12-23: the first version did not check this)
-            c0 = h.c[0]
-            known = min(int(pari.padicprec(c0, p)), math.floor(h.err[0]))
-            if c0 != 0 and int(pari.valuation(c0, p)) < vlg:          # k not integral
-                if known <= int(pari.valuation(c0, p)):
-                    raise ValueError("ord(k) < 0 not proved: constant term not known beyond its valuation")
-                ks.append(None)
-            elif known - vlg < 2:
-                raise ValueError(f"k not known mod p^2: constant term known to p^{known}, ord(logG) = {vlg}")
-            else:
-                kv = (c0 + padic_zero(pari, p, known)) / lg
-                # the quotient's own precision covers that of logG too (second review of 2026-12-23)
-                if int(pari.padicprec(kv, p)) < 2:
-                    raise ValueError("k not known mod p^2: quotient (or logG) not known to two digits")
-                ks.append(int(pari.lift(kv + padic_zero(pari, p, 2))) % p**2)
-        if ok:
-            _K_CLASS_CACHE[(ls_key, a, j)] = (ls_t, lgs_t, list(ks))
-            return a, j, ks
+                # the constant term is known to absolute precision min(its own precision, the tail error);
+                # k mod p^2 needs the quotient to 2 digits, and "not integral" needs its valuation exact
+                # (review of 2026-12-23: the first version did not check this)
+                c0 = h.c[0]
+                known = min(int(pari.padicprec(c0, p)), math.floor(h.err[0]))
+                if c0 != 0 and int(pari.valuation(c0, p)) < vlg:          # k not integral
+                    if known <= int(pari.valuation(c0, p)):
+                        raise ValueError("ord(k) < 0 not proved: constant term not known beyond its valuation")
+                    ks.append(None)
+                elif known - vlg < 2:
+                    raise ValueError(f"k not known mod p^2: constant term known to p^{known}, ord(logG) = {vlg}")
+                else:
+                    kv = (c0 + padic_zero(pari, p, known)) / lg
+                    # the quotient's own precision covers that of logG too (second review of 2026-12-23)
+                    if int(pari.padicprec(kv, p)) < 2:
+                        raise ValueError("k not known mod p^2: quotient (or logG) not known to two digits")
+                    ks.append(int(pari.lift(kv + padic_zero(pari, p, 2))) % p**2)
+            if ok:
+                _K_CLASS_CACHE[(ls_key, a, j)] = (ls_t, lgs_t, list(ks))
+                return a, j, ks
+            _K_CLASS_CACHE[(ls_key, a, j)] = (ls_t, lgs_t, None)
         if j >= j_max:
             raise ValueError(f"k not constant by depth {j_max}")
         # Since (a, j) holds a unique root, one Hensel step predicts the next digit d mod p;
         # we verify strassmann_err == 1 directly and fall back to scanning all p digits otherwise.
-        h = shift(g, a, j)
-        cnt, _ = strassmann_err(p, h)
         nxt = []
-        if cnt == 1:
-            vals = h.head_vals()
-            vmin = min(v for v in vals if v is not None)
-            if len(vals) > 1 and vals[1] == vmin:
-                pv = pari(p) ** vmin
-                h0 = h.c[0] / pv
-                h1 = h.c[1] / pv
-                if int(pari.padicprec(h0, p)) >= 1 and int(pari.padicprec(h1, p)) >= 1:
-                    d = int(pari.lift((-h0 / h1) + padic_zero(pari, p, 1))) % p
-                    cand = a + d * p**j
-                    if strassmann_err(p, shift(g, cand, j + 1))[0] == 1:
-                        nxt = [cand]
-        if not nxt:
-            nxt = [a + d * p**j for d in range(p) if strassmann_err(p, shift(g, a + d * p**j, j + 1))[0] == 1]
+        if has_base:
+            cnt, _, info = strassmann_shift_base(g, a, j)
+            if cnt == 1:
+                h0_raw, h1_raw, v1, vmin, _ = info
+                if v1 == vmin:
+                    pv = pari(p) ** vmin
+                    h0 = h0_raw / pv
+                    h1 = h1_raw / pv
+                    if int(pari.padicprec(h0, p)) >= 1 and int(pari.padicprec(h1, p)) >= 1:
+                        d = int(pari.lift((-h0 / h1) + padic_zero(pari, p, 1))) % p
+                        cand = a + d * p**j
+                        if strassmann_shift_base(g, cand, j + 1)[0] == 1:
+                            nxt = [cand]
+            if not nxt:
+                nxt = [a + d * p**j for d in range(p) if strassmann_shift_base(g, a + d * p**j, j + 1)[0] == 1]
+        else:
+            h = shift(g, a, j)
+            cnt, _ = strassmann_err(p, h)
+            if cnt == 1:
+                vals = h.head_vals()
+                vmin = min(v for v in vals if v is not None)
+                if len(vals) > 1 and vals[1] == vmin:
+                    pv = pari(p) ** vmin
+                    h0 = h.c[0] / pv
+                    h1 = h.c[1] / pv
+                    if int(pari.padicprec(h0, p)) >= 1 and int(pari.padicprec(h1, p)) >= 1:
+                        d = int(pari.lift((-h0 / h1) + padic_zero(pari, p, 1))) % p
+                        cand = a + d * p**j
+                        if strassmann_err(p, shift(g, cand, j + 1))[0] == 1:
+                            nxt = [cand]
+            if not nxt:
+                nxt = [a + d * p**j for d in range(p) if strassmann_err(p, shift(g, a + d * p**j, j + 1))[0] == 1]
         if len(nxt) != 1:
             raise ValueError(f"root not isolated in a unique sub-class at depth {j + 1}: {len(nxt)}")
         a, j = nxt[0], j + 1

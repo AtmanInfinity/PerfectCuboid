@@ -2996,12 +2996,12 @@
         {
           "kind": "script",
           "path": "src/covering_qc_series.py",
-          "sha256": "2f32046d8f33a345f0d93ca57ffaa72696b557f28a75488c2c680145e48413d5"
+          "sha256": "e933bcb1557e6689c687f47c240e8435110a5f98270c1d69ea0de2cb0255d3e9"
         },
         {
           "kind": "script",
           "path": "src/bseries.py",
-          "sha256": "4ae832d501ba27ec5780f3e7b9b6ffa1a6fec058deeaa6c0da7aaad348e64c21"
+          "sha256": "0574f520cdba0dbd900d9d84fe3957b056379f6da38ae3eb5487b17b04f674fb"
         },
         {
           "kind": "script",
@@ -3278,12 +3278,12 @@
         {
           "kind": "script",
           "path": "src/covering_qc_series.py",
-          "sha256": "2f32046d8f33a345f0d93ca57ffaa72696b557f28a75488c2c680145e48413d5"
+          "sha256": "e933bcb1557e6689c687f47c240e8435110a5f98270c1d69ea0de2cb0255d3e9"
         },
         {
           "kind": "script",
           "path": "src/bseries.py",
-          "sha256": "4ae832d501ba27ec5780f3e7b9b6ffa1a6fec058deeaa6c0da7aaad348e64c21"
+          "sha256": "0574f520cdba0dbd900d9d84fe3957b056379f6da38ae3eb5487b17b04f674fb"
         },
         {
           "kind": "script",
