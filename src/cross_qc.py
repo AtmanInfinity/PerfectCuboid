@@ -650,10 +650,8 @@ class _BasePoleQC:
         m = m_use if m_use is not None else int(pari.ellcard(Em, self.p))
         R = pari.ellmul(Em, Pm, m) if m > 1 else Pm
         L, G = self.S[i]
-        t_val = -R[0] / R[1]
-        if str(pari.type(t_val)) in ("t_INT", "t_FRAC"):
-            t_val = t_val + padic_zero(pari, self.p, self.prec + 4)
-        z = pari.subst(pari.truncate(L), "t", t_val)
+        from qc_eval import eval_formal_log_qp
+        z = eval_formal_log_qp(pari, L, -R[0] / R[1], self.p, self.prec, var="t")
         ps = (2 * Pm[1] + Em[0] * Pm[0] + Em[2]) if m == 2 else psi(pari, Em, m, Pm)
         if str(pari.type(z)) == "t_SER" and int(pari.valuation(z, "T")) > 0:
             a, b = int(pari.valuation(z, "T")), int(pari.valuation(ps, "T"))
@@ -1471,6 +1469,14 @@ def main() -> None:
                     help="skip fibers already marked excluded=True in out_csv")
     ap.add_argument("--cheapest-first", action="store_true",
                     help="sort fibers by v2(2*m*n) then m^2+n^2 (lowest open rate first)")
+    ap.add_argument(
+        "--max-consecutive-failures",
+        "--max-failures-in-a-row",
+        dest="max_failures_in_a_row",
+        type=int,
+        default=10,
+        help="abort after this many consecutive failures/timeouts (default: 10)",
+    )
     add_run_control_args(ap)
     args = parse_args_with_config(ap)
     jobs = apply_common_filters(
@@ -1485,8 +1491,8 @@ def main() -> None:
                 _done = {(int(r["m"]), int(r["n"])) for r in _csv.DictReader(_f) if r.get("excluded") == "True"}
             jobs = [j for j in jobs if j not in _done]
     if args.cheapest_first:
-        jobs.sort(key=lambda mn: ((2 * mn[0] * mn[1] & -2 * mn[0] * mn[1]).bit_length() - 1,
-                                  mn[0] * mn[0] + mn[1] * mn[1]))
+        from qc_eval import cheapest_first_key
+        jobs.sort(key=cheapest_first_key)
 
     def _on_timeout(job, outcome="timeout"):
         return {
@@ -1504,6 +1510,7 @@ def main() -> None:
         processes=default_processes(args.processes, mem_per_worker_gb=1.0),
         deadline=args.timeout, on_timeout=_on_timeout, progress=5,
         weight=weight, capacity=args.memory_gb,
+        max_failures_in_a_row=args.max_failures_in_a_row,
         **run_control_kwargs(args),
     )
 

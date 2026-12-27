@@ -75,6 +75,7 @@ def certified_rows():
                     yield t.name, r
 
 
+@pytest.mark.slow
 def test_stored_certificates_survive_exact_bounds(pari):
     rows = list(certified_rows())
     assert len(rows) >= 1400

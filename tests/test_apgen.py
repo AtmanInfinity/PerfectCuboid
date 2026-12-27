@@ -45,6 +45,7 @@ def test_roots_found_for_all_test_curves(pari):
         assert short_model_roots(pari, pari.ellminimalmodel(curve(pari, m, n, c)))[0] == "-r"
 
 
+@pytest.mark.slow
 @pytest.mark.parametrize("lo", [10**8, 2 * 10**9, 4 * 10**9 - 3000])
 def test_large_primes(pari, lo):
     for m, n, c in CURVES[:2]:

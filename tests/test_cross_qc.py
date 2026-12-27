@@ -121,6 +121,7 @@ def test_cross_qc_positive_control_euler_brick_11_2(pari) -> None:
     assert (1, 3, 2, 2) in res["survivors"]
 
 
+@pytest.mark.slow
 def test_cross_qc_and_dual_t2_live_replays(pari) -> None:
     """Live replay of one CrossQC exclusion ((104, 23)) and one DualT2QC exclusion ((109, 38))."""
     U1, V1, W1 = sides(104, 23)

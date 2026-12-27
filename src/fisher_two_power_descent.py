@@ -43,24 +43,6 @@ class TwoIsogenySelmerResult:
     rank_upper_bound: int
 
 
-def _squarefree_part(n: int) -> int:
-    """Return the signed squarefree part of nonzero integer n."""
-    if n == 0:
-        raise ValueError("zero has no squarefree part")
-    sign = -1 if n < 0 else 1
-    m = abs(n)
-    out = 1
-    d = 2
-    while d * d <= m:
-        while m % (d * d) == 0:
-            m //= d * d
-        if m % d == 0:
-            out *= d
-            m //= d
-        d += 1 if d == 2 else 2
-    return sign * out * m
-
-
 def _prime_factors(n: int, pari) -> list[int]:
     """Return sorted distinct prime divisors of |n|."""
     if n == 0:
@@ -260,3 +242,47 @@ def is_perfect_square(n: int) -> bool:
 
 def _is_coprime(x: int, y: int) -> bool:
     return gcd(x, y) == 1
+
+
+def main() -> None:
+    """CLI entrypoint for exact Level-1 2-isogeny descent (default: (65, 12) E_r^(795795))."""
+    import argparse
+    import json
+
+    from cypari2 import Pari
+
+    ap = argparse.ArgumentParser(description="Independent Fisher Level-1 2-isogeny descent verifier.")
+    ap.add_argument("--a", type=int, default=None, help="curve coefficient a in y^2 = x^3 + a x^2 + b x")
+    ap.add_argument("--b", type=int, default=None, help="curve coefficient b in y^2 = x^3 + a x^2 + b x")
+    ap.add_argument("--json", action="store_true", help="emit machine-readable JSON")
+    args = ap.parse_args()
+
+    pari = Pari()
+    if args.a is not None and args.b is not None:
+        res = two_isogeny_selmer(args.a, args.b, pari)
+        label = f"E(a={args.a}, b={args.b})"
+    else:
+        res = verify_65_12_level1(pari)
+        label = "(65, 12) E_r^(795795)"
+
+    payload = {
+        "curve": label,
+        "dim_phi": res.dim_phi,
+        "dim_phi_hat": res.dim_phi_hat,
+        "rank_upper_bound_level1": res.rank_upper_bound,
+        "len_sel_phi": len(res.sel_phi),
+        "sel_phi_hat": list(res.sel_phi_hat),
+        "support_primes": list(res.support_primes),
+    }
+    if args.json:
+        print(json.dumps(payload, indent=2))
+    else:
+        print(
+            f"{label}: dim Sel^(phi)={res.dim_phi} (|Sel|={len(res.sel_phi)}), "
+            f"dim Sel^(phi_hat)={res.dim_phi_hat} ({list(res.sel_phi_hat)}), "
+            f"level-1 rank<= {res.rank_upper_bound}"
+        )
+
+
+if __name__ == "__main__":
+    main()
