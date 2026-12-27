@@ -21,6 +21,7 @@ CHECKS = [
                                                  "python3 tools/build_results_page.py >/dev/null && "
                                                  "cmp -s /tmp/results.before site/results.md")]),
     ("census docs and figures are up to date", ["python3", "tools/check_census_sync.py"]),
+    ("release metadata is in sync", ["python3", "tools/check_release_sync.py"]),
     ("discovery surfaces are up to date", ["python3", "tools/build_discovery.py", "--check"]),
     ("semantic validation", ["python3", "tools/check_semantics.py"]),
     ("REUSE licensing", ["reuse", "lint"]),

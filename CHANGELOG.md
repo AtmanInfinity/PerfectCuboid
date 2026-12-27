@@ -8,6 +8,50 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-27
+
+### Added
+
+- Cycle 28–29 census closures (`101–200`: `5,967 / 6,116` closed, `149` open; `201–300`:
+  `9,612 / 10,125` closed, `513` open; `101–300` total: `15,579 / 16,241` closed, `662` open;
+  awaiting independent review before ledger entry).
+- Seven new Lean 4 proof modules (`E2bTorsionExt.lean`, `FiberFilters.lean`,
+  `CrossQCSoundness.lean`, `FiberClosureTemplate.lean`, `FisherDescentCert.lean`,
+  `MWSieveSoundness.lean`, `TwoTorsionRankBound.lean`; zero `sorry`/`admit`, standard axioms only).
+- Clean-room speed and verification helpers: `src/lcert/apverify.c`, `src/omega_set_fast.py`,
+  `src/qc_eval.py`, `src/t2_qc_fast.py`, `src/covering_qc_fast.py`, `src/bielliptic_qc_fast.py`,
+  `src/padic_height_safe.py`, `src/generator_cache.py`, and `tools/run_batch.py`.
+- Fisher 2-power-isogeny descent modules: `src/pari_descent_adapter.py`,
+  `src/fisher_two_power_descent.py` (Levels 1–2), `src/fisher_ct_pairing.py` (Theorem 3.1 CT
+  pairing on `Sel^(2)`), and `src/fisher_2power_tower.py` (Stages 1–3 conic/quadric tower, Stage 2
+  LLL reduction, Stage 4 `C_4` builder from `L`-conic parametrization, Theorem 5 dual quadric
+  solver over `Q`, and Sylvester-resultant odd-prime local point finder).
+- Automated pre-push and pre-release gates: `tools/check_census_sync.py` and
+  `tools/check_release_sync.py` wired into `tools/check_all.py`.
+- Release notes `docs/releases/v0.8.0.md` and post `site/_posts/2026-12-27-release-v0-8-0.md`.
+
+### Fixed
+
+- Fixed trailing-underscore label matching in `tools/make_site_figures.py` (`t2_qc_` / `cross_qc_`
+  → `t2_qc` / `cross_qc`), reconciling 30 Cycle 28–29 closures in `101–200` (`5,937 / 179` →
+  `5,967 / 149`, matching `tools/build_status.py` and `tools/fiber_history.py`).
+- Fixed `tools/fiber_history.py --cheapest-first` ordering preservation (`preserve_order`).
+- Reconciled `README.md`, `site/index.md`, `site/census.md`, all 7 census SVGs, and discovery
+  surfaces with `tools/build_status.py`.
+
+## [0.7.0] - 2026-12-27
+
+### Added
+
+- Cycle 27 census extension (`2–100`: `2,039 / 2,040` unconditionally re-proved, `1` conditional
+  `(65, 12)` `e_tr`; `101–200`: `5,910 / 6,116`, `206` open; `201–300`: `9,428 / 10,125`, `697`
+  open, `0` not started).
+- Adaptive fiber-by-method relationship graph (`tools/fiber_history.py`,
+  `tests/test_fiber_history.py`).
+- Literature review `reports/literature/2026-12-27-euclidean-tensor-geometry.md`.
+- Pre-push and release checklist in `docs/conventions/releases.md` and `AGENTS.md` rule 13.
+- Release notes `docs/releases/v0.7.0.md` and post `site/_posts/2026-12-27-release-v0-7-0.md`.
+
 ## [0.6.0] - 2026-12-26
 
 ### Added

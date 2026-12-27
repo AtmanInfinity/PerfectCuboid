@@ -22,7 +22,7 @@
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "9f45cd5313d8593bc7549309edbe2fed3da610efcf94bc781f03f576c20ff206"
+      "sha256": "9817695318e2a9af57fa5712da9d131c084dfe63070893e6f8d92bcd866ca5e2"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
@@ -32,7 +32,7 @@
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "cf8c9a9a5d38ff7815d7fa62233e36928d48aacabcc8d798e007aa5bf9d4a4fa"
+      "sha256": "fceb3c92d061310f11595702cb5a9c7ce961ed94cdcfb43a18b95b220ff332ef"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -140,6 +140,10 @@
         "command": "python3 tools/check_census_sync.py"
       },
       {
+        "name": "release metadata is in sync",
+        "command": "python3 tools/check_release_sync.py"
+      },
+      {
         "name": "discovery surfaces are up to date",
         "command": "python3 tools/build_discovery.py --check"
       },
@@ -206,7 +210,7 @@
     {
       "id": "check-all",
       "path": "tools/check_all.py",
-      "sha256": "285915ceb9223369b8969e6b9a32507af5f7528220eeefcfbf766196914a195a",
+      "sha256": "c959d753e732b799181fedd6ab3fdb3f149e1cccde542aa1ae074fcb0400c27d",
       "category": "verification",
       "invocation": "python3 tools/check_all.py",
       "purpose": "Master CI verification suite checking layout, reports, ledger, novelty gate, generated pages/surfaces, semantics, REUSE licensing, data package, lint, commits, and pytest."
