@@ -150,3 +150,44 @@ def test_65_12_c3_xi3_minus6(pari):
     assert ft.find_local_point_qi(Az, Bz, 3) is not None
 
 
+@pytest.mark.slow
+def test_65_12_stage4_conic_over_L(pari):
+    """(65, 12) E_r^(795795): exact Stage 4 conic solution over L = Q(sqrt(58035741841))."""
+    g_tw = 795795
+    a65, b65 = -25465440 * g_tw, -202235731763521 * g_tw * g_tw
+    s1 = ft.stage1_from_xi1(a65, b65, -58035741841, pari)
+    assert s1 is not None
+    s2 = ft.stage2_from_stage1(s1, -28441922, pari)
+    assert s2 is not None
+    red = ft.reduce_stage2_forms(s2, pari, p_scale=(2521, 5641), q_scale=(5641, 2521))
+
+    dL = 58035741841
+    y = pari.Mod(pari("y"), f"y^2 - {dL}")
+    eps = y / 2521
+    alpha = pari.Mod(pari("13769681/3 + (11/3)*y"), f"y^2 - {dL}")
+    gamma = pari.Mod(pari("-39331/18220 + (1/18220)*y"), f"y^2 - {dL}")
+    c_sym, d_sym = pari("c"), pari("d")
+    lhs = (red.p1[0] * c_sym**2 + red.p1[1] * c_sym * d_sym + red.p1[2] * d_sym**2) - eps * (
+        red.p2[0] * c_sym**2 + red.p2[1] * c_sym * d_sym + red.p2[2] * d_sym**2
+    )
+    assert (lhs - (-6 * alpha * (c_sym + gamma * d_sym) ** 2)) == 0
+
+    L = pari.bnfinit(pari(f"y^2 - {dL}"), 1)
+    rhs = pari.Mod(pari("-12425997597936 - (4313440594736/2521)*y"), f"y^2 - {dL}")
+    rel = pari.rnfisnorminit(L, pari("x^2 - 23020921"))
+    sol = pari.rnfisnorm(rel, rhs)
+    assert int(sol[1]) == 1
+    u0 = pari.polcoef(sol[0].lift(), 0)
+    v0 = pari.polcoef(sol[0].lift(), 1) / (4 * 17 * 257)
+    qA = pari.Mod(pari("3784021 - (242563/2521)*y"), f"y^2 - {dL}")
+    qB = pari.Mod(pari("32551152 + (248204/2521)*y"), f"y^2 - {dL}")
+    qC = pari.Mod(pari("-7326026 + (597946/2521)*y"), f"y^2 - {dL}")
+    th0 = (u0 - qB * v0) / (2 * qA)
+    ps0 = v0
+    assert (qA * th0**2 + qB * th0 * ps0 + qC * ps0**2 - alpha) == 0
+    # Only {2, 5, 13, 17, 53, 257} can contribute to Theta_4(-58035741841, 15051205).
+    for p in (3, 7, 11, 2521, 5641):
+        assert int(pari.kronecker(15051205, p)) == 1
+
+
+
