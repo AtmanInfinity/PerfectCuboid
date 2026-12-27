@@ -24,7 +24,7 @@
   },
   "codemeta": {
     "path": "codemeta.json",
-    "sha256": "ebbb2294fd1bf30ce4402fbc7fe7091ba6ed38ce0d01af12ba74ad5249ecffca"
+    "sha256": "42172c41078c758b648bdca8271e4d87457cb87f6521068e54433069212ce20e"
   },
   "sbom": {
     "path": "site/sbom.cdx.json",
@@ -94,7 +94,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "PROVED-LEAN",
-      "sha256": "cf03211bd63337f95c7d44a9562276df4f6262789095392e42088bf101112be4"
+      "sha256": "5d2dbeba06d28ffa6b2476470abff4f6729eead361410a6d4b904f068f3deb5e"
     },
     {
       "id": "concepts/review-protocol",
@@ -114,7 +114,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "GOVERNANCE",
-      "sha256": "b3ada8e6aafd80412526db005cf4dbbb4b54384592a95e8baa32a2b426d536fa"
+      "sha256": "99de3263a4ea377df2ae818037d1b28d34fc045204525abaa321ec2b45480fe4"
     },
     {
       "id": "concepts/agent-citizenship",
