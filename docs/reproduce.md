@@ -364,7 +364,13 @@ deciles. Reports any 100%-pure single-method classes, top open-rate skews (`|z|`
 Auto-discovers all per-method CSVs and `fiber_census_*.json` files in `data/census/` and
 `data/lvalues/` across all bands, joins every attempt (status, failure reason, runtime, detail,
 source file, git date), computes method scorecards and overlap/complement graphs, and exports
-cycle-ready `--open` / conditional-only fiber CSVs.
+cycle-ready `--open` / conditional-only / `--write-jobs` fiber CSVs.
+
+Cycle workflow: start each cycle by exporting the target band's open and conditional-only lists
+(`--band <B> --write-open ... --write-conditional ...`) and untried/timeout job lists
+(`--write-jobs <METHOD> --skip-tried` or `--only-status timeout`); end each cycle by running
+`python3 tools/fiber_history.py --json` and `pytest tests/test_fiber_history.py` so schema drift
+and method-efficiency shifts are caught right away.
 
 ## Proofs
 
