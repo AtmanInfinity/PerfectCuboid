@@ -63,6 +63,7 @@ if __name__ == "__main__":
         add_run_control_args,
         apply_common_filters,
         default_processes,
+        parse_args_with_config,
         run_control_kwargs,
     )
 
@@ -82,7 +83,7 @@ if __name__ == "__main__":
     ap.add_argument("--deadline", type=int, default=None,
                     help="per-job deadline in seconds (passed to run_resumable)")
     add_run_control_args(ap)
-    args = ap.parse_args()
+    args = parse_args_with_config(ap)
     jobs = fibers(args.m1, args.m2)
     if args.fibers_csv:
         keep = set(read_fibers(args.fibers_csv))

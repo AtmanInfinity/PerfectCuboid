@@ -66,6 +66,7 @@ if __name__ == "__main__":
         add_run_control_args,
         apply_common_filters,
         default_processes,
+        parse_args_with_config,
         run_control_kwargs,
     )
 
@@ -93,7 +94,7 @@ if __name__ == "__main__":
                     help="limit concurrent jobs by estimated RAM (~1.0 GB per PARI ellL1 worker)")
     add_curve_filter_args(ap)
     add_run_control_args(ap)
-    args = ap.parse_args()
+    args = parse_args_with_config(ap)
     procs = default_processes(args.processes, mem_per_worker_gb=1.0)
     undecided = set(apply_common_filters(read_fibers(args.undecided_csv), open_csv=args.open_csv, m_range=args.m_range))
     jobs = []

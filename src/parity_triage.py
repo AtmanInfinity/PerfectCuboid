@@ -76,6 +76,7 @@ def main():
         add_run_control_args,
         apply_common_filters,
         default_processes,
+        parse_args_with_config,
         run_control_kwargs,
     )
 
@@ -93,7 +94,7 @@ def main():
                     help="per-job deadline in seconds (default: 600)")
     add_curve_filter_args(ap)
     add_run_control_args(ap)
-    args = ap.parse_args()
+    args = parse_args_with_config(ap)
     with open(args.fibers_csv, newline="") as f:
         fibs = [(int(r["m"]), int(r["n"])) for r in csv.DictReader(f)]
     jobs = apply_common_filters(

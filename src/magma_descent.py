@@ -92,6 +92,7 @@ def main():
         add_run_control_args,
         apply_common_filters,
         default_processes,
+        parse_args_with_config,
         run_control_kwargs,
     )
 
@@ -104,7 +105,7 @@ def main():
                     help="per-job deadline in seconds (default: 360)")
     add_curve_filter_args(ap)
     add_run_control_args(ap)
-    args = ap.parse_args()
+    args = parse_args_with_config(ap)
     with open(args.jobs_csv, newline="") as f:
         jobs = [(int(r["m"]), int(r["n"]), r["curve"]) for r in csv.DictReader(f)]
     bad = [j for j in jobs if j[2] not in CURVES]

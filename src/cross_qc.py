@@ -1441,6 +1441,7 @@ def main() -> None:
         add_run_control_args,
         apply_common_filters,
         default_processes,
+        parse_args_with_config,
         run_control_kwargs,
     )
 
@@ -1459,7 +1460,7 @@ def main() -> None:
     ap.add_argument("--memory-gb", type=float, default=None,
                     help="limit concurrent jobs by estimated RAM (~1.0 GB per worker)")
     add_run_control_args(ap)
-    args = ap.parse_args()
+    args = parse_args_with_config(ap)
     jobs = apply_common_filters(
         read_fibers(args.fibers_csv),
         open_csv=args.open_csv, m_range=args.m_range, limit=args.limit,

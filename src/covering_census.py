@@ -568,6 +568,7 @@ def main() -> None:
         add_run_control_args,
         apply_common_filters,
         default_processes,
+        parse_args_with_config,
         run_control_kwargs,
         write_open_fibers,
     )
@@ -590,7 +591,7 @@ def main() -> None:
     ap.add_argument("--write-settled", dest="write_settled", default=None,
                     help="write settled (m, n) fibers to this CSV after the run finishes")
     add_run_control_args(ap)
-    args = ap.parse_args()
+    args = parse_args_with_config(ap)
 
     jobs = apply_common_filters(
         read_fibers(args.fibers_csv),

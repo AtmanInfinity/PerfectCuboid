@@ -100,6 +100,7 @@ if __name__ == "__main__":
         add_run_control_args,
         apply_common_filters,
         default_processes,
+        parse_args_with_config,
         run_control_kwargs,
         write_open_fibers,
     )
@@ -125,7 +126,7 @@ if __name__ == "__main__":
                     help="write settled (m, n) fibers to this CSV after the run finishes")
     add_curve_filter_args(ap)
     add_run_control_args(ap)
-    args = ap.parse_args()
+    args = parse_args_with_config(ap)
     fibs = apply_common_filters(read_fibers(args.fibers_csv), open_csv=args.open_csv, m_range=args.m_range)
     jobs = apply_common_filters(
         candidates(fibs, args.pair_census, args.e2_census),

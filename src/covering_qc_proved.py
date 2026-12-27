@@ -172,6 +172,7 @@ def main(argv=None):
         add_run_control_args,
         apply_common_filters,
         default_processes,
+        parse_args_with_config,
         run_control_kwargs,
     )
 
@@ -196,7 +197,7 @@ def main(argv=None):
     a.add_argument("--memory-gb", type=float, default=None,
                    help="limit concurrent jobs by estimated RAM (~1.0 GB per worker)")
     add_run_control_args(a)
-    x = a.parse_args(argv)
+    x = parse_args_with_config(a, argv)
     if x.ell_max:
         os.environ[ELL_ENV] = str(x.ell_max)
     if x.no_compare:
