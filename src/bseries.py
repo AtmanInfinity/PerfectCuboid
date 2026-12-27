@@ -58,6 +58,14 @@ def _gp(pari, name):
             "zero_digits": "(c,p,vmin)->my(N=#c); select(d->my(s=c[N]); forstep(k=N-1,1,-1, s=s*d+c[k]); if(s==0,1,valuation(s,p)>vmin), [0..p-1])",
             # target indices i where valuation(r0 - ts[i], p) >= vmin (or r0 == ts[i])
             "filter_targets": "(r0,ts,p,vmin)->select(i->my(d=r0-ts[i]); d==0||valuation(d,p)>=vmin, [1..#ts])",
+            # F(u) = sum_{n=0}^{#as-1} as[n+1] u^n truncated to N terms, without intermediate BSeries objects
+            "compose_small": (
+                "(u,as,N)->my(out=0, up=Polrev(u), un=1);"
+                " for(n=1,#as,"
+                "  if(n>1, un=Polrev(Vecrev(un*up,N)));"
+                "  if(as[n]!=0, out+=as[n]*un));"
+                " Vecrev(out,N)"
+            ),
         }[name]
         _GP[key] = pari(src)
     return _GP[key]
@@ -104,7 +112,9 @@ class BSeries:
     def __init__(self, pari, p, coeffs, s, b, e=0, _vals=None):
         self.pari, self.p = pari, p
         self.c = list(coeffs)                  # c_0 .. c_{N-1}
-        self.s, self.b, self.e = Fraction(s), Fraction(b), int(e)
+        self.s = s if type(s) is Fraction else Fraction(s)
+        self.b = b if type(b) is Fraction else Fraction(b)
+        self.e = int(e)
         self._check_head(_vals)
 
     # ----- envelope -----
@@ -335,17 +345,12 @@ def compose_small(u, a_coeffs, a_e=1, n_max_check=10**6, drop_constant=False, n_
         if beta * p**r * (p - 1) >= a_e:
             break
         r += 1
-    out = [pari(0)] * N
-    un = BSeries(pari, p, [pari(1)] + [pari(0)] * (N - 1), 0, 0, 0)
+    a_list = []
     n = 0
     while True:
         if n_avail is not None and n >= n_avail:
             break
-        a = a_coeffs(n)
-        if n > 0:
-            un = un * u
-        for k in range(N):
-            out[k] += a * un.c[k]
+        a_list.append(a_coeffs(n))
         n += 1
         # every later term has ord >= n beta + a_b - a_e flog(n) at every coefficient: stop past precision
         if n * beta + a_b - a_e * flog(p, n) > 60 + N:
@@ -353,6 +358,10 @@ def compose_small(u, a_coeffs, a_e=1, n_max_check=10**6, drop_constant=False, n_
         if n > n_max_check:
             raise RuntimeError("compose_small: too many terms")
     n_stop = n
+    if a_list:
+        out = list(_gp(pari, "compose_small")(pari(u.c), pari(a_list), N))
+    else:
+        out = [pari(0)] * N
     if a_e and beta * n_stop * math.log(p) < a_e:
         raise ValueError("compose_small: too few terms for the omitted-term bound")
     omit = n_stop * beta + a_b - a_e * (flog(p, n_stop) + 1)

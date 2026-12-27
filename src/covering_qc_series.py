@@ -373,12 +373,16 @@ def refine_for_k(p, g, Ls, logGs, a, j, j_max=12):
     """For a class (a, j) holding exactly one root of g, descend into the sub-class holding it until every
     L_i(a + p^j U) is constant mod logG_i p^2 (all coefficients n >= 1 and the tail errors of the shifted L_i
     have ord >= ord(logG_i) + 2). Returns (a, j, [k_i mod p^2 or None if ord(k_i) < 0])."""
+    vlgs = [int(pari.valuation(lg, p)) for lg in logGs]
+    needs = [vlg + 2 for vlg in vlgs]
     while True:
         ok = True
         ks = []
-        for L, lg in zip(Ls, logGs):
+        for L, lg, vlg, need in zip(Ls, logGs, vlgs, needs):
+            if L.s * L.N + L.b + j < need or L.s + j + L.b < need:
+                ok = False
+                break
             h = shift(L, a, j)
-            need = int(pari.valuation(lg, p)) + 2
             h_vals = h.head_vals()
             if h.err[0] < need or h.s + h.b < need or h.env_min_from(h.N) < need:
                 ok = False
@@ -402,7 +406,6 @@ def refine_for_k(p, g, Ls, logGs, a, j, j_max=12):
             # (review of 2026-12-23: the first version did not check this)
             c0 = h.c[0]
             known = min(int(pari.padicprec(c0, p)), math.floor(h.err[0]))
-            vlg = int(pari.valuation(lg, p))
             if c0 != 0 and int(pari.valuation(c0, p)) < vlg:          # k not integral
                 if known <= int(pari.valuation(c0, p)):
                     raise ValueError("ord(k) < 0 not proved: constant term not known beyond its valuation")

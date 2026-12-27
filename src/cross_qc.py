@@ -466,7 +466,7 @@ class _TargetIndex:
                 if v == 0:
                     vals_int.append(0)
                     continue
-                pv = -pari(f"{v.numerator}/{v.denominator}") * logq
+                pv = -(pari(v.numerator) / pari(v.denominator)) * logq
                 if pv != 0 and int(pari.valuation(pv, p)) < 0:
                     raise ValueError(f"negative p-adic valuation in target term at q={q}, p={p}")
                 vals_int.append(int(pari.lift(pv + padic_zero(pari, p, self.mod_exp))) % self.P)

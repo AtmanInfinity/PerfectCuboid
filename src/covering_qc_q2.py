@@ -47,8 +47,13 @@ def _class_vals(pari, polys, s0, L):
             "  r=[v[1], if(d>=1,vecmin(v[2..d+1]),10^9), vecmin(v)]; listput(out,r);"
             "  if(!(r[1]<10^9 && r[2]>=r[1]+need[i]) && !lbok[i], break));"
             " Vec(out)")
-    need = [3 if i < 2 else 1 for i in range(len(polys))]
-    lbok = [1 if i in LB_OK else 0 for i in range(len(polys))]
+    meta_key = ("meta", len(polys))
+    meta = _CLASS_VALS.get(meta_key)
+    if meta is None:
+        need = [3 if i < 2 else 1 for i in range(len(polys))]
+        lbok = [1 if i in LB_OK else 0 for i in range(len(polys))]
+        meta = _CLASS_VALS[meta_key] = (need, lbok)
+    need, lbok = meta
     return [(int(a), int(b), int(c)) for a, b, c in f(polys, s0, L, need, lbok)]
 
 

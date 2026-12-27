@@ -14,6 +14,8 @@ Bianchi's Example 6.3.
 """
 from fractions import Fraction
 
+from bseries import padic_zero
+
 
 def _ord(pari, q, a):
     a = pari(a)
@@ -168,7 +170,7 @@ def w_sample(pari, E, q, K, prec=60):
     n = int(pari.elllocalred(Em, q)[3])
     vals = set()
     for x0 in range(q**K):
-        X = pari(x0) + pari(f"O({q}^{prec})")
+        X = pari(x0) + padic_zero(pari, q, prec)
         disc = 4 * (X**3 + a2 * X**2 + a4 * X + a6) + (a1 * X + a3) ** 2   # (2y + a1 x + a3)^2
         if disc != 0 and not pari.issquare(disc):
             continue
@@ -207,7 +209,7 @@ def lambda_p_point(pari, E, p, n, P, series=None):
     lam_r = lambda_p_kernel(pari, E, p, n, -R[0] / R[1], series)
     ps = psi(pari, E, m, P)
     v = int(pari.valuation(ps, p))
-    return (lam_r + 2 * pari.log(ps / pari(p) ** v + pari(f"O({p}^{n})"))) / (m * m)
+    return (lam_r + 2 * pari.log(ps / pari(p) ** v + padic_zero(pari, p, n))) / (m * m)
 
 
 def log_p_point(pari, E, p, n, P):
@@ -215,7 +217,7 @@ def log_p_point(pari, E, p, n, P):
     m = int(pari.ellcard(E, p))
     R = pari.ellmul(E, P, m)
     L = pari.ellformallog(E, 4 * n, "t")
-    return pari.subst(pari.truncate(L), "t", -R[0] / R[1] + pari(f"O({p}^{n + 4})")) / m
+    return pari.subst(pari.truncate(L), "t", -R[0] / R[1] + padic_zero(pari, p, n + 4)) / m
 
 
 # --- local images of the genus-2 terms w_{q,i} on X(Q_q), by q-adic sampling ---
@@ -266,7 +268,7 @@ def w_image_x(pari, a4, a2, a0, q, i, K=3, J=3, prec=None):
         # (seen 2026-12-17, bin (100,49), q = 5: v = 385). Too little precision makes psi_n vanish and loses samples.
         prec = 4 * max(M[1][2], M[2][2]) ** 2 + 60
     def O(d):
-        return pari(f"O({q}^{d})")
+        return padic_zero(pari, q, d)
 
     vals = set()
     # auxiliary q-adic points for the quasi-parallelogram fallback (torsion points such as Q2, or nP = O to precision)
