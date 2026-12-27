@@ -1,0 +1,146 @@
+name: zenodo doi
+# After a GitHub release is published, polls Zenodo for the new version DOI
+# under concept record 25508225, updates CITATION.cff and README.md, rebuilds
+# discovery surfaces, and pushes one commit to main. Safe to re-run manually.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to look up on Zenodo (e.g. v0.6.0)"
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: zenodo-doi
+  cancel-in-progress: false
+jobs:
+  update-doi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: poll zenodo and update citation files
+        env:
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+          CONCEPT_RECID: "25508225"
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import sys
+          import time
+          import urllib.request
+
+          tag = os.environ["TAG"].strip()
+          concept = os.environ["CONCEPT_RECID"].strip()
+          if not re.fullmatch(r"v\d+\.\d+\.\d+", tag):
+              sys.exit(f"skipping non-semver tag: {tag!r}")
+
+          url = (
+              f"https://zenodo.org/api/records?q=conceptrecid:{concept}"
+              "&all_versions=1&sort=mostrecent"
+          )
+          found = None
+          for attempt in range(1, 31):  # up to 15 minutes
+              req = urllib.request.Request(url, headers={"User-Agent": "PerfectCuboid-CI/1.0"})
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  data = json.load(resp)
+              for hit in data.get("hits", {}).get("hits", []):
+                  meta = hit.get("metadata", {})
+                  if meta.get("version") == tag and hit.get("doi"):
+                      found = (hit["doi"], meta.get("publication_date", ""))
+                      break
+              if found:
+                  break
+              print(f"attempt {attempt}/30: {tag} not indexed on Zenodo yet; waiting 30s")
+              time.sleep(30)
+
+          if not found:
+              sys.exit(f"timed out waiting for Zenodo record for {tag}")
+
+          new_doi, pub_date = found
+          print(f"found {tag}: doi={new_doi} publication_date={pub_date}")
+
+          # 1. Update CITATION.cff (idempotent)
+          cff_path = "CITATION.cff"
+          cff = open(cff_path, encoding="utf-8").read()
+          if new_doi not in cff:
+              cff = re.sub(r'^version:\s*".*"$', f'version: "{tag}"', cff, flags=re.M)
+              if pub_date:
+                  cff = re.sub(
+                      r'^date-released:\s*".*"$',
+                      f'date-released: "{pub_date}"',
+                      cff,
+                      flags=re.M,
+                  )
+              entry = (
+                  "identifiers:\n"
+                  "  - type: doi\n"
+                  f'    value: "{new_doi}"\n'
+                  f'    description: "Version {tag}, archived on Zenodo"\n'
+              )
+              cff, n = re.subn(r"^identifiers:\n", entry, cff, count=1, flags=re.M)
+              if n != 1:
+                  sys.exit("could not find identifiers: block in CITATION.cff")
+              open(cff_path, "w", encoding="utf-8").write(cff)
+
+          # 2. Update README.md (idempotent)
+          readme_path = "README.md"
+          readme = open(readme_path, encoding="utf-8").read()
+          if new_doi not in readme:
+              m = re.search(
+                  r"The current release \(`(v\d+\.\d+\.\d+)`\) is archived at\n"
+                  r"\[doi:([^\]]+)\]\(https://doi\.org/[^)]+\)\.",
+                  readme,
+              )
+              if not m:
+                  sys.exit("could not find current release DOI line in README.md")
+              old_tag, old_doi = m.group(1), m.group(2)
+              readme = readme.replace(
+                  m.group(0),
+                  f"The current release (`{tag}`) is archived at\n"
+                  f"[doi:{new_doi}](https://doi.org/{new_doi}).",
+              )
+              readme = re.sub(
+                  r"Archive of previous release DOIs \(v0\.1\.0 – v\d+\.\d+\.\d+\)",
+                  f"Archive of previous release DOIs (v0.1.0 – {old_tag})",
+                  readme,
+              )
+              row = f"| `{old_tag}` | [doi:{old_doi}](https://doi.org/{old_doi}) |\n"
+              readme, n = re.subn(
+                  r"(\| Release \| Zenodo DOI \|\n\| --- \| --- \|\n)",
+                  r"\1" + row,
+                  readme,
+                  count=1,
+              )
+              if n != 1:
+                  sys.exit("could not find DOI archive table in README.md")
+              open(readme_path, "w", encoding="utf-8").write(readme)
+          PY
+      - name: rebuild and verify discovery surfaces
+        run: |
+          python3 tools/build_discovery.py
+          python3 tools/build_discovery.py --check
+      - name: commit and push if changed
+        env:
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet; then
+            echo "no changes needed for $TAG"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add CITATION.cff README.md codemeta.json site/
+          git commit -m "docs(citation): add zenodo doi for ${TAG}"
+          git pull --rebase origin main
+          git push origin main
