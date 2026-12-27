@@ -60,9 +60,10 @@ or release request, run every step below and report the exact verdict:
    explicit limits/conditional labels, every citation key in `reports/literature/references.bib`).
 6. **Discovery surfaces**: run `python3 tools/build_discovery.py` so `site/`, `codemeta.json`,
    `CITATION.cff`, RO-Crate, PROV-O, and SBOM files match the current state.
-7. **Full repository check**: run `python3 tools/check_all.py` and verify all 12 checks pass
-   (including `ruff`, `reuse lint`, layout, reports, Frictionless, semantic validation, commits,
-   and `pytest`). Use `--keep-going` when you want to see every failing check in one pass.
+7. **Full repository check**: run `python3 tools/check_all.py` and verify all 14 checks pass
+   (including `check_census_sync.py`, `check_release_sync.py`, `ruff`, `reuse lint`, layout,
+   reports, Frictionless, semantic validation, commits, and `pytest`). Use `--keep-going` when you
+   want to see every failing check in one pass.
 8. **Git hygiene & stray-artifact scan**: check `git status --short` for unintended untracked
    files (partial runs, leftover `*.log.jsonl`, scratch files), run `git diff --check` for conflict
    markers or trailing whitespace, and confirm no large unintended binaries or secrets are staged.

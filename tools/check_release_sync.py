@@ -9,7 +9,7 @@ Closes gaps listed in docs/conventions/releases.md that were previously manual:
 4. All .github/workflows/*.yml files parse cleanly as YAML (when PyYAML is installed).
 5. No git conflict markers exist in tracked text files (docs/, src/, tools/, tests/, site/, lean/).
 6. CITATION.cff version matches codemeta.json version.
-7. Latest release notes match current census band totals when no newer tag follows it.
+7. Latest release notes and post census-count parity is checked by tools/check_census_sync.py.
 """
 
 from __future__ import annotations

@@ -19,7 +19,7 @@ jobs:
           init-shell: bash
           create-args: >-
             -c conda-forge python=3.13 pari=2.19.1 cypari2 cysignals
-            jsonschema pyyaml frictionless ruff pytest pip sympy
+            jsonschema pyyaml frictionless ruff pytest pip sympy matplotlib
       - name: Install semantic and licensing validators
         run: pip install --no-input reuse roc-validator pyshacl rdflib pytest-xdist
       - name: PARI version
@@ -36,6 +36,10 @@ jobs:
         run: |
           python3 tools/build_results_page.py
           git diff --exit-code site/results.md
+      - name: census docs and figures are up to date
+        run: python3 tools/check_census_sync.py
+      - name: release metadata is in sync
+        run: python3 tools/check_release_sync.py
       - name: discovery surfaces are up to date
         run: python3 tools/build_discovery.py --check
       - name: semantic validation

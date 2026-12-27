@@ -61,12 +61,30 @@ def main() -> int:
         new_closed = b101_200[1] + b201_300[1]
         new_open = b101_200[2] + b201_300[2]
 
-        # 1. Check README.md, site/census.md, site/index.md contain exact band counts.
+        # 1. Check README.md, site/census.md, site/index.md, and latest release notes/post.
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         census_md = (ROOT / "site/census.md").read_text(encoding="utf-8")
         index_md = (ROOT / "site/index.md").read_text(encoding="utf-8")
 
-        for label, text in (("README.md", readme), ("site/census.md", census_md)):
+        targets: list[tuple[str, str]] = [("README.md", readme), ("site/census.md", census_md)]
+        import re
+
+        rel_files = sorted(
+            (
+                (tuple(int(x) for x in m.groups()), p)
+                for p in (ROOT / "docs/releases").glob("v*.md")
+                if (m := re.fullmatch(r"v(\d+)\.(\d+)\.(\d+)\.md", p.name))
+            ),
+            key=lambda t: t[0],
+        )
+        if rel_files:
+            lv, lp = rel_files[-1]
+            targets.append((str(lp.relative_to(ROOT)), lp.read_text(encoding="utf-8")))
+            slug = f"release-v{lv[0]}-{lv[1]}-{lv[2]}.md"
+            for pp in sorted((ROOT / "site/_posts").glob(f"*-{slug}")):
+                targets.append((str(pp.relative_to(ROOT)), pp.read_text(encoding="utf-8")))
+
+        for label, text in targets:
             for band_name, (_tot, cl, op) in (
                 ("2-100", b2_100),
                 ("101-200", b101_200),
@@ -84,6 +102,31 @@ def main() -> int:
             errors.append(
                 f"site/index.md: missing 101-300 totals ({new_closed:,} closed / {new_open:,} open)"
             )
+
+        # 1b. Cross-check tools/fiber_history.py --json against build_status.py totals.
+        import json
+
+        fh = subprocess.run(
+            [sys.executable, "tools/fiber_history.py", "--json"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if fh.returncode == 0:
+            fh_data = json.loads(fh.stdout)
+            bands = fh_data.get("bands", {})
+            for key, (tot, cl, op) in (
+                ("2-100", b2_100),
+                ("101-200", b101_200),
+                ("201-300", b201_300),
+            ):
+                b = bands.get(key)
+                if b and (b.get("closed_uncond") != cl or b.get("total") != tot):
+                    errors.append(
+                        f"fiber_history.py vs build_status.py mismatch on {key}: "
+                        f"fh={b.get('closed_uncond')}/{b.get('total')} vs bs={cl}/{tot} (open={op})"
+                    )
 
         # 2. Check all 7 generated SVG figures exist and are up to date (when matplotlib is present).
         try:
