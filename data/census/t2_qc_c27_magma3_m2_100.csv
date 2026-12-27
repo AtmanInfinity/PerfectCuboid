@@ -1,0 +1,4 @@
+m,n,pair,p,prec,terms,sat_B,effort,targets,raw_roots,init_surv,final_M1,final_M2,final_surv,sieve_primes,seconds,excluded,note
+65,12,,,14,18,500,2,,,,,,,,0.73,False,no_rank1_pair
+83,36,uv_uw,11,14,18,500,0,216,386,3008,242,484,0,13 101 103 967 991 173 179 17509,1.04,True,
+100,59,uw_vw,11,14,18,500,0,1620,2972,7424,968,484,0,1913 157,2.81,True,
