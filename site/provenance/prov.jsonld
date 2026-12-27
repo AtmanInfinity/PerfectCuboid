@@ -1994,7 +1994,7 @@
       "rdfs:label": "src/covering_qc_localsets.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/covering_qc_localsets.py",
-      "pc:sha256": "97a7fb15ea995dc09ceadd4fd9c6faf74e5dac1bd2a075fdbfa6fc0540646c19"
+      "pc:sha256": "d388b0b4667673c238eaa6e1306a9d28b7737f9c54689785c933e1dba773ec43"
     },
     {
       "@id": "pc:file/src/covering_qc_proved.py",

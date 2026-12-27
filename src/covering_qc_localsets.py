@@ -176,25 +176,28 @@ def enum(pari, m, n, fam):
         c2 = (e2 - o2[0]) * (e2 - o2[1])
         x2_params.append((e2, (e2 * r2d - r2n) * u2d, c2 * r2d * u2d))
     cache = {}
-    eval_gp = pari(
-        "(A,B,v,q)->my(a=subst(A,'x,v), b=subst(B,'x,v));"
-        " if(b==0, [-1,-1], [valuation(b,q), if(a==0, 10^9, valuation(a,q))])"
+    eval_gp_batch = pari(
+        "(A,B,ns,ds,q)->vector(#ns,i,my(v=ns[i]/ds[i], a=subst(A,'x,v), b=subst(B,'x,v));"
+        " if(b==0, [-1,-1], [valuation(b,q), if(a==0, 10^9, valuation(a,q))]))"
     )
 
-    def lam_x(Em, key, xn, xd, q, nl):
+    def lam_x_batch(Em, key, ns, ds, q, nl):
         if (key, nl) not in cache:
             A, B = pari.ellxn(Em, nl)
             if int(pari.pollead(B)) != nl * nl:
                 raise RuntimeError("ellxn denominator is not psi_n^2")
             cache[(key, nl)] = (A, B)
         A, B = cache[(key, nl)]
-        Xp = pari(xn) / pari(xd) if xd != 1 else pari(xn)
-        vb, va = eval_gp(A, B, Xp, q)
-        vb = int(vb)
-        if vb == -1:
-            return None
-        va = int(va)
-        return max(0, vb - va) - vb
+        res = eval_gp_batch(A, B, ns, ds, q)
+        out = []
+        for vb, va in res:
+            vb_i = int(vb)
+            if vb_i == -1:
+                out.append(None)
+            else:
+                va_i = int(va)
+                out.append(max(0, vb_i - va_i) - vb_i)
+        return out
 
     def X1m_int(s_n, s_d, k):
         e, a_k, b_k = x1_params[k]
@@ -266,6 +269,8 @@ def enum(pari, m, n, fam):
                     qt = qt_map[t]
                     qt_n, qt_d = qt.numerator, qt.denominator
                     vt = set()
+                    meta = []
+                    x1ns, x1ds, x2ns, x2ds = [], [], [], []
                     for uu in u_list(q, z, t, z_cl=z_cl, c_info=c_info):
                         s_n = z_i * qt_d + qt_n * uu
                         s_d = qt_d
@@ -291,22 +296,28 @@ def enum(pari, m, n, fam):
                         real = _is_sq_int(s_n, s_d, q) and _is_sq_int(c * d1_n * d2_n * d3_n * s_d, 1, q)
                         if TAMAGAWA_N and not real:
                             continue  # n = c_q is valid only for points over Q_q itself
-                        Vs = (v0, v1, v2, v3)
                         x1n, x1d = X1m_int(s_n, s_d, k)
-                        a = lam_x(E1m, 1, x1n, x1d, q, nl1)
                         x2n, x2d = X2m_int(s_n, s_d, k)
-                        b = lam_x(E2m, 2, x2n, x2d, q, nl2)
-                        if a is None or b is None:
-                            continue
-                        d = a * s1 - b * s2
-                        if not real:
-                            unconf.setdefault(Vs, set()).add(d)
-                            continue
-                        byV.setdefault(Vs, set()).add(d)
-                        seen.add(d)
-                        vt.add(d)
-                        shape = tuple("*" if x == t else x for x in Vs)
-                        by_t.setdefault(t, {}).setdefault(shape, set()).add(d)
+                        meta.append(((v0, v1, v2, v3), real))
+                        x1ns.append(x1n)
+                        x1ds.append(x1d)
+                        x2ns.append(x2n)
+                        x2ds.append(x2d)
+                    if meta:
+                        as_ = lam_x_batch(E1m, 1, x1ns, x1ds, q, nl1)
+                        bs_ = lam_x_batch(E2m, 2, x2ns, x2ds, q, nl2)
+                        for (Vs, real), a, b in zip(meta, as_, bs_):
+                            if a is None or b is None:
+                                continue
+                            d = a * s1 - b * s2
+                            if not real:
+                                unconf.setdefault(Vs, set()).add(d)
+                                continue
+                            byV.setdefault(Vs, set()).add(d)
+                            seen.add(d)
+                            vt.add(d)
+                            shape = tuple("*" if x == t else x for x in Vs)
+                            by_t.setdefault(t, {}).setdefault(shape, set()).add(d)
                     if vt:
                         last.append(sorted(vt))
                 tails[zi] = [[str(Fraction(x, lcm_d)) for x in v] for v in last[-3:]]
