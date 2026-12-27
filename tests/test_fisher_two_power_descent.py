@@ -7,7 +7,11 @@ import pytest
 
 cypari2 = pytest.importorskip("cypari2")
 
-from fisher_two_power_descent import two_isogeny_selmer, verify_65_12_level1
+from fisher_two_power_descent import (
+    two_isogeny_selmer,
+    verify_65_12_level1,
+    verify_65_12_level2,
+)
 
 
 def test_two_isogeny_selmer_rank0_congruent_number_1():
@@ -29,3 +33,11 @@ def test_two_isogeny_selmer_65_12_er_twist_level1():
     assert res.sel_phi_hat == (1, 15051205)
     assert res.dim_phi_hat == 1
     assert res.rank_upper_bound == 4
+
+
+def test_full_2selmer_65_12_er_twist_level2():
+    """Verify Level-2 full 2-Selmer on (65, 12) E_r^(795795) (drops rank<= from 4 to 2)."""
+    cert = verify_65_12_level2()
+    assert cert["selmer_dim"] == 4
+    assert cert["rank_upper"] == 2
+    assert cert["proved_rank0"] is False

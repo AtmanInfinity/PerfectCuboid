@@ -226,6 +226,36 @@ def verify_65_12_level1(pari) -> TwoIsogenySelmerResult:
     return two_isogeny_selmer(a_tw, b_tw, pari)
 
 
+def verify_full_2selmer_level2(a: int, b: int) -> dict:
+    """Compute and PARI-free-verify Level-2 full 2-Selmer for full-2-torsion E.
+
+    Requires ``a^2 - 4*b`` to be a perfect square so all three 2-torsion roots are
+    rational. Reuses ``descent_cert.certify_full_2selmer`` and
+    ``descent_cert.verify_full_2selmer_certificate`` with zero Magma or GRH.
+    """
+    from descent_cert import certify_full_2selmer, verify_full_2selmer_certificate
+
+    disc_sq = a * a - 4 * b
+    if disc_sq < 0:
+        raise ValueError("a^2 - 4*b is negative; curve does not have full rational 2-torsion")
+    s = isqrt(disc_sq)
+    if s * s != disc_sq:
+        raise ValueError("a^2 - 4*b is not a perfect square; curve lacks full rational 2-torsion")
+    e1 = (-a + s) // 2
+    e2 = (-a - s) // 2
+    cert = certify_full_2selmer(e1, e2, 0)
+    if not verify_full_2selmer_certificate(cert):
+        raise RuntimeError("PARI-free verification of full 2-Selmer certificate failed")
+    return cert
+
+
+def verify_65_12_level2() -> dict:
+    """Verify exact Level-2 full 2-Selmer on (65, 12) E_r^(795795) (drops rank<= from 4 to 2)."""
+    g = 795795
+    a_r, b_r = -25465440, -202235731763521
+    return verify_full_2selmer_level2(a_r * g, b_r * g * g)
+
+
 def _check_hilbert_obstruction_pair(d1: int, d2: int, support: tuple[int, ...], pari) -> int:
     """Return parity of sum of Hilbert symbol bits (d1, d2)_v over support + real."""
     places: list[str | int] = ["real"] + list(support)
@@ -245,26 +275,29 @@ def _is_coprime(x: int, y: int) -> bool:
 
 
 def main() -> None:
-    """CLI entrypoint for exact Level-1 2-isogeny descent (default: (65, 12) E_r^(795795))."""
+    """CLI entrypoint for exact Level-1/Level-2 descent (default: (65, 12) E_r^(795795))."""
     import argparse
     import json
 
     from cypari2 import Pari
 
-    ap = argparse.ArgumentParser(description="Independent Fisher Level-1 2-isogeny descent verifier.")
+    ap = argparse.ArgumentParser(description="Independent Fisher Level-1/Level-2 2-isogeny descent verifier.")
     ap.add_argument("--a", type=int, default=None, help="curve coefficient a in y^2 = x^3 + a x^2 + b x")
     ap.add_argument("--b", type=int, default=None, help="curve coefficient b in y^2 = x^3 + a x^2 + b x")
+    ap.add_argument("--level2", action="store_true", help="also run PARI-free full 2-Selmer (Level 2)")
     ap.add_argument("--json", action="store_true", help="emit machine-readable JSON")
     args = ap.parse_args()
 
     pari = Pari()
     if args.a is not None and args.b is not None:
-        res = two_isogeny_selmer(args.a, args.b, pari)
-        label = f"E(a={args.a}, b={args.b})"
+        a, b = args.a, args.b
+        label = f"E(a={a}, b={b})"
     else:
-        res = verify_65_12_level1(pari)
+        g = 795795
+        a, b = -25465440 * g, -202235731763521 * g * g
         label = "(65, 12) E_r^(795795)"
 
+    res = two_isogeny_selmer(a, b, pari)
     payload = {
         "curve": label,
         "dim_phi": res.dim_phi,
@@ -274,14 +307,25 @@ def main() -> None:
         "sel_phi_hat": list(res.sel_phi_hat),
         "support_primes": list(res.support_primes),
     }
+    if args.level2:
+        cert = verify_full_2selmer_level2(a, b)
+        payload["level2_selmer_dim"] = cert["selmer_dim"]
+        payload["rank_upper_bound_level2"] = cert["rank_upper"]
+        payload["level2_verified"] = True
     if args.json:
         print(json.dumps(payload, indent=2))
     else:
-        print(
+        msg = (
             f"{label}: dim Sel^(phi)={res.dim_phi} (|Sel|={len(res.sel_phi)}), "
             f"dim Sel^(phi_hat)={res.dim_phi_hat} ({list(res.sel_phi_hat)}), "
             f"level-1 rank<= {res.rank_upper_bound}"
         )
+        if args.level2:
+            msg += (
+                f", level-2 selmer_dim={payload['level2_selmer_dim']} "
+                f"rank<= {payload['rank_upper_bound_level2']} (PARI-free verified)"
+            )
+        print(msg)
 
 
 if __name__ == "__main__":
