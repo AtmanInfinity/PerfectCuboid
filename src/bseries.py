@@ -16,6 +16,13 @@ import functools
 import math
 from fractions import Fraction
 
+try:
+    import flint as _flint
+except ImportError:
+    _flint = None
+
+_FLINT_CTX = {}
+
 
 @functools.lru_cache(maxsize=1 << 16)
 def flog(p, k):
@@ -66,6 +73,28 @@ def _gp(pari, name):
                 "  if(n>1, un=un*us);"
                 "  if(as[n]!=0, out+=as[n]*un));"
                 " vector(N,k,polcoef(out,k-1,'x))"
+            ),
+            # Extract [ok, min_pr, max_neg, u_lifts, a_lifts] for optional FLINT fmpz_mod_poly compose_small.
+            # Returns [0] if any u[k] is non-integral or non-(t_PADIC/t_INT), or if any a[n] is non-(t_PADIC/t_INT/t_FRAC).
+            "flint_extract": (
+                "(u,as,p)->my(Nu=#u, Na=#as, mpr=10^9, mneg=0, ul=vector(Nu), al=vector(Na));"
+                " for(k=1,Nu, my(x=u[k], tp=type(x));"
+                "  if(tp==\"t_PADIC\", my(vp=valuation(x,p)); if(vp<0, return([0]));"
+                "   mpr=min(mpr, padicprec(x,p)),"
+                "   tp==\"t_INT\", 0,"
+                "   return([0])));"
+                " if(mpr==10^9 || mpr<=2, return([0]));"
+                " for(n=1,Na, my(x=as[n], tp=type(x));"
+                "  if(tp==\"t_PADIC\", if(x!=0, my(vp=valuation(x,p)); if(vp<0, mneg=max(mneg,-vp)));"
+                "   mpr=min(mpr, padicprec(x,p)),"
+                "   tp==\"t_FRAC\", my(vp=valuation(denominator(x),p)); if(vp>0, mneg=max(mneg,vp)),"
+                "   tp==\"t_INT\", 0,"
+                "   return([0])));"
+                " if(mpr<=mneg+2, return([0]));"
+                " my(mod=p^mpr, pm=p^mneg, pz=O(p^mpr));"
+                " for(k=1,Nu, ul[k]=lift(u[k]+pz));"
+                " for(n=1,Na, al[n]=lift(as[n]*pm+pz));"
+                " [1, mpr, mneg, ul, al]"
             ),
         }[name]
         _GP[key] = pari(src)
@@ -230,14 +259,9 @@ class BSeries:
         new_s = s if beta >= 0 else s + beta
         N = self.N
         pari = self.pari
-        out = [pari(0)] * N
-        un = BSeries(pari, self.p, [pari(1)] + [pari(0)] * (N - 1), 0, 0, 0)
-        for n in range(1, N):
-            un = un * self
-            for k in range(N):
-                out[k] += a_coeffs(n) * un.c[k]
-        a0 = a_coeffs(0)
-        out[0] += a0
+        a_list = [a_coeffs(n) for n in range(N)]
+        out = list(_gp(pari, "compose_small")(pari(self.c), pari(a_list), N))
+        a0 = a_list[0]
         return BSeries(pari, self.p, out, new_s, min(a_b, self._v(a0) if a0 != 0 else a_b), a_e)
 
 
@@ -318,6 +342,35 @@ def refit(f, s_new):
     return BSeries(f.pari, f.p, f.c, s_new, min(head + [tail]), 0)
 
 
+def _flint_compose_small(pari, p, u_c, a_list, N):
+    """Optional python-flint fmpz_mod_poly Horner evaluation for compose_small (exact, conservative
+    minimum precision O(p^{mpr - mneg})). Returns None to fall back cleanly to PARI t_SER."""
+    if _flint is None or len(a_list) < 16 or N < 8:
+        return None
+    ext = _gp(pari, "flint_extract")(pari(u_c), pari(a_list), p)
+    if int(ext[0]) == 0:
+        return None
+    mpr = int(ext[1])
+    mneg = int(ext[2])
+    mod = p ** mpr
+    ctx = _FLINT_CTX.get(mod)
+    if ctx is None:
+        ctx = _FLINT_CTX[mod] = _flint.fmpz_mod_poly_ctx(mod)
+    up = ctx([int(x) for x in ext[3]])
+    as_int = [int(x) for x in ext[4]]
+    out_f = ctx([as_int[-1]])
+    for n in range(len(as_int) - 2, -1, -1):
+        out_f = (out_f * up).truncate(N)
+        an = as_int[n]
+        if an:
+            out_f = out_f + an
+    pz = padic_zero(pari, p, mpr)
+    if mneg == 0:
+        return [pari(int(out_f[k])) + pz for k in range(N)]
+    pm = pari(p) ** mneg
+    return [(pari(int(out_f[k])) + pz) / pm for k in range(N)]
+
+
 def compose_small(u, a_coeffs, a_e=1, n_max_check=10**6, drop_constant=False, n_avail=None, a_s=0, a_b=0):
     """F(u) = sum_{n>=0} a_n u^n when EVERY coefficient of u (u_0 included) has ord >= s k + b with s >= 0,
     b > 0 and e = 0, and EVERY a_n (n >= 1) has ord >= a_s n + a_b - a_e flog(n), with b + a_s > 0.
@@ -361,7 +414,9 @@ def compose_small(u, a_coeffs, a_e=1, n_max_check=10**6, drop_constant=False, n_
             raise RuntimeError("compose_small: too many terms")
     n_stop = n
     if a_list:
-        out = list(_gp(pari, "compose_small")(pari(u.c), pari(a_list), N))
+        out = _flint_compose_small(pari, p, u.c, a_list, N)
+        if out is None:
+            out = list(_gp(pari, "compose_small")(pari(u.c), pari(a_list), N))
     else:
         out = [pari(0)] * N
     if a_e and beta * n_stop * math.log(p) < a_e:

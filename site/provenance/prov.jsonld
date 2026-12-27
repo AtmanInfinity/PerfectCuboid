@@ -1970,7 +1970,7 @@
       "rdfs:label": "src/bseries.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/bseries.py",
-      "pc:sha256": "0574f520cdba0dbd900d9d84fe3957b056379f6da38ae3eb5487b17b04f674fb"
+      "pc:sha256": "2aa675602c8ed8b6eefd6fcbf70d7ff9c37f7c174e9c985030a03e0893914f4c"
     },
     {
       "@id": "pc:file/src/covering_census.py",
