@@ -174,7 +174,17 @@ def main() -> int:
                     continue
                 actual = ROOT / "site/assets/img" / name
                 fresh = fig_dir / name
-                if not actual.exists() or actual.read_bytes() != fresh.read_bytes():
+                if not actual.exists():
+                    errors.append(f"site/assets/img/{name} is missing; re-run tools/make_site_figures.py")
+                elif name.startswith("fibers-map-"):
+                    # Map SVGs embed rasterized=True PNG scatter layers whose zlib bytes vary
+                    # across libpng/matplotlib builds; strip only the base64 PNG payload so every
+                    # axis, label, title, and legend count is still compared identically.
+                    a_norm = re.sub(r'data:image/png;base64,[A-Za-z0-9+/=\s]+', "PNG", actual.read_text(encoding="utf-8"))
+                    f_norm = re.sub(r'data:image/png;base64,[A-Za-z0-9+/=\s]+', "PNG", fresh.read_text(encoding="utf-8"))
+                    if a_norm != f_norm:
+                        errors.append(f"site/assets/img/{name} is stale; re-run tools/make_site_figures.py")
+                elif actual.read_bytes() != fresh.read_bytes():
                     errors.append(f"site/assets/img/{name} is stale; re-run tools/make_site_figures.py")
                 if name.startswith("fibers-methods-"):
                     for m_label, m_val in re.findall(r"'([^']+)':\s*(\d+)", mr.stdout):
