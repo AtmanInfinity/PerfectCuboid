@@ -40,7 +40,7 @@ pari = None
 N, PREC, NT = 18, 30, 120
 
 
-_SIGMA, _DISK_QC, _CURVE_CACHE, _TARGETS_CACHE = {}, {}, {}, {}
+_SIGMA, _DISK_QC, _CURVE_CACHE, _TARGETS_CACHE, _K_CLASS_CACHE = {}, {}, {}, {}, {}
 COMPARE = True      # also run the old code's root finder on each disk, for comparison only (not used in the proof)
 
 
@@ -373,6 +373,7 @@ def verify_roots(p, g, j_max=6):
         return [], "ok"
     out = []
     zero_digits = _gp(pari, "zero_digits")
+    zero_digits_tail = _gp(pari, "zero_digits_tail")
 
     def rec(a, j):
         h = shift(g, a, j)
@@ -387,8 +388,12 @@ def verify_roots(p, g, j_max=6):
         if j >= j_max:
             raise ValueError(f"class {a} mod p^{j}: {cnt} roots not separated")
         vmin = min(v for v in h.head_vals() if v is not None)
-        pc = getattr(h, "_pari_c", None)
-        digits = zero_digits(pari(h.c) if pc is None else pc, p, vmin)
+        td = getattr(h, "_tail_evals", None)
+        if td is not None:
+            digits = zero_digits_tail(h.c[0], td, p, vmin)
+        else:
+            pc = getattr(h, "_pari_c", None)
+            digits = zero_digits(pari(h.c) if pc is None else pc, p, vmin)
         for d in digits:
             rec(a + int(d) * p**j, j + 1)
     try:
@@ -404,12 +409,21 @@ def refine_for_k(p, g, Ls, logGs, a, j, j_max=12):
     """For a class (a, j) holding exactly one root of g, descend into the sub-class holding it until every
     L_i(a + p^j U) is constant mod logG_i p^2 (all coefficients n >= 1 and the tail errors of the shifted L_i
     have ord >= ord(logG_i) + 2). Returns (a, j, [k_i mod p^2 or None if ord(k_i) < 0])."""
-    vlgs = [int(pari.valuation(lg, p)) for lg in logGs]
-    needs = [vlg + 2 for vlg in vlgs]
+    ls_t = tuple(Ls)
+    lgs_t = tuple(logGs)
+    ls_key = tuple(id(L) for L in ls_t) + tuple(id(lg) for lg in lgs_t)
+    vlgs = None
+    needs = None
     while True:
+        hit = _K_CLASS_CACHE.get((ls_key, a, j))
+        if hit is not None and hit[0] == ls_t and hit[1] == lgs_t:
+            return a, j, list(hit[2])
+        if vlgs is None:
+            vlgs = [int(pari.valuation(lg, p)) for lg in lgs_t]
+            needs = [vlg + 2 for vlg in vlgs]
         ok = True
         ks = []
-        for L, lg, vlg, need in zip(Ls, logGs, vlgs, needs):
+        for L, lg, vlg, need in zip(ls_t, lgs_t, vlgs, needs):
             if _env_lin_lt(L.s, L.b, L.N, need - j) or _env_lin_lt(L.s, L.b, 1, need - j):
                 ok = False
                 break
@@ -457,6 +471,7 @@ def refine_for_k(p, g, Ls, logGs, a, j, j_max=12):
                     raise ValueError("k not known mod p^2: quotient (or logG) not known to two digits")
                 ks.append(int(pari.lift(kv + padic_zero(pari, p, 2))) % p**2)
         if ok:
+            _K_CLASS_CACHE[(ls_key, a, j)] = (ls_t, lgs_t, list(ks))
             return a, j, ks
         if j >= j_max:
             raise ValueError(f"k not constant by depth {j_max}")
@@ -871,6 +886,7 @@ def _run_qc_proved(qc, use_symmetry=True):
     _DISK_QC.clear()                 # caches hold one fiber's disk settings at a time
     _CURVE_CACHE.clear()
     _TARGETS_CACHE.clear()
+    _K_CLASS_CACHE.clear()
     clear_shift_memo()
     from covering_qc import _crt_combine
     from qc_common import mw_tables

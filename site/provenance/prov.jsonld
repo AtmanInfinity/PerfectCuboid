@@ -1970,7 +1970,7 @@
       "rdfs:label": "src/bseries.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/bseries.py",
-      "pc:sha256": "7444498ffb8286570ff28ba70490329f708a6aeb783ede4c290cd262db3492e4"
+      "pc:sha256": "4ae832d501ba27ec5780f3e7b9b6ffa1a6fec058deeaa6c0da7aaad348e64c21"
     },
     {
       "@id": "pc:file/src/covering_census.py",
@@ -2018,7 +2018,7 @@
       "rdfs:label": "src/covering_qc_series.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/covering_qc_series.py",
-      "pc:sha256": "cc9286b4a7fc8f51b7e50f7e681549514b14d838c5a35a44237ce11bdcbc81ac"
+      "pc:sha256": "2f32046d8f33a345f0d93ca57ffaa72696b557f28a75488c2c680145e48413d5"
     },
     {
       "@id": "pc:file/src/descent_cert.py",

@@ -54,6 +54,9 @@ def _gp(pari, name):
             "nzvals": "(c,p)->my(nz=vectorsmall(#c,k,c[k]!=0)); [nz, vectorsmall(#c,k,if(nz[k],valuation(c[k],p),0))]",
             # digits d in 0..p-1 where sum_k c[k] d^k is zero or has valuation > vmin (conservative: skips only provably N_0 = 0 digits)
             "zero_digits": "(c,p,vmin)->my(N=#c); select(d->my(s=c[N]); forstep(k=N-1,1,-1, s=s*d+c[k]); if(s==0,1,valuation(s,p)>vmin), [0..p-1])",
+            # sum_{k=1}^{N-1} c[k+1] d^k for d = 0..p-1 (shared across all targets h0 on the same shifted base)
+            "tail_evals": "(c,p)->my(N=#c); vector(p,di, my(d=di-1); if(d==0, 0, my(s=c[N]); forstep(k=N-1,2,-1, s=s*d+c[k]); s*d))",
+            "zero_digits_tail": "(h0,td,p,vmin)->select(d->my(s=h0+td[d+1]); if(s==0,1,valuation(s,p)>vmin), [0..p-1])",
             # target indices i where valuation(r0 - ts[i], p) >= vmin (or r0 == ts[i])
             "filter_targets": "(r0,ts,p,vmin)->select(i->my(d=r0-ts[i]); d==0||valuation(d,p)>=vmin, [1..#ts])",
             # F(u) = sum_{n=0}^{#as-1} as[n+1] u^n truncated to N terms, without intermediate BSeries objects
@@ -107,13 +110,16 @@ def head_vals(pari, c, p):
 
 
 class BSeries:
-    def __init__(self, pari, p, coeffs, s, b, e=0, _vals=None):
+    def __init__(self, pari, p, coeffs, s, b, e=0, _vals=None, _skip_check=False):
         self.pari, self.p = pari, p
         self.c = list(coeffs)                  # c_0 .. c_{N-1}
         self.s = s if type(s) is Fraction else Fraction(s)
         self.b = b if type(b) is Fraction else Fraction(b)
         self.e = int(e)
-        self._check_head(_vals)
+        if _skip_check:
+            self._vals = _vals
+        else:
+            self._check_head(_vals)
 
     # ----- envelope -----
     def env(self, k):
@@ -404,15 +410,45 @@ def clear_shift_memo():
 
 
 def _shifted(g, a, j):
-    """(coefficients, vals) of g(a + p^j U), remembered per series object (the object is kept with them)."""
+    """(coefficients, vals, tail_evals, tail_worst) of g(a + p^j U), remembered per series object."""
     key = (id(g), a, j)
     hit = _SHIFT_MEMO.get(key)
     if hit is None or hit[0] is not g:
         c, nz, v = _gp(g.pari, "shift_nzv")(g.pari(g.c), g.pari(a), j, g.pari(g.p), g.N)
         vals = [int(b) if flag else None for flag, b in zip(nz, v)]
-        hit = (g, c, vals)
+        hit = (g, c, vals, None, None, False)
         _SHIFT_MEMO[key] = hit
-    return hit[1], hit[2]
+    return hit
+
+
+def _shifted_with_tail(g, a, j):
+    """As _shifted, also lazily caching tail_evals and tail_worst (for k >= 1) for base-delta0 targets."""
+    key = (id(g), a, j)
+    hit = _SHIFT_MEMO.get(key)
+    if hit is None or hit[0] is not g:
+        c, nz, v = _gp(g.pari, "shift_nzv")(g.pari(g.c), g.pari(a), j, g.pari(g.p), g.N)
+        vals = [int(b) if flag else None for flag, b in zip(nz, v)]
+        has_tail = False
+        td = None
+        tw = None
+    else:
+        _, c, vals, td, tw, has_tail = hit
+    if not has_tail:
+        s = g.s + j
+        sn, sd = s.numerator, s.denominator
+        worst = None
+        for k in range(1, len(vals)):
+            vk = vals[k]
+            if vk is None:
+                continue
+            t = sn * k - sd * vk
+            if worst is None or t > worst:
+                worst = t
+        tw = worst
+        td = _gp(g.pari, "tail_evals")(c, g.p)
+        hit = (g, c, vals, td, tw, True)
+        _SHIFT_MEMO[key] = hit
+    return hit
 
 
 def shift(g, a, j):
@@ -427,22 +463,35 @@ def shift(g, a, j):
     assert int(a) == a, "shift: the centre must be an integer (ord(a) >= 0 is used)"
     pari, p, N = g.pari, g.p, g.N
     base = getattr(g, "shift_base", None)
+    a_i, j_i = int(a), int(j)
+    s_new = g.s + j_i
+    b_new = g.b
     if base is not None:
         # g = base - delta0 (constant): by linearity g(a + p^j U) = base(a + p^j U) - delta0, and only
-        # the constant coefficient changes; base's shifts and valuations are shared by every target on a disk
-        base_c, base_vals = _shifted(base, int(a), int(j))
+        # the constant coefficient changes; base's shifts, valuations, tail_evals and tail_worst are shared
+        _, base_c, base_vals, td, tw, _ = _shifted_with_tail(base, a_i, j_i)
         h = list(base_c)
         h0 = h[0] - g.shift_delta0
         h[0] = h0
         v0 = None if h0 == 0 else int(pari.valuation(h0, p))
         vals = [v0, *base_vals[1:]]
-    else:
-        base_c, base_vals = _shifted(g, int(a), int(j))
-        h = list(base_c)
-        vals = base_vals
-    tail_err = _TailErr(g.s * N + g.b, int(j))
-    out = BSeries(pari, p, h, g.s + j, g.b, 0, _vals=vals)
+        sd = s_new.denominator
+        if v0 is not None:
+            t0 = -sd * v0
+            worst = t0 if tw is None or t0 > tw else tw
+        else:
+            worst = tw
+        if worst is not None and worst * b_new.denominator + sd * b_new.numerator > 0:
+            b_new = Fraction(-worst, sd)
+        tail_err = _TailErr(g.s * N + g.b, j_i)
+        out = BSeries(pari, p, h, s_new, b_new, 0, _vals=vals, _skip_check=True)
+        out.err = tail_err
+        out._tail_evals = td
+        return out
+    _, base_c, base_vals, _, _, _ = _shifted(g, a_i, j_i)
+    h = list(base_c)
+    tail_err = _TailErr(g.s * N + g.b, j_i)
+    out = BSeries(pari, p, h, s_new, b_new, 0, _vals=base_vals)
     out.err = tail_err
-    if base is None:
-        out._pari_c = base_c
+    out._pari_c = base_c
     return out
