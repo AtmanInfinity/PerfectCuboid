@@ -343,6 +343,16 @@ of `R-045` (`2,016` settled, `24` not yet).
 
 The illustration `site/assets/img/perfect-cuboid.svg` is drawn by hand (SVG source).
 
+## Congruence-stripe and clustering scan
+
+    python3 tools/pattern_scan.py
+    python3 tools/pattern_scan.py --include-m251-300   # optional: include partial 251–300 CSVs
+
+Read-only end-of-band check across the canonical status tables (`2 ≤ m ≤ 250`) for congruence
+stripes `(m, n) mod q`, `(m ± n) mod q`, 2-adic valuations `(v2(U), v2(V), v2(W))`, and `n/m`
+deciles. Reports any 100%-pure single-method classes, top open-rate skews (`|z|`), and
+`chi² / df` rankings. Finite-band purity or skew is a hypothesis generator only, never a proof.
+
 ## Proofs
 
     cd lean && lake build

@@ -43,6 +43,9 @@ Every result in [results/ledger.json](../results/ledger.json) has exactly one ta
 The project runs in cycles. Each cycle takes the next open item below, checks `HEAD` and existing
 cycle numbers first, does the work, verifies it, and ends with a sequentially numbered report in
 [reports/cycles/](../reports/cycles/) following [conventions/reports.md](conventions/reports.md).
+At the end of each band, run the read-only congruence and clustering scan
+(`python3 tools/pattern_scan.py`; see [reproduce.md](reproduce.md)) to surface candidate infinite-family
+patterns.
 
 ## Open work
 
