@@ -161,32 +161,59 @@ def filter_open(jobs, open_set, out_csv):
     return kept
 
 
-def prescreen_jobs(jobs, out_csv, effort=1, seconds=15):
-    """Drop unfinished jobs whose Q-isogeny class already proves rank >= 1 via ellisomat+ellrank."""
-    import os
-
+def _prescreen_one(item):
+    j, effort, seconds = item
     from isogeny_rank import isogeny_rank_prescreen
+
+    pari = new_pari()
+    E = pari.ellminimalmodel(curve_for(pari, *j))
+    lo, up = isogeny_rank_prescreen(pari, E, effort=effort, seconds=seconds)
+    return j, lo, up
+
+
+def prescreen_jobs(jobs, out_csv, effort=1, seconds=15, processes=1):
+    """Drop unfinished jobs whose Q-isogeny class already proves rank >= 1 via ellisomat+ellrank.
+
+    When ``processes > 1``, evaluates pending curves in parallel across a process pool so
+    ``--prescreen`` uses the full ``--processes`` budget.
+    """
+    import os
+    from concurrent.futures import ProcessPoolExecutor
 
     done = set()
     if os.path.exists(out_csv):
         with open(out_csv, newline="") as f:
             done = {(int(r["m"]), int(r["n"]), r["curve"]) for r in csv.DictReader(f)}
-    pari = new_pari()
+    pending = [j for j in jobs if j not in done]
+    results = {}
+    if processes > 1 and len(pending) > 1:
+        with ProcessPoolExecutor(max_workers=processes) as ex:
+            for idx, (j, lo, up) in enumerate(
+                ex.map(_prescreen_one, [(j, effort, seconds) for j in pending]), 1
+            ):
+                results[j] = (lo, up)
+                if idx % 100 == 0:
+                    print(f"prescreen progress: {idx}/{len(pending)}", flush=True)
+    else:
+        for j in pending:
+            _, lo, up = _prescreen_one((j, effort, seconds))
+            results[j] = (lo, up)
+
     kept, skipped_pos, proved_zero = [], 0, 0
     for j in jobs:
         if j in done:
             kept.append(j)
             continue
-        E = pari.ellminimalmodel(curve_for(pari, *j))
-        lo, up = isogeny_rank_prescreen(pari, E, effort=effort, seconds=seconds)
+        lo, up = results[j]
         if lo >= 1:
             skipped_pos += 1
             continue
         if up == 0:
             proved_zero += 1
         kept.append(j)
-    print(f"prescreen (effort={effort}): skipped {skipped_pos}/{skipped_pos + len(kept) - len([j for j in jobs if j in done])} "
-          f"curves with proved rank >= 1 (L(E,1)=0), {proved_zero} proved rank 0, {len(kept) - len([j for j in jobs if j in done])} remaining")
+    print(f"prescreen (effort={effort}, processes={processes}): skipped {skipped_pos}/{len(pending)} "
+          f"curves with proved rank >= 1 (L(E,1)=0), {proved_zero} proved rank 0, "
+          f"{len(kept) - (len(jobs) - len(pending))} remaining", flush=True)
     return kept
 
 
@@ -241,7 +268,9 @@ def main():
     if args.skip_settled:
         jobs = skip_settled(jobs, args.out_csv)
     if args.prescreen:
-        jobs = prescreen_jobs(jobs, args.out_csv, effort=args.prescreen_effort)
+        jobs = prescreen_jobs(
+            jobs, args.out_csv, effort=args.prescreen_effort, processes=args.processes
+        )
     weight = None
     if args.cheapest_first or args.memory_gb:
         import os

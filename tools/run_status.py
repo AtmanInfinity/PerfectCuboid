@@ -26,7 +26,15 @@ def describe(path):
 
 
 def heavy():
-    names = ("lcert_census", "generator_search", "covering_qc_proved", "covering_qc_localsets", "ratpoints ")
+    names = (
+        "lcert_census",
+        "generator_search",
+        "covering_qc_proved",
+        "covering_qc_localsets",
+        "isogeny_rank",
+        "covering_census",
+        "ratpoints ",
+    )
     out = []
     for pid in filter(str.isdigit, os.listdir("/proc")):
         try:
@@ -42,4 +50,8 @@ if __name__ == "__main__":
     for p in sys.argv[1:]:
         print(describe(p))
     load = os.getloadavg()[0]
-    print(f"running: {', '.join(heavy()) or 'none'}; load {load:.1f} on {os.cpu_count()} cores")
+    cores = os.cpu_count() or 1
+    running = heavy()
+    print(f"running: {', '.join(running) or 'none'}; load {load:.1f} on {cores} cores")
+    if running and load < cores - 0.8:
+        print(f"WARNING: underutilized cores (load {load:.1f} < {cores - 0.8:.1f} on {cores} cores)")
