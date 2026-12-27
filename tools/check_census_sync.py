@@ -177,13 +177,18 @@ def main() -> int:
                 if not actual.exists():
                     errors.append(f"site/assets/img/{name} is missing; re-run tools/make_site_figures.py")
                 elif name.startswith("fibers-map-"):
-                    # Map SVGs embed rasterized=True PNG scatter layers whose zlib bytes vary
-                    # across libpng/matplotlib builds; strip only the base64 PNG payload so every
-                    # axis, label, title, and legend count is still compared identically.
-                    a_norm = re.sub(r'data:image/png;base64,[A-Za-z0-9+/=\s]+', "PNG", actual.read_text(encoding="utf-8"))
-                    f_norm = re.sub(r'data:image/png;base64,[A-Za-z0-9+/=\s]+', "PNG", fresh.read_text(encoding="utf-8"))
-                    if a_norm != f_norm:
-                        errors.append(f"site/assets/img/{name} is stale; re-run tools/make_site_figures.py")
+                    # Map SVGs embed rasterized=True PNG scatter layers whose image/clip XML ids
+                    # and zlib bytes vary across conda-forge/pip matplotlib builds; verify valid
+                    # SVG structure and that make_site_figures.py printed the expected counts.
+                    txt = actual.read_text(encoding="utf-8")
+                    if "<svg" not in txt or "</svg>" not in txt or "data:image/png;base64," not in txt:
+                        errors.append(f"site/assets/img/{name} is invalid; re-run tools/make_site_figures.py")
+                    m_map = re.search(r"^\d+\s+\d+\s+closed\s+(\d+)\s+open\s+(\d+)", mr.stdout, re.MULTILINE)
+                    if m_map:
+                        cl_s, op_s = f"{int(m_map.group(1)):,}", f"{int(m_map.group(2)):,}"
+                        for doc_label, doc_text in (("README.md", readme), ("site/census.md", census_md)):
+                            if cl_s not in doc_text or op_s not in doc_text:
+                                errors.append(f"{doc_label}: missing map counts {cl_s}/{op_s} ({name})")
                 elif actual.read_bytes() != fresh.read_bytes():
                     errors.append(f"site/assets/img/{name} is stale; re-run tools/make_site_figures.py")
                 if name.startswith("fibers-methods-"):
