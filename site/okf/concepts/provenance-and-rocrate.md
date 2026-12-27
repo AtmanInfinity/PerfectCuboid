@@ -37,7 +37,7 @@ sources:
   title: CodeMeta 2.0 software metadata crosswalk
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/codemeta.json
   x-pc-path: codemeta.json
-  x-pc-sha256: 42172c41078c758b648bdca8271e4d87457cb87f6521068e54433069212ce20e
+  x-pc-sha256: 128a11d2dd0f80625e14f8891c5b757ccb0df5c8b06196335d6514631512de97
 - id: sbom-cdx
   title: CycloneDX 1.5 software bill of materials
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/site/sbom.cdx.json
@@ -52,7 +52,7 @@ sources:
   title: Citation File Format 1.2 descriptor
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/CITATION.cff
   x-pc-path: CITATION.cff
-  x-pc-sha256: 92e34ab81c20beba4489ff97274fde013450906e4f28dab9cb08aedf3ef90190
+  x-pc-sha256: 5d758d01934ad0a37658a7e26f5cbcf2017b0c1e4df06b3de3ee7b4c2d0562f6
 - id: zenodo-json
   title: Zenodo archival metadata
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/.zenodo.json
@@ -70,7 +70,7 @@ x-pc-msc2020:
 
 - **W3C PROV-JSONLD graph:** [`site/provenance/prov.jsonld`](../../provenance/prov.jsonld) (SHA-256 `c1de3d4fcbf1437a...`, validated by [`schemas/prov-shapes.ttl`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/schemas/prov-shapes.ttl))
 - **RO-Crate 1.1 descriptor:** [`site/ro-crate-metadata.json`](../../ro-crate-metadata.json)
-- **CodeMeta 2.0 crosswalk:** [`codemeta.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/codemeta.json) (SHA-256 `42172c41078c758b...`)
+- **CodeMeta 2.0 crosswalk:** [`codemeta.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/codemeta.json) (SHA-256 `128a11d2dd0f8062...`)
 - **CycloneDX 1.5 SBOM:** [`site/sbom.cdx.json`](../../sbom.cdx.json) (SHA-256 `580bb6afe39ad23f...`)
 - **REUSE 3.3 licensing:** [`REUSE.toml`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/REUSE.toml)
 - **MSC 2020 codes:** `11D25` (Cubic and quartic Diophantine equations), `11G05` (Elliptic curves over global fields), `11Y50` (Computer solution of Diophantine equations), `68V20` (Formalization of mathematics in connection with theorem provers)

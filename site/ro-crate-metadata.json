@@ -581,7 +581,7 @@
         }
       ],
       "identifier": "https://doi.org/10.5281/zenodo.25508225",
-      "version": "v0.7.0"
+      "version": "v0.8.0"
     },
     {
       "@id": "results/ledger.json",
@@ -635,7 +635,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "0a1f1cfee1a53e7f61e79917e78a2e5b3e7abd75d8877c4633fe320987af7b3c"
+      "sha256": "5745178fcb1d6ff093584a17bc478034c360da7b189e8ba1fb39484875dbd993"
     },
     {
       "@id": "codemeta.json",
@@ -650,7 +650,7 @@
       "license": {
         "@id": "https://spdx.org/licenses/Apache-2.0"
       },
-      "sha256": "42172c41078c758b648bdca8271e4d87457cb87f6521068e54433069212ce20e"
+      "sha256": "128a11d2dd0f80625e14f8891c5b757ccb0df5c8b06196335d6514631512de97"
     },
     {
       "@id": "site/sbom.cdx.json",
