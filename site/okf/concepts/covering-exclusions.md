@@ -26,7 +26,7 @@ executor:
 attester:
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/descent_cert.py
   command: PYTHONPATH=src python3 -m pytest -q tests/test_covering_census.py
-  x-pc-sha256: 369694189a15382ed6709f2babf3f33d872436353fa0849a65a203764c65af3d
+  x-pc-sha256: f1da20f1c045237a909f1bdeb71255c7c758bc9e72ad684f941a1366129d7182
 sources:
 - id: covering-math
   title: Covering-class exclusion note
@@ -42,7 +42,7 @@ sources:
   title: PARI-free 2-Selmer certifier
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/descent_cert.py
   x-pc-path: src/descent_cert.py
-  x-pc-sha256: 369694189a15382ed6709f2babf3f33d872436353fa0849a65a203764c65af3d
+  x-pc-sha256: f1da20f1c045237a909f1bdeb71255c7c758bc9e72ad684f941a1366129d7182
 x-pc-scientific-status: COMPUTATIONAL
 x-pc-ledger-ids:
 - R-017

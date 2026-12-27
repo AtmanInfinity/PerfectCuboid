@@ -37,10 +37,20 @@ def _gp(pari, name):
     if key not in _GP:
         src = {
             "mul": "(a,b,N)->vector(N,k,sum(i=0,k-1,a[i+1]*b[k-i],0))",
+            "mul_nzv": (
+                "(a,b,N,p)->my(c=vector(N,k,sum(i=0,k-1,a[i+1]*b[k-i],0)),"
+                " nz=vectorsmall(N,k,c[k]!=0));"
+                " [c, nz, vectorsmall(N,k,if(nz[k],valuation(c[k],p),0))]"
+            ),
             # Taylor shift g(x + a) by repeated synthetic division (O(N^2) additions and products by the
             # integer a), then scale the n-th coefficient by p^(j n)
             "shift": "(g,a,j,p,N)->my(c=g); for(k=1,N-1, forstep(i=N-1,k,-1, c[i]=c[i]+a*c[i+1]));"
                      " vector(N,n,c[n]*p^(j*(n-1)))",
+            "shift_nzv": (
+                "(g,a,j,p,N)->my(c=g); for(k=1,N-1, forstep(i=N-1,k,-1, c[i]=c[i]+a*c[i+1]));"
+                " my(out=vector(N,n,c[n]*p^(j*(n-1))), nz=vectorsmall(N,k,out[k]!=0));"
+                " [out, nz, vectorsmall(N,k,if(nz[k],valuation(out[k],p),0))]"
+            ),
             "vals": "(c,p)->vector(#c,k,if(c[k]==0,-1,valuation(c[k],p)))",
             # [nz, v]: nz[k] = 1 if c[k] != 0, and then v[k] = ord_p(c[k]) (v[k] = 0 for a zero)
             "nzvals": "(c,p)->my(nz=vectorsmall(#c,k,c[k]!=0)); [nz, vectorsmall(#c,k,if(nz[k],valuation(c[k],p),0))]",
@@ -91,11 +101,11 @@ def head_vals(pari, c, p):
 
 
 class BSeries:
-    def __init__(self, pari, p, coeffs, s, b, e=0):
+    def __init__(self, pari, p, coeffs, s, b, e=0, _vals=None):
         self.pari, self.p = pari, p
         self.c = list(coeffs)                  # c_0 .. c_{N-1}
         self.s, self.b, self.e = Fraction(s), Fraction(b), int(e)
-        self._check_head()
+        self._check_head(_vals)
 
     # ----- envelope -----
     def env(self, k):
@@ -123,13 +133,14 @@ class BSeries:
             return Fraction(10**9) if pr is None else Fraction(int(pr))
         return Fraction(int(pari.valuation(a, self.p)))
 
-    def _check_head(self):
+    def _check_head(self, vals=None):
         """The head may be better than the envelope, never worse: lower b by the largest deficit
         max_k (env(k) - ord(c_k)) over the nonzero stored coefficients (integer arithmetic: s = sn/sd)."""
         if not self.c:
             self._vals = []
             return
-        vals = head_vals(self.pari, self.c, self.p)
+        if vals is None:
+            vals = head_vals(self.pari, self.c, self.p)
         self._vals = vals
         sn, sd, e, p = self.s.numerator, self.s.denominator, self.e, self.p
         worst = None
@@ -187,8 +198,9 @@ class BSeries:
             return self.scale(g)
         N = min(self.N, g.N)
         s = min(self.s, g.s)
-        c = list(_gp(self.pari, "mul")(self.pari(self.c[:N]), self.pari(g.c[:N]), N))
-        return BSeries(self.pari, self.p, c, s, self._b_at(s) + g._b_at(s), self.e + g.e)
+        c, nz, v = _gp(self.pari, "mul_nzv")(self.pari(self.c[:N]), self.pari(g.c[:N]), N, self.p)
+        vals = [int(b) if a else None for a, b in zip(nz, v)]
+        return BSeries(self.pari, self.p, c, s, self._b_at(s) + g._b_at(s), self.e + g.e, _vals=vals)
 
     def compose_unit_series(self, a_coeffs, a_s=0, a_b=0, a_e=1):
         """F(u) = sum_n a_n u^n for u = self with u_0 = 0 and ord(a_n) >= a_s n + a_b - a_e flog(n)
@@ -387,13 +399,15 @@ def clear_shift_memo():
 
 
 def _shifted(g, a, j):
-    """The coefficients of g(a + p^j U), remembered per series object (the object is kept with them)."""
+    """(coefficients, vals) of g(a + p^j U), remembered per series object (the object is kept with them)."""
     key = (id(g), a, j)
     hit = _SHIFT_MEMO.get(key)
     if hit is None or hit[0] is not g:
-        hit = (g, _gp(g.pari, "shift")(g.pari(g.c), g.pari(a), j, g.pari(g.p), g.N))
+        c, nz, v = _gp(g.pari, "shift_nzv")(g.pari(g.c), g.pari(a), j, g.pari(g.p), g.N)
+        vals = [int(b) if flag else None for flag, b in zip(nz, v)]
+        hit = (g, c, vals)
         _SHIFT_MEMO[key] = hit
-    return hit[1]
+    return hit[1], hit[2]
 
 
 def shift(g, a, j):
@@ -410,12 +424,18 @@ def shift(g, a, j):
     base = getattr(g, "shift_base", None)
     if base is not None:
         # g = base - delta0 (constant): by linearity g(a + p^j U) = base(a + p^j U) - delta0, and only
-        # the constant coefficient changes; base's shifts are shared by every target on a disk
-        h = list(_shifted(base, int(a), int(j)))
-        h[0] = h[0] - g.shift_delta0
+        # the constant coefficient changes; base's shifts and valuations are shared by every target on a disk
+        base_c, base_vals = _shifted(base, int(a), int(j))
+        h = list(base_c)
+        h0 = h[0] - g.shift_delta0
+        h[0] = h0
+        v0 = None if h0 == 0 else int(pari.valuation(h0, p))
+        vals = [v0, *base_vals[1:]]
     else:
-        h = list(_shifted(g, int(a), int(j)))
+        base_c, base_vals = _shifted(g, int(a), int(j))
+        h = list(base_c)
+        vals = base_vals
     tail_err = _TailErr(g.s * N + g.b, int(j))
-    out = BSeries(pari, p, h, g.s + j, g.b, 0)
+    out = BSeries(pari, p, h, g.s + j, g.b, 0, _vals=vals)
     out.err = tail_err
     return out

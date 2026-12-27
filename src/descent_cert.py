@@ -106,6 +106,8 @@ def vp(n: int, p: int) -> int:
     if n == 0:
         return 10**9
     n = abs(n)
+    if p == 2:
+        return (n & -n).bit_length() - 1
     v = 0
     while n % p == 0:
         n //= p

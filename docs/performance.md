@@ -35,6 +35,7 @@ The practical rules that follow from these notes are in [`AGENTS.md`](../AGENTS.
 | Delegate `ratio_descent.py` directly to `descent_cert.certify_isogeny_graph_2selmer` and shared helpers | `src/ratio_descent.py` | 2026-12-26: removes ~150 lines of duplicate code; `256:16383:16385`: 106.19 ms → 2.98 ms (35.6×); `128:4095:4097`: 65.87 ms → 2.14 ms (30.8×; all 11 verified) |
 | Pure-integer `vq`/`is_sq` fast paths, hoisted `realised_reps` invariants, cached GP `subst` closure (no string parsing), and `--processes` | `src/covering_qc_localsets.py` | 2026-12-26: `enum(40, 1, 'X_muv')`: 3.526 s → 0.619 s (5.70×, byte-identical JSON on all 20 rows) |
 | Stat-cache excluded fibers in `skip(job)` and preserve already-found `G1`/`G2` across `extra` effort iterations | `src/covering_qc_proved.py` | Removes `O(N²)` CSV re-reads in candidate batches and redundant `find_saturated_generator` calls |
+| Even-poly Horner over Q_p in `_sigma_over_t` (using `G(-z) = G(z)`), fused `mul_nzv`/`shift_nzv` GP closures with `_vals` cached in `_SHIFT_MEMO`, and `O(1)` bit-length `vp(n, 2)` | `src/covering_qc_series.py`, `src/bseries.py`, `src/descent_cert.py` | 2026-12-26: `_sigma_over_t` 0.2881 s → 0.0483 s (5.96×); `cs.run_qc_proved(40, 1, 'X_muv', p=11)` 1.711 s → 1.101 s (1.55×, exact match on all 1,424 candidates) |
 
 On (113, 58) the proved counts cost about 10 times the old approximate root finder; on the residue
 disks the remaining time is in proving the root classes (`verify_roots`) and k mod p² (`refine_for_k`).

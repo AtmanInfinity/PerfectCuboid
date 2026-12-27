@@ -1209,7 +1209,7 @@
         {
           "kind": "script",
           "path": "src/descent_cert.py",
-          "sha256": "369694189a15382ed6709f2babf3f33d872436353fa0849a65a203764c65af3d"
+          "sha256": "f1da20f1c045237a909f1bdeb71255c7c758bc9e72ad684f941a1366129d7182"
         },
         {
           "kind": "script",
@@ -1567,7 +1567,7 @@
         {
           "kind": "script",
           "path": "src/descent_cert.py",
-          "sha256": "369694189a15382ed6709f2babf3f33d872436353fa0849a65a203764c65af3d"
+          "sha256": "f1da20f1c045237a909f1bdeb71255c7c758bc9e72ad684f941a1366129d7182"
         },
         {
           "kind": "script",
@@ -2248,7 +2248,7 @@
         {
           "kind": "script",
           "path": "src/descent_cert.py",
-          "sha256": "369694189a15382ed6709f2babf3f33d872436353fa0849a65a203764c65af3d"
+          "sha256": "f1da20f1c045237a909f1bdeb71255c7c758bc9e72ad684f941a1366129d7182"
         },
         {
           "kind": "script",
@@ -2996,12 +2996,12 @@
         {
           "kind": "script",
           "path": "src/covering_qc_series.py",
-          "sha256": "5583ede55e25bdf09592ff5f52dc9fe327bb770d396f00cec8dd884cc2ddc40d"
+          "sha256": "8f7adf796601bdcb5734607e14fb9d2f6f2ff646b27bcfcd5170cc879051b11c"
         },
         {
           "kind": "script",
           "path": "src/bseries.py",
-          "sha256": "02832ee19d23a384e293638b21664d0488b341be1eae61544256823451c6bbcb"
+          "sha256": "1dfaabf21f56193ca7a91bcaf04244d7bfd5851d0178f9fe36ef9032d82d8d7f"
         },
         {
           "kind": "script",
@@ -3278,12 +3278,12 @@
         {
           "kind": "script",
           "path": "src/covering_qc_series.py",
-          "sha256": "5583ede55e25bdf09592ff5f52dc9fe327bb770d396f00cec8dd884cc2ddc40d"
+          "sha256": "8f7adf796601bdcb5734607e14fb9d2f6f2ff646b27bcfcd5170cc879051b11c"
         },
         {
           "kind": "script",
           "path": "src/bseries.py",
-          "sha256": "02832ee19d23a384e293638b21664d0488b341be1eae61544256823451c6bbcb"
+          "sha256": "1dfaabf21f56193ca7a91bcaf04244d7bfd5851d0178f9fe36ef9032d82d8d7f"
         },
         {
           "kind": "script",
@@ -4590,7 +4590,7 @@
         {
           "kind": "script",
           "path": "src/descent_cert.py",
-          "sha256": "369694189a15382ed6709f2babf3f33d872436353fa0849a65a203764c65af3d"
+          "sha256": "f1da20f1c045237a909f1bdeb71255c7c758bc9e72ad684f941a1366129d7182"
         },
         {
           "kind": "script",

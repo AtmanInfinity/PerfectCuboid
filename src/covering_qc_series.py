@@ -70,12 +70,22 @@ def _sigma(Es, p, n, terms):
 
 def _sigma_over_t(Es, p):
     """sigma(t)/t = (L/t) exp(-G(L)) to O(t^NT), with L, G from _sigma at precision PREC - 6 and NT + 4
-    terms (enough true terms for n_avail = NT - 1; checked in the tests). It depends only on the curve and
-    the settings, so it is computed once per curve, not once per disk."""
+    terms (enough true terms for n_avail = NT - 1; checked in the tests). Evaluates G(L) via even-poly
+    Horner over Q_p (G(-z) = G(z) for short Weierstrass models), avoiding exact-Q coefficient swell.
+    It depends only on the curve and the settings, so it is computed once per curve, not once per disk."""
     key = ("sigma/t", id(pari), str([Es[i] for i in range(5)]), p, PREC, NT)
     if key not in _SIGMA:
         L, G = _sigma(Es, p, PREC - 6, NT + 4)
-        S = pari("(L,G,N)->my(z=truncate(L)+O('t^N)); z/'t*exp(-subst(truncate(G),'z,z))")(L, G, NT)
+        fn = _SIGMA.get(("sigma/t_gp", id(pari)))
+        if fn is None:
+            fn = pari(
+                "(L,G,N,p,pr)->my(u=O(p^pr), z=truncate(L)*(1+u)+O('t^N), z2=z*z,"
+                " v=Vecrev(truncate(G)), top=(min(N,#v)-1)\\2*2, g=O('t^N));"
+                " forstep(k=top,2,-2, g=g*z2 + if(k+1<=#v, v[k+1]*(1+u), 0));"
+                " g=g*z2; z/'t*exp(-g)"
+            )
+            _SIGMA[("sigma/t_gp", id(pari))] = fn
+        S = fn(L, G, NT, p, PREC - 6)
         assert S.polcoef(0) == 1
         _SIGMA[key] = S
     return _SIGMA[key]
