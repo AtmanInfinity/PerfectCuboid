@@ -11,18 +11,16 @@ import subprocess
 import sys
 from pathlib import Path
 
+import jsonschema
+
 ROOT = Path(__file__).resolve().parent.parent
 ledger = json.loads((ROOT / "results/ledger.json").read_text(encoding="utf-8"))
 schema = json.loads((ROOT / "schemas/result.schema.json").read_text(encoding="utf-8"))
 problems = []
 
-try:
-    import jsonschema
-    for r in ledger["results"]:
-        for err in jsonschema.Draft202012Validator(schema).iter_errors(r):
-            problems.append(f"{r.get('id', '?')}: schema: {err.message}")
-except ImportError:
-    print("note: jsonschema not installed; skipping schema check (pip install jsonschema)")
+for r in ledger["results"]:
+    for err in jsonschema.Draft202012Validator(schema).iter_errors(r):
+        problems.append(f"{r.get('id', '?')}: schema: {err.message}")
 
 ids = [r["id"] for r in ledger["results"]]
 for dup in {i for i in ids if ids.count(i) > 1}:
