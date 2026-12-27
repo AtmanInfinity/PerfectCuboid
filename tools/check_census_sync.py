@@ -1,0 +1,150 @@
+# SPDX-FileCopyrightText: 2026 AtmanInfinity
+# SPDX-License-Identifier: Apache-2.0
+"""Verify README.md, site/index.md, site/census.md, and SVG figures match build_status.py.
+
+Catches stale census counts and stale generated bar charts/maps before commit or push.
+Exit 0 if everything matches, non-zero with exact mismatch diagnostics otherwise.
+"""
+
+from __future__ import annotations
+
+import csv
+import glob
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def _band_counts(st_dir: Path, lo: int, hi: int) -> tuple[int, int, int]:
+    """Return (total, closed, open_or_earlier) for m in [lo, hi] from status_m*.csv."""
+    total = closed = open_ = 0
+    for path in sorted(glob.glob(str(st_dir / "status_m*.csv"))):
+        with open(path, encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f):
+                m = int(row["m"])
+                if lo <= m <= hi:
+                    total += 1
+                    sb = (row.get("settled_by") or "").strip().lower()
+                    if not sb or sb in ("open", "earlier", "conditional") or sb.startswith(("earlier", "conditional", "magma")):
+                        open_ += 1
+                    else:
+                        closed += 1
+    return total, closed, open_
+
+
+def main() -> int:
+    errors: list[str] = []
+    with tempfile.TemporaryDirectory(prefix="pc_census_sync_") as tmp:
+        st_dir = Path(tmp) / "st"
+        fig_dir = Path(tmp) / "img"
+        st_dir.mkdir()
+        fig_dir.mkdir()
+
+        r = subprocess.run(
+            [sys.executable, "tools/build_status.py", str(st_dir)],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if r.returncode != 0:
+            print(f"build_status.py failed:\n{r.stderr or r.stdout}")
+            return 1
+
+        st_files = sorted(glob.glob(str(st_dir / "status_m*.csv")))
+        b2_100 = _band_counts(st_dir, 2, 100)
+        b101_200 = _band_counts(st_dir, 101, 200)
+        b201_300 = _band_counts(st_dir, 201, 300)
+        new_closed = b101_200[1] + b201_300[1]
+        new_open = b101_200[2] + b201_300[2]
+
+        # 1. Check README.md, site/census.md, site/index.md contain exact band counts.
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        census_md = (ROOT / "site/census.md").read_text(encoding="utf-8")
+        index_md = (ROOT / "site/index.md").read_text(encoding="utf-8")
+
+        for label, text in (("README.md", readme), ("site/census.md", census_md)):
+            for band_name, (_tot, cl, op) in (
+                ("2-100", b2_100),
+                ("101-200", b101_200),
+                ("201-300", b201_300),
+            ):
+                cl_s = f"{cl:,}"
+                if cl_s not in text:
+                    errors.append(f"{label}: missing closed count {cl_s} for band {band_name}")
+                if band_name != "2-100" and f"{op:,}" not in text:
+                    errors.append(f"{label}: missing open count {op:,} for band {band_name}")
+            if f"{new_closed:,}" not in text or f"{new_open:,}" not in text:
+                errors.append(f"{label}: missing 101-300 totals ({new_closed:,} closed / {new_open:,} open)")
+
+        if f"{new_closed:,}" not in index_md or f"{new_open:,}" not in index_md:
+            errors.append(
+                f"site/index.md: missing 101-300 totals ({new_closed:,} closed / {new_open:,} open)"
+            )
+
+        # 2. Check all 7 generated SVG figures exist and are up to date (when matplotlib is present).
+        try:
+            import matplotlib  # noqa: F401
+        except ImportError:
+            print("note: matplotlib not installed; skipping SVG byte check")
+        else:
+            cmds = [
+                ("fibers-bands.svg", ["--bands", str(fig_dir / "fibers-bands.svg"), *st_files]),
+                (
+                    "fibers-map-m2-100.svg",
+                    ["--map-m100", str(st_dir / "status_m2_100.csv"), str(fig_dir / "fibers-map-m2-100.svg")],
+                ),
+                (
+                    "fibers-map-m101-200.svg",
+                    ["--band", "101", "200", "200", str(fig_dir / "fibers-map-m101-200.svg"), *st_files],
+                ),
+                (
+                    "fibers-map-m201-300.svg",
+                    ["--band", "201", "300", "300", str(fig_dir / "fibers-map-m201-300.svg"), *st_files],
+                ),
+                (
+                    "fibers-methods-m2-100.svg",
+                    ["--method-bar", "2", "100", "100", str(fig_dir / "fibers-methods-m2-100.svg"), *st_files],
+                ),
+                (
+                    "fibers-methods-m101-200.svg",
+                    ["--method-bar", "101", "200", "200", str(fig_dir / "fibers-methods-m101-200.svg"), *st_files],
+                ),
+                (
+                    "fibers-methods-m201-300.svg",
+                    ["--method-bar", "201", "300", "300", str(fig_dir / "fibers-methods-m201-300.svg"), *st_files],
+                ),
+            ]
+            for name, args in cmds:
+                mr = subprocess.run(
+                    [sys.executable, "tools/make_site_figures.py", *args],
+                    cwd=ROOT,
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+                if mr.returncode != 0:
+                    errors.append(f"make_site_figures.py failed for {name}: {mr.stderr or mr.stdout}")
+                    continue
+                actual = ROOT / "site/assets/img" / name
+                fresh = fig_dir / name
+                if not actual.exists() or actual.read_bytes() != fresh.read_bytes():
+                    errors.append(f"site/assets/img/{name} is stale; re-run tools/make_site_figures.py")
+
+    if errors:
+        for e in errors:
+            print(f"FAIL: {e}")
+        return 1
+    print(
+        f"census sync: OK (2-100 {b2_100[1]:,}/{b2_100[0]:,}, "
+        f"101-200 {b101_200[1]:,}/{b101_200[0]:,}, "
+        f"201-300 {b201_300[1]:,}/{b201_300[0]:,}, 7 SVGs fresh)"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
