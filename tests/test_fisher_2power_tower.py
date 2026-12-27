@@ -127,3 +127,26 @@ def test_65_12_stage2_lll_reduction(pari):
     assert sp.expand(_ev(s1.f, _ev(red.p1, l, m), _ev(red.p2, l, m)) - xi2 * _ev(red.p3, l, m) ** 2) == 0
     assert sp.expand(_ev(s1.g, _ev(red.q1, l, m), _ev(red.q2, l, m)) - xi2 * _ev(red.q3, l, m) ** 2) == 0
 
+
+def test_65_12_c3_xi3_minus6(pari):
+    """(65, 12) E_r^(795795): C_3(-58035741841, -28441922, -6) is nonsingular and soluble at 3..257."""
+    g_tw = 795795
+    a65, b65 = -25465440 * g_tw, -202235731763521 * g_tw * g_tw
+    s1 = ft.stage1_from_xi1(a65, b65, -58035741841, pari)
+    assert s1 is not None
+    s2 = ft.stage2_from_stage1(s1, -28441922, pari)
+    assert s2 is not None
+    red = ft.reduce_stage2_forms(s2, pari, p_scale=(2521, 5641), q_scale=(5641, 2521))
+    s3 = ft.stage3_from_stage2(red, -6)
+    assert ft.quad4_is_nonsingular(s3.A, s3.B)
+    for p in (5, 7, 11, 13, 17, 53, 257):
+        pt = ft.find_local_point_qi_fast(s3.A, s3.B, p, pari, max_tries=80)
+        assert pt is not None, f"expected smooth point at p={p}"
+    # p=3 zoomed change of variables c = 3*c', d = 1 dividing out 3:
+    p1_z = (3 * red.p1[0], red.p1[1], red.p1[2] // 3)
+    p2_z = (3 * red.p2[0], red.p2[1], red.p2[2] // 3)
+    Az = ft.quad4_from_bqf_diff(p1_z, red.q1, xi=-2)
+    Bz = ft.quad4_from_bqf_diff(p2_z, red.q2, xi=-2)
+    assert ft.find_local_point_qi(Az, Bz, 3) is not None
+
+
