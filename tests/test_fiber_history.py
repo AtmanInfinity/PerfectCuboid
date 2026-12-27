@@ -62,3 +62,25 @@ def test_fiber_history_summary_and_exports(tmp_path: Path):
     with open(jobs_path, newline="") as f:
         job_rows = list(csv.DictReader(f))
     assert len(job_rows) <= len(open_rows)
+
+
+def test_fiber_history_matches_build_status(tmp_path: Path):
+    """Ensure fiber_history.py and build_status.py agree on every fiber in m=2..300."""
+    st_dir = tmp_path / "st"
+    fh_json = tmp_path / "fh.json"
+    subprocess.run([sys.executable, str(ROOT / "tools" / "build_status.py"), str(st_dir)], check=True)
+    subprocess.run(
+        [sys.executable, str(ROOT / "tools" / "fiber_history.py"), "--repo-root", str(ROOT), "--out-json", str(fh_json)],
+        check=True,
+        capture_output=True,
+    )
+    bs_closed: set[tuple[int, int]] = set()
+    for p in sorted(st_dir.glob("status_*.csv")):
+        with open(p, newline="") as f:
+            for r in csv.DictReader(f):
+                if r.get("settled_by"):
+                    bs_closed.add((int(r["m"]), int(r["n"])))
+    fh_data = json.loads(fh_json.read_text(encoding="utf-8"))
+    fh_closed = {(r["m"], r["n"]) for r in fh_data["fibers"] if r["overall"] == "closed"}
+    assert bs_closed == fh_closed
+

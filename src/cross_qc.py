@@ -1459,12 +1459,27 @@ def main() -> None:
                     help="keep only fibers listed as open in this (m,n) or fiber_status CSV")
     ap.add_argument("--memory-gb", type=float, default=None,
                     help="limit concurrent jobs by estimated RAM (~1.0 GB per worker)")
+    ap.add_argument("--skip-settled", action="store_true",
+                    help="skip fibers already marked excluded=True in out_csv")
+    ap.add_argument("--cheapest-first", action="store_true",
+                    help="sort fibers by v2(2*m*n) then m^2+n^2 (lowest open rate first)")
     add_run_control_args(ap)
     args = parse_args_with_config(ap)
     jobs = apply_common_filters(
         read_fibers(args.fibers_csv),
         open_csv=args.open_csv, m_range=args.m_range, limit=args.limit,
     )
+    if args.skip_settled:
+        from pathlib import Path as _Path
+        if _Path(args.out_csv).exists():
+            import csv as _csv
+            with open(args.out_csv, newline="") as _f:
+                _done = {(int(r["m"]), int(r["n"])) for r in _csv.DictReader(_f) if r.get("excluded") == "True"}
+            jobs = [j for j in jobs if j not in _done]
+    if args.cheapest_first:
+        def _v2(x: int) -> int:
+            return (x & -x).bit_length() - 1
+        jobs.sort(key=lambda mn: (_v2(2 * mn[0] * mn[1]), mn[0] * mn[0] + mn[1] * mn[1]))
 
     def _on_timeout(job, outcome="timeout"):
         return {

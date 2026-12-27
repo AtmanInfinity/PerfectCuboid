@@ -31,7 +31,7 @@ def _add_tag(status, key, tag):
         cur.append(tag)
 
 
-def _overlay_excl(status, path, tag, key="excluded", tag_fn=None):
+def _overlay_excl(status, path, tag, key="excluded", tag_fn=None, m_lo=None, m_hi=None):
     """Add tag (or tag_fn(row)) to status[(m, n)] for every row where row[key] == 'True'."""
     p = ROOT / path
     if not p.exists():
@@ -39,8 +39,11 @@ def _overlay_excl(status, path, tag, key="excluded", tag_fn=None):
     with open(p, newline="") as f:
         for r in csv.DictReader(f):
             if r.get(key) == "True":
+                m = int(r["m"])
+                if (m_lo is not None and m < m_lo) or (m_hi is not None and m > m_hi):
+                    continue
                 t = tag_fn(r) if tag_fn else tag
-                _add_tag(status, (int(r["m"]), int(r["n"])), t)
+                _add_tag(status, (m, int(r["n"])), t)
 
 
 def _lcert_tag(r):
@@ -112,15 +115,23 @@ def main(out):
     write(s_2_100, out / "status_m2_100.csv")
 
     s_101_150 = _r020_status(extra_lcert=EXTRA, covering_qc_proved=PROVED)
+    _overlay_excl(s_101_150, "data/census/t2_qc_m101_150.csv", "t2_qc")
+    _overlay_excl(s_101_150, "data/census/t2_qc_r020_m101_150.csv", "t2_qc")
+    _overlay_excl(s_101_150, "data/census/cross_qc_r020_m101_150.csv", "cross_qc")
     _overlay_excl(s_101_150, "data/lvalues/lcert_c27_136_135_m101_150.csv", "lcert", key="certified", tag_fn=_lcert_tag)
     _overlay_excl(s_101_150, "data/census/cross_qc_c27_cond_m101_200.csv", "cross_qc_c27")
     write(s_101_150, out / "status_m101_150.csv")
 
     s_151_250 = _status_151_250()
     _overlay_excl(s_151_250, "data/census/t2_qc_c27_m101_200.csv", "t2_qc_c27")
+    _overlay_excl(s_151_250, "data/census/t2_qc_c28_untried_m2_300.csv", "t2_qc_c27", m_lo=151, m_hi=250)
+    _overlay_excl(s_151_250, "data/census/cross_qc_c28_untried_m2_300.csv", "cross_qc_c27", m_lo=151, m_hi=250)
     write(s_151_250, out / "status_m151_250.csv")
 
-    write(_status_251_300(), out / "status_m251_300.csv")
+    s_251_300 = _status_251_300()
+    _overlay_excl(s_251_300, "data/census/t2_qc_c28_untried_m2_300.csv", "t2_qc_c27", m_lo=251, m_hi=300)
+    _overlay_excl(s_251_300, "data/census/cross_qc_c28_untried_m2_300.csv", "cross_qc_c27", m_lo=251, m_hi=300)
+    write(s_251_300, out / "status_m251_300.csv")
 
 
 if __name__ == "__main__":

@@ -132,6 +132,8 @@ def classify_file(path: str) -> tuple[str | None, bool]:
         return "covering_qc", False
     if name.startswith("covering_qc_"):
         return "covering_qc", True  # withdrawn in R-019
+    if "lcert" in name and name.endswith(".csv"):
+        return "lcert", False
     if name.startswith("covering_"):
         return "covering_census", False
     if name.startswith("cross_qc_"):
@@ -140,8 +142,6 @@ def classify_file(path: str) -> tuple[str | None, bool]:
         return "t2_qc", False
     if name.startswith("magma_descent_"):
         return "magma_4descent", False
-    if "lcert" in name and name.endswith(".csv"):
-        return "lcert", False
     return None, False
 
 
@@ -208,7 +208,11 @@ def parse_row(method: str, withdrawn: bool, r: dict[str, str], src: str, date: s
         detail = f"{r.get('curve','')} [{r.get('upper_bounds','')}]"
 
     elif method == "covering_census":
-        if _b(r.get("excluded")):
+        if src == "covering_m101_150.csv" and _b(r.get("e_tr_rank0")) and not (
+            _b(r.get("e_plus_rank0")) or _b(r.get("e_minus_rank0"))
+        ):
+            status, reason = "withdrawn", "legacy_etr_withdrawn"
+        elif _b(r.get("excluded")):
             status, reason = "succeeded", "covering_excluded"
         else:
             oc = r.get("other_classes", "")
@@ -249,18 +253,21 @@ def parse_row(method: str, withdrawn: bool, r: dict[str, str], src: str, date: s
         detail = f"{mode + ' ' if mode else ''}{r.get('pair','')} p={r.get('p','')} surv={r.get('final_surv','')}".strip()
 
     elif method == "lcert":
-        cert = r.get("certified")
-        # Support schemas where certification is explicit or inferred from proved_rank0 / nonzero bound
-        is_cert = _b(cert) if cert is not None else _b(r.get("proved_rank0"))
-        if cert is None and not is_cert and r.get("abs_L_lower") not in (None, "", "0"):
-            try:
-                is_cert = float(r["abs_L_lower"]) > 0
-            except ValueError:
-                pass
-        if is_cert:
-            status, reason = "succeeded", "certified_L_ne_0"
+        if src == "covering_lcert_m101_150.csv" and (r.get("curve") or "").strip() == "e_tr":
+            status, reason = "withdrawn", "legacy_etr_withdrawn"
         else:
-            status, reason = "failed", (r.get("note") or "not_certified")[:40]
+            cert = r.get("certified")
+            # Support schemas where certification is explicit or inferred from proved_rank0 / nonzero bound
+            is_cert = _b(cert) if cert is not None else _b(r.get("proved_rank0"))
+            if cert is None and not is_cert and r.get("abs_L_lower") not in (None, "", "0"):
+                try:
+                    is_cert = float(r["abs_L_lower"]) > 0
+                except ValueError:
+                    pass
+            if is_cert:
+                status, reason = "succeeded", "certified_L_ne_0"
+            else:
+                status, reason = "failed", (r.get("note") or "not_certified")[:40]
         detail = f"{r.get('curve','')} terms={r.get('terms','')}"
 
     elif method == "magma_4descent":
