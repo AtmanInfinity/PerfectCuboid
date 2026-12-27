@@ -62,12 +62,25 @@ def work(mn, e2b_only=False):
 if __name__ == "__main__":
     import argparse
     from functools import partial
+
+    from fiber_curves import default_processes, read_open_fibers
+
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("fibers_csv")
     ap.add_argument("out_csv")
-    ap.add_argument("--processes", type=int, default=1)
+    ap.add_argument("--processes", type=int, default=0,
+                    help="worker count (0 = auto from CPU and available RAM)")
     ap.add_argument("--e2b-only", action="store_true",
                     help="skip e2a (which has 0 exclusions across m <= 250) and evaluate only e2b")
+    ap.add_argument("--open", dest="open_csv", default=None,
+                    help="keep only fibers listed as open in this (m,n) or fiber_status CSV")
+    ap.add_argument("--deadline", type=int, default=None,
+                    help="per-job deadline in seconds (passed to run_resumable)")
     args = ap.parse_args()
-    run_resumable(read_fibers(args.fibers_csv), ("m", "n"), partial(work, e2b_only=args.e2b_only),
-                  args.out_csv, FIELDS, processes=args.processes)
+    jobs = read_fibers(args.fibers_csv)
+    if args.open_csv:
+        open_set = read_open_fibers(args.open_csv)
+        jobs = [j for j in jobs if j in open_set]
+    run_resumable(jobs, ("m", "n"), partial(work, e2b_only=args.e2b_only),
+                  args.out_csv, FIELDS, processes=default_processes(args.processes),
+                  deadline=args.deadline)

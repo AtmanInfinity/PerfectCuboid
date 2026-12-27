@@ -45,21 +45,87 @@ def timed_out(job, reason):
             "L1_zero": "", "seconds": TIMEOUT_S}
 
 
+def _prescreen_one(item):
+    j, effort, seconds = item
+    from isogeny_rank import isogeny_rank_prescreen
+
+    m, n, pair = j
+    pari = new_pari()
+    E = pari.ellminimalmodel(pair_curve(pari, m, n, pair))
+    lo, _ = isogeny_rank_prescreen(pari, E, effort=effort, seconds=seconds)
+    return j, lo
+
+
 if __name__ == "__main__":
     import argparse
+    import os
+    from concurrent.futures import ProcessPoolExecutor
+
+    from fiber_curves import default_processes, read_open_fibers
+
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("pair_census_csv")
     ap.add_argument("undecided_csv")
     ap.add_argument("out_csv")
-    ap.add_argument("--processes", type=int, default=2)
+    ap.add_argument("--processes", type=int, default=0,
+                    help="worker count (0 = auto from CPU and available RAM)")
+    ap.add_argument("--deadline", type=int, default=TIMEOUT_S,
+                    help=f"per-job deadline in seconds (default: {TIMEOUT_S})")
+    ap.add_argument("--skip-settled", action="store_true",
+                    help="skip the other pair curve once one has L1_zero=False in out_csv")
+    ap.add_argument("--cheapest-first", action="store_true",
+                    help="order jobs by ascending conductor from pair_census_csv")
+    ap.add_argument("--open", dest="open_csv", default=None,
+                    help="further restrict to fibers open in this (m,n) or fiber_status CSV")
+    ap.add_argument("--prescreen", action="store_true",
+                    help="drop curves with proved rank >= 1 (L(E,1)=0) before running ellL1")
+    ap.add_argument("--prescreen-effort", type=int, default=1,
+                    help="ellrank effort level for --prescreen (default: 1)")
+    ap.add_argument("--memory-gb", type=float, default=None,
+                    help="limit concurrent jobs by estimated RAM (~1.0 GB per PARI ellL1 worker)")
     args = ap.parse_args()
+    procs = default_processes(args.processes, mem_per_worker_gb=1.0)
     undecided = set(read_fibers(args.undecided_csv))
+    if args.open_csv:
+        undecided &= read_open_fibers(args.open_csv)
     jobs = []
+    conds = {}
     with open(args.pair_census_csv, newline="") as f:
         for r in csv.DictReader(f):
             mn = (int(r["m"]), int(r["n"]))
             if mn in undecided:
-                jobs += [(*mn, p) for p in ("uw", "uv") if r[f"{p}_rank_lower"] == "0" and r[f"{p}_torsion"] == "4"]
-    jobs.sort(key=lambda j: (j[2] != "uw", j[0], j[1]))  # smaller conductors (uw) first
-    run_resumable(jobs, ("m", "n", "pair"), work, args.out_csv, FIELDS, processes=args.processes, progress=50,
-                  deadline=TIMEOUT_S, on_timeout=timed_out)
+                for p in ("uw", "uv"):
+                    if r[f"{p}_rank_lower"] == "0" and r[f"{p}_torsion"] == "4":
+                        j = (*mn, p)
+                        jobs.append(j)
+                        c = r.get(f"{p}_conductor", "")
+                        conds[j] = int(c) if c.isdigit() else 10**40
+    if args.cheapest_first:
+        jobs.sort(key=lambda j: (conds[j], j))
+    else:
+        jobs.sort(key=lambda j: (j[2] != "uw", j[0], j[1]))  # smaller conductors (uw) first
+    if args.prescreen and jobs:
+        with ProcessPoolExecutor(max_workers=procs) as ex:
+            kept = [j for j, lo in ex.map(
+                _prescreen_one, [(j, args.prescreen_effort, 15) for j in jobs]
+            ) if lo < 1]
+        print(f"prescreen (effort={args.prescreen_effort}, processes={procs}): "
+              f"skipped {len(jobs) - len(kept)}/{len(jobs)} rank>=1 curves", flush=True)
+        jobs = kept
+
+    def _settled():
+        if not os.path.exists(args.out_csv):
+            return set()
+        with open(args.out_csv, newline="") as f:
+            return {(int(r["m"]), int(r["n"])) for r in csv.DictReader(f)
+                    if r.get("L1_zero") in ("False", "false", "0")}
+
+    def skip(job):
+        if args.skip_settled and (job[0], job[1]) in _settled():
+            return "fiber already has L(E,1) != 0"
+        return None
+
+    weight = (lambda _j: 1.0) if args.memory_gb else None
+    run_resumable(jobs, ("m", "n", "pair"), work, args.out_csv, FIELDS, processes=procs,
+                  progress=50, deadline=args.deadline, on_timeout=timed_out,
+                  skip=skip if args.skip_settled else None, weight=weight, capacity=args.memory_gb)

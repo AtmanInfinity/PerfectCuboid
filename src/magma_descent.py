@@ -86,10 +86,16 @@ def work(job, archive):
 
 def main():
     from functools import partial
+
+    from fiber_curves import default_processes
+
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("jobs_csv")
     ap.add_argument("out_csv")
-    ap.add_argument("--processes", type=int, default=2)
+    ap.add_argument("--processes", type=int, default=0,
+                    help="worker count (0 = auto from CPU and available RAM)")
+    ap.add_argument("--deadline", type=int, default=360,
+                    help="per-job deadline in seconds (default: 360)")
     args = ap.parse_args()
     with open(args.jobs_csv, newline="") as f:
         jobs = [(int(r["m"]), int(r["n"]), r["curve"]) for r in csv.DictReader(f)]
@@ -102,7 +108,8 @@ def main():
         return {"m": job[0], "n": job[1], "curve": job[2], "status": outcome}
 
     run_resumable(jobs, ("m", "n", "curve"), partial(work, archive=archive), args.out_csv, FIELDS,
-                  processes=args.processes, progress=5, deadline=360, on_timeout=on_fail, fail_fast=3)
+                  processes=default_processes(args.processes), progress=5,
+                  deadline=args.deadline, on_timeout=on_fail, fail_fast=3)
 
 
 if __name__ == "__main__":

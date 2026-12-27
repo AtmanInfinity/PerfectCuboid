@@ -564,17 +564,27 @@ def evaluate_fiber(job: tuple[int, int], seconds: int = TIMEOUT_S, fast: bool = 
 
 
 def main() -> None:
+    from fiber_curves import default_processes, read_open_fibers
+
     ap = argparse.ArgumentParser(description="Covering-class exclusion census on (m, n) fibers.")
     ap.add_argument("fibers_csv", help="CSV file with m,n columns")
     ap.add_argument("out_csv", help="Output CSV path (resumable)")
-    ap.add_argument("--processes", type=int, default=4, help="Parallel worker count")
+    ap.add_argument("--processes", type=int, default=0,
+                    help="Parallel worker count (0 = auto from CPU and available RAM)")
     ap.add_argument("--timeout", type=int, default=TIMEOUT_S, help="Per-curve PARI ellrank timeout")
     ap.add_argument("--etr-only", action="store_true", help="Evaluate only corrected E_tr and E_tr^{(-1)}")
     ap.add_argument("--fast", action="store_true",
                     help="Run PARI-free 2-Selmer first and short-circuit PARI ellrank once excluded")
+    ap.add_argument("--open", dest="open_csv", default=None,
+                    help="keep only fibers listed as open in this (m,n) or fiber_status CSV")
+    ap.add_argument("--deadline", type=int, default=None,
+                    help="per-job deadline in seconds (passed to run_resumable)")
     args = ap.parse_args()
 
     jobs = read_fibers(args.fibers_csv)
+    if args.open_csv:
+        open_set = read_open_fibers(args.open_csv)
+        jobs = [j for j in jobs if j in open_set]
     worker = partial(evaluate_etr_only if args.etr_only else evaluate_fiber,
                      seconds=args.timeout, fast=args.fast)
     fields = ETR_FIELDS if args.etr_only else FIELDS
@@ -585,8 +595,9 @@ def main() -> None:
         worker,
         args.out_csv,
         fields,
-        processes=args.processes,
+        processes=default_processes(args.processes),
         progress=25,
+        deadline=args.deadline,
     )
 
     with open(args.out_csv, newline="") as f:

@@ -44,6 +44,9 @@ Measured results behind these points are in [`docs/performance.md`](docs/perform
    Checkpoint at the natural unit of each tool (a curve, a cover, a chunk of primes, one calculator
    call), not by cutting single computations into arbitrary pieces. Check long runs with one call
    of `tools/run_status.py` rather than reading their logs.
+   Whenever reviewing speed, reuse, or efficiency opportunities, also audit CLI flag parity and
+   parallelism across pipeline scripts (auto-scaling `--processes 0`, `--deadline`, `--skip-settled`,
+   `--cheapest-first`, parallel `--prescreen`, `--open`, and `--memory-gb`).
 7. **A new machine or session** is set up with `bash tools/setup_cloud.sh` (pinned packages and a
    short self-test; `--extras` adds the cross-check tools). It installs with uv where uv is present
    (pip otherwise); use one shared environment, not one per experiment. Tests that need PARI need cypari2 in the

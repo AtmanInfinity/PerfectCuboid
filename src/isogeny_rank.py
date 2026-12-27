@@ -92,16 +92,45 @@ def work(job, stop_on_zero=False):
 
 if __name__ == "__main__":
     import argparse
+    import os
     from functools import partial
+
+    from fiber_curves import default_processes, read_open_fibers
+
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("fibers_csv")
     ap.add_argument("pair_census")
     ap.add_argument("e2_census")
     ap.add_argument("out_csv")
-    ap.add_argument("--processes", type=int, default=2)
+    ap.add_argument("--processes", type=int, default=0,
+                    help="worker count (0 = auto from CPU and available RAM)")
     ap.add_argument("--stop-on-zero", action="store_true",
                     help="stop scanning an isogeny class once a curve reaches upper bound 0")
+    ap.add_argument("--skip-settled", action="store_true",
+                    help="skip remaining curves of fibers that already reached rank0=True in out_csv")
+    ap.add_argument("--open", dest="open_csv", default=None,
+                    help="keep only fibers listed as open in this (m,n) or fiber_status CSV")
+    ap.add_argument("--deadline", type=int, default=None,
+                    help="per-job deadline in seconds (passed to run_resumable)")
     args = ap.parse_args()
-    jobs = candidates(read_fibers(args.fibers_csv), args.pair_census, args.e2_census)
+    fibs = read_fibers(args.fibers_csv)
+    if args.open_csv:
+        open_set = read_open_fibers(args.open_csv)
+        fibs = [mn for mn in fibs if mn in open_set]
+    jobs = candidates(fibs, args.pair_census, args.e2_census)
+
+    def _settled():
+        if not os.path.exists(args.out_csv):
+            return set()
+        with open(args.out_csv, newline="") as f:
+            return {(int(r["m"]), int(r["n"])) for r in csv.DictReader(f)
+                    if r.get("rank0") in ("True", "true", "1")}
+
+    def skip(job):
+        if args.skip_settled and (job[0], job[1]) in _settled():
+            return "fiber already proved rank 0"
+        return None
+
     run_resumable(jobs, ("m", "n", "curve"), partial(work, stop_on_zero=args.stop_on_zero),
-                  args.out_csv, FIELDS, processes=args.processes, progress=100)
+                  args.out_csv, FIELDS, processes=default_processes(args.processes), progress=100,
+                  deadline=args.deadline, skip=skip if args.skip_settled else None)

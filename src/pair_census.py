@@ -58,21 +58,33 @@ def work(mn, stop_on_exclude=False, skip_vw=False):
 if __name__ == "__main__":
     import argparse
     from functools import partial
+
+    from fiber_curves import default_processes, read_open_fibers
+
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("m1", type=int)
     ap.add_argument("m2", type=int)
     ap.add_argument("out_csv")
     ap.add_argument("fibers_csv", nargs="?")
-    ap.add_argument("--processes", type=int, default=2)
+    ap.add_argument("--processes", type=int, default=0,
+                    help="worker count (0 = auto from CPU and available RAM)")
     ap.add_argument("--stop-on-exclude", action="store_true",
                     help="skip remaining pairs on a fiber once an earlier pair excludes it")
     ap.add_argument("--skip-vw", action="store_true",
                     help="skip vw (identical to e3_census.py)")
+    ap.add_argument("--open", dest="open_csv", default=None,
+                    help="keep only fibers listed as open in this (m,n) or fiber_status CSV")
+    ap.add_argument("--deadline", type=int, default=None,
+                    help="per-job deadline in seconds (passed to run_resumable)")
     args = ap.parse_args()
     jobs = fibers(args.m1, args.m2)
     if args.fibers_csv:
         keep = set(read_fibers(args.fibers_csv))
         jobs = [j for j in jobs if j in keep]
+    if args.open_csv:
+        open_set = read_open_fibers(args.open_csv)
+        jobs = [j for j in jobs if j in open_set]
     run_resumable(jobs, ("m", "n"),
                   partial(work, stop_on_exclude=args.stop_on_exclude, skip_vw=args.skip_vw),
-                  args.out_csv, FIELDS, processes=args.processes, progress=250)
+                  args.out_csv, FIELDS, processes=default_processes(args.processes),
+                  progress=250, deadline=args.deadline)

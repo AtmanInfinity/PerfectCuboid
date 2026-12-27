@@ -241,7 +241,8 @@ def main():
     ap = argparse.ArgumentParser(description="Certified L(E, 1) != 0 census via src/lcert.")
     ap.add_argument("jobs_csv")
     ap.add_argument("out_csv")
-    ap.add_argument("--processes", type=int, default=2)
+    ap.add_argument("--processes", type=int, default=0,
+                    help="worker count (0 = auto from CPU and available RAM)")
     ap.add_argument("--apgen-workers", type=int, default=None,
                     help="apgen/sjgen chunk worker threads per curve (sets LCERT_WORKERS)")
     ap.add_argument("--skip-settled", action="store_true",
@@ -257,7 +258,11 @@ def main():
                     help="run the curves needing the fewest terms first (order only)")
     ap.add_argument("--memory-gb", type=float, default=None,
                     help="start a job only while the running jobs' estimated memory fits")
+    ap.add_argument("--deadline", type=int, default=None,
+                    help="per-job deadline in seconds (passed to run_resumable)")
     args = ap.parse_args()
+    from fiber_curves import default_processes
+    procs = default_processes(args.processes)
     if args.apgen_workers is not None:
         os.environ["LCERT_WORKERS"] = str(args.apgen_workers)
     lock = hold_machine_lock()  # noqa: F841 - held until the process ends
@@ -269,7 +274,7 @@ def main():
         jobs = skip_settled(jobs, args.out_csv)
     if args.prescreen:
         jobs = prescreen_jobs(
-            jobs, args.out_csv, effort=args.prescreen_effort, processes=args.processes
+            jobs, args.out_csv, effort=args.prescreen_effort, processes=procs
         )
     weight = None
     if args.cheapest_first or args.memory_gb:
@@ -292,11 +297,12 @@ def main():
         work,
         args.out_csv,
         FIELDS,
-        processes=args.processes,
+        processes=procs,
         progress=10,
         skip=skip,
         weight=weight,
         capacity=args.memory_gb,
+        deadline=args.deadline,
     )
 
 

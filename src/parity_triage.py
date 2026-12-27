@@ -69,24 +69,31 @@ def work(job, sums=None, prescreen=False, prescreen_effort=1):
 
 
 def main():
+    from functools import partial
+
+    from fiber_curves import default_processes
+
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("fibers_csv")
     ap.add_argument("out_csv")
     ap.add_argument("--lcert", nargs="*", default=[])
-    ap.add_argument("--processes", type=int, default=2)
+    ap.add_argument("--processes", type=int, default=0,
+                    help="worker count (0 = auto from CPU and available RAM)")
     ap.add_argument("--prescreen", action="store_true",
                     help="mark rank0_route=False when ellisomat+ellrank proves rank >= 1")
     ap.add_argument("--prescreen-effort", type=int, default=1,
                     help="ellrank effort level for --prescreen (default: 1)")
+    ap.add_argument("--deadline", type=int, default=600,
+                    help="per-job deadline in seconds (default: 600)")
     args = ap.parse_args()
-    from functools import partial
     with open(args.fibers_csv, newline="") as f:
         fibs = [(int(r["m"]), int(r["n"])) for r in csv.DictReader(f)]
     jobs = [(m, n, c) for m, n in fibs for c in CURVES]
     run_resumable(jobs, ("m", "n", "curve"),
                   partial(work, sums=best_sums(args.lcert), prescreen=args.prescreen,
                           prescreen_effort=args.prescreen_effort),
-                  args.out_csv, FIELDS, processes=args.processes, progress=100, deadline=600)
+                  args.out_csv, FIELDS, processes=default_processes(args.processes),
+                  progress=100, deadline=args.deadline)
 
 
 if __name__ == "__main__":

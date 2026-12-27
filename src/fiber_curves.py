@@ -387,3 +387,28 @@ def read_fibers(path):
     """Fibers listed in a CSV with columns m, n."""
     with open(path, newline="") as f:
         return [(int(r["m"]), int(r["n"])) for r in csv.DictReader(f)]
+
+
+def read_open_fibers(path):
+    """Open fibers from an (m, n) CSV or a fiber_status CSV (rows with empty settled_by)."""
+    with open(path, newline="") as f:
+        rd = csv.DictReader(f)
+        if rd.fieldnames and "settled_by" in rd.fieldnames:
+            return {(int(r["m"]), int(r["n"])) for r in rd if not r["settled_by"].strip()}
+        return {(int(r["m"]), int(r["n"])) for r in rd}
+
+
+def default_processes(requested=0, mem_per_worker_gb=0.6):
+    """Return ``requested`` if > 0, else auto-scale to min(cpu_count, floor(avail_ram / worker_gb))."""
+    if requested and requested > 0:
+        return requested
+    cpus = os.cpu_count() or 1
+    try:
+        with open("/proc/meminfo") as f:
+            for line in f:
+                if line.startswith("MemAvailable:"):
+                    avail_gb = int(line.split()[1]) / (1024 * 1024)
+                    return max(1, min(cpus, int(avail_gb // mem_per_worker_gb)))
+    except OSError:
+        pass
+    return cpus
