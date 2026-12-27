@@ -650,7 +650,10 @@ class _BasePoleQC:
         m = m_use if m_use is not None else int(pari.ellcard(Em, self.p))
         R = pari.ellmul(Em, Pm, m) if m > 1 else Pm
         L, G = self.S[i]
-        z = pari.subst(pari.truncate(L), "t", -R[0] / R[1])
+        t_val = -R[0] / R[1]
+        if str(pari.type(t_val)) in ("t_INT", "t_FRAC"):
+            t_val = t_val + padic_zero(pari, self.p, self.prec + 4)
+        z = pari.subst(pari.truncate(L), "t", t_val)
         ps = (2 * Pm[1] + Em[0] * Pm[0] + Em[2]) if m == 2 else psi(pari, Em, m, Pm)
         if str(pari.type(z)) == "t_SER" and int(pari.valuation(z, "T")) > 0:
             a, b = int(pari.valuation(z, "T")), int(pari.valuation(ps, "T"))

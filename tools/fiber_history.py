@@ -964,12 +964,12 @@ render();
     out_html.write_text(page, encoding="utf-8")
 
 
-def _write_mn_csv(path: Path, rows: list[tuple[int, int]]):
+def _write_mn_csv(path: Path, rows: list[tuple[int, int]], *, preserve_order: bool = False):
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["m", "n"])
-        w.writerows(sorted(rows))
+        w.writerows(rows if preserve_order else sorted(rows))
 
 
 def main():
@@ -996,6 +996,11 @@ def main():
         "--only-status",
         choices=["not_tried", "failed", "timeout", "error", "withdrawn", "succeeded"],
         help="with --write-jobs, keep only fibers with this status for METHOD",
+    )
+    ap.add_argument(
+        "--cheapest-first",
+        action="store_true",
+        help="with --write-jobs, sort fibers by (v2(2*m*n), m^2+n^2) so pinned scripts run cheapest first",
     )
     ap.add_argument("--band", help="restrict HTML/open/conditional/jobs exports to a single band (e.g. 2-100)")
     ap.add_argument("--top-failures", type=int, default=6, help="top failure reasons per method (default: 6)")
@@ -1081,7 +1086,10 @@ def main():
             if args.only_status and st != args.only_status:
                 continue
             rows.append((fr["m"], fr["n"]))
-        _write_mn_csv(Path(out_path), rows)
+        if args.cheapest_first:
+            rows.sort(key=lambda mn: ((2 * mn[0] * mn[1] & -2 * mn[0] * mn[1]).bit_length() - 1,
+                                      mn[0] * mn[0] + mn[1] * mn[1]))
+        _write_mn_csv(Path(out_path), rows, preserve_order=args.cheapest_first)
         if not args.json:
             print(f"Wrote jobs CSV for {meth} ({len(rows)} fibers): {out_path}")
 
