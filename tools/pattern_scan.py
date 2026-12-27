@@ -90,6 +90,14 @@ def load_partial_m251_300(census_dir=None):
                 if r.get("rank0") in ("True", "true", "1"):
                     mn = (int(r["m"]), int(r["n"]))
                     status.setdefault(mn, set()).add(f"isogeny:{r.get('curve', '')}")
+    cov_p = d / "covering_m251_300.csv"
+    if cov_p.exists():
+        with open(cov_p, newline="") as f:
+            for r in csv.DictReader(f):
+                if r.get("excluded") in ("True", "true", "1"):
+                    mn = (int(r["m"]), int(r["n"]))
+                    for tok in (r.get("excluded_by") or "").split():
+                        status.setdefault(mn, set()).add(f"covering_{tok}")
     return status
 
 
