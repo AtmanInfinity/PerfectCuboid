@@ -26,6 +26,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: install discovery builder dependencies
+        run: pip install --no-input jsonschema pyyaml
       - name: poll zenodo and update citation files
         env:
           TAG: ${{ github.event.release.tag_name || inputs.tag }}

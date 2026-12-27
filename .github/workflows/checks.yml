@@ -19,7 +19,7 @@ jobs:
           init-shell: bash
           create-args: >-
             -c conda-forge python=3.13 pari=2.19.1 cypari2 cysignals
-            jsonschema pyyaml frictionless ruff pytest pip
+            jsonschema pyyaml frictionless ruff pytest pip sympy
       - name: Install semantic and licensing validators
         run: pip install --no-input reuse roc-validator pyshacl rdflib pytest-xdist
       - name: PARI version

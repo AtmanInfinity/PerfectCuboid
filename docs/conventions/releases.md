@@ -37,8 +37,10 @@
 Whenever the owner asks to run the **pre-push check** (or **release check**), or before any push
 or release request, run every step below and report the exact verdict:
 
-1. **Release milestone check**: run `python3 tools/release_check.py` and state whether the
-   unreleased work holds a `new` or `extension` milestone (and which ledger IDs).
+1. **Release milestone check**: run `git fetch --tags` (and `gh release list --limit 5` when
+   connected to GitHub) first so you never compare against a stale local tag, then run
+   `python3 tools/release_check.py` and state whether the unreleased work holds a `new` or
+   `extension` milestone (and which ledger IDs).
 2. **Status and figures**: regenerate the census status CSVs and all 7 SVGs via
    `tools/build_status.py` and `tools/make_site_figures.py` (`site/assets/img/fibers-*.svg`).
 3. **Human-facing docs and release notes**: verify that `README.md`, `site/index.md`,
