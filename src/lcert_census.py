@@ -260,31 +260,45 @@ def main():
                     help="start a job only while the running jobs' estimated memory fits")
     ap.add_argument("--deadline", type=int, default=None,
                     help="per-job deadline in seconds (passed to run_resumable)")
+    ap.add_argument("--max-terms", type=int, default=None,
+                    help="skip curves estimated to need more than this many terms")
+    from fiber_curves import (
+        add_run_control_args,
+        apply_common_filters,
+        default_processes,
+    )
+    add_run_control_args(ap)
     args = ap.parse_args()
-    from fiber_curves import default_processes
     procs = default_processes(args.processes)
     if args.apgen_workers is not None:
         os.environ["LCERT_WORKERS"] = str(args.apgen_workers)
-    lock = hold_machine_lock()  # noqa: F841 - held until the process ends
-    build(), build_apgen()     # read and compile the C sources once, here: every job inherits this snapshot
-    jobs = jobs_from(args.jobs_csv)
+    lock = None if args.dry_run else hold_machine_lock()  # noqa: F841 - held until the process ends
+    if not args.dry_run:
+        build(), build_apgen()     # read and compile the C sources once, here: every job inherits this snapshot
+    jobs = apply_common_filters(jobs_from(args.jobs_csv), m_range=args.m_range)
     if args.open_csv:
         jobs = filter_open(jobs, read_open_fibers(args.open_csv), args.out_csv)
     if args.skip_settled:
         jobs = skip_settled(jobs, args.out_csv)
-    if args.prescreen:
+    if args.prescreen and not args.dry_run:
         jobs = prescreen_jobs(
             jobs, args.out_csv, effort=args.prescreen_effort, processes=procs
         )
     weight = None
-    if args.cheapest_first or args.memory_gb:
+    if args.cheapest_first or args.memory_gb or args.max_terms is not None:
         import os
         import tempfile
         cache = os.path.join(os.environ.get("TMPDIR", tempfile.gettempdir()), "lcert_conductors.csv")
         terms = terms_needed(jobs, cache)
+        if args.max_terms is not None:
+            kept = [j for j in jobs if terms[j] <= args.max_terms]
+            print(f"max-terms {args.max_terms}: kept {len(kept)}/{len(jobs)} curves", flush=True)
+            jobs = kept
         if args.cheapest_first:
             jobs = sorted(jobs, key=lambda j: (terms[j], j))
         weight = lambda j: 0.4 + 1.1e-9 * min(terms[j], MAX_TERMS)   # GB: lcert.c tables + PARI
+    if args.limit is not None:
+        jobs = jobs[:max(0, args.limit)]
 
     def skip(job):
         if args.skip_settled and (job[0], job[1]) in settled_fibers(args.out_csv):
@@ -303,6 +317,9 @@ def main():
         weight=weight,
         capacity=args.memory_gb,
         deadline=args.deadline,
+        time_budget=args.time_budget * 60 if args.time_budget is not None else None,
+        dry_run=args.dry_run,
+        retry_failed=args.retry_failed,
     )
 
 

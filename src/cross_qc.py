@@ -1437,16 +1437,33 @@ def evaluate_fiber(job: tuple[int, int], max_effort: int = 3, sat_B: int = 100,
 
 
 def main() -> None:
+    from fiber_curves import (
+        add_run_control_args,
+        apply_common_filters,
+        default_processes,
+    )
+
     ap = argparse.ArgumentParser(description="Pole-at-T=0 CrossQC + DualT2QC census.")
     ap.add_argument("fibers_csv", help="CSV file with m,n columns")
     ap.add_argument("out_csv", help="Output CSV path (resumable)")
-    ap.add_argument("--processes", type=int, default=4)
+    ap.add_argument("--processes", type=int, default=0,
+                    help="worker count (0 = auto from CPU and available RAM)")
     ap.add_argument("--max-effort", type=int, default=3)
     ap.add_argument("--sat-B", type=int, default=100)
     ap.add_argument("--max-targets", type=int, default=100000)
-    ap.add_argument("--timeout", type=int, default=180)
+    ap.add_argument("--timeout", "--deadline", dest="timeout", type=int, default=180,
+                    help="per-job deadline in seconds (default: 180)")
+    ap.add_argument("--open", dest="open_csv", default=None,
+                    help="keep only fibers listed as open in this (m,n) or fiber_status CSV")
+    ap.add_argument("--memory-gb", type=float, default=None,
+                    help="limit concurrent jobs by estimated RAM (~1.0 GB per worker)")
+    add_run_control_args(ap)
     args = ap.parse_args()
-    jobs = read_fibers(args.fibers_csv)
+    jobs = apply_common_filters(
+        read_fibers(args.fibers_csv),
+        open_csv=args.open_csv, m_range=args.m_range, limit=args.limit,
+    )
+
     def _on_timeout(job, outcome="timeout"):
         return {
             "m": job[0], "n": job[1], "mode": "", "pair": "", "p": 0, "prec": 14, "terms": 18,
@@ -1455,11 +1472,16 @@ def main() -> None:
             "seconds": float(args.timeout), "excluded": False, "note": str(outcome),
         }
 
+    weight = (lambda _j: 1.0) if args.memory_gb else None
     run_resumable(
         jobs, ("m", "n"),
         partial(evaluate_fiber, max_effort=args.max_effort, sat_B=args.sat_B, max_targets=args.max_targets),
-        args.out_csv, FIELDS, processes=args.processes, deadline=args.timeout, on_timeout=_on_timeout,
-        progress=5,
+        args.out_csv, FIELDS,
+        processes=default_processes(args.processes, mem_per_worker_gb=1.0),
+        deadline=args.timeout, on_timeout=_on_timeout, progress=5,
+        weight=weight, capacity=args.memory_gb,
+        time_budget=args.time_budget * 60 if args.time_budget is not None else None,
+        dry_run=args.dry_run, retry_failed=args.retry_failed,
     )
 
 

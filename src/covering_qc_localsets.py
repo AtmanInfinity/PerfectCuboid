@@ -481,18 +481,42 @@ def _run_spec(args):
 
 
 def main(argv=None):
+    import csv
+
+    from fiber_curves import default_processes
+
     global Q2K
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("out")
-    ap.add_argument("specs", nargs="+", help="m,n,family")
+    ap.add_argument("specs", nargs="*", help="m,n,family")
+    ap.add_argument("--from-csv", dest="from_csv", default=None,
+                    help="read unique excluded m,n,family specs from a covering_qc_proved CSV")
     ap.add_argument("--q2-depth", type=int, default=0)
-    ap.add_argument("--processes", type=int, default=1)
+    ap.add_argument("--processes", type=int, default=0,
+                    help="worker count (0 = auto from CPU and available RAM)")
+    ap.add_argument("--limit", type=int, default=None,
+                    help="cap the number of specs processed")
     a = ap.parse_args(argv)
     Q2K = a.q2_depth
-    if a.processes > 1 and len(a.specs) > 1:
+    specs = list(a.specs)
+    if a.from_csv:
+        seen = set(specs)
+        with open(a.from_csv, newline="") as f:
+            for r in csv.DictReader(f):
+                if r.get("excluded") in ("True", "true", "1", None, ""):
+                    sp = f"{int(r['m'])},{int(r['n'])},{r['family']}"
+                    if sp not in seen:
+                        seen.add(sp)
+                        specs.append(sp)
+    if a.limit is not None:
+        specs = specs[:max(0, a.limit)]
+    if not specs:
+        raise SystemExit("no specs provided (pass m,n,family args or --from-csv)")
+    procs = default_processes(a.processes, mem_per_worker_gb=1.0)
+    if procs > 1 and len(specs) > 1:
         import multiprocessing as mp
-        with mp.Pool(min(a.processes, len(a.specs))) as pool, open(a.out, "a") as fh:
-            for spec, rows in pool.imap_unordered(_run_spec, [(sp_, Q2K) for sp_ in a.specs]):
+        with mp.Pool(min(procs, len(specs))) as pool, open(a.out, "a") as fh:
+            for spec, rows in pool.imap_unordered(_run_spec, [(sp_, Q2K) for sp_ in specs]):
                 fh.writelines(json.dumps(r) + "\n" for r in rows)
                 fh.flush()
                 bad = sum(len(r.get("outside", [])) for r in rows)
@@ -500,7 +524,7 @@ def main(argv=None):
     else:
         pari = new_pari(10**9, 38)
         with open(a.out, "a") as fh:
-            for spec in a.specs:
+            for spec in specs:
                 m, n, fam = spec.split(",")
                 try:
                     rows = enum(pari, int(m), int(n), fam)

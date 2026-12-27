@@ -53,7 +53,11 @@ if __name__ == "__main__":
     import argparse
     from concurrent.futures import ProcessPoolExecutor
 
-    from fiber_curves import default_processes, read_open_fibers
+    from fiber_curves import (
+        add_run_control_args,
+        apply_common_filters,
+        default_processes,
+    )
 
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("census_csv")
@@ -63,21 +67,27 @@ if __name__ == "__main__":
                     help="worker count (0 = auto from CPU and available RAM)")
     ap.add_argument("--open", dest="open_csv", default=None,
                     help="keep only fibers listed as open in this (m,n) or fiber_status CSV")
+    ap.add_argument("--max-conductor", type=int, default=None,
+                    help="skip curves whose conductor exceeds this bound")
     ap.add_argument("--prescreen", action="store_true",
                     help="drop curves with proved rank >= 1 (L(E,1)=0) before running ellL1")
     ap.add_argument("--prescreen-effort", type=int, default=1,
                     help="ellrank effort level for --prescreen (default: 1)")
     ap.add_argument("--deadline", type=int, default=None,
                     help="per-job deadline in seconds (passed to run_resumable)")
+    add_run_control_args(ap)
     args = ap.parse_args()
     procs = default_processes(args.processes)
     with open(args.census_csv, newline="") as f:
         rows = [{k: int(v) for k, v in r.items()} for r in csv.DictReader(f)]
-    chosen = [(r["m"], r["n"]) for r in sorted(rows, key=lambda r: r["conductor"]) if SELECT[args.selection](r)]
-    if args.open_csv:
-        open_set = read_open_fibers(args.open_csv)
-        chosen = [mn for mn in chosen if mn in open_set]
-    if args.prescreen and chosen:
+    chosen = [
+        (r["m"], r["n"])
+        for r in sorted(rows, key=lambda r: r["conductor"])
+        if SELECT[args.selection](r)
+        and (args.max_conductor is None or r["conductor"] <= args.max_conductor)
+    ]
+    chosen = apply_common_filters(chosen, open_csv=args.open_csv, m_range=args.m_range, limit=args.limit)
+    if args.prescreen and chosen and not args.dry_run:
         with ProcessPoolExecutor(max_workers=procs) as ex:
             kept = [mn for mn, lo in ex.map(
                 _prescreen_one, [(mn, args.prescreen_effort, 15) for mn in chosen]
@@ -86,4 +96,6 @@ if __name__ == "__main__":
               f"skipped {len(chosen) - len(kept)}/{len(chosen)} rank>=1 curves", flush=True)
         chosen = kept
     run_resumable(chosen, ("m", "n"), work, args.out_csv, FIELDS, processes=procs,
-                  deadline=args.deadline)
+                  deadline=args.deadline,
+                  time_budget=args.time_budget * 60 if args.time_budget is not None else None,
+                  dry_run=args.dry_run, retry_failed=args.retry_failed)

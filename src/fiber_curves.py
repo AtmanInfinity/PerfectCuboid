@@ -212,12 +212,17 @@ def _code_digest():
 
 def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadline=None, on_timeout=None,
                   retries=1, fail_fast=5, log=None, heartbeat=60, skip=None, weight=None, capacity=None,
-                  max_failures_in_a_row=10):
+                  max_failures_in_a_row=10, time_budget=None, dry_run=False, retry_failed=False):
     """Run work(job) for each job whose key is not yet in the CSV `out`; append rows as they come.
 
     Reliability (the same for every script that uses it):
     - isolation: each job runs in its own process, so a crash or hang affects one job only;
     - deadline: a job still running after `deadline` seconds is killed -> on_timeout(job, "timeout");
+    - time_budget: if set (seconds), stop starting new jobs once elapsed >= time_budget and let
+      in-flight jobs finish and flush cleanly;
+    - dry_run: if True, report total/done/todo counts without taking the lock or writing files;
+    - retry_failed: if True, drop prior rows whose status/L1 marks 'timeout' or 'error' so they
+      are rerun cleanly without leaving duplicate keys;
     - errors: a Python exception in the job -> on_timeout(job, "error"), with the message logged;
       a process that dies without any result (killed, out of memory) is retried up to `retries`
       times, then recorded as "error"; deterministic exceptions are not retried;
@@ -226,7 +231,7 @@ def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadl
       versions, settings), then each job's outcome and duration, and a heartbeat every `heartbeat`
       seconds, so a stalled run is visible from the age of the last line;
     - resumable: rows already in `out` are skipped; outcomes 'timeout'/'error' stay in `out` and are
-      only redone when those rows are removed on purpose;
+      only redone when those rows are removed on purpose (or retry_failed=True);
     - stop on a broken setup mid-run: after `max_failures_in_a_row` failed jobs in a row the run stops
       (a compiler or library failure would otherwise fail every remaining job);
     - skip(job), if given, is asked just before a job starts; a true value (the reason) drops the job
@@ -242,6 +247,31 @@ def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadl
     import multiprocessing as mp
     import sys
     from multiprocessing.connection import wait
+
+    def _is_failed_row(r):
+        for col in ("status", "L1", "outcome"):
+            if (r.get(col) or "").strip() in ("timeout", "error"):
+                return True
+        return False
+
+    if dry_run:
+        done = set()
+        retrying = 0
+        if os.path.exists(out):
+            with open(out, newline="") as f:
+                reader = csv.DictReader(f)
+                for r in reader:
+                    if retry_failed and _is_failed_row(r):
+                        retrying += 1
+                        continue
+                    done.add(tuple(r[k] for k in key))
+        todo = [j for j in jobs if tuple(str(x) for x in j[:len(key)]) not in done]
+        print(f"[dry-run] {len(jobs)} jobs, {len(jobs) - len(todo)} done"
+              f"{f' ({retrying} failed to retry)' if retrying else ''}, "
+              f"{len(todo)} to do, processes={processes}, deadline={deadline}, "
+              f"time_budget={time_budget}", flush=True)
+        return
+
     log = log or out + ".log.jsonl"
     lock = open(out + ".lock", "w")  # noqa: SIM115 -- held for the whole run: one writer per output
     try:
@@ -261,18 +291,36 @@ def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadl
             event("abort", reason="no jobs")
             raise SystemExit("no jobs: check the input files")
         done = set()
+        retrying = 0
         if os.path.exists(out):
             with open(out, newline="") as f:
                 reader = csv.DictReader(f)
                 if reader.fieldnames and list(reader.fieldnames) != list(fields):
                     raise SystemExit(f"{out} has columns {reader.fieldnames}, expected {fields}")
-                done = {tuple(r[k] for k in key) for r in reader}
+                rows_all = list(reader)
+            if retry_failed:
+                kept_rows = [r for r in rows_all if not _is_failed_row(r)]
+                retrying = len(rows_all) - len(kept_rows)
+                if retrying:
+                    tmp = out + ".retry.tmp"
+                    with open(tmp, "w", newline="") as tf:
+                        tw = csv.DictWriter(tf, fieldnames=fields)
+                        tw.writeheader()
+                        tw.writerows(kept_rows)
+                        tf.flush()
+                        os.fsync(tf.fileno())
+                    os.replace(tmp, out)
+                    event("retry_failed_prune", pruned=retrying)
+                    rows_all = kept_rows
+            done = {tuple(r[k] for k in key) for r in rows_all}
         todo = [j for j in jobs if tuple(str(x) for x in j[:len(key)]) not in done]
         event("start", argv=sys.argv, out=out, jobs=len(jobs), done=len(jobs) - len(todo), todo=len(todo),
-              processes=processes, deadline=deadline, retries=retries, versions=_versions(), code=_code_digest())
+              processes=processes, deadline=deadline, time_budget=time_budget, retrying=retrying,
+              retries=retries, versions=_versions(), code=_code_digest())
         print(f"{len(jobs)} jobs, {len(jobs) - len(todo)} done, {len(todo)} to do (log: {log})", flush=True)
         new = not os.path.exists(out) or os.path.getsize(out) == 0   # an empty file left by a run killed at once
         t0 = last_beat = time.time()
+        budget_stopped = False
         running, attempts = {}, {}
         counts = {"ok": 0, "timeout": 0, "error": 0, "retried": 0, "skipped": 0}
         in_a_row = 0
@@ -282,6 +330,12 @@ def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadl
             if new:
                 w.writeheader()
             while todo or running:
+                if time_budget is not None and not budget_stopped and time.time() - t0 >= time_budget:
+                    budget_stopped = True
+                    event("time_budget_reached", elapsed=round(time.time() - t0, 1), remaining=len(todo))
+                    print(f"time budget {time_budget}s reached; draining {len(running)} running "
+                          f"({len(todo)} deferred)", flush=True)
+                    todo.clear()
                 while todo and len(running) < processes:
                     job = todo[0]
                     reason = skip(job) if skip else None
@@ -412,3 +466,40 @@ def default_processes(requested=0, mem_per_worker_gb=0.6):
     except OSError:
         pass
     return cpus
+
+
+def add_run_control_args(ap):
+    """Add shared run-control flags (--time-budget, --dry-run, --retry-failed, --m-range, --limit)."""
+    ap.add_argument("--time-budget", type=float, default=None,
+                    help="global wall-clock soft limit in minutes (stops dispatching new jobs)")
+    ap.add_argument("--dry-run", action="store_true",
+                    help="print job/done/todo counts without acquiring lock or writing output")
+    ap.add_argument("--retry-failed", action="store_true",
+                    help="prune prior timeout/error rows in out_csv and rerun them cleanly")
+    ap.add_argument("--m-range", type=int, nargs=2, metavar=("M1", "M2"), default=None,
+                    help="restrict jobs to M1 <= m <= M2")
+    ap.add_argument("--limit", type=int, default=None,
+                    help="cap the number of jobs processed (useful for pilot/timing runs)")
+
+
+def apply_common_filters(jobs, open_csv=None, m_range=None, limit=None):
+    """Apply --open, --m-range, and --limit filters to jobs whose first two items are (m, n)."""
+    if open_csv:
+        open_set = read_open_fibers(open_csv)
+        jobs = [j for j in jobs if (j[0], j[1]) in open_set]
+    if m_range is not None:
+        m1, m2 = m_range
+        jobs = [j for j in jobs if m1 <= j[0] <= m2]
+    if limit is not None:
+        jobs = jobs[:max(0, limit)]
+    return jobs
+
+
+def write_open_fibers(path, fibers_iter):
+    """Write sorted unique (m, n) rows to CSV `path`."""
+    rows = sorted({(int(m), int(n)) for m, n in fibers_iter})
+    with open(path, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["m", "n"])
+        w.writerows(rows)
+    return len(rows)

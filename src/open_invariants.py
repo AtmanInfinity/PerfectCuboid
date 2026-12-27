@@ -60,14 +60,28 @@ def work_effort(job, effort, seconds):
 
 
 def main():
+    from fiber_curves import (
+        add_run_control_args,
+        apply_common_filters,
+        default_processes,
+    )
+
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("fibers_csv")
     ap.add_argument("out_csv")
-    ap.add_argument("--processes", type=int, default=2)
+    ap.add_argument("--processes", type=int, default=0,
+                    help="worker count (0 = auto from CPU and available RAM)")
     ap.add_argument("--jobs", help="CSV with m, n, curve: rerun ellrank with --effort on these only")
     ap.add_argument("--effort", type=int, default=3)
     ap.add_argument("--seconds", type=int, default=600)
+    ap.add_argument("--open", dest="open_csv", default=None,
+                    help="keep only fibers listed as open in this (m,n) or fiber_status CSV")
+    ap.add_argument("--deadline", type=int, default=None,
+                    help="per-job deadline in seconds (passed to run_resumable)")
+    add_run_control_args(ap)
     args = ap.parse_args()
+    procs = default_processes(args.processes)
+    tb = args.time_budget * 60 if args.time_budget is not None else None
     if args.jobs:
         from functools import partial
         with open(args.jobs, newline="") as f:
@@ -75,15 +89,21 @@ def main():
         bad = [j for j in jobs if j[2] not in CURVES]
         if bad:
             raise ValueError(f"unknown curve in jobs list: {bad[:3]}")
+        jobs = apply_common_filters(jobs, open_csv=args.open_csv, m_range=args.m_range, limit=args.limit)
         run_resumable(jobs, ("m", "n", "curve"), partial(work_effort, effort=args.effort, seconds=args.seconds),
-                      args.out_csv, EFFORT_FIELDS, processes=args.processes, progress=10,
-                      deadline=args.seconds + 120)
+                      args.out_csv, EFFORT_FIELDS, processes=procs, progress=10,
+                      deadline=args.deadline or (args.seconds + 120),
+                      time_budget=tb, dry_run=args.dry_run, retry_failed=args.retry_failed)
         return
     with open(args.fibers_csv, newline="") as f:
         fibs = [(int(r["m"]), int(r["n"])) for r in csv.DictReader(f)]
-    jobs = [(m, n, c) for m, n in fibs for c in CURVES]
-    run_resumable(jobs, ("m", "n", "curve"), work, args.out_csv, FIELDS, processes=args.processes,
-                  progress=50, deadline=20 * SECONDS * 8)
+    jobs = apply_common_filters(
+        [(m, n, c) for m, n in fibs for c in CURVES],
+        open_csv=args.open_csv, m_range=args.m_range, limit=args.limit,
+    )
+    run_resumable(jobs, ("m", "n", "curve"), work, args.out_csv, FIELDS, processes=procs,
+                  progress=50, deadline=args.deadline or (20 * SECONDS * 8),
+                  time_budget=tb, dry_run=args.dry_run, retry_failed=args.retry_failed)
 
 
 if __name__ == "__main__":

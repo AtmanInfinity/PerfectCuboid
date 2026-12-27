@@ -168,21 +168,33 @@ def _on_timeout(job, kind):
 
 
 def main(argv=None):
+    from fiber_curves import (
+        add_run_control_args,
+        apply_common_filters,
+        default_processes,
+    )
+
     a = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     a.add_argument("sources", nargs="+", help="covering-QC CSVs whose excluding rows are rerun")
     a.add_argument("--covering", required=True, help="covering census CSV (other_classes == 0)")
     a.add_argument("--open", required=True, help="open-fiber CSV: only these fibers are rerun")
     a.add_argument("--out", required=True, help="output CSV (resumable)")
     a.add_argument("--generators", help="CSV of points found by other routes (curve, x, y)")
-    a.add_argument("--processes", type=int, default=2)
+    a.add_argument("--processes", type=int, default=0,
+                   help="worker count (0 = auto from CPU and available RAM)")
     a.add_argument("--deadline", type=int, default=1800)
     a.add_argument("--candidates", action="store_true",
                    help="run every source row (src/generator_search.py job rows), keyed by prime too; "
                         "a fiber already excluded in OUT is not run at its other primes")
+    a.add_argument("--skip-settled", action="store_true",
+                   help="skip other families/primes of any fiber already excluded in OUT")
     a.add_argument("--ell-max", type=int, default=0,
                    help="sieve at least this far (default: the row's range, at least 5000)")
     a.add_argument("--no-compare", action="store_true",
                    help="skip the old approximate root finder comparison (leaves candidates_old/same_as_old blank)")
+    a.add_argument("--memory-gb", type=float, default=None,
+                   help="limit concurrent jobs by estimated RAM (~1.0 GB per worker)")
+    add_run_control_args(a)
     x = a.parse_args(argv)
     if x.ell_max:
         os.environ[ELL_ENV] = str(x.ell_max)
@@ -192,11 +204,15 @@ def main(argv=None):
         GENERATORS.update(load_generators(x.generators))
         os.environ[GEN_ENV] = x.generators
     key = ("m", "n", "family", "p") if x.candidates else ("m", "n", "family")
+    jobs = apply_common_filters(
+        jobs_from(x.sources, x.covering, x.open, x.candidates),
+        m_range=x.m_range, limit=x.limit,
+    )
 
     excluded_cache = [None, set()]
 
     def skip(job):
-        if x.candidates and os.path.exists(x.out):
+        if (x.candidates or x.skip_settled) and os.path.exists(x.out):
             st = os.stat(x.out)
             sig = (st.st_mtime_ns, st.st_size)
             if excluded_cache[0] != sig:
@@ -206,9 +222,15 @@ def main(argv=None):
                 return "fiber already excluded"
         return None
 
-    run_resumable(jobs_from(x.sources, x.covering, x.open, x.candidates), key, _work,
-                  x.out, FIELDS, processes=x.processes, progress=5, deadline=x.deadline,
-                  on_timeout=_on_timeout, skip=skip)
+    weight = (lambda _j: 1.0) if x.memory_gb else None
+    run_resumable(
+        jobs, key, _work, x.out, FIELDS,
+        processes=default_processes(x.processes, mem_per_worker_gb=1.0),
+        progress=5, deadline=x.deadline, on_timeout=_on_timeout, skip=skip,
+        weight=weight, capacity=x.memory_gb,
+        time_budget=x.time_budget * 60 if x.time_budget is not None else None,
+        dry_run=x.dry_run, retry_failed=x.retry_failed,
+    )
 
 
 if __name__ == "__main__":

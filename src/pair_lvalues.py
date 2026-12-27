@@ -61,7 +61,11 @@ if __name__ == "__main__":
     import os
     from concurrent.futures import ProcessPoolExecutor
 
-    from fiber_curves import default_processes, read_open_fibers
+    from fiber_curves import (
+        add_run_control_args,
+        apply_common_filters,
+        default_processes,
+    )
 
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("pair_census_csv")
@@ -75,6 +79,8 @@ if __name__ == "__main__":
                     help="skip the other pair curve once one has L1_zero=False in out_csv")
     ap.add_argument("--cheapest-first", action="store_true",
                     help="order jobs by ascending conductor from pair_census_csv")
+    ap.add_argument("--max-conductor", type=int, default=None,
+                    help="skip curves whose conductor exceeds this bound")
     ap.add_argument("--open", dest="open_csv", default=None,
                     help="further restrict to fibers open in this (m,n) or fiber_status CSV")
     ap.add_argument("--prescreen", action="store_true",
@@ -83,11 +89,10 @@ if __name__ == "__main__":
                     help="ellrank effort level for --prescreen (default: 1)")
     ap.add_argument("--memory-gb", type=float, default=None,
                     help="limit concurrent jobs by estimated RAM (~1.0 GB per PARI ellL1 worker)")
+    add_run_control_args(ap)
     args = ap.parse_args()
     procs = default_processes(args.processes, mem_per_worker_gb=1.0)
-    undecided = set(read_fibers(args.undecided_csv))
-    if args.open_csv:
-        undecided &= read_open_fibers(args.open_csv)
+    undecided = set(apply_common_filters(read_fibers(args.undecided_csv), open_csv=args.open_csv, m_range=args.m_range))
     jobs = []
     conds = {}
     with open(args.pair_census_csv, newline="") as f:
@@ -96,15 +101,20 @@ if __name__ == "__main__":
             if mn in undecided:
                 for p in ("uw", "uv"):
                     if r[f"{p}_rank_lower"] == "0" and r[f"{p}_torsion"] == "4":
+                        c = r.get(f"{p}_conductor", "")
+                        cv = int(c) if c.isdigit() else 10**40
+                        if args.max_conductor is not None and cv > args.max_conductor:
+                            continue
                         j = (*mn, p)
                         jobs.append(j)
-                        c = r.get(f"{p}_conductor", "")
-                        conds[j] = int(c) if c.isdigit() else 10**40
+                        conds[j] = cv
     if args.cheapest_first:
         jobs.sort(key=lambda j: (conds[j], j))
     else:
         jobs.sort(key=lambda j: (j[2] != "uw", j[0], j[1]))  # smaller conductors (uw) first
-    if args.prescreen and jobs:
+    if args.limit is not None:
+        jobs = jobs[:max(0, args.limit)]
+    if args.prescreen and jobs and not args.dry_run:
         with ProcessPoolExecutor(max_workers=procs) as ex:
             kept = [j for j, lo in ex.map(
                 _prescreen_one, [(j, args.prescreen_effort, 15) for j in jobs]
@@ -128,4 +138,6 @@ if __name__ == "__main__":
     weight = (lambda _j: 1.0) if args.memory_gb else None
     run_resumable(jobs, ("m", "n", "pair"), work, args.out_csv, FIELDS, processes=procs,
                   progress=50, deadline=args.deadline, on_timeout=timed_out,
-                  skip=skip if args.skip_settled else None, weight=weight, capacity=args.memory_gb)
+                  skip=skip if args.skip_settled else None, weight=weight, capacity=args.memory_gb,
+                  time_budget=args.time_budget * 60 if args.time_budget is not None else None,
+                  dry_run=args.dry_run, retry_failed=args.retry_failed)

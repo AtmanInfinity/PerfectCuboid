@@ -564,7 +564,12 @@ def evaluate_fiber(job: tuple[int, int], seconds: int = TIMEOUT_S, fast: bool = 
 
 
 def main() -> None:
-    from fiber_curves import default_processes, read_open_fibers
+    from fiber_curves import (
+        add_run_control_args,
+        apply_common_filters,
+        default_processes,
+        write_open_fibers,
+    )
 
     ap = argparse.ArgumentParser(description="Covering-class exclusion census on (m, n) fibers.")
     ap.add_argument("fibers_csv", help="CSV file with m,n columns")
@@ -579,12 +584,15 @@ def main() -> None:
                     help="keep only fibers listed as open in this (m,n) or fiber_status CSV")
     ap.add_argument("--deadline", type=int, default=None,
                     help="per-job deadline in seconds (passed to run_resumable)")
+    ap.add_argument("--write-open", dest="write_open", default=None,
+                    help="write still-open (m, n) fibers to this CSV after the run finishes")
+    add_run_control_args(ap)
     args = ap.parse_args()
 
-    jobs = read_fibers(args.fibers_csv)
-    if args.open_csv:
-        open_set = read_open_fibers(args.open_csv)
-        jobs = [j for j in jobs if j in open_set]
+    jobs = apply_common_filters(
+        read_fibers(args.fibers_csv),
+        open_csv=args.open_csv, m_range=args.m_range, limit=args.limit,
+    )
     worker = partial(evaluate_etr_only if args.etr_only else evaluate_fiber,
                      seconds=args.timeout, fast=args.fast)
     fields = ETR_FIELDS if args.etr_only else FIELDS
@@ -598,7 +606,12 @@ def main() -> None:
         processes=default_processes(args.processes),
         progress=25,
         deadline=args.deadline,
+        time_budget=args.time_budget * 60 if args.time_budget is not None else None,
+        dry_run=args.dry_run,
+        retry_failed=args.retry_failed,
     )
+    if args.dry_run:
+        return
 
     with open(args.out_csv, newline="") as f:
         rows = list(csv.DictReader(f))
@@ -609,6 +622,9 @@ def main() -> None:
         and any(r[f"{c}_pf_rank0"] == "True" for c in r["excluded_by"].split())
     )
     print(f"Total rows: {len(rows)}, excluded: {n_excl}, PARI-free certified subset: {n_pf}")
+    if args.write_open:
+        still = [(int(r["m"]), int(r["n"])) for r in rows if r["excluded"] != "True"]
+        print(f"wrote {write_open_fibers(args.write_open, still)} open fibers to {args.write_open}")
 
 
 if __name__ == "__main__":

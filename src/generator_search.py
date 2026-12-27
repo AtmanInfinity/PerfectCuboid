@@ -344,6 +344,8 @@ def _rows(path):
 
 
 def main(argv=None):
+    from fiber_curves import default_processes, read_open_fibers
+
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("open_fibers")
     ap.add_argument("--scan", required=True)
@@ -354,11 +356,20 @@ def main(argv=None):
     ap.add_argument("--heights", default="1e6,1e7,3e7")
     ap.add_argument("--magma-bound", type=int, default=10**7)
     ap.add_argument("--no-magma", action="store_true")
-    ap.add_argument("--threads", type=int, default=1,
-                    help="ratpoints sieve threads (3.1+); use 2 only when no other heavy job shares the cores")
+    ap.add_argument("--open", dest="open_csv", default=None,
+                    help="further restrict to fibers open in this (m,n) or fiber_status CSV")
+    ap.add_argument("--time-budget", type=float, default=None,
+                    help="soft wall-clock limit in minutes for the ratpoints loop")
+    ap.add_argument("--threads", type=int, default=0,
+                    help="ratpoints sieve threads (0 = auto from CPU and available RAM)")
     x = ap.parse_args(argv)
+    threads = default_processes(x.threads)
+    t0 = time.time()
     pari = new_pari(10**9, 38)
     fibers = sorted({(int(r["m"]), int(r["n"])) for r in _rows(x.open_fibers)})
+    if x.open_csv:
+        open_set = read_open_fibers(x.open_csv)
+        fibers = [mn for mn in fibers if mn in open_set]
     scanned = scan(pari, fibers, x.scan)
     table = Table(x.generators)
     log = _jsonl(x.log)
@@ -379,10 +390,18 @@ def main(argv=None):
                                   args=(q, found, table, x.log, tried, x.magma_bound))
         worker.start()
     if os.path.exists(x.ratpoints):
+        budget_s = x.time_budget * 60 if x.time_budget is not None else None
+        stop = False
         for H in (int(float(h)) for h in x.heights.split(",")):
+            if stop:
+                break
             for m, n, key in want:
+                if budget_s is not None and time.time() - t0 >= budget_s:
+                    print(f"time budget {x.time_budget} min reached; stopping ratpoints", flush=True)
+                    stop = True
+                    break
                 if not table.has(key):
-                    ratpoints_search(pari, m, n, key, H, table, x.log, tried, x.ratpoints, found, x.threads)
+                    ratpoints_search(pari, m, n, key, H, table, x.log, tried, x.ratpoints, found, threads)
     while worker and worker.is_alive():
         drain(pari, found, table)
         worker.join(5)

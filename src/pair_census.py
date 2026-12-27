@@ -59,7 +59,11 @@ if __name__ == "__main__":
     import argparse
     from functools import partial
 
-    from fiber_curves import default_processes, read_open_fibers
+    from fiber_curves import (
+        add_run_control_args,
+        apply_common_filters,
+        default_processes,
+    )
 
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("m1", type=int)
@@ -76,15 +80,16 @@ if __name__ == "__main__":
                     help="keep only fibers listed as open in this (m,n) or fiber_status CSV")
     ap.add_argument("--deadline", type=int, default=None,
                     help="per-job deadline in seconds (passed to run_resumable)")
+    add_run_control_args(ap)
     args = ap.parse_args()
     jobs = fibers(args.m1, args.m2)
     if args.fibers_csv:
         keep = set(read_fibers(args.fibers_csv))
         jobs = [j for j in jobs if j in keep]
-    if args.open_csv:
-        open_set = read_open_fibers(args.open_csv)
-        jobs = [j for j in jobs if j in open_set]
+    jobs = apply_common_filters(jobs, open_csv=args.open_csv, m_range=args.m_range, limit=args.limit)
     run_resumable(jobs, ("m", "n"),
                   partial(work, stop_on_exclude=args.stop_on_exclude, skip_vw=args.skip_vw),
                   args.out_csv, FIELDS, processes=default_processes(args.processes),
-                  progress=250, deadline=args.deadline)
+                  progress=250, deadline=args.deadline,
+                  time_budget=args.time_budget * 60 if args.time_budget is not None else None,
+                  dry_run=args.dry_run, retry_failed=args.retry_failed)
