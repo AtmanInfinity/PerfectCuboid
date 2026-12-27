@@ -68,7 +68,8 @@ def test_run_control_kwargs():
     args = ap.parse_args([
         "--time-budget", "2.5", "--dry-run", "--retry-failed",
         "--retries", "3", "--fail-fast", "0", "--heartbeat", "15",
-        "--stall-timeout", "90", "--only-curves", "uw", "e_minus",
+        "--stall-timeout", "90", "--shard", "1/3", "--log", "run.jsonl",
+        "--json-summary", "summary.json", "--only-curves", "uw", "e_minus",
     ])
     kw = run_control_kwargs(args)
     assert kw == {
@@ -79,11 +80,16 @@ def test_run_control_kwargs():
         "fail_fast": 0,
         "heartbeat": 15,
         "stall_timeout": 90,
+        "shard": (1, 3),
+        "log": "run.jsonl",
+        "json_summary": "summary.json",
     }
     assert args.only_curves == ["uw", "e_minus"]
 
 
 def test_run_resumable_dry_run_retry_failed_time_budget_and_stall(tmp_path, capsys):
+    import json
+
     out = tmp_path / "out.csv"
     with open(out, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["m", "n", "status"])
@@ -119,11 +125,26 @@ def test_run_resumable_dry_run_retry_failed_time_budget_and_stall(tmp_path, caps
         rows2 = list(csv.DictReader(f))
     assert rows2 == [{"m": "5", "n": "2", "status": "timeout"}]
 
+    out3 = tmp_path / "shard.csv"
+    log3 = tmp_path / "custom.jsonl"
+    sum3 = tmp_path / "summary.json"
+    run_resumable(
+        [(5, 2), (7, 4), (9, 2), (11, 2)], ("m", "n"), _slow_echo, str(out3),
+        ["m", "n", "status"], processes=1, shard=(1, 2), log=str(log3), json_summary=str(sum3),
+    )
+    with open(out3, newline="") as f:
+        rows3 = list(csv.DictReader(f))
+    assert {(int(r["m"]), int(r["n"])) for r in rows3} == {(7, 4), (11, 2)}
+    assert log3.exists()
+    summary = json.loads(sum3.read_text())
+    assert summary["jobs"] == 2 and summary["shard"] == [1, 2] and summary["counts"]["ok"] == 2
+
 
 def test_pipeline_scripts_help_flags():
     ctrl = (
         "--time-budget", "--dry-run", "--retry-failed", "--m-range", "--limit",
         "--retries", "--fail-fast", "--heartbeat", "--stall-timeout",
+        "--shard", "--log", "--json-summary",
     )
     cfilt = ("--only-curves", "--exclude-curves")
     expected = {

@@ -213,7 +213,7 @@ def _code_digest():
 def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadline=None, on_timeout=None,
                   retries=1, fail_fast=5, log=None, heartbeat=60, skip=None, weight=None, capacity=None,
                   max_failures_in_a_row=10, time_budget=None, dry_run=False, retry_failed=False,
-                  stall_timeout=None):
+                  stall_timeout=None, shard=None, json_summary=None):
     """Run work(job) for each job whose key is not yet in the CSV `out`; append rows as they come.
 
     Reliability (the same for every script that uses it):
@@ -221,6 +221,8 @@ def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadl
     - deadline: a job still running after `deadline` seconds is killed -> on_timeout(job, "timeout");
     - stall_timeout: optional fallback wall-clock limit (seconds) per running job when `deadline`
       is unset or larger;
+    - shard: optional (k, n) tuple (0 <= k < n) to process only jobs with index % n == k;
+    - json_summary: optional path where a machine-readable JSON summary is written atomically at finish;
     - time_budget: if set (seconds), stop starting new jobs once elapsed >= time_budget and let
       in-flight jobs finish and flush cleanly;
     - dry_run: if True, report total/done/todo counts without taking the lock or writing files;
@@ -250,6 +252,12 @@ def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadl
     import multiprocessing as mp
     import sys
     from multiprocessing.connection import wait
+
+    if shard is not None:
+        k, n = shard
+        if not (0 <= k < n):
+            raise SystemExit(f"invalid --shard {k}/{n}: require 0 <= k < n")
+        jobs = [j for i, j in enumerate(jobs) if i % n == k]
 
     def _is_failed_row(r):
         for col in ("status", "L1", "outcome"):
@@ -439,7 +447,27 @@ def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadl
                 if time.time() - last_beat > heartbeat:
                     event("heartbeat", counts=counts, running=[j for j, _, _ in running.values()], todo=len(todo))
                     last_beat = time.time()
-        event("finish", counts=counts, seconds=round(time.time() - t0))
+        elapsed = round(time.time() - t0, 1)
+        event("finish", counts=counts, seconds=round(elapsed))
+        if json_summary:
+            summary = {
+                "out": out,
+                "log": log,
+                "argv": sys.argv,
+                "jobs": len(jobs),
+                "counts": counts,
+                "budget_stopped": budget_stopped,
+                "seconds": elapsed,
+                "shard": list(shard) if shard is not None else None,
+                "versions": _versions(),
+                "code": _code_digest(),
+            }
+            tmp = json_summary + ".tmp"
+            with open(tmp, "w") as sf:
+                sf.write(_json.dumps(summary, indent=2) + "\n")
+                sf.flush()
+                os.fsync(sf.fileno())
+            os.replace(tmp, json_summary)
         print("finished", counts, flush=True)
 
 
@@ -495,6 +523,12 @@ def add_run_control_args(ap):
                     help="seconds between heartbeat events in the JSONL log")
     ap.add_argument("--stall-timeout", dest="stall_timeout", type=int, default=None,
                     help="fallback per-job timeout in seconds when --deadline is unset or larger")
+    ap.add_argument("--shard", default=None, metavar="K/N",
+                    help="run only shard K of N (0 <= K < N, deterministic index %% N == K)")
+    ap.add_argument("--log", default=None,
+                    help="override JSONL event log path (default: OUT.log.jsonl)")
+    ap.add_argument("--json-summary", dest="json_summary", default=None,
+                    help="write a machine-readable JSON summary at completion")
 
 
 def add_curve_filter_args(ap):
@@ -503,6 +537,18 @@ def add_curve_filter_args(ap):
                     help="keep only jobs whose curve name is in this list")
     ap.add_argument("--exclude-curves", dest="exclude_curves", nargs="+", default=None,
                     help="drop jobs whose curve name is in this list")
+
+
+def _parse_shard(spec):
+    if spec is None:
+        return None
+    parts = str(spec).split("/")
+    if len(parts) != 2 or not parts[0].isdigit() or not parts[1].isdigit():
+        raise SystemExit(f"invalid --shard {spec!r}: expected K/N with integers")
+    k, n = int(parts[0]), int(parts[1])
+    if not (0 <= k < n):
+        raise SystemExit(f"invalid --shard {spec!r}: require 0 <= K < N")
+    return (k, n)
 
 
 def run_control_kwargs(args, default_retries=1, default_fail_fast=5, default_heartbeat=60):
@@ -515,6 +561,9 @@ def run_control_kwargs(args, default_retries=1, default_fail_fast=5, default_hea
         "fail_fast": default_fail_fast if args.fail_fast is None else args.fail_fast,
         "heartbeat": default_heartbeat if args.heartbeat is None else args.heartbeat,
         "stall_timeout": args.stall_timeout,
+        "shard": _parse_shard(args.shard),
+        "log": args.log,
+        "json_summary": args.json_summary,
     }
 
 
