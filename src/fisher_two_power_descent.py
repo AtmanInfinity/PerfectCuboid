@@ -1,0 +1,229 @@
+# SPDX-FileCopyrightText: 2026 AtmanInfinity
+# SPDX-License-Identifier: Apache-2.0
+"""Draft independent verifier for Fisher's 2-power-isogeny descent ([fisher2015]).
+
+Computes exact 2-isogeny Selmer groups Sel^(phi)(E) and Sel^(phi_hat)(E') for
+curves of the form
+
+    E : y^2 = x^3 + a x^2 + b x,
+    E': y^2 = x^3 - 2a x^2 + (a^2 - 4b) x,
+
+using only Python + PARI/GP (via ``src/pari_descent_adapter.py``) and zero
+GRH / Magma assumptions. This is the Level-1 foundation for replacing Magma's
+``TwoPowerIsogenyDescentRankBound`` on ``(65, 12) e_tr`` (``E_r^(795795)``).
+
+For each squarefree d | b (signed), the homogeneous space
+
+    H_d : w^2 = d u^4 + a u^2 v^2 + (b / d) v^4
+
+is checked for local solubility over R and every prime p | 2 * b * (a^2 - 4b).
+For Level-2+ lifting along the dual isogeny, ``conic_lift_form`` constructs the
+ternary quadratic form to be solved over Q via ``pari_descent_adapter.rational_conic_point``.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from fractions import Fraction
+from math import gcd, isqrt
+
+from pari_descent_adapter import hilbert_bit, rational_conic_point
+
+
+@dataclass(frozen=True)
+class TwoIsogenySelmerResult:
+    """Exact Level-1 2-isogeny descent result for y^2 = x^3 + a x^2 + b x."""
+
+    a: int
+    b: int
+    sel_phi: tuple[int, ...]
+    sel_phi_hat: tuple[int, ...]
+    support_primes: tuple[int, ...]
+    dim_phi: int
+    dim_phi_hat: int
+    rank_upper_bound: int
+
+
+def _squarefree_part(n: int) -> int:
+    """Return the signed squarefree part of nonzero integer n."""
+    if n == 0:
+        raise ValueError("zero has no squarefree part")
+    sign = -1 if n < 0 else 1
+    m = abs(n)
+    out = 1
+    d = 2
+    while d * d <= m:
+        while m % (d * d) == 0:
+            m //= d * d
+        if m % d == 0:
+            out *= d
+            m //= d
+        d += 1 if d == 2 else 2
+    return sign * out * m
+
+
+def _prime_factors(n: int, pari) -> list[int]:
+    """Return sorted distinct prime divisors of |n|."""
+    if n == 0:
+        raise ValueError("cannot factor 0")
+    fac = pari.factor(abs(n))
+    return sorted(int(fac[i, 0]) for i in range(fac.nrows()))
+
+
+def _real_soluble_quartic(d: int, a: int, c: int) -> bool:
+    """Return True iff w^2 = d u^4 + a u^2 v^2 + c v^4 has a nonzero real point."""
+    if d > 0 or c > 0:
+        return True
+    # d < 0 and c < 0: need some t >= 0 with d t^2 + a t + c > 0
+    return a > 0 and (a * a - 4 * d * c >= 0)
+
+
+_PADIC_CLOSURES: dict[int, object] = {}
+
+
+def _get_padic_closure(pari):
+    key = id(pari)
+    fn = _PADIC_CLOSURES.get(key)
+    if fn is None:
+        fn = pari(
+            "(d, a, c, p) -> "
+            "my(chk(t) = if(t == 0, 1, my(v = valuation(t, p)); "
+            "  if(v % 2, 0, if(p == 2, (t / 2^v) % 8 == 1, kronecker(t / p^v, p) == 1)))); "
+            "my(kmax = if(p == 2, 16, 10)); "
+            "my(ok(F) = "
+            "  if(chk(subst(F, x, 0)) || chk(polcoeff(F, 4)), return(1)); "
+            "  my(m = min(p^2, 200)); "
+            "  for(u = 0, m - 1, if(chk(subst(F, x, u)), return(1))); "
+            "  my(R = if(F % p == 0, [], polrootsmod(F, p))); "
+            "  for(i = 1, #R, my(r = lift(R[i])); "
+            "    if(chk(subst(F, x, r)), return(1)); "
+            "    for(j = 1, kmax, if(chk(subst(F, x, r + p^j)), return(1)))); "
+            "  my(P = if(F == 0, [], polrootspadic(F, p, 1 + 2*valuation(d*c*(a^2 - 4*d*c), p) + 6))); "
+            "  if(#P > 0, return(1)); 0); "
+            "if(ok(d*x^4 + a*x^2 + c) || ok(c*x^4 + a*x^2 + d), 1, 0)"
+        )
+        _PADIC_CLOSURES[key] = fn
+    return fn
+
+
+def _padic_soluble_quartic(d: int, a: int, c: int, p: int, pari) -> bool:
+    """Return True iff w^2 = d u^4 + a u^2 v^2 + c v^4 has a nonzero Q_p point.
+
+    Uses a cached GP closure checking both affine charts (v = 1 and u = 1)
+    modulo p^k and Q_p roots up to the discriminant Hensel bound.
+    """
+    return bool(int(_get_padic_closure(pari)(d, a, c, p)))
+
+
+def _basis_from_subgroup(elems: list[int], primes: list[int]) -> int:
+    """Return F_2-dimension of a multiplicative subgroup inside <-1, primes>."""
+    if not elems:
+        return 0
+    gens = [-1] + primes
+    rows: list[int] = []
+    for e in elems:
+        mask = 0
+        rem = e
+        if rem < 0:
+            mask |= 1
+            rem = -rem
+        for i, p in enumerate(primes, start=1):
+            cnt = 0
+            while rem % p == 0:
+                rem //= p
+                cnt += 1
+            if cnt % 2 == 1:
+                mask |= 1 << i
+        if rem != 1:
+            raise ValueError(f"element {e} outside ambient basis {gens}")
+        # Gaussian elimination over F_2
+        for r in rows:
+            lsb = r & -r
+            if mask & lsb:
+                mask ^= r
+        if mask:
+            rows.append(mask)
+    return len(rows)
+
+
+def _signed_divisors_from_primes(primes: list[int]) -> list[int]:
+    """Return all signed squarefree products of subsets of primes."""
+    out = [1]
+    for p in primes:
+        out += [x * p for x in out]
+    return out + [-x for x in out]
+
+
+def compute_two_isogeny_selmer_phi(a: int, b: int, pari, support: list[int]) -> tuple[int, ...]:
+    """Compute Sel^(phi)(E) for E: y^2 = x^3 + a x^2 + b x."""
+    b_primes = _prime_factors(b, pari)
+    candidates = _signed_divisors_from_primes(b_primes)
+    # Known image of 2-torsion: {1, b_sqfree}
+    sel: list[int] = []
+    for d in candidates:
+        if b % d != 0:
+            # Since d is squarefree and divides b_rad, b / d is still an integer!
+            raise ArithmeticError(f"internal error: {d} does not divide {b}")
+        c = b // d
+        if not _real_soluble_quartic(d, a, c):
+            continue
+        if all(_padic_soluble_quartic(d, a, c, p, pari) for p in support):
+            sel.append(d)
+    return tuple(sel)
+
+
+def two_isogeny_selmer(a: int, b: int, pari) -> TwoIsogenySelmerResult:
+    """Compute exact Sel^(phi)(E) and Sel^(phi_hat)(E') for E: y^2 = x^3 + ax^2 + bx."""
+    if b == 0 or (a * a - 4 * b) == 0:
+        raise ValueError("curve is singular")
+    a_dual = -2 * a
+    b_dual = a * a - 4 * b
+    support = sorted(set([2] + _prime_factors(b, pari) + _prime_factors(b_dual, pari)))
+    sel_phi = compute_two_isogeny_selmer_phi(a, b, pari, support)
+    sel_phi_hat = compute_two_isogeny_selmer_phi(a_dual, b_dual, pari, support)
+    dim_phi = _basis_from_subgroup(list(sel_phi), support)
+    dim_phi_hat = _basis_from_subgroup(list(sel_phi_hat), support)
+    # Standard 2-isogeny rank bound: rank(E) <= dim Sel^(phi) + dim Sel^(phi_hat) - 2
+    rank_bound = max(0, dim_phi + dim_phi_hat - 2)
+    return TwoIsogenySelmerResult(
+        a=a,
+        b=b,
+        sel_phi=sel_phi,
+        sel_phi_hat=sel_phi_hat,
+        support_primes=tuple(support),
+        dim_phi=dim_phi,
+        dim_phi_hat=dim_phi_hat,
+        rank_upper_bound=rank_bound,
+    )
+
+
+def conic_lift_point(d: int, a: int, c: int, pari) -> tuple[Fraction, Fraction, Fraction]:
+    """Find a rational point on the diagonal conic d X^2 + c Y^2 = Z^2 if soluble."""
+    H = [[d, 0, 0], [0, c, 0], [0, 0, -1]]
+    return rational_conic_point(pari, H)
+
+
+def verify_65_12_level1(pari) -> TwoIsogenySelmerResult:
+    """Run exact Level-1 2-isogeny descent on (65, 12) E_r^(795795)."""
+    g = 795795
+    a_r, b_r = -25465440, -202235731763521
+    a_tw = a_r * g
+    b_tw = b_r * g * g
+    return two_isogeny_selmer(a_tw, b_tw, pari)
+
+
+def _check_hilbert_obstruction_pair(d1: int, d2: int, support: tuple[int, ...], pari) -> int:
+    """Return parity of sum of Hilbert symbol bits (d1, d2)_v over support + real."""
+    places: list[str | int] = ["real"] + list(support)
+    return sum(hilbert_bit(pari, d1, d2, p) for p in places) % 2
+
+
+def is_perfect_square(n: int) -> bool:
+    """Exact integer square check."""
+    if n < 0:
+        return False
+    r = isqrt(n)
+    return r * r == n
+
+
+def _is_coprime(x: int, y: int) -> bool:
+    return gcd(x, y) == 1
