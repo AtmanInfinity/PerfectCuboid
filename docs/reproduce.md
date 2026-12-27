@@ -372,6 +372,22 @@ Cycle workflow: start each cycle by exporting the target band's open and conditi
 `python3 tools/fiber_history.py --json` and `pytest tests/test_fiber_history.py` so schema drift
 and method-efficiency shifts are caught right away.
 
+## Fiber metadata graph and empirical scheduler
+
+    python3 tools/build_metadata_graph.py --funnel --audit-unused
+    python3 tools/build_metadata_graph.py --rank-open cross_qc --band 101-200 \
+        --skip-tried --write-csv /tmp/cross_qc_ranked.csv
+    python3 tools/run_batch.py cross_qc out.csv --band 101-200 --metadata-rank --dry-run
+
+Builds a derived, untracked SQLite graph (default `/tmp/fiber_metadata_graph.sqlite`) joining
+`tools/fiber_history.py` statuses and attempts with per-run QC telemetry (`t2_qc_*.csv`,
+`cross_qc_*.csv`, `covering_qc_*.csv`, `covering_qc_proved_*.csv`), curve invariants, bipartite
+`(run, sieve_prime)` edges, and a column-lineage dogfooding audit across `src/` and `tools/`.
+`--funnel` reports closure rates, near-misses (`0 < final_surv <= 20`), runtime percentiles, and
+top sieve primes; `--rank-open` ranks open fibers by empirical expected closures per second
+(using `qc_runs.seconds` when `attempts.seconds` is absent); `--audit-unused` flags census CSV
+columns that are only written or never consumed by `tools/`.
+
 ## Proofs
 
     cd lean && lake build

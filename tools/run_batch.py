@@ -45,8 +45,24 @@ def build_export_cmd(
     band: str | None = None,
     skip_tried: bool = True,
     cheapest_first: bool = True,
+    metadata_rank: bool = False,
     only_status: str | None = None,
 ) -> list[str]:
+    if metadata_rank:
+        cmd = [
+            sys.executable,
+            str(ROOT / "tools" / "build_metadata_graph.py"),
+            "--rank-open",
+            method,
+            "--write-csv",
+            str(jobs_csv),
+            "--quiet",
+        ]
+        if skip_tried:
+            cmd.append("--skip-tried")
+        if band:
+            cmd.extend(["--band", band])
+        return cmd
     cmd = [
         sys.executable,
         str(ROOT / "tools" / "fiber_history.py"),
@@ -74,6 +90,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--only-status", default=None, help="Keep only fibers with this method status")
     ap.add_argument("--no-skip-tried", action="store_true", help="Include already-tried open fibers")
     ap.add_argument("--no-cheapest-first", action="store_true", help="Preserve (m, n) order")
+    ap.add_argument(
+        "--metadata-rank",
+        action="store_true",
+        help="Rank open fibers by empirical expected closures/sec via build_metadata_graph.py",
+    )
     ap.add_argument("--processes", type=int, default=0, help="Worker count (0 = auto)")
     ap.add_argument("--memory-gb", type=float, default=None, help="Optional RAM budget in GiB")
     ap.add_argument("--deadline", type=int, default=30, help="Per-job deadline in seconds")
@@ -90,6 +111,7 @@ def main(argv: list[str] | None = None) -> int:
         band=args.band,
         skip_tried=not args.no_skip_tried,
         cheapest_first=not args.no_cheapest_first,
+        metadata_rank=args.metadata_rank,
         only_status=args.only_status,
     )
     subprocess.run(export_cmd, cwd=ROOT, check=True)
