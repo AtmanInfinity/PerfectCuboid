@@ -159,7 +159,10 @@ def enum(pari, m, n, fam):
     u1, rr1, u2, rr2 = Fr(ch1[0]), Fr(ch1[1]), Fr(ch2[0]), Fr(ch2[1])
     e1 = [cc * r for r in rts]
     cache = {}
-    eval_gp = pari("(A,B,v)->[subst(A,'x,v),subst(B,'x,v)]")
+    eval_gp = pari(
+        "(A,B,v,q)->my(a=subst(A,'x,v), b=subst(B,'x,v));"
+        " if(b==0, [-1,-1], [valuation(b,q), if(a==0, 10^9, valuation(a,q))])"
+    )
 
     def lam_x(Em, key, X, q, nl):
         if (key, nl) not in cache:
@@ -169,12 +172,11 @@ def enum(pari, m, n, fam):
             cache[(key, nl)] = (A, B)
         A, B = cache[(key, nl)]
         Xp = pari(X.numerator) / pari(X.denominator) if X.denominator != 1 else pari(X.numerator)
-        a, b = eval_gp(A, B, Xp)
-        a_f, b_f = Fr(a), Fr(b)
-        if b_f == 0:
+        vb, va = eval_gp(A, B, Xp, q)
+        vb = int(vb)
+        if vb == -1:
             return None
-        vb = _vq_int(b_f.numerator, b_f.denominator, q)
-        va = _vq_int(a_f.numerator, a_f.denominator, q)
+        va = int(va)
         return Fraction(max(0, vb - va) - vb, nl * nl)
 
     def X1m(s, k):

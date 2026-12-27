@@ -129,7 +129,7 @@ def short_model(Em):
     b2 = Em[0] ** 2 + 4 * Em[1]
     r, s = -b2 / 12, -Em[0] / 2
     t = -(Em[2] + r * Em[0]) / 2
-    ch = pari(f"[1, {r}, {s}, {t}]")
+    ch = pari([pari(1), r, s, t])
     Es = pari.ellchangecurve(Em, ch)
     assert Es[0] == 0 and Es[1] == 0 and Es[2] == 0
     return Es, ch
@@ -326,7 +326,8 @@ def strassmann_err(p, h):
     for n, v in enumerate(vals):
         if v is None and int(pari.padicprec(h.c[n], p)) <= vmin:
             return None, f"coefficient {n} not known above {vmin}"
-    if h.env_min_from(h.N) <= vmin:
+    tail_min = h.s * h.N + h.b if h.e == 0 else h.env_min_from(h.N)
+    if tail_min <= vmin:
         return None, "tail envelope"
     return max(k for k, v in enumerate(vals) if v == vmin), "ok"
 
@@ -384,7 +385,8 @@ def refine_for_k(p, g, Ls, logGs, a, j, j_max=12):
                 break
             h = shift(L, a, j)
             h_vals = h.head_vals()
-            if h.err[0] < need or h.s + h.b < need or h.env_min_from(h.N) < need:
+            tail_min = h.s * h.N + h.b if h.e == 0 else h.env_min_from(h.N)
+            if h.err[0] < need or h.s + h.b < need or tail_min < need:
                 ok = False
                 break
             bad_head = False
