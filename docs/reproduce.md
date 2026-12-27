@@ -353,6 +353,19 @@ stripes `(m, n) mod q`, `(m ± n) mod q`, 2-adic valuations `(v2(U), v2(V), v2(W
 deciles. Reports any 100%-pure single-method classes, top open-rate skews (`|z|`), and
 `chi² / df` rankings. Finite-band purity or skew is a hypothesis generator only, never a proof.
 
+## Fiber-by-method history and relationship graph
+
+    python3 tools/fiber_history.py --json
+    python3 tools/fiber_history.py --summary-json out/fiber_history_summary.json \
+        --out-csv out/fiber_history.csv --out-html out/fiber_relationship_graph.html
+    python3 tools/fiber_history.py --band 2-100 --write-open out/open_m2_100.csv \
+        --write-conditional out/cond_m2_100.csv
+
+Auto-discovers all per-method CSVs and `fiber_census_*.json` files in `data/census/` and
+`data/lvalues/` across all bands, joins every attempt (status, failure reason, runtime, detail,
+source file, git date), computes method scorecards and overlap/complement graphs, and exports
+cycle-ready `--open` / conditional-only fiber CSVs.
+
 ## Proofs
 
     cd lean && lake build

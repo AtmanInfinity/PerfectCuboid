@@ -846,35 +846,90 @@ render();
     out_html.write_text(page, encoding="utf-8")
 
 
+def _write_mn_csv(path: Path, rows: list[tuple[int, int]]):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["m", "n"])
+        w.writerows(sorted(rows))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--repo-root", default=".", help="repository root (default: .)")
     ap.add_argument("--out-json", help="write full JSON summary + graph + history")
+    ap.add_argument("--summary-json", help="write compact git-friendly summary JSON (no per-fiber rows)")
     ap.add_argument("--out-csv", help="write wide fiber × method matrix CSV")
     ap.add_argument("--out-html", help="write self-contained interactive HTML dashboard")
-    ap.add_argument("--band", help="restrict HTML fiber explorer to a single band (e.g. 2-100)")
+    ap.add_argument("--write-open", help="write open (m,n) fibers CSV (compatible with pipeline --open)")
+    ap.add_argument("--write-conditional", help="write conditional-only (m,n) fibers CSV needing confirmation")
+    ap.add_argument("--band", help="restrict HTML/open/conditional exports to a single band (e.g. 2-100)")
+    ap.add_argument("--top-failures", type=int, default=6, help="top failure reasons per method (default: 6)")
+    ap.add_argument("--json", action="store_true", help="emit compact summary JSON to stdout")
     args = ap.parse_args()
 
     repo_root = Path(args.repo_root).resolve()
     fibers, active = collect_data(repo_root)
     data = build_analytics(fibers)
-    print(f"Scanned {len(active)} CSVs across {data['total_fibers']:,} fibers ({len(data['bands'])} bands):")
-    for b, d in data["bands"].items():
-        print(
-            f"  {b:>8}: total={d['total']:5d} uncond={d['closed_uncond']:5d} "
-            f"cond={d['closed_cond']:3d} open={d['open']:4d} multi={d['multi_proof']:5d} "
-            f"({d['pct_closed']:.2f}%)"
-        )
+    for ms in data["methods"].values():
+        ms["top_reasons"] = ms["top_reasons"][: max(0, args.top_failures)]
+
+    summary = {
+        "sources": len(active),
+        "total_fibers": data["total_fibers"],
+        "bands": data["bands"],
+        "methods": data["methods"],
+        "edges": data["edges"],
+        "complement_edges": data["complement_edges"],
+    }
+
+    if args.json:
+        print(json.dumps(summary, indent=2))
+    else:
+        print(f"Scanned {len(active)} sources across {data['total_fibers']:,} fibers ({len(data['bands'])} bands):")
+        for b, d in data["bands"].items():
+            print(
+                f"  {b:>8}: total={d['total']:5d} uncond={d['closed_uncond']:5d} "
+                f"cond={d['closed_cond']:3d} open={d['open']:4d} multi={d['multi_proof']:5d} "
+                f"({d['pct_closed']:.2f}%)"
+            )
+
+    if args.summary_json:
+        p = Path(args.summary_json)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+        if not args.json:
+            print(f"Wrote summary JSON: {p}")
     if args.out_json:
-        Path(args.out_json).parent.mkdir(parents=True, exist_ok=True)
-        Path(args.out_json).write_text(json.dumps(data, indent=1), encoding="utf-8")
-        print(f"Wrote JSON: {args.out_json}")
+        p = Path(args.out_json)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(data, indent=1), encoding="utf-8")
+        if not args.json:
+            print(f"Wrote JSON: {p}")
     if args.out_csv:
         write_csv(Path(args.out_csv), data)
-        print(f"Wrote CSV:  {args.out_csv}")
+        if not args.json:
+            print(f"Wrote CSV:  {args.out_csv}")
     if args.out_html:
         write_html(Path(args.out_html), data, band_filter=args.band)
-        print(f"Wrote HTML: {args.out_html}")
+        if not args.json:
+            print(f"Wrote HTML: {args.out_html}")
+    if args.write_open:
+        rows = [
+            (fr["m"], fr["n"]) for fr in data["fibers"]
+            if fr["overall"] == "open" and (not args.band or fr["band"] == args.band)
+        ]
+        _write_mn_csv(Path(args.write_open), rows)
+        if not args.json:
+            print(f"Wrote open CSV ({len(rows)} fibers): {args.write_open}")
+    if args.write_conditional:
+        rows = [
+            (fr["m"], fr["n"]) for fr in data["fibers"]
+            if fr["overall"] == "conditional" and (not args.band or fr["band"] == args.band)
+        ]
+        _write_mn_csv(Path(args.write_conditional), rows)
+        if not args.json:
+            print(f"Wrote conditional CSV ({len(rows)} fibers): {args.write_conditional}")
 
 
 if __name__ == "__main__":
