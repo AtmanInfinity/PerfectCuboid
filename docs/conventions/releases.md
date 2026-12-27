@@ -31,3 +31,26 @@
   `codemeta.json`, and the README.
 - **Side developments** are filed as [layout.md](layout.md#side-developments) says and listed in
   the release notes.
+
+## Pre-push and release checklist
+
+Whenever the owner asks to run the **pre-push check** (or **release check**), or before any push
+or release request, run every step below and report the exact verdict:
+
+1. **Release milestone check**: run `python3 tools/release_check.py` and state whether the
+   unreleased work holds a `new` or `extension` milestone (and which ledger IDs).
+2. **Status and figures**: regenerate the census status CSVs and all 7 SVGs via
+   `tools/build_status.py` and `tools/make_site_figures.py` (`site/assets/img/fibers-*.svg`).
+3. **Human-facing docs and release notes**: verify that `README.md`, `site/index.md`,
+   `site/census.md` (tables, footnotes, headings, and SVG `alt` texts/captions),
+   `docs/releases/vMAJOR.MINOR.PATCH.md`, and `site/_posts/YYYY-MM-DD-release-vMAJOR-MINOR-PATCH.md`
+   all match the regenerated status numbers exactly.
+4. **Voice and citing check**: confirm edited/new public text follows
+   [`writing.md`](writing.md) (plain language first, agents named rather than "we" outside proofs,
+   explicit limits/conditional labels, every citation key in `reports/literature/references.bib`).
+5. **Discovery surfaces**: run `python3 tools/build_discovery.py` so `site/`, `codemeta.json`,
+   `CITATION.cff`, RO-Crate, PROV-O, and SBOM files match the current state.
+6. **Full repository check**: run `python3 tools/check_all.py` and verify all 12 checks pass
+   (including `ruff`, `reuse lint`, layout, reports, Frictionless, semantic validation, commits,
+   and `pytest`).
+

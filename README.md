@@ -48,22 +48,22 @@ and plain-language posts about each milestone.
 
 | Band of `m` | Total bins | Computed | Shown empty | Remaining | Not started | Share empty |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **2–100** *(re-proof)*¹ | 2,040 | 2,040 | 2,016 | 24¹ | 0 | **98.8 %** |
-| **101–200** | 6,116 | 6,116 | 5,861 | 255² | 0 | **95.8 %** |
-| **201–300** | 10,125 | 4,551 | 4,268 | 283 | 5,574³ | **93.8 %** |
-| **New range (101–300)** | **16,241** | **10,667** | **10,129** | **538** | **5,574** | **95.0 %** |
+| **2–100** *(re-proof)*¹ | 2,040 | 2,040 | 2,039 | 1¹ | 0 | **99.95 %** |
+| **101–200** | 6,116 | 6,116 | 5,910 | 206² | 0 | **96.6 %** |
+| **201–300** | 10,125 | 10,125 | 9,428 | 697³ | 0 | **93.1 %** |
+| **New range (101–300)** | **16,241** | **16,241** | **15,338** | **903** | **0** | **94.4 %** |
 
 <sub>
-¹ **2–100 (re-proof):** All 2,040 bins were settled earlier by Peschmann (`arXiv:2604.28072`) and Cipollini (`arXiv:2609.14526`); 2,016 are re-proved with this project's own code (all 1,072 from Peschmann), and 24 rest on Cipollini alone.<br>
-² **101–200:** 251 open if a closed-source Magma computation (`R-022`) is accepted.<br>
-³ **201–300:** Computed through `m = 250`; the 5,574 bins with `m > 250` have not been started.
+¹ **2–100 (re-proof):** All 2,040 bins were settled earlier by Peschmann (`arXiv:2604.28072`) and Cipollini (`arXiv:2609.14526`); 2,039 are unconditionally re-proved with this project's own code (all 1,072 from Peschmann), and 1 (`(65, 12)`) rests conditionally on a Magma `TwoPowerIsogenyDescentRankBound` computation (`e_tr`).<br>
+² **101–200:** Cycle 27 closed `(131, 96)` via `cross_qc`, certified `(136, 135)` via `lcert`, and added 48 unconditional `t2_qc` closures.<br>
+³ **201–300:** All 10,125 bins are computed through `m = 300`; 697 remain open.
 </sub>
 
 <br>
 
 <p align="center">
   <img src="site/assets/img/fibers-bands.svg" width="880"
-       alt="Bar chart of the census in bands of 100: 2–100, 2,016 of 2,040 bins re-proved here and 24 settled only by earlier work; 101–200, 5,861 of 6,116 shown empty and 255 open; 201–300, 4,268 shown empty, 283 open and 5,574 not started.">
+       alt="Bar chart of the census in bands of 100: 2–100, 2,039 of 2,040 bins unconditionally re-proved here and 1 conditional on Magma (earlier work); 101–200, 5,910 of 6,116 shown empty and 206 open; 201–300, 9,428 of 10,125 shown empty and 697 open.">
   <br>
   <sub><em>Figure 2. The census in bands of 100 values of m.</em></sub>
 </p>
@@ -77,20 +77,21 @@ and plain-language posts about each milestone.
 A *fiber* is one bin `(m, n)` of the master-tuple reduction (Theorem 2.4 of Peschmann,
 `arXiv:2604.28072`, machine-checked in Lean 4 as `R-039`); a perfect cuboid would have to lie in
 one of them. Every chart below uses the same eight-method Paul Tol muted colour palette, with
-earlier-work-only bins in amber, open bins in black and not-started bins in light grey. The open
-lists are in [data/census/](data/census/) (`open_fibers_*.csv` and `not_reproved_m2_100.csv`).
+earlier-work/conditional bins in amber, open bins in black and not-started bins in light grey. The
+open lists are in [data/census/](data/census/).
 
-#### Band 2–100 — 2,016 / 2,040 re-proved here (98.8 %)
+#### Band 2–100 — 2,039 / 2,040 unconditionally re-proved here (99.95 %)
 
-All 2,040 bins were settled earlier by Peschmann and Cipollini; all 1,072 Peschmann fibers are
-re-proved here, and 24 rest on Cipollini alone (`R-008`, `R-010`, `R-035`, `R-037`, `R-044`,
-`R-045`).
+All 2,040 bins were settled earlier by Peschmann and Cipollini; all 1,072 Peschmann fibers and
+2,039 of 2,040 total fibers are unconditionally re-proved here (`R-008`, `R-010`, `R-035`, `R-037`,
+`R-044`, `R-045`, and Cycle 27 runs). The single remaining bin, `(65, 12)`, is settled only
+conditionally on Magma's `TwoPowerIsogenyDescentRankBound` for `e_tr`.
 
 <br>
 
 <p align="center">
   <img src="site/assets/img/fibers-methods-m2-100.svg" width="880"
-       alt="Stacked bar chart of the 2,040 bins with 2 ≤ m ≤ 100 by the first test that re-proves each bin: E3 curve 827, pair curves 544, E_2b curve 223, isogenous curves 117, pair L-values 15, covering descent 234, covering L-values 6, quadratic Chabauty 50; 24 settled by earlier work only (Cipollini).">
+       alt="Stacked bar chart of the 2,040 bins with 2 ≤ m ≤ 100 by the first test that re-proves each bin: E3 curve 827, pair curves 544, E_2b curve 223, isogenous curves 117, pair L-values 15, covering descent 234, covering L-values 6, quadratic Chabauty 73; 1 conditional/earlier work only.">
   <br>
   <sub><em>Figure 3. Method breakdown for 2 ≤ m ≤ 100 (same colours across Figures 3–8).</em></sub>
 </p>
@@ -99,25 +100,24 @@ re-proved here, and 24 rest on Cipollini alone (`R-008`, `R-010`, `R-035`, `R-03
 
 <p align="center">
   <img src="site/assets/img/fibers-map-m2-100.svg" width="880"
-       alt="Map of the 2,040 bins with 2 ≤ m ≤ 100, each a square at (m, n) coloured by the first test that re-proves it: E3 curve 827, pair curves 544, E_2b curve 223, isogenous curves 117, pair L-values 15, covering descent 234, covering L-values 6, quadratic Chabauty 50; 24 settled by earlier work only (Cipollini, amber).">
+       alt="Map of the 2,040 bins with 2 ≤ m ≤ 100, each a square at (m, n) coloured by the first test that re-proves it: E3 curve 827, pair curves 544, E_2b curve 223, isogenous curves 117, pair L-values 15, covering descent 234, covering L-values 6, quadratic Chabauty 73; 1 conditional/earlier work only (amber).">
   <br>
-  <sub><em>Figure 4. The bins with 2 ≤ m ≤ 100, coloured by the same eight tests as Figures 3, 5, 6, 7 and 8; the 24 settled only by earlier work (Cipollini) are amber.</em></sub>
+  <sub><em>Figure 4. The bins with 2 ≤ m ≤ 100, coloured by the same eight tests as Figures 3, 5, 6, 7 and 8; the single conditional bin (65, 12) is amber.</em></sub>
 </p>
 
 <br>
 
 ---
 
-#### Band 101–200 — 5,861 / 6,116 shown empty (95.8 %)
+#### Band 101–200 — 5,910 / 6,116 shown empty (96.6 %)
 
-Of the 255 open bins, 4 further bins are excluded if a computation in the closed-source Magma
-system is correct (`R-022`).
+All 6,116 bins are computed; 5,910 are shown empty unconditionally and 206 remain open.
 
 <br>
 
 <p align="center">
   <img src="site/assets/img/fibers-methods-m101-200.svg" width="880"
-       alt="Stacked bar chart of the 6,116 bins with 101 ≤ m ≤ 200 by the first test that shows each bin empty: E3 curve 1,052, pair curves 2,280, E_2b curve 784, isogenous curves 609, pair L-values 83, covering descent 929, covering L-values 27, quadratic Chabauty 97; 255 open.">
+       alt="Stacked bar chart of the 6,116 bins with 101 ≤ m ≤ 200 by the first test that shows each bin empty: E3 curve 1,052, pair curves 2,280, E_2b curve 784, isogenous curves 609, pair L-values 83, covering descent 929, covering L-values 27, quadratic Chabauty 146; 206 open.">
   <br>
   <sub><em>Figure 5. Method breakdown for 101 ≤ m ≤ 200 (same colours as Figures 3, 4, 6, 7 and 8).</em></sub>
 </p>
@@ -126,7 +126,7 @@ system is correct (`R-022`).
 
 <p align="center">
   <img src="site/assets/img/fibers-map-m101-200.svg" width="880"
-       alt="Map of the 6,116 bins with 101 ≤ m ≤ 200, each a square at (m, n) coloured by the first test that shows it empty: E3 curve 1,052, pair curves 2,280, E_2b curve 784, isogenous curves 609, pair L-values 83, covering descent 929, covering L-values 27, quadratic Chabauty 97; the 255 open bins are black.">
+       alt="Map of the 6,116 bins with 101 ≤ m ≤ 200, each a square at (m, n) coloured by the first test that shows it empty: E3 curve 1,052, pair curves 2,280, E_2b curve 784, isogenous curves 609, pair L-values 83, covering descent 929, covering L-values 27, quadratic Chabauty 146; the 206 open bins are black.">
   <br>
   <sub><em>Figure 6. The bins with 101 ≤ m ≤ 200, by the first test that shows each one empty; open bins are black.</em></sub>
 </p>
@@ -135,27 +135,27 @@ system is correct (`R-022`).
 
 ---
 
-#### Band 201–300 — 4,268 / 4,551 computed shown empty (93.8 %)
+#### Band 201–300 — 9,428 / 10,125 shown empty (93.1 %)
 
-Computed through `m = 250` (`283` open); the `5,574` bins with `m > 250` have not been started,
-and the certified L-value run on the largest curves continues.
+All 10,125 bins are computed through `m = 300`; 9,428 are shown empty unconditionally and 697
+remain open.
 
 <br>
 
 <p align="center">
   <img src="site/assets/img/fibers-methods-m201-300.svg" width="880"
-       alt="Stacked bar chart of the 4,551 computed bins with 201 ≤ m ≤ 250 (of 10,125 in 201–300) by the first test that shows each bin empty: pair curves 2,092, E_2b curve 722, isogenous curves 561, pair L-values 71, covering descent 781, covering L-values 20, quadratic Chabauty 21; 283 open, 5,574 with m > 250 not started.">
+       alt="Stacked bar chart of the 10,125 bins with 201 ≤ m ≤ 300 by the first test that shows each bin empty: E3 curve 666, pair curves 3,904, E_2b curve 1,594, isogenous curves 1,258, pair L-values 135, covering descent 1,820, covering L-values 30, quadratic Chabauty 21; 697 open.">
   <br>
-  <sub><em>Figure 7. Method breakdown for the 4,551 computed bins with 201 ≤ m ≤ 250 (same colours as Figures 3–6 and 8).</em></sub>
+  <sub><em>Figure 7. Method breakdown for the 10,125 bins with 201 ≤ m ≤ 300 (same colours as Figures 3–6 and 8).</em></sub>
 </p>
 
 <br><br>
 
 <p align="center">
   <img src="site/assets/img/fibers-map-m201-300.svg" width="880"
-       alt="Map of the 10,125 bins with 201 ≤ m ≤ 300: for m ≤ 250, coloured by the first test that shows each one empty (pair curves 2,092, E_2b curve 722, isogenous curves 561, pair L-values 71, covering descent 781, covering L-values 20, quadratic Chabauty 21) with the 283 open bins black; the 5,574 bins with m above 250 are light grey, not started.">
+       alt="Map of the 10,125 bins with 201 ≤ m ≤ 300, coloured by the first test that shows each one empty (E3 curve 666, pair curves 3,904, E_2b curve 1,594, isogenous curves 1,258, pair L-values 135, covering descent 1,820, covering L-values 30, quadratic Chabauty 21) with the 697 open bins black.">
   <br>
-  <sub><em>Figure 8. The bins with 201 ≤ m ≤ 300: computed up to m = 250, by the same tests and colours; the bins beyond m = 250 (light grey) have not been started.</em></sub>
+  <sub><em>Figure 8. The bins with 201 ≤ m ≤ 300, by the same tests and colours; open bins are black.</em></sub>
 </p>
 
 <br>
@@ -168,9 +168,9 @@ and the certified L-value run on the largest curves continues.
 | :--- | :--- | :--- | :--- |
 | **Divisibility & reductions** | Classical moduli (3–37), Korec's bound, master-tuple, face, covering & `E_tr` reductions | `R-001`–`R-006`, `R-039`–`R-041`, `R-043` | `PROVED-LEAN` |
 | **Euler bricks** | 416 primitive bricks (odd edge < 1,000,000; Rathbun 2001) — none is perfect | `R-007` | `COMPUTATIONAL` *(reproduction)* |
-| **Fiber census, `2–100`** | `2,016 / 2,040` bins re-proved (`827` via `E3`, `1,189` via pair/isogeny/covering/QC; `24` left) | `R-008`, `R-010`, `R-035`, `R-037`, `R-044`, `R-045` | `COMPUTATIONAL` *(reproduction)* |
-| **Fiber census, `101–200`** | `5,861 / 6,116` bins shown empty across 5 factor curves & 3 covering curves (`255` open) | [Results page](https://atmaninfinity.github.io/PerfectCuboid/results.html) | `COMPUTATIONAL` *(extension)* |
-| **Fiber census, `201–300`** | `4,268 / 4,551` bins shown empty up to `m = 250` (`283` open; `5,574` not started) | [Results page](https://atmaninfinity.github.io/PerfectCuboid/results.html) | `COMPUTATIONAL` *(partial screen)* |
+| **Fiber census, `2–100`** | `2,039 / 2,040` bins unconditionally re-proved (`827` via `E3`, `1,212` via pair/isogeny/covering/QC; `1` conditional `(65, 12)`) | `R-008`, `R-010`, `R-035`, `R-037`, `R-044`, `R-045` | `COMPUTATIONAL` *(reproduction)* |
+| **Fiber census, `101–200`** | `5,910 / 6,116` bins shown empty across 5 factor curves & 3 covering curves (`206` open) | [Results page](https://atmaninfinity.github.io/PerfectCuboid/results.html) | `COMPUTATIONAL` *(extension)* |
+| **Fiber census, `201–300`** | `9,428 / 10,125` bins shown empty through `m = 300` (`697` open) | [Results page](https://atmaninfinity.github.io/PerfectCuboid/results.html) | `COMPUTATIONAL` *(extension)* |
 | **Opposite-edge ratios** | 8 ratios `c:d:g` excluded by PARI-free 2-Selmer descent (`0` whole `(m, n)` bins closed) | `R-046` | `COMPUTATIONAL` *(extension)* |
 
 The master-tuple fiber sorting (Theorem 2.4 of Peschmann, `arXiv:2604.28072`), face-exclusion

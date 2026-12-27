@@ -20,6 +20,71 @@ from test_r042_counts import status as _status_151_250
 from test_r045_counts import status as _status_2_100
 
 
+def _add_tag(status, key, tag):
+    """Append tag to status[key] whether status stores lists or sets."""
+    cur = status.get(key)
+    if cur is None:
+        status[key] = [tag]
+    elif isinstance(cur, set):
+        cur.add(tag)
+    elif tag not in cur:
+        cur.append(tag)
+
+
+def _overlay_excl(status, path, tag, key="excluded", tag_fn=None):
+    """Add tag (or tag_fn(row)) to status[(m, n)] for every row where row[key] == 'True'."""
+    p = ROOT / path
+    if not p.exists():
+        return
+    with open(p, newline="") as f:
+        for r in csv.DictReader(f):
+            if r.get(key) == "True":
+                t = tag_fn(r) if tag_fn else tag
+                _add_tag(status, (int(r["m"]), int(r["n"])), t)
+
+
+def _lcert_tag(r):
+    c = (r.get("curve") or "").strip()
+    if c == "e2b":
+        return "e2b_Lcert"
+    if c in ("uv", "uw", "vw"):
+        return f"pair_{c}_Lcert"
+    return f"covering_{c}_Lcert"
+
+
+def _status_251_300():
+    """Build status dict for 251 <= m <= 300 from the Stage 1-5 and lcert CSVs."""
+    st = {}
+    with open(ROOT / "data/census/fiber_census_m251_300.csv", newline="") as f:
+        for r in csv.DictReader(f):
+            k = (int(r["m"]), int(r["n"]))
+            st[k] = ["e3_descent"] if r.get("rank_upper") == "0" else []
+    p_pair = ROOT / "data/census/pair_census_m251_300.csv"
+    if p_pair.exists():
+        with open(p_pair, newline="") as f:
+            for r in csv.DictReader(f):
+                k = (int(r["m"]), int(r["n"]))
+                for c in ("uv", "uw", "vw"):
+                    if r.get(f"{c}_rank_upper") == "0":
+                        _add_tag(st, k, f"pair_{c}")
+    p_e2 = ROOT / "data/census/e2_census_m251_300.csv"
+    if p_e2.exists():
+        with open(p_e2, newline="") as f:
+            for r in csv.DictReader(f):
+                if r.get("e2b_rank_upper") == "0":
+                    _add_tag(st, (int(r["m"]), int(r["n"])), "e2b_descent")
+    _overlay_excl(
+        st,
+        "data/census/isogeny_rank_m251_300.csv",
+        "iso",
+        key="rank0",
+        tag_fn=lambda r: "e2b_iso" if r.get("curve") == "e2b" else f"pair_{r.get('curve','')}_iso",
+    )
+    _overlay_excl(st, "data/census/covering_m251_300.csv", "covering_descent", key="excluded")
+    _overlay_excl(st, "data/lvalues/lcert_m251_300.csv", "lcert", key="certified", tag_fn=_lcert_tag)
+    return st
+
+
 def write(status, path):
     with open(path, "w", newline="") as f:
         w = csv.writer(f)
@@ -31,9 +96,31 @@ def write(status, path):
 def main(out):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    write(_status_2_100(), out / "status_m2_100.csv")
-    write(_r020_status(extra_lcert=EXTRA, covering_qc_proved=PROVED), out / "status_m101_150.csv")
-    write(_status_151_250(), out / "status_m151_250.csv")
+    s_2_100 = _status_2_100()
+    for p, tag in (
+        ("data/census/cross_qc_c27_m2_100.csv", "cross_qc_c27"),
+        ("data/census/cross_qc_c27_retry_m2_100.csv", "cross_qc_c27"),
+        ("data/census/cross_qc_c27_96_89_m2_100.csv", "cross_qc_c27"),
+        ("data/census/cross_qc_c27_85_66_m2_100.csv", "cross_qc_c27"),
+        ("data/census/cross_qc_e2b_c27_32_15_m2_100.csv", "cross_2b_qc_c27"),
+        ("data/census/t2_qc_c27_m2_100.csv", "t2_qc_c27"),
+        ("data/census/t2_qc_c27_ell25k_m2_100.csv", "t2_qc_c27"),
+        ("data/census/t2_qc_c27_magma3_m2_100.csv", "t2_qc_c27"),
+        ("data/census/t2_qc_c27_67_20_m2_100.csv", "t2_qc_c27"),
+    ):
+        _overlay_excl(s_2_100, p, tag)
+    write(s_2_100, out / "status_m2_100.csv")
+
+    s_101_150 = _r020_status(extra_lcert=EXTRA, covering_qc_proved=PROVED)
+    _overlay_excl(s_101_150, "data/lvalues/lcert_c27_136_135_m101_150.csv", "lcert", key="certified", tag_fn=_lcert_tag)
+    _overlay_excl(s_101_150, "data/census/cross_qc_c27_cond_m101_200.csv", "cross_qc_c27")
+    write(s_101_150, out / "status_m101_150.csv")
+
+    s_151_250 = _status_151_250()
+    _overlay_excl(s_151_250, "data/census/t2_qc_c27_m101_200.csv", "t2_qc_c27")
+    write(s_151_250, out / "status_m151_250.csv")
+
+    write(_status_251_300(), out / "status_m251_300.csv")
 
 
 if __name__ == "__main__":

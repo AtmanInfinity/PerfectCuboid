@@ -94,17 +94,17 @@ z
    </g>
    <g id="patch_10">
     <path d="M 535.110658 219.542359 
-L 548.24007 219.542359 
-L 548.24007 174.243823 
+L 554.279599 219.542359 
+L 554.279599 174.243823 
 L 535.110658 174.243823 
 z
 " clip-path="url(#p69c488358e)" style="fill: #882255; stroke: #1d2433; stroke-width: 0.6; stroke-linejoin: miter"/>
    </g>
    <g id="patch_11">
-    <path d="M 548.24007 219.542359 
+    <path d="M 554.279599 219.542359 
 L 554.542187 219.542359 
 L 554.542187 174.243823 
-L 548.24007 174.243823 
+L 554.279599 174.243823 
 z
 " clip-path="url(#p69c488358e)" style="fill: url(#h20c5589ba6); stroke: #1d2433; stroke-width: 0.6; stroke-linejoin: miter"/>
    </g>
@@ -185,8 +185,8 @@ L 534.322893 66.433306
 " clip-path="url(#p69c488358e)" style="fill: none; stroke: #6b6b6b; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="line2d_9">
-    <path d="M 541.675364 174.243823 
-L 541.675364 119.885579 
+    <path d="M 544.695129 174.243823 
+L 544.695129 119.885579 
 " clip-path="url(#p69c488358e)" style="fill: none; stroke: #6b6b6b; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="patch_12">
@@ -221,15 +221,15 @@ L 554.542187 219.542359
     <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #1d2433" x="530.037453" y="61.433167" transform="rotate(-0 530.037453 61.433167)">covering L-values (6)</text>
    </g>
    <g id="text_14">
-    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(545.960804 103.401573)">quadratic</text>
-    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(545.960804 114.326573)">Chabauty (50)</text>
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(548.980569 103.401573)">quadratic</text>
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; fill: #1d2433" transform="translate(548.980569 114.326573)">Chabauty (73)</text>
    </g>
    <g id="text_15">
     <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; fill: #a25d14" transform="translate(562.041707 180.983115)">earlier work</text>
-    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; fill: #a25d14" transform="translate(562.041707 190.987802)">only (24)</text>
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; fill: #a25d14" transform="translate(562.041707 190.987802)">only (1)</text>
    </g>
    <g id="text_16">
-    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1d2433" x="18.862188" y="23.818359" transform="rotate(-0 18.862188 23.818359)">2 ≤ m ≤ 100: 2,016 of 2,040 bins re-proved here by method; 24 settled by earlier work only (Cipollini)</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1d2433" x="18.862188" y="23.818359" transform="rotate(-0 18.862188 23.818359)">2 ≤ m ≤ 100: 2,039 of 2,040 bins re-proved here by method; 1 settled by earlier work only (Cipollini)</text>
    </g>
   </g>
  </g>

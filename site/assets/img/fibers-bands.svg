@@ -62,33 +62,33 @@ z
    </g>
    <g id="patch_6">
     <path d="M 96.149844 185.901575 
-L 394.309433 185.901575 
-L 394.309433 131.038675 
+L 396.802151 185.901575 
+L 396.802151 131.038675 
 L 96.149844 131.038675 
 z
 " clip-path="url(#p530a266c14)" style="fill: #3d7fb0; stroke: #1d2433; stroke-width: 0.6; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
-    <path d="M 394.309433 185.901575 
+    <path d="M 396.802151 185.901575 
 L 407.281741 185.901575 
 L 407.281741 131.038675 
-L 394.309433 131.038675 
+L 396.802151 131.038675 
 z
 " clip-path="url(#p530a266c14)" style="stroke: #1d2433; stroke-width: 0.6; stroke-linejoin: miter"/>
    </g>
    <g id="patch_8">
     <path d="M 96.149844 97.413026 
-L 198.707382 97.413026 
-L 198.707382 42.550125 
+L 199.877433 97.413026 
+L 199.877433 42.550125 
 L 96.149844 42.550125 
 z
 " clip-path="url(#p530a266c14)" style="fill: #3d7fb0; stroke: #1d2433; stroke-width: 0.6; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
-    <path d="M 198.707382 97.413026 
+    <path d="M 199.877433 97.413026 
 L 199.928305 97.413026 
 L 199.928305 42.550125 
-L 198.707382 42.550125 
+L 199.877433 42.550125 
 z
 " clip-path="url(#p530a266c14)" style="fill: #e6a03c; stroke: #1d2433; stroke-width: 0.6; stroke-linejoin: miter"/>
    </g>
@@ -232,16 +232,16 @@ L 765.749844 285.982125
     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1d2433" x="616.377536" y="249.556721" transform="rotate(-0 616.377536 249.556721)">93.8 % of the 4,551 computed</text>
    </g>
    <g id="text_15">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="245.229639" y="161.067781" transform="rotate(-0 245.229639 161.067781)">5,861</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="246.475998" y="161.067781" transform="rotate(-0 246.475998 161.067781)">5,910</text>
    </g>
    <g id="text_16">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1d2433" x="410.39306" y="161.068172" transform="rotate(-0 410.39306 161.068172)">95.8 % of the 6,116 computed</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1d2433" x="410.39306" y="161.068172" transform="rotate(-0 410.39306 161.068172)">96.6 % of the 6,116 computed</text>
    </g>
    <g id="text_17">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="147.428613" y="72.579232" transform="rotate(-0 147.428613 72.579232)">2,016</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="148.013639" y="72.579232" transform="rotate(-0 148.013639 72.579232)">2,039</text>
    </g>
    <g id="text_18">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1d2433" x="200.96609" y="72.579622" transform="rotate(-0 200.96609 72.579622)">98.8 % re-proved here</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1d2433" x="200.96609" y="72.579622" transform="rotate(-0 200.96609 72.579622)">100.0 % re-proved here</text>
    </g>
    <g id="text_19">
     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1d2433" x="96.149844" y="24.958125" transform="rotate(-0 96.149844 24.958125)">The census in bands of 100 values of m</text>

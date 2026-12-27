@@ -22,15 +22,15 @@ to check it.
 
 Every possible perfect cuboid falls into one of infinitely many numbered bins (fibers). Showing
 a bin is empty rules out every perfect cuboid in it, but cannot settle the whole problem.
-So far 10,129 of the 10,667 bins with 101 ≤ m ≤ 250 are shown empty and 538 are open. The
-2,040 bins with m ≤ 100 were settled by earlier work; 2,016 of them are re-checked here with the
-project's own code.
+So far 15,338 of the 16,241 bins with 101 ≤ m ≤ 300 are shown empty unconditionally and 903 are
+open. All 2,040 bins with m ≤ 100 were settled by earlier work; 2,039 of them are unconditionally
+re-checked here with the project's own code, and 1 ((65, 12)) rests conditionally on Magma.
 
 <figure>
-  <img src="{{ '/assets/img/fibers-bands.svg' | relative_url }}" alt="Bar chart of the census in bands of 100: 2–100, 2,016 of 2,040 bins re-checked here; 101–200, 5,861 of 6,116 shown empty and 255 open; 201–300, 4,268 shown empty, 283 open and 5,574 not started.">
-  <figcaption>The census in bands of 100 values of m: bins shown empty, open, and not yet started.
-  A further 4 open bins with m ≤ 150 are excluded if a computation in the closed-source Magma system
-  is correct (R-022). All of these are computer results; the tests are known methods. Details:
+  <img src="{{ '/assets/img/fibers-bands.svg' | relative_url }}" alt="Bar chart of the census in bands of 100: 2–100, 2,039 of 2,040 bins unconditionally re-checked here and 1 conditional on Magma; 101–200, 5,910 of 6,116 shown empty and 206 open; 201–300, 9,428 of 10,125 shown empty and 697 open.">
+  <figcaption>The census in bands of 100 values of m: bins shown empty, earlier work / conditional,
+  and open. In 2–100, (65, 12) rests conditionally on a computation in the closed-source Magma
+  system. All of these are computer results; the tests are known methods. Details:
   <a href="{{ '/results.html' | relative_url }}">results</a>.</figcaption>
 </figure>
 
