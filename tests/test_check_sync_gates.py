@@ -44,3 +44,14 @@ def test_check_release_sync_parses_all_workflows():
     for wf in files:
         data = yaml.safe_load(wf.read_text(encoding="utf-8"))
         assert isinstance(data, dict)
+
+
+def test_check_all_count_matches_releases_md():
+    import re
+
+    src = (ROOT / "tools/check_all.py").read_text(encoding="utf-8")
+    n_checks = len(re.findall(r'^\s+\("', src, re.MULTILINE))
+    assert n_checks == 14
+    rel_md = (ROOT / "docs/conventions/releases.md").read_text(encoding="utf-8")
+    assert f"all {n_checks} checks pass" in rel_md
+

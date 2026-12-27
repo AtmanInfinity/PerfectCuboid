@@ -47,13 +47,24 @@ def main() -> int:
             if f"## [{tag}]" not in changelog:
                 errors.append(f"CHANGELOG.md missing section ## [{tag}] for {p.relative_to(ROOT)}")
 
-    # 2. Latest release has a matching site/_posts/*-release-vX-Y-Z.md post
+    # 2. Latest release has a matching site/_posts/*-release-vX-Y-Z.md post with required front matter
     if releases:
         latest_v, _latest_p = releases[-1]
+        ver_str = f"v{latest_v[0]}.{latest_v[1]}.{latest_v[2]}"
         slug = f"release-v{latest_v[0]}-{latest_v[1]}-{latest_v[2]}.md"
         posts = list((ROOT / "site/_posts").glob(f"*-{slug}"))
         if not posts:
             errors.append(f"site/_posts/ missing release post matching *-{slug}")
+        else:
+            p_text = posts[0].read_text(encoding="utf-8")
+            fm_match = re.match(r"^---\n(.*?)\n---", p_text, re.DOTALL)
+            if not fm_match:
+                errors.append(f"{posts[0].relative_to(ROOT)}: missing YAML front matter")
+            else:
+                fm = fm_match.group(1)
+                for key in ("layout: post", f"release: {ver_str}", "ai_disclosure: true", "date:", "summary:", "agents:"):
+                    if key not in fm:
+                        errors.append(f"{posts[0].relative_to(ROOT)}: missing front-matter field {key!r}")
 
     # 3. No stale *.lock files under data/
     locks = sorted(str(p.relative_to(ROOT)) for p in (ROOT / "data").rglob("*.lock"))
@@ -116,12 +127,22 @@ def main() -> int:
                 if re.search(r"\b(sorry|admit)\b", code):
                     errors.append(f"Lean proof hole in {lp.relative_to(ROOT)}:{lineno}: {code.strip()}")
 
+    # 8. docs/conventions/releases.md check count matches tools/check_all.py CHECKS length
+    check_all_src = (ROOT / "tools/check_all.py").read_text(encoding="utf-8")
+    n_checks = len(re.findall(r'^\s+\("', check_all_src, re.MULTILINE))
+    rel_conv = (ROOT / "docs/conventions/releases.md").read_text(encoding="utf-8")
+    if f"all {n_checks} checks pass" not in rel_conv:
+        errors.append(f"docs/conventions/releases.md does not say 'all {n_checks} checks pass'")
+
     if errors:
         for e in errors:
             print(f"FAIL: {e}")
         return 1
     latest_label = f"v{releases[-1][0][0]}.{releases[-1][0][1]}.{releases[-1][0][2]}" if releases else "none"
-    print(f"release sync: OK (latest={latest_label}, CHANGELOG/post/locks/workflows/versions/lean clean)")
+    print(
+        f"release sync: OK (latest={latest_label}, checks={n_checks}, "
+        "CHANGELOG/post/locks/workflows/versions/lean clean)"
+    )
     return 0
 
 

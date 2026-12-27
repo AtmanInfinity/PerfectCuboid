@@ -176,6 +176,13 @@ def main() -> int:
                 fresh = fig_dir / name
                 if not actual.exists() or actual.read_bytes() != fresh.read_bytes():
                     errors.append(f"site/assets/img/{name} is stale; re-run tools/make_site_figures.py")
+                if name.startswith("fibers-methods-"):
+                    m_qc = re.search(r"'quadratic Chabauty':\s*(\d+)", mr.stdout)
+                    if m_qc:
+                        needle = f"quadratic Chabauty {m_qc.group(1)}"
+                        for doc_label, doc_text in (("README.md", readme), ("site/census.md", census_md)):
+                            if needle not in doc_text:
+                                errors.append(f"{doc_label}: missing method count {needle!r} ({name})")
 
     if errors:
         for e in errors:
