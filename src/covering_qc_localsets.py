@@ -151,27 +151,44 @@ def enum(pari, m, n, fam):
     U, V, W = sides(m, n)
     primes = [int(q) for q in pari.factor(abs(2 * U * V * W * (U + V) * (U - V)))[0]]
     rts = tuple(Fraction(int(r)) for r in roots)
-    r1, r2, r3 = rts
     r1_i, r2_i, r3_i = int(roots[0]), int(roots[1]), int(roots[2])
     cc = Fraction(c)
     vc_cache = {}
     Fr = lambda x: Fraction(str(x))
     u1, rr1, u2, rr2 = Fr(ch1[0]), Fr(ch1[1]), Fr(ch2[0]), Fr(ch2[1])
-    e1 = [cc * r for r in rts]
+    e1_i = [c * r for r in (r1_i, r2_i, r3_i)]
+    u1_sq, u2_sq = u1 * u1, u2 * u2
+    r1n, r1d, u1n, u1d = rr1.numerator, rr1.denominator, u1_sq.numerator, u1_sq.denominator
+    r2n, r2d, u2n, u2d = rr2.numerator, rr2.denominator, u2_sq.numerator, u2_sq.denominator
+    D1, D2 = r1d * u1n, r2d * u2n
+    x1_params = []
+    x2_params = []
+    rs_i = (r1_i, r2_i, r3_i)
+    P_abc = -c * r1_i * r2_i * r3_i
+    for k in range(3):
+        e = e1_i[k]
+        o1 = [e1_i[j] for j in range(3) if j != k]
+        c1 = (e - o1[0]) * (e - o1[1])
+        x1_params.append((e, (e * r1d - r1n) * u1d, c1 * r1d * u1d))
+        ii, jj = [aa for aa in range(3) if aa != k]
+        e2 = -c * rs_i[ii] * rs_i[jj]
+        o2 = (-c * rs_i[k] * rs_i[ii], -c * rs_i[k] * rs_i[jj])
+        c2 = (e2 - o2[0]) * (e2 - o2[1])
+        x2_params.append((e2, (e2 * r2d - r2n) * u2d, c2 * r2d * u2d))
     cache = {}
     eval_gp = pari(
         "(A,B,v,q)->my(a=subst(A,'x,v), b=subst(B,'x,v));"
         " if(b==0, [-1,-1], [valuation(b,q), if(a==0, 10^9, valuation(a,q))])"
     )
 
-    def lam_x(Em, key, X, q, nl):
+    def lam_x(Em, key, xn, xd, q, nl):
         if (key, nl) not in cache:
             A, B = pari.ellxn(Em, nl)
             if int(pari.pollead(B)) != nl * nl:
                 raise RuntimeError("ellxn denominator is not psi_n^2")
             cache[(key, nl)] = (A, B)
         A, B = cache[(key, nl)]
-        Xp = pari(X.numerator) / pari(X.denominator) if X.denominator != 1 else pari(X.numerator)
+        Xp = pari(xn) / pari(xd) if xd != 1 else pari(xn)
         vb, va = eval_gp(A, B, Xp, q)
         vb = int(vb)
         if vb == -1:
@@ -179,18 +196,15 @@ def enum(pari, m, n, fam):
         va = int(va)
         return Fraction(max(0, vb - va) - vb, nl * nl)
 
-    def X1m(s, k):
-        e = e1[k]
-        o = [e1[j] for j in range(3) if j != k]
-        xt = e + (e - o[0]) * (e - o[1]) / (cc * s - e)
-        return (xt - rr1) / (u1 * u1)
+    def X1m_int(s_n, s_d, k):
+        e, a_k, b_k = x1_params[k]
+        denom = c * s_n - e * s_d
+        return a_k * denom + b_k * s_d, D1 * denom
 
-    def X2m(s, k):
-        i, j = [a for a in range(3) if a != k]
-        e = -cc * rts[i] * rts[j]
-        o = [-cc * rts[k] * rts[i], -cc * rts[k] * rts[j]]
-        xt = e + (e - o[0]) * (e - o[1]) / (-cc * r1 * r2 * r3 / s - e)
-        return (xt - rr2) / (u2 * u2)
+    def X2m_int(s_n, s_d, k):
+        e2, a_k, b_k = x2_params[k]
+        denom = P_abc * s_d - e2 * s_n
+        return a_k * denom + b_k * s_n, D2 * denom
 
     pts = (Fraction(0),) + rts
     pts_int = (0, r1_i, r2_i, r3_i)
@@ -272,10 +286,11 @@ def enum(pari, m, n, fam):
                         real = _is_sq_int(s_n, s_d, q) and _is_sq_int(c * d1_n * d2_n * d3_n * s_d, 1, q)
                         if TAMAGAWA_N and not real:
                             continue  # n = c_q is valid only for points over Q_q itself
-                        s = Fraction(s_n, s_d)
                         Vs = (v0, v1, v2, v3)
-                        a = lam_x(E1m, 1, X1m(s, k), q, n1 if TAMAGAWA_N else nl)
-                        b = lam_x(E2m, 2, X2m(s, k), q, n2 if TAMAGAWA_N else nl)
+                        x1n, x1d = X1m_int(s_n, s_d, k)
+                        a = lam_x(E1m, 1, x1n, x1d, q, n1 if TAMAGAWA_N else nl)
+                        x2n, x2d = X2m_int(s_n, s_d, k)
+                        b = lam_x(E2m, 2, x2n, x2d, q, n2 if TAMAGAWA_N else nl)
                         if a is None or b is None:
                             continue
                         d = a - b

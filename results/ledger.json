@@ -2996,12 +2996,12 @@
         {
           "kind": "script",
           "path": "src/covering_qc_series.py",
-          "sha256": "d3ef7734fbcaccd1b44023c0dcc518d55b9a1fb87ab9fdc22aae746339e2e7f8"
+          "sha256": "6547b0b7325ee13a5b783b469be66c95e34c927c508281c1ca3e11fa9def0e2b"
         },
         {
           "kind": "script",
           "path": "src/bseries.py",
-          "sha256": "44dc2d651d2b4a540e73d4820e972983f77e368f25f55366ea3a70754cfcdc26"
+          "sha256": "b34239a42014b7ba2228e0fa6e614d1eb7ee0a02e2cc4a9f082f43da85419c73"
         },
         {
           "kind": "script",
@@ -3016,7 +3016,7 @@
         {
           "kind": "script",
           "path": "src/covering_qc_localsets.py",
-          "sha256": "d3ba0d35acc42bbfcbe4b1b8a030036491a3409048c0ad7163eacbf6b73d505e"
+          "sha256": "65d6f9efff44aaa1cc1dbd154dd411e2c17c98814286cf6c106d3d65d76c3666"
         },
         {
           "kind": "script",
@@ -3278,17 +3278,17 @@
         {
           "kind": "script",
           "path": "src/covering_qc_series.py",
-          "sha256": "d3ef7734fbcaccd1b44023c0dcc518d55b9a1fb87ab9fdc22aae746339e2e7f8"
+          "sha256": "6547b0b7325ee13a5b783b469be66c95e34c927c508281c1ca3e11fa9def0e2b"
         },
         {
           "kind": "script",
           "path": "src/bseries.py",
-          "sha256": "44dc2d651d2b4a540e73d4820e972983f77e368f25f55366ea3a70754cfcdc26"
+          "sha256": "b34239a42014b7ba2228e0fa6e614d1eb7ee0a02e2cc4a9f082f43da85419c73"
         },
         {
           "kind": "script",
           "path": "src/covering_qc_localsets.py",
-          "sha256": "d3ba0d35acc42bbfcbe4b1b8a030036491a3409048c0ad7163eacbf6b73d505e"
+          "sha256": "65d6f9efff44aaa1cc1dbd154dd411e2c17c98814286cf6c106d3d65d76c3666"
         },
         {
           "kind": "script",
@@ -3790,7 +3790,7 @@
         {
           "kind": "script",
           "path": "src/covering_qc_localsets.py",
-          "sha256": "d3ba0d35acc42bbfcbe4b1b8a030036491a3409048c0ad7163eacbf6b73d505e"
+          "sha256": "65d6f9efff44aaa1cc1dbd154dd411e2c17c98814286cf6c106d3d65d76c3666"
         },
         {
           "kind": "script",
@@ -4184,7 +4184,7 @@
         {
           "kind": "script",
           "path": "src/covering_qc_localsets.py",
-          "sha256": "d3ba0d35acc42bbfcbe4b1b8a030036491a3409048c0ad7163eacbf6b73d505e"
+          "sha256": "65d6f9efff44aaa1cc1dbd154dd411e2c17c98814286cf6c106d3d65d76c3666"
         },
         {
           "kind": "script",
@@ -4333,7 +4333,7 @@
         {
           "kind": "script",
           "path": "src/covering_qc_localsets.py",
-          "sha256": "d3ba0d35acc42bbfcbe4b1b8a030036491a3409048c0ad7163eacbf6b73d505e"
+          "sha256": "65d6f9efff44aaa1cc1dbd154dd411e2c17c98814286cf6c106d3d65d76c3666"
         },
         {
           "kind": "script",
@@ -4445,7 +4445,7 @@
         {
           "kind": "script",
           "path": "src/covering_qc_localsets.py",
-          "sha256": "d3ba0d35acc42bbfcbe4b1b8a030036491a3409048c0ad7163eacbf6b73d505e"
+          "sha256": "65d6f9efff44aaa1cc1dbd154dd411e2c17c98814286cf6c106d3d65d76c3666"
         },
         {
           "kind": "script",

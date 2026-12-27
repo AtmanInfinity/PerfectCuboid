@@ -443,4 +443,6 @@ def shift(g, a, j):
     tail_err = _TailErr(g.s * N + g.b, int(j))
     out = BSeries(pari, p, h, g.s + j, g.b, 0, _vals=vals)
     out.err = tail_err
+    if base is None:
+        out._pari_c = base_c
     return out

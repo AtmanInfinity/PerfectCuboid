@@ -313,6 +313,30 @@ def strassmann(p, g):
     return max(k for k, v in enumerate(vals) if v == vmin), "ok"
 
 
+def _lt_frac_int(f, k):
+    """Exact f < k for Fraction f and int k without creating a Fraction."""
+    return f.numerator < k * f.denominator
+
+
+def _le_frac_int(f, k):
+    """Exact f <= k for Fraction f and int k without creating a Fraction."""
+    return f.numerator <= k * f.denominator
+
+
+def _env_lin_lt(s, b, mult, need):
+    """Exact s * mult + b < need for Fractions s, b and ints mult, need without creating a Fraction."""
+    sn, sd = s.numerator, s.denominator
+    bn, bd = b.numerator, b.denominator
+    return sn * mult * bd + bn * sd < need * sd * bd
+
+
+def _env_lin_le(s, b, mult, need):
+    """Exact s * mult + b <= need for Fractions s, b and ints mult, need without creating a Fraction."""
+    sn, sd = s.numerator, s.denominator
+    bn, bd = b.numerator, b.denominator
+    return sn * mult * bd + bn * sd <= need * sd * bd
+
+
 def strassmann_err(p, h):
     """As strassmann, also requiring the head coefficients that decide the bound to be known beyond
     the error h.err[n] left by the omitted tail of the series h was shifted from."""
@@ -321,13 +345,15 @@ def strassmann_err(p, h):
     if not known:
         return None, "all zero"
     vmin = min(known)
-    if h.err[0] <= vmin:                       # err[n] increases with n: err[0] is the smallest
+    if _le_frac_int(h.err.base, vmin):          # err[n] increases with n: err[0] = err.base is the smallest
         return None, f"tail error not above {vmin}"
     for n, v in enumerate(vals):
         if v is None and int(pari.padicprec(h.c[n], p)) <= vmin:
             return None, f"coefficient {n} not known above {vmin}"
-    tail_min = h.s * h.N + h.b if h.e == 0 else h.env_min_from(h.N)
-    if tail_min <= vmin:
+    if h.e == 0:
+        if _env_lin_le(h.s, h.b, h.N, vmin):
+            return None, "tail envelope"
+    elif h.env_min_from(h.N) <= vmin:
         return None, "tail envelope"
     return max(k for k, v in enumerate(vals) if v == vmin), "ok"
 
@@ -358,7 +384,8 @@ def verify_roots(p, g, j_max=6):
         if j >= j_max:
             raise ValueError(f"class {a} mod p^{j}: {cnt} roots not separated")
         vmin = min(v for v in h.head_vals() if v is not None)
-        digits = zero_digits(pari(h.c), p, vmin)
+        pc = getattr(h, "_pari_c", None)
+        digits = zero_digits(pari(h.c) if pc is None else pc, p, vmin)
         for d in digits:
             rec(a + int(d) * p**j, j + 1)
     try:
@@ -380,13 +407,19 @@ def refine_for_k(p, g, Ls, logGs, a, j, j_max=12):
         ok = True
         ks = []
         for L, lg, vlg, need in zip(Ls, logGs, vlgs, needs):
-            if L.s * L.N + L.b + j < need or L.s + j + L.b < need:
+            if _env_lin_lt(L.s, L.b, L.N, need - j) or _env_lin_lt(L.s, L.b, 1, need - j):
                 ok = False
                 break
             h = shift(L, a, j)
             h_vals = h.head_vals()
-            tail_min = h.s * h.N + h.b if h.e == 0 else h.env_min_from(h.N)
-            if h.err[0] < need or h.s + h.b < need or tail_min < need:
+            if _lt_frac_int(h.err.base, need) or _env_lin_lt(h.s, h.b, 1, need):
+                ok = False
+                break
+            if h.e == 0:
+                if _env_lin_lt(h.s, h.b, h.N, need):
+                    ok = False
+                    break
+            elif h.env_min_from(h.N) < need:
                 ok = False
                 break
             bad_head = False
