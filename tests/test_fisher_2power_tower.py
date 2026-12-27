@@ -1,0 +1,105 @@
+# SPDX-FileCopyrightText: 2026 AtmanInfinity
+# SPDX-License-Identifier: Apache-2.0
+"""Tests for Fisher 2-power-isogeny descent tower (arXiv:1509.03234)."""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
+
+cypari2 = pytest.importorskip("cypari2")
+import fisher_2power_tower as ft
+
+
+@pytest.fixture(scope="module")
+def pari():
+    return cypari2.Pari()
+
+
+def test_fisher_ex1_stage1_and_c3(pari):
+    """Fisher (2016) Section 10 Example 1: Stage 1 parametrization and C_3 non-singularity."""
+    a_ex1 = 91502230365284038
+    b_ex1 = 489792722057841784540058275212361
+    ap_ex1 = -2 * a_ex1
+    bp_ex1 = a_ex1 * a_ex1 - 4 * b_ex1
+    s1 = ft.stage1_from_xi1(ap_ex1, bp_ex1, 15, pari)
+    assert s1 is not None
+    assert ft.bqf_compose_verify(15, ap_ex1, bp_ex1 // 15, s1.f, s1.g, s1.h)
+
+    # Published C_3 from Fisher (2016) lines 1614-1631:
+    p1 = (65928, 582550, 1159554)
+    p2 = (13590, 429375, -202059)
+    q1 = (819, 1717, 3725)
+    q2 = (329, 717, 1510)
+    A = ft.quad4_from_bqf_diff(p1, q1, xi=1)
+    B = ft.quad4_from_bqf_diff(p2, q2, xi=1)
+    assert ft.quad4_is_nonsingular(A, B)
+
+    # Published pushout form lambda (lines 1640-1641) gives Legendre = -1 at odd bad primes:
+    lam = (
+        (2 * 522272234, -24659265, 0, 0),
+        (-24659265, -2 * 17398450, 0, 0),
+        (0, 0, -2 * 2641751, -5524559),
+        (0, 0, -5524559, -2 * 9670688),
+    )
+    for p in (3, 5, 7, 11, 73, 28619):
+        pt = ft.find_local_point_qi_fast(A, B, p, pari)
+        assert pt is not None, f"expected local point mod {p}"
+        assert int(pari.kronecker(ft.quad4_eval(lam, pt), p)) == -1
+
+
+def test_fisher_ex2_d4_and_dual_quadric(pari):
+    """Fisher (2016) Section 10 Example 2: D_4 nonsingularity and Theorem 5 dual quadric."""
+    A = (
+        (2 * 9055, 139619, 394387, 47027),
+        (139619, -2 * 94269, -234422, 266438),
+        (394387, -234422, 2 * 127750, -130775),
+        (47027, 266438, -130775, -2 * 137150),
+    )
+    B = (
+        (2 * 255171, -961185, 297383, 224191),
+        (-961185, 2 * 152028, 461745, -59967),
+        (297383, 461745, 2 * 370158, -350350),
+        (224191, -59967, -350350, -2 * 198938),
+    )
+    assert ft.quad4_is_nonsingular(A, B)
+    sol = ft.solve_dual_quadric_pushout(A, pari)
+    assert sol is not None
+    dual_A = ft.dual_quadric_matrix(A, pari)
+    assert sum(dual_A[i][j] * sol[i] * sol[j] for i in range(4) for j in range(4)) == 0
+
+
+def test_bremner_cassels_p877_stage4_c4():
+    """Fisher (2016) Section 6: Bremner-Cassels p=877 C_4 from L=Q(i) conic parametrization."""
+    Q1 = ((-4, -3), (10, -22), (29, 6))
+    Q2 = ((-1, 2), (-16, -6), (6, -29))
+    F2, G2 = ft.build_c4_from_L_param(-1, 1, 1, Q1, Q2)
+    assert ft.quad4_is_nonsingular(F2, G2)
+    # Published Bremner-Cassels solution (324, -385, 136, 145)
+    pt = (324, -385, 136, 145)
+    assert ft.quad4_eval(F2, pt) == 0
+    assert ft.quad4_eval(G2, pt) == 0
+
+
+def test_65_12_stage1_stage2_stage3(pari):
+    """(65, 12) E_r^(795795): exact Stage 1 -> Stage 2 -> Stage 3 tower for xi1=58035741841."""
+    g_tw = 795795
+    a65, b65 = -25465440 * g_tw, -202235731763521 * g_tw * g_tw
+    xi1 = 58035741841
+    s1 = ft.stage1_from_xi1(a65, b65, xi1, pari)
+    assert s1 is not None
+    assert ft.bqf_compose_verify(xi1, a65, b65 // xi1, s1.f, s1.g, s1.h)
+    s2 = ft.stage2_from_stage1(s1, -1099995, pari)
+    assert s2 is not None
+    # Exact algebraic relation p1 - eps*p2 = 5641*(c - eps*d)^2 with eps^2 = -xi1/5641^2
+    assert s2.p1 == (5641, 0, -10288201)
+    assert s2.p2 == (0, 11282, 0)
+    assert s2.p3 == (5641, 0, 10288201)
+    s3 = ft.stage3_from_stage2(s2, 1)
+    assert ft.quad4_is_nonsingular(s3.A, s3.B)
