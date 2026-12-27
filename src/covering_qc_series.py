@@ -79,10 +79,13 @@ def _sigma_over_t(Es, p):
         fn = _SIGMA.get(("sigma/t_gp", id(pari)))
         if fn is None:
             fn = pari(
-                "(L,G,N,p,pr)->my(u=O(p^pr), z=truncate(L)*(1+u)+O('t^N), z2=z*z,"
-                " v=Vecrev(truncate(G)), top=(min(N,#v)-1)\\2*2, g=O('t^N));"
+                "(L,G,N,p,pr)->my(u=O(p^pr), M=(N+1)\\2, Lv=Vecrev(truncate(L)),"
+                " h=Polrev(vector(M,k,if(2*k<=#Lv, Lv[2*k]*(1+u), 0)), 'w) + O('w^M),"
+                " h2=h*h, z2='w*h2,"
+                " v=Vecrev(truncate(G)), top=(min(N,#v)-1)\\2*2, g=O('w^M));"
                 " forstep(k=top,2,-2, g=g*z2 + if(k+1<=#v, v[k+1]*(1+u), 0));"
-                " g=g*z2; z/'t*exp(-g)"
+                " g=g*z2; my(e=h*exp(-g), ev=Vecrev(truncate(e)));"
+                " Polrev(vector(N,k,if(k%2==1 && (k+1)\\2<=#ev, ev[(k+1)\\2], 0)), 't) + O('t^N)"
             )
             _SIGMA[("sigma/t_gp", id(pari))] = fn
         S = fn(L, G, NT, p, PREC - 6)

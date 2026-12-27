@@ -194,7 +194,7 @@ def enum(pari, m, n, fam):
         if vb == -1:
             return None
         va = int(va)
-        return Fraction(max(0, vb - va) - vb, nl * nl)
+        return max(0, vb - va) - vb
 
     def X1m_int(s_n, s_d, k):
         e, a_k, b_k = x1_params[k]
@@ -249,6 +249,11 @@ def enum(pari, m, n, fam):
                     cl.append((vd, du.numerator % q * pow(du.denominator % q, -1, q) % q))
             z_cls.append(cl)
         qt_map = {t: (Fraction(q**t) if t >= 0 else Fraction(1, q ** (-t))) for t in range(-7, thi + 1)}
+        nl1 = n1 if TAMAGAWA_N else nl
+        nl2 = n2 if TAMAGAWA_N else nl
+        den1, den2 = nl1 * nl1, nl2 * nl2
+        lcm_d = math.lcm(den1, den2)
+        s1, s2 = lcm_d // den1, lcm_d // den2
         for k in (kA, kB):
             claimed = set(exact_local_W_q(pari, E1m, ch1, E2m, ch2, c, roots, k, q))
             seen, byV, tails, unconf = set(), {}, {}, {}
@@ -288,12 +293,12 @@ def enum(pari, m, n, fam):
                             continue  # n = c_q is valid only for points over Q_q itself
                         Vs = (v0, v1, v2, v3)
                         x1n, x1d = X1m_int(s_n, s_d, k)
-                        a = lam_x(E1m, 1, x1n, x1d, q, n1 if TAMAGAWA_N else nl)
+                        a = lam_x(E1m, 1, x1n, x1d, q, nl1)
                         x2n, x2d = X2m_int(s_n, s_d, k)
-                        b = lam_x(E2m, 2, x2n, x2d, q, n2 if TAMAGAWA_N else nl)
+                        b = lam_x(E2m, 2, x2n, x2d, q, nl2)
                         if a is None or b is None:
                             continue
-                        d = a - b
+                        d = a * s1 - b * s2
                         if not real:
                             unconf.setdefault(Vs, set()).add(d)
                             continue
@@ -304,7 +309,7 @@ def enum(pari, m, n, fam):
                         by_t.setdefault(t, {}).setdefault(shape, set()).add(d)
                     if vt:
                         last.append(sorted(vt))
-                tails[zi] = [[str(x) for x in v] for v in last[-3:]]
+                tails[zi] = [[str(Fraction(x, lcm_d)) for x in v] for v in last[-3:]]
                 vfin = [v for v in vdiff if v < 10**8]
                 ts_hi = sorted(t for t in by_t if t > max(vfin))           # only coordinate t moves
                 ts_lo = sorted(t for t in by_t if t < min(0, min(vfin)))   # s -> infinity (z = 0)
@@ -315,14 +320,21 @@ def enum(pari, m, n, fam):
                     a_, b_ = by_t[pair[0]], by_t[pair[1]]
                     for sh in set(a_) & set(b_):
                         if not (a_[sh] == b_[sh] and len(a_[sh]) == 1):
-                            tail_bad.append([zi, pair, str(sh), sorted(map(str, a_[sh])), sorted(map(str, b_[sh]))])
+                            tail_bad.append([
+                                zi,
+                                pair,
+                                str(sh),
+                                [str(Fraction(x, lcm_d)) for x in sorted(a_[sh])],
+                                [str(Fraction(x, lcm_d)) for x in sorted(b_[sh])],
+                            ])
             const_end = not tail_bad
+            seen_f = {Fraction(x, lcm_d) for x in seen}
             rows.append({"m": m, "n": n, "family": fam, "q": q, "k": k,
                              "n_lambda": [n1, n2] if TAMAGAWA_N else nl, "patterns": len(byV),
-                             "seen": [str(x) for x in sorted(seen)],
+                             "seen": [str(x) for x in sorted(seen_f)],
                              "claimed": [str(x) for x in sorted(claimed)],
-                             "outside": [str(x) for x in sorted(seen - claimed)],
-                             "unrealised_in_sample": sorted({str(x) for ds in unconf.values() for x in ds}),
+                             "outside": [str(x) for x in sorted(seen_f - claimed)],
+                             "unrealised_in_sample": [str(x) for x in sorted({Fraction(v, lcm_d) for ds in unconf.values() for v in ds})],
                              "patterns_never_realised": len(set(unconf) - set(byV)),
                              "full_residues": True,  # q < 60 all u; q >= 60 one u per realised V
                              "V_not_determining": sum(1 for d in byV.values() if len(d) > 1),

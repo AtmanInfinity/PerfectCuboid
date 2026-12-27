@@ -58,11 +58,11 @@ def _gp(pari, name):
             "filter_targets": "(r0,ts,p,vmin)->select(i->my(d=r0-ts[i]); d==0||valuation(d,p)>=vmin, [1..#ts])",
             # F(u) = sum_{n=0}^{#as-1} as[n+1] u^n truncated to N terms, without intermediate BSeries objects
             "compose_small": (
-                "(u,as,N)->my(out=0, up=Polrev(u), un=1);"
+                "(u,as,N)->my(us=Ser(u,'x,N), out=O('x^N), un=1+O('x^N));"
                 " for(n=1,#as,"
-                "  if(n>1, un=Polrev(Vecrev(un*up,N)));"
+                "  if(n>1, un=un*us);"
                 "  if(as[n]!=0, out+=as[n]*un));"
-                " Vecrev(out,N)"
+                " vector(N,k,polcoef(out,k-1,'x))"
             ),
         }[name]
         _GP[key] = pari(src)
