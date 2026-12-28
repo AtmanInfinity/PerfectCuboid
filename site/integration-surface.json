@@ -22,7 +22,7 @@
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "1e83adfc226efd7588cdea4300c425b720d7c5e84ad5c1c58a2269fd2a2f6b2c"
+      "sha256": "67f19ded4a1bcdf0bfb5f67f9b9d1e3866d1c3e489ebcb7b400d724a387ddf7b"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
@@ -32,7 +32,7 @@
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "1f2cac304ebc36490930a98bd1f86312c78db616b586ceae7baf6d95c50755f5"
+      "sha256": "1f21c2185b167f46b22227ef3e633a371312a2eed274ee8338c6f40b96874dc7"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -308,8 +308,8 @@
   ],
   "datasets": {
     "datapackage_path": "data/datapackage.json",
-    "datapackage_sha256": "6df45112e5366dd2ac55a7f80abe3b1109f22780fefa49bc08eaaa0a52f30879",
-    "count": 184,
+    "datapackage_sha256": "d36b7b73447afefce8ab07a34ae59172937448aff47653e4395256f0432434c5",
+    "count": 200,
     "resources": [
       {
         "name": "excluded_fibers_m101_150",
@@ -1598,6 +1598,118 @@
         "format": "csv",
         "sha256": "99ce7aa6089b6dbc7f5f9fe9d93ef2816b31e9d2bd532e6ba49a384019b622a9",
         "description": "Cycle 30 (interim), second batch: generators (from the merged main and worker tables) for the fibers of covering_qc_proved_c30b_m251_300.csv."
+      },
+      {
+        "name": "covering_qc_proved_c30c_m101_150",
+        "path": "data/census/covering_qc_proved_c30c_m101_150.csv",
+        "format": "csv",
+        "sha256": "cc1770f798e3bdfb3f8351a27af9e4883d5272f496ac0e7537c91ae32261be52",
+        "description": "Cycle 30 (interim), third batch: worker-session rows (and rows from worker G's generators) for 101 <= m <= 150, one per QC prime of each newly gated spec: 3 rows, 1 fibers (1 specs) excluded, each passing the cycle-30 gate (src/covering_qc_localsets.py and src/covering_qc_q2.py)."
+      },
+      {
+        "name": "covering_qc_localsets_c30c_m101_150",
+        "path": "data/census/covering_qc_localsets_c30c_m101_150.jsonl",
+        "format": "jsonl",
+        "sha256": "04206a8dee7e23edfd8858eee1abd93254e3d0149283b4c61f3d206251062d6b",
+        "description": "Cycle 30 (interim), third batch: bad-prime local-set checks on the 1 excluded specs of covering_qc_proved_c30c_m101_150.csv: 22 rows, 0 outside, 0 errors."
+      },
+      {
+        "name": "covering_qc_q2_c30c_m101_150",
+        "path": "data/census/covering_qc_q2_c30c_m101_150.jsonl",
+        "format": "jsonl",
+        "sha256": "5896c6be92a944b5760c97ef2e13a376c454cf6e2b3a2f9672dbd25272819f4f",
+        "description": "Cycle 30 (interim), third batch: Claim E checks at q = 2 on the 1 excluded specs of covering_qc_proved_c30c_m101_150.csv."
+      },
+      {
+        "name": "generators_c30c_m101_150",
+        "path": "data/census/generators_c30c_m101_150.csv",
+        "format": "csv",
+        "sha256": "6ef9669d06eac737d2953937b08a6857e1753807c0e8dcf39368751f5fd12176",
+        "description": "Cycle 30 (interim), third batch: generators (from the merged main and worker tables) for the fibers of covering_qc_proved_c30c_m101_150.csv."
+      },
+      {
+        "name": "covering_qc_proved_c30c_m151_200",
+        "path": "data/census/covering_qc_proved_c30c_m151_200.csv",
+        "format": "csv",
+        "sha256": "76fd7360c69258991956ff28d8979951713deba4eb54acc28681dd3c50c8dce5",
+        "description": "Cycle 30 (interim), third batch: worker-session rows (and rows from worker G's generators) for 151 <= m <= 200, one per QC prime of each newly gated spec: 22 rows, 8 fibers (8 specs) excluded, each passing the cycle-30 gate (src/covering_qc_localsets.py and src/covering_qc_q2.py)."
+      },
+      {
+        "name": "covering_qc_localsets_c30c_m151_200",
+        "path": "data/census/covering_qc_localsets_c30c_m151_200.jsonl",
+        "format": "jsonl",
+        "sha256": "2e97aca548d48fe45d413af2996dc7dde285e0549e8134e0dff518f0bf238d37",
+        "description": "Cycle 30 (interim), third batch: bad-prime local-set checks on the 8 excluded specs of covering_qc_proved_c30c_m151_200.csv: 186 rows, 0 outside, 0 errors."
+      },
+      {
+        "name": "covering_qc_q2_c30c_m151_200",
+        "path": "data/census/covering_qc_q2_c30c_m151_200.jsonl",
+        "format": "jsonl",
+        "sha256": "61b85f873893f94d5e02bccf38eb7c132754fbc566442d0e1177d41d09dc30db",
+        "description": "Cycle 30 (interim), third batch: Claim E checks at q = 2 on the 8 excluded specs of covering_qc_proved_c30c_m151_200.csv."
+      },
+      {
+        "name": "generators_c30c_m151_200",
+        "path": "data/census/generators_c30c_m151_200.csv",
+        "format": "csv",
+        "sha256": "54b6db0a01d346c926660b951f6fc82cf703af5b9739ee6436d2509654a83c6a",
+        "description": "Cycle 30 (interim), third batch: generators (from the merged main and worker tables) for the fibers of covering_qc_proved_c30c_m151_200.csv."
+      },
+      {
+        "name": "covering_qc_proved_c30c_m201_250",
+        "path": "data/census/covering_qc_proved_c30c_m201_250.csv",
+        "format": "csv",
+        "sha256": "bc4acbd8d4596b3c7e3a979d26143b40c4c8b75aa8b82f508328f31416ad2650",
+        "description": "Cycle 30 (interim), third batch: worker-session rows (and rows from worker G's generators) for 201 <= m <= 250, one per QC prime of each newly gated spec: 11 rows, 5 fibers (5 specs) excluded, each passing the cycle-30 gate (src/covering_qc_localsets.py and src/covering_qc_q2.py)."
+      },
+      {
+        "name": "covering_qc_localsets_c30c_m201_250",
+        "path": "data/census/covering_qc_localsets_c30c_m201_250.jsonl",
+        "format": "jsonl",
+        "sha256": "5cddb5b3fa9080ac7ce2f0a80ac4d2889a107f21321f5acfa9428fa8e762c913",
+        "description": "Cycle 30 (interim), third batch: bad-prime local-set checks on the 5 excluded specs of covering_qc_proved_c30c_m201_250.csv: 118 rows, 0 outside, 0 errors."
+      },
+      {
+        "name": "covering_qc_q2_c30c_m201_250",
+        "path": "data/census/covering_qc_q2_c30c_m201_250.jsonl",
+        "format": "jsonl",
+        "sha256": "403a5ee0b4e4a54336a0cee9542ca9c6c77e266ad79dfc67cd1e9e373029d7f9",
+        "description": "Cycle 30 (interim), third batch: Claim E checks at q = 2 on the 5 excluded specs of covering_qc_proved_c30c_m201_250.csv."
+      },
+      {
+        "name": "generators_c30c_m201_250",
+        "path": "data/census/generators_c30c_m201_250.csv",
+        "format": "csv",
+        "sha256": "d0fa97573e8938cab3485e5a8ae82d33b72eeea3daf7a4506ec7404debbceec7",
+        "description": "Cycle 30 (interim), third batch: generators (from the merged main and worker tables) for the fibers of covering_qc_proved_c30c_m201_250.csv."
+      },
+      {
+        "name": "covering_qc_proved_c30c_m251_300",
+        "path": "data/census/covering_qc_proved_c30c_m251_300.csv",
+        "format": "csv",
+        "sha256": "a4547f0167e0ef081432e8777cddd9f70b9549918d18de5063a64a0ea09d0a25",
+        "description": "Cycle 30 (interim), third batch: worker-session rows (and rows from worker G's generators) for 251 <= m <= 300, one per QC prime of each newly gated spec: 8 rows, 8 fibers (8 specs) excluded, each passing the cycle-30 gate (src/covering_qc_localsets.py and src/covering_qc_q2.py)."
+      },
+      {
+        "name": "covering_qc_localsets_c30c_m251_300",
+        "path": "data/census/covering_qc_localsets_c30c_m251_300.jsonl",
+        "format": "jsonl",
+        "sha256": "936fc1279943f85ff5efe88650d538ff9063484f64c96a26b1c5db0171d82841",
+        "description": "Cycle 30 (interim), third batch: bad-prime local-set checks on the 8 excluded specs of covering_qc_proved_c30c_m251_300.csv: 192 rows, 0 outside, 0 errors."
+      },
+      {
+        "name": "covering_qc_q2_c30c_m251_300",
+        "path": "data/census/covering_qc_q2_c30c_m251_300.jsonl",
+        "format": "jsonl",
+        "sha256": "2f086c680baf336b1f3bf5390957751839273565735c7e27af15cf3fa9d987e9",
+        "description": "Cycle 30 (interim), third batch: Claim E checks at q = 2 on the 8 excluded specs of covering_qc_proved_c30c_m251_300.csv."
+      },
+      {
+        "name": "generators_c30c_m251_300",
+        "path": "data/census/generators_c30c_m251_300.csv",
+        "format": "csv",
+        "sha256": "ca19eb1e2438c6e00459c44ce48318252977eb7bb764431e71c8db16bcc18577",
+        "description": "Cycle 30 (interim), third batch: generators (from the merged main and worker tables) for the fibers of covering_qc_proved_c30c_m251_300.csv."
       }
     ]
   },

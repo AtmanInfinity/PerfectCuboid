@@ -638,6 +638,54 @@
           "@id": "data/census/generators_c30b_m251_300.csv"
         },
         {
+          "@id": "data/census/covering_qc_proved_c30c_m101_150.csv"
+        },
+        {
+          "@id": "data/census/covering_qc_localsets_c30c_m101_150.jsonl"
+        },
+        {
+          "@id": "data/census/covering_qc_q2_c30c_m101_150.jsonl"
+        },
+        {
+          "@id": "data/census/generators_c30c_m101_150.csv"
+        },
+        {
+          "@id": "data/census/covering_qc_proved_c30c_m151_200.csv"
+        },
+        {
+          "@id": "data/census/covering_qc_localsets_c30c_m151_200.jsonl"
+        },
+        {
+          "@id": "data/census/covering_qc_q2_c30c_m151_200.jsonl"
+        },
+        {
+          "@id": "data/census/generators_c30c_m151_200.csv"
+        },
+        {
+          "@id": "data/census/covering_qc_proved_c30c_m201_250.csv"
+        },
+        {
+          "@id": "data/census/covering_qc_localsets_c30c_m201_250.jsonl"
+        },
+        {
+          "@id": "data/census/covering_qc_q2_c30c_m201_250.jsonl"
+        },
+        {
+          "@id": "data/census/generators_c30c_m201_250.csv"
+        },
+        {
+          "@id": "data/census/covering_qc_proved_c30c_m251_300.csv"
+        },
+        {
+          "@id": "data/census/covering_qc_localsets_c30c_m251_300.jsonl"
+        },
+        {
+          "@id": "data/census/covering_qc_q2_c30c_m251_300.jsonl"
+        },
+        {
+          "@id": "data/census/generators_c30c_m251_300.csv"
+        },
+        {
           "@id": "src/fiber_status.py"
         },
         {
@@ -701,7 +749,7 @@
       "@id": "data/datapackage.json",
       "@type": "File",
       "name": "Frictionless Data Package Descriptor",
-      "description": "Column schemas, keys, and constraints for 184 tabular datasets.",
+      "description": "Column schemas, keys, and constraints for 200 tabular datasets.",
       "encodingFormat": "application/json",
       "conformsTo": {
         "@id": "https://datapackage.org/"
@@ -710,7 +758,7 @@
       "license": {
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "sha256": "6df45112e5366dd2ac55a7f80abe3b1109f22780fefa49bc08eaaa0a52f30879"
+      "sha256": "d36b7b73447afefce8ab07a34ae59172937448aff47653e4395256f0432434c5"
     },
     {
       "@id": "site/provenance/prov.jsonld",
@@ -737,7 +785,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "1e83adfc226efd7588cdea4300c425b720d7c5e84ad5c1c58a2269fd2a2f6b2c"
+      "sha256": "67f19ded4a1bcdf0bfb5f67f9b9d1e3866d1c3e489ebcb7b400d724a387ddf7b"
     },
     {
       "@id": "codemeta.json",
@@ -2985,6 +3033,198 @@
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "99ce7aa6089b6dbc7f5f9fe9d93ef2816b31e9d2bd532e6ba49a384019b622a9"
+    },
+    {
+      "@id": "data/census/covering_qc_proved_c30c_m101_150.csv",
+      "@type": "File",
+      "name": "covering_qc_proved_c30c_m101_150",
+      "description": "Cycle 30 (interim), third batch: worker-session rows (and rows from worker G's generators) for 101 <= m <= 150, one per QC prime of each newly gated spec: 3 rows, 1 fibers (1 specs) excluded, each passing the cycle-30 gate (src/covering_qc_localsets.py and src/covering_qc_q2.py).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_proved_c30c_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "cc1770f798e3bdfb3f8351a27af9e4883d5272f496ac0e7537c91ae32261be52"
+    },
+    {
+      "@id": "data/census/covering_qc_localsets_c30c_m101_150.jsonl",
+      "@type": "File",
+      "name": "covering_qc_localsets_c30c_m101_150",
+      "description": "Cycle 30 (interim), third batch: bad-prime local-set checks on the 1 excluded specs of covering_qc_proved_c30c_m101_150.csv: 22 rows, 0 outside, 0 errors.",
+      "encodingFormat": "application/jsonl",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_localsets_c30c_m101_150.jsonl",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "04206a8dee7e23edfd8858eee1abd93254e3d0149283b4c61f3d206251062d6b"
+    },
+    {
+      "@id": "data/census/covering_qc_q2_c30c_m101_150.jsonl",
+      "@type": "File",
+      "name": "covering_qc_q2_c30c_m101_150",
+      "description": "Cycle 30 (interim), third batch: Claim E checks at q = 2 on the 1 excluded specs of covering_qc_proved_c30c_m101_150.csv.",
+      "encodingFormat": "application/jsonl",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_q2_c30c_m101_150.jsonl",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "5896c6be92a944b5760c97ef2e13a376c454cf6e2b3a2f9672dbd25272819f4f"
+    },
+    {
+      "@id": "data/census/generators_c30c_m101_150.csv",
+      "@type": "File",
+      "name": "generators_c30c_m101_150",
+      "description": "Cycle 30 (interim), third batch: generators (from the merged main and worker tables) for the fibers of covering_qc_proved_c30c_m101_150.csv.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/generators_c30c_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "6ef9669d06eac737d2953937b08a6857e1753807c0e8dcf39368751f5fd12176"
+    },
+    {
+      "@id": "data/census/covering_qc_proved_c30c_m151_200.csv",
+      "@type": "File",
+      "name": "covering_qc_proved_c30c_m151_200",
+      "description": "Cycle 30 (interim), third batch: worker-session rows (and rows from worker G's generators) for 151 <= m <= 200, one per QC prime of each newly gated spec: 22 rows, 8 fibers (8 specs) excluded, each passing the cycle-30 gate (src/covering_qc_localsets.py and src/covering_qc_q2.py).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_proved_c30c_m151_200.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "76fd7360c69258991956ff28d8979951713deba4eb54acc28681dd3c50c8dce5"
+    },
+    {
+      "@id": "data/census/covering_qc_localsets_c30c_m151_200.jsonl",
+      "@type": "File",
+      "name": "covering_qc_localsets_c30c_m151_200",
+      "description": "Cycle 30 (interim), third batch: bad-prime local-set checks on the 8 excluded specs of covering_qc_proved_c30c_m151_200.csv: 186 rows, 0 outside, 0 errors.",
+      "encodingFormat": "application/jsonl",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_localsets_c30c_m151_200.jsonl",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "2e97aca548d48fe45d413af2996dc7dde285e0549e8134e0dff518f0bf238d37"
+    },
+    {
+      "@id": "data/census/covering_qc_q2_c30c_m151_200.jsonl",
+      "@type": "File",
+      "name": "covering_qc_q2_c30c_m151_200",
+      "description": "Cycle 30 (interim), third batch: Claim E checks at q = 2 on the 8 excluded specs of covering_qc_proved_c30c_m151_200.csv.",
+      "encodingFormat": "application/jsonl",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_q2_c30c_m151_200.jsonl",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "61b85f873893f94d5e02bccf38eb7c132754fbc566442d0e1177d41d09dc30db"
+    },
+    {
+      "@id": "data/census/generators_c30c_m151_200.csv",
+      "@type": "File",
+      "name": "generators_c30c_m151_200",
+      "description": "Cycle 30 (interim), third batch: generators (from the merged main and worker tables) for the fibers of covering_qc_proved_c30c_m151_200.csv.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/generators_c30c_m151_200.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "54b6db0a01d346c926660b951f6fc82cf703af5b9739ee6436d2509654a83c6a"
+    },
+    {
+      "@id": "data/census/covering_qc_proved_c30c_m201_250.csv",
+      "@type": "File",
+      "name": "covering_qc_proved_c30c_m201_250",
+      "description": "Cycle 30 (interim), third batch: worker-session rows (and rows from worker G's generators) for 201 <= m <= 250, one per QC prime of each newly gated spec: 11 rows, 5 fibers (5 specs) excluded, each passing the cycle-30 gate (src/covering_qc_localsets.py and src/covering_qc_q2.py).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_proved_c30c_m201_250.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "bc4acbd8d4596b3c7e3a979d26143b40c4c8b75aa8b82f508328f31416ad2650"
+    },
+    {
+      "@id": "data/census/covering_qc_localsets_c30c_m201_250.jsonl",
+      "@type": "File",
+      "name": "covering_qc_localsets_c30c_m201_250",
+      "description": "Cycle 30 (interim), third batch: bad-prime local-set checks on the 5 excluded specs of covering_qc_proved_c30c_m201_250.csv: 118 rows, 0 outside, 0 errors.",
+      "encodingFormat": "application/jsonl",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_localsets_c30c_m201_250.jsonl",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "5cddb5b3fa9080ac7ce2f0a80ac4d2889a107f21321f5acfa9428fa8e762c913"
+    },
+    {
+      "@id": "data/census/covering_qc_q2_c30c_m201_250.jsonl",
+      "@type": "File",
+      "name": "covering_qc_q2_c30c_m201_250",
+      "description": "Cycle 30 (interim), third batch: Claim E checks at q = 2 on the 5 excluded specs of covering_qc_proved_c30c_m201_250.csv.",
+      "encodingFormat": "application/jsonl",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_q2_c30c_m201_250.jsonl",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "403a5ee0b4e4a54336a0cee9542ca9c6c77e266ad79dfc67cd1e9e373029d7f9"
+    },
+    {
+      "@id": "data/census/generators_c30c_m201_250.csv",
+      "@type": "File",
+      "name": "generators_c30c_m201_250",
+      "description": "Cycle 30 (interim), third batch: generators (from the merged main and worker tables) for the fibers of covering_qc_proved_c30c_m201_250.csv.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/generators_c30c_m201_250.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "d0fa97573e8938cab3485e5a8ae82d33b72eeea3daf7a4506ec7404debbceec7"
+    },
+    {
+      "@id": "data/census/covering_qc_proved_c30c_m251_300.csv",
+      "@type": "File",
+      "name": "covering_qc_proved_c30c_m251_300",
+      "description": "Cycle 30 (interim), third batch: worker-session rows (and rows from worker G's generators) for 251 <= m <= 300, one per QC prime of each newly gated spec: 8 rows, 8 fibers (8 specs) excluded, each passing the cycle-30 gate (src/covering_qc_localsets.py and src/covering_qc_q2.py).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_proved_c30c_m251_300.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "a4547f0167e0ef081432e8777cddd9f70b9549918d18de5063a64a0ea09d0a25"
+    },
+    {
+      "@id": "data/census/covering_qc_localsets_c30c_m251_300.jsonl",
+      "@type": "File",
+      "name": "covering_qc_localsets_c30c_m251_300",
+      "description": "Cycle 30 (interim), third batch: bad-prime local-set checks on the 8 excluded specs of covering_qc_proved_c30c_m251_300.csv: 192 rows, 0 outside, 0 errors.",
+      "encodingFormat": "application/jsonl",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_localsets_c30c_m251_300.jsonl",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "936fc1279943f85ff5efe88650d538ff9063484f64c96a26b1c5db0171d82841"
+    },
+    {
+      "@id": "data/census/covering_qc_q2_c30c_m251_300.jsonl",
+      "@type": "File",
+      "name": "covering_qc_q2_c30c_m251_300",
+      "description": "Cycle 30 (interim), third batch: Claim E checks at q = 2 on the 8 excluded specs of covering_qc_proved_c30c_m251_300.csv.",
+      "encodingFormat": "application/jsonl",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_q2_c30c_m251_300.jsonl",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "2f086c680baf336b1f3bf5390957751839273565735c7e27af15cf3fa9d987e9"
+    },
+    {
+      "@id": "data/census/generators_c30c_m251_300.csv",
+      "@type": "File",
+      "name": "generators_c30c_m251_300",
+      "description": "Cycle 30 (interim), third batch: generators (from the merged main and worker tables) for the fibers of covering_qc_proved_c30c_m251_300.csv.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/generators_c30c_m251_300.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "ca19eb1e2438c6e00459c44ce48318252977eb7bb764431e71c8db16bcc18577"
     },
     {
       "@id": "src/fiber_status.py",

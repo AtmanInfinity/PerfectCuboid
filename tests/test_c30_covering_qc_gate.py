@@ -12,11 +12,12 @@ from pathlib import Path
 import pytest
 
 CENSUS = Path(__file__).resolve().parent.parent / "data/census"
-COVERING = {"m151_200": "covering_m151_250.csv", "m201_250": "covering_m151_250.csv", "m251_300": "covering_m251_300.csv"}
+COVERING = {"m101_150": "covering_m101_150.csv", "m151_200": "covering_m151_250.csv", "m201_250": "covering_m151_250.csv", "m251_300": "covering_m251_300.csv"}
 # (batch tag, band) -> excluded fibers in that file
 BATCHES = {
     ("", "m151_200"): 36, ("", "m201_250"): 50, ("", "m251_300"): 74,
     ("b", "m201_250"): 2, ("b", "m251_300"): 28,
+    ("c", "m101_150"): 1, ("c", "m151_200"): 8, ("c", "m201_250"): 5, ("c", "m251_300"): 8,
 }
 
 
@@ -61,7 +62,7 @@ def test_c30_excluding_rows_pass_both_gates(tag, band):
 
 
 def test_c30_counts(tmp_path):
-    """With the cycle-30 rows (interim): 6,003 of 6,116 settled in 101-200, 9,766 of 10,125 in 201-300."""
+    """With the cycle-30 rows (interim): 6,012 of 6,116 settled in 101-200, 9,779 of 10,125 in 201-300."""
     import subprocess
     import sys
 
@@ -80,4 +81,4 @@ def test_c30_counts(tmp_path):
                 sb = r["settled_by"].strip()
                 closed[band] += bool(sb) and not sb.startswith(("earlier", "conditional", "magma"))
     assert total == {"101-200": 6116, "201-300": 10125}
-    assert closed == {"101-200": 6003, "201-300": 9766}
+    assert closed == {"101-200": 6012, "201-300": 9779}
