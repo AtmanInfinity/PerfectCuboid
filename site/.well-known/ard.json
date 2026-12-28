@@ -15,7 +15,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "0ef81e70affc9d255c2d9b2bbd445b28fe2bd3ab71b375856c4b851bcc078ac8",
+        "sha256": "f75e66a7e0383e7a9d0a3f35d42e0c487f905bdff5f495774f966b1a7fe516b4",
         "repositoryPath": "site/integration-surface.json",
         "license": "CC-BY-4.0",
         "spec": "PerfectCuboid-Integration-Surface-1.0.0",
@@ -37,7 +37,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "a59307dedf6e6275873886f7c4411c17c8372923b45d72ecc0d9b82143832fde",
+        "sha256": "40fa3dcaaac3bfeb916e7b0a9cc0121b863fe94160a0cda390b608c5d93b6626",
         "repositoryPath": "site/okf/bundle.json",
         "license": "CC-BY-4.0",
         "spec": "OKF-0.3",
@@ -103,7 +103,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "49853f2e6399ade200d8b3a7ada77d628a7fbcb2cbd504e343a638f5277be8e6",
+        "sha256": "46a31674be31e428ad5c1c22d23439e3b059c08584c3fad52a525881ff6c3c5a",
         "repositoryPath": "site/ro-crate-metadata.json",
         "license": "CC-BY-4.0",
         "spec": "RO-Crate-1.1",
@@ -182,7 +182,7 @@
       "displayName": "PerfectCuboid Frictionless Data Package",
       "type": "application/json",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json",
-      "description": "Frictionless Data Package descriptor for 200 per-fiber census, Euler brick, covering-class, and certified L-value CSV tables.",
+      "description": "Frictionless Data Package descriptor for 203 per-fiber census, Euler brick, covering-class, and certified L-value CSV tables.",
       "representativeQueries": [
         "inspect PerfectCuboid Frictionless data package CSV schemas",
         "find per-fiber census and certified L-value datasets for 101 <= m <= 150"
@@ -191,7 +191,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "d36b7b73447afefce8ab07a34ae59172937448aff47653e4395256f0432434c5",
+        "sha256": "facafec6486308f6fa796721d600e43eab1fdf092b73637151fdd9288c590fac",
         "repositoryPath": "data/datapackage.json",
         "license": "CC-BY-4.0",
         "spec": "Frictionless-Data-Package",

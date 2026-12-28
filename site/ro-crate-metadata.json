@@ -194,6 +194,15 @@
           "@id": "data/census/t2_qc_r020_m101_150.csv"
         },
         {
+          "@id": "data/census/t2_qc_proved_c30_m2_300.csv"
+        },
+        {
+          "@id": "data/census/t2_qc_proved_c30fix_m2_300.csv"
+        },
+        {
+          "@id": "data/census/generators_t2_c30_m2_300.csv"
+        },
+        {
           "@id": "data/census/open_invariants_m101_150.csv"
         },
         {
@@ -749,7 +758,7 @@
       "@id": "data/datapackage.json",
       "@type": "File",
       "name": "Frictionless Data Package Descriptor",
-      "description": "Column schemas, keys, and constraints for 200 tabular datasets.",
+      "description": "Column schemas, keys, and constraints for 203 tabular datasets.",
       "encodingFormat": "application/json",
       "conformsTo": {
         "@id": "https://datapackage.org/"
@@ -758,7 +767,7 @@
       "license": {
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "sha256": "d36b7b73447afefce8ab07a34ae59172937448aff47653e4395256f0432434c5"
+      "sha256": "facafec6486308f6fa796721d600e43eab1fdf092b73637151fdd9288c590fac"
     },
     {
       "@id": "site/provenance/prov.jsonld",
@@ -785,7 +794,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "a59307dedf6e6275873886f7c4411c17c8372923b45d72ecc0d9b82143832fde"
+      "sha256": "40fa3dcaaac3bfeb916e7b0a9cc0121b863fe94160a0cda390b608c5d93b6626"
     },
     {
       "@id": "codemeta.json",
@@ -1257,6 +1266,42 @@
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "a30f33741e7bbe4fb4cd615190f6113c1acdf992f8cd2146cc1a02030f32d164"
+    },
+    {
+      "@id": "data/census/t2_qc_proved_c30_m2_300.csv",
+      "@type": "File",
+      "name": "t2_qc_proved_c30_m2_300",
+      "description": "Cycle 30 (interim): proved-root-count rerun (src/t2_qc_proved.py, docs/math/t2-qc-root-counts.md) of every excluding X = T^2 QC row the census counted in cycles 26-29, for the 281 rows whose exact bad-prime target sets are the same under src/t2_targets.py and src/t2_qc.py; each row keeps its original settings. All 281 excluded.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/t2_qc_proved_c30_m2_300.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "c021feb1bce8bd32e3c7589b1020609280d3a30463affffea6f4f97774267c4d"
+    },
+    {
+      "@id": "data/census/t2_qc_proved_c30fix_m2_300.csv",
+      "@type": "File",
+      "name": "t2_qc_proved_c30fix_m2_300",
+      "description": "Cycle 30 (interim): the 22 rows of the same rerun whose pair curve has an I_n fibre (n >= 4) at an odd q | U^2 - V^2, rerun with the corrected target sets of src/t2_targets.py; 3 of them, (198,125), (275,258), (285,164), with --ell-max 60000. All 22 excluded.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/t2_qc_proved_c30fix_m2_300.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "f06e6df879822863f3102c2ebb85565a32b194c847d823986369ea9c72ceb7c8"
+    },
+    {
+      "@id": "data/census/generators_t2_c30_m2_300.csv",
+      "@type": "File",
+      "name": "generators_t2_c30_m2_300",
+      "description": "Cycle 30 (interim): the one pair-curve generator of the t2 proved rerun that came from worker G's merged generator table rather than from the rerun's own seeded search.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/generators_t2_c30_m2_300.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "439e47b722fb29d469ec65228297e4c37c52c806a583026ebf78b07d6a1ba22a"
     },
     {
       "@id": "data/census/open_invariants_m101_150.csv",

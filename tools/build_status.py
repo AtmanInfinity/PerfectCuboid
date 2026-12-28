@@ -111,6 +111,15 @@ def write(status, path):
             w.writerow([m, n, " ".join(sorted(tests))])
 
 
+T2_PROVED = ("data/census/t2_qc_proved_c30_m2_300.csv", "data/census/t2_qc_proved_c30fix_m2_300.csv")
+
+
+def _overlay_t2_proved(status, m_lo, m_hi):
+    """Cycle 30 (interim): tag t2_qc_proved on fibers whose t2 exclusion was rerun with proved root counts."""
+    for p in T2_PROVED:
+        _overlay_excl(status, p, "t2_qc_proved", m_lo=m_lo, m_hi=m_hi)
+
+
 def main(out):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -129,6 +138,7 @@ def main(out):
         ("data/census/t2_qc_c27_67_20_m2_100.csv", "t2_qc_c27"),
     ):
         _overlay_excl(s_2_100, p, tag)
+    _overlay_t2_proved(s_2_100, 2, 100)
     write(s_2_100, out / "status_m2_100.csv")
 
     s_101_150 = _r020_status(extra_lcert=EXTRA, covering_qc_proved=PROVED)
@@ -139,6 +149,7 @@ def main(out):
     _overlay_excl(s_101_150, "data/census/cross_qc_c27_cond_m101_200.csv", "cross_qc_c27")
     # Cycle 30 (interim): gated by tests/test_c30_covering_qc_gate.py.
     _overlay_qc_proved(s_101_150, "data/census/covering_qc_proved_c30c_m101_150.csv", "data/census/covering_m101_150.csv")
+    _overlay_t2_proved(s_101_150, 101, 150)
     write(s_101_150, out / "status_m101_150.csv")
 
     s_151_250 = _status_151_250()
@@ -150,6 +161,7 @@ def main(out):
     # Cycle 30 (interim): gated by tests/test_c30_covering_qc_gate.py.
     for batch in ("c30_m151_200", "c30_m201_250", "c30b_m201_250", "c30c_m151_200", "c30c_m201_250"):
         _overlay_qc_proved(s_151_250, f"data/census/covering_qc_proved_{batch}.csv", "data/census/covering_m151_250.csv")
+    _overlay_t2_proved(s_151_250, 151, 250)
     write(s_151_250, out / "status_m151_250.csv")
 
     s_251_300 = _status_251_300()
@@ -158,6 +170,7 @@ def main(out):
     _overlay_excl(s_251_300, "data/census/t2_qc_c29_nearmiss_m201_300.csv", "t2_qc_c27", m_lo=251, m_hi=300)
     for batch in ("c30_m251_300", "c30b_m251_300", "c30c_m251_300"):
         _overlay_qc_proved(s_251_300, f"data/census/covering_qc_proved_{batch}.csv", "data/census/covering_m251_300.csv")
+    _overlay_t2_proved(s_251_300, 251, 300)
     write(s_251_300, out / "status_m251_300.csv")
 
 

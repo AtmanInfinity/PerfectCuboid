@@ -22,7 +22,7 @@
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "a59307dedf6e6275873886f7c4411c17c8372923b45d72ecc0d9b82143832fde"
+      "sha256": "40fa3dcaaac3bfeb916e7b0a9cc0121b863fe94160a0cda390b608c5d93b6626"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
@@ -32,7 +32,7 @@
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "49853f2e6399ade200d8b3a7ada77d628a7fbcb2cbd504e343a638f5277be8e6"
+      "sha256": "46a31674be31e428ad5c1c22d23439e3b059c08584c3fad52a525881ff6c3c5a"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -308,8 +308,8 @@
   ],
   "datasets": {
     "datapackage_path": "data/datapackage.json",
-    "datapackage_sha256": "d36b7b73447afefce8ab07a34ae59172937448aff47653e4395256f0432434c5",
-    "count": 200,
+    "datapackage_sha256": "facafec6486308f6fa796721d600e43eab1fdf092b73637151fdd9288c590fac",
+    "count": 203,
     "resources": [
       {
         "name": "excluded_fibers_m101_150",
@@ -562,6 +562,27 @@
         "format": "csv",
         "sha256": "a30f33741e7bbe4fb4cd615190f6113c1acdf992f8cd2146cc1a02030f32d164",
         "description": "Exploratory X = T^2 quadratic Chabauty (src/t2_qc.py) runs from 2026-12-21. Not used in any count: p-adic root counts are not proved complete (reports/cycles/cycle-14.md)."
+      },
+      {
+        "name": "t2_qc_proved_c30_m2_300",
+        "path": "data/census/t2_qc_proved_c30_m2_300.csv",
+        "format": "csv",
+        "sha256": "c021feb1bce8bd32e3c7589b1020609280d3a30463affffea6f4f97774267c4d",
+        "description": "Cycle 30 (interim): proved-root-count rerun (src/t2_qc_proved.py, docs/math/t2-qc-root-counts.md) of every excluding X = T^2 QC row the census counted in cycles 26-29, for the 281 rows whose exact bad-prime target sets are the same under src/t2_targets.py and src/t2_qc.py; each row keeps its original settings. All 281 excluded."
+      },
+      {
+        "name": "t2_qc_proved_c30fix_m2_300",
+        "path": "data/census/t2_qc_proved_c30fix_m2_300.csv",
+        "format": "csv",
+        "sha256": "f06e6df879822863f3102c2ebb85565a32b194c847d823986369ea9c72ceb7c8",
+        "description": "Cycle 30 (interim): the 22 rows of the same rerun whose pair curve has an I_n fibre (n >= 4) at an odd q | U^2 - V^2, rerun with the corrected target sets of src/t2_targets.py; 3 of them, (198,125), (275,258), (285,164), with --ell-max 60000. All 22 excluded."
+      },
+      {
+        "name": "generators_t2_c30_m2_300",
+        "path": "data/census/generators_t2_c30_m2_300.csv",
+        "format": "csv",
+        "sha256": "439e47b722fb29d469ec65228297e4c37c52c806a583026ebf78b07d6a1ba22a",
+        "description": "Cycle 30 (interim): the one pair-curve generator of the t2 proved rerun that came from worker G's merged generator table rather than from the rerun's own seeded search."
       },
       {
         "name": "open_invariants_m101_150",
