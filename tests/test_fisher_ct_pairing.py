@@ -52,3 +52,33 @@ def test_two_torsion_in_radical_and_65_12_er_twist() -> None:
     assert res["selmer_dim"] == 4
     assert res["ct_rank"] == 0
     assert res["rank_upper_after_ct"] == 2
+
+
+@pytest.mark.parametrize(
+    ("num", "den", "place", "expected"),
+    [
+        (3 * 2**20, 1, 2, False),  # unit part 3 is not 1 mod 8
+        (2 * 3**20, 1, 3, False),  # unit part 2 is not a square mod 3
+        (2**20, 1, 2, True),
+        (-7, 1, 2, True),  # -7 = 1 mod 8
+        (17 * 2**21, 1, 2, False),  # odd valuation
+        (1, 4 * 5**2, 5, True),
+        (7 * 11**18, 9, 11, False),  # 7 is not a square mod 11
+        (5 * 11**18, 9, 11, True),  # 5 = 4^2 mod 11
+        (-3, 1, "real", False),
+    ],
+)
+def test_is_local_square_exact_at_high_valuation(num, den, place, expected) -> None:
+    """The local square test is exact, also when the valuation exceeds any fixed precision."""
+    import sympy as sp
+
+    from fisher_ct_pairing import _is_local_square
+
+    pari = cypari2.Pari()
+    assert _is_local_square(sp.Rational(num, den), place, pari) is expected
+    if place != "real" and int(place) != 2:
+        # agrees with PARI at a precision well above the valuation
+        p = int(place)
+        prec = 2 * (abs(num).bit_length() + den.bit_length()) + 8
+        ref = int(pari.issquare(pari(num) / pari(den) + pari(f"O({p}^{prec})"))) == 1
+        assert ref is expected

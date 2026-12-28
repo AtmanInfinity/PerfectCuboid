@@ -323,9 +323,25 @@ def _is_local_square(val: sp.Rational, place: str | int, pari) -> bool:
     if val == 0:
         return False
     if place == "real":
-        return val > 0
+        return bool(val > 0)
+    # Exact test: val is a square in Q_p^* iff its p-adic valuation is even and its unit part is a
+    # square (a quadratic residue mod p for odd p, 1 mod 8 for p = 2). A fixed O(p^k) precision
+    # would wrongly report a square once the valuation reaches k (e.g. 3 * 2^20 over Q_2).
     p = int(place)
-    return int(pari.issquare(pari(int(val.p)) / pari(int(val.q)) + pari(f"O({p}^16)"))) == 1
+    num, den = int(val.p), int(val.q)
+    v = 0
+    while num % p == 0:
+        num //= p
+        v += 1
+    while den % p == 0:
+        den //= p
+        v -= 1
+    if v % 2:
+        return False
+    unit = num * den  # same square class as num / den
+    if p == 2:
+        return unit % 8 == 1
+    return pow(unit % p, (p - 1) // 2, p) == 1
 
 
 @dataclass(frozen=True)
