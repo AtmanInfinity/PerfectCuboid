@@ -4,14 +4,17 @@
 
 from __future__ import annotations
 
+import re
 import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-from make_review_package import bundle_refs
+from make_review_package import attach, bundle_refs, pinned_versions
 
 
 def _git(cwd, *args):
@@ -57,10 +60,6 @@ def test_bundle_refs_without_main(tmp_path):
 
 def test_prompt_names_every_pinned_version():
     """The review prompt gave no versions for the Python packages, so reviewers could run others."""
-    import re
-
-    from make_review_package import pinned_versions
-
     pins = pinned_versions(ROOT)
     md = (ROOT / "docs/conventions/reviews.md").read_text(encoding="utf-8")
     prompt = re.search(r"## The prompt.*?```\n(.*?)```", md, re.DOTALL).group(1)
@@ -76,3 +75,32 @@ def test_prompt_names_every_pinned_version():
     leftover = set(re.findall(r"<[^>]+>", prompt)) - {"<url>", "<sha>", "<YYYY-MM-DD>", "<HHMM>", "<zone>",
                                                        "<your product>"}
     assert not leftover
+
+
+def test_attach_copies_files_and_never_replaces_package_files(tmp_path):
+    out = tmp_path / "package"
+    out.mkdir()
+    (out / "PROMPT.txt").write_text("prompt\n", encoding="utf-8")
+    patch = tmp_path / "all-fixes.mbox"
+    patch.write_text("From 0 Mon Sep 17 00:00:00 2001\n", encoding="utf-8")
+    attach(out, [patch])
+    assert (out / "all-fixes.mbox").read_bytes() == patch.read_bytes()
+    clash = tmp_path / "PROMPT.txt"
+    clash.write_text("other\n", encoding="utf-8")
+    with pytest.raises(SystemExit):
+        attach(out, [clash])
+    assert (out / "PROMPT.txt").read_text(encoding="utf-8") == "prompt\n"
+    with pytest.raises(SystemExit):
+        attach(out, [patch])
+
+
+def test_patch_check_in_prompt_points_to_existing_rule_files():
+    md = (ROOT / "docs/conventions/reviews.md").read_text(encoding="utf-8")
+    prompt = re.search(r"## The prompt.*?```\n(.*?)```", md, re.DOTALL).group(1)
+    section = prompt[prompt.index("If the package holds a patch"):prompt.index("Cite every source")]
+    named = re.findall(r"docs/conventions/([a-z-]+\.md)", section)
+    named += re.findall(r"(?<![/\w])([a-z]+\.md)(?=[;,:])", section)
+    assert {"layout.md", "reports.md", "writing.md", "commits.md", "code.md", "releases.md"} <= set(named)
+    for name in set(named):
+        assert (ROOT / "docs/conventions" / name).is_file(), name
+    assert "reuse lint" in section and "tools/check_all.py" in section

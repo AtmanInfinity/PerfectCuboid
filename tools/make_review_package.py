@@ -1,12 +1,14 @@
 """Build a review package for the given ledger ids at HEAD, as docs/conventions/reviews.md describes.
 
-usage: QUESTIONS='[...]' [EXTRA_FILES=a,b] python3 tools/make_review_package.py OUT_DIR R-028 R-029 ...
+usage: QUESTIONS='[...]' [EXTRA_FILES=a,b] [ATTACH=x.mbox,NOTES.md] python3 tools/make_review_package.py OUT_DIR R-028 ...
 
 Writes OUT_DIR/review-package-<UTC time>/ and its .zip: review-request.json (validated against
 schemas/review-request.schema.json), PROMPT.txt (the prompt in reviews.md, filled in, with the versions read from the pin files), both schemas,
 repository-<sha>.zip (git archive of HEAD), repository-<sha>.bundle (a Git bundle of HEAD with the tags and the main branch, so that
-the reviewer can clone it, check the commit and run tools/check_all.py offline) and SHA256SUMS.txt. QUESTIONS is a JSON list of the
-questions for the reviewer.
+the reviewer can clone it, check the commit and run tools/check_all.py offline), the files named in ATTACH
+(for a patch review, the patch as one .mbox and a note on it; reviews.md) and SHA256SUMS.txt. QUESTIONS is a
+JSON list of the questions for the reviewer. EXTRA_FILES are repository paths listed in the request with their
+SHA-256.
 """
 import hashlib
 import json
@@ -60,6 +62,14 @@ def pinned_versions(repo):
             "<lean>": lean, "<mathlib>": mathlib}
 
 
+def attach(out, paths):
+    """Copy the files in paths into the package under their own names, never over a package file."""
+    for p in map(Path, paths):
+        if p.name == "SHA256SUMS.txt" or (out / p.name).exists():
+            sys.exit(f"attached file would replace {p.name} in the package")
+        (out / p.name).write_bytes(p.read_bytes())
+
+
 def bundle_refs(repo):
     """Refs for the bundle: HEAD, every tag, and the main branch if there is one.
 
@@ -104,6 +114,7 @@ def main(out_dir, ids):
     subprocess.run(["git", "-C", str(REPO), "archive", "--format=zip", "-o", str(out / f"repository-{sha[:7]}.zip"), sha], check=True)
     subprocess.run(["git", "-C", str(REPO), "bundle", "create", "-q", str(out / f"repository-{sha[:7]}.bundle"),
                     *bundle_refs(REPO)], check=True)
+    attach(out, [a for a in os.environ.get("ATTACH", "").split(",") if a])
     sums = [f"{hashlib.sha256((out / f).read_bytes()).hexdigest()}  {f}" for f in sorted(os.listdir(out))]
     (out / "SHA256SUMS.txt").write_text("\n".join(sums) + "\n", encoding="utf-8")
     z = Path(str(out) + ".zip")

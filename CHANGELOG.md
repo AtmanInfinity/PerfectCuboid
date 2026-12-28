@@ -12,6 +12,8 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 
 - External-package audit against `58ea256` (`reports/literature/2026-12-28-external-package-audit.md`)
   and the bibliography entries `fisher2022` and `bryant2026`.
+- Patch reviews: the review prompt asks for a patch to be checked against the repository's own
+  rules, and `tools/make_review_package.py` adds the patch and its note to a package (`ATTACH`).
 
 ### Changed
 

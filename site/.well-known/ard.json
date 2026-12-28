@@ -15,7 +15,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "d502a4c3ffbe6f7a1b409196ca6585184379a6b9874db85594c2bb652a845e4f",
+        "sha256": "c16db7a7134f0b670b56affe152d0f01bf1def74407bc4c448c6d354f480dee0",
         "repositoryPath": "site/integration-surface.json",
         "license": "CC-BY-4.0",
         "spec": "PerfectCuboid-Integration-Surface-1.0.0",
@@ -37,7 +37,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "9dab3e78d1888015bb4e482bb2d2308dc806e746026c25e78e7e9594e1e93137",
+        "sha256": "eba41558b8b174274752d7fa262c78589f2cf34b7315096a2baf3fc4f5ddf7ea",
         "repositoryPath": "site/okf/bundle.json",
         "license": "CC-BY-4.0",
         "spec": "OKF-0.3",
@@ -103,7 +103,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "706df8a1ddde0074065d5f1facb146ff38332e82dee6f6bb464e71d89a80155e",
+        "sha256": "d40b639026bb6c9270465b4bd373ec194354d1d6acf12d39e6a92e4411971d9a",
         "repositoryPath": "site/ro-crate-metadata.json",
         "license": "CC-BY-4.0",
         "spec": "RO-Crate-1.1",

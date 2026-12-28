@@ -18,7 +18,10 @@ One request per review, built from [`schemas/review-request.schema.json`](../../
 - the repository and the exact commit;
 - the files the reviewer needs, each with its SHA-256;
 - the claims to check, each quoted from the ledger with its ID;
-- specific questions, if any.
+- specific questions, if any;
+- for a review of changes not yet in the repository, the patch as one `.mbox`
+  (`git format-patch --stdout <base>..HEAD`) and a note that names its base commit and says, for
+  each file of the package, whether it belongs in the repository and why.
 
 It also carries the repository at that commit twice: `repository-<sha>.zip` (the files) and
 `repository-<sha>.bundle` (a Git bundle with the tags and the `main` branch: `git clone
@@ -65,6 +68,23 @@ Then, for each claim:
 2. Give a verdict: "confirmed", "disputed" or "unclear".
 3. Give the evidence: files, commands, outputs, or sources with links.
 4. Name any prior work that already contains the claim.
+
+If the package holds a patch (a .mbox or .patch file), check the patch too. Apply it with
+`git am` to the base commit that the package's notes name, and check that the result has the
+same tree as the commit above. Then check each commit, and each file it changes, against the
+repository's own rules, and name every rule a commit breaks:
+- file names and folders: docs/conventions/layout.md;
+- reports (folder, file name, front matter against its schema in schemas/, the bibliography and
+  the search log): docs/conventions/reports.md;
+- citations: docs/conventions/writing.md, "Citing sources";
+- commit messages, including what they must never mention: docs/conventions/commits.md;
+- code and tests: docs/conventions/code.md; data: data.md; the ledger: results.md; Lean: lean.md;
+  the website: site.md;
+- the changelog and release notes: docs/conventions/releases.md;
+- licensing: `reuse lint` (REUSE 3.3);
+- the pre-push checklist in docs/conventions/releases.md, with `python3 tools/check_all.py`.
+Give the result of each check, and say which files of the patch belong in the repository under
+these rules. Files of the package outside the patch are supporting material, not part of it.
 
 Cite every source to the project's standard (docs/conventions/writing.md, "Citing sources"):
 list each one in "sources" with a key (first author and year, e.g. bianchi2020), authors, title,
