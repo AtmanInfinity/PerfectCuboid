@@ -662,7 +662,7 @@ def ct_pairing_from_local_values(
         if val == 0:
             raise ValueError(f"pushout form vanished at place {place}")
         if place == "real":
-            total ^= hilbert_bit(pari, val, eta, -1)
+            total ^= hilbert_bit(pari, val, eta, "real")
         else:
             total ^= hilbert_bit(pari, val, eta, int(place))
     return total & 1

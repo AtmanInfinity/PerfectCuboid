@@ -191,3 +191,9 @@ def test_65_12_stage4_conic_over_L(pari):
 
 
 
+
+
+def test_ct_pairing_real_place_uses_real_hilbert_symbol(pari):
+    """The real place is passed to the Hilbert symbol as "real": (-1, -1)_inf = -1 gives bit 1."""
+    assert ft.ct_pairing_from_local_values({"real": -1}, -1, pari) == 1
+    assert ft.ct_pairing_from_local_values({"real": 1}, -1, pari) == 0
