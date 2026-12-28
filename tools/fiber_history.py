@@ -109,7 +109,7 @@ def git_dates(files: list[str], repo_root: Path) -> dict[str, str]:
             out[fp] = ""
         try:
             import datetime as _dt
-            out[fp] = _dt.datetime.fromtimestamp(os.path.getmtime(fp)).strftime("%Y-%m-%d")
+            out[fp] = _dt.datetime.fromtimestamp(os.path.getmtime(fp), tz=_dt.UTC).strftime("%Y-%m-%d")
         except OSError:
             out[fp] = ""
     return out
