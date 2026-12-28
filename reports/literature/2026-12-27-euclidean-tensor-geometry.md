@@ -72,3 +72,11 @@ Tracked as task `ETG` in [`docs/program.md`](../../docs/program.md):
   here; claims about their contents rely on OpenAI's release history and secondary search snippets
   (second-hand).
 - `openai2026etg` is AI-generated and not peer reviewed.
+
+## Correction (2026-12-28)
+
+- The authors of `arXiv:2612.34058` are David Bryant and Paul F. Tupper [bryant2026], as listed by
+  the OpenAlex record of the preprint (read 2026-12-28); the paper itself was not read for this
+  correction.
+- The count of `12` open fibers in `2 ≤ m ≤ 100` above predates the end of Cycle 27; the current
+  counts are in [`site/census.md`](../../site/census.md).
