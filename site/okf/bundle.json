@@ -104,7 +104,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "GOVERNANCE",
-      "sha256": "66f921a44041c204e32bd7865bbc1bd9d13ff75e9d701e039c2e52ce0da0badd"
+      "sha256": "3b1386a4bbf05acce2dd5338205e8238c2f6a6aea4aaa8ccfbc78cd85a5488ed"
     },
     {
       "id": "concepts/provenance-and-rocrate",

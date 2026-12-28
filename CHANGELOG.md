@@ -28,6 +28,8 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
   high-valuation inputs).
 - The real place is passed as `"real"` to the Hilbert symbol in `src/fisher_2power_tower.py`.
 - `tools/check_census_sync.py` fails when `tools/fiber_history.py` fails or prints no valid output.
+- Review-package bundles from `tools/make_review_package.py` carry the tags and the `main` branch, so
+  `tools/check_all.py` runs offline in a clone of them.
 
 ## [0.8.0] - 2026-12-27
 

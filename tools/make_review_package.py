@@ -4,7 +4,7 @@ usage: QUESTIONS='[...]' [EXTRA_FILES=a,b] python3 tools/make_review_package.py 
 
 Writes OUT_DIR/review-package-<UTC time>/ and its .zip: review-request.json (validated against
 schemas/review-request.schema.json), PROMPT.txt (the prompt in reviews.md, filled in), both schemas,
-repository-<sha>.zip (git archive of HEAD), repository-<sha>.bundle (a Git bundle of HEAD, so that
+repository-<sha>.zip (git archive of HEAD), repository-<sha>.bundle (a Git bundle of HEAD with the tags and the main branch, so that
 the reviewer can clone it, check the commit and run tools/check_all.py offline) and SHA256SUMS.txt. QUESTIONS is a JSON list of the
 questions for the reviewer.
 """
@@ -26,6 +26,17 @@ URL = "https://github.com/AtmanInfinity/PerfectCuboid"
 
 def sha256(p):
     return hashlib.sha256((REPO / p).read_bytes()).hexdigest()
+
+
+def bundle_refs(repo):
+    """Refs for the bundle: HEAD, every tag, and the main branch if there is one.
+
+    A clone of the bundle then has the release tags (tools/check_census_sync.py skips the notes of a
+    tagged release) and origin/main (tools/check_commits.py checks origin/main..HEAD).
+    """
+    has_main = subprocess.run(["git", "-C", str(repo), "rev-parse", "-q", "--verify", "refs/heads/main"],
+                              check=False, capture_output=True).returncode == 0
+    return ["HEAD", "--tags"] + (["main"] if has_main else [])
 
 
 def main(out_dir, ids):
@@ -57,8 +68,8 @@ def main(out_dir, ids):
     for s in ("review-request.schema.json", "review-response.schema.json"):
         (out / s).write_bytes((REPO / "schemas" / s).read_bytes())
     subprocess.run(["git", "-C", str(REPO), "archive", "--format=zip", "-o", str(out / f"repository-{sha[:7]}.zip"), sha], check=True)
-    subprocess.run(["git", "-C", str(REPO), "bundle", "create", "-q", str(out / f"repository-{sha[:7]}.bundle"), "HEAD"],
-                   check=True)
+    subprocess.run(["git", "-C", str(REPO), "bundle", "create", "-q", str(out / f"repository-{sha[:7]}.bundle"),
+                    *bundle_refs(REPO)], check=True)
     sums = [f"{hashlib.sha256((out / f).read_bytes()).hexdigest()}  {f}" for f in sorted(os.listdir(out))]
     (out / "SHA256SUMS.txt").write_text("\n".join(sums) + "\n", encoding="utf-8")
     z = Path(str(out) + ".zip")
