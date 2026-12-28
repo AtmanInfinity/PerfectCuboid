@@ -105,7 +105,8 @@ def main(out):
         ("data/census/cross_qc_c27_retry_m2_100.csv", "cross_qc_c27"),
         ("data/census/cross_qc_c27_96_89_m2_100.csv", "cross_qc_c27"),
         ("data/census/cross_qc_c27_85_66_m2_100.csv", "cross_qc_c27"),
-        ("data/census/cross_qc_e2b_c27_32_15_m2_100.csv", "cross_2b_qc_c27"),
+        # cross_qc_e2b_c27_32_15_m2_100.csv is not overlaid: no code in src/ reproduces its
+        # (e_minus, e2b) pairing, so (32, 15) counts as settled by earlier work only.
         ("data/census/t2_qc_c27_m2_100.csv", "t2_qc_c27"),
         ("data/census/t2_qc_c27_ell25k_m2_100.csv", "t2_qc_c27"),
         ("data/census/t2_qc_c27_magma3_m2_100.csv", "t2_qc_c27"),

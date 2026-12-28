@@ -115,6 +115,11 @@ def git_dates(files: list[str], repo_root: Path) -> dict[str, str]:
     return out
 
 
+# Rows whose exclusions no code in the repository can reproduce: listed as tried, not counted as
+# closures (the (e_minus, e2b) pairing behind (32, 15) has no implementation in src/).
+UNREPRODUCED_SOURCES = {"cross_qc_e2b_c27_32_15_m2_100.csv"}
+
+
 def classify_file(path: str) -> tuple[str | None, bool]:
     """Return (method_name, is_withdrawn) or (None, False) to skip."""
     name = os.path.basename(path)
@@ -237,7 +242,9 @@ def parse_row(method: str, withdrawn: bool, r: dict[str, str], src: str, date: s
 
     elif method in ("t2_qc", "cross_qc"):
         note = (r.get("note") or "").strip()
-        if _b(r.get("excluded")):
+        if src in UNREPRODUCED_SOURCES:
+            status, reason = "withdrawn", "no_producing_code"
+        elif _b(r.get("excluded")):
             status = "succeeded"
             reason = note if note else "excluded"
         elif note == "timeout":

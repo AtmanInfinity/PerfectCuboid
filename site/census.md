@@ -15,12 +15,12 @@ The census is kept in bands of 100 values of m.
 
 | Band of `m` | Total bins | Computed | Shown empty | Remaining | Not started | Share empty |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **2–100** *(re-check)*¹ | 2,040 | 2,040 | 2,039 | 1¹ | 0 | **99.95 %** |
+| **2–100** *(re-check)*¹ | 2,040 | 2,040 | 2,038 | 2¹ | 0 | **99.90 %** |
 | **101–200** | 6,116 | 6,116 | 5,967 | 149² | 0 | **97.6 %** |
 | **201–300** | 10,125 | 10,125 | 9,612 | 513³ | 0 | **94.9 %** |
 | **New range (101–300)** | **16,241** | **16,241** | **15,579** | **662** | **0** | **95.9 %** |
 
-¹ All 2,040 fibers with `m ≤ 100` were settled earlier by Peschmann and Cipollini; 2,039 are unconditionally re-checked with this project's own code (all 1,072 from Peschmann), and 1 (`(65, 12)`) rests conditionally on Magma's `TwoPowerIsogenyDescentRankBound` (`e_tr`).  
+¹ All 2,040 fibers with `m ≤ 100` were settled earlier by Peschmann and Cipollini; 2,038 are unconditionally re-checked with this project's own code (all 1,072 from Peschmann). The other 2, `(65, 12)` and `(32, 15)`, rest on earlier work only; `(65, 12)` also has a re-check conditional on Magma's `TwoPowerIsogenyDescentRankBound` (`e_tr`).  
 ² In 101–200, Cycle 27 closed `(131, 96)` via `cross_qc`, certified `(136, 135)` via `lcert`, and added 48 unconditional `t2_qc` closures.  
 ³ All 10,125 fibers in 201–300 are computed through `m = 300`; 513 remain open.
 
@@ -31,7 +31,7 @@ in Lean 4 (results R-039, R-040, R-041 and R-043); the per-fiber exclusions them
 results made with known methods.
 
 <figure>
-  <img src="{{ '/assets/img/fibers-bands.svg' | relative_url }}" alt="Bar chart of the census in bands of 100: 2–100, 2,039 of 2,040 unconditionally re-checked here and 1 conditional on Magma; 101–200, 5,967 of 6,116 shown empty and 149 open; 201–300, 9,612 of 10,125 shown empty and 513 open.">
+  <img src="{{ '/assets/img/fibers-bands.svg' | relative_url }}" alt="Bar chart of the census in bands of 100: 2–100, 2,038 of 2,040 unconditionally re-checked here and 2 earlier work only (1 conditional on Magma); 101–200, 5,967 of 6,116 shown empty and 149 open; 201–300, 9,612 of 10,125 shown empty and 513 open.">
   <figcaption>The census in bands of 100 values of m.</figcaption>
 </figure>
 
@@ -40,20 +40,20 @@ results made with known methods.
 ## 2–100
 
 Every fiber with m ≤ 100 was shown empty by Peschmann and by Cipollini. This project has
-unconditionally re-checked 2,039 of the 2,040 with its own code (results R-008, R-010, R-035,
-R-037, R-044, R-045, and Cycle 27 runs), including all 1,072 fibers settled by Peschmann; the
-single remaining fiber, `(65, 12)`, rests conditionally on Magma's `TwoPowerIsogenyDescentRankBound`
-for `e_tr`.
+unconditionally re-checked 2,038 of the 2,040 with its own code (results R-008, R-010, R-035,
+R-037, R-044, R-045, and Cycle 27 runs), including all 1,072 fibers settled by Peschmann; the two
+remaining fibers, `(65, 12)` and `(32, 15)`, rest on earlier work only; `(65, 12)` also has a
+re-check conditional on Magma's `TwoPowerIsogenyDescentRankBound` for `e_tr`.
 
 <figure>
-  <img src="{{ '/assets/img/fibers-methods-m2-100.svg' | relative_url }}" alt="Stacked bar chart of the 2,040 bins with 2 ≤ m ≤ 100 by the first test that re-checks each bin: E3 curve 827, pair curves 544, E_2b curve 223, isogenous curves 117, pair L-values 15, covering descent 234, covering L-values 6, quadratic Chabauty 73; 1 conditional/earlier work only.">
+  <img src="{{ '/assets/img/fibers-methods-m2-100.svg' | relative_url }}" alt="Stacked bar chart of the 2,040 bins with 2 ≤ m ≤ 100 by the first test that re-checks each bin: E3 curve 827, pair curves 544, E_2b curve 223, isogenous curves 117, pair L-values 15, covering descent 234, covering L-values 6, quadratic Chabauty 72; 2 conditional/earlier work only.">
   <figcaption>Breakdown of 2 ≤ m ≤ 100 by the first test that re-checks each fiber (same method colours across all three bands).</figcaption>
 </figure>
 
 <figure>
-  <img src="{{ '/assets/img/fibers-map-m2-100.svg' | relative_url }}" alt="Map of the 2,040 bins with 2 ≤ m ≤ 100 coloured by the first test that re-checks each bin: E3 curve 827, pair curves 544, E_2b curve 223, isogenous curves 117, pair L-values 15, covering descent 234, covering L-values 6, quadratic Chabauty 73; 1 conditional/earlier work only (amber).">
+  <img src="{{ '/assets/img/fibers-map-m2-100.svg' | relative_url }}" alt="Map of the 2,040 bins with 2 ≤ m ≤ 100 coloured by the first test that re-checks each bin: E3 curve 827, pair curves 544, E_2b curve 223, isogenous curves 117, pair L-values 15, covering descent 234, covering L-values 6, quadratic Chabauty 72; 2 conditional/earlier work only (amber).">
   <figcaption>The 2,040 fibers with 2 ≤ m ≤ 100, coloured by the same eight tests used in all
-  three bands; amber: `(65, 12)`, conditional on Magma.</figcaption>
+  three bands; amber: `(65, 12)` and `(32, 15)`, earlier work only.</figcaption>
 </figure>
 
 ---
@@ -97,6 +97,6 @@ The fibers still open are listed in these files, one row per fiber (by the range
 - [101 ≤ m ≤ 150](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/open_fibers_m101_150.csv) (ledger snapshot before Cycle 27)
 - [101 ≤ m ≤ 150, if the Magma results are accepted](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/open_fibers_conditional_m101_150.csv) (ledger snapshot before Cycle 27)
 - [151 ≤ m ≤ 250](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/open_fibers_m151_250.csv) (ledger snapshot before Cycle 27)
-- [m ≤ 100, not yet re-checked here](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/not_reproved_m2_100.csv) (ledger snapshot before Cycle 27; only `(65, 12)` remains conditional)
+- [m ≤ 100, not yet re-checked here](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/census/not_reproved_m2_100.csv) (ledger snapshot before Cycle 27; `(65, 12)` and `(32, 15)` rest on earlier work only)
 
 The data are free to reuse (CC0); the lists are updated with each result.
