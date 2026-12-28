@@ -11624,6 +11624,214 @@
       "path": "opposite_edge/verifier_summary.json",
       "scheme": "file",
       "type": "file"
+    },
+    {
+      "name": "fisher_theta4_c30_65_12",
+      "type": "file",
+      "path": "census/fisher_theta4_c30_65_12.json",
+      "scheme": "file",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "description": "Cycle 30 Fisher Theta_4 certificate for (65,12) e_tr = E_r^(795795): tower xi1..xi4, 4-covering C_4 with its map to C_3, Q-rational pushout form (inputs found with Magma's calculator, all re-checked exactly by src/fisher_theta4.py; INTERIM)."
+    },
+    {
+      "name": "fisher_theta4_c30_65_12_replay",
+      "type": "file",
+      "path": "census/fisher_theta4_c30_65_12_replay.json",
+      "scheme": "file",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "description": "Independent replay of fisher_theta4_c30_65_12.json: a second 4-covering (other xi4), another quadric-surface point and the (sigma - sigma-bar)^2 form (INTERIM)."
+    },
+    {
+      "name": "fisher_theta4_c30_m2_100",
+      "type": "table",
+      "path": "census/fisher_theta4_c30_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Output of src/fisher_theta4.py on fisher_theta4_c30_65_12.json; local points and symbols in fisher_theta4_c30_m2_100.jsonl; read by src/fiber_status.py (--theta4). INTERIM until the cycle-30 checks.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "theta4",
+            "type": "integer",
+            "description": "Theta_4(eta, xi1) in F_2 (1 = non-trivial)",
+            "constraints": {
+              "required": true,
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "rank_bound",
+            "type": "integer",
+            "description": "0 when theta4 = 1"
+          },
+          {
+            "name": "torsion",
+            "type": "integer"
+          },
+          {
+            "name": "required_torsion",
+            "type": "integer"
+          },
+          {
+            "name": "places",
+            "type": "string",
+            "description": "the places checked (space-separated primes); every other place contributes 0"
+          },
+          {
+            "name": "status",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ]
+      }
+    },
+    {
+      "name": "fisher_theta4_c30_m2_100_points",
+      "type": "file",
+      "path": "census/fisher_theta4_c30_m2_100.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Hensel-certified local points, precisions and Hilbert symbols behind fisher_theta4_c30_m2_100.csv."
+    },
+    {
+      "name": "fisher_theta4_c30_replay_m2_100",
+      "type": "table",
+      "path": "census/fisher_theta4_c30_replay_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Output of src/fisher_theta4.py on the replay certificate (independent check of fisher_theta4_c30_m2_100.csv). INTERIM.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "theta4",
+            "type": "integer",
+            "description": "Theta_4(eta, xi1) in F_2 (1 = non-trivial)",
+            "constraints": {
+              "required": true,
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "rank_bound",
+            "type": "integer",
+            "description": "0 when theta4 = 1"
+          },
+          {
+            "name": "torsion",
+            "type": "integer"
+          },
+          {
+            "name": "required_torsion",
+            "type": "integer"
+          },
+          {
+            "name": "places",
+            "type": "string",
+            "description": "the places checked (space-separated primes); every other place contributes 0"
+          },
+          {
+            "name": "status",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ]
+      }
+    },
+    {
+      "name": "fisher_theta4_c30_replay_m2_100_points",
+      "type": "file",
+      "path": "census/fisher_theta4_c30_replay_m2_100.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Local points and symbols behind fisher_theta4_c30_replay_m2_100.csv."
     }
   ],
   "name": "perfect-cuboid-data",

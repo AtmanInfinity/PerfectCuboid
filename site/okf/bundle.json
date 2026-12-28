@@ -9,18 +9,18 @@
   "index_sha256": "32b5d6a24d8141b9e5c03878d89d0328af8cc3929d031cc475e21c95f24fc997",
   "ledger": {
     "path": "results/ledger.json",
-    "sha256": "dbbf5e29c93cf5ce4aafc30ef1fcd273a5a9b6daa1f21a85758122cdd69f1170",
+    "sha256": "a7e4ea4d443dcfb192e47c76e6ce0d6432a1418ef2130b54f3b00f15f86035d9",
     "total_results": 46,
     "latest_id": "R-046"
   },
   "datapackage": {
     "path": "data/datapackage.json",
-    "sha256": "623e6f2158310928d508500931bc229affc9828dc353ab72541a91808fd7d7c7",
-    "resource_count": 150
+    "sha256": "b0bd5468bf20e9e01f73926506e052c731c0f6996f95c1547e40034b470ba97a",
+    "resource_count": 156
   },
   "prov_graph": {
     "path": "site/provenance/prov.jsonld",
-    "sha256": "c1de3d4fcbf1437a24967d936443852f3a1b252c01879ed0e8b5b80d1ec454a3"
+    "sha256": "f7c50d3e70fc5bea03af6991556d769b8fc8f7b8545df137ef6c15bf8809af6a"
   },
   "codemeta": {
     "path": "codemeta.json",
@@ -44,7 +44,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "MIXED-TAGGED",
-      "sha256": "59caa66ef5d0d143789efb6e5989ab1d38f2f1abd19f0e744e4ca4ce712677ab"
+      "sha256": "0536e57dadb7893980724adf50f5252b5e5c730d8e74de22241e661be042cd5e"
     },
     {
       "id": "concepts/data-package",
@@ -54,7 +54,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "COMPUTATIONAL",
-      "sha256": "f2868ebe9a8285ebb758f2858990791aa40abb53f8ed5b2b4bb63f5db0d30290"
+      "sha256": "10d2faaaa1d39e7bb56d370a16d86bfee7a9bb5efaa8a41e9d5ea49672646401"
     },
     {
       "id": "concepts/fiber-status",
@@ -64,7 +64,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "COMPUTATIONAL",
-      "sha256": "3d4e34e651a504d6f46076adf7f522010f566a0ec6dd31cdf66fc86b51e5a2cc"
+      "sha256": "548f03aa2ddce5db0fd19cb12531bf8e2136422a9bc679b1366802130713c9e8"
     },
     {
       "id": "concepts/certified-l-values",
@@ -114,7 +114,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "GOVERNANCE",
-      "sha256": "836434d87b42f477a0a807cb7e48acdf4df5a4be5834fe404a2326d07633da46"
+      "sha256": "f8694e642e87a0078574397ecfa5ff0df0f864b86c7c48c9c80f3a684bcb95f8"
     },
     {
       "id": "concepts/agent-citizenship",

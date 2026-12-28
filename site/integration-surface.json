@@ -22,17 +22,17 @@
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "eba41558b8b174274752d7fa262c78589f2cf34b7315096a2baf3fc4f5ddf7ea"
+      "sha256": "fc3a6226cc84eb5a14fbf7cb8df4518b0e5053bdb048ac9d6dec0440f4acaddc"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/provenance/prov.jsonld",
-      "sha256": "c1de3d4fcbf1437a24967d936443852f3a1b252c01879ed0e8b5b80d1ec454a3"
+      "sha256": "f7c50d3e70fc5bea03af6991556d769b8fc8f7b8545df137ef6c15bf8809af6a"
     },
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "d40b639026bb6c9270465b4bd373ec194354d1d6acf12d39e6a92e4411971d9a"
+      "sha256": "ce02c72e90e8000c3257b6800e3263fea1d58a82b1ad7984e06ea8c56f82394c"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -178,7 +178,7 @@
     {
       "id": "fiber-status",
       "path": "src/fiber_status.py",
-      "sha256": "ad4bb0a3bca9743e4576537b4c23dd2349859128a6ef81568340230be8a70699",
+      "sha256": "6c8ed69e289836b6ceee7bdcb9e015459c30e03fd4a505239570124499ecaa71",
       "category": "research",
       "invocation": "PYTHONPATH=src python3 src/fiber_status.py M1 M2 OUT.csv --e3-census ... --covering ... --lcert ...",
       "purpose": "Canonical combiner that computes per-fiber settled/open counts across all census and L-value tables."
@@ -308,8 +308,8 @@
   ],
   "datasets": {
     "datapackage_path": "data/datapackage.json",
-    "datapackage_sha256": "623e6f2158310928d508500931bc229affc9828dc353ab72541a91808fd7d7c7",
-    "count": 150,
+    "datapackage_sha256": "b0bd5468bf20e9e01f73926506e052c731c0f6996f95c1547e40034b470ba97a",
+    "count": 156,
     "resources": [
       {
         "name": "excluded_fibers_m101_150",
@@ -1360,12 +1360,54 @@
         "format": "json",
         "sha256": "1aabfa1a31b47124da3db8c1606b26f92cb6f5b1903b3b4044710cd235346940",
         "description": "Verified rank bounds and original-model torsion controls."
+      },
+      {
+        "name": "fisher_theta4_c30_65_12",
+        "path": "data/census/fisher_theta4_c30_65_12.json",
+        "format": "json",
+        "sha256": "7a53143cb99d7bafb2d840e36e3fd696270691a76f14e9b8470b6f87e983ebeb",
+        "description": "Cycle 30 Fisher Theta_4 certificate for (65,12) e_tr = E_r^(795795): tower xi1..xi4, 4-covering C_4 with its map to C_3, Q-rational pushout form (inputs found with Magma's calculator, all re-checked exactly by src/fisher_theta4.py; INTERIM)."
+      },
+      {
+        "name": "fisher_theta4_c30_65_12_replay",
+        "path": "data/census/fisher_theta4_c30_65_12_replay.json",
+        "format": "json",
+        "sha256": "fb0615a2c86ad3f40c410c215618fad9a5b249d25c4def90470f5b4e59909fa4",
+        "description": "Independent replay of fisher_theta4_c30_65_12.json: a second 4-covering (other xi4), another quadric-surface point and the (sigma - sigma-bar)^2 form (INTERIM)."
+      },
+      {
+        "name": "fisher_theta4_c30_m2_100",
+        "path": "data/census/fisher_theta4_c30_m2_100.csv",
+        "format": "csv",
+        "sha256": "8924c18ee196d1454d9f654303094ad46572f4bb286637f7a256ed34dce80f6f",
+        "description": "Output of src/fisher_theta4.py on fisher_theta4_c30_65_12.json; local points and symbols in fisher_theta4_c30_m2_100.jsonl; read by src/fiber_status.py (--theta4). INTERIM until the cycle-30 checks."
+      },
+      {
+        "name": "fisher_theta4_c30_m2_100_points",
+        "path": "data/census/fisher_theta4_c30_m2_100.jsonl",
+        "format": "jsonl",
+        "sha256": "9234e897858e62625f3183a26c6c9659568da492dd8a8cc363d5d89b59814c13",
+        "description": "Hensel-certified local points, precisions and Hilbert symbols behind fisher_theta4_c30_m2_100.csv."
+      },
+      {
+        "name": "fisher_theta4_c30_replay_m2_100",
+        "path": "data/census/fisher_theta4_c30_replay_m2_100.csv",
+        "format": "csv",
+        "sha256": "c9606d69adf02fdf6fd1193cd2120bb38d470ea7af228f1a01f17c0090c0ba35",
+        "description": "Output of src/fisher_theta4.py on the replay certificate (independent check of fisher_theta4_c30_m2_100.csv). INTERIM."
+      },
+      {
+        "name": "fisher_theta4_c30_replay_m2_100_points",
+        "path": "data/census/fisher_theta4_c30_replay_m2_100.jsonl",
+        "format": "jsonl",
+        "sha256": "f5081373ee9390f11e69720ed0252cf7d6707b41b625906436631209ff51d29d",
+        "description": "Local points and symbols behind fisher_theta4_c30_replay_m2_100.csv."
       }
     ]
   },
   "ledger_summary": {
     "path": "results/ledger.json",
-    "sha256": "dbbf5e29c93cf5ce4aafc30ef1fcd273a5a9b6daa1f21a85758122cdd69f1170",
+    "sha256": "a7e4ea4d443dcfb192e47c76e6ce0d6432a1418ef2130b54f3b00f15f86035d9",
     "total_results": 46,
     "latest_id": "R-046",
     "by_status": {

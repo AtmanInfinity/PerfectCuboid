@@ -2074,7 +2074,7 @@
       "rdfs:label": "src/fiber_status.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/fiber_status.py",
-      "pc:sha256": "ad4bb0a3bca9743e4576537b4c23dd2349859128a6ef81568340230be8a70699"
+      "pc:sha256": "6c8ed69e289836b6ceee7bdcb9e015459c30e03fd4a505239570124499ecaa71"
     },
     {
       "@id": "pc:file/src/generator_search.py",
@@ -2146,7 +2146,7 @@
       "rdfs:label": "src/magma_descent.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/magma_descent.py",
-      "pc:sha256": "46cb37e41f0a8862c6ded823a3d00163a8c0461add76734fa9dd1da8cad4136e"
+      "pc:sha256": "e291e973270854b11426560e6d2085abefb8c5181d7aa7d455de640035484f96"
     },
     {
       "@id": "pc:file/src/open_invariants.py",

@@ -1,7 +1,7 @@
 ---
 type: DatasetCatalog
 title: Perfect Cuboid Frictionless Data Package
-description: Frictionless Data Package indexing 150 tabular census, Euler-brick, and certified L-value
+description: Frictionless Data Package indexing 156 tabular census, Euler-brick, and certified L-value
   CSV files with column schemas.
 resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json
 status: stable
@@ -16,20 +16,20 @@ generated:
 verified:
 - by: process:frictionless-validate
   at: '2026-12-25'
-  x-pc-outcome: validated 150 resources
+  x-pc-outcome: validated 156 resources
 sources:
 - id: datapackage
   title: Frictionless Data Package
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json
   x-pc-path: data/datapackage.json
-  x-pc-sha256: 623e6f2158310928d508500931bc229affc9828dc353ab72541a91808fd7d7c7
+  x-pc-sha256: b0bd5468bf20e9e01f73926506e052c731c0f6996f95c1547e40034b470ba97a
 x-pc-scientific-status: COMPUTATIONAL
-x-pc-resource-count: 150
+x-pc-resource-count: 156
 ---
 
 # Perfect Cuboid Frictionless Data Package
 
-Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/datapackage.json) (SHA-256 `623e6f2158310928...`; data license `CC0-1.0`, except the LMFDB-derived tables (`CC-BY-SA-4.0`) and the raw Magma replies (`CC-BY-4.0`), as `REUSE.toml` states).
+Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/datapackage.json) (SHA-256 `b0bd5468bf20e9e0...`; data license `CC0-1.0`, except the LMFDB-derived tables (`CC-BY-SA-4.0`) and the raw Magma replies (`CC-BY-4.0`), as `REUSE.toml` states).
 
 | Resource | Path | Format |
 | --- | --- | --- |
@@ -183,5 +183,11 @@ Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity
 | `ratio_64_1023_1025` | `data/opposite_edge/ratio_64_1023_1025.json` | `json` |
 | `ratio_8_15_17` | `data/opposite_edge/ratio_8_15_17.json` | `json` |
 | `verifier_summary` | `data/opposite_edge/verifier_summary.json` | `json` |
+| `fisher_theta4_c30_65_12` | `data/census/fisher_theta4_c30_65_12.json` | `json` |
+| `fisher_theta4_c30_65_12_replay` | `data/census/fisher_theta4_c30_65_12_replay.json` | `json` |
+| `fisher_theta4_c30_m2_100` | `data/census/fisher_theta4_c30_m2_100.csv` | `csv` |
+| `fisher_theta4_c30_m2_100_points` | `data/census/fisher_theta4_c30_m2_100.jsonl` | `jsonl` |
+| `fisher_theta4_c30_replay_m2_100` | `data/census/fisher_theta4_c30_replay_m2_100.csv` | `csv` |
+| `fisher_theta4_c30_replay_m2_100_points` | `data/census/fisher_theta4_c30_replay_m2_100.jsonl` | `jsonl` |
 
 See also [Results Ledger](results-ledger.md) and [Bundle Index](../index.md).
