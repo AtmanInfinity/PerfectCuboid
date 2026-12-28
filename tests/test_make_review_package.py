@@ -53,3 +53,26 @@ def test_bundle_refs_without_main(tmp_path):
     repo.mkdir()
     _git(repo, "init", "-q", "-b", "trunk")
     assert bundle_refs(repo) == ["HEAD", "--tags"]
+
+
+def test_prompt_names_every_pinned_version():
+    """The review prompt gave no versions for the Python packages, so reviewers could run others."""
+    import re
+
+    from make_review_package import pinned_versions
+
+    pins = pinned_versions(ROOT)
+    md = (ROOT / "docs/conventions/reviews.md").read_text(encoding="utf-8")
+    prompt = re.search(r"## The prompt.*?```\n(.*?)```", md, re.DOTALL).group(1)
+    for key, value in pins.items():
+        assert key in prompt
+        prompt = prompt.replace(key, value)
+    assert pins["<pari>"] == "2.19.1" and pins["<python>"] == "3.13"
+    assert pins["<lean>"] == (ROOT / "lean/lean-toolchain").read_text(encoding="utf-8").strip().split(":v")[-1]
+    for line in (ROOT / "tools/requirements.txt").read_text(encoding="utf-8").splitlines():
+        line = line.split("#", 1)[0].strip()
+        if line:
+            assert line.replace("==", " ") in prompt
+    leftover = set(re.findall(r"<[^>]+>", prompt)) - {"<url>", "<sha>", "<YYYY-MM-DD>", "<HHMM>", "<zone>",
+                                                       "<your product>"}
+    assert not leftover

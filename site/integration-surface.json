@@ -22,7 +22,7 @@
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "c4271fb3464c7b01eaff7400bd26d1e8e8bdb6528e1b61d66aa53ce9ac99a0eb"
+      "sha256": "9dab3e78d1888015bb4e482bb2d2308dc806e746026c25e78e7e9594e1e93137"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
@@ -32,7 +32,7 @@
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "6c889c16e3222cd349ef0313cb35088ecf517a56fbaaf81e9138ce4ee4f3cd64"
+      "sha256": "706df8a1ddde0074065d5f1facb146ff38332e82dee6f6bb464e71d89a80155e"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -94,7 +94,7 @@
       "id": "reviews",
       "path": "docs/conventions/reviews.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/reviews.md",
-      "sha256": "c760b34dbfffa8cd597f557486aecfa6fe1b3d353e893d4c74eeacb161cffec6",
+      "sha256": "1739c2bce1a898cbcd12a7e79b624982658a7b483ab6fe85772346dd2ff386a5",
       "purpose": "Static file-based external review request/response contract and archival rules."
     },
     {
@@ -1395,7 +1395,7 @@
     "convention": {
       "path": "docs/conventions/reviews.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/reviews.md",
-      "sha256": "c760b34dbfffa8cd597f557486aecfa6fe1b3d353e893d4c74eeacb161cffec6"
+      "sha256": "1739c2bce1a898cbcd12a7e79b624982658a7b483ab6fe85772346dd2ff386a5"
     },
     "a2a_runtime": {
       "status": "deferred",

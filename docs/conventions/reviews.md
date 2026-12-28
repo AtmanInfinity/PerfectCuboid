@@ -33,7 +33,8 @@ own people.
 
 ## The prompt
 
-The request is sent with this prompt, unchanged except for the parts in angle brackets:
+The request is sent with this prompt, unchanged except for the parts in angle brackets, which
+`tools/make_review_package.py` fills in (the versions from the repository's pin files):
 
 ```
 You are reviewing results of an open research project on the perfect cuboid problem.
@@ -48,13 +49,15 @@ First, declare exactly how you are running, as your product shows it:
 - whether custom instructions, memory or other outside context were active;
 - the date and time you started, with time zone.
 
-Before checking anything, make sure these tools are installed in your environment, and install
-any that are missing (from their official sources, checking the published SHA-256 where there is
-one); record the exact version of each in your report:
-- PARI/GP 2.19.1 (https://pari.math.u-bordeaux.fr/), and cypari2 for the repository's Python code;
-- Lean 4 with the toolchain in the repository's lean/lean-toolchain, and the Mathlib revision
-  pinned in lean/lakefile.toml, if any claim or check involves Lean;
-- Python 3 with pytest, SymPy and jsonschema.
+Before checking anything, make sure these tools are installed in your environment, at exactly
+the versions the repository pins, and install any that are missing (from their official sources,
+checking the published SHA-256 where there is one); record the exact version of each in your report:
+- Python <python> with these packages, pinned in tools/requirements.txt
+  (`pip install -r tools/requirements.txt` installs them):
+  <python packages>;
+- PARI/GP <pari> (https://pari.math.u-bordeaux.fr/), which the cypari2 wheel above ships;
+- Lean <lean> (lean/lean-toolchain) and Mathlib at commit <mathlib>
+  (lean/lakefile.toml), if any claim or check involves Lean.
 If something cannot be installed, say so and say what you used instead.
 
 Then, for each claim:
@@ -101,12 +104,12 @@ First, declare exactly how you are running, as your product shows it:
 
 Before checking anything, install what the checks need, from official sources, checking the
 published SHA-256 where there is one, and record the exact version of each in your report:
-- Python 3.13 or later with pytest, SymPy and jsonschema, and cypari2 2.2.9, whose wheel ships
-  PARI/GP 2.19.1 (tools/setup_cloud.sh installs these; cypari2 2.2.9 needs Python 3.13, and older
-  cypari2 releases do not build against PARI 2.19.1);
+- Python 3.13 with every package at the version pinned in tools/requirements.txt, among them
+  cypari2 2.2.9, whose wheel ships PARI/GP 2.19.1 (tools/setup_cloud.sh installs them; cypari2
+  2.2.9 needs Python 3.13, and older cypari2 releases do not build against PARI 2.19.1);
 - a C compiler and GMP, and ratpoints 3.2.0, if you rerun the point searches or L-value sums;
-- Lean 4 with the toolchain in lean/lean-toolchain and the Mathlib revision in lean/lakefile.toml,
-  only if a claim involves Lean.
+- Lean 4 with the toolchain in lean/lean-toolchain and the Mathlib revision in lean/lakefile.toml
+  (docs/reproduce.md lists both), only if a claim involves Lean.
 If something cannot be installed, say so and say what you used instead.
 Then run `python3 tools/check_all.py` at the tag and report its result.
 

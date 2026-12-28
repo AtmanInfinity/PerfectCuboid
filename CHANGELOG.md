@@ -22,6 +22,8 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 - The check tools are pinned once, in `tools/requirements.txt`, which `tools/setup_cloud.sh` and the
   checks workflow both install from; the workflow's commit and link checkers are pinned to exact
   releases (commitlint 19.2.1, lychee 0.25.0), and the SBOM records each pinned version.
+- The review prompt names every pinned version (Python and its packages, PARI/GP, Lean and Mathlib),
+  which `tools/make_review_package.py` reads from the pin files.
 
 ### Fixed
 
