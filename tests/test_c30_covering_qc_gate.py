@@ -12,10 +12,11 @@ from pathlib import Path
 import pytest
 
 CENSUS = Path(__file__).resolve().parent.parent / "data/census"
-BANDS = {
-    "m151_200": ("covering_m151_250.csv", 36),
-    "m201_250": ("covering_m151_250.csv", 50),
-    "m251_300": ("covering_m251_300.csv", 74),
+COVERING = {"m151_200": "covering_m151_250.csv", "m201_250": "covering_m151_250.csv", "m251_300": "covering_m251_300.csv"}
+# (batch tag, band) -> excluded fibers in that file
+BATCHES = {
+    ("", "m151_200"): 36, ("", "m201_250"): 50, ("", "m251_300"): 74,
+    ("b", "m201_250"): 2, ("b", "m251_300"): 28,
 }
 
 
@@ -24,23 +25,32 @@ def _jsonl(path):
         return [json.loads(line) for line in f if line.strip()]
 
 
-@pytest.mark.parametrize("band", sorted(BANDS))
-def test_c30_excluding_rows_pass_both_gates(band):
-    covering_csv, n_fibers = BANDS[band]
+def test_c30_batches_do_not_overlap():
+    seen = set()
+    for tag, band in sorted(BATCHES):
+        with open(CENSUS / f"covering_qc_proved_c30{tag}_{band}.csv", newline="") as f:
+            fibs = {(r["m"], r["n"]) for r in csv.DictReader(f) if r["excluded"] == "True"}
+        assert not fibs & seen
+        seen |= fibs
+
+
+@pytest.mark.parametrize(("tag", "band"), sorted(BATCHES))
+def test_c30_excluding_rows_pass_both_gates(tag, band):
+    covering_csv, n_fibers = COVERING[band], BATCHES[(tag, band)]
     with open(CENSUS / covering_csv, newline="") as f:
         other = {(int(r["m"]), int(r["n"])): r["other_classes"] for r in csv.DictReader(f)}
-    with open(CENSUS / f"covering_qc_proved_c30_{band}.csv", newline="") as f:
+    with open(CENSUS / f"covering_qc_proved_c30{tag}_{band}.csv", newline="") as f:
         excl = [r for r in csv.DictReader(f) if r["excluded"] == "True"]
     specs = {(int(r["m"]), int(r["n"]), r["family"]) for r in excl}
     assert len({(m, n) for m, n, _ in specs}) == n_fibers
     assert all(r["final_surv"] == "0" for r in excl)
     assert all(other[(int(r["m"]), int(r["n"]))] == "0" for r in excl)
 
-    local = _jsonl(CENSUS / f"covering_qc_localsets_c30_{band}.jsonl")
+    local = _jsonl(CENSUS / f"covering_qc_localsets_c30{tag}_{band}.jsonl")
     assert {(c["m"], c["n"], c["family"]) for c in local} == specs
     assert not any("error" in c or c.get("outside") or c.get("tail_bad") for c in local)
 
-    q2 = _jsonl(CENSUS / f"covering_qc_q2_c30_{band}.jsonl")
+    q2 = _jsonl(CENSUS / f"covering_qc_q2_c30{tag}_{band}.jsonl")
     seen = set()
     for r in q2:
         m, n, fam = r["classes"]["spec"].split(",")
@@ -51,7 +61,7 @@ def test_c30_excluding_rows_pass_both_gates(band):
 
 
 def test_c30_counts(tmp_path):
-    """With the cycle-30 rows (interim): 6,003 of 6,116 settled in 101-200, 9,736 of 10,125 in 201-300."""
+    """With the cycle-30 rows (interim): 6,003 of 6,116 settled in 101-200, 9,766 of 10,125 in 201-300."""
     import subprocess
     import sys
 
@@ -70,4 +80,4 @@ def test_c30_counts(tmp_path):
                 sb = r["settled_by"].strip()
                 closed[band] += bool(sb) and not sb.startswith(("earlier", "conditional", "magma"))
     assert total == {"101-200": 6116, "201-300": 10125}
-    assert closed == {"101-200": 6003, "201-300": 9736}
+    assert closed == {"101-200": 6003, "201-300": 9766}

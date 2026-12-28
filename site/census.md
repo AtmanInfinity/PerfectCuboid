@@ -17,12 +17,12 @@ The census is kept in bands of 100 values of m.
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | **2–100** *(re-check)*¹ | 2,040 | 2,040 | 2,038 | 2¹ | 0 | **99.90 %** |
 | **101–200** | 6,116 | 6,116 | 6,003 | 113² | 0 | **98.2 %** |
-| **201–300** | 10,125 | 10,125 | 9,736 | 389³ | 0 | **96.2 %** |
-| **New range (101–300)** | **16,241** | **16,241** | **15,739** | **502** | **0** | **96.9 %** |
+| **201–300** | 10,125 | 10,125 | 9,766 | 359³ | 0 | **96.5 %** |
+| **New range (101–300)** | **16,241** | **16,241** | **15,769** | **472** | **0** | **97.1 %** |
 
 ¹ All 2,040 fibers with `m ≤ 100` were settled earlier by Peschmann and Cipollini; 2,038 are unconditionally re-checked with this project's own code (all 1,072 from Peschmann). The other 2, `(65, 12)` and `(32, 15)`, rest on earlier work only; `(65, 12)` also has a re-check conditional on Magma's `TwoPowerIsogenyDescentRankBound` (`e_tr`).  
 ² In 101–200, Cycle 27 closed `(131, 96)` via `cross_qc`, certified `(136, 135)` via `lcert`, and added 48 unconditional `t2_qc` closures.  
-³ All 10,125 fibers in 201–300 are computed through `m = 300`; 389 remain open.
+³ All 10,125 fibers in 201–300 are computed through `m = 300`; 359 remain open.
 
 The sorting of perfect cuboids into fibers (master-tuple
 reduction, Theorem 2.4 of Peschmann), the algebraic face-exclusion and curve-equivalence
@@ -31,7 +31,7 @@ in Lean 4 (results R-039, R-040, R-041 and R-043); the per-fiber exclusions them
 results made with known methods.
 
 <figure>
-  <img src="{{ '/assets/img/fibers-bands.svg' | relative_url }}" alt="Bar chart of the census in bands of 100: 2–100, 2,038 of 2,040 unconditionally re-checked here and 2 earlier work only (1 conditional on Magma); 101–200, 6,003 of 6,116 shown empty and 113 open; 201–300, 9,736 of 10,125 shown empty and 389 open.">
+  <img src="{{ '/assets/img/fibers-bands.svg' | relative_url }}" alt="Bar chart of the census in bands of 100: 2–100, 2,038 of 2,040 unconditionally re-checked here and 2 earlier work only (1 conditional on Magma); 101–200, 6,003 of 6,116 shown empty and 113 open; 201–300, 9,766 of 10,125 shown empty and 359 open.">
   <figcaption>The census in bands of 100 values of m.</figcaption>
 </figure>
 
@@ -77,12 +77,12 @@ re-check conditional on Magma's `TwoPowerIsogenyDescentRankBound` for `e_tr`.
 ## 201–300
 
 <figure>
-  <img src="{{ '/assets/img/fibers-methods-m201-300.svg' | relative_url }}" alt="Stacked bar chart of the 10,125 bins with 201 ≤ m ≤ 300 by the first test that shows each empty: E3 curve 666, pair curves 3,904, E_2b curve 1,594, isogenous curves 1,258, pair L-values 135, covering descent 1,820, covering L-values 30, quadratic Chabauty 329; 389 open.">
+  <img src="{{ '/assets/img/fibers-methods-m201-300.svg' | relative_url }}" alt="Stacked bar chart of the 10,125 bins with 201 ≤ m ≤ 300 by the first test that shows each empty: E3 curve 666, pair curves 3,904, E_2b curve 1,594, isogenous curves 1,258, pair L-values 135, covering descent 1,820, covering L-values 30, quadratic Chabauty 359; 359 open.">
   <figcaption>Breakdown of the 10,125 fibers with 201 ≤ m ≤ 300 by the first test that shows each fiber empty (same method colours across all three bands).</figcaption>
 </figure>
 
 <figure>
-  <img src="{{ '/assets/img/fibers-map-m201-300.svg' | relative_url }}" alt="Map of the 10,125 bins with 201 ≤ m ≤ 300, coloured by the first test that shows each empty, with 389 open bins in black.">
+  <img src="{{ '/assets/img/fibers-map-m201-300.svg' | relative_url }}" alt="Map of the 10,125 bins with 201 ≤ m ≤ 300, coloured by the first test that shows each empty, with 359 open bins in black.">
   <figcaption>The 10,125 fibers with 201 ≤ m ≤ 300, coloured the same way; open fibers are black.
   Details: <a href="{{ '/results.html' | relative_url }}">results</a> R-023 to R-028, R-031,
   R-033, R-036, R-038 and R-042.</figcaption>

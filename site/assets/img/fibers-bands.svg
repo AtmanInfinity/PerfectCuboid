@@ -38,17 +38,17 @@ z
    </g>
    <g id="patch_3">
     <path d="M 96.149844 274.390125 
-L 320.2401 274.390125 
-L 320.2401 219.527224 
+L 320.341844 274.390125 
+L 320.341844 219.527224 
 L 96.149844 219.527224 
 z
 " clip-path="url(#p530a266c14)" style="fill: #3d7fb0; stroke: #1d2433; stroke-width: 0.6; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
-    <path d="M 320.2401 274.390125 
+    <path d="M 320.341844 274.390125 
 L 327.667382 274.390125 
 L 327.667382 219.527224 
-L 320.2401 219.527224 
+L 320.341844 219.527224 
 z
 " clip-path="url(#p530a266c14)" style="stroke: #1d2433; stroke-width: 0.6; stroke-linejoin: miter"/>
    </g>
@@ -223,7 +223,7 @@ L 765.749844 285.982125
 " style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_12">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="208.194972" y="249.556331" transform="rotate(-0 208.194972 249.556331)">4,405</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="208.245844" y="249.556331" transform="rotate(-0 208.245844 249.556331)">4,407</text>
    </g>
    <g id="text_13">
     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1d2433" x="469.447075" y="249.556331" transform="rotate(-0 469.447075 249.556331)">5,574</text>
