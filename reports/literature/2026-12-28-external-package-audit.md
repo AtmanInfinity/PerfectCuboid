@@ -69,7 +69,24 @@ any recorded matrix.
   was not investigated. The real-place sampler in `src/fisher_2power_tower.py` still raises
   `NotImplementedError` for negative `eta`.
 
-## 4. Limits
+## 4. Checks
+
+Run on the corrected tree with the versions the repository pins (`tools/requirements.txt`,
+`lean/lean-toolchain`, `lean/lakefile.toml` and the checks workflow).
+
+- `python3 tools/check_all.py --keep-going`: all 14 checks pass (`pytest`: 563 passed,
+  6 skipped).
+- The `checks.yml` workflow's own commands, run one by one outside GitHub Actions: `ruff check
+  --target-version py313 src tests tools`, `pytest -n auto`, commitlint 19.2.1 on every commit of
+  the corrections, and lychee 0.25.0 with `--offline --include-fragments` on `**/*.md` (0 errors).
+  All pass.
+- `lake build` in `lean/` with Lean 4.37.0 [lean4] and Mathlib `863b4fa` [mathlib2020]: 4,241 jobs,
+  no errors and no `sorry`; all 93 `#print axioms` lines list only `propext`, `Classical.choice`
+  and `Quot.sound`. No file in `lean/` changes.
+- Versions: Python 3.13.18 and every package at its pin in `tools/requirements.txt`, among them
+  cypari2 2.2.9 with PARI/GP 2.19.1 [pari2191, cypari2], pytest 9.1.1 and ruff 0.17.7.
+
+## 5. Limits
 
 The checks above are computer checks by an AI agent. No person has reviewed them. Problem 4
 does not show that `(32, 15)` is open: it was settled by earlier work, and the recorded
