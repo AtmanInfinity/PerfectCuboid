@@ -178,6 +178,7 @@ def main(out):
     _overlay_excl(s_101_150, "data/census/cross_qc_c27_cond_m101_200.csv", "cross_qc_c27")
     # Cycle 30 (interim): gated by tests/test_c30_covering_qc_gate.py.
     _overlay_qc_proved(s_101_150, "data/census/covering_qc_proved_c30c_m101_150.csv", "data/census/covering_m101_150.csv")
+    _overlay_qc_proved(s_101_150, "data/census/covering_qc_proved_c30e_m101_150.csv", "data/census/covering_m101_150.csv")
     _overlay_t2_proved(s_101_150, 101, 150)
     _overlay_c30_proved(s_101_150, 101, 150)
     write(s_101_150, out / "status_m101_150.csv")
@@ -189,7 +190,7 @@ def main(out):
     _overlay_excl(s_151_250, "data/census/cross_qc_c29_166_133_m101_200.csv", "cross_qc_c27", m_lo=151, m_hi=250)
     _overlay_excl(s_151_250, "data/census/t2_qc_c29_nearmiss_m201_300.csv", "t2_qc_c27", m_lo=151, m_hi=250)
     # Cycle 30 (interim): gated by tests/test_c30_covering_qc_gate.py.
-    for batch in ("c30_m151_200", "c30_m201_250", "c30b_m201_250", "c30c_m151_200", "c30c_m201_250", "c30d_m151_200", "c30d_m201_250"):
+    for batch in ("c30_m151_200", "c30_m201_250", "c30b_m201_250", "c30c_m151_200", "c30c_m201_250", "c30d_m151_200", "c30d_m201_250", "c30e_m151_200", "c30e_m201_250"):
         _overlay_qc_proved(s_151_250, f"data/census/covering_qc_proved_{batch}.csv", "data/census/covering_m151_250.csv")
     _overlay_t2_proved(s_151_250, 151, 250)
     _overlay_c30_proved(s_151_250, 151, 250)
@@ -199,7 +200,7 @@ def main(out):
     _overlay_excl(s_251_300, "data/census/t2_qc_c28_untried_m2_300.csv", "t2_qc_c27", m_lo=251, m_hi=300)
     _overlay_excl(s_251_300, "data/census/cross_qc_c28_untried_m2_300.csv", "cross_qc_c27", m_lo=251, m_hi=300)
     _overlay_excl(s_251_300, "data/census/t2_qc_c29_nearmiss_m201_300.csv", "t2_qc_c27", m_lo=251, m_hi=300)
-    for batch in ("c30_m251_300", "c30b_m251_300", "c30c_m251_300", "c30d_m251_300"):
+    for batch in ("c30_m251_300", "c30b_m251_300", "c30c_m251_300", "c30d_m251_300", "c30e_m251_300"):
         _overlay_qc_proved(s_251_300, f"data/census/covering_qc_proved_{batch}.csv", "data/census/covering_m251_300.csv")
     _overlay_t2_proved(s_251_300, 251, 300)
     _overlay_c30_proved(s_251_300, 251, 300)
