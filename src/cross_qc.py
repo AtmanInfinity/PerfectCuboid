@@ -345,6 +345,152 @@ def exact_cross_W_q(pari, U: int, V: int, W: int, pm: str, Epm_m, ch_pm, ij: str
     return [Fraction(0)]
 
 
+def exact_cross_2b_W_q(pari, U: int, V: int, W: int, pm: str, Epm_m, ch_pm, Eij_m, ch_ij, q: int):
+    """Provable finite superset of {sum_{T_k in E_pm[2]} lam_q(P_{pm,m}+T_k) - lam_q(P_{2b,m})}
+    as multiples of log(q), over all P in C_{U,V,W}(Q_q) in the identity covering class (d_+ = 1).
+
+    Same regimes in v_q(T) as exact_cross_W_q, which gives the E_pm orbit sums per regime; the E_2b values per
+    regime are those of exact_dual_t2_W_q (P_2b = (c/T^2, ...), c = U^2 V^2 W^2, plays the part of P_ij with
+    d_i d_j replaced by UVW). Here Eij_m, ch_ij are the minimal model of E_2b and its change of variables."""
+    R = U + V if pm == "e_plus" else U - V
+    Rp = U - V if pm == "e_plus" else U + V
+    di, dj = U * V * W, 1  # P_2b = (c / T^2, ...) with c = (UVW)^2 = (di dj)^2
+
+    nu1 = int(pari.valuation(ch_pm[0], q))
+    nu2 = int(pari.valuation(ch_ij[0], q))
+    r1, r2 = ch_pm[1], ch_ij[1]
+    if nu1 < 0 or nu2 < 0:
+        raise ValueError(f"Negative minimal scaling valuation at q={q}: ({nu1},{nu2})")
+    if (r1 != 0 and int(pari.valuation(r1, q)) < 0) or (r2 != 0 and int(pari.valuation(r2, q)) < 0):
+        raise ValueError(f"Non-integral r_ch at q={q}")
+
+    e1, e2, e3 = 2 * W * R, -2 * W * R, W * W + R * R
+    T2_m = [pari.ellchangepoint([e, 0], ch_pm) for e in (e1, e2, e3)]
+    C_tors = sum(lam_q_2tors(pari, Epm_m, q, Tm) for Tm in T2_m)
+
+    def vq(val: int) -> int:
+        return int(pari.valuation(abs(val), q))
+
+    # Exact asymptotic values for v_q(T) >> 0:
+    # - s_U = +s_V: X(P_pm) ~ 16 U^2 V^2 W^2 / (R'^2 T^2)
+    # - s_U = -s_V (both signs of q_pm = +-s^2): (W -+ R)^2 cancels identically in the
+    #   2-torsion translation formula, leaving X(P_pm + (+-2WR, 0)) ~ 4 W^2 s^2 ~ 16 U^2 V^2 / T^2!
+    A_plus = C_tors + 2 * nu1 - 2 * nu2 + 2 * vq(di * dj) - vq(16 * U * U * V * V * W * W) + 2 * vq(Rp)
+    A_minus = C_tors + 2 * nu1 - 2 * nu2 + 2 * vq(di * dj) - vq(16 * U * U * V * V)
+    asymp = {A_plus, A_minus}
+
+    if q == 2:
+        # Exact 2-adic valuation exclusions on C_{U,V,W}(Q_2) with d_+ = 1:
+        # 1. v_2(T) < 0: v_2((s^2 - 1)(s^2 - (R/W)^2)) is odd => impossible!
+        # 2. v_2(T) in {0, 1}: T^2 + U^2 == 2 (mod 4) or 5 (mod 8) => impossible!
+        # 3. v_2(T) in {vV - 1, vV, vV + 1}: T^2 + V^2 == 5*2^{2t}, 2*2^{2vV}, or 5*2^{2vV} => impossible!
+        # 4. v_2(T) == 2 when vV >= 4: (s^2-1)(s^2-(R/W)^2) == sq*(1 +- 4) == 5*sq (mod 8) => impossible!
+        # 5. v_2(T) >= vV + 2: asymptotic regime holds identically (exact values in asymp)!
+        # Therefore ONLY 3 <= t <= vV - 2 (possible only if vV >= 5) can lie outside asymp!
+        vV = vq(V)
+        out = set(asymp)
+        if vV < 5:
+            return sorted(out)
+        # For 3 <= t <= vV - 2, E_pm has multiplicative reduction I_n (n = 4*vV - 12 >= 8) at q = 2,
+        kod1 = int(pari.elllocalred(Epm_m, 2)[1])
+        kod2 = int(pari.elllocalred(Eij_m, 2)[1])
+        if kod1 >= 5:
+            # Multiplicative I_n at q=2: finite 4-translate orbit sums plus bounded formal group
+            s4_mid = _orbit_sums_pm_in(kod1 - 4) | {C_tors + Fraction(2 * k) for k in range(1, nu1 + 1)}
+        elif kod1 == 1:
+            s4_mid = {Fraction(0), C_tors} | {C_tors + Fraction(2 * k) for k in range(1, nu1 + 1)}
+        else:
+            w1_base = w_table_minimal(pari, Epm_m, 2) | {Fraction(0)} | {lam_q_2tors(pari, Epm_m, 2, Tm) for Tm in T2_m}
+            w1_list = sorted(w1_base)
+            s4_mid = {
+                w1_list[i1] + w1_list[i2] + w1_list[i3] + w1_list[i4]
+                for i1 in range(len(w1_list))
+                for i2 in range(i1, len(w1_list))
+                for i3 in range(i2, len(w1_list))
+                for i4 in range(i3, len(w1_list))
+            } | {C_tors + Fraction(2 * k) for k in range(1, nu1 + 2)}
+        w2_fin = _even_in_values(kod2 - 4) if kod2 >= 5 else (w_table_minimal(pari, Eij_m, 2) | {Fraction(0)})
+        for t in range(3, vV - 1):
+            vx2 = 2 * vq(di * dj) - 2 * nu2 - 2 * t
+            l2_opts = {Fraction(-vx2)} if vx2 < 0 else w2_fin
+            for a in s4_mid:
+                for b in l2_opts:
+                    out.add(a - b)
+        return sorted(out)
+
+    # Odd prime q
+    if nu1 != 0 or nu2 != 0:
+        w1_base = w_table_minimal(pari, Epm_m, q) | {Fraction(0)} | {lam_q_2tors(pari, Epm_m, q, Tm) for Tm in T2_m}
+        w2_base = w_table_minimal(pari, Eij_m, q) | {Fraction(0)}
+        B_q = max(vq(U), vq(V), vq(W), vq(R), vq(Rp), nu1, nu2) + 1
+        w1_list = sorted(w1_base)
+        s4_all = {
+            w1_list[i1] + w1_list[i2] + w1_list[i3] + w1_list[i4]
+            for i1 in range(len(w1_list))
+            for i2 in range(i1, len(w1_list))
+            for i3 in range(i2, len(w1_list))
+            for i4 in range(i3, len(w1_list))
+        } | {C_tors + Fraction(2 * k) for k in range(1, 2 * B_q + nu1 + 2)}
+        l2_all = w2_base | {Fraction(2 * k) for k in range(1, 2 * B_q + nu2 + 2)}
+        return sorted(asymp | {a - b for a in s4_all for b in l2_all})
+
+    # Odd prime q with nu1 == nu2 == 0: exact 5-case classification!
+    if Rp % q == 0:
+        e = vq(Rp)
+        s4_le0 = {Fraction(2 * k) for k in range(e + 1)}
+        l2_le0 = _even_in_values(2 * e)  # lambda(P_2b) for v_q(T) <= 0, q | U^2 - V^2 (exact_dual_t2_W_q)
+        return sorted(asymp | {a - b for a in s4_le0 for b in l2_le0})
+
+    if R % q == 0:
+        e = vq(R)
+        s4_le0 = _orbit_sums_pm_odd(pari, Epm_m, q)
+        l2_le0 = _even_in_values(2 * e)
+        return sorted(asymp | {a - b for a in s4_le0 for b in l2_le0})
+
+    orbs1 = _orbit_sums_pm_odd(pari, Epm_m, q)
+
+    if W % q == 0:
+        e = vq(W)
+        # v_q(T) > e => asymptotic. For v_q(T) <= e, lambda(P_2b) lies in _even_in_values(4e) (exact_dual_t2_W_q with
+        # ij = uv, where lambda(P_uv) is known exactly in each regime).
+        l2_ev = _even_in_values(4 * e)
+        out = set(asymp) | {a - b for a in orbs1 for b in l2_ev}
+        for t in range(1, e + 1):
+            s4_t = orbs1 | {C_tors + Fraction(2 * t)}
+            for a in s4_t:
+                for b in l2_ev:
+                    out.add(a - b)
+        return sorted(out)
+
+    if U % q == 0 or V % q == 0:
+        e = vq(U) if U % q == 0 else vq(V)
+        if e == 1:
+            s4_le0 = {Fraction(-3)}
+        else:
+            n = 4 * e
+            s4_le0 = {
+                2 * Fraction(-j * (n - j), n) + 2 * Fraction(-(2 * e - j) * (2 * e + j), n)
+                for j in range(e, 2 * e + 1)
+            }
+        # lambda(P_2b), from exact_dual_t2_W_q with the pair curve not divisible by q (q nmid d_i d_j):
+        # v_q(T) <= 0: {-3e/2} if q == 3 mod 4, else in _even_in_values(8e); 1 <= t <= e: 0 if t == e and q == 3 mod 4,
+        # else in _even_in_values(8e).
+        l2_le0 = {Fraction(-3 * e, 2)} if q % 4 == 3 else _even_in_values(8 * e)
+        out = set(asymp) | {a - b for a in s4_le0 for b in l2_le0}
+        for t in range(1, e + 1):
+            l2_t = {Fraction(0)} if (t == e and q % 4 == 3) else _even_in_values(8 * e)
+            if t == e and q % 4 == 3:
+                s4_t = orbs1
+            else:
+                s4_t = orbs1 | {C_tors + Fraction(2 * k) for k in range(1, t + 1)}
+            for a in s4_t:
+                for b in l2_t:
+                    out.add(a - b)
+        return sorted(out)
+
+    return [Fraction(0)]
+
+
 def exact_dual_t2_W_q(pari, U: int, V: int, W: int, ij: str, Eij_m, ch_ij, E2b_m, ch_2b, q: int):
     """Provable finite superset of {lam_q(P_{ij,m}) - lam_q(P_{2b,m})} as multiples of log(q)
     for P in C_{U,V,W}(Q_q), where P_ij = (d_i^2 d_j^2/T^2, ...) and P_2b = (U^2 V^2 W^2/T^2, ...)."""
@@ -549,10 +695,25 @@ def build_dual_t2_per_q(pari, U: int, V: int, W: int, ij: str, Eij_m, ch_ij, E2b
     return per_q
 
 
+def build_cross_2b_per_q(pari, U: int, V: int, W: int, pm: str, Epm_m, ch_pm, E2b_m, ch_2b, p: int):
+    """Return non-trivial [(q, W_q)] list for CrossQC pairing E_pm with E_2b (excluding p)."""
+    prod = abs(2 * U * V * W * (U + V) * (U - V))
+    primes = [int(q) for q in pari.factor(prod)[0] if int(q) != p]
+    per_q = []
+    for q in primes:
+        wq = exact_cross_2b_W_q(pari, U, V, W, pm, Epm_m, ch_pm, E2b_m, ch_2b, q)
+        if wq != [Fraction(0)]:
+            per_q.append((q, wq))
+    return per_q
+
+
 def build_cross_targets(pari, U: int, V: int, W: int, pm: str, Epm_m, ch_pm, ij: str, Eij_m, ch_ij,
                         p: int, prec: int):
-    """Build exact _TargetIndex for CrossQC."""
-    per_q = build_cross_per_q(pari, U, V, W, pm, Epm_m, ch_pm, ij, Eij_m, ch_ij, p)
+    """Build exact _TargetIndex for CrossQC (ij = "e2b": E_pm paired with E_2b, see build_cross_2b_per_q)."""
+    if ij == "e2b":
+        per_q = build_cross_2b_per_q(pari, U, V, W, pm, Epm_m, ch_pm, Eij_m, ch_ij, p)
+    else:
+        per_q = build_cross_per_q(pari, U, V, W, pm, Epm_m, ch_pm, ij, Eij_m, ch_ij, p)
     return _TargetIndex(pari, per_q, p, prec), per_q
 
 
@@ -900,9 +1061,15 @@ class CrossQC(_BasePoleQC):
                  require_yW: bool = True):
         self.pm, self.ij = pm, ij
         self.require_yW = require_yW
-        self.di, self.dj = _side_pair(U, V, W, ij)
         E1o, E1m, ch1, R, Rp = pm_curve(pari, U, V, W, pm)
-        E2o, E2m, ch2 = ij_curve(pari, U, V, W, ij)
+        if ij == "e2b":
+            if not require_yW:
+                raise ValueError("pairing with E_2b needs y_W")
+            self.di = self.dj = None
+            E2o, E2m, ch2 = e2b_curve(pari, U, V, W)
+        else:
+            self.di, self.dj = _side_pair(U, V, W, ij)
+            E2o, E2m, ch2 = ij_curve(pari, U, V, W, ij)
         self.R, self.Rp = R, Rp
         super().__init__(pari, U, V, W, E1o, E1m, ch1, E2o, E2m, ch2, p,
                          prec=prec, terms=terms, sat_B=sat_B, gens=gens)
@@ -965,6 +1132,9 @@ class CrossQC(_BasePoleQC):
         return (lam_2Q_reg + 2 * self._slog(ps2 / pari("T"))) / 4
 
     def _ij_from_T(self, Tv, yU, yV, yW):
+        if self.ij == "e2b":
+            c = (self.U * self.V * self.W) ** 2
+            return self.pari.ellchangepoint([c / (Tv * Tv), c * yU * yV * yW / (Tv ** 3)], self.ch[2])
         yi = yU if self.ij[0] == "u" else yV
         yj = yV if self.ij[1] == "v" else yW
         d2 = self.di * self.di * self.dj * self.dj
@@ -1075,13 +1245,20 @@ class CrossQC(_BasePoleQC):
             rU = pari.sqrt(1 + (U * u) ** 2)
             rV = pari.sqrt(1 + (V * u) ** 2)
             rW = pari.sqrt(1 + (W * u) ** 2) if self.require_yW else None
-            # P_ij at u = 1/T: X = d_i^2 d_j^2 u^2, Y = d_i^2 d_j^2 r_i r_j u
-            ri = rU if self.ij[0] == "u" else rV
-            rj = rV if self.ij[1] == "v" else rW
-            d2 = self.di * self.di * self.dj * self.dj
-            P2m_inf = pari.ellchangepoint([d2 * u * u, d2 * ri * rj * u], self.ch[2])
-            l2_inf, L2_inf = self._lam_log_min(2, P2m_inf, m_use=2)
-            P2_0_inf = red_pt(2, pari.ellchangepoint([0, 0], self.ch[2]))
+            if self.ij == "e2b":
+                # P_2b at u = 1/T: X = c u^2, Y = c r_U r_V r_W (an affine point (0, c) at u = 0, not torsion)
+                c = (U * self.V * W) ** 2
+                P2m_inf = pari.ellchangepoint([c * u * u, c * rU * rV * rW], self.ch[2])
+                l2_inf, L2_inf = self._lam_log_min(2, P2m_inf)
+                P2_0_inf = red_pt(2, pari.ellchangepoint([0, c], self.ch[2]))
+            else:
+                # P_ij at u = 1/T: X = d_i^2 d_j^2 u^2, Y = d_i^2 d_j^2 r_i r_j u
+                ri = rU if self.ij[0] == "u" else rV
+                rj = rV if self.ij[1] == "v" else rW
+                d2 = self.di * self.di * self.dj * self.dj
+                P2m_inf = pari.ellchangepoint([d2 * u * u, d2 * ri * rj * u], self.ch[2])
+                l2_inf, L2_inf = self._lam_log_min(2, P2m_inf, m_use=2)
+                P2_0_inf = red_pt(2, pari.ellchangepoint([0, 0], self.ch[2]))
 
             # Two branches at T = inf: sV_sgn in (+1, -1)
             for sV_sgn in (1, -1):
@@ -1117,7 +1294,8 @@ class CrossQC(_BasePoleQC):
         R2_W2 = (R * R * pow(W * W, ell - 2, ell)) % ell
         invW = pow(W % ell, ell - 2, ell)
         inv2R = pow((2 * R) % ell, ell - 2, ell)
-        d2 = (self.di * self.di * self.dj * self.dj) % ell
+        e2b = self.ij == "e2b"
+        d2 = (U * V * W) ** 2 % ell if e2b else (self.di * self.di * self.dj * self.dj) % ell
 
         to_m1 = self._mod_change_map(1, ell)
         to_m2 = self._mod_change_map(2, ell)
@@ -1169,9 +1347,12 @@ class CrossQC(_BasePoleQC):
                         Y1 = (s * (X1 * X1 - 4 * W * W * R * R) * inv2R) % ell
                         pm_pts.append(to_m1(X1, Y1))
                     for yW in optsW:
-                        yi = yU if self.ij[0] == "u" else yV
-                        yj = yV if self.ij[1] == "v" else yW
-                        Y2 = (d2 * yi * yj * invT3) % ell
+                        if e2b:
+                            Y2 = (d2 * yU * yV * yW * invT3) % ell
+                        else:
+                            yi = yU if self.ij[0] == "u" else yV
+                            yj = yV if self.ij[1] == "v" else yW
+                            Y2 = (d2 * yi * yj * invT3) % ell
                         P2 = to_m2(X2, Y2)
                         for P1 in pm_pts:
                             pts.add((P1, P2))
@@ -1183,7 +1364,8 @@ class CrossQC(_BasePoleQC):
 
         # 3. T = inf mod ell (only if 2 is a square mod ell!)
         if pari.kronecker(2, ell) == 1:
-            P2_inf = to_m2(0, 0)
+            # P_ij -> (0, 0); P_2b -> (0, +-c) (both signs kept: a superset of the image is sound)
+            P2_infs = [to_m2(0, d2), to_m2(0, (-d2) % ell)] if e2b else [to_m2(0, 0)]
             # s = +- (U +- V)/W:
             # s = +- R'/W -> rhs = 8 U^2 V^2 / W^4
             Rp = self.Rp
@@ -1197,16 +1379,19 @@ class CrossQC(_BasePoleQC):
                     for qv in ((0,) if rq == 0 else (rq, ell - rq)):
                         X1 = ((2 * R * R + 2 * R * W * qv) * invs2) % ell
                         Y1 = (s * (X1 * X1 - 4 * W * W * R * R) * inv2R) % ell
-                        pts.add((to_m1(X1, Y1), P2_inf))
+                        for P2_inf in P2_infs:
+                            pts.add((to_m1(X1, Y1), P2_inf))
                 # s = +- R/W -> q = 0 -> X1 = 2 W^2, Y1 = +- 2 W (W^2 - R^2) (4-torsion!)
                 s_b = (sgn_s * R * invW) % ell
                 X1 = (2 * W * W) % ell
                 Y1 = (s_b * (X1 * X1 - 4 * W * W * R * R) * inv2R) % ell
-                pts.add((to_m1(X1, Y1), P2_inf))
+                for P2_inf in P2_infs:
+                    pts.add((to_m1(X1, Y1), P2_inf))
         return pts
 
     def solve(self, max_ell: int = 4000, max_primes: int = 60):
-        return self._solve_common("cross", f"{self.pm}_{self.ij}", max_ell=max_ell, max_primes=max_primes)
+        mode = "cross_2b" if self.ij == "e2b" else "cross"
+        return self._solve_common(mode, f"{self.pm}_{self.ij}", max_ell=max_ell, max_primes=max_primes)
 
 
 class DualT2QC(_BasePoleQC):

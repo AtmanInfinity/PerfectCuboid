@@ -182,3 +182,54 @@ def test_fiber_status_cross_qc_guards_and_legacy_etr_filter(tmp_path: Path) -> N
     # With corrected R-020 covering CSV (has e_tr_m1_torsion): e_tr_m1 counted!
     st_new = collect(104, 109, covering=[str(cov_new)])
     assert st_new[(104, 23)] == ["covering_e_tr_m1"]
+
+
+def test_cross_2b_local_sets_contain_sampled_local_values(pari) -> None:
+    """exact_cross_2b_W_q (E_pm paired with E_2b) contains Delta_q at sampled q-adic points of C_{U,V,W} on (32, 15)."""
+    import random
+
+    from cross_qc import exact_cross_2b_W_q
+    from local_heights import lambda_q_padic, local_model
+
+    U, V, W = sides(32, 15)
+    prec = 60
+    rng = random.Random(1)
+
+    def qsqrt(a, q):
+        a = pari(a) + pari(f"O({q}^{prec})")
+        return pari.sqrt(a) if pari.issquare(a) else None
+
+    _, Em1, ch1, R, _ = pm_curve(pari, U, V, W, "e_minus")
+    _, Em2, ch2 = e2b_curve(pari, U, V, W)
+    T2 = [None] + [pari.ellchangepoint([e, 0], ch1) for e in (2 * W * R, -2 * W * R, W * W + R * R)]
+    c = (U * V * W) ** 2
+    for q in (2, 5, 17, 1249):
+        Wq = set(exact_cross_2b_W_q(pari, U, V, W, "e_minus", Em1, ch1, Em2, ch2, q))
+        mod1, mod2 = local_model(pari, Em1, q), local_model(pari, Em2, q)
+        checked = 0
+        for _ in range(4000):
+            if checked >= 25:
+                break
+            k = rng.randint(-3, 8)
+            T = Fraction(rng.randint(1, q**4) * q ** max(k, 0), q ** max(-k, 0))
+            ys = [qsqrt(T * T + d * d, q) for d in (U, V, W)]
+            if None in ys:
+                continue
+            yU, yV, yW = ys
+            Tp = pari(T.numerator) / T.denominator + pari(f"O({q}^{prec})")
+            for sU in (1, -1):
+                s = (U * yV - V * sU * yU) / (W * Tp)
+                rad = (s * s - 1) * (s * s - pari(R * R) / (W * W))
+                if not pari.issquare(rad):
+                    continue
+                X1 = (2 * R * R + 2 * R * W * pari.sqrt(rad)) / (s * s)
+                P1 = pari.ellchangepoint([X1, s * (X1 * X1 - 4 * W * W * R * R) / (2 * R)], ch1)
+                P2 = pari.ellchangepoint([c / (Tp * Tp), c * sU * yU * yV * yW / Tp**3], ch2)
+                lams = [lambda_q_padic(pari, Em1, q, P1 if Tk is None else pari.elladd(Em1, P1, Tk), model=mod1)
+                        for Tk in T2]
+                l2 = lambda_q_padic(pari, Em2, q, P2, model=mod2)
+                if None in lams or l2 is None:
+                    continue
+                assert sum(lams) - l2 in Wq, (q, T, sum(lams) - l2)
+                checked += 1
+        assert checked >= 10, (q, checked)
