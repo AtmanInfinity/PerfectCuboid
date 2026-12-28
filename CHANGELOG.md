@@ -8,6 +8,27 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 
 ## [Unreleased]
 
+### Added
+
+- External-package audit against `58ea256` (`reports/literature/2026-12-28-external-package-audit.md`)
+  and the bibliography entries `fisher2022` and `bryant2026`.
+
+### Changed
+
+- `docs/program.md` W2 and W3 give the current `101–200` and `201–300` counts; the Euclidean tensor
+  geometry note has a dated correction.
+- `tools/check_census_sync.py` compares the newest release notes and post with the current counts
+  only while that release is being prepared (before it is tagged).
+
+### Fixed
+
+- `(32, 15)` is counted as settled by earlier work only, since no code in `src/` reproduces its
+  recorded `(e_minus, e2b)` exclusion (`2–100`: `2,038 / 2,040` unconditionally re-proved).
+- Exact local-square test in `src/fisher_ct_pairing.py` (a fixed `O(p^16)` precision misread
+  high-valuation inputs).
+- The real place is passed as `"real"` to the Hilbert symbol in `src/fisher_2power_tower.py`.
+- `tools/check_census_sync.py` fails when `tools/fiber_history.py` fails or prints no valid output.
+
 ## [0.8.0] - 2026-12-27
 
 ### Added
