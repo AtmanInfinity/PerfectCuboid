@@ -70,9 +70,19 @@ GP_LIB = [
     " x0[j] = lift(Mod(numerator(x0[j] + dx[2]), M) / Mod(denominator(x0[j] + dx[2]), M))); x0"),
     ("fth_henselok(Q1, Q2, pt, p) = my(b = fth_minor(Q1, Q2, pt, p)); b[1] < 10^9 && valuation(fth_ev(Q1, pt), p) > 2*b[1]"
     " && valuation(fth_ev(Q2, pt), p) > 2*b[1]"),
-    ("fth_brute(Q1, Q2, p, k, chart, lim) = my(L = List(), q = p^k); forvec(a = vector(3, i, [0, q - 1]), my(pt = vector(4), ii = 1);"
-    " for(cc = 1, 4, if(cc == chart, pt[cc] = 1, pt[cc] = a[ii]; ii++)); if(fth_ev(Q1, pt) % q == 0 && fth_ev(Q2, pt) % q == 0"
-    " && fth_henselok(Q1, Q2, pt, p), listput(L, pt); if(#L >= lim, break))); L"),
+    "fth_pt(a, chart) = my(pt = vector(4), ii = 1); for(cc = 1, 4, if(cc == chart, pt[cc] = 1, pt[cc] = a[ii]; ii++)); pt",
+    # the first lim points pt (chart coordinate 1, the others in [0, p^k - 1], in forvec's lexicographic order) with
+    # Q1(pt) = Q2(pt) = 0 mod p^k and a Hensel-certified lift. A point mod p^k reduces to a point mod p, so for
+    # k > 1 only the residue classes above the points mod p are visited, in the same order: same output, about
+    # p^3 / #(points mod p) times fewer evaluations.
+    ("fth_brute(Q1, Q2, p, k, chart, lim) = my(L = List(), q = p^k, S = Map(), S1 = Map(), S2 = Map());"
+    " if(k > 1, forvec(b = vector(3, i, [0, p - 1]), my(pt = fth_pt(b, chart));"
+    " if(fth_ev(Q1, pt) % p == 0 && fth_ev(Q2, pt) % p == 0, mapput(S, b, 1); mapput(S1, b[1], 1); mapput(S2, [b[1], b[2]], 1))));"
+    " for(a1 = 0, q - 1, if(k > 1 && !mapisdefined(S1, a1 % p), next);"
+    " for(a2 = 0, q - 1, if(k > 1 && !mapisdefined(S2, [a1 % p, a2 % p]), next);"
+    " for(a3 = 0, q - 1, if(k > 1 && !mapisdefined(S, [a1 % p, a2 % p, a3 % p]), next);"
+    " my(pt = fth_pt([a1, a2, a3], chart)); if(fth_ev(Q1, pt) % q == 0 && fth_ev(Q2, pt) % q == 0"
+    " && fth_henselok(Q1, Q2, pt, p), listput(L, pt); if(#L >= lim, return(L)))))); L"),
     ("fth_res(Q1, Q2, p, lim) = my(L = List()); for(a = 0, 200, my(A1 = substvec(Q1, [x, v], [a, 1]), A2 = substvec(Q2, [x, v], [a, 1]),"
     " R = polresultant(A1, A2, u)); if(R == 0, next); my(rt = polrootsmod(R, p)); for(i = 1, #rt, my(yy = lift(rt[i]),"
     " g = gcd(Mod(1, p)*subst(A1, y, yy), Mod(1, p)*subst(A2, y, yy))); if(type(g) == \"t_POL\" && poldegree(g, u) >= 1,"
