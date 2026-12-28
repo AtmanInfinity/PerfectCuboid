@@ -127,3 +127,7 @@ and the review or note that uses it. Sources go in `references.bib`.
 ## 2026-12-28 — Cycles 26 to 29 governance reconciliation
 - Scope: census overlays in tools/build_status.py after R-046; root counting in src/t2_qc.py and src/cross_qc.py.
 - Verdict: GAP-FOUND. No cycle reports or ledger records for cycles 26-29; 312 counted fibers rest on unproved root counts (kept counted, flagged). Used in `2026-12-28-cycle-26-29-governance.md`.
+
+## 2026-12-28 — Proved reruns of the cycle 26 to 29 t2 and cross qc exclusions
+- Scope: the 303 t2 and 31 cross excluding rows counted in cycles 26-29, rerun with proved root counts; sampled checks of the t2, cross and H-QC target sets; no literature search (reconciliation of this repository's own results).
+- Verdict: COMPUTATIONAL. All 303 t2 rows and 30 of 31 cross rows stay excluded (one t2 target-set branch corrected; (131, 96) needs a longer sieve); no counted fiber rests on the old root counts. Used in `2026-12-28-root-count-reruns.md`.
