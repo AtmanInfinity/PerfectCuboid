@@ -14,6 +14,11 @@ curve and keeps whichever finds a point first:
              rational 2-torsion point, one d per class modulo the images of 2-torsion. ell2cover
              gives only a basis of the 2-Selmer group; when Sha[2] is non-trivial (most of these
              curves) no basis class need contain a rational point, while some d always does.
+             Before both, on the second-descent quartics of every such class [fisher2015]: the conic
+             of the class parametrised, each twist xi2 for which both halves are soluble over Q
+             (Hilbert symbols, solved as linear algebra over F_2), the resulting quartic freed of
+             square content and reduced with PARI hyperellred [pari2191]. A class with no soluble
+             xi2 has no rational point, so the 2-isogeny quartic route skips it.
 
 Only the point is used: each one is checked on its curve, of infinite order, and saturated with
 ellsaturation before it goes into the generator table, so neither Magma nor GRH enters any result.
@@ -254,25 +259,37 @@ def drain(pari, found, table):
         table.add(pari, m, n, key, [pari(x), pari(y)], route)
 
 
-def ratpoints_point(pari, E, Q, M, phi, out):
-    """The first point of infinite order on E from ratpoints output on the two-cover y^2 = Q(x)."""
+def _quartic_x_point(pari, E, Q, M, phi, xq):
+    """The point of E (infinite order, or None) above x = xq on the two-cover y^2 = Q(x)."""
+    yy = pari.subst(Q, "x", xq)
+    a, b = int(pari.numerator(yy)), int(pari.denominator(yy))
+    if a < 0 or math.isqrt(a) ** 2 != a or math.isqrt(b) ** 2 != b:
+        return None
+    r = pari(math.isqrt(a)) / math.isqrt(b)
+    try:
+        P = [pari.subst(pari.subst(M[0], "x", xq), "y", r), pari.subst(pari.subst(M[1], "x", xq), "y", r)]
+    except cypari2.PariError:     # the map's poles (u = 0 on a 2-isogeny quartic): a torsion image
+        return None
+    if phi is not None:
+        P = pari.ellisogenyapply(phi, P)
+    if list(P) != [0] and pari.ellisoncurve(E, P) and int(pari.ellorder(E, P)) == 0:
+        return P
+    return None
+
+
+def _ratpoints_lines(out):
     for line in out.splitlines():
         X, _, Z = (int(t) for t in line.strip("() ").replace(":", " ").split())
+        yield X, Z
+
+
+def ratpoints_point(pari, E, Q, M, phi, out):
+    """The first point of infinite order on E from ratpoints output on the two-cover y^2 = Q(x)."""
+    for X, Z in _ratpoints_lines(out):
         if Z == 0:
             continue
-        xq = pari(X) / Z
-        yy = pari.subst(Q, "x", xq)
-        a, b = int(pari.numerator(yy)), int(pari.denominator(yy))
-        if a < 0 or math.isqrt(a) ** 2 != a or math.isqrt(b) ** 2 != b:
-            continue
-        r = pari(math.isqrt(a)) / math.isqrt(b)
-        try:
-            P = [pari.subst(pari.subst(M[0], "x", xq), "y", r), pari.subst(pari.subst(M[1], "x", xq), "y", r)]
-        except cypari2.PariError:     # the map's poles (u = 0 on a 2-isogeny quartic): a torsion image
-            continue
-        if phi is not None:
-            P = pari.ellisogenyapply(phi, P)
-        if list(P) != [0] and pari.ellisoncurve(E, P) and int(pari.ellorder(E, P)) == 0:
+        P = _quartic_x_point(pari, E, Q, M, phi, pari(X) / Z)
+        if P is not None:
             return P
     return None
 
@@ -285,22 +302,15 @@ def _sqfree(pari, n):
     return s
 
 
-def isogeny_quartics(pari, E):
-    """The 2-isogeny descent quartics of E, one per Selmer class modulo the images of 2-torsion.
-
-    For each rational root e of the 2-division polynomial, E is y^2 = x(x^2 + A x + B) after the
-    shift x -> x + e (in the model Y^2 = X^3 + b2 X^2 + 8 b4 X + 16 b6, X = 4x), and E' is
-    y^2 = x(x^2 - 2A x + A^2 - 4B). For each side and each d in its Selmer group, a point on
-    w^2 = d u^4 + A u^2 + B/d gives (d u^2, d u w) on that side; E' points go back to E by the
-    dual isogeny (y^2/(4x^2), y(B' - x^2)/(8x^2)). Returns (name, Q, M) like pari.ell2cover: Q
-    the quartic in x, M = [X, Y] as rational functions of (x, y) giving the point on E itself."""
+def _isogeny_classes(pari, E):
+    """(name, e, side, a, b, d) for each 2-isogeny descent class: every rational root e of the
+    2-division polynomial, both sides (E: (A, B); E': (-2A, A^2 - 4B)), every d in that side's
+    Selmer group, one d per class modulo the images of 2-torsion."""
     from fisher_two_power_descent import _prime_factors, compute_two_isogeny_selmer_phi
 
-    a1, a3 = int(E[0]), int(E[2])
     f = pari(f"x^3+({int(E[5])})*x^2+({8 * int(E[6])})*x+({16 * int(E[7])})")
     roots = [int(-pari.polcoef(g, 0)) for g in pari.factor(f)[0] if int(pari.poldegree(g)) == 1]
-    x, y = pari("x"), pari("y")
-    out = []
+    x = pari("x")
     for ti, e in enumerate(sorted(roots)):
         g = pari.subst(f, "x", x + e)
         A, B = int(pari.polcoef(g, 2)), int(pari.polcoef(g, 1))
@@ -317,33 +327,228 @@ def isogeny_quartics(pari, E):
                 if d in seen:
                     continue
                 seen |= {_sqfree(pari, d * t) for t in tors}
-                Xs, Ys = d * x**2, d * x * y
-                if side == 1:
-                    Xs, Ys = Ys**2 / (4 * Xs**2), Ys * (b - Xs**2) / (8 * Xs**2)
-                x0 = (Xs + e) / 4
-                out.append((f"iso{ti}.{side}.{d}", d * x**4 + a * x**2 + pari(b) / d,
-                            [x0, (Ys / 4 - a1 * x0 - a3) / 2]))
+                yield f"iso{ti}.{side}.{d}", e, side, a, b, d
+
+
+def _quartic_and_map(pari, E, e, side, a, b, d):
+    """The quartic Q(x) = d x^4 + a x^2 + b/d of a class and the map M = [X, Y] from (x, y) on
+    y^2 = Q(x) to E itself."""
+    a1, a3 = int(E[0]), int(E[2])
+    x, y = pari("x"), pari("y")
+    Xs, Ys = d * x**2, d * x * y
+    if side == 1:
+        Xs, Ys = Ys**2 / (4 * Xs**2), Ys * (b - Xs**2) / (8 * Xs**2)
+    x0 = (Xs + e) / 4
+    return d * x**4 + a * x**2 + pari(b) / d, [x0, (Ys / 4 - a1 * x0 - a3) / 2]
+
+
+def _bqf_resultant(f, g):
+    """Resultant of the binary quadratic forms f = (A, B, C) and g (A u^2 + B u v + C v^2)."""
+    a, b, c = f
+    d, e, k = g
+    return (a * k - c * d) ** 2 - (a * e - b * d) * (b * k - c * e)
+
+
+def _soluble_twists(pari, forms, primes):
+    """Every xi = +-(product of a subset of primes) for which q(l, m) = xi z^2 is soluble over Q for
+    every q in forms. A q(x, y) = A x^2 + B x y + C y^2 with A != 0 and disc = B^2 - 4AC: the conic
+    q = xi z^2 is soluble iff the Hilbert symbol (disc, A xi)_p is 1 at every place p. The symbols are
+    multiplicative in xi, so the solutions are an affine subspace over F_2, found by elimination."""
+    from fisher_two_power_descent import _prime_factors
+
+    gens = [-1] + list(primes)
+    rows = []                                       # (mask, rhs, pivot), reduced
+    for A, B, C in forms:
+        if A == 0:
+            A, C = C, A
+        disc = B * B - 4 * A * C
+        if A == 0 or disc == 0:                     # B u v = xi z^2, or a square form: no condition
+            continue
+        places = sorted(set([2] + _prime_factors(abs(disc), pari) + _prime_factors(abs(A), pari)
+                            + list(primes))) + [0]
+        for p in places:
+            rhs = int(pari.hilbert(disc, A, p)) == -1
+            mask = sum(1 << i for i, t in enumerate(gens) if int(pari.hilbert(disc, t, p)) == -1)
+            for pm, prhs, pv in rows:
+                if mask >> pv & 1:
+                    mask, rhs = mask ^ pm, rhs ^ prhs
+            if mask == 0:
+                if rhs:
+                    return []
+                continue
+            pv = mask.bit_length() - 1
+            rows = [((pm ^ mask, prhs ^ rhs, v) if pm >> pv & 1 else (pm, prhs, v)) for pm, prhs, v in rows]
+            rows.append((mask, rhs, pv))
+    pivots = {pv for _, _, pv in rows}
+    free = [i for i in range(len(gens)) if i not in pivots]
+    out = []
+    for bits in range(1 << len(free)):
+        sol = sum(1 << i for j, i in enumerate(free) if bits >> j & 1)
+        for pm, prhs, pv in rows:
+            if prhs ^ ((pm & sol & ~(1 << pv)).bit_count() & 1):
+                sol |= 1 << pv
+        val = 1
+        for i, t in enumerate(gens):
+            if sol >> i & 1:
+                val *= t
+        out.append(val)
     return out
 
 
+def _second_descent(pari, a, b, d):
+    """Fisher's second 2-isogeny descent [fisher2015] on the class d: the conic
+    d u^2 + a u v + (b/d) v^2 = w^2 parametrised as (u, v, w) = (f, g, h)(l, m), and every xi2 for
+    which both f(l, m) = xi2 s^2 and g(l, m) = xi2 t^2 are soluble. A rational point (U : V : W) of
+    w^2 = d U^4 + a U^2 V^2 + (b/d) V^4 gives f(l, m) = lam U^2, g(l, m) = lam V^2 for coprime (l, m),
+    and lam divides Res(f, g); so a class with no such xi2 has no rational point.
+    Returns (f, g, [xi2, ...]), or None if the conic itself has no point."""
+    from fisher_2power_tower import parametrize_conic_abc
+    from fisher_two_power_descent import _prime_factors
+
+    res = parametrize_conic_abc(d, a, b // d, pari, D=1)
+    if res is None:
+        return None
+    f, g, _ = res
+    R = _bqf_resultant(f, g)
+    return f, g, _soluble_twists(pari, (f, g), _prime_factors(abs(R), pari) if R else [])
+
+
+def isogeny_quartics(pari, E, prune=True):
+    """The 2-isogeny descent quartics of E, one per Selmer class modulo the images of 2-torsion.
+
+    For each rational root e of the 2-division polynomial, E is y^2 = x(x^2 + A x + B) after the
+    shift x -> x + e (in the model Y^2 = X^3 + b2 X^2 + 8 b4 X + 16 b6, X = 4x), and E' is
+    y^2 = x(x^2 - 2A x + A^2 - 4B). For each side and each d in its Selmer group, a point on
+    w^2 = d u^4 + A u^2 + B/d gives (d u^2, d u w) on that side; E' points go back to E by the
+    dual isogeny (y^2/(4x^2), y(B' - x^2)/(8x^2)). Returns (name, Q, M) like pari.ell2cover: Q
+    the quartic in x, M = [X, Y] as rational functions of (x, y) giving the point on E itself.
+    With prune, a class that the second descent (_second_descent) shows has no rational point is
+    left out: no point is lost, and fewer quartics are searched."""
+    out = []
+    for name, e, side, a, b, d in _isogeny_classes(pari, E):
+        if prune:
+            sd = _second_descent(pari, a, b, d)
+            if sd is not None and not sd[2]:
+                continue
+        Q, M = _quartic_and_map(pari, E, e, side, a, b, d)
+        out.append((name, Q, M))
+    return out
+
+
+_HYPERELLRED = None
+
+
+def _reduce_quartic(pari, co):
+    """hyperellred [pari2191] on y^2 = sum co[i] x^i: (reduced coefficients, (a, b, c, d)) with
+    x = (a X + b Z)/(c X + d Z) for (X : Z) on the reduced model (same discriminant, GL2(Z) change)."""
+    global _HYPERELLRED
+    if _HYPERELLRED is None:
+        _HYPERELLRED = pari("(G)->my(m, C = hyperellred(G, &m)); [C, m]")
+    C, m = _HYPERELLRED(pari.Pol(list(reversed(co)), "x"))
+    if int(m[0]) != 1 or C[1] != 0:
+        return co, (1, 0, 0, 1)
+    U = m[1]
+    return [int(pari.polcoef(C[0], i)) for i in range(5)], (int(U[0, 0]), int(U[0, 1]), int(U[1, 0]), int(U[1, 1]))
+
+
+def _bqf_at(q, x, z):
+    return q[0] * x * x + q[1] * x * z + q[2] * z * z
+
+
+def second_descent_quartics(pari, E):
+    """The second-descent quartics of E: for each 2-isogeny descent class d and each soluble xi2
+    (_second_descent), the first conic f(l, m) = xi2 s^2 parametrised as (l, m, s) = (p1, p2, p3)(c, z),
+    and G(c) = xi2 g(p1(c, 1), p2(c, 1)), which is a square at a lift of a rational point. G is freed
+    of square content and reduced with hyperellred, which shrinks its coefficients (about 55 to 20
+    digits on these curves). Returns (name, co, back) with co the reduced coefficients c0..c4 and
+    back = (Q, M, f, g, p1, p2, U) for second_descent_point."""
+    from fisher_2power_tower import parametrize_conic_abc
+
+    out = []
+    c = pari("c")
+    for name, e, side, a, b, d in _isogeny_classes(pari, E):
+        sd = _second_descent(pari, a, b, d)
+        if sd is None:
+            continue
+        f, g, xis = sd
+        Q, M = None, None
+        for xi2 in xis:
+            pr = parametrize_conic_abc(f[0], f[1], f[2], pari, D=xi2)
+            if pr is None:
+                continue
+            p1, p2, _ = pr
+            L, Mm = p1[0] * c**2 + p1[1] * c + p1[2], p2[0] * c**2 + p2[1] * c + p2[2]
+            G = xi2 * (g[0] * L**2 + g[1] * L * Mm + g[2] * Mm**2)
+            co = [int(pari.polcoef(G, i, "c")) for i in range(5)]
+            cont = math.gcd(*co)
+            if cont == 0:
+                continue
+            sq = 1
+            for p, k in zip(*[list(v) for v in pari.factor(cont)], strict=True):
+                sq *= int(p) ** (int(k) // 2)
+            co, U = _reduce_quartic(pari, [t // (sq * sq) for t in co])
+            if Q is None:
+                Q, M = _quartic_and_map(pari, E, e, side, a, b, d)
+            out.append((f"{name}.{xi2}", co, (Q, M, f, g, p1, p2, U)))
+    return out
+
+
+def second_descent_point(pari, E, back, X0, Z0):
+    """The point of E (infinite order, or None) above (X0 : Z0) on a reduced second-descent quartic."""
+    Q, M, f, g, p1, p2, U = back
+    X, Z = U[0] * X0 + U[1] * Z0, U[2] * X0 + U[3] * Z0
+    lv, mv = _bqf_at(p1, X, Z), _bqf_at(p2, X, Z)
+    u, v = _bqf_at(f, lv, mv), _bqf_at(g, lv, mv)
+    if v == 0 or u * v < 0:
+        return None
+    r = pari(u) / v
+    nu, de = int(pari.numerator(r)), int(pari.denominator(r))
+    if math.isqrt(nu) ** 2 != nu or math.isqrt(de) ** 2 != de:
+        return None
+    xq = pari(math.isqrt(nu)) / math.isqrt(de)
+    for s in (xq, -xq):
+        P = _quartic_x_point(pari, E, Q, M, None, s)
+        if P is not None:
+            return P
+    return None
+
+
 def ratpoints_search(pari, m, n, key, H, table, log, tried, exe, found, threads=1, which="basis"):
-    """ratpoints on the two-covers of the curve and its isogenous curves (which = "basis") or on
-    its 2-isogeny descent quartics (which = "iso"); stops when another route solves the curve (the
-    running ratpoints is killed)."""
+    """ratpoints on the two-covers of the curve and its isogenous curves (which = "basis"), on its
+    2-isogeny descent quartics (which = "iso") or on its reduced second-descent quartics
+    (which = "iso2"); stops when another route solves the curve (the running ratpoints is killed)."""
     E = pari.ellinit([int(a) for a in key.split()])
-    if which == "iso":
-        covers = [(name, Q, M, None) for name, Q, M in isogeny_quartics(pari, E)]
+
+    def via_x(Q, M, phi):
+        def point(out):
+            return ratpoints_point(pari, E, Q, M, phi, out)
+        return point
+
+    def via_back(back):
+        def point(out):
+            for X, Z in _ratpoints_lines(out):
+                P = second_descent_point(pari, E, back, X, Z)
+                if P is not None:
+                    return P
+            return None
+        return point
+
+    if which == "iso2":
+        covers = [(name, co, via_back(back)) for name, co, back in second_descent_quartics(pari, E)]
+    elif which == "iso":
+        covers = [(name, [pari.polcoef(Q, i) for i in range(5)], via_x(Q, M, None))
+                  for name, Q, M in isogeny_quartics(pari, E)]
     else:
         cands = [(E, None)] + [(pari.ellinit(e[0]), e[2]) for e in list(pari.ellisomat(E)[0])[1:]]
-        covers = [(f"{ci}.{qi}", cov[0], cov[1], phi)
+        covers = [(f"{ci}.{qi}", [pari.polcoef(cov[0], i) for i in range(5)], via_x(cov[0], cov[1], phi))
                   for ci, (C, phi) in enumerate(cands) for qi, cov in enumerate(pari.ell2cover(C))]
-    for name, Q, M, phi in covers:
+    for name, co, point in covers:
         drain(pari, found, table)
         if table.has(key):
             return True
         if (key, f"ratpoints {name}", H) in tried:
             continue
-        coeffs = " ".join(str(pari.polcoef(Q, i)) for i in range(5))
+        coeffs = " ".join(str(t) for t in co)
         t = time.time()
         proc = subprocess.Popen([exe, coeffs, str(H), "-q"] + (["-t", str(threads)] if threads > 1 else []),
                                 stdout=subprocess.PIPE, text=True)
@@ -357,7 +562,7 @@ def ratpoints_search(pari, m, n, key, H, table, log, tried, exe, found, threads=
                     proc.kill()
                     proc.wait()
                     return True
-        P = ratpoints_point(pari, E, Q, M, phi, proc.stdout.read())
+        P = point(proc.stdout.read())
         row = {"m": m, "n": n, "curve": key, "route": f"ratpoints {name}", "setting": H,
                "x": str(P[0]) if P else None, "y": str(P[1]) if P else None,
                "seconds": round(time.time() - t, 1)}
@@ -365,8 +570,9 @@ def ratpoints_search(pari, m, n, key, H, table, log, tried, exe, found, threads=
         tried.add((key, f"ratpoints {name}", H))
         print(m, n, key[:40], name, H, "found" if P else "none", flush=True)
         if P:
-            where = ("a 2-isogeny descent quartic of the curve" if name.startswith("iso") else
-                     "a two-cover of the curve" if phi is None else "a two-cover of an isogenous curve")
+            where = ("a reduced second 2-isogeny descent quartic of the curve" if which == "iso2" else
+                     "a 2-isogeny descent quartic of the curve" if name.startswith("iso") else
+                     "a two-cover of the curve" if name.startswith("0.") else "a two-cover of an isogenous curve")
             table.add(pari, m, n, key, P, f"ratpoints 3.2.0 on {where}, H <= {H}")
             return True
     return False
@@ -417,8 +623,10 @@ def main(argv=None):
     ap.add_argument("--jobs", required=True)
     ap.add_argument("--ratpoints", default=DEFAULT_RATPOINTS)
     ap.add_argument("--heights", default="1e6,1e7,3e7")
+    ap.add_argument("--iso2-heights", default="1e4",
+                    help="height bounds for the reduced second-descent quartics, searched first (empty: none)")
     ap.add_argument("--iso-heights", default="1e5",
-                    help="height bounds for the 2-isogeny descent quartics, searched first (empty: none)")
+                    help="height bounds for the 2-isogeny descent quartics, searched next (empty: none)")
     ap.add_argument("--magma-bound", type=int, default=10**7)
     ap.add_argument("--no-magma", action="store_true")
     ap.add_argument("--open", dest="open_csv", default=None,
@@ -457,7 +665,8 @@ def main(argv=None):
     if os.path.exists(x.ratpoints):
         budget_s = x.time_budget * 60 if x.time_budget is not None else None
         stop = False
-        passes = [(int(float(h)), "iso") for h in x.iso_heights.split(",") if h]
+        passes = [(int(float(h)), "iso2") for h in x.iso2_heights.split(",") if h]
+        passes += [(int(float(h)), "iso") for h in x.iso_heights.split(",") if h]
         passes += [(int(float(h)), "basis") for h in x.heights.split(",")]
         for H, which in passes:
             if stop:

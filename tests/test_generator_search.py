@@ -85,3 +85,78 @@ def test_rank_entry_tightens_via_ellisomat():
         entry = gs._rank_entry(pari, E)
         assert entry["lo"] == entry["hi"] == 1
 
+
+
+def test_soluble_twists_match_qfsolve():
+    """The F_2 elimination in _soluble_twists gives exactly the xi for which every conic
+    q(l, m) = xi z^2 has a rational point (checked against pari.qfsolve on each signed divisor)."""
+    from fisher_2power_tower import solve_ternary_qf
+
+    pari = new_pari(10**8, 38)
+    forms = [(3, 1, -5), (7, 0, 2)]
+    primes = [2, 3, 5, 7, 11]
+    got = sorted(gs._soluble_twists(pari, forms, primes))
+    want = []
+    for bits in range(1 << (len(primes) + 1)):
+        xi = (-1 if bits & 1 else 1)
+        for i, p in enumerate(primes):
+            if bits >> (i + 1) & 1:
+                xi *= p
+        if all(solve_ternary_qf(((2 * A, B, 0), (B, 2 * C, 0), (0, 0, -2 * xi)), pari) is not None
+               for A, B, C in forms):
+            want.append(xi)
+    assert got == sorted(want) and got
+
+
+KEY_2DESC = "0 1 0 -4304732874750120040 -1221223748106595073349097600"
+
+
+def test_second_descent_prunes_classes_without_losing_the_generator():
+    """A quotient curve of the cycle-30 census with full 2-torsion: the second descent leaves 54 of its
+    165 2-isogeny classes, and the class of its known generator (found by the iso route) is among them."""
+    pari = new_pari(10**9, 38)
+    E = pari.ellinit([int(a) for a in KEY_2DESC.split()])
+    full = gs.isogeny_quartics(pari, E, prune=False)
+    kept = gs.isogeny_quartics(pari, E)
+    assert len(full) == 165 and len(kept) == 54
+    assert {nm for nm, _, _ in kept} <= {nm for nm, _, _ in full}
+    P = [pari("1363658575744269915245/481211365636"), pari("32255274483590255370216495790875/333813437073499384")]
+    assert pari.ellisoncurve(E, P)
+    names = {nm for nm, _, _ in kept}
+    classes = {}
+    for name, e, side, a, b, d in gs._isogeny_classes(pari, E):
+        if side == 0:
+            classes.setdefault(e, []).append((name, a, b, d))
+    for e, cl in classes.items():
+        X = 4 * P[0] - e
+        dp = gs._sqfree(pari, int(pari.numerator(X)) * int(pari.denominator(X)))
+        a, b = cl[0][1], cl[0][2]
+        tors = {1, gs._sqfree(pari, b)}
+        tors |= {gs._sqfree(pari, -pari.polcoef(h, 0)) for h in pari.factor(pari(f"x^2+({a})*x+({b})"))[0]
+                 if int(pari.poldegree(h)) == 1 and pari.polcoef(h, 0) != 0}
+        tors = {gs._sqfree(pari, s * t) for s in tors for t in tors}
+        if dp in tors:
+            continue                                   # P lies in a torsion class here
+        rep = [nm for nm, _, _, d in cl if gs._sqfree(pari, d * dp) in tors]
+        assert rep and rep[0] in names
+
+
+@pytest.mark.skipif(not os.path.exists(gs.DEFAULT_RATPOINTS) and not shutil.which("ratpoints"),
+                    reason="ratpoints not built here")
+def test_second_descent_quartics_find_a_generator_at_small_height(tmp_path):
+    """The reduced second-descent quartics are small (at most 20 digits here, from up to 56) and one has
+    a point below H = 1e4 that maps to a generator; the iso route needed H = 1e5 on this curve."""
+    import queue
+
+    pari = new_pari(10**9, 38)
+    exe = gs.DEFAULT_RATPOINTS if os.path.exists(gs.DEFAULT_RATPOINTS) else shutil.which("ratpoints")
+    E = pari.ellinit([int(a) for a in KEY_2DESC.split()])
+    quartics = gs.second_descent_quartics(pari, E)
+    assert max(len(str(abs(c))) for _, co, _ in quartics for c in co) <= 20
+    t = gs.Table(str(tmp_path / "g.csv"))
+    log = str(tmp_path / "log.jsonl")
+    assert gs.ratpoints_search(pari, 1, 1, KEY_2DESC, 10**4, t, log, set(), exe, queue.Queue(), which="iso2")
+    P = [pari(t.rows[0]["x"]), pari(t.rows[0]["y"])]
+    assert pari.ellisoncurve(E, P) and int(pari.ellorder(E, P)) == 0
+    assert "second 2-isogeny descent" in t.rows[0]["route"]
+    assert abs(float(t.rows[0]["height"]) - 34.688763) < 1e-5
