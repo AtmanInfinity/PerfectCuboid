@@ -122,3 +122,7 @@ and the review or note that uses it. Sources go in `references.bib`.
 ## 2026-12-25 — Cycle 24 novelty review (R-042, R-043, R-044)
 - Scope: proved covering-curve quadratic Chabauty on Cycle 23's generator-ready fibers in 151 <= m <= 250 (R-042), Lean 4 formalization of the E_tr trace-curve reduction (R-043), and deeper primes on m <= 100 (R-044).
 - Verdict: R-042 extension (49 newly excluded fibers above m = 100); R-043 known (formalization of covering-exclusions Section 4.2); R-044 reproduction (2 fibers already settled in Cipollini 2026). Used in `2026-12-25-novelty-review-r042-r044.md`.
+
+## 2026-12-28 — Cycles 26 to 29 governance reconciliation
+- Scope: census overlays in tools/build_status.py after R-046; root counting in src/t2_qc.py and src/cross_qc.py.
+- Verdict: GAP-FOUND. No cycle reports or ledger records for cycles 26-29; 312 counted fibers rest on unproved root counts (kept counted, flagged). Used in `2026-12-28-cycle-26-29-governance.md`.
