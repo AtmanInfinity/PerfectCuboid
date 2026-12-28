@@ -18,6 +18,7 @@ BATCHES = {
     ("", "m151_200"): 36, ("", "m201_250"): 50, ("", "m251_300"): 74,
     ("b", "m201_250"): 2, ("b", "m251_300"): 28,
     ("c", "m101_150"): 1, ("c", "m151_200"): 8, ("c", "m201_250"): 5, ("c", "m251_300"): 8,
+    ("d", "m151_200"): 1, ("d", "m201_250"): 5, ("d", "m251_300"): 6,
 }
 
 
@@ -62,7 +63,7 @@ def test_c30_excluding_rows_pass_both_gates(tag, band):
 
 
 def test_c30_counts(tmp_path):
-    """With the cycle-30 rows (interim): 6,012 of 6,116 settled in 101-200, 9,780 of 10,125 in 201-300."""
+    """With the cycle-30 rows (interim): 6,013 of 6,116 settled in 101-200, 9,791 of 10,125 in 201-300."""
     import subprocess
     import sys
 
@@ -81,4 +82,4 @@ def test_c30_counts(tmp_path):
                 sb = r["settled_by"].strip()
                 closed[band] += bool(sb) and not sb.startswith(("earlier", "conditional", "magma"))
     assert total == {"101-200": 6116, "201-300": 10125}
-    assert closed == {"101-200": 6012, "201-300": 9780}
+    assert closed == {"101-200": 6013, "201-300": 9791}
