@@ -121,3 +121,20 @@ def test_two_adic_class_near_a_root_of_x_prime(pari):
     v(x(R')) is unbounded there but only its sign matters, so the classes are decided, not left undecided."""
     U, V, W = sides(246, 161)
     assert [str(x) for x in W_two_exact(pari, U, V, W)] == ["7", "8"]
+
+
+def test_e2b_point_reads_census_generators(pari):
+    """--generators takes data/census/generators_*.csv rows (minimal-model key) and finds E_2b's point for (32, 15)."""
+    import csv
+    from pathlib import Path
+
+    from h_qc import e2b_point
+
+    f = Path(__file__).resolve().parents[1] / "data/census/generators_c30_32_15_m2_100.csv"
+    with open(f, newline="") as fh:
+        rows = list(csv.DictReader(fh))
+    U, V, W = sides(32, 15)
+    E2 = curves(pari, U, V, W)[4]
+    P = e2b_point(pari, 32, 15, rows)
+    assert P is not None and pari.ellisoncurve(E2, P) and int(pari.ellorder(E2, P)) == 0
+    assert e2b_point(pari, 32, 15, rows[:1]) is None

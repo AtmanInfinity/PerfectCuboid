@@ -21,8 +21,10 @@ curve, of infinite order, saturated below sat_B by ellsaturation). The prime p m
 mod 4 (no Weierstrass disks), p < sat_B and #E_i(F_p) free of primes >= sat_B (checked). A fiber counts as excluded only
 when no label survives.
 
-usage: PYTHONPATH=src python3 src/h_qc.py JOBS.csv OUT.csv --generators GENS.csv [--processes N] [--deadline S]
-  JOBS.csv: m, n, p.  GENS.csv: m, n, curve (e2a or e2b), x, y on the models of h_qc_localsets.curves.
+usage: PYTHONPATH=src python3 src/h_qc.py JOBS.csv OUT.csv --generators GENS.csv [GENS.csv ...] [--processes N]
+                                          [--deadline S]
+  JOBS.csv: m, n, p.  GENS.csv: the format of data/census/generators_*.csv (m, n, curve = a-invariants of the minimal
+  model, x, y on it, height, route); the row whose curve is E_2b's minimal model is used, other rows are ignored.
 Output: one CSV row per job (resumable; OUT.log.jsonl as for every run_resumable script).
 """
 import argparse
@@ -369,10 +371,26 @@ def prove(pari, m, n, p, P2, sat_B=200, prec=30, n_terms=18, ell_max=5000, max_p
 GENS = {}
 
 
+def e2b_point(pari, m, n, rows):
+    """The point of infinite order on E_2b (model of h_qc_localsets.curves) from generators rows of fiber (m, n),
+    whose curve column holds the a-invariants of a minimal model; None if no row is on E_2b's minimal model."""
+    U, V, W = sides(m, n)
+    E2 = curves(pari, U, V, W)[4]
+    E2m, ch = pari("(e)->my(v); my(f = ellminimalmodel(e, &v)); [f, v]")(E2)
+    key = " ".join(str(int(a)) for a in E2m[:5])
+    for r in rows:
+        if " ".join(r["curve"].split()) == key:
+            return pari.ellchangepointinv(pari(f"[{r['x']}, {r['y']}]"), ch)
+    return None
+
+
 def _work(job):
     m, n, p = job
     pari = new_pari(3 * 10**9, 38)
-    return prove(pari, m, n, p, pari(GENS[(m, n)]))
+    P2 = e2b_point(pari, m, n, GENS[(m, n)])
+    if P2 is None:
+        raise ValueError("no generators row on the minimal model of E_2b")
+    return prove(pari, m, n, p, P2)
 
 
 def _on_timeout(job, kind):
@@ -384,14 +402,14 @@ def main(argv=None):
     a = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     a.add_argument("jobs")
     a.add_argument("out")
-    a.add_argument("--generators", required=True)
+    a.add_argument("--generators", required=True, nargs="+")
     a.add_argument("--processes", type=int, default=1)
     a.add_argument("--deadline", type=int, default=3600)
     x = a.parse_args(argv)
-    with open(x.generators, newline="") as fh:
-        for r in csv.DictReader(fh):
-            if r["curve"] == "e2b":
-                GENS[(int(r["m"]), int(r["n"]))] = f"[{r['x']}, {r['y']}]"
+    for g in x.generators:
+        with open(g, newline="") as fh:
+            for r in csv.DictReader(fh):
+                GENS.setdefault((int(r["m"]), int(r["n"])), []).append(r)
     with open(x.jobs, newline="") as fh:
         jobs = [(int(r["m"]), int(r["n"]), int(r["p"])) for r in csv.DictReader(fh) if (int(r["m"]), int(r["n"])) in GENS]
     run_resumable(jobs, ("m", "n", "p"), _work, x.out, FIELDS, processes=x.processes, deadline=x.deadline,
