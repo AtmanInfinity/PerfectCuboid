@@ -1,7 +1,7 @@
 ---
 type: DatasetCatalog
 title: Perfect Cuboid Frictionless Data Package
-description: Frictionless Data Package indexing 174 tabular census, Euler-brick, and certified L-value
+description: Frictionless Data Package indexing 176 tabular census, Euler-brick, and certified L-value
   CSV files with column schemas.
 resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json
 status: stable
@@ -16,20 +16,20 @@ generated:
 verified:
 - by: process:frictionless-validate
   at: '2026-12-25'
-  x-pc-outcome: validated 174 resources
+  x-pc-outcome: validated 176 resources
 sources:
 - id: datapackage
   title: Frictionless Data Package
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json
   x-pc-path: data/datapackage.json
-  x-pc-sha256: d0c87850717c71703b400471652822d26efea95e2edf8afce1506284e7ce05c5
+  x-pc-sha256: efa443771d59d4d6a66f04a47422d53f8120e2cba0e9cc04b560da862b1fa551
 x-pc-scientific-status: COMPUTATIONAL
-x-pc-resource-count: 174
+x-pc-resource-count: 176
 ---
 
 # Perfect Cuboid Frictionless Data Package
 
-Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/datapackage.json) (SHA-256 `d0c87850717c7170...`; data license `CC0-1.0`, except the LMFDB-derived tables (`CC-BY-SA-4.0`) and the raw Magma replies (`CC-BY-4.0`), as `REUSE.toml` states).
+Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/datapackage.json) (SHA-256 `efa443771d59d4d6...`; data license `CC0-1.0`, except the LMFDB-derived tables (`CC-BY-SA-4.0`) and the raw Magma replies (`CC-BY-4.0`), as `REUSE.toml` states).
 
 | Resource | Path | Format |
 | --- | --- | --- |
@@ -207,5 +207,7 @@ Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity
 | `covering_qc_q2_c30_m251_300` | `data/census/covering_qc_q2_c30_m251_300.jsonl` | `jsonl` |
 | `generators_c30_m251_300` | `data/census/generators_c30_m251_300.csv` | `csv` |
 | `covering_qc_c30_m251_300_jobs` | `data/census/jobs/covering_qc_c30_m251_300.csv` | `csv` |
+| `cross_qc_e2b_c30_32_15_m2_100` | `data/census/cross_qc_e2b_c30_32_15_m2_100.csv` | `csv` |
+| `generators_c30_32_15_m2_100` | `data/census/generators_c30_32_15_m2_100.csv` | `csv` |
 
 See also [Results Ledger](results-ledger.md) and [Bundle Index](../index.md).

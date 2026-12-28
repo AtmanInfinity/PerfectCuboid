@@ -608,6 +608,12 @@
           "@id": "data/census/jobs/covering_qc_c30_m251_300.csv"
         },
         {
+          "@id": "data/census/cross_qc_e2b_c30_32_15_m2_100.csv"
+        },
+        {
+          "@id": "data/census/generators_c30_32_15_m2_100.csv"
+        },
+        {
           "@id": "src/fiber_status.py"
         },
         {
@@ -671,7 +677,7 @@
       "@id": "data/datapackage.json",
       "@type": "File",
       "name": "Frictionless Data Package Descriptor",
-      "description": "Column schemas, keys, and constraints for 174 tabular datasets.",
+      "description": "Column schemas, keys, and constraints for 176 tabular datasets.",
       "encodingFormat": "application/json",
       "conformsTo": {
         "@id": "https://datapackage.org/"
@@ -680,7 +686,7 @@
       "license": {
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "sha256": "d0c87850717c71703b400471652822d26efea95e2edf8afce1506284e7ce05c5"
+      "sha256": "efa443771d59d4d6a66f04a47422d53f8120e2cba0e9cc04b560da862b1fa551"
     },
     {
       "@id": "site/provenance/prov.jsonld",
@@ -707,7 +713,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "05d4d807f191d24e88866b8a718347c68542af5fa68c194f896871043d6b9133"
+      "sha256": "bbf6e3f7bf895de4f480a1cf655359d53fbaf1f095bf4252ab50b3878e816385"
     },
     {
       "@id": "codemeta.json",
@@ -2835,6 +2841,30 @@
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "a076ae859f9634307d13929125c73e58d16ed8abbb8def0ee6ca39c623d3a773"
+    },
+    {
+      "@id": "data/census/cross_qc_e2b_c30_32_15_m2_100.csv",
+      "@type": "File",
+      "name": "cross_qc_e2b_c30_32_15_m2_100",
+      "description": "Cycle 30. Cross-curve quadratic Chabauty on (32, 15), src/cross_qc.py mode cross_2b (E_- with E_2b, docs/math/cross-2b-qc.md), one row per QC prime (sieve to 20,000): no survivors at p = 83. Not used in any count: the root counts come from truncated series without proved tail bounds.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/cross_qc_e2b_c30_32_15_m2_100.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "194c5c4505163cfff95540ffb9157f6eb46f4e18c104251b051614b873cb6f50"
+    },
+    {
+      "@id": "data/census/generators_c30_32_15_m2_100.csv",
+      "@type": "File",
+      "name": "generators_c30_32_15_m2_100",
+      "description": "Cycle 30 generators for (32, 15): E_- (PARI ellrank) and E_2b (Magma 2.30-1 TwoDescent on a 2-isogenous curve, mapped back), each checked on its minimal model and 100-saturated in PARI. Used by cross_qc_e2b_c30_32_15_m2_100.csv.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/generators_c30_32_15_m2_100.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "6bf5c06aa75dee7f53da83983eafb36939c28ef54d1e5aea6d41505084b21c17"
     },
     {
       "@id": "src/fiber_status.py",

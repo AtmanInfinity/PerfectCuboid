@@ -13020,6 +13020,203 @@
           "doubleQuote": true
         }
       }
+    },
+    {
+      "name": "cross_qc_e2b_c30_32_15_m2_100",
+      "type": "table",
+      "path": "census/cross_qc_e2b_c30_32_15_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Cycle 30. Cross-curve quadratic Chabauty on (32, 15), src/cross_qc.py mode cross_2b (E_- with E_2b, docs/math/cross-2b-qc.md), one row per QC prime (sieve to 20,000): no survivors at p = 83. Not used in any count: the root counts come from truncated series without proved tail bounds.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "mode",
+            "type": "string"
+          },
+          {
+            "name": "pair",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "targets",
+            "type": "integer"
+          },
+          {
+            "name": "raw_roots",
+            "type": "integer"
+          },
+          {
+            "name": "init_surv",
+            "type": "integer"
+          },
+          {
+            "name": "final_M1",
+            "type": "integer"
+          },
+          {
+            "name": "final_M2",
+            "type": "integer"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "p"
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "generators_c30_32_15_m2_100",
+      "type": "table",
+      "path": "census/generators_c30_32_15_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Cycle 30 generators for (32, 15): E_- (PARI ellrank) and E_2b (Magma 2.30-1 TwoDescent on a 2-isogenous curve, mapped back), each checked on its minimal model and 100-saturated in PARI. Used by cross_qc_e2b_c30_32_15_m2_100.csv.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string",
+            "description": "a-invariants a1 a2 a3 a4 a6 of the minimal model",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "x",
+            "type": "string",
+            "description": "x-coordinate (rational)",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "y",
+            "type": "string",
+            "description": "y-coordinate (rational)",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "height",
+            "type": "number",
+            "description": "canonical height (PARI ellheight)",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "route",
+            "type": "string",
+            "description": "program and search that found the point",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "curve"
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
     }
   ],
   "name": "perfect-cuboid-data",

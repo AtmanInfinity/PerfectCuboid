@@ -115,9 +115,10 @@ def git_dates(files: list[str], repo_root: Path) -> dict[str, str]:
     return out
 
 
-# Rows whose exclusions no code in the repository can reproduce: listed as tried, not counted as
-# closures (the (e_minus, e2b) pairing behind (32, 15) has no implementation in src/).
-UNREPRODUCED_SOURCES = {"cross_qc_e2b_c27_32_15_m2_100.csv"}
+# Rows not counted as closures, listed as tried: the cycle-27 (e_minus, e2b) run behind (32, 15), which
+# no code in src/ reproduces, and its cycle-30 rerun with src/cross_qc.py, whose root counts are not
+# proved complete (truncated series; see tools/build_status.py).
+UNREPRODUCED_SOURCES = {"cross_qc_e2b_c27_32_15_m2_100.csv", "cross_qc_e2b_c30_32_15_m2_100.csv"}
 
 
 def classify_file(path: str) -> tuple[str | None, bool]:

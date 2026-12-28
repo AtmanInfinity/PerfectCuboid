@@ -1,0 +1,5 @@
+m,n,mode,pair,p,prec,terms,sat_B,effort,targets,raw_roots,init_surv,final_M1,final_M2,final_surv,sieve_primes,seconds,excluded,note
+32,15,cross_2b,e_minus_e2b,19,14,18,100,0,290304,551396,92224,144400,103968,2,11 13 59 163 167 307 311 313 367 5653 17093,753.69,False,cycle30_cross_2b_survivors
+32,15,cross_2b,e_minus_e2b,59,14,18,100,0,290304,1141444,2661888,111392,111392,304,11 13 19 463 491 919,1199.34,False,cycle30_cross_2b_survivors
+32,15,cross_2b,e_minus_e2b,67,14,18,100,0,290304,571712,1143040,125692,179560,344,11 13 19 1061 1063,731.23,False,cycle30_cross_2b_survivors
+32,15,cross_2b,e_minus_e2b,83,14,18,100,0,290304,573356,875392,165336,165336,0,11 13 1283 1307 1409 1483,427.19,True,cycle30_cross_2b
