@@ -39,6 +39,8 @@ METHODS = [
     "covering_qc",
     "t2_qc",
     "cross_qc",
+    "h_qc",
+    "theta4",
     "lcert",
     "magma_4descent",
 ]
@@ -52,6 +54,8 @@ METHOD_LABELS = {
     "covering_qc": "Covering QC (proved)",
     "t2_qc": "T² QC + MW sieve",
     "cross_qc": "CrossQC / DualT2QC",
+    "h_qc": "QC on H (E₂ₐ × E₂ᵦ)",
+    "theta4": "Fisher Θ₄ rank 0",
     "lcert": "Certified L(E,1)≠0",
     "magma_4descent": "Magma 4-descent (cond.)",
 }
@@ -65,6 +69,8 @@ METHOD_COLORS = {
     "covering_qc": "#16a34a",
     "t2_qc": "#ca8a04",
     "cross_qc": "#ea580c",
+    "h_qc": "#b45309",
+    "theta4": "#0f766e",
     "lcert": "#db2777",
     "magma_4descent": "#9333ea",
 }
@@ -146,6 +152,10 @@ def classify_file(path: str) -> tuple[str | None, bool]:
         return "cross_qc", False
     if name.startswith("t2_qc_"):
         return "t2_qc", False
+    if name.startswith("h_qc_"):
+        return "h_qc", False
+    if name.startswith("fisher_theta4_") and name.endswith(".csv"):
+        return "theta4", False
     if name.startswith("magma_descent_"):
         return "magma_4descent", False
     return None, False
@@ -277,6 +287,20 @@ def parse_row(method: str, withdrawn: bool, r: dict[str, str], src: str, date: s
             else:
                 status, reason = "failed", (r.get("note") or "not_certified")[:40]
         detail = f"{r.get('curve','')} terms={r.get('terms','')}"
+
+    elif method == "h_qc":
+        note = (r.get("note") or "").strip()
+        if _b(r.get("excluded")):
+            status, reason = "succeeded", "excluded"
+        else:
+            status, reason = ("timeout", "timeout") if "timeout" in note.lower() else ("failed", note[:40] or f"surv={r.get('final_surv', '?')}")
+        detail = f"p={r.get('p', '')} surv={r.get('final_surv', '')}"
+
+    elif method == "theta4":
+        ok = (r.get("status") == "ok" and r.get("theta4") == "1" and r.get("rank_bound") == "0"
+              and r.get("torsion") == r.get("required_torsion"))
+        status, reason = ("succeeded", "rank0_theta4") if ok else ("failed", (r.get("status") or "")[:40])
+        detail = f"{r.get('curve', '')} places={r.get('places', '')}"
 
     elif method == "magma_4descent":
         st = (r.get("status") or "").strip().lower()

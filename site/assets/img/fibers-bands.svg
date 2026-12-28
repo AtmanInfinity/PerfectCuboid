@@ -38,17 +38,17 @@ z
    </g>
    <g id="patch_3">
     <path d="M 96.149844 274.390125 
-L 320.596203 274.390125 
-L 320.596203 219.527224 
+L 320.647075 274.390125 
+L 320.647075 219.527224 
 L 96.149844 219.527224 
 z
 " clip-path="url(#p530a266c14)" style="fill: #3d7fb0; stroke: #1d2433; stroke-width: 0.6; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
-    <path d="M 320.596203 274.390125 
+    <path d="M 320.647075 274.390125 
 L 327.667382 274.390125 
 L 327.667382 219.527224 
-L 320.596203 219.527224 
+L 320.647075 219.527224 
 z
 " clip-path="url(#p530a266c14)" style="stroke: #1d2433; stroke-width: 0.6; stroke-linejoin: miter"/>
    </g>
@@ -78,19 +78,11 @@ z
    </g>
    <g id="patch_8">
     <path d="M 96.149844 97.413026 
-L 199.826562 97.413026 
-L 199.826562 42.550125 
+L 199.928305 97.413026 
+L 199.928305 42.550125 
 L 96.149844 42.550125 
 z
 " clip-path="url(#p530a266c14)" style="fill: #3d7fb0; stroke: #1d2433; stroke-width: 0.6; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_9">
-    <path d="M 199.826562 97.413026 
-L 199.928305 97.413026 
-L 199.928305 42.550125 
-L 199.826562 42.550125 
-z
-" clip-path="url(#p530a266c14)" style="fill: #e6a03c; stroke: #1d2433; stroke-width: 0.6; stroke-linejoin: miter"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
@@ -212,24 +204,24 @@ L -3.5 0
      </g>
     </g>
    </g>
-   <g id="patch_10">
+   <g id="patch_9">
     <path d="M 96.149844 285.982125 
 L 96.149844 30.958125 
 " style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="patch_11">
+   <g id="patch_10">
     <path d="M 96.149844 285.982125 
 L 765.749844 285.982125 
 " style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_12">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="208.373023" y="249.556331" transform="rotate(-0 208.373023 249.556331)">4,412</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="208.398459" y="249.556331" transform="rotate(-0 208.398459 249.556331)">4,413</text>
    </g>
    <g id="text_13">
     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1d2433" x="469.447075" y="249.556331" transform="rotate(-0 469.447075 249.556331)">5,574</text>
    </g>
    <g id="text_14">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1d2433" x="616.377536" y="249.556721" transform="rotate(-0 616.377536 249.556721)">96.9 % of the 4,551 computed</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1d2433" x="616.377536" y="249.556721" transform="rotate(-0 616.377536 249.556721)">97.0 % of the 4,551 computed</text>
    </g>
    <g id="text_15">
     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="249.070459" y="161.067781" transform="rotate(-0 249.070459 161.067781)">6,012</text>
@@ -238,16 +230,16 @@ L 765.749844 285.982125
     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1d2433" x="410.39306" y="161.068172" transform="rotate(-0 410.39306 161.068172)">98.3 % of the 6,116 computed</text>
    </g>
    <g id="text_17">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="147.988203" y="72.579232" transform="rotate(-0 147.988203 72.579232)">2,038</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="148.039075" y="72.579232" transform="rotate(-0 148.039075 72.579232)">2,040</text>
    </g>
    <g id="text_18">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1d2433" x="200.96609" y="72.579622" transform="rotate(-0 200.96609 72.579622)">99.9 % re-proved here</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1d2433" x="200.96609" y="72.579622" transform="rotate(-0 200.96609 72.579622)">100.0 % re-proved here</text>
    </g>
    <g id="text_19">
     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1d2433" x="96.149844" y="24.958125" transform="rotate(-0 96.149844 24.958125)">The census in bands of 100 values of m</text>
    </g>
    <g id="legend_1">
-    <g id="patch_12">
+    <g id="patch_11">
      <path d="M 116.079219 358.685842 
 L 136.079219 358.685842 
 L 136.079219 351.685842 
@@ -258,7 +250,7 @@ z
     <g id="text_20">
      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1d2433" x="144.079219" y="358.685842" transform="rotate(-0 144.079219 358.685842)">shown empty (2–100: re-proved here)</text>
     </g>
-    <g id="patch_13">
+    <g id="patch_12">
      <path d="M 353.640156 358.685842 
 L 373.640156 358.685842 
 L 373.640156 351.685842 
@@ -269,7 +261,7 @@ z
     <g id="text_21">
      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1d2433" x="381.640156" y="358.685842" transform="rotate(-0 381.640156 358.685842)">2–100: earlier work only</text>
     </g>
-    <g id="patch_14">
+    <g id="patch_13">
      <path d="M 522.557344 358.685842 
 L 542.557344 358.685842 
 L 542.557344 351.685842 
@@ -280,7 +272,7 @@ z
     <g id="text_22">
      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1d2433" x="550.557344" y="358.685842" transform="rotate(-0 550.557344 358.685842)">open</text>
     </g>
-    <g id="patch_15">
+    <g id="patch_14">
      <path d="M 595.515156 358.685842 
 L 615.515156 358.685842 
 L 615.515156 351.685842 

@@ -39,7 +39,7 @@ ORDER = [
     ("pair L-values", lambda t: t.startswith("pair_") and t.endswith("_Lcert"), "#999933"),
     ("covering descent", lambda t: t.startswith("covering_") and not t.endswith("_Lcert") and not t.startswith("covering_qc_"), "#ddcc77"),
     ("covering L-values", lambda t: t.startswith("covering_") and t.endswith("_Lcert"), "#cc6677"),
-    ("quadratic Chabauty", lambda t: t.startswith(("covering_qc", "t2_qc", "cross_qc", "dual_t2_qc", "cross_2b_qc")), "#882255"),
+    ("quadratic Chabauty", lambda t: t.startswith(("covering_qc", "t2_qc", "cross_qc", "dual_t2_qc", "cross_2b_qc", "h_qc")), "#882255"),
 ]
 INK = "#1d2433"
 OPEN = "#000000"

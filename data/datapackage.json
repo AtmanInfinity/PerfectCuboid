@@ -4551,6 +4551,952 @@
       }
     },
     {
+      "name": "h_qc_c30c_32_15_m2_100",
+      "type": "table",
+      "path": "census/h_qc_c30c_32_15_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Cycle 30 (interim). Quadratic Chabauty on the genus-2 quotient H of the fiber curve (src/h_qc.py, docs/math/h-quotient-qc.md) for (32, 15) at p = 19, 43, 59: 3 rows, all excluded, proved root counts.",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "p",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 7
+            },
+            "description": "QC prime, 3 mod 4, good and ordinary for E_2a and E_2b"
+          },
+          {
+            "name": "prec",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "terms",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "sat_B",
+            "type": "integer",
+            "constraints": {
+              "minimum": 2
+            }
+          },
+          {
+            "name": "targets",
+            "type": "string",
+            "description": "number of target values for rho_1 and rho_2"
+          },
+          {
+            "name": "roots",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            },
+            "description": "roots counted, with proved counts, over all residue disks"
+          },
+          {
+            "name": "candidates",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            },
+            "description": "labels (k1 mod M1, torsion, k2 mod M2, torsion) of the roots"
+          },
+          {
+            "name": "M1",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "M2",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "final_surv",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            },
+            "description": "sieve survivors"
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string",
+            "description": "primes used by the Mordell-Weil sieve"
+          },
+          {
+            "name": "seconds",
+            "type": "number",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "excluded",
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "p"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m2_100",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "h_qc_c30c_m201_250",
+      "type": "table",
+      "path": "census/h_qc_c30c_m201_250.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Cycle 30 (interim). Quadratic Chabauty on the genus-2 quotient H of the fiber curve (src/h_qc.py, docs/math/h-quotient-qc.md) in 201 <= m <= 250: 1 row, (246, 161) at p = 43, excluded, proved root counts.",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 201,
+              "maximum": 250
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "p",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 7
+            },
+            "description": "QC prime, 3 mod 4, good and ordinary for E_2a and E_2b"
+          },
+          {
+            "name": "prec",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "terms",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "sat_B",
+            "type": "integer",
+            "constraints": {
+              "minimum": 2
+            }
+          },
+          {
+            "name": "targets",
+            "type": "string",
+            "description": "number of target values for rho_1 and rho_2"
+          },
+          {
+            "name": "roots",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            },
+            "description": "roots counted, with proved counts, over all residue disks"
+          },
+          {
+            "name": "candidates",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            },
+            "description": "labels (k1 mod M1, torsion, k2 mod M2, torsion) of the roots"
+          },
+          {
+            "name": "M1",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "M2",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "final_surv",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            },
+            "description": "sieve survivors"
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string",
+            "description": "primes used by the Mordell-Weil sieve"
+          },
+          {
+            "name": "seconds",
+            "type": "number",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "excluded",
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "p"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m151_250",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "h_qc_c30c_32_15_m2_100_jobs",
+      "type": "table",
+      "path": "census/jobs/h_qc_c30c_32_15_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Cycle 30 (interim): the job list (m, n, p) run by src/h_qc.py for h_qc_c30c_32_15_m2_100.csv.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "p",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 3
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "p"
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "h_qc_c30c_m201_250_jobs",
+      "type": "table",
+      "path": "census/jobs/h_qc_c30c_m201_250.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Cycle 30 (interim): the job list (m, n, p) run by src/h_qc.py for h_qc_c30c_m201_250.csv.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 201,
+              "maximum": 250
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "p",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 3
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "p"
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "generators_h_qc_c30_m201_250",
+      "type": "table",
+      "path": "census/generators_h_qc_c30_m201_250.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Cycle 30 (interim): the E_2b generator used by src/h_qc.py for (246, 161) (worker C's search; checked and saturated in PARI).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 201,
+              "maximum": 250
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string",
+            "description": "a-invariants a1 a2 a3 a4 a6 of the minimal model",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "x",
+            "type": "string",
+            "description": "x-coordinate (rational)",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "y",
+            "type": "string",
+            "description": "y-coordinate (rational)",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "height",
+            "type": "number",
+            "description": "canonical height (PARI ellheight)",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "route",
+            "type": "string",
+            "description": "program and search that found the point",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "curve"
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "generators_cross_c30_m2_300",
+      "type": "table",
+      "path": "census/generators_cross_c30_m2_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Cycle 30 (interim): the two generators of the proved cross_qc rerun that came from worker G's merged generator table rather than the rerun's own seeded search.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string",
+            "description": "a-invariants a1 a2 a3 a4 a6 of the minimal model",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "x",
+            "type": "string",
+            "description": "x-coordinate (rational)",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "y",
+            "type": "string",
+            "description": "y-coordinate (rational)",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "height",
+            "type": "number",
+            "description": "canonical height (PARI ellheight)",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "route",
+            "type": "string",
+            "description": "program and search that found the point",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "curve"
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "cross_qc_proved_c30_m2_300",
+      "type": "table",
+      "path": "census/cross_qc_proved_c30_m2_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Cycle 30 (interim): proved-root-count rerun (src/cross_qc_proved.py, docs/math/cross-qc-root-counts.md) of every excluding cross_qc row counted in cycles 26-29, plus (32, 15) cross_2b; each row keeps its original settings. 29 of 31 excluded; (32, 15) is not (settled by h_qc instead) and (131, 96) is not at ell 4000 (see cross_qc_proved_c30_131_96_m101_150).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "mode",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "cross",
+                "cross_e2b",
+                "dual_t2"
+              ]
+            }
+          },
+          {
+            "name": "pair",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "e_minus_e2b",
+                "e_minus_uv",
+                "e_minus_uw",
+                "e_minus_vw",
+                "e_plus_uv",
+                "e_plus_uw",
+                "e_plus_vw",
+                "uv_e2b",
+                "uw_e2b"
+              ]
+            }
+          },
+          {
+            "name": "p",
+            "type": "integer",
+            "constraints": {
+              "minimum": 3
+            }
+          },
+          {
+            "name": "prec",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "terms",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "sat_B",
+            "type": "integer",
+            "constraints": {
+              "minimum": 2
+            }
+          },
+          {
+            "name": "effort",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "ell_max",
+            "type": "integer",
+            "description": "upper end of the sieve primes",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "M1",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "M2",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "candidates_old",
+            "type": "integer",
+            "description": "candidates from the old root finder (src/covering_qc.py)",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "candidates",
+            "type": "integer",
+            "description": "candidates from the proved root counts",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "same_as_old",
+            "type": "boolean"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer",
+            "description": "sieve survivors",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string",
+            "description": "Mordell-Weil sieve primes used, space-separated."
+          },
+          {
+            "name": "seconds",
+            "type": "number",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "excluded",
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "mode",
+          "pair"
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "cross_qc_proved_c30_131_96_m101_150",
+      "type": "table",
+      "path": "census/cross_qc_proved_c30_131_96_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Cycle 30 (interim): (131, 96) e_minus_uw at p = 67 rerun with --ell-max 60000: excluded (the sieve prime 7019 clears the 192 labels left at ell 4000).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "mode",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "cross",
+                "cross_e2b",
+                "dual_t2"
+              ]
+            }
+          },
+          {
+            "name": "pair",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "e_minus_e2b",
+                "e_minus_uv",
+                "e_minus_uw",
+                "e_minus_vw",
+                "e_plus_uv",
+                "e_plus_uw",
+                "e_plus_vw",
+                "uv_e2b",
+                "uw_e2b"
+              ]
+            }
+          },
+          {
+            "name": "p",
+            "type": "integer",
+            "constraints": {
+              "minimum": 3
+            }
+          },
+          {
+            "name": "prec",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "terms",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "sat_B",
+            "type": "integer",
+            "constraints": {
+              "minimum": 2
+            }
+          },
+          {
+            "name": "effort",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "ell_max",
+            "type": "integer",
+            "description": "upper end of the sieve primes",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "M1",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "M2",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "candidates_old",
+            "type": "integer",
+            "description": "candidates from the old root finder (src/covering_qc.py)",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "candidates",
+            "type": "integer",
+            "description": "candidates from the proved root counts",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "same_as_old",
+            "type": "boolean"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer",
+            "description": "sieve survivors",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string",
+            "description": "Mordell-Weil sieve primes used, space-separated."
+          },
+          {
+            "name": "seconds",
+            "type": "number",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "excluded",
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "mode",
+          "pair"
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
       "name": "open_invariants_m101_150",
       "type": "table",
       "path": "census/open_invariants_m101_150.csv",

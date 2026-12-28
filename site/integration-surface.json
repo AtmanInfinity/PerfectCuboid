@@ -22,7 +22,7 @@
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "40fa3dcaaac3bfeb916e7b0a9cc0121b863fe94160a0cda390b608c5d93b6626"
+      "sha256": "60126236ef2be7f1161b805c711b65ce23871711a1e0a057640269e92e37e6a1"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
@@ -32,7 +32,7 @@
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "46a31674be31e428ad5c1c22d23439e3b059c08584c3fad52a525881ff6c3c5a"
+      "sha256": "59492901b4ae379c2d0afd33d371eaa98e6f398fe4a90df69b6159ddca4ea6a6"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -308,8 +308,8 @@
   ],
   "datasets": {
     "datapackage_path": "data/datapackage.json",
-    "datapackage_sha256": "facafec6486308f6fa796721d600e43eab1fdf092b73637151fdd9288c590fac",
-    "count": 203,
+    "datapackage_sha256": "abc1f722e9fc21c03b707d51cb39a8652d4722d15077618d9e17e98935a28af3",
+    "count": 211,
     "resources": [
       {
         "name": "excluded_fibers_m101_150",
@@ -583,6 +583,62 @@
         "format": "csv",
         "sha256": "439e47b722fb29d469ec65228297e4c37c52c806a583026ebf78b07d6a1ba22a",
         "description": "Cycle 30 (interim): the one pair-curve generator of the t2 proved rerun that came from worker G's merged generator table rather than from the rerun's own seeded search."
+      },
+      {
+        "name": "h_qc_c30c_32_15_m2_100",
+        "path": "data/census/h_qc_c30c_32_15_m2_100.csv",
+        "format": "csv",
+        "sha256": "ac9e9d0f966280cbe174f31fe1836897e3bfd41c3aab8803c95fc7fb2a3050fe",
+        "description": "Cycle 30 (interim). Quadratic Chabauty on the genus-2 quotient H of the fiber curve (src/h_qc.py, docs/math/h-quotient-qc.md) for (32, 15) at p = 19, 43, 59: 3 rows, all excluded, proved root counts."
+      },
+      {
+        "name": "h_qc_c30c_m201_250",
+        "path": "data/census/h_qc_c30c_m201_250.csv",
+        "format": "csv",
+        "sha256": "0841909bf57e4654a32d0ccb77ab442e4384baeb150641f8c2e853456013b098",
+        "description": "Cycle 30 (interim). Quadratic Chabauty on the genus-2 quotient H of the fiber curve (src/h_qc.py, docs/math/h-quotient-qc.md) in 201 <= m <= 250: 1 row, (246, 161) at p = 43, excluded, proved root counts."
+      },
+      {
+        "name": "h_qc_c30c_32_15_m2_100_jobs",
+        "path": "data/census/jobs/h_qc_c30c_32_15_m2_100.csv",
+        "format": "csv",
+        "sha256": "83e437460f2f1b650ae2fdf0a395b2a6930ae60448f5b9c0dbc5aa282fe29f55",
+        "description": "Cycle 30 (interim): the job list (m, n, p) run by src/h_qc.py for h_qc_c30c_32_15_m2_100.csv."
+      },
+      {
+        "name": "h_qc_c30c_m201_250_jobs",
+        "path": "data/census/jobs/h_qc_c30c_m201_250.csv",
+        "format": "csv",
+        "sha256": "f110fa497565e6c0519ca3612bece302ef151e205d4392fc7645ef6dc5a4b071",
+        "description": "Cycle 30 (interim): the job list (m, n, p) run by src/h_qc.py for h_qc_c30c_m201_250.csv."
+      },
+      {
+        "name": "generators_h_qc_c30_m201_250",
+        "path": "data/census/generators_h_qc_c30_m201_250.csv",
+        "format": "csv",
+        "sha256": "a6d14be689faeb3a64795f703f2739e6164d4d4674a1562ddd8fc4a98ca56410",
+        "description": "Cycle 30 (interim): the E_2b generator used by src/h_qc.py for (246, 161) (worker C's search; checked and saturated in PARI)."
+      },
+      {
+        "name": "generators_cross_c30_m2_300",
+        "path": "data/census/generators_cross_c30_m2_300.csv",
+        "format": "csv",
+        "sha256": "1c10e7da043a7aaa1211963d0776adeeadf978b3caad8785930e5e6dd0e5d508",
+        "description": "Cycle 30 (interim): the two generators of the proved cross_qc rerun that came from worker G's merged generator table rather than the rerun's own seeded search."
+      },
+      {
+        "name": "cross_qc_proved_c30_m2_300",
+        "path": "data/census/cross_qc_proved_c30_m2_300.csv",
+        "format": "csv",
+        "sha256": "4f483a6328b0c74586be1f9544a2813cea0df5b96e444ee8e7c3b6abb27371cd",
+        "description": "Cycle 30 (interim): proved-root-count rerun (src/cross_qc_proved.py, docs/math/cross-qc-root-counts.md) of every excluding cross_qc row counted in cycles 26-29, plus (32, 15) cross_2b; each row keeps its original settings. 29 of 31 excluded; (32, 15) is not (settled by h_qc instead) and (131, 96) is not at ell 4000 (see cross_qc_proved_c30_131_96_m101_150)."
+      },
+      {
+        "name": "cross_qc_proved_c30_131_96_m101_150",
+        "path": "data/census/cross_qc_proved_c30_131_96_m101_150.csv",
+        "format": "csv",
+        "sha256": "9d50111c43b44f932b51118dc391c67b51750fd25e87c81a19f0bcb23b1b8e5b",
+        "description": "Cycle 30 (interim): (131, 96) e_minus_uw at p = 67 rerun with --ell-max 60000: excluded (the sieve prime 7019 clears the 192 labels left at ell 4000)."
       },
       {
         "name": "open_invariants_m101_150",

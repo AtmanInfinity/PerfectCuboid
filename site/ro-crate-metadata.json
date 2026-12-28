@@ -203,6 +203,30 @@
           "@id": "data/census/generators_t2_c30_m2_300.csv"
         },
         {
+          "@id": "data/census/h_qc_c30c_32_15_m2_100.csv"
+        },
+        {
+          "@id": "data/census/h_qc_c30c_m201_250.csv"
+        },
+        {
+          "@id": "data/census/jobs/h_qc_c30c_32_15_m2_100.csv"
+        },
+        {
+          "@id": "data/census/jobs/h_qc_c30c_m201_250.csv"
+        },
+        {
+          "@id": "data/census/generators_h_qc_c30_m201_250.csv"
+        },
+        {
+          "@id": "data/census/generators_cross_c30_m2_300.csv"
+        },
+        {
+          "@id": "data/census/cross_qc_proved_c30_m2_300.csv"
+        },
+        {
+          "@id": "data/census/cross_qc_proved_c30_131_96_m101_150.csv"
+        },
+        {
           "@id": "data/census/open_invariants_m101_150.csv"
         },
         {
@@ -758,7 +782,7 @@
       "@id": "data/datapackage.json",
       "@type": "File",
       "name": "Frictionless Data Package Descriptor",
-      "description": "Column schemas, keys, and constraints for 203 tabular datasets.",
+      "description": "Column schemas, keys, and constraints for 211 tabular datasets.",
       "encodingFormat": "application/json",
       "conformsTo": {
         "@id": "https://datapackage.org/"
@@ -767,7 +791,7 @@
       "license": {
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "sha256": "facafec6486308f6fa796721d600e43eab1fdf092b73637151fdd9288c590fac"
+      "sha256": "abc1f722e9fc21c03b707d51cb39a8652d4722d15077618d9e17e98935a28af3"
     },
     {
       "@id": "site/provenance/prov.jsonld",
@@ -794,7 +818,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "40fa3dcaaac3bfeb916e7b0a9cc0121b863fe94160a0cda390b608c5d93b6626"
+      "sha256": "60126236ef2be7f1161b805c711b65ce23871711a1e0a057640269e92e37e6a1"
     },
     {
       "@id": "codemeta.json",
@@ -1302,6 +1326,102 @@
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "439e47b722fb29d469ec65228297e4c37c52c806a583026ebf78b07d6a1ba22a"
+    },
+    {
+      "@id": "data/census/h_qc_c30c_32_15_m2_100.csv",
+      "@type": "File",
+      "name": "h_qc_c30c_32_15_m2_100",
+      "description": "Cycle 30 (interim). Quadratic Chabauty on the genus-2 quotient H of the fiber curve (src/h_qc.py, docs/math/h-quotient-qc.md) for (32, 15) at p = 19, 43, 59: 3 rows, all excluded, proved root counts.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/h_qc_c30c_32_15_m2_100.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "ac9e9d0f966280cbe174f31fe1836897e3bfd41c3aab8803c95fc7fb2a3050fe"
+    },
+    {
+      "@id": "data/census/h_qc_c30c_m201_250.csv",
+      "@type": "File",
+      "name": "h_qc_c30c_m201_250",
+      "description": "Cycle 30 (interim). Quadratic Chabauty on the genus-2 quotient H of the fiber curve (src/h_qc.py, docs/math/h-quotient-qc.md) in 201 <= m <= 250: 1 row, (246, 161) at p = 43, excluded, proved root counts.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/h_qc_c30c_m201_250.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "0841909bf57e4654a32d0ccb77ab442e4384baeb150641f8c2e853456013b098"
+    },
+    {
+      "@id": "data/census/jobs/h_qc_c30c_32_15_m2_100.csv",
+      "@type": "File",
+      "name": "h_qc_c30c_32_15_m2_100_jobs",
+      "description": "Cycle 30 (interim): the job list (m, n, p) run by src/h_qc.py for h_qc_c30c_32_15_m2_100.csv.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/h_qc_c30c_32_15_m2_100.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "83e437460f2f1b650ae2fdf0a395b2a6930ae60448f5b9c0dbc5aa282fe29f55"
+    },
+    {
+      "@id": "data/census/jobs/h_qc_c30c_m201_250.csv",
+      "@type": "File",
+      "name": "h_qc_c30c_m201_250_jobs",
+      "description": "Cycle 30 (interim): the job list (m, n, p) run by src/h_qc.py for h_qc_c30c_m201_250.csv.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/h_qc_c30c_m201_250.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "f110fa497565e6c0519ca3612bece302ef151e205d4392fc7645ef6dc5a4b071"
+    },
+    {
+      "@id": "data/census/generators_h_qc_c30_m201_250.csv",
+      "@type": "File",
+      "name": "generators_h_qc_c30_m201_250",
+      "description": "Cycle 30 (interim): the E_2b generator used by src/h_qc.py for (246, 161) (worker C's search; checked and saturated in PARI).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/generators_h_qc_c30_m201_250.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "a6d14be689faeb3a64795f703f2739e6164d4d4674a1562ddd8fc4a98ca56410"
+    },
+    {
+      "@id": "data/census/generators_cross_c30_m2_300.csv",
+      "@type": "File",
+      "name": "generators_cross_c30_m2_300",
+      "description": "Cycle 30 (interim): the two generators of the proved cross_qc rerun that came from worker G's merged generator table rather than the rerun's own seeded search.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/generators_cross_c30_m2_300.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "1c10e7da043a7aaa1211963d0776adeeadf978b3caad8785930e5e6dd0e5d508"
+    },
+    {
+      "@id": "data/census/cross_qc_proved_c30_m2_300.csv",
+      "@type": "File",
+      "name": "cross_qc_proved_c30_m2_300",
+      "description": "Cycle 30 (interim): proved-root-count rerun (src/cross_qc_proved.py, docs/math/cross-qc-root-counts.md) of every excluding cross_qc row counted in cycles 26-29, plus (32, 15) cross_2b; each row keeps its original settings. 29 of 31 excluded; (32, 15) is not (settled by h_qc instead) and (131, 96) is not at ell 4000 (see cross_qc_proved_c30_131_96_m101_150).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/cross_qc_proved_c30_m2_300.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "4f483a6328b0c74586be1f9544a2813cea0df5b96e444ee8e7c3b6abb27371cd"
+    },
+    {
+      "@id": "data/census/cross_qc_proved_c30_131_96_m101_150.csv",
+      "@type": "File",
+      "name": "cross_qc_proved_c30_131_96_m101_150",
+      "description": "Cycle 30 (interim): (131, 96) e_minus_uw at p = 67 rerun with --ell-max 60000: excluded (the sieve prime 7019 clears the 192 labels left at ell 4000).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/cross_qc_proved_c30_131_96_m101_150.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "9d50111c43b44f932b51118dc391c67b51750fd25e87c81a19f0bcb23b1b8e5b"
     },
     {
       "@id": "data/census/open_invariants_m101_150.csv",

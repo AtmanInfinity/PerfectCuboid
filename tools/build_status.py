@@ -120,6 +120,33 @@ def _overlay_t2_proved(status, m_lo, m_hi):
         _overlay_excl(status, p, "t2_qc_proved", m_lo=m_lo, m_hi=m_hi)
 
 
+CROSS_PROVED = ("data/census/cross_qc_proved_c30_m2_300.csv", "data/census/cross_qc_proved_c30_131_96_m101_150.csv")
+H_QC = ("data/census/h_qc_c30c_32_15_m2_100.csv", "data/census/h_qc_c30c_m201_250.csv")
+
+
+def _overlay_c30_proved(status, m_lo, m_hi):
+    """Cycle 30 (interim): cross_qc rows rerun with proved root counts, and quadratic Chabauty on the
+    genus-2 quotient H (src/h_qc.py); tags cross_qc_proved and h_qc."""
+    for p in CROSS_PROVED:
+        _overlay_excl(status, p, "cross_qc_proved", m_lo=m_lo, m_hi=m_hi)
+    for p in H_QC:
+        _overlay_excl(status, p, "h_qc", m_lo=m_lo, m_hi=m_hi)
+
+
+def _overlay_theta4(status, path, covering_csv):
+    """Rank 0 from Fisher's Theta_4 pairing, checked exactly by src/fisher_theta4.py (as src/fiber_status.py --theta4)."""
+    with open(ROOT / covering_csv, newline="") as f:
+        ok = {(int(r["m"]), int(r["n"])) for r in csv.DictReader(f) if r.get("other_classes") == "0"}
+    with open(ROOT / path, newline="") as f:
+        for r in csv.DictReader(f):
+            if r["status"] == "ok" and r["theta4"] == "1" and r["rank_bound"] == "0" and r["torsion"] == r["required_torsion"]:
+                mn, c = (int(r["m"]), int(r["n"])), r["curve"]
+                if c in ("uv", "uw", "vw"):
+                    _add_tag(status, mn, f"pair_{c}_theta4")
+                elif mn in ok:
+                    _add_tag(status, mn, f"covering_{c}_theta4")
+
+
 def main(out):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -139,6 +166,8 @@ def main(out):
     ):
         _overlay_excl(s_2_100, p, tag)
     _overlay_t2_proved(s_2_100, 2, 100)
+    _overlay_c30_proved(s_2_100, 2, 100)
+    _overlay_theta4(s_2_100, "data/census/fisher_theta4_c30_m2_100.csv", "data/census/covering_m2_100.csv")
     write(s_2_100, out / "status_m2_100.csv")
 
     s_101_150 = _r020_status(extra_lcert=EXTRA, covering_qc_proved=PROVED)
@@ -150,6 +179,7 @@ def main(out):
     # Cycle 30 (interim): gated by tests/test_c30_covering_qc_gate.py.
     _overlay_qc_proved(s_101_150, "data/census/covering_qc_proved_c30c_m101_150.csv", "data/census/covering_m101_150.csv")
     _overlay_t2_proved(s_101_150, 101, 150)
+    _overlay_c30_proved(s_101_150, 101, 150)
     write(s_101_150, out / "status_m101_150.csv")
 
     s_151_250 = _status_151_250()
@@ -162,6 +192,7 @@ def main(out):
     for batch in ("c30_m151_200", "c30_m201_250", "c30b_m201_250", "c30c_m151_200", "c30c_m201_250"):
         _overlay_qc_proved(s_151_250, f"data/census/covering_qc_proved_{batch}.csv", "data/census/covering_m151_250.csv")
     _overlay_t2_proved(s_151_250, 151, 250)
+    _overlay_c30_proved(s_151_250, 151, 250)
     write(s_151_250, out / "status_m151_250.csv")
 
     s_251_300 = _status_251_300()
@@ -171,6 +202,7 @@ def main(out):
     for batch in ("c30_m251_300", "c30b_m251_300", "c30c_m251_300"):
         _overlay_qc_proved(s_251_300, f"data/census/covering_qc_proved_{batch}.csv", "data/census/covering_m251_300.csv")
     _overlay_t2_proved(s_251_300, 251, 300)
+    _overlay_c30_proved(s_251_300, 251, 300)
     write(s_251_300, out / "status_m251_300.csv")
 
 
