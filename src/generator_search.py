@@ -23,6 +23,11 @@ curve and keeps whichever finds a point first:
 Only the point is used: each one is checked on its curve, of infinite order, and saturated with
 ellsaturation before it goes into the generator table, so neither Magma nor GRH enters any result.
 
+Several runs (on one machine or several) can share the work: --shared-generators imports the
+points their tables hold (checked and saturated again) and skips curves they have solved, and
+--claims DIR --session NAME gives each (curve, route, height) to one run only, so a run that has
+finished its own curves takes others' instead of idling (--start-m spreads the starting points).
+
 Everything is resumable. The rank scan (one line per fiber), the attempt log (one line per curve,
 route and setting) and the generator table are appended to as work finishes; a restart skips what is
 done and every route skips curves another route has solved. Finally the program writes job rows
@@ -40,6 +45,8 @@ mwrank, and Magma ThreeDescent (beyond the calculator's 300 s).
 """
 import argparse
 import csv
+import glob
+import hashlib
 import json
 import math
 import os
@@ -119,13 +126,42 @@ def key_of(E):
 class Table:
     """The generator table: one checked, saturated point per curve; shared by all routes."""
 
-    def __init__(self, path):
+    def __init__(self, path, shared=(), every=60.0):
         self.path, self.lock = path, threading.Lock()
         self.rows = []
         if os.path.exists(path):
             with open(path, newline="") as f:
                 self.rows = list(csv.DictReader(f))
         self.keys = {r["curve"] for r in self.rows}
+        self.shared, self.every, self.synced = list(shared), every, 0.0
+
+    def sync(self, pari):
+        """Import points that other runs' generator tables (glob patterns in shared) hold for curves
+        this table lacks, at most every `every` seconds. Each point goes through add, so it is checked
+        on its curve and saturated again here; a row that fails the check is skipped."""
+        if not self.shared or time.time() - self.synced < self.every:
+            return 0
+        self.synced = time.time()
+        new = 0
+        for pat in self.shared:
+            for path in sorted(glob.glob(pat)):
+                if os.path.abspath(path) == os.path.abspath(self.path):
+                    continue
+                try:
+                    with open(path, newline="") as f:
+                        rows = list(csv.DictReader(f))
+                except (OSError, csv.Error):
+                    continue
+                for r in rows:
+                    key = r.get("curve")
+                    if not key or key in self.keys or not r.get("x"):
+                        continue
+                    try:
+                        new += self.add(pari, int(r["m"]), int(r["n"]), key, [pari(r["x"]), pari(r["y"])],
+                                        r.get("route") or "another run's table")
+                    except (AssertionError, cypari2.PariError, ValueError, KeyError):
+                        continue
+        return new
 
     def has(self, key):
         return key in self.keys
@@ -147,6 +183,57 @@ class Table:
                 w.writerow(row)
             self.rows.append(row)
             self.keys.add(key)
+        return True
+
+
+class Claims:
+    """Claims on (curve, route, height) shared by several runs through one directory, so that runs
+    on different machines can take work from a common list without doing it twice.
+
+    The shared folder may show a new file to the other machines only after a few seconds, so a claim
+    is written, left to settle for `settle` seconds, and then kept only if it is the oldest claim on
+    that work (ties broken by run name); the others withdraw. A claim older than `stale` seconds whose
+    work has no attempt-log line is taken to belong to a run that stopped. A double claim that slips
+    through costs only time: every point is checked and the table keeps one per curve."""
+
+    def __init__(self, directory, session, settle=15.0, stale=4 * 3600.0):
+        self.dir, self.session, self.settle, self.stale = directory, session, settle, stale
+        os.makedirs(directory, exist_ok=True)
+
+    def _stem(self, work):
+        return hashlib.sha1(work.encode()).hexdigest()[:20]
+
+    def _claims(self, stem):
+        out = []
+        for path in glob.glob(os.path.join(self.dir, stem + ".*.claim")):
+            try:
+                with open(path) as f:
+                    t, who = f.read().split()[:2]
+                out.append((float(t), who, path))
+            except (OSError, ValueError):
+                continue
+        return sorted(out)
+
+    def claim(self, work):
+        """True if this run should do `work` (a string); False if another run holds it."""
+        stem = self._stem(work)
+        now = time.time()
+        live = [c for c in self._claims(stem) if now - c[0] < self.stale]
+        if any(who != self.session for _, who, _ in live):
+            return False
+        if any(who == self.session for _, who, _ in live):
+            return True
+        mine = os.path.join(self.dir, f"{stem}.{self.session}.claim")
+        with open(mine, "w") as f:
+            f.write(f"{now:.3f} {self.session} {work}\n")
+        time.sleep(self.settle)
+        live = [c for c in self._claims(stem) if time.time() - c[0] < self.stale]
+        if live and live[0][1] != self.session:
+            try:
+                os.remove(mine)
+            except OSError:
+                pass
+            return False
         return True
 
 
@@ -250,7 +337,9 @@ def _seed(r):
 
 
 def drain(pari, found, table):
-    """Check and store the points the Magma thread has found (main thread only)."""
+    """Check and store the points the Magma thread has found (main thread only), and import the
+    points other runs' tables have found (Table.sync)."""
+    table.sync(pari)
     while True:
         try:
             m, n, key, x, y, route = found.get_nowait()
@@ -627,6 +716,16 @@ def main(argv=None):
                     help="height bounds for the reduced second-descent quartics, searched first (empty: none)")
     ap.add_argument("--iso-heights", default="1e5",
                     help="height bounds for the 2-isogeny descent quartics, searched next (empty: none)")
+    ap.add_argument("--shared-generators", action="append", default=[],
+                    help="glob of other runs' generator tables: their points are checked and imported, and "
+                         "curves they solve are skipped (repeatable)")
+    ap.add_argument("--claims", default=None,
+                    help="directory of claims shared with other runs: each (curve, route, height) is done by "
+                         "one run only (with --session)")
+    ap.add_argument("--session", default=None, help="this run's name in --claims")
+    ap.add_argument("--start-m", type=int, default=None,
+                    help="start the curve list at the first curve with m >= this, wrapping round, so that "
+                         "runs sharing --claims start in different places")
     ap.add_argument("--magma-bound", type=int, default=10**7)
     ap.add_argument("--no-magma", action="store_true")
     ap.add_argument("--open", dest="open_csv", default=None,
@@ -644,10 +743,15 @@ def main(argv=None):
         open_set = read_open_fibers(x.open_csv)
         fibers = [mn for mn in fibers if mn in open_set]
     scanned = scan(pari, fibers, x.scan)
-    table = Table(x.generators)
+    table = Table(x.generators, x.shared_generators)
+    table.sync(pari)
+    claims = Claims(x.claims, x.session or f"pid{os.getpid()}") if x.claims else None
     log = _jsonl(x.log)
     tried = {(r["curve"], r["route"], r["setting"]) for r in log}
     want = wanted(scanned, table)
+    if x.start_m is not None:
+        cut = next((i for i, w in enumerate(want) if w[0] >= x.start_m), 0)
+        want = want[cut:] + want[:cut]
     print(len(want), "curves without a generator", flush=True)
     q, found = queue.Queue(), queue.Queue()
     worker = None
@@ -676,9 +780,12 @@ def main(argv=None):
                     print(f"time budget {x.time_budget} min reached; stopping ratpoints", flush=True)
                     stop = True
                     break
-                if not table.has(key):
-                    ratpoints_search(pari, m, n, key, H, table, x.log, tried, x.ratpoints, found, threads,
-                                     which)
+                drain(pari, found, table)
+                if table.has(key):
+                    continue
+                if claims is not None and not claims.claim(f"{key}|{which}|{H}"):
+                    continue
+                ratpoints_search(pari, m, n, key, H, table, x.log, tried, x.ratpoints, found, threads, which)
     while worker and worker.is_alive():
         drain(pari, found, table)
         worker.join(5)

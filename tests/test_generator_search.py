@@ -160,3 +160,40 @@ def test_second_descent_quartics_find_a_generator_at_small_height(tmp_path):
     assert pari.ellisoncurve(E, P) and int(pari.ellorder(E, P)) == 0
     assert "second 2-isogeny descent" in t.rows[0]["route"]
     assert abs(float(t.rows[0]["height"]) - 34.688763) < 1e-5
+
+
+def test_claims_give_each_piece_of_work_to_one_run(tmp_path):
+    """Two runs claim the same work through one directory: exactly one keeps it, the other is refused
+    from then on, the winner's later claims return at once, and a stale claim can be taken over."""
+    import threading
+
+    d = str(tmp_path / "claims")
+    a, b = gs.Claims(d, "A", settle=0.3), gs.Claims(d, "B", settle=0.3)
+    res = {}
+    ts = [threading.Thread(target=lambda c=c, n=n: res.__setitem__(n, c.claim("w1"))) for n, c in (("A", a), ("B", b))]
+    for t in ts:
+        t.start()
+    for t in ts:
+        t.join()
+    assert sorted(res.values()) == [False, True]
+    winner, loser = (a, b) if res["A"] else (b, a)
+    assert winner.claim("w1") and not loser.claim("w1")
+    assert loser.claim("w2") and not winner.claim("w2")
+    late = gs.Claims(d, "C", settle=0.0, stale=0.0)          # every claim counts as stale for C
+    assert late.claim("w1")
+
+
+def test_table_imports_checked_points_from_shared_tables(tmp_path):
+    """Table.sync copies another run's point into this table after checking and saturating it, and
+    skips a row whose point is not on its curve."""
+    pari = new_pari(10**8, 38)
+    other = gs.Table(str(tmp_path / "other.csv"))
+    assert other.add(pari, 37, 0, E37, [0, 0], "test route")
+    with open(tmp_path / "bad.csv", "w") as f:
+        f.write("m,n,curve,x,y,height,route\n1,1,0 1 1 -10 -20,1,1,0,bad\n")
+    t = gs.Table(str(tmp_path / "mine.csv"), [str(tmp_path / "*.csv")], every=0.0)
+    assert not t.has(E37)
+    assert t.sync(pari) == 1
+    assert t.has(E37) and not t.has("0 1 1 -10 -20")
+    assert t.rows[0]["route"] == "test route"
+    assert gs.Table(str(tmp_path / "mine.csv")).has(E37)
