@@ -41,6 +41,28 @@ def test_ratpoints_route_finds_a_known_generator(tmp_path):
     assert all(r["curve"] == E37 for r in gs._jsonl(log))
 
 
+@pytest.mark.skipif(not os.path.exists(gs.DEFAULT_RATPOINTS) and not shutil.which("ratpoints"),
+                    reason="ratpoints not built here")
+def test_isogeny_quartics_find_a_generator_the_basis_covers_miss(tmp_path):
+    """A quotient curve of fiber (103,72): full 2-torsion and a Sha[2] bound s = 2, so Sel2 has
+    dimension 5. The cycle-30 run searched the ell2cover basis covers to H = 1e6 with no point; one of
+    the 2-isogeny descent quartics has one below H = 1e5."""
+    import queue
+
+    pari = new_pari(10**8, 38)
+    exe = gs.DEFAULT_RATPOINTS if os.path.exists(gs.DEFAULT_RATPOINTS) else shutil.which("ratpoints")
+    key = "1 0 0 -2671783394439950 19301525656689644327232"
+    t = gs.Table(str(tmp_path / "g.csv"))
+    log = str(tmp_path / "log.jsonl")
+    assert gs.ratpoints_search(pari, 103, 72, key, 10**5, t, log, set(), exe, queue.Queue(), which="iso")
+    E = pari.ellinit([int(a) for a in key.split()])
+    P = [pari(t.rows[0]["x"]), pari(t.rows[0]["y"])]
+    assert pari.ellisoncurve(E, P) and int(pari.ellorder(E, P)) == 0
+    assert "2-isogeny descent quartic" in t.rows[0]["route"]
+    names = [name for name, _, _ in gs.isogeny_quartics(pari, E)]
+    assert len(names) == len(set(names)) and all(nm.startswith("iso") for nm in names)
+
+
 def test_wanted_skips_solved_and_single_rank1():
     class T:
         def has(self, k):
