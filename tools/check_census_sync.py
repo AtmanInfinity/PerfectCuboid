@@ -2,6 +2,9 @@
 # SPDX-License-Identifier: Apache-2.0
 """Verify README.md, site/index.md, site/census.md, and SVG figures match build_status.py.
 
+The newest release notes and post are compared too, but only while that release is being prepared
+(its tag does not exist yet).
+
 Catches stale census counts and stale generated bar charts/maps before commit or push.
 Exit 0 if everything matches, non-zero with exact mismatch diagnostics otherwise.
 """
@@ -33,6 +36,35 @@ def _band_counts(st_dir: Path, lo: int, hi: int) -> tuple[int, int, int]:
                     else:
                         closed += 1
     return total, closed, open_
+
+
+def _tag_exists(tag: str) -> bool | None:
+    """True or False when Git can tell whether the tag exists; None when it cannot (no Git)."""
+    try:
+        r = subprocess.run(
+            ["git", "rev-parse", "-q", "--verify", f"refs/tags/{tag}"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+    except OSError:
+        return None
+    if r.returncode == 0:
+        return True
+    if r.returncode == 1:
+        return False
+    return None
+
+
+def release_in_preparation(tag: str, tag_exists=_tag_exists) -> bool:
+    """Return True while the newest release notes are not yet tagged.
+
+    Published release notes and posts describe their release and are not rewritten, so they are
+    compared with the current counts only while that release is being prepared. Without Git, or
+    when Git cannot tell, they are compared as before.
+    """
+    return tag_exists(tag) is not True
 
 
 def history_errors(returncode: int, stdout: str, stderr: str, expected: dict) -> list[str]:
@@ -107,10 +139,14 @@ def main() -> int:
         )
         if rel_files:
             lv, lp = rel_files[-1]
-            targets.append((str(lp.relative_to(ROOT)), lp.read_text(encoding="utf-8")))
-            slug = f"release-v{lv[0]}-{lv[1]}-{lv[2]}.md"
-            for pp in sorted((ROOT / "site/_posts").glob(f"*-{slug}")):
-                targets.append((str(pp.relative_to(ROOT)), pp.read_text(encoding="utf-8")))
+            tag = f"v{lv[0]}.{lv[1]}.{lv[2]}"
+            if release_in_preparation(tag):
+                targets.append((str(lp.relative_to(ROOT)), lp.read_text(encoding="utf-8")))
+                slug = f"release-v{lv[0]}-{lv[1]}-{lv[2]}.md"
+                for pp in sorted((ROOT / "site/_posts").glob(f"*-{slug}")):
+                    targets.append((str(pp.relative_to(ROOT)), pp.read_text(encoding="utf-8")))
+            else:
+                print(f"note: {tag} is tagged, so its release notes and post are not compared")
 
         for label, text in targets:
             for band_name, (_tot, cl, op) in (

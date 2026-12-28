@@ -77,3 +77,15 @@ def test_census_sync_fails_when_history_tool_fails():
     assert history_errors(0, ok, "", expected) == []
     bad = '{"bands": {"2-100": {"total": 2040, "closed_uncond": 2038}}}'
     assert history_errors(0, bad, "", expected)
+
+
+def test_release_notes_compared_only_while_release_is_prepared():
+    """Tagged (published) release notes are not compared; untagged or unknown ones are."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    try:
+        from check_census_sync import release_in_preparation
+    finally:
+        sys.path.pop(0)
+    assert release_in_preparation("v1.2.3", tag_exists=lambda tag: True) is False
+    assert release_in_preparation("v1.2.3", tag_exists=lambda tag: False) is True
+    assert release_in_preparation("v1.2.3", tag_exists=lambda tag: None) is True
