@@ -18,8 +18,12 @@ The versions used for the current data files:
 | Lean | 4.37.0 [lean4] | proofs in `lean/` |
 | Mathlib | commit 863b4fa [mathlib2020] | proofs in `lean/` |
 | ruff, pytest | 0.17.7, 9.1.1 | checks |
+| commitlint | 19.2.1 (in `wagoid/commitlint-github-action` v6.2.1) | the `commits` job of `.github/workflows/checks.yml` |
+| lychee | 0.25.0 (through `lycheeverse/lychee-action` v2.9.0) | the `links` job |
 
-`bash tools/setup_cloud.sh` installs the Python packages at these versions on a fresh machine.
+Every Python package of the checks and scripts is pinned in
+[`tools/requirements.txt`](../tools/requirements.txt), which both `bash tools/setup_cloud.sh` and
+the checks workflow install from.
 
 Keys in square brackets are entries of
 [`reports/literature/references.bib`](../reports/literature/references.bib). Random choices in

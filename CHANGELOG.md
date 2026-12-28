@@ -19,6 +19,9 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
   geometry note has a dated correction.
 - `tools/check_census_sync.py` compares the newest release notes and post with the current counts
   only while that release is being prepared (before it is tagged).
+- The check tools are pinned once, in `tools/requirements.txt`, which `tools/setup_cloud.sh` and the
+  checks workflow both install from; the workflow's commit and link checkers are pinned to exact
+  releases (commitlint 19.2.1, lychee 0.25.0), and the SBOM records each pinned version.
 
 ### Fixed
 

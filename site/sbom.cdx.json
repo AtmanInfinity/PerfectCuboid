@@ -280,7 +280,8 @@
       "bom-ref": "ci:pypi/cysignals",
       "type": "library",
       "name": "cysignals",
-      "purl": "pkg:pypi/cysignals",
+      "version": "1.13.1",
+      "purl": "pkg:pypi/cysignals@1.13.1",
       "scope": "optional",
       "description": "Signal handling for Cython / cypari2"
     },
@@ -288,7 +289,8 @@
       "bom-ref": "ci:pypi/jsonschema",
       "type": "library",
       "name": "jsonschema",
-      "purl": "pkg:pypi/jsonschema",
+      "version": "4.26.0",
+      "purl": "pkg:pypi/jsonschema@4.26.0",
       "scope": "optional",
       "description": "JSON Schema Draft 2020-12 validator"
     },
@@ -296,7 +298,8 @@
       "bom-ref": "ci:pypi/pyyaml",
       "type": "library",
       "name": "pyyaml",
-      "purl": "pkg:pypi/pyyaml",
+      "version": "6.0.3",
+      "purl": "pkg:pypi/pyyaml@6.0.3",
       "scope": "optional",
       "description": "YAML parser for report front matter and CFF"
     },
@@ -304,7 +307,8 @@
       "bom-ref": "ci:pypi/frictionless",
       "type": "library",
       "name": "frictionless",
-      "purl": "pkg:pypi/frictionless",
+      "version": "5.21.0",
+      "purl": "pkg:pypi/frictionless@5.21.0",
       "scope": "optional",
       "description": "Frictionless Data Package validator"
     },
@@ -312,7 +316,8 @@
       "bom-ref": "ci:pypi/ruff",
       "type": "library",
       "name": "ruff",
-      "purl": "pkg:pypi/ruff",
+      "version": "0.17.7",
+      "purl": "pkg:pypi/ruff@0.17.7",
       "scope": "optional",
       "description": "Python linter and style checker"
     },
@@ -320,7 +325,8 @@
       "bom-ref": "ci:pypi/pytest",
       "type": "library",
       "name": "pytest",
-      "purl": "pkg:pypi/pytest",
+      "version": "9.1.1",
+      "purl": "pkg:pypi/pytest@9.1.1",
       "scope": "optional",
       "description": "Unit and regression test runner"
     },
@@ -328,7 +334,8 @@
       "bom-ref": "ci:pypi/reuse",
       "type": "library",
       "name": "reuse",
-      "purl": "pkg:pypi/reuse",
+      "version": "6.3.0",
+      "purl": "pkg:pypi/reuse@6.3.0",
       "scope": "optional",
       "description": "REUSE 3.3 SPDX licensing compliance checker"
     },
@@ -336,7 +343,8 @@
       "bom-ref": "ci:pypi/roc-validator",
       "type": "library",
       "name": "roc-validator",
-      "purl": "pkg:pypi/roc-validator",
+      "version": "0.14.0",
+      "purl": "pkg:pypi/roc-validator@0.14.0",
       "scope": "optional",
       "description": "RO-Crate 1.1 SHACL profile validator"
     },
@@ -344,7 +352,8 @@
       "bom-ref": "ci:pypi/rdflib",
       "type": "library",
       "name": "rdflib",
-      "purl": "pkg:pypi/rdflib",
+      "version": "7.6.0",
+      "purl": "pkg:pypi/rdflib@7.6.0",
       "scope": "optional",
       "description": "RDF and JSON-LD parser"
     },
@@ -352,7 +361,8 @@
       "bom-ref": "ci:pypi/pyshacl",
       "type": "library",
       "name": "pyshacl",
-      "purl": "pkg:pypi/pyshacl",
+      "version": "0.40.2",
+      "purl": "pkg:pypi/pyshacl@0.40.2",
       "scope": "optional",
       "description": "W3C SHACL graph validator for PROV-O"
     }

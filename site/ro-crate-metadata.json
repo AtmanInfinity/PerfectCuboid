@@ -635,7 +635,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "c10c047a28f59f83891ae4ff46a9525413789f12bdced5dc8dbcb2038ad0449a"
+      "sha256": "c4271fb3464c7b01eaff7400bd26d1e8e8bdb6528e1b61d66aa53ce9ac99a0eb"
     },
     {
       "@id": "codemeta.json",
@@ -662,7 +662,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "580bb6afe39ad23fdbccc5f8367444832abb98de5bd6a56263c28d957b1afb0e"
+      "sha256": "d7dfb28cd822a180305a8089bcb56aac6108d1ca08241039a4af76a6caf83017"
     },
     {
       "@id": "REUSE.toml",
@@ -2618,7 +2618,7 @@
       "license": {
         "@id": "https://spdx.org/licenses/Apache-2.0"
       },
-      "sha256": "42de6cfb3aec5f821c373891eefe4bad3979efca9d66f3f5f193d3f3085756cb"
+      "sha256": "756900d306bd64f50b92372484274534ea749dde67d3e5fb08b1d6cfbffc530f"
     },
     {
       "@id": "lean/lakefile.toml",

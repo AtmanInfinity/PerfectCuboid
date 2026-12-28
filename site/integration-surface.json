@@ -22,7 +22,7 @@
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "c10c047a28f59f83891ae4ff46a9525413789f12bdced5dc8dbcb2038ad0449a"
+      "sha256": "c4271fb3464c7b01eaff7400bd26d1e8e8bdb6528e1b61d66aa53ce9ac99a0eb"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
@@ -32,7 +32,7 @@
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "e41431fa054ee94399aef8774f75bf766dabd1b6289d1dff7f41def2dc06ebf0"
+      "sha256": "6c889c16e3222cd349ef0313cb35088ecf517a56fbaaf81e9138ce4ee4f3cd64"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -42,7 +42,7 @@
     "sbom": {
       "path": "site/sbom.cdx.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/sbom.cdx.json",
-      "sha256": "580bb6afe39ad23fdbccc5f8367444832abb98de5bd6a56263c28d957b1afb0e"
+      "sha256": "d7dfb28cd822a180305a8089bcb56aac6108d1ca08241039a4af76a6caf83017"
     },
     "transport_note": "Static GitHub Pages serves .well-known/ard.json as application/json; IETF draft-bu-dawn-ard-discovery-00 proposes application/ard+json."
   },
@@ -108,7 +108,7 @@
       "id": "reproduce",
       "path": "docs/reproduce.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/reproduce.md",
-      "sha256": "79744c947fde562f9e425f5915166aed79ac09fcd3e702111d1137700ee8c2d5",
+      "sha256": "68abbb3d8b9254cc0838db26a7996734c98226b6b29669acba6be2c7151ee847",
       "purpose": "Exact software versions and commands to reproduce every recorded result."
     }
   ],
@@ -242,7 +242,7 @@
     {
       "id": "build-discovery",
       "path": "tools/build_discovery.py",
-      "sha256": "42de6cfb3aec5f821c373891eefe4bad3979efca9d66f3f5f193d3f3085756cb",
+      "sha256": "756900d306bd64f50b92372484274534ea749dde67d3e5fb08b1d6cfbffc530f",
       "category": "generator",
       "invocation": "python3 tools/build_discovery.py [--check]",
       "purpose": "Generates and verifies codemeta.json, site/sbom.cdx.json, site/provenance/prov.jsonld, site/okf/, site/ro-crate-metadata.json, site/integration-surface.json, and site/.well-known/ard.json."

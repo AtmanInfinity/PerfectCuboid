@@ -28,7 +28,7 @@
   },
   "sbom": {
     "path": "site/sbom.cdx.json",
-    "sha256": "580bb6afe39ad23fdbccc5f8367444832abb98de5bd6a56263c28d957b1afb0e"
+    "sha256": "d7dfb28cd822a180305a8089bcb56aac6108d1ca08241039a4af76a6caf83017"
   },
   "trust_tier_mapping": {
     "PROVED-LEAN": "machine-confirmed (Lean 4 kernel, standard axioms only)",
@@ -64,7 +64,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "COMPUTATIONAL",
-      "sha256": "c1d7f8ee180b3b1a37a72b5d4280e3effbbfeb5d581c1910a9329e2614e506b6"
+      "sha256": "3d4e34e651a504d6f46076adf7f522010f566a0ec6dd31cdf66fc86b51e5a2cc"
     },
     {
       "id": "concepts/certified-l-values",
@@ -94,7 +94,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "PROVED-LEAN",
-      "sha256": "abc28b0f70ff043e538ccc486f3c5c3d4fe12c6ebfc400601dda6cbeac76c8b6"
+      "sha256": "e83e7b524268b96b5e11e75b902f514bd4417c88c0d4f3a25e4c358ad7f941e5"
     },
     {
       "id": "concepts/review-protocol",
@@ -114,7 +114,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "GOVERNANCE",
-      "sha256": "6d38c8149621bb7fc0106a31b0b6fc1da26b29640a4f4d8a9921cde00e591088"
+      "sha256": "836434d87b42f477a0a807cb7e48acdf4df5a4be5834fe404a2326d07633da46"
     },
     {
       "id": "concepts/agent-citizenship",

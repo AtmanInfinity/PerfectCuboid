@@ -59,7 +59,7 @@ SOFTWARE_STACK = [
     ("lean4", "Lean 4", "4.37.0", "https://lean-lang.org/"),
 ]
 
-# Verification and check-suite Python packages declared in CI (intentionally unpinned).
+# Verification and check-suite Python packages installed in CI, at the versions in tools/requirements.txt.
 CI_PYTHON_PACKAGES = [
     ("cysignals", "Signal handling for Cython / cypari2"),
     ("jsonschema", "JSON Schema Draft 2020-12 validator"),
@@ -916,6 +916,17 @@ def _build_okf_bundle(
     return files
 
 
+def _read_requirements(root: Path) -> dict[str, str]:
+    """Pinned Python packages from tools/requirements.txt, by lowercase name."""
+    pins = {}
+    for line in (root / "tools/requirements.txt").read_text(encoding="utf-8").splitlines():
+        line = line.split("#", 1)[0].strip()
+        if line:
+            name, ver = line.split("==")
+            pins[name.strip().lower()] = ver.strip()
+    return pins
+
+
 def _read_lean_metadata(root: Path) -> tuple[str, str]:
     """Read Lean toolchain version and Mathlib commit rev from lean/ configuration files."""
     tc_path = root / "lean/lean-toolchain"
@@ -1062,14 +1073,16 @@ def _build_sbom(root: Path, citation: dict, ledger: dict) -> bytes:
                 }
             )
 
-    # Verification and CI Python packages (intentionally unpinned, matching workflow declarations)
+    # Verification and CI Python packages, at the versions pinned in tools/requirements.txt
+    pins = _read_requirements(root)
     for pkg, desc in CI_PYTHON_PACKAGES:
         components.append(
             {
                 "bom-ref": f"ci:pypi/{pkg}",
                 "type": "library",
                 "name": pkg,
-                "purl": f"pkg:pypi/{pkg}",
+                "version": pins[pkg],
+                "purl": f"pkg:pypi/{pkg}@{pins[pkg]}",
                 "scope": "optional",
                 "description": desc,
             }
