@@ -46,6 +46,21 @@ def _overlay_excl(status, path, tag, key="excluded", tag_fn=None, m_lo=None, m_h
                 _add_tag(status, (m, int(r["n"])), t)
 
 
+def _overlay_qc_proved(status, path, covering_csv):
+    """Add covering_qc_proved_<family> for every excluding row (final_surv 0) of a covering-QC file whose
+    fiber has other_classes == 0 in the covering census, as src/fiber_status.py does."""
+    p, c = ROOT / path, ROOT / covering_csv
+    if not p.exists():
+        return
+    with open(c, newline="") as f:
+        ok = {(int(r["m"]), int(r["n"])) for r in csv.DictReader(f) if r.get("other_classes") == "0"}
+    with open(p, newline="") as f:
+        for r in csv.DictReader(f):
+            k = (int(r["m"]), int(r["n"]))
+            if r.get("excluded") == "True" and r.get("final_surv") == "0" and k in ok and k in status:
+                _add_tag(status, k, f"covering_qc_proved_{r['family']}")
+
+
 def _lcert_tag(r):
     c = (r.get("curve") or "").strip()
     if c == "e2b":
@@ -129,12 +144,16 @@ def main(out):
     _overlay_excl(s_151_250, "data/census/cross_qc_c28_untried_m2_300.csv", "cross_qc_c27", m_lo=151, m_hi=250)
     _overlay_excl(s_151_250, "data/census/cross_qc_c29_166_133_m101_200.csv", "cross_qc_c27", m_lo=151, m_hi=250)
     _overlay_excl(s_151_250, "data/census/t2_qc_c29_nearmiss_m201_300.csv", "t2_qc_c27", m_lo=151, m_hi=250)
+    # Cycle 30 (interim): gated by tests/test_c30_covering_qc_gate.py.
+    for band in ("m151_200", "m201_250"):
+        _overlay_qc_proved(s_151_250, f"data/census/covering_qc_proved_c30_{band}.csv", "data/census/covering_m151_250.csv")
     write(s_151_250, out / "status_m151_250.csv")
 
     s_251_300 = _status_251_300()
     _overlay_excl(s_251_300, "data/census/t2_qc_c28_untried_m2_300.csv", "t2_qc_c27", m_lo=251, m_hi=300)
     _overlay_excl(s_251_300, "data/census/cross_qc_c28_untried_m2_300.csv", "cross_qc_c27", m_lo=251, m_hi=300)
     _overlay_excl(s_251_300, "data/census/t2_qc_c29_nearmiss_m201_300.csv", "t2_qc_c27", m_lo=251, m_hi=300)
+    _overlay_qc_proved(s_251_300, "data/census/covering_qc_proved_c30_m251_300.csv", "data/census/covering_m251_300.csv")
     write(s_251_300, out / "status_m251_300.csv")
 
 

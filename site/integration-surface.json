@@ -22,7 +22,7 @@
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "7d5803166074c1ecf8a5b8b9b60c2642b79e511b57ee0659718610e0f1aba5c7"
+      "sha256": "05d4d807f191d24e88866b8a718347c68542af5fa68c194f896871043d6b9133"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
@@ -32,7 +32,7 @@
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "7385350cfc1a8a63f265ce983a56772509c1010c0e979e91280757626588a98a"
+      "sha256": "631804c081abd04179fef22aa46b659d0037d1d4df35d21a6a8cf5d450c83c2e"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -308,8 +308,8 @@
   ],
   "datasets": {
     "datapackage_path": "data/datapackage.json",
-    "datapackage_sha256": "b0bd5468bf20e9e01f73926506e052c731c0f6996f95c1547e40034b470ba97a",
-    "count": 156,
+    "datapackage_sha256": "d0c87850717c71703b400471652822d26efea95e2edf8afce1506284e7ce05c5",
+    "count": 174,
     "resources": [
       {
         "name": "excluded_fibers_m101_150",
@@ -1402,6 +1402,132 @@
         "format": "jsonl",
         "sha256": "f5081373ee9390f11e69720ed0252cf7d6707b41b625906436631209ff51d29d",
         "description": "Local points and symbols behind fisher_theta4_c30_replay_m2_100.csv."
+      },
+      {
+        "name": "covering_qc_proved_c30_m151_200",
+        "path": "data/census/covering_qc_proved_c30_m151_200.csv",
+        "format": "csv",
+        "sha256": "29b42da43a3bba8920317421eea73c9f2d00a415b2f41a19e8a1435713ed7456",
+        "description": "Cycle 30 (interim). Proved covering-curve quadratic Chabauty rows (src/covering_qc_proved.py --candidates) in 151 <= m <= 200 from the cycle-30 run: 58 rows, 36 fibers (36 specs) excluded, each passing the cycle-30 gate (src/covering_qc_localsets.py and src/covering_qc_q2.py). Excluding rows not yet gated are kept in the run folder for a later batch."
+      },
+      {
+        "name": "covering_qc_proved_c30_m151_200_log",
+        "path": "data/census/covering_qc_proved_c30_m151_200.csv.log.jsonl",
+        "format": "jsonl",
+        "sha256": "72ee0a1f1dcc802139db23461988c97fd1b03f0e719035f2678088ebea3f8c00",
+        "description": "Run log of covering_qc_proved_c30_m151_200.csv (argv, per-job outcome and time; paths are those of the cycle-30 run folder)."
+      },
+      {
+        "name": "covering_qc_localsets_c30_m151_200",
+        "path": "data/census/covering_qc_localsets_c30_m151_200.jsonl",
+        "format": "jsonl",
+        "sha256": "0b8c61144221b9aa3be964db0ad1d7a99483fb340b1ef5ef7b156d59ccf9ea88",
+        "description": "Cycle 30 (interim) bad-prime local-set checks (src/covering_qc_localsets.py) on the 36 excluded specs of covering_qc_proved_c30_m151_200.csv: 866 rows, 0 outside, 0 errors."
+      },
+      {
+        "name": "covering_qc_q2_c30_m151_200",
+        "path": "data/census/covering_qc_q2_c30_m151_200.jsonl",
+        "format": "jsonl",
+        "sha256": "5ffad6b70ad38dc2dd4d4f11808e5c1bae4c4c476a850875bde98ac6d00cc0c0",
+        "description": "Cycle 30 (interim) Claim E checks at q = 2 (src/covering_qc_q2.py) on the 36 excluded specs of covering_qc_proved_c30_m151_200.csv: one line per spec, no outside or unresolved class and no outside or failed tail."
+      },
+      {
+        "name": "generators_c30_m151_200",
+        "path": "data/census/generators_c30_m151_200.csv",
+        "format": "csv",
+        "sha256": "608ce9ec66e232be31511eff142bdfca9899fd8fe39a369a0a8d97ad053f89a1",
+        "description": "Cycle 30 (interim) snapshot of the generator table of src/generator_search.py for 151 <= m <= 200: points of infinite order on rank-1 quotient curves, with the route that found each (ratpoints on two-covers or 2-isogeny descent quartics, Magma 4-descent). Only the point is used: src/covering_qc_proved.py checks it on its curve and saturates it."
+      },
+      {
+        "name": "covering_qc_c30_m151_200_jobs",
+        "path": "data/census/jobs/covering_qc_c30_m151_200.csv",
+        "format": "csv",
+        "sha256": "6ec908968ea110f9d6e08adfcb064e164619f345470e86bc52479ec9c4c3e335",
+        "description": "Cycle 30 (interim) job rows that src/generator_search.py wrote for src/covering_qc_proved.py --candidates in 151 <= m <= 200 (snapshot)."
+      },
+      {
+        "name": "covering_qc_proved_c30_m201_250",
+        "path": "data/census/covering_qc_proved_c30_m201_250.csv",
+        "format": "csv",
+        "sha256": "e40f599f4d0c2bd3c7da5bfb741a6c8bfe2d123f9efd255516e52e4ac80751d2",
+        "description": "Cycle 30 (interim). Proved covering-curve quadratic Chabauty rows (src/covering_qc_proved.py --candidates) in 201 <= m <= 250 from the cycle-30 run: 67 rows, 50 fibers (50 specs) excluded, each passing the cycle-30 gate (src/covering_qc_localsets.py and src/covering_qc_q2.py). Excluding rows not yet gated are kept in the run folder for a later batch."
+      },
+      {
+        "name": "covering_qc_proved_c30_m201_250_log",
+        "path": "data/census/covering_qc_proved_c30_m201_250.csv.log.jsonl",
+        "format": "jsonl",
+        "sha256": "ea3e27c525969a7d41917c73dbb9af3a51d179d1052820e7109dfb97ba638ed6",
+        "description": "Run log of covering_qc_proved_c30_m201_250.csv (argv, per-job outcome and time; paths are those of the cycle-30 run folder)."
+      },
+      {
+        "name": "covering_qc_localsets_c30_m201_250",
+        "path": "data/census/covering_qc_localsets_c30_m201_250.jsonl",
+        "format": "jsonl",
+        "sha256": "41cd1c8d2892b6c62331da87d81db3a7369d0a6271b302ae6b220a35aadd3c54",
+        "description": "Cycle 30 (interim) bad-prime local-set checks (src/covering_qc_localsets.py) on the 50 excluded specs of covering_qc_proved_c30_m201_250.csv: 1214 rows, 0 outside, 0 errors."
+      },
+      {
+        "name": "covering_qc_q2_c30_m201_250",
+        "path": "data/census/covering_qc_q2_c30_m201_250.jsonl",
+        "format": "jsonl",
+        "sha256": "1341ef37fb183dc87c4cb3205011a70611642988bfb6a7ae91711466faefc34c",
+        "description": "Cycle 30 (interim) Claim E checks at q = 2 (src/covering_qc_q2.py) on the 50 excluded specs of covering_qc_proved_c30_m201_250.csv: one line per spec, no outside or unresolved class and no outside or failed tail."
+      },
+      {
+        "name": "generators_c30_m201_250",
+        "path": "data/census/generators_c30_m201_250.csv",
+        "format": "csv",
+        "sha256": "f86276c9992d511bb4f55c243029d7ff1238cd397f9fb87bfb1c4ca55e061b0e",
+        "description": "Cycle 30 (interim) snapshot of the generator table of src/generator_search.py for 201 <= m <= 250: points of infinite order on rank-1 quotient curves, with the route that found each (ratpoints on two-covers or 2-isogeny descent quartics, Magma 4-descent). Only the point is used: src/covering_qc_proved.py checks it on its curve and saturates it."
+      },
+      {
+        "name": "covering_qc_c30_m201_250_jobs",
+        "path": "data/census/jobs/covering_qc_c30_m201_250.csv",
+        "format": "csv",
+        "sha256": "4446ffff888b54020cc6ce1ed8ddb35790fddcd2b4628cbcc18c9d192822bcf6",
+        "description": "Cycle 30 (interim) job rows that src/generator_search.py wrote for src/covering_qc_proved.py --candidates in 201 <= m <= 250 (snapshot)."
+      },
+      {
+        "name": "covering_qc_proved_c30_m251_300",
+        "path": "data/census/covering_qc_proved_c30_m251_300.csv",
+        "format": "csv",
+        "sha256": "d763b9b18f57a4c02f65fd4e624a41515f2c4f6d80ce087cff2fc1f4637b63b5",
+        "description": "Cycle 30 (interim). Proved covering-curve quadratic Chabauty rows (src/covering_qc_proved.py --candidates) in 251 <= m <= 300 from the cycle-30 run: 124 rows, 74 fibers (74 specs) excluded, each passing the cycle-30 gate (src/covering_qc_localsets.py and src/covering_qc_q2.py). Excluding rows not yet gated are kept in the run folder for a later batch."
+      },
+      {
+        "name": "covering_qc_proved_c30_m251_300_log",
+        "path": "data/census/covering_qc_proved_c30_m251_300.csv.log.jsonl",
+        "format": "jsonl",
+        "sha256": "770e0f47a376821fbe574d08c6a8271a4c52e3b0d8ff9ca4878a197244e3c5e4",
+        "description": "Run log of covering_qc_proved_c30_m251_300.csv (argv, per-job outcome and time; paths are those of the cycle-30 run folder)."
+      },
+      {
+        "name": "covering_qc_localsets_c30_m251_300",
+        "path": "data/census/covering_qc_localsets_c30_m251_300.jsonl",
+        "format": "jsonl",
+        "sha256": "50a758a912381fb709cc20b92f3de8316b063ea36b3732dacc022e12723ffc80",
+        "description": "Cycle 30 (interim) bad-prime local-set checks (src/covering_qc_localsets.py) on the 74 excluded specs of covering_qc_proved_c30_m251_300.csv: 1808 rows, 0 outside, 0 errors."
+      },
+      {
+        "name": "covering_qc_q2_c30_m251_300",
+        "path": "data/census/covering_qc_q2_c30_m251_300.jsonl",
+        "format": "jsonl",
+        "sha256": "97b63430f90dd473c31b8812027fce03358f08c9292a243e084aa2f75327fc07",
+        "description": "Cycle 30 (interim) Claim E checks at q = 2 (src/covering_qc_q2.py) on the 74 excluded specs of covering_qc_proved_c30_m251_300.csv: one line per spec, no outside or unresolved class and no outside or failed tail."
+      },
+      {
+        "name": "generators_c30_m251_300",
+        "path": "data/census/generators_c30_m251_300.csv",
+        "format": "csv",
+        "sha256": "c01094ff0f338b15ebf9361f9348e3bf187dc6a78d933d77be3c9225af33e01c",
+        "description": "Cycle 30 (interim) snapshot of the generator table of src/generator_search.py for 251 <= m <= 300: points of infinite order on rank-1 quotient curves, with the route that found each (ratpoints on two-covers or 2-isogeny descent quartics, Magma 4-descent). Only the point is used: src/covering_qc_proved.py checks it on its curve and saturates it."
+      },
+      {
+        "name": "covering_qc_c30_m251_300_jobs",
+        "path": "data/census/jobs/covering_qc_c30_m251_300.csv",
+        "format": "csv",
+        "sha256": "a076ae859f9634307d13929125c73e58d16ed8abbb8def0ee6ca39c623d3a773",
+        "description": "Cycle 30 (interim) job rows that src/generator_search.py wrote for src/covering_qc_proved.py --candidates in 251 <= m <= 300 (snapshot)."
       }
     ]
   },
