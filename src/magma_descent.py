@@ -18,9 +18,12 @@ Resumable (src/fiber_curves.run_resumable).
 """
 import argparse
 import csv
+import fcntl
 import hashlib
 import json
+import os
 import re
+import tempfile
 import urllib.request
 
 from fiber_curves import new_pari, run_resumable
@@ -45,10 +48,14 @@ def magma_code(a):
 
 
 def call_magma(code, timeout=330):
+    """One request to the calculator. A lock file (MAGMA_LOCK, default in the temp directory) keeps
+    to one job at a time across every process on this machine, as the calculator's terms ask."""
     body = json.dumps({"code": "SetColumns(0);\n" + code}).encode()
     req = urllib.request.Request(API, data=body, headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+    with open(os.environ.get("MAGMA_LOCK", os.path.join(tempfile.gettempdir(), "magma_calculator.lock")), "a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.read()
 
 
 def parse(reply, expected=3):
