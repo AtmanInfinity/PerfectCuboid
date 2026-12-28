@@ -26,7 +26,8 @@ ellsaturation before it goes into the generator table, so neither Magma nor GRH 
 Several runs (on one machine or several) can share the work: --shared-generators imports the
 points their tables hold (checked and saturated again) and skips curves they have solved, and
 --claims DIR --session NAME gives each (curve, route, height) to one run only, so a run that has
-finished its own curves takes others' instead of idling (--start-m spreads the starting points).
+finished its own curves takes others' instead of idling (--start-m spreads the starting points), and
+--shared-logs GLOB skips any attempt another run has already logged with an equal or higher bound.
 
 Everything is resumable. The rank scan (one line per fiber), the attempt log (one line per curve,
 route and setting) and the generator table are appended to as work finishes; a restart skips what is
@@ -108,6 +109,21 @@ def _jsonl(path):
             return [json.loads(line) for line in f if line.strip()]
     except FileNotFoundError:
         return []
+
+
+def _jsonl_lenient(path):
+    """The lines of another run's log that parse (its last line may still be being written)."""
+    out = []
+    try:
+        with open(path, errors="replace") as f:
+            for line in f:
+                try:
+                    out.append(json.loads(line))
+                except json.JSONDecodeError:
+                    continue
+    except OSError:
+        pass
+    return out
 
 
 _LOG_LOCK = threading.Lock()
@@ -297,6 +313,41 @@ def wanted(scanned, table):
             continue
         out += [(r["m"], r["n"], k) for k in rank1 if not v[k]["points"] and not table.has(k)]
     return out
+
+
+class Tried:
+    """The attempts already made: this run's own log, and with ``shared`` the logs of other runs.
+
+    (curve, route, setting) is in it if that exact attempt is logged, or if a shared log has the same
+    curve and route with a numeric setting at least as large (a larger search bound covers a smaller
+    one)."""
+
+    def __init__(self, rows, shared=()):
+        self.exact = {(r["curve"], r["route"], r["setting"]) for r in rows}
+        self.best = {}
+        for pattern in shared:
+            for path in sorted(glob.glob(pattern)):
+                for r in _jsonl_lenient(path):
+                    if not isinstance(r, dict) or "curve" not in r or "route" not in r:
+                        continue
+                    try:
+                        val = float(r.get("setting"))
+                    except (TypeError, ValueError):
+                        continue
+                    k = (r["curve"], r["route"])
+                    self.best[k] = max(self.best.get(k, val), val)
+
+    def add(self, item):
+        self.exact.add(item)
+
+    def __contains__(self, item):
+        if item in self.exact:
+            return True
+        curve, route, setting = item
+        try:
+            return self.best.get((curve, route), float("-inf")) >= float(setting)
+        except (TypeError, ValueError):
+            return False
 
 
 def magma_worker(q, found, table, log, tried, bound):
@@ -719,6 +770,9 @@ def main(argv=None):
     ap.add_argument("--shared-generators", action="append", default=[],
                     help="glob of other runs' generator tables: their points are checked and imported, and "
                          "curves they solve are skipped (repeatable)")
+    ap.add_argument("--shared-logs", action="append", default=[],
+                    help="glob of other runs' attempt logs (JSON lines); an attempt there on the same curve "
+                         "and route with an equal or higher bound counts as done here (may repeat)")
     ap.add_argument("--claims", default=None,
                     help="directory of claims shared with other runs: each (curve, route, height) is done by "
                          "one run only (with --session)")
@@ -747,7 +801,7 @@ def main(argv=None):
     table.sync(pari)
     claims = Claims(x.claims, x.session or f"pid{os.getpid()}") if x.claims else None
     log = _jsonl(x.log)
-    tried = {(r["curve"], r["route"], r["setting"]) for r in log}
+    tried = Tried(log, x.shared_logs)
     want = wanted(scanned, table)
     if x.start_m is not None:
         cut = next((i for i, w in enumerate(want) if w[0] >= x.start_m), 0)

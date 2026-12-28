@@ -197,3 +197,21 @@ def test_table_imports_checked_points_from_shared_tables(tmp_path):
     assert t.has(E37) and not t.has("0 1 1 -10 -20")
     assert t.rows[0]["route"] == "test route"
     assert gs.Table(str(tmp_path / "mine.csv")).has(E37)
+
+
+def test_tried_counts_other_runs_attempts_with_a_higher_bound(tmp_path):
+    other = tmp_path / "other.jsonl"
+    other.write_text(
+        '{"curve": "1 0 0 -7 6", "route": "ratpoints iso0.0.2", "setting": 100000, "x": null}\n'
+        '{"curve": "1 0 0 -7 6", "route": "magma", "setting": 10000000}\n'
+        '{"curve": "1 0 0 -7 6", "route": "ratpoints 0.0", "setting": 1000\n')       # torn last line
+    own = [{"curve": "1 0 0 -9 9", "route": "ratpoints 0.0", "setting": 1000000}]
+    t = gs.Tried(own, [str(tmp_path / "*.jsonl")])
+    assert ("1 0 0 -9 9", "ratpoints 0.0", 1000000) in t
+    assert ("1 0 0 -7 6", "ratpoints iso0.0.2", 10000) in t           # lower bound: covered
+    assert ("1 0 0 -7 6", "ratpoints iso0.0.2", 100000) in t
+    assert ("1 0 0 -7 6", "ratpoints iso0.0.2", 1000000) not in t      # higher bound: still to do
+    assert ("1 0 0 -7 6", "ratpoints 0.0", 1000) not in t              # the torn line is ignored
+    assert ("1 0 0 -7 6", "magma", 10000000) in t
+    t.add(("1 0 0 -7 6", "ratpoints 0.0", 1000))
+    assert ("1 0 0 -7 6", "ratpoints 0.0", 1000) in t
