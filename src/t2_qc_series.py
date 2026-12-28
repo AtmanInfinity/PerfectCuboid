@@ -38,7 +38,7 @@ from bseries import (
     padic_zero,
     refit_pos,
 )
-from t2_qc import build_t2_targets
+from t2_targets import build_t2_targets
 
 
 def reset(pari):

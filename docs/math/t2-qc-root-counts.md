@@ -19,7 +19,10 @@ pair, prime to $2UVW(U^2 - V^2)(W^2 - U^2)(W^2 - V^2)$ (`choose_t2_primes`), $p 
 of `t2_qc.py` share the coordinate $X = T^2$: $R_{uv} = (T^2, T y_U y_V)$, $R_{uw}$, $R_{vw}$ likewise, and
 $R_{2a} = (T^2, y_U y_V y_W)$, on the models of `t2_curve`, moved to minimal models by PARI's change of
 variables. For a pair $(A, B)$, $\rho = (\lambda_p(R_A) - c_A L_A^2) - (\lambda_p(R_B) - c_B L_B^2)$, and a
-rational point of $C$ is a zero of $\rho - \tau$ for a target $\tau$ of `build_t2_targets` (unchanged).
+rational point of $C$ is a zero of $\rho - \tau$ for a target $\tau$ of `build_t2_targets` in
+[`src/t2_targets.py`](../../src/t2_targets.py): the sets of `src/t2_qc.py` with one branch corrected (at an odd
+$q \mid U^2 - V^2$ with an $I_n$ fibre, $n \ge 4$, the point need only lie on an even component; a sampled
+point on (107, 84) at $q = 17$ lies outside the old set).
 
 Since $-U^2, -V^2, -W^2$ are non-squares mod $p$, no $y_a$ vanishes mod $p$ at a point of $C(\mathbb{Q}_p)$,
 and $C(\mathbb{Q}_p)$ is covered by the residue disks that `T2QC.run_qc` visits:
