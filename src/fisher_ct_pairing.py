@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Exact Cassels-Tate pairing on Sel^(2)(E/Q) for full 2-torsion curves.
 
-Implements Fisher's binary-quartic formula (Theorem 3.1 of arXiv:2208.14977,
+Implements Fisher's binary-quartic formula [fisher2022, Thm 3.1] (arXiv:2208.14977,
 also used in long-algorithms/elliptic-descent, MIT License) using only Python,
 SymPy, and ``src/pari_descent_adapter.py`` (zero SageMath, zero Magma, zero GRH).
 
