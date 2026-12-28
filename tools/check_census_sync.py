@@ -35,6 +35,34 @@ def _band_counts(st_dir: Path, lo: int, hi: int) -> tuple[int, int, int]:
     return total, closed, open_
 
 
+def history_errors(returncode: int, stdout: str, stderr: str, expected: dict) -> list[str]:
+    """Compare tools/fiber_history.py --json output with build_status.py band counts.
+
+    Fails, rather than skips, when the history tool exits non-zero, prints no valid JSON, or
+    omits a band, so a broken history tool cannot pass the gate silently.
+    """
+    import json
+
+    if returncode != 0:
+        tail = (stderr or stdout or "").strip().splitlines()[-1:] or [""]
+        return [f"tools/fiber_history.py --json exited {returncode}: {tail[0][:200]}"]
+    try:
+        bands = json.loads(stdout).get("bands", {})
+    except (json.JSONDecodeError, AttributeError) as exc:
+        return [f"tools/fiber_history.py --json printed no valid JSON: {exc}"]
+    errors: list[str] = []
+    for key, (tot, cl, op) in expected.items():
+        b = bands.get(key)
+        if not b:
+            errors.append(f"fiber_history.py --json has no band {key}")
+        elif b.get("closed_uncond") != cl or b.get("total") != tot:
+            errors.append(
+                f"fiber_history.py vs build_status.py mismatch on {key}: "
+                f"fh={b.get('closed_uncond')}/{b.get('total')} vs bs={cl}/{tot} (open={op})"
+            )
+    return errors
+
+
 def main() -> int:
     errors: list[str] = []
     with tempfile.TemporaryDirectory(prefix="pc_census_sync_") as tmp:
@@ -104,8 +132,6 @@ def main() -> int:
             )
 
         # 1b. Cross-check tools/fiber_history.py --json against build_status.py totals.
-        import json
-
         fh = subprocess.run(
             [sys.executable, "tools/fiber_history.py", "--json"],
             cwd=ROOT,
@@ -113,20 +139,14 @@ def main() -> int:
             text=True,
             check=False,
         )
-        if fh.returncode == 0:
-            fh_data = json.loads(fh.stdout)
-            bands = fh_data.get("bands", {})
-            for key, (tot, cl, op) in (
-                ("2-100", b2_100),
-                ("101-200", b101_200),
-                ("201-300", b201_300),
-            ):
-                b = bands.get(key)
-                if b and (b.get("closed_uncond") != cl or b.get("total") != tot):
-                    errors.append(
-                        f"fiber_history.py vs build_status.py mismatch on {key}: "
-                        f"fh={b.get('closed_uncond')}/{b.get('total')} vs bs={cl}/{tot} (open={op})"
-                    )
+        errors.extend(
+            history_errors(
+                fh.returncode,
+                fh.stdout,
+                fh.stderr,
+                {"2-100": b2_100, "101-200": b101_200, "201-300": b201_300},
+            )
+        )
 
         # 2. Check all 7 generated SVG figures exist and are up to date (when matplotlib is present).
         try:

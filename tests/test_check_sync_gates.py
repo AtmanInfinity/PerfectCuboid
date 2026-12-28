@@ -55,3 +55,25 @@ def test_check_all_count_matches_releases_md():
     rel_md = (ROOT / "docs/conventions/releases.md").read_text(encoding="utf-8")
     assert f"all {n_checks} checks pass" in rel_md
 
+
+
+def _history_errors():
+    sys.path.insert(0, str(ROOT / "tools"))
+    try:
+        from check_census_sync import history_errors
+    finally:
+        sys.path.pop(0)
+    return history_errors
+
+
+def test_census_sync_fails_when_history_tool_fails():
+    """A crashed or silent fiber_history.py must fail the gate, not skip the comparison."""
+    history_errors = _history_errors()
+    expected = {"2-100": (2040, 2039, 1)}
+    assert history_errors(7, "", "boom", expected)
+    assert history_errors(0, "", "", expected)
+    assert history_errors(0, '{"bands": {}}', "", expected)
+    ok = '{"bands": {"2-100": {"total": 2040, "closed_uncond": 2039}}}'
+    assert history_errors(0, ok, "", expected) == []
+    bad = '{"bands": {"2-100": {"total": 2040, "closed_uncond": 2038}}}'
+    assert history_errors(0, bad, "", expected)
