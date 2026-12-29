@@ -123,9 +123,73 @@ def _get_batch_closure(pari):
     return fn
 
 
+def _val(n: int, p: int) -> int:
+    v = 0
+    while n % p == 0:
+        n //= p
+        v += 1
+    return v
+
+
+def _shift(f: list[int], x0: int, step: int) -> list[int]:
+    """Coefficients (low degree first) of f(x0 + step * t) as a polynomial in t."""
+    out = [0] * len(f)
+    for i in range(len(f) - 1, -1, -1):
+        # Horner: out = out * (x0 + step t) + f[i]
+        nxt = [0] * len(f)
+        for j, c in enumerate(out):
+            if c:
+                nxt[j] += c * x0
+                if j + 1 < len(f):
+                    nxt[j + 1] += c * step
+        nxt[0] += f[i]
+        out = nxt
+    return out
+
+
+def _zp_square_value(f: list[int], p: int, max_depth: int = 200) -> bool:
+    """True iff f(x) is a square in Q_p for some x in Z_p (f(x) = 0 counts).
+
+    Exact Hensel recursion over residue classes x = x0 + p^k t. On a class, g(t) = f(x0 + p^k t)
+    = g0 + (terms with valuation >= m). If v(g0) < m the square class of every value is fixed
+    (for p = 2 when m - v(g0) >= 3), so the class is decided; otherwise it is split into p
+    subclasses. A class still open at max_depth counts as soluble, which can only enlarge the
+    Selmer set (the rank bound stays valid).
+    """
+    stack = [(0, 1, 0)]
+    while stack:
+        x0, step, depth = stack.pop()
+        g = _shift(f, x0, step)
+        g0 = g[0]
+        if g0 == 0:
+            return True
+        rest = [c for c in g[1:] if c]
+        m = min(_val(c, p) for c in rest) if rest else None
+        v0 = _val(g0, p)
+        need = 3 if p == 2 else 1
+        if m is None or m - v0 >= need:
+            if v0 % 2 == 0:
+                u = g0 // p**v0
+                if (u % 8 == 1) if p == 2 else pow(u % p, (p - 1) // 2, p) == 1:
+                    return True
+            continue
+        if depth >= max_depth:
+            return True
+        stack.extend((x0 + step * t, step * p, depth + 1) for t in range(p))
+    return False
+
+
+def padic_soluble_quartic_exact(d: int, a: int, c: int, p: int) -> bool:
+    """Return True iff w^2 = d u^4 + a u^2 v^2 + c v^4 has a nonzero Q_p point (exact test)."""
+    return _zp_square_value([c, 0, a, 0, d], p) or _zp_square_value([d, 0, a, 0, c], p)
+
+
 def _padic_soluble_quartic(d: int, a: int, c: int, p: int, pari) -> bool:
-    """Return True iff w^2 = d u^4 + a u^2 v^2 + c v^4 has a nonzero Q_p point."""
-    return bool(int(_get_padic_closure(pari)(d, a, c, p)))
+    """Return True iff w^2 = d u^4 + a u^2 v^2 + c v^4 has a nonzero Q_p point.
+
+    The GP closure only finds points; when it finds none, the exact test decides.
+    """
+    return bool(int(_get_padic_closure(pari)(d, a, c, p))) or padic_soluble_quartic_exact(d, a, c, p)
 
 
 def _basis_from_subgroup(elems: list[int], primes: list[int]) -> int:
@@ -182,8 +246,13 @@ def compute_two_isogeny_selmer_phi(a: int, b: int, pari, support: list[int]) -> 
             cs.append(c)
     if not ds:
         return ()
-    res = _get_batch_closure(pari)(ds, a, cs, support)
-    return tuple(int(v) for v in res)
+    found = {int(v) for v in _get_batch_closure(pari)(ds, a, cs, support)}
+    # The batch closure only finds local points, so a candidate it rejects may still be locally
+    # soluble (for example a 2-adic point with u divisible by 8). Decide those exactly.
+    for d, c in zip(ds, cs, strict=True):
+        if d not in found and all(padic_soluble_quartic_exact(d, a, c, p) for p in support):
+            found.add(d)
+    return tuple(d for d in ds if d in found)
 
 
 def two_isogeny_selmer(a: int, b: int, pari) -> TwoIsogenySelmerResult:
