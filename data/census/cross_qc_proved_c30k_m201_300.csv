@@ -1,0 +1,4 @@
+m,n,mode,pair,p,prec,terms,sat_B,effort,ell_max,M1,M2,candidates_old,candidates,same_as_old,final_surv,sieve_primes,seconds,excluded,note
+210,149,cross,e_minus_vw,67,14,18,100,0,100000,26934,80802,,141312,,0,11 547 1019 1049 1117 1151 1153,48.1,True,"disks 4, targets 19200"
+289,276,cross,e_plus_uv,67,14,18,100,3,100000,80802,17956,,282304,,0,11 19 29 547 563,71.2,True,"disks 6, targets 22000"
+298,277,cross,e_plus_uw,67,14,18,100,3,100000,143648,22445,,424032,,0,11 31 257 1033 1069,68.9,True,"disks 4, targets 22528"

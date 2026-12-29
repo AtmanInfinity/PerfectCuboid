@@ -120,7 +120,7 @@ def _overlay_t2_proved(status, m_lo, m_hi):
         _overlay_excl(status, p, "t2_qc_proved", m_lo=m_lo, m_hi=m_hi)
 
 
-CROSS_PROVED = ("data/census/cross_qc_proved_c30_m2_300.csv", "data/census/cross_qc_proved_c30_131_96_m101_150.csv")
+CROSS_PROVED = ("data/census/cross_qc_proved_c30_m2_300.csv", "data/census/cross_qc_proved_c30_131_96_m101_150.csv", "data/census/cross_qc_proved_c30k_m201_300.csv")
 H_QC = ("data/census/h_qc_c30c_32_15_m2_100.csv", "data/census/h_qc_c30c_m201_250.csv")
 
 
@@ -191,7 +191,7 @@ def main(out):
     _overlay_excl(s_151_250, "data/census/cross_qc_c29_166_133_m101_200.csv", "cross_qc_c27", m_lo=151, m_hi=250)
     _overlay_excl(s_151_250, "data/census/t2_qc_c29_nearmiss_m201_300.csv", "t2_qc_c27", m_lo=151, m_hi=250)
     # Cycle 30 (interim): gated by tests/test_c30_covering_qc_gate.py.
-    for batch in ("c30_m151_200", "c30_m201_250", "c30b_m201_250", "c30c_m151_200", "c30c_m201_250", "c30d_m151_200", "c30d_m201_250", "c30e_m151_200", "c30e_m201_250", "c30f_m201_250", "c30g_m151_200", "c30g_m201_250", "c30h_186_29_m151_200", "c30i_m151_200", "c30j_m151_200"):
+    for batch in ("c30_m151_200", "c30_m201_250", "c30b_m201_250", "c30c_m151_200", "c30c_m201_250", "c30d_m151_200", "c30d_m201_250", "c30e_m151_200", "c30e_m201_250", "c30f_m201_250", "c30g_m151_200", "c30g_m201_250", "c30h_186_29_m151_200", "c30i_m151_200", "c30j_m151_200", "c30k_m151_200", "c30k_m201_250"):
         _overlay_qc_proved(s_151_250, f"data/census/covering_qc_proved_{batch}.csv", "data/census/covering_m151_250.csv")
     _overlay_t2_proved(s_151_250, 151, 250)
     _overlay_c30_proved(s_151_250, 151, 250)
