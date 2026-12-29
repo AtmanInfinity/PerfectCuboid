@@ -950,7 +950,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "b38235d423210c06f5870187e1bc8e56bb30b6a6d87495edeeef683d6788d8d5"
+      "sha256": "8693070229b18695a3769b86c5519379eb74da4104529f384faaf3a8bf35d254"
     },
     {
       "@id": "codemeta.json",

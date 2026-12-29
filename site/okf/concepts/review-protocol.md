@@ -22,7 +22,7 @@ sources:
   title: External review convention
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/reviews.md
   x-pc-path: docs/conventions/reviews.md
-  x-pc-sha256: ad692ceb30418ac09cc21112f9c8ead3b2df05732a4c2221cffdead9dc845294
+  x-pc-sha256: 771e2b462d5cf5a7e678ff1ae8315f79d4d3850885663d6c5b47704381ced4c3
 - id: req-schema
   title: Review request schema
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/schemas/review-request.schema.json

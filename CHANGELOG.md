@@ -14,6 +14,9 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
   and the bibliography entries `fisher2022` and `bryant2026`.
 - Patch reviews: the review prompt asks for a patch to be checked against the repository's own
   rules, and `tools/make_review_package.py` adds the patch and its note to a package (`ATTACH`).
+- Appendable packages: `tools/append_review_package.py` adds numbered, checksum-chained folders to a
+  sealed review or handoff package without rewriting it, and verifies the chain
+  (`docs/conventions/reviews.md`, "Appendable packages").
 
 ### Changed
 
@@ -29,6 +32,10 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 
 ### Fixed
 
+- `src/fisher_two_power_descent.py`: a 2-isogeny Selmer candidate that the local point search rejects
+  is now decided by an exact Hensel test; the search could miss `Q_p` points (for example at `p = 2`
+  with `u` divisible by 8), so `Sel^(phi)` could come out too small and the rank bound too low. No
+  ledger result used the module's rank bounds.
 - `(32, 15)` is counted as settled by earlier work only, since no code in `src/` reproduces its
   recorded `(e_minus, e2b)` exclusion (`2–100`: `2,038 / 2,040` unconditionally re-proved).
 - Exact local-square test in `src/fisher_ct_pairing.py` (a fixed `O(p^16)` precision misread

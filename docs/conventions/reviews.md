@@ -34,6 +34,32 @@ The package is one ZIP named with the UTC date and time it was built:
 The request never contains private material: drafts, plans, notes, or names of the project's
 own people.
 
+## Appendable packages
+
+A package can be extended after it is sealed, for example a handoff package that has to carry work
+that is still running when the session that built it may stop. The base package is built as above
+and never changes once zipped. Each later addition is a numbered folder inside the same ZIP,
+`<package>/appends/NNNN-<YYYY-MM-DD>T<HHMMSS>Z/`, written by `tools/append_review_package.py`:
+
+- `APPEND.json`: its number, its UTC time, the SHA-256 of the predecessor's `SHA256SUMS.txt` (the
+  base package's for `0001`), and the commit range `from_commit..to_commit`;
+- `repository-<from>-<to>.bundle` (a Git bundle of the new commits) and `commits.mbox`, when the
+  repository moved; a clone of the base bundle takes them with `git fetch <bundle> HEAD`;
+- `files/`: supporting files (run results, logs, notes) that are new or changed since the
+  previous append, under their paths relative to the run folder, with `files.tsv` listing every
+  supporting file and its SHA-256;
+- `STATE.md` (what changed and where the work stands) and `CHECKS.txt` (the checks run on this
+  append), `MANIFEST.md` and `SHA256SUMS.txt`.
+
+Appends are only ever added: no entry already in the ZIP is rewritten, and the tool appends to a
+copy, verifies it and only then moves it over the original, so an interrupted append leaves the
+previous ZIP whole. `python3 tools/append_review_package.py verify <zip> [--repo <clone>]` checks
+the base sums, each append's sums, the chain of predecessor checksums, the numbering and the
+commit ranges, and with `--repo` that each bundle applies. The base gets the full pre-push check;
+each append gets at least the fast checks and this verification, recorded in its `CHECKS.txt`.
+Supporting files outside the commits are labelled in `STATE.md` as interim, gated or ungated, as
+they stand; they enter the repository only through a commit.
+
 ## The prompt
 
 The request is sent with this prompt, unchanged except for the parts in angle brackets, which
