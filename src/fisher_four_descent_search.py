@@ -202,6 +202,43 @@ def _divisors_squarefree(n: int, limit: int = 32) -> list[int]:
     return sorted(set(divs), key=lambda x: (abs(x), x))[:limit]
 
 
+def _call_with_timeout(seconds: float, fn, *args, **kwargs):
+    """Run fn with a POSIX SIGALRM wall-clock guard (returns None on timeout)."""
+    import signal
+
+    if seconds <= 0 or not hasattr(signal, "SIGALRM"):
+        return fn(*args, **kwargs)
+    sec_int = max(1, math.ceil(seconds))
+
+    def _handler(_signum, _frame):
+        raise TimeoutError("qfsolve timed out")
+
+    old = signal.signal(signal.SIGALRM, _handler)
+    signal.alarm(sec_int)
+    try:
+        return fn(*args, **kwargs)
+    except TimeoutError:
+        return None
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, old)
+
+
+def _selmer_xi1_candidates(pari, a: int, b: int, fallback_limit: int = 24) -> list[int]:
+    """Use exact Sel^(phi)(E) from fisher_two_power_descent when fast; fall back to squarefree divisors."""
+    try:
+        from fisher_two_power_descent import two_isogeny_selmer
+
+        res = _call_with_timeout(5.0, two_isogeny_selmer, a, b, pari)
+        if res is not None and res.sel_phi:
+            # Put non-trivial classes (skipping 1 if others exist) sorted by |d|
+            cands = sorted(set(res.sel_phi), key=lambda d: (d == 1, abs(d), d))
+            return cands[:fallback_limit]
+    except (ValueError, RuntimeError, TimeoutError, ArithmeticError):
+        return _divisors_squarefree(b, limit=fallback_limit)
+    return _divisors_squarefree(b, limit=fallback_limit)
+
+
 def search_curve_fisher(
     pari,
     a: int,
@@ -212,24 +249,33 @@ def search_curve_fisher(
     ratpoints: Path = DEFAULT_RATPOINTS,
     max_seconds: float = 30.0,
 ) -> FoundPoint | None:
-    """Clean-room search on Stage 1 (C_1) & reduced Stage 2 (C_2) quartics using PARI + ratpoints."""
+    """Clean-room search on exact Sel^(phi) Stage 1 (C_1) & reduced Stage 2 (C_2) quartics using PARI + ratpoints."""
     t0 = time.time()
-    cands = xi1_candidates if xi1_candidates is not None else _divisors_squarefree(b, limit=24)
+    cands = xi1_candidates if xi1_candidates is not None else _selmer_xi1_candidates(pari, a, b, fallback_limit=24)
 
+    def _rem() -> float:
+        return max_seconds - (time.time() - t0)
+
+    # Pass 1: fast C-speed Stage 1 2-isogeny quartics across all Sel^(phi) classes first
     for xi1 in cands:
-        if time.time() - t0 > max_seconds:
+        if _rem() <= 0:
             return None
         if xi1 == 0 or b % xi1 != 0:
             continue
-        # 1) Direct Stage 1 2-isogeny quartic w^2 = xi1*u^4 + a*u^2 + b/xi1
         c1 = (b // xi1, 0, a, 0, xi1)
         for u, v, w in _ratpoints_quartic(c1, bound, ratpoints):
             pt = map_stage1_point(a, b, xi1, u, v, w)
             if pt is not None and is_infinite_order(pari, a, b, pt[0], pt[1]):
                 return FoundPoint(x=pt[0], y=pt[1], route="fisher_stage1_ratpoints", seconds=round(time.time() - t0, 3), xi1=xi1)
 
-        # 2) Stage 1 conic parametrization -> quartic w^2 = f(u,v) * g(u,v)
-        s1 = stage1_from_xi1(a, b, xi1, pari)
+    # Pass 2: Stage 1 conic parametrization & reduced Stage 2 covers (with SIGALRM timeout guard)
+    for xi1 in cands:
+        rem = _rem()
+        if rem <= 0:
+            return None
+        if xi1 == 0 or b % xi1 != 0:
+            continue
+        s1 = _call_with_timeout(min(rem, 4.0), stage1_from_xi1, a, b, xi1, pari)
         if s1 is None:
             continue
         fg = _quartic_from_bqf_product(s1.f, s1.g)
@@ -238,11 +284,11 @@ def search_curve_fisher(
             if pt is not None and is_infinite_order(pari, a, b, pt[0], pt[1]):
                 return FoundPoint(x=pt[0], y=pt[1], route="fisher_c1_fg_ratpoints", seconds=round(time.time() - t0, 3), xi1=xi1)
 
-        # 3) Stage 2 reduced cover for xi2 = ±1 (free second descent without class groups!)
         for xi2 in (1, -1):
-            if time.time() - t0 > max_seconds:
+            rem = _rem()
+            if rem <= 0:
                 return None
-            s2_raw = stage2_from_stage1(s1, xi2, pari)
+            s2_raw = _call_with_timeout(min(rem, 3.0), stage2_from_stage1, s1, xi2, pari)
             if s2_raw is None:
                 continue
             s2 = reduce_stage2_forms(s2_raw, pari)
