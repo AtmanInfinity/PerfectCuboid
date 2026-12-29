@@ -44,7 +44,8 @@ and never changes once zipped. Each later addition is a numbered folder inside t
 - `APPEND.json`: its number, its UTC time, the SHA-256 of the predecessor's `SHA256SUMS.txt` (the
   base package's for `0001`), and the commit range `from_commit..to_commit`;
 - `repository-<from>-<to>.bundle` (a Git bundle of the new commits) and `commits.mbox`, when the
-  repository moved; a clone of the base bundle takes them with `git fetch <bundle> HEAD`;
+  repository moved; a clone of the base bundle takes them with `git fetch <bundle> HEAD` (or
+  `git am --keep-cr commits.mbox`, which keeps the CRLF line ends of some data files);
 - `files/`: supporting files (run results, logs, notes) that are new or changed since the
   previous append, under their paths relative to the run folder, with `files.tsv` listing every
   supporting file and its SHA-256;

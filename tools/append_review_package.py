@@ -149,7 +149,7 @@ def append(zpath, root, listfile, state=None, checks=None, repo=REPO):
     entries["MANIFEST.md"] = (
         f"# Append {seq:04d} to {top}\n\n- Time: {meta['time']}\n- Commits {prev_commit[:7]}..{head[:7]}"
         f" ({log.count(chr(10))}); apply with `git fetch <bundle> HEAD` in a clone of the base bundle, or"
-        f" `git am commits.mbox`.\n- Files: {len(index)} listed in files.tsv, {len(new)} new or changed under"
+        f" `git am --keep-cr commits.mbox`.\n- Files: {len(index)} listed in files.tsv, {len(new)} new or changed under"
         f" files/ (paths relative to the run root).\n- Chain: APPEND.json names the SHA-256 of the predecessor's"
         f" SHA256SUMS.txt; check with `python3 tools/append_review_package.py verify <zip>`.\n\n"
         + ("| Commit | Subject |\n| --- | --- |\n" + log if log else "No new commits.\n")
