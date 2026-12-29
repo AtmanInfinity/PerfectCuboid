@@ -229,3 +229,53 @@ def search_qi_points_p3(
                     if len(found) >= max_points:
                         return found
     return found
+
+
+def search_c2_diagonal_c(
+    d1: int,
+    d2: int,
+    d3: int,
+    c2: int,
+    c3: int,
+    *,
+    bound: int = 5000,
+    max_points: int = 1,
+    timeout: float = 5.0,
+    binary: str = "/tmp/qi_search_c",
+) -> list[tuple[int, int, int, int]]:
+    """Run the compiled C99 multi-prime mod-p sieve on the canonical diagonal 2-covering.
+
+        d1*z1^2 - c2*w^2 = d2*z2^2
+        d1*z1^2 - c3*w^2 = d3*z3^2
+
+    Every returned tuple ``(z1, z2, z3, w)`` is re-verified in exact Python integer arithmetic.
+    Returns ``[]`` if the binary is absent, times out, or reports ``__int128`` overflow risk.
+    """
+    import subprocess
+    from pathlib import Path
+
+    bin_path = Path(binary)
+    if not bin_path.is_file() or timeout <= 0:
+        return []
+    cmd = [str(bin_path), str(d1), str(d2), str(d3), str(c2), str(c3), str(bound), str(max_points)]
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, check=False)
+    except subprocess.TimeoutExpired:
+        return []
+    if proc.returncode != 0:
+        return []
+    out: list[tuple[int, int, int, int]] = []
+    for line in proc.stdout.splitlines():
+        parts = line.split()
+        if len(parts) != 4:
+            continue
+        try:
+            z1, z2, z3, w = (int(v) for v in parts)
+        except ValueError:
+            continue
+        lhs = d1 * z1 * z1
+        w2 = w * w
+        if lhs - c2 * w2 == d2 * z2 * z2 and lhs - c3 * w2 == d3 * z3 * z3:
+            out.append((z1, z2, z3, w))
+    return out
+

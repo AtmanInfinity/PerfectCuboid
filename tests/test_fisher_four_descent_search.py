@@ -85,3 +85,47 @@ def test_reduce_quadric_intersection_lll_shrinks() -> None:
     )
     assert max(fds._quad4_max_abs(rA), fds._quad4_max_abs(rB)) <= 4
 
+
+def test_full_2selmer_classes_and_c2_map() -> None:
+    from qi_point_search import search_c2_diagonal_c
+
+    tors, reps = fds.full_2selmer_classes(5, -5, 0)
+    assert len(tors) == 4
+    assert len(reps) == 1  # y^2 = x^3 - 25x has selmer_dim = 3 -> 1 non-torsion coset
+    d1, d2, d3 = reps[0]
+    Q1, Q2 = fds.c2_quadrics_from_selmer(5, -5, 0, d1, d2, d3)
+    assert len(Q1) == 4 and len(Q2) == 4
+    hits = search_c2_diagonal_c(d1, d2, d3, -10, -5, bound=200, max_points=2)
+    assert hits, f"expected C2 hit for {(d1, d2, d3)}"
+    pt = fds.map_c2_point_to_curve(5, -5, 0, d1, d2, d3, hits[0])
+    assert pt is not None
+    assert fds.verify_point_on_curve(0, -25, pt[0], pt[1])
+
+
+def test_search_curve_fisher_hits_pass0_c99() -> None:
+    from fiber_curves import new_pari
+
+    pari = new_pari()
+    # y^2 = x^3 - 400x = x(x - 20)(x + 20) has full rational 2-torsion (a=0, b=-400)
+    pt = fds.search_curve_fisher(pari, 0, -400, bound=200, max_seconds=10.0)
+    assert pt is not None
+    assert fds.verify_point_on_curve(0, -400, pt.x, pt.y)
+    assert fds.is_infinite_order(pari, 0, -400, pt.x, pt.y)
+    assert pt.route == "full_2selmer_c2_qi_c99"
+
+
+def test_short_weierstrass_to_2tors_preserves_j() -> None:
+    from fiber_curves import new_pari
+
+    pari = new_pari()
+    curve_str = "1 0 0 -693808011377389790 -158208441402815316214348608"
+    E_orig = pari.ellinit([int(v) for v in curve_str.split()])
+    ab = fds._short_weierstrass_to_2tors(pari, curve_str)
+    assert ab is not None
+    a, b = ab
+    E_ours = pari.ellinit([0, a, 0, b, 0])
+    assert E_orig.j() == E_ours.j()
+    assert int(pari.elltors(E_ours)[0]) == 4
+
+
+

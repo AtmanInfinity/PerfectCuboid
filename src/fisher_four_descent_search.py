@@ -368,6 +368,36 @@ def search_curve_fisher(
     def _rem() -> float:
         return max_seconds - (time.time() - t0)
 
+    # Pass 0: exact full-2-torsion Sel^(2)(E) + compiled C99 multi-prime mod-p sieve (when E[2] subset E(Q))
+    disc_sq = a * a - 4 * b
+    if disc_sq > 0:
+        s_disc = isqrt(disc_sq)
+        if s_disc * s_disc == disc_sq:
+            e1, e2, e3 = (-a + s_disc) // 2, (-a - s_disc) // 2, 0
+            try:
+                from qi_point_search import search_c2_diagonal_c
+
+                sel2_out = _run_with_hard_timeout(min(max(0.5, _rem() * 0.25), 3.0), full_2selmer_classes, e1, e2, e3)
+                if sel2_out is not None:
+                    _, reps = sel2_out
+                    for d1, d2, d3 in reps:
+                        rem = _rem()
+                        if rem <= 0:
+                            return None
+                        hits = search_c2_diagonal_c(
+                            d1, d2, d3, e2 - e1, e3 - e1,
+                            bound=min(bound, 5000), max_points=3, timeout=min(2.0, rem),
+                        )
+                        for h_pt in hits:
+                            pt = map_c2_point_to_curve(e1, e2, e3, d1, d2, d3, h_pt)
+                            if pt is not None and is_infinite_order(pari, a, b, pt[0], pt[1]):
+                                return FoundPoint(
+                                    x=pt[0], y=pt[1], route="full_2selmer_c2_qi_c99",
+                                    seconds=round(time.time() - t0, 3), xi1=d1, xi2=d2,
+                                )
+            except (ValueError, RuntimeError, ArithmeticError, OSError):
+                pass
+
     if xi1_candidates is not None:
         raw_phi = xi1_candidates
         a_dual, b_dual = -2 * a, a * a - 4 * b
@@ -445,6 +475,156 @@ def search_curve_fisher(
                         seconds=round(time.time() - t0, 3), xi1=xi1, xi2=xi2,
                     )
     return None
+
+
+def _f2_nullspace_basis(ncols: int, rows: list[list[int]]) -> list[list[int]]:
+    """Return an F_2 basis for ker(rows) inside F_2^ncols."""
+    mat = [list(r) for r in rows]
+    pivots: list[int] = []
+    r_idx = 0
+    for c in range(ncols):
+        piv = next((i for i in range(r_idx, len(mat)) if mat[i][c]), None)
+        if piv is None:
+            continue
+        mat[r_idx], mat[piv] = mat[piv], mat[r_idx]
+        for i in range(len(mat)):
+            if i != r_idx and mat[i][c]:
+                mat[i] = [mat[i][j] ^ mat[r_idx][j] for j in range(ncols)]
+        pivots.append(c)
+        r_idx += 1
+    piv_set = set(pivots)
+    basis: list[list[int]] = []
+    for free in range(ncols):
+        if free in piv_set:
+            continue
+        vec = [0] * ncols
+        vec[free] = 1
+        for i, pc in enumerate(pivots):
+            if mat[i][free]:
+                vec[pc] = 1
+        basis.append(vec)
+    return basis
+
+
+def _vec_to_d(vec: list[int], gens: list[int]) -> int:
+    val = 1
+    for bit, g in zip(vec, gens, strict=True):
+        if bit:
+            val *= g
+    return val
+
+
+def full_2selmer_classes(
+    e1: int, e2: int, e3: int
+) -> tuple[list[tuple[int, int, int]], list[tuple[int, int, int]]]:
+    """Return (torsion_classes, non_torsion_coset_reps) of exact Sel^(2)(E) for y^2=(x-e1)(x-e2)(x-e3).
+
+    Pure Python, zero PARI/Magma/GRH (reuses ``descent_cert`` without modifying it).
+    Each class is a triple ``(d1, d2, d3)`` of squarefree integers with ``d3 = sqf(d1*d2)``.
+    """
+    from descent_cert import _build_selmer_matrix, certify_full_2selmer, delta_v
+
+    cert = certify_full_2selmer(e1, e2, e3)
+    odd_primes = cert["odd_primes"]
+    gens = [-1, 2] + odd_primes
+    ng = len(gens)
+
+    local_vecs: dict[int, list[tuple[int, ...]]] = {}
+    for p in [0, 2] + odd_primes:
+        from descent_cert import _parse_local_point
+
+        local_vecs[p] = [delta_v(_parse_local_point(tok), e1, e2, e3, p) for tok in cert["witnesses"][str(p)]]
+
+    ncols, rows = _build_selmer_matrix(e1, e2, e3, odd_primes, local_vecs)
+    basis = _f2_nullspace_basis(ncols, rows)
+
+    def _decode(v: list[int]) -> tuple[int, int, int]:
+        d1 = _vec_to_d(v[:ng], gens)
+        d2 = _vec_to_d(v[ng:], gens)
+        d3 = _squarefree_part(d1 * d2)
+        return d1, d2, d3
+
+    def _sf_triple(x1: int, x2: int) -> tuple[int, int, int]:
+        d1 = _squarefree_part(x1)
+        d2 = _squarefree_part(x2)
+        return d1, d2, _squarefree_part(d1 * d2)
+
+    tors_set: set[tuple[int, int, int]] = {
+        (1, 1, 1),
+        _sf_triple((e1 - e2) * (e1 - e3), e1 - e2),
+        _sf_triple(e2 - e1, (e2 - e1) * (e2 - e3)),
+        _sf_triple(e3 - e1, e3 - e2),
+    }
+
+    # Enumerate full subgroup when small (dim <= 5 -> <= 32 elements); otherwise return basis reps.
+    all_vecs: list[list[int]] = []
+    if len(basis) <= 5:
+        for mask in range(1, 1 << len(basis)):
+            v = [0] * ncols
+            for bit, bv in enumerate(basis):
+                if (mask >> bit) & 1:
+                    v = [v[j] ^ bv[j] for j in range(ncols)]
+            all_vecs.append(v)
+    else:
+        all_vecs = basis
+
+    tors_classes = sorted(tors_set)
+    # Pick one representative per coset of E(Q)[2] inside Sel^(2)(E)
+    seen_cosets: set[frozenset[tuple[int, int, int]]] = {frozenset(tors_set)}
+    reps: list[tuple[int, int, int]] = []
+    for v in all_vecs:
+        t = _decode(v)
+        coset = frozenset(_sf_triple(t[0] * s[0], t[1] * s[1]) for s in tors_set)
+        if coset not in seen_cosets:
+            seen_cosets.add(coset)
+            # Keep smallest-coefficient representative in the coset
+            reps.append(min(coset, key=lambda c: (max(abs(c[0]), abs(c[1]), abs(c[2])), abs(c[0]) + abs(c[1]))))
+    return tors_classes, reps
+
+
+def c2_quadrics_from_selmer(
+    e1: int, e2: int, e3: int, d1: int, d2: int, d3: int
+) -> tuple[tuple[tuple[int, int, int, int], ...], tuple[tuple[int, int, int, int], ...]]:
+    """Build canonical 2-covering quadric intersection in P^3 with coords [z1:z2:z3:w].
+
+        Q1 : d1*z1^2 - d2*z2^2 - (e2 - e1)*w^2 = 0
+        Q2 : d1*z1^2 - d3*z3^2 - (e3 - e1)*w^2 = 0
+
+    Stored as doubled symmetric 4x4 matrices (consistent with qi_point_search).
+    """
+    Q1 = (
+        (2 * d1, 0, 0, 0),
+        (0, -2 * d2, 0, 0),
+        (0, 0, 0, 0),
+        (0, 0, 0, -2 * (e2 - e1)),
+    )
+    Q2 = (
+        (2 * d1, 0, 0, 0),
+        (0, 0, 0, 0),
+        (0, 0, -2 * d3, 0),
+        (0, 0, 0, -2 * (e3 - e1)),
+    )
+    return Q1, Q2
+
+
+def map_c2_point_to_curve(
+    e1: int, e2: int, e3: int, d1: int, d2: int, d3: int, pt: tuple[int, int, int, int]
+) -> tuple[Fraction, Fraction] | None:
+    """Map [z1:z2:z3:w] on the canonical C_2 quadric intersection to (x, y) on y^2=(x-e1)(x-e2)(x-e3)."""
+    z1, z2, z3, w = pt
+    if w == 0:
+        return None
+    prod = d1 * d2 * d3
+    if prod <= 0:
+        return None
+    s = isqrt(prod)
+    if s * s != prod:
+        return None
+    x = Fraction(e1) + Fraction(d1 * z1 * z1, w * w)
+    y = Fraction(s * z1 * z2 * z3, w * w * w)
+    if y * y != (x - e1) * (x - e2) * (x - e3):
+        return None
+    return x, y
 
 
 def _quad4_max_abs(Q) -> int:
@@ -550,7 +730,7 @@ def _short_weierstrass_to_2tors(pari, curve_str: str) -> tuple[int, int] | None:
     a1, a2, a3, a4, _a6 = ainv
     # Multiply by 16: (4(2y + a1*x + a3))^2 = X^3 + A*X^2 + B*X + C with X = 4x
     A = 4 * a2 + a1 * a1
-    B = 8 * a4 + 4 * a1 * a3
+    B = 16 * a4 + 8 * a1 * a3
     E = pari.ellinit(ainv)
     tors = pari.elltors(E)
     r_frac: Fraction | None = None
