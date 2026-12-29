@@ -31,10 +31,18 @@ KEEP = ("SHA256SUMS.txt", "review-response.json", "response.json", "REPORT.md", 
 WORDS = Path(os.environ.get("PC_PRIVATE_WORDS", Path.home() / ".config/perfect-cuboid/private-words.txt"))
 
 
-def private_words():
-    """The words that must not appear in a filed review (fails closed without the file)."""
+PUBLIC_EMAIL_RE = re.compile(
+    r"\b[A-Za-z0-9._%+-]+@(?!users\.noreply\.github\.com\b|example\.(?:org|com|net)\b)"
+    r"[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"
+)
+
+
+def private_words(regex_only=False):
+    """The words that must not appear in a filed review (fails closed without the file or --regex-only)."""
+    if regex_only:
+        return PUBLIC_EMAIL_RE
     if not WORDS.is_file():
-        sys.exit(f"STOP: no private-word list at {WORDS} (one word per line, kept outside the repository)")
+        sys.exit(f"STOP: no private-word list at {WORDS} (one word per line, kept outside the repository; or pass --regex-only)")
     words = [w.strip() for w in WORDS.read_text(encoding="utf-8").splitlines() if w.strip()]
     if not words:
         sys.exit(f"STOP: {WORDS} is empty")
@@ -57,8 +65,8 @@ def broken_links(folder):
     return out
 
 
-def main(zpath, topic):
-    forbidden = private_words()
+def main(zpath, topic, regex_only=False):
+    forbidden = private_words(regex_only=regex_only)
     zpath = Path(zpath)
     tmp = Path(tempfile.mkdtemp(prefix="review-"))
     with zipfile.ZipFile(zpath) as z:
@@ -77,7 +85,7 @@ def main(zpath, topic):
             except OSError:
                 pass
     if hits:
-        sys.exit(f"STOP: a private name appears in {hits[:5]}")
+        sys.exit(f"STOP: a private name or email appears in {hits[:5]}")
     sums = root / "SHA256SUMS.txt"
     bad = []
     n_sums = 0
@@ -91,7 +99,10 @@ def main(zpath, topic):
             if not f.exists() or hashlib.sha256(f.read_bytes()).hexdigest() != h:
                 bad.append(name)
     import jsonschema
-    resp = json.loads((root / "review-response.json").read_text())
+    resp_file = root / "review-response.json"
+    if not resp_file.is_file():
+        resp_file = root / "review.json"
+    resp = json.loads(resp_file.read_text())
     schema = json.loads((REPO / "schemas/review-response.schema.json").read_text())
     try:
         jsonschema.validate(resp, schema)
@@ -106,7 +117,7 @@ def main(zpath, topic):
         sys.exit(f"exists: {dest}")
     dest.mkdir(parents=True)
     shutil.copy2(zpath, dest / "received.zip")
-    for name in KEEP:
+    for name in (*KEEP, "review.json"):
         if (root / name).is_file():
             shutil.copy2(root / name, dest / name)
     broken = broken_links(dest)
@@ -122,4 +133,7 @@ def main(zpath, topic):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    argv = sys.argv[1:]
+    ro = "--regex-only" in argv
+    pos = [a for a in argv if a != "--regex-only"]
+    main(pos[0], pos[1], regex_only=ro)

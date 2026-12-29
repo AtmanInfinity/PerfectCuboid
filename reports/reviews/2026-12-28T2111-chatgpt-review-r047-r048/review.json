@@ -1,0 +1,210 @@
+{
+  "reviewer": "ChatGPT (OpenAI)",
+  "model": "6 Luna",
+  "model_version": "not shown",
+  "reasoning_setting": "Extra High",
+  "interface": "ChatGPT Work Mode / Codex agent",
+  "tools": [
+    "Git and shell execution",
+    "Python and SymPy",
+    "PARI/GP via cypari2",
+    "Repository checks and file inspection",
+    "Web search and primary-source reading",
+    "GitHub read-only connector",
+    "Library file storage"
+  ],
+  "date": "2026-12-28",
+  "commit": "231d5d3d9b78615ac9ec449de6f1a74be8f79c1f",
+  "read_all_files": false,
+  "started": "2026-12-28T21:11:28-05:00",
+  "custom_instructions_or_memory": "Custom instructions, project context and conversation memory were active.",
+  "verdicts": [
+    {
+      "id": "R-047",
+      "verdict": "disputed",
+      "method": "Rebuilt census, replayed t², cross and H computations and both Fisher certificates, checked local symbols independently, and ran repository checks.",
+      "evidence": [
+        "REPORT.md",
+        "comparison.json",
+        "audit.json",
+        "theta4-a.csv",
+        "theta4-b.csv",
+        "h32-replay.csv",
+        "t2-replay.csv",
+        "cross-replay.csv"
+      ],
+      "prior_work": [
+        "peschmann2026b",
+        "cipollini2026",
+        "fisher2015",
+        "bianchi2020",
+        "bruinstoll2010"
+      ],
+      "notes": "The new exclusions agree using supplied witnesses, but the statement about no Magma computation needs qualification. Magma originally found at least one witness. Earlier calculations were not all rerun."
+    },
+    {
+      "id": "R-048",
+      "verdict": "confirmed",
+      "method": "Rebuilt census at HEAD and 4422551, reran the proved QC jobs, inspected the tail bounds and target correction, and checked guarded cross entries.",
+      "evidence": [
+        "REPORT.md",
+        "comparison.json",
+        "audit.json",
+        "t2-replay.csv",
+        "cross-replay.csv",
+        "h246-replay.csv"
+      ],
+      "prior_work": [
+        "bianchi2020",
+        "bruinstoll2010"
+      ],
+      "notes": "Finite computational result. The method and implementation assumptions and limits are recorded in REPORT.md."
+    }
+  ],
+  "sources": [
+    {
+      "id": "atmaninfinity2026",
+      "title": "PerfectCuboid",
+      "authors": "AtmanInfinity",
+      "year": 2026,
+      "used_for": "Supplied snapshot, rules, code, data and ledger.",
+      "url": "https://github.com/AtmanInfinity/PerfectCuboid",
+      "urldate": "2026-12-28",
+      "version": "231d5d3d9b78615ac9ec449de6f1a74be8f79c1f"
+    },
+    {
+      "id": "fisher2015",
+      "title": "Higher descents on an elliptic curve with a rational 2-torsion point",
+      "authors": "Tom Fisher",
+      "year": 2015,
+      "used_for": "Theorem 2.1, Lemma 2.2 and Sections 5, 7 and 9, preprint and published DOI.",
+      "arxiv": "1509.03234",
+      "doi": "10.1090/mcom/3163"
+    },
+    {
+      "id": "bianchi2020",
+      "title": "Quadratic Chabauty for (bi)elliptic curves and Kim’s conjecture",
+      "authors": "Francesca Bianchi",
+      "year": 2020,
+      "used_for": "Theorem 6.1 and Remark 6.2 for the bielliptic height relation.",
+      "arxiv": "1904.04622",
+      "doi": "10.2140/ant.2020.14.2369"
+    },
+    {
+      "id": "bruinstoll2010",
+      "title": "The Mordell–Weil sieve: proving non-existence of rational points on curves",
+      "authors": "Nils Bruin and Michael Stoll",
+      "year": 2010,
+      "used_for": "Sections 2–3 for the finite sieve principle.",
+      "arxiv": "0906.1934",
+      "doi": "10.1112/S1461157009000187"
+    },
+    {
+      "id": "peschmann2026b",
+      "title": "A torsion-intersection proof of perfect-cuboid nonexistence on 1,072 explicit master-tuple fibers",
+      "authors": "René Peschmann",
+      "year": 2026,
+      "used_for": "Corollary 4.10 and Section 5 for the stated bounded count and scope.",
+      "arxiv": "2604.28072"
+    },
+    {
+      "id": "cipollini2026",
+      "title": "Elimination of René Peschmann’s 968 Remaining Hard Fibers for the Perfect Cuboid Problem",
+      "authors": "Ricky Cipollini",
+      "year": 2026,
+      "used_for": "Corollary 3 and Section 4 for the stated bounded count and scope.",
+      "arxiv": "2609.14526"
+    },
+    {
+      "id": "parigroup2026",
+      "title": "Catalogue of GP/PARI Functions: Elliptic curves",
+      "authors": "The PARI Group",
+      "year": 2026,
+      "used_for": "Online reference for ellsaturation, ellpadicheight and ellpadics2. Runtime PARI/GP 2.19.1.",
+      "url": "https://pari.math.u-bordeaux.fr/dochtml/ref/Elliptic_curves.html",
+      "urldate": "2026-12-28",
+      "version": "2.19.1"
+    },
+    {
+      "id": "fisher2022",
+      "title": "On binary quartics and the Cassels-Tate pairing",
+      "authors": "Tom Fisher",
+      "year": 2022,
+      "used_for": "ArXiv landing-page title and author metadata only. No mathematical claim relies on this source here.",
+      "arxiv": "2208.14977"
+    },
+    {
+      "id": "bryant2026",
+      "title": "Euclidean Tensor Geometry and Diversity Theory",
+      "authors": "David Bryant and Paul Tupper",
+      "year": 2026,
+      "used_for": "ArXiv landing-page title and author metadata only. No mathematical claim relies on this source here.",
+      "arxiv": "2612.34058"
+    },
+    {
+      "id": "edixhovenlido2023",
+      "title": "Geometric quadratic Chabauty",
+      "authors": "Bas Edixhoven and Guido Lido",
+      "year": 2023,
+      "used_for": "ArXiv landing-page title and author metadata only. No mathematical claim relies on this source here.",
+      "arxiv": "1910.10752"
+    },
+    {
+      "id": "duquerosero2023",
+      "title": "Geometric quadratic Chabauty and p-adic heights",
+      "authors": "Juanita Duque-Rosero, Sachi Hashimoto and Pim Spelier",
+      "year": 2023,
+      "used_for": "ArXiv landing-page title and author metadata only. No mathematical claim relies on this source here.",
+      "arxiv": "2207.10389"
+    },
+    {
+      "id": "fisher2008",
+      "title": "Finding rational points on elliptic curves using 6-descent and 12-descent",
+      "authors": "Tom Fisher",
+      "year": 2008,
+      "used_for": "ArXiv landing-page title and author metadata only. No mathematical claim relies on this source here.",
+      "arxiv": "0711.3774"
+    },
+    {
+      "id": "hernandez2026",
+      "title": "Rational Points on a Family of Genus 3 Hyperelliptic Curves",
+      "authors": "Roberto Hernandez",
+      "year": 2026,
+      "used_for": "ArXiv landing-page title and author metadata only. No mathematical claim relies on this source here.",
+      "arxiv": "2510.17791"
+    },
+    {
+      "id": "dasmondal2026",
+      "title": "Monsky Matrix and 2-Selmer rank",
+      "authors": "Shamik Das and Sudipa Mondal",
+      "year": 2026,
+      "used_for": "ArXiv landing-page title and author metadata only. No mathematical claim relies on this source here.",
+      "arxiv": "2604.26183"
+    },
+    {
+      "id": "desjardins2019",
+      "title": "On the variation of the root number in families of elliptic curves",
+      "authors": "Julie Desjardins",
+      "year": 2019,
+      "used_for": "ArXiv landing-page title and author metadata only. No mathematical claim relies on this source here.",
+      "arxiv": "1610.07440"
+    },
+    {
+      "id": "costa2020",
+      "title": "Hypergeometric L-functions in average polynomial time",
+      "authors": "Edgar Costa, Kiran S. Kedlaya and David Roe",
+      "year": 2020,
+      "used_for": "ArXiv landing-page title and author metadata only. No mathematical claim relies on this source here.",
+      "arxiv": "2005.13640"
+    },
+    {
+      "id": "kazalicki2023",
+      "title": "Ranks of elliptic curves and deep neural networks",
+      "authors": "Matija Kazalicki and Domagoj Vlah",
+      "year": 2023,
+      "used_for": "ArXiv landing-page title and author metadata only. No mathematical claim relies on this source here.",
+      "arxiv": "2207.06699"
+    }
+  ],
+  "report": "REPORT.md"
+}

@@ -213,6 +213,12 @@
           "method": "Verified all nine evidence SHA-256s, read Div3.lean through Div37.lean, confirmed theorem statements match the divisibility claim for 7, 13, 17, 19, 29, and 37, and kernel-checked all modules with Lean 4.37.0 lake build",
           "outcome": "confirmed",
           "evidence": "reports/reviews/2026-12-18T1543-antigravity-independent-review/REPORT.md"
+        },
+        {
+          "by": "Claude (Anthropic), model Claude Opus 5.5, reasoning high",
+          "method": "Independent external review archived under reports/reviews/2026-12-28T0328-claude-review-r005-r046/",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-28T0328-claude-review-r005-r046/response.md"
         }
       ],
       "published_in": [
@@ -3539,6 +3545,12 @@
           "method": "independent review of tag v0.3.0 from the public repository: all five census stages rerun on the 1,213 fibers (identical tables), counts reproduced, models, torsion, other_classes and all L-value rows and certified bounds checked, three sums replayed outside the project's C code",
           "outcome": "confirmed",
           "evidence": "reports/reviews/2026-12-25T0631-antigravity-review-r034-r036-repo/REPORT.md"
+        },
+        {
+          "by": "Claude (Anthropic), model Claude Opus 5.5, reasoning high",
+          "method": "Independent external review archived under reports/reviews/2026-12-28T0328-claude-review-r005-r046/",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-28T0328-claude-review-r005-r046/response.md"
         }
       ],
       "first_cycle": 20,
@@ -3825,6 +3837,12 @@
           "method": "tests/test_r037_counts.py (counts, lists, rows, other_classes, local sets, generators on their curves with infinite order); nine exclusions found on a second machine rerun here with identical rows; tests/test_lcert_exact_bounds.py rechecks the new certificates with exact bounds",
           "outcome": "consistent (not an independent review)",
           "evidence": "tests/test_r037_counts.py"
+        },
+        {
+          "by": "Claude (Anthropic), model Claude Opus 5.5, reasoning high",
+          "method": "Independent external review archived under reports/reviews/2026-12-28T0328-claude-review-r005-r046/",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-28T0328-claude-review-r005-r046/response.md"
         }
       ]
     },
@@ -4358,6 +4376,12 @@
           "method": "tests/test_r044_counts.py (fiber_status.collect replay, final_surv == 0, other_classes == 0, 48 local-set rows with 0 outside and 0 errors)",
           "outcome": "consistent (not an independent review)",
           "evidence": "tests/test_r044_counts.py"
+        },
+        {
+          "by": "Claude (Anthropic), model Claude Opus 5.5, reasoning high",
+          "method": "Independent external review archived under reports/reviews/2026-12-28T0328-claude-review-r005-r046/",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-28T0328-claude-review-r005-r046/response.md"
         }
       ]
     },
@@ -4470,6 +4494,12 @@
           "method": "tests/test_r045_counts.py (fiber_status.collect replay, final_surv == 0, other_classes == 0, 108 local-set rows with 0 outside and 0 errors) and src/covering_qc_q2.py:q2_classes Claim E q = 2 check on all 5 curves",
           "outcome": "consistent (not an independent review)",
           "evidence": "tests/test_r045_counts.py"
+        },
+        {
+          "by": "Claude (Anthropic), model Claude Opus 5.5, reasoning high",
+          "method": "Independent external review archived under reports/reviews/2026-12-28T0328-claude-review-r005-r046/",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-28T0328-claude-review-r005-r046/response.md"
         }
       ]
     },
@@ -4619,6 +4649,18 @@
           "method": "Replayed all 11/11 certificates via src/descent_cert.py:verify_isogeny_graph_certificate, recomputed F_p torsion bounds for all 10 ratios, verified both rank-1 generators and torsion 8 in PARI/GP 2.19.1, verified K3 invariants and positive-rank family in SymPy 1.14.0 and PARI/GP 2.19.1, and compiled lean/PerfectCuboid/OppositeEdgeCertificates.lean under Lean 4.37.0 (standard axioms only).",
           "outcome": "confirmed",
           "evidence": "tests/test_opposite_edge_certificates.py"
+        },
+        {
+          "by": "Claude (Anthropic), model Claude Opus 5.5, reasoning high",
+          "method": "Independent external review archived under reports/reviews/2026-12-28T0328-claude-review-r005-r046/",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-28T0328-claude-review-r005-r046/response.md"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model 6 Luna, reasoning Extra High",
+          "method": "Independent external review archived under reports/reviews/2026-12-27T2349-chatgpt-review-r046-patch/",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-27T2349-chatgpt-review-r046-patch/response.md"
         }
       ],
       "novelty_review": {
@@ -4830,6 +4872,12 @@
           "method": "Sampled q-adic points of C_{U,V,W} at every bad prime, local heights computed directly: all values inside the target sets of h_qc (32, 15), of t2 (after the src/t2_targets.py fix) and of cross_qc; t2 sets compared row by row with the old ones; tests/test_r047_r048_counts.py replays the census tags.",
           "outcome": "consistent (not an independent review)",
           "evidence": "reports/literature/2026-12-28-root-count-reruns.md"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model 6 Luna, reasoning Extra High",
+          "method": "Independent external review archived under reports/reviews/2026-12-28T2111-chatgpt-review-r047-r048/",
+          "outcome": "disputed",
+          "evidence": "reports/reviews/2026-12-28T2111-chatgpt-review-r047-r048/response.md"
         }
       ],
       "novelty_review": {
@@ -5030,6 +5078,12 @@
           "method": "Sampled q-adic points at every bad prime (3,711 (row, prime) pairs for t2, 353 for cross, 15 primes for (246, 161) h_qc): all inside the claimed target sets after the src/t2_targets.py fix; t2 sets compared row by row; tests/test_r047_r048_counts.py replays the census tags.",
           "outcome": "consistent (not an independent review)",
           "evidence": "reports/literature/2026-12-28-root-count-reruns.md"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model 6 Luna, reasoning Extra High",
+          "method": "Independent external review archived under reports/reviews/2026-12-28T2111-chatgpt-review-r047-r048/",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-28T2111-chatgpt-review-r047-r048/response.md"
         }
       ],
       "novelty_review": {

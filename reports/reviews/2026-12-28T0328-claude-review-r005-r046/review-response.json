@@ -1,0 +1,265 @@
+{
+  "reviewer": "Claude (Anthropic)",
+  "model": "Claude Opus 5.5",
+  "model_version": "claude-opus-5-5[1m] (session model setting; release date not shown)",
+  "reasoning_setting": "high (effort level shown in the session settings)",
+  "interface": "Claude Duet, agent mode: a task thread with a cloud shell",
+  "tools": [
+    "code execution (bash, Python 3.13.18, git)",
+    "PARI/GP 2.19.1 through cypari2 2.2.9",
+    "SymPy 1.14.0",
+    "jsonschema 4.26.0",
+    "pytest 9.1.1",
+    "Lean 4.37.0 with Mathlib 863b4fa (lake build)",
+    "file reading",
+    "web search (one search, one page read)",
+    "OpenAlex reference resolver"
+  ],
+  "custom_instructions_or_memory": "Yes: project instructions and memory were active, and the reviewer had its own earlier audit of 58ea256 and a patch on top of it in context (not seen by the package's author). The earlier audit is cited only in R-045's notes and labelled as such.",
+  "date": "2026-12-28",
+  "started": "2026-12-28T03:28:00Z",
+  "commit": "58ea256a7cde124e466df59245f7940d5d6d5869",
+  "read_all_files": false,
+  "verdicts": [
+    {
+      "id": "R-005",
+      "verdict": "confirmed",
+      "method": "Read the Lean statements and the shared IsPerfectCuboid definition in Div3-Div37.lean; kernel-checked lean/ with lake build (Lean 4.37.0, Mathlib 863b4fa) and read the #print axioms output; independent residue enumeration mod p for p up to 43 (scripts/r005_residues.py).",
+      "evidence": [
+        "lean/PerfectCuboid/Div7.lean",
+        "lean/PerfectCuboid/Div13.lean",
+        "lean/PerfectCuboid/Div17.lean",
+        "lean/PerfectCuboid/Div19.lean",
+        "lean/PerfectCuboid/Div29.lean",
+        "lean/PerfectCuboid/Div37.lean",
+        "outputs/lean_axioms.txt",
+        "outputs/r005_residues.json"
+      ],
+      "prior_work": [
+        "wikipedia2026",
+        "kraitchik1945",
+        "yachi2026"
+      ],
+      "notes": "Statements match the claim exactly, with positive edges and no primitivity assumed; standard axioms only. The residue counts show each conclusion is the strongest the mod-p method gives (13 cannot be an edge alone; 17, 29, 37 cannot be edge-or-g). Attribution to Kraitchik is second-hand. The ledger's free-text source has no key in references.bib."
+    },
+    {
+      "id": "R-035",
+      "verdict": "confirmed",
+      "method": "Recounted the 2,040 fibers and the nested job lists (scripts/census_sets.py); independent PARI checks with own curve models on samples: 40 E_2b-excluded and 15 non-excluded rows, 30 pair-excluded rows, 20 isogeny rows; numeric L(E,1) for 18 of 37 modelled certified curves; ran the repository's count and exact-bound tests (reproduction).",
+      "evidence": [
+        "outputs/census_sets.txt",
+        "outputs/census_pari.jsonl",
+        "outputs/pair_iso.jsonl",
+        "outputs/lvals.jsonl",
+        "data/census/e2_census_m2_100.csv",
+        "data/census/pair_census_m2_100.csv",
+        "data/census/isogeny_rank_m2_100.csv",
+        "data/lvalues/lcert_r035_batch1_m2_100.csv"
+      ],
+      "prior_work": [
+        "peschmann2026a",
+        "peschmann2026b",
+        "peschmann2026c",
+        "cipollini2026"
+      ],
+      "notes": "All sampled rows agree with the stored values. 19 large-conductor L-value curves and 7 covering-curve certificates were not recomputed independently, only rechecked by tests/test_lcert_exact_bounds.py. The E3 and covering-census stages and the two-machine statement were not checked."
+    },
+    {
+      "id": "R-037",
+      "verdict": "confirmed",
+      "method": "Checked the 48 removed fibers against the named lists; reran all 43 excluding rows with src/covering_qc_proved.py --candidates (reproduction); checked all 39 generators on their curves with infinite order and stored heights (own script); E_2b conductor and root number for the 5 L-value fibers.",
+      "evidence": [
+        "outputs/census_sets.txt",
+        "outputs/cqp_r037_rerun.csv",
+        "outputs/gens.jsonl",
+        "data/census/covering_qc_proved_m2_100.csv",
+        "data/census/generators_m2_100.csv"
+      ],
+      "prior_work": [
+        "peschmann2026a",
+        "peschmann2026b",
+        "peschmann2026c",
+        "cipollini2026"
+      ],
+      "notes": "All 43 rerun rows equal the stored rows except run time. Bad-prime local sets and other_classes were checked only by the repository's own test."
+    },
+    {
+      "id": "R-044",
+      "verdict": "confirmed",
+      "method": "Reran the two excluding rows ((64,49) X_puv p=59; (67,66) X_muv p=107) with src/covering_qc_proved.py --candidates and the inputs in docs/reproduce.md (reproduction); checked the count 31 - 2 = 29.",
+      "evidence": [
+        "outputs/cqp_c24_rerun.csv",
+        "data/census/covering_qc_proved_c24_m2_100.csv",
+        "outputs/census_sets.txt"
+      ],
+      "prior_work": [
+        "cipollini2026"
+      ],
+      "notes": "Both rows reproduce with final_surv = 0 and identical fields except run time."
+    },
+    {
+      "id": "R-045",
+      "verdict": "confirmed",
+      "method": "Reran all five rows with the command in docs/reproduce.md (reproduction); checked the three Magma-derived generators in PARI (own script); checked 29 - 5 = 24 and the not_reproved list; read the status table that tools/build_status.py writes at 58ea256.",
+      "evidence": [
+        "outputs/cqp_c25_rerun.csv",
+        "data/census/covering_qc_proved_c25_m2_100.csv",
+        "data/census/not_reproved_m2_100.csv",
+        "outputs/gens.jsonl"
+      ],
+      "prior_work": [
+        "cipollini2026"
+      ],
+      "notes": "The claim is correct as stated; its 24 remaining fibers include (32, 15). Outside the claim: at 58ea256 the public 2-100 count of 2,039 / 2,040 counts (32, 15) through cross_2b_qc_c27, which no code in src/ produces (an earlier audit by this reviewer); (65, 12) has only a Magma-conditional re-proof."
+    },
+    {
+      "id": "R-046",
+      "verdict": "confirmed",
+      "method": "Checked the curve identity and the map from the Y_b face condition symbolically (SymPy); independent PARI ellrank, elltors, two F_p point counts, ellanalyticrank and torsion-point checks on all 11 ratios (scripts/r046_pari.py); reran src/verify_ratio_certificates.py and its test (reproduction); saturation and window checks of the rank-one generators; Lean axiom output.",
+      "evidence": [
+        "outputs/r046_pari.jsonl",
+        "outputs/r046_saturation.txt",
+        "outputs/verifier_rerun.json",
+        "data/opposite_edge/verifier_summary.json",
+        "outputs/lean_axioms.txt"
+      ],
+      "prior_work": [
+        "stolltesta2026"
+      ],
+      "notes": "Rank 0 (unconditional 2-descent bound) and torsion Z/4 x Z/2 on all eight excluded ratios; none of the eight torsion points has 0 < Z < H^2. 15:8:17 and 32:255:257 have rank 1 with index-1 generators at bound 1000. For 256:16383:16385 PARI gives ellrank [1, 1] with no point (root number -1), consistent with 'upper bound 1 (inconclusive)'. The twist and isogeny relations in the scope note were not checked. One web search found no prior source for the eight exclusions; not a thorough search."
+    }
+  ],
+  "report": "REPORT.md",
+  "sources": [
+    {
+      "id": "atmaninfinity2026",
+      "authors": "AtmanInfinity (repository); AI agents",
+      "title": "PerfectCuboid: Does a Perfect Cuboid Exist?",
+      "year": 2026,
+      "url": "https://github.com/AtmanInfinity/PerfectCuboid",
+      "urldate": "2026-12-28",
+      "version": "commit 58ea256a7cde124e466df59245f7940d5d6d5869 (read from the package's bundle and an existing clone of the repository's history)",
+      "used_for": "The ledger records, Lean files, data, code and tests of the six claims"
+    },
+    {
+      "id": "pari2026",
+      "authors": "The PARI Group",
+      "title": "PARI/GP",
+      "year": 2026,
+      "venue": "Univ. Bordeaux",
+      "url": "https://pari.math.u-bordeaux.fr/",
+      "urldate": "2026-12-28",
+      "version": "2.19.1 (through cypari2 2.2.9)",
+      "used_for": "ellrank, elltors, ellcard, ellanalyticrank, ellL1, ellisomat, ellheight, ellsaturation in the review scripts"
+    },
+    {
+      "id": "cypari2-2026",
+      "authors": "The SageMath developers",
+      "title": "cypari2: Python interface to PARI",
+      "year": 2026,
+      "url": "https://github.com/sagemath/cypari2",
+      "urldate": "2026-12-28",
+      "version": "2.2.9",
+      "used_for": "Running PARI/GP from the review scripts"
+    },
+    {
+      "id": "sympy2026",
+      "authors": "The SymPy development team",
+      "title": "SymPy",
+      "year": 2026,
+      "url": "https://www.sympy.org/",
+      "urldate": "2026-12-28",
+      "version": "1.14.0",
+      "used_for": "Symbolic check of the R-046 curve identity and of the map from the face condition to the curve"
+    },
+    {
+      "id": "lean2026",
+      "authors": "The Lean FRO",
+      "title": "Lean 4",
+      "year": 2026,
+      "url": "https://github.com/leanprover/lean4",
+      "urldate": "2026-12-28",
+      "version": "4.37.0 (commit 8ace68f)",
+      "used_for": "Kernel check of lean/ (lake build) for R-005 and R-046"
+    },
+    {
+      "id": "mathlib2026",
+      "authors": "The mathlib Community",
+      "title": "Mathlib",
+      "year": 2026,
+      "url": "https://github.com/leanprover-community/mathlib4",
+      "urldate": "2026-12-28",
+      "version": "commit 863b4fa6ef1ceaa4cc239a10006b71955bb73dcd",
+      "used_for": "Library for the Lean build"
+    },
+    {
+      "id": "wikipedia2026",
+      "authors": "Wikipedia contributors",
+      "title": "Euler brick",
+      "year": 2026,
+      "venue": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Euler_brick",
+      "urldate": "2026-12-28",
+      "used_for": "Section on perfect cuboids: the list of divisibility conditions for 7, 11, 13, 17, 19, 29 and 37 and their attribution to Kraitchik (1945). Read through a fetch service that served a stored copy dated 2026-09-04."
+    },
+    {
+      "id": "kraitchik1945",
+      "authors": "Maurice Kraitchik",
+      "title": "On certain rational cuboids",
+      "year": 1945,
+      "venue": "Scripta Mathematica 11, 317-326",
+      "used_for": "Second-hand: not read. Named as the source of the divisibility list by wikipedia2026 and in the ledger; its record was checked in OpenAlex (W7248240452)."
+    },
+    {
+      "id": "yachi2026",
+      "authors": "yachi",
+      "title": "lean-playground (pull requests 3 and 5)",
+      "year": 2026,
+      "url": "https://github.com/yachi/lean-playground",
+      "urldate": "2026-12-28",
+      "used_for": "Second-hand: not read. Named in the R-005 scope note as comparable Lean formalizations."
+    },
+    {
+      "id": "peschmann2026a",
+      "authors": "René Peschmann",
+      "title": "Quartic reductions and elliptic obstructions for perfect Euler bricks",
+      "year": 2026,
+      "arxiv": "2604.09328",
+      "used_for": "Second-hand: not read. Named in the ledger as settling these fibers; record checked in OpenAlex (W7154157296)."
+    },
+    {
+      "id": "peschmann2026b",
+      "authors": "René Peschmann",
+      "title": "A torsion-intersection proof of perfect-cuboid nonexistence on 1,072 explicit master-tuple fibers",
+      "year": 2026,
+      "arxiv": "2604.28072",
+      "used_for": "Second-hand: not read. Named in the ledger; record checked in OpenAlex (W7159646038)."
+    },
+    {
+      "id": "peschmann2026c",
+      "authors": "René Peschmann",
+      "title": "Exponent-one blockers and a Mordell-Weil construction of Euler bricks",
+      "year": 2026,
+      "arxiv": "2605.00573",
+      "used_for": "Second-hand: not read. Named in the ledger; record checked in OpenAlex (W7160123753)."
+    },
+    {
+      "id": "cipollini2026",
+      "authors": "Ricky Cipollini",
+      "title": "Elimination of René Peschmann's 968 remaining hard fibers for the perfect cuboid problem",
+      "year": 2026,
+      "arxiv": "2609.14526",
+      "used_for": "Second-hand: not read. Named in the ledger as settling the fibers of R-035 to R-045; record checked in OpenAlex (W7213371275)."
+    },
+    {
+      "id": "stolltesta2026",
+      "authors": "Michael Stoll, Damiano Testa",
+      "title": "Curves on the surface of cuboids",
+      "year": 2026,
+      "venue": "Mathematics of Computation",
+      "doi": "10.1090/mcom/4238",
+      "arxiv": "1009.0388",
+      "used_for": "Second-hand: not read. Cited by the R-046 ledger record (key stolltesta2010 in the repository) for the opposite-edge projection; record checked in OpenAlex (W7161063686)."
+    }
+  ]
+}

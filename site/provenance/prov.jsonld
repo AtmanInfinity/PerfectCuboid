@@ -91,6 +91,11 @@
       "rdfs:label": "Claude (Anthropic), model Claude Opus 5.5 (corrected E_tr census and counts)"
     },
     {
+      "@id": "pc:agent/claude-anthropic-model-claude-opus-5-5-reasoning-high",
+      "@type": "prov:SoftwareAgent",
+      "rdfs:label": "Claude (Anthropic), model Claude Opus 5.5, reasoning high"
+    },
+    {
       "@id": "pc:agent/codex-openai-gpt-6-luna-selector-6-luna-extra-high",
       "@type": "prov:SoftwareAgent",
       "rdfs:label": "Codex (OpenAI), GPT-6 Luna (selector 6 Luna, Extra High)"
@@ -2159,6 +2164,30 @@
       "pc:sha256": "ca69839e1ca619867682a0ebf82a6c35f2d3106f648aff7f3812205781854064"
     },
     {
+      "@id": "pc:file/reports/reviews/2026-12-27T2349-chatgpt-review-r046-patch/response.md",
+      "@type": "prov:Entity",
+      "rdfs:label": "reports/reviews/2026-12-27T2349-chatgpt-review-r046-patch/response.md",
+      "pc:kind": "verification-evidence",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/reviews/2026-12-27T2349-chatgpt-review-r046-patch/response.md",
+      "pc:sha256": "cb7b2924018d0a25a6c4f0b0d76e3f0c9f9e8ed4c87656f1aea6819e28407f8f"
+    },
+    {
+      "@id": "pc:file/reports/reviews/2026-12-28T0328-claude-review-r005-r046/response.md",
+      "@type": "prov:Entity",
+      "rdfs:label": "reports/reviews/2026-12-28T0328-claude-review-r005-r046/response.md",
+      "pc:kind": "verification-evidence",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/reviews/2026-12-28T0328-claude-review-r005-r046/response.md",
+      "pc:sha256": "ccc5249490365cf1c5e281a1e62488353c5e8fb2058c437bb73ee38392e3d9c7"
+    },
+    {
+      "@id": "pc:file/reports/reviews/2026-12-28T2111-chatgpt-review-r047-r048/response.md",
+      "@type": "prov:Entity",
+      "rdfs:label": "reports/reviews/2026-12-28T2111-chatgpt-review-r047-r048/response.md",
+      "pc:kind": "verification-evidence",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/reviews/2026-12-28T2111-chatgpt-review-r047-r048/response.md",
+      "pc:sha256": "4b832d05bc1483083b675b4f3c908b99cfc57c58e1ec243e4869c31c77a4d63b"
+    },
+    {
       "@id": "pc:file/src/bseries.py",
       "@type": "prov:Entity",
       "rdfs:label": "src/bseries.py",
@@ -4126,6 +4155,20 @@
       "pc:outcome": "confirmed"
     },
     {
+      "@id": "pc:activity/check-r-005-02",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #2 of R-005",
+      "prov:wasAssociatedWith": [
+        "pc:agent/claude-anthropic-model-claude-opus-5-5-reasoning-high"
+      ],
+      "prov:used": [
+        "pc:result/R-005",
+        "pc:file/reports/reviews/2026-12-28T0328-claude-review-r005-r046/response.md"
+      ],
+      "pc:method": "Independent external review archived under reports/reviews/2026-12-28T0328-claude-review-r005-r046/",
+      "pc:outcome": "confirmed"
+    },
+    {
       "@id": "pc:activity/check-r-006-01",
       "@type": "prov:Activity",
       "rdfs:label": "Verification #1 of R-006",
@@ -5493,6 +5536,20 @@
       "pc:outcome": "confirmed"
     },
     {
+      "@id": "pc:activity/check-r-035-04",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #4 of R-035",
+      "prov:wasAssociatedWith": [
+        "pc:agent/claude-anthropic-model-claude-opus-5-5-reasoning-high"
+      ],
+      "prov:used": [
+        "pc:result/R-035",
+        "pc:file/reports/reviews/2026-12-28T0328-claude-review-r005-r046/response.md"
+      ],
+      "pc:method": "Independent external review archived under reports/reviews/2026-12-28T0328-claude-review-r005-r046/",
+      "pc:outcome": "confirmed"
+    },
+    {
       "@id": "pc:activity/check-r-036-01",
       "@type": "prov:Activity",
       "rdfs:label": "Verification #1 of R-036",
@@ -5547,6 +5604,20 @@
       ],
       "pc:method": "tests/test_r037_counts.py (counts, lists, rows, other_classes, local sets, generators on their curves with infinite order); nine exclusions found on a second machine rerun here with identical rows; tests/test_lcert_exact_bounds.py rechecks the new certificates with exact bounds",
       "pc:outcome": "consistent (not an independent review)"
+    },
+    {
+      "@id": "pc:activity/check-r-037-02",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #2 of R-037",
+      "prov:wasAssociatedWith": [
+        "pc:agent/claude-anthropic-model-claude-opus-5-5-reasoning-high"
+      ],
+      "prov:used": [
+        "pc:result/R-037",
+        "pc:file/reports/reviews/2026-12-28T0328-claude-review-r005-r046/response.md"
+      ],
+      "pc:method": "Independent external review archived under reports/reviews/2026-12-28T0328-claude-review-r005-r046/",
+      "pc:outcome": "confirmed"
     },
     {
       "@id": "pc:activity/check-r-038-01",
@@ -5647,6 +5718,20 @@
       "pc:outcome": "consistent (not an independent review)"
     },
     {
+      "@id": "pc:activity/check-r-044-02",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #2 of R-044",
+      "prov:wasAssociatedWith": [
+        "pc:agent/claude-anthropic-model-claude-opus-5-5-reasoning-high"
+      ],
+      "prov:used": [
+        "pc:result/R-044",
+        "pc:file/reports/reviews/2026-12-28T0328-claude-review-r005-r046/response.md"
+      ],
+      "pc:method": "Independent external review archived under reports/reviews/2026-12-28T0328-claude-review-r005-r046/",
+      "pc:outcome": "confirmed"
+    },
+    {
       "@id": "pc:activity/check-r-045-01",
       "@type": "prov:Activity",
       "rdfs:label": "Verification #1 of R-045",
@@ -5661,6 +5746,20 @@
       "pc:outcome": "consistent (not an independent review)"
     },
     {
+      "@id": "pc:activity/check-r-045-02",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #2 of R-045",
+      "prov:wasAssociatedWith": [
+        "pc:agent/claude-anthropic-model-claude-opus-5-5-reasoning-high"
+      ],
+      "prov:used": [
+        "pc:result/R-045",
+        "pc:file/reports/reviews/2026-12-28T0328-claude-review-r005-r046/response.md"
+      ],
+      "pc:method": "Independent external review archived under reports/reviews/2026-12-28T0328-claude-review-r005-r046/",
+      "pc:outcome": "confirmed"
+    },
+    {
       "@id": "pc:activity/check-r-046-01",
       "@type": "prov:Activity",
       "rdfs:label": "Verification #1 of R-046",
@@ -5672,6 +5771,34 @@
         "pc:file/tests/test_opposite_edge_certificates.py"
       ],
       "pc:method": "Replayed all 11/11 certificates via src/descent_cert.py:verify_isogeny_graph_certificate, recomputed F_p torsion bounds for all 10 ratios, verified both rank-1 generators and torsion 8 in PARI/GP 2.19.1, verified K3 invariants and positive-rank family in SymPy 1.14.0 and PARI/GP 2.19.1, and compiled lean/PerfectCuboid/OppositeEdgeCertificates.lean under Lean 4.37.0 (standard axioms only).",
+      "pc:outcome": "confirmed"
+    },
+    {
+      "@id": "pc:activity/check-r-046-02",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #2 of R-046",
+      "prov:wasAssociatedWith": [
+        "pc:agent/claude-anthropic-model-claude-opus-5-5-reasoning-high"
+      ],
+      "prov:used": [
+        "pc:result/R-046",
+        "pc:file/reports/reviews/2026-12-28T0328-claude-review-r005-r046/response.md"
+      ],
+      "pc:method": "Independent external review archived under reports/reviews/2026-12-28T0328-claude-review-r005-r046/",
+      "pc:outcome": "confirmed"
+    },
+    {
+      "@id": "pc:activity/check-r-046-03",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #3 of R-046",
+      "prov:wasAssociatedWith": [
+        "pc:agent/chatgpt-openai-model-6-luna-reasoning-extra-high"
+      ],
+      "prov:used": [
+        "pc:result/R-046",
+        "pc:file/reports/reviews/2026-12-27T2349-chatgpt-review-r046-patch/response.md"
+      ],
+      "pc:method": "Independent external review archived under reports/reviews/2026-12-27T2349-chatgpt-review-r046-patch/",
       "pc:outcome": "confirmed"
     },
     {
@@ -5689,6 +5816,20 @@
       "pc:outcome": "consistent (not an independent review)"
     },
     {
+      "@id": "pc:activity/check-r-047-02",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #2 of R-047",
+      "prov:wasAssociatedWith": [
+        "pc:agent/chatgpt-openai-model-6-luna-reasoning-extra-high"
+      ],
+      "prov:used": [
+        "pc:result/R-047",
+        "pc:file/reports/reviews/2026-12-28T2111-chatgpt-review-r047-r048/response.md"
+      ],
+      "pc:method": "Independent external review archived under reports/reviews/2026-12-28T2111-chatgpt-review-r047-r048/",
+      "pc:outcome": "disputed"
+    },
+    {
       "@id": "pc:activity/check-r-048-01",
       "@type": "prov:Activity",
       "rdfs:label": "Verification #1 of R-048",
@@ -5701,6 +5842,20 @@
       ],
       "pc:method": "Sampled q-adic points at every bad prime (3,711 (row, prime) pairs for t2, 353 for cross, 15 primes for (246, 161) h_qc): all inside the claimed target sets after the src/t2_targets.py fix; t2 sets compared row by row; tests/test_r047_r048_counts.py replays the census tags.",
       "pc:outcome": "consistent (not an independent review)"
+    },
+    {
+      "@id": "pc:activity/check-r-048-02",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #2 of R-048",
+      "prov:wasAssociatedWith": [
+        "pc:agent/chatgpt-openai-model-6-luna-reasoning-extra-high"
+      ],
+      "prov:used": [
+        "pc:result/R-048",
+        "pc:file/reports/reviews/2026-12-28T2111-chatgpt-review-r047-r048/response.md"
+      ],
+      "pc:method": "Independent external review archived under reports/reviews/2026-12-28T2111-chatgpt-review-r047-r048/",
+      "pc:outcome": "confirmed"
     },
     {
       "@id": "pc:activity/cycle-01",

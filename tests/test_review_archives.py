@@ -36,8 +36,15 @@ def _lookup(folder, zf, name):
     for candidate in (name, name + ".txt"):              # a .bib filed before 2026-12-24 as .bib.txt
         if (folder / candidate).is_file():
             return (folder / candidate).read_bytes()
-    if zf is not None and name in zf.namelist():
-        return zf.read(name)
+    if zf is not None:
+        names = zf.namelist()
+        if name in names:
+            return zf.read(name)
+        tops = {n.split("/", 1)[0] for n in names if "/" in n}
+        if len(tops) == 1:
+            wrapped = f"{next(iter(tops))}/{name}"
+            if wrapped in names:
+                return zf.read(wrapped)
     return None
 
 
