@@ -128,4 +128,16 @@ def test_short_weierstrass_to_2tors_preserves_j() -> None:
     assert int(pari.elltors(E_ours)[0]) == 4
 
 
+def test_search_curve_fisher_finds_congruent_157() -> None:
+    from fiber_curves import new_pari
+
+    pari = new_pari()
+    pt = fds.search_curve_fisher(pari, 0, -157 * 157, bound=5000, max_seconds=15.0)
+    assert pt is not None
+    assert fds.verify_point_on_curve(0, -157 * 157, pt.x, pt.y)
+    assert fds.is_infinite_order(pari, 0, -157 * 157, pt.x, pt.y)
+    assert pt.route == "full_2selmer_conic_sub_ratpoints"
+
+
+
 

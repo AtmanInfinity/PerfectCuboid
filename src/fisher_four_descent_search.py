@@ -352,6 +352,78 @@ def _order_by_coeff_size(cands: list[int], b: int) -> list[int]:
     )
 
 
+def _bqf_square(q: BQF) -> tuple[int, int, int, int, int]:
+    """Expand (a*l^2 + b*l*m + c*m^2)^2 as (c0, c1, c2, c3, c4) for m^4..l^4."""
+    a, b, c = q
+    return (c * c, 2 * b * c, 2 * a * c + b * b, 2 * a * b, a * a)
+
+
+def _conic_param_worker(A: int, C: int, D: int) -> tuple[BQF, BQF, BQF] | None:
+    from fisher_2power_tower import parametrize_conic_abc
+
+    return parametrize_conic_abc(A, 0, C, _small_pari(), D=D)
+
+
+def _search_c2_conic_sub(
+    pari,
+    a: int,
+    b: int,
+    e1: int,
+    e2: int,
+    e3: int,
+    reps: list[tuple[int, int, int]],
+    *,
+    bound: int = 500000,
+    ratpoints: Path = DEFAULT_RATPOINTS,
+    max_seconds: float = 6.0,
+) -> tuple[Fraction, Fraction, int, int] | None:
+    """Parametrize Q2: d1*z1^2 + (e1-e3)*w^2 = d3*z3^2 and search the resulting Q1 binary quartic."""
+    t0 = time.time()
+    c2 = e2 - e1
+    c3 = e1 - e3
+    for d1, d2, d3 in reps:
+        rem = max_seconds - (time.time() - t0)
+        if rem <= 0:
+            return None
+        par = _run_with_hard_timeout(min(rem, 1.5), _conic_param_worker, d1, c3, d3)
+        if par is None:
+            continue
+        f, g, _h = par
+        f2 = _bqf_square(f)
+        g2 = _bqf_square(g)
+        coeffs = [d2 * (d1 * f2[i] - c2 * g2[i]) for i in range(5)]
+        cg = 0
+        for c in coeffs:
+            cg = math.gcd(cg, abs(c))
+        if cg > 1:
+            sq = 1
+            tmp = cg
+            for p in (2, 3, 5, 7, 11, 13, 17, 19, 23):
+                while tmp % (p * p) == 0:
+                    tmp //= p * p
+                    sq *= p
+            if sq > 1:
+                coeffs = [c // (sq * sq) for c in coeffs]
+        rem = max_seconds - (time.time() - t0)
+        if rem <= 0:
+            return None
+        hits = _ratpoints_quartic(tuple(coeffs), bound, ratpoints, timeout=min(rem, 3.0))  # type: ignore[arg-type]
+        for u, v, _w in hits:
+            z1 = bqf_eval(f, u, v)
+            w = bqf_eval(g, u, v)
+            if w == 0:
+                continue
+            x = Fraction(e1) + Fraction(d1 * z1 * z1, w * w)
+            rhs = (x - e1) * (x - e2) * (x - e3)
+            if rhs >= 0:
+                rn, rd = isqrt(rhs.numerator), isqrt(rhs.denominator)
+                if rn * rn == rhs.numerator and rd * rd == rhs.denominator:
+                    y = Fraction(rn, rd)
+                    if is_infinite_order(pari, a, b, x, y):
+                        return x, y, d1, d2
+    return None
+
+
 def search_curve_fisher(
     pari,
     a: int,
@@ -395,6 +467,16 @@ def search_curve_fisher(
                                     x=pt[0], y=pt[1], route="full_2selmer_c2_qi_c99",
                                     seconds=round(time.time() - t0, 3), xi1=d1, xi2=d2,
                                 )
+                    # Pass 0b: conic-substitution quartic reduction on each exact Sel^(2) coset
+                    q_pt = _search_c2_conic_sub(
+                        pari, a, b, e1, e2, e3, reps,
+                        bound=max(bound, 1000000), ratpoints=ratpoints, max_seconds=min(_rem(), 6.0),
+                    )
+                    if q_pt is not None:
+                        return FoundPoint(
+                            x=q_pt[0], y=q_pt[1], route="full_2selmer_conic_sub_ratpoints",
+                            seconds=round(time.time() - t0, 3), xi1=q_pt[2], xi2=q_pt[3],
+                        )
             except (ValueError, RuntimeError, ArithmeticError, OSError):
                 pass
 
