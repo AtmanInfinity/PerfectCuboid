@@ -1564,7 +1564,7 @@
       "rdfs:label": "lean/PerfectCuboid/Div37.lean",
       "pc:kind": "lean",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/lean/PerfectCuboid/Div37.lean",
-      "pc:sha256": "d83a4d2fba73bed90b51ea998adc4702bde4d51caba98bdc33050fa66e04e1f6"
+      "pc:sha256": "f611d3de486f4acc233792824b2ccda96e605e8608f1e08bfbfad8e2c6299618"
     },
     {
       "@id": "pc:file/lean/PerfectCuboid/Div5.lean",
