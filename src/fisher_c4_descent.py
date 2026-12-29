@@ -168,7 +168,7 @@ def iter_c4_candidates(
             + prime_factors(s1 + s2)
         )
     )
-    signs = ((1, 1), (-1, -1), (1, -1), (-1, 1)) if include_signs else ((1, 1),)
+    signs = ((1, 1), (1, -1)) if include_signs else ((1, 1),)
 
     seen: set[tuple[int, int, int, int]] = set()
     # Precompute pairings & prime places per d_coset once (avoids redundant factoring)
@@ -195,8 +195,15 @@ def iter_c4_candidates(
                     c2 = sg1 * g1 * a2
                     c3 = sg2 * g2 * a3
                     c4 = sg2 * g2 * a4
-                    tup = (c1, c2, c3, c4)
-                    if tup in seen:
+                    # Exact involutions (u, v) -> (+/-u, +/-v) leave x = (u/v)^2 invariant:
+                    # (u,-v) swaps (c1,c2) and (c3,c4); (-u,-v) negates all four.
+                    canon = min(
+                        (c1, c2, c3, c4),
+                        (c2, c1, c4, c3),
+                        (-c1, -c2, -c3, -c4),
+                        (-c2, -c1, -c4, -c3),
+                    )
+                    if canon in seen:
                         continue
                     A1, C1, D1 = (s2 + s1) * c3, (s2 - s1) * c4, 2 * s2 * c1
                     if not _conic_locally_soluble(A1, C1, D1, places, pari):
@@ -204,8 +211,8 @@ def iter_c4_candidates(
                     A2, C2, D2 = (s2 - s1) * c3, (s2 + s1) * c4, 2 * s2 * c2
                     if not _conic_locally_soluble(A2, C2, D2, places, pari):
                         continue
-                    seen.add(tup)
-                    yield tup
+                    seen.add(canon)
+                    yield (c1, c2, c3, c4)
 
 
 def _lll_reduce_bqf_triple(f, gq, h, pari):
@@ -220,11 +227,16 @@ def _lll_reduce_bqf_triple(f, gq, h, pari):
     return apply_sl2_bqf(f, uu), apply_sl2_bqf(gq, uu), apply_sl2_bqf(h, uu)
 
 
-def _strip_square_content(coeffs: list[int]) -> list[int]:
+def _strip_square_content(coeffs: list[int], pari=None) -> list[int]:
     cg = 0
     for c in coeffs:
         cg = gcd(cg, abs(c))
     if cg <= 1:
+        return coeffs
+    if pari is not None:
+        sq = int(pari.core(cg, 1)[1])
+        if sq > 1:
+            return [c // (sq * sq) for c in coeffs]
         return coeffs
     sq = 1
     tmp = cg
@@ -272,7 +284,7 @@ def search_c4_tuple(
 
     f2 = _bqf_square(f)
     g2 = _bqf_square(gq)
-    coeffs = _strip_square_content([D_q * (A_q * f2[i] + C_q * g2[i]) for i in range(5)])
+    coeffs = _strip_square_content([D_q * (A_q * f2[i] + C_q * g2[i]) for i in range(5)], pari=pari)
 
     hits = _ratpoints_quartic(tuple(coeffs), bound, ratpoints, timeout=timeout)  # type: ignore[arg-type]
     for al, be, _w in hits:

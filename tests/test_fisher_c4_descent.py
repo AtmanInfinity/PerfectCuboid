@@ -111,4 +111,39 @@ def test_c4_rescues_231_148_and_231_200_magma_timeouts() -> None:
         assert fds.is_infinite_order(pari, a, b, x, y)
 
 
+def test_strip_square_content_large_prime() -> None:
+    """pari.core() strips p^2 content for primes p > 47 (95% of C_4 quartics)."""
+    from fiber_curves import new_pari
 
+    pari = new_pari()
+    sq = 38293
+    base = [3, -5, 7, 11, -13]
+    scaled = [c * sq * sq for c in base]
+    assert fc4._strip_square_content(scaled, pari=pari) == base
+
+
+def test_iter_c4_candidates_deduplicates_involutions() -> None:
+    """No tuple and its (u,v) -> (+/-u, +/-v) involution twin both appear."""
+    from fiber_curves import new_pari
+
+    pari = new_pari()
+    a, b = fds._short_weierstrass_to_2tors(pari, "1 0 0 -693808011377389790 -158208441402815316214348608")
+    s1, s2 = fc4.split_square_roots(a, b)
+    d_cosets = fc4._d3_eq_1_cosets(s1 * s1, s2 * s2)
+    for include_signs in (False, True):
+        seen_orbits: set[tuple[int, int, int, int]] = set()
+        count = 0
+        for cs in fc4.iter_c4_candidates(s1, s2, d_cosets, pari, include_signs=include_signs):
+            c1, c2, c3, c4 = cs
+            orbit = min(
+                (c1, c2, c3, c4),
+                (c2, c1, c4, c3),
+                (-c1, -c2, -c3, -c4),
+                (-c2, -c1, -c4, -c3),
+            )
+            assert orbit not in seen_orbits
+            seen_orbits.add(orbit)
+            count += 1
+            if count >= 200:
+                break
+        assert count > 0
