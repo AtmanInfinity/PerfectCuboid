@@ -91,3 +91,24 @@ def test_c4_rescues_221_120_magma_timeout() -> None:
     assert fds.is_infinite_order(pari, a, b, x, y)
 
 
+def test_c4_rescues_231_148_and_231_200_magma_timeouts() -> None:
+    """Clean-room C_4 rescues (231,148) (Magma 299.3s timeout) and (231,200) (Magma 813.6s timeout)."""
+    from fiber_curves import new_pari
+
+    pari = new_pari()
+    cases = [
+        ("1 0 0 -1825142410744092944 -881586037526974321700597796", (33, 1, 1, 33), (0, 1)),
+        ("1 0 0 -1963813061695766980 212911298495770461205414400", (5, 1, 1, 5), (1, 2)),
+    ]
+    for curve_str, cs, expected_ab in cases:
+        a, b = fds._short_weierstrass_to_2tors(pari, curve_str)
+        s1, s2 = fc4.split_square_roots(a, b)
+        res = fc4.search_c4_tuple(pari, a, b, s1, s2, cs, bound=50, timeout=5.0)
+        assert res is not None
+        x, y, al, be = res
+        assert (al, be) == expected_ab
+        assert fds.verify_point_on_curve(a, b, x, y)
+        assert fds.is_infinite_order(pari, a, b, x, y)
+
+
+
