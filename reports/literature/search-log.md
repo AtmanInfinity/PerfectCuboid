@@ -140,3 +140,7 @@ and the review or note that uses it. Sources go in `references.bib`.
 ## 2026-12-29 — OpenAI December 2026 BSD manuscripts ("Christmas papers")
 - Searched: web search for YouTube video `FwmPSx2Iy-Y` ("The Number OpenAI Found Hiding Inside Zero", Bizarre Studios, 2026-12-27), `openai/math` Family 386 (2026-12-19) and Family 387 (2026-12-25, PR #11 merged 2026-12-27), and Andrew Sutherland's MIT verification checks.
 - Verdict: HYPOTHESIS / UNVERIFIED EXTERNAL PREPRINT (do not use as an unconditional dependency). Directly relevant to rank-0 certification, `Sha` finiteness, and leading-term BSD checks in future cycles. Used in `2026-12-29-openai-christmas-bsd.md`.
+
+## 2026-12-29 — Cuboid sieves as projections (5-experiment computational study)
+- Scope: internal computational experiments via `tools/sieve_projection_study.py` on `(3, 4, 5)` mod 13, 12 open `101–200` fibers across `p ∈ {13..43}`, lift-level survival `A→E`, method overlap, height/conductor distributions, and `101–200` → `201–300` congruence scans (`q ≤ 19`).
+- Verdict: COMPUTATIONAL. Benchmark `(3, 4, 5)` mod 13 reproduced exactly (`16 → 3`, `2.415 bits` lost); median retention across 67 fiber×prime pairs is `0.1875`; methods are nearly orthogonal (`≤ 7` shared closures); naive conductors/congruences do not replicate out of sample. Used in `2026-12-29-sieve-projections-study.md`.
