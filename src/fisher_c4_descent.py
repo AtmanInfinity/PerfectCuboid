@@ -252,14 +252,26 @@ def search_c4_tuple(
     """Solve one (c1, c2, c3, c4) C_4 cover via Q1 conic parametrization + LLL + ratpoints."""
     c1, c2, c3, c4 = cs
     e1, e2, e3 = s1 * s1, s2 * s2, 0
-    A_c, C_c, D_c = (s2 + s1) * c3, (s2 - s1) * c4, 2 * s2 * c1
-    par = parametrize_conic_abc(A_c, 0, C_c, pari, D=D_c)
-    if par is None:
+    A1, C1, D1 = (s2 + s1) * c3, (s2 - s1) * c4, 2 * s2 * c1
+    A2, C2, D2 = (s2 - s1) * c3, (s2 + s1) * c4, 2 * s2 * c2
+    par1 = parametrize_conic_abc(A1, 0, C1, pari, D=D1)
+    if par1 is None:
         return None
-    f, gq, _h = _lll_reduce_bqf_triple(par[0], par[1], par[2], pari)
+    f1, g1, _h1 = _lll_reduce_bqf_triple(par1[0], par1[1], par1[2], pari)
+    best_max = max(abs(c) for q in (f1, g1) for c in q)
+    f, gq = f1, g1
+    A_q, C_q, D_q = A2, C2, D2
+
+    par2 = parametrize_conic_abc(A2, 0, C2, pari, D=D2)
+    if par2 is not None:
+        f2p, g2p, _h2 = _lll_reduce_bqf_triple(par2[0], par2[1], par2[2], pari)
+        m2 = max(abs(c) for q in (f2p, g2p) for c in q)
+        if m2 < best_max:
+            f, gq = f2p, g2p
+            A_q, C_q, D_q = A1, C1, D1
+
     f2 = _bqf_square(f)
     g2 = _bqf_square(gq)
-    A_q, C_q, D_q = (s2 - s1) * c3, (s2 + s1) * c4, 2 * s2 * c2
     coeffs = _strip_square_content([D_q * (A_q * f2[i] + C_q * g2[i]) for i in range(5)])
 
     hits = _ratpoints_quartic(tuple(coeffs), bound, ratpoints, timeout=timeout)  # type: ignore[arg-type]
