@@ -827,6 +827,30 @@
           "@id": "data/census/generators_c30f_m251_300.csv"
         },
         {
+          "@id": "data/census/covering_qc_proved_c30g_m151_200.csv"
+        },
+        {
+          "@id": "data/census/covering_qc_localsets_c30g_m151_200.jsonl"
+        },
+        {
+          "@id": "data/census/covering_qc_q2_c30g_m151_200.jsonl"
+        },
+        {
+          "@id": "data/census/generators_c30g_m151_200.csv"
+        },
+        {
+          "@id": "data/census/covering_qc_proved_c30g_m201_250.csv"
+        },
+        {
+          "@id": "data/census/covering_qc_localsets_c30g_m201_250.jsonl"
+        },
+        {
+          "@id": "data/census/covering_qc_q2_c30g_m201_250.jsonl"
+        },
+        {
+          "@id": "data/census/generators_c30g_m201_250.csv"
+        },
+        {
           "@id": "src/fiber_status.py"
         },
         {
@@ -890,7 +914,7 @@
       "@id": "data/datapackage.json",
       "@type": "File",
       "name": "Frictionless Data Package Descriptor",
-      "description": "Column schemas, keys, and constraints for 247 tabular datasets.",
+      "description": "Column schemas, keys, and constraints for 255 tabular datasets.",
       "encodingFormat": "application/json",
       "conformsTo": {
         "@id": "https://datapackage.org/"
@@ -899,7 +923,7 @@
       "license": {
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "sha256": "18a6ad16490e6216ce63c64c8d0f2699f3e330f8b36651ba9565a2930ce81a0c"
+      "sha256": "4ec70dbd7dc4eacf01f769fff5bda117045ced361acbaab5c666f3e271d5499b"
     },
     {
       "@id": "site/provenance/prov.jsonld",
@@ -926,7 +950,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "e303c22ab666b761ab9c7ce0d25e42384b19e18f8c1a08c8fdbe7e92a542d9be"
+      "sha256": "b38235d423210c06f5870187e1bc8e56bb30b6a6d87495edeeef683d6788d8d5"
     },
     {
       "@id": "codemeta.json",
@@ -3930,6 +3954,102 @@
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "bfd96b3f42a3d1b3871b46983e02bd2be85e02b1d715c0334e576d1be244be13"
+    },
+    {
+      "@id": "data/census/covering_qc_proved_c30g_m151_200.csv",
+      "@type": "File",
+      "name": "covering_qc_proved_c30g_m151_200",
+      "description": "Cycle 30 (interim), batch g: worker-session rows for 151 <= m <= 200, one per QC prime of each newly gated spec: 1 rows, 1 fibers (1 specs) excluded, each passing the cycle-30 gate (src/covering_qc_localsets.py and src/covering_qc_q2.py).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_proved_c30g_m151_200.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "410c79c21e9c2a35b3b86a50d893525661352fa99dac262eb99a5ee066153922"
+    },
+    {
+      "@id": "data/census/covering_qc_localsets_c30g_m151_200.jsonl",
+      "@type": "File",
+      "name": "covering_qc_localsets_c30g_m151_200",
+      "description": "Cycle 30 (interim), batch g: bad-prime local-set checks on the 1 excluded specs of covering_qc_proved_c30g_m151_200.csv: 26 rows, 0 outside, 0 errors.",
+      "encodingFormat": "application/jsonl",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_localsets_c30g_m151_200.jsonl",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "20ba74b5eacc506b74bbcfeb9566a2f3ff70d39db9658462b79be2dc018c2577"
+    },
+    {
+      "@id": "data/census/covering_qc_q2_c30g_m151_200.jsonl",
+      "@type": "File",
+      "name": "covering_qc_q2_c30g_m151_200",
+      "description": "Cycle 30 (interim), batch g: Claim E checks at q = 2 on the 1 excluded specs of covering_qc_proved_c30g_m151_200.csv.",
+      "encodingFormat": "application/jsonl",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_q2_c30g_m151_200.jsonl",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "99dc1cda24e3f8f4a1ed8972c8f19dc4e992e9c8a2c0056cb2b2596524e5e950"
+    },
+    {
+      "@id": "data/census/generators_c30g_m151_200.csv",
+      "@type": "File",
+      "name": "generators_c30g_m151_200",
+      "description": "Cycle 30 (interim), batch g: generators (from the merged main and worker tables) for the fibers of covering_qc_proved_c30g_m151_200.csv.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/generators_c30g_m151_200.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "069df0c01f51a704f8303f0449ebd2f2f709aa3515fc86ec46633eb2598a8f7b"
+    },
+    {
+      "@id": "data/census/covering_qc_proved_c30g_m201_250.csv",
+      "@type": "File",
+      "name": "covering_qc_proved_c30g_m201_250",
+      "description": "Cycle 30 (interim), batch g: worker-session rows for 201 <= m <= 250, one per QC prime of each newly gated spec: 21 rows, 8 fibers (8 specs) excluded, each passing the cycle-30 gate (src/covering_qc_localsets.py and src/covering_qc_q2.py).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_proved_c30g_m201_250.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "63404fa737ef60ad8f3cdf173b41713ea1925272497e166970885da16f113b4b"
+    },
+    {
+      "@id": "data/census/covering_qc_localsets_c30g_m201_250.jsonl",
+      "@type": "File",
+      "name": "covering_qc_localsets_c30g_m201_250",
+      "description": "Cycle 30 (interim), batch g: bad-prime local-set checks on the 8 excluded specs of covering_qc_proved_c30g_m201_250.csv: 180 rows, 0 outside, 0 errors.",
+      "encodingFormat": "application/jsonl",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_localsets_c30g_m201_250.jsonl",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "17048ddeb9cc440da99081ead15a17f8f4963748762e361e366b26a8a756db2c"
+    },
+    {
+      "@id": "data/census/covering_qc_q2_c30g_m201_250.jsonl",
+      "@type": "File",
+      "name": "covering_qc_q2_c30g_m201_250",
+      "description": "Cycle 30 (interim), batch g: Claim E checks at q = 2 on the 8 excluded specs of covering_qc_proved_c30g_m201_250.csv.",
+      "encodingFormat": "application/jsonl",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_q2_c30g_m201_250.jsonl",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "7f320c9cc797c45847148e4b0f7cd9b061ab15be08b94feea0509d08a3ab355e"
+    },
+    {
+      "@id": "data/census/generators_c30g_m201_250.csv",
+      "@type": "File",
+      "name": "generators_c30g_m201_250",
+      "description": "Cycle 30 (interim), batch g: generators (from the merged main and worker tables) for the fibers of covering_qc_proved_c30g_m201_250.csv.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/generators_c30g_m201_250.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "744719487f86c6ed57dc3db1fa9cf5767d6fb7d1360c6bb30b130ea3cdaac65c"
     },
     {
       "@id": "src/fiber_status.py",
