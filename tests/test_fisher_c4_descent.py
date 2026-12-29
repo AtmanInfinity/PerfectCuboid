@@ -74,3 +74,20 @@ def test_parallel_c4_solves_204_149_blind() -> None:
     assert fds.verify_point_on_curve(a, b, pt.x, pt.y)
     assert fds.is_infinite_order(pari, a, b, pt.x, pt.y)
 
+
+def test_c4_rescues_221_120_magma_timeout() -> None:
+    """Clean-room C_4 finds the (221,120) generator where Magma 2.30-1 timed out at 299.5s."""
+    from fiber_curves import new_pari
+
+    pari = new_pari()
+    curve_str = "1 0 0 -1167491828928491870 -482047489872953156414570700"
+    a, b = fds._short_weierstrass_to_2tors(pari, curve_str)
+    s1, s2 = fc4.split_square_roots(a, b)
+    res = fc4.search_c4_tuple(pari, a, b, s1, s2, (206646, 13, 447733, 6), bound=50, timeout=5.0)
+    assert res is not None
+    x, y, al, be = res
+    assert (al, be) == (5, 1)
+    assert fds.verify_point_on_curve(a, b, x, y)
+    assert fds.is_infinite_order(pari, a, b, x, y)
+
+
