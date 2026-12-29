@@ -74,11 +74,19 @@ def bundle_refs(repo):
     """Refs for the bundle: HEAD, every tag, and the main branch if there is one.
 
     A clone of the bundle then has the release tags (tools/check_census_sync.py skips the notes of a
-    tagged release) and origin/main (tools/check_commits.py checks origin/main..HEAD).
+    tagged release) and origin/main (tools/check_commits.py checks origin/main..HEAD). In a detached
+    checkout where only refs/remotes/origin/main exists, map it as refs/heads/main.
     """
     has_main = subprocess.run(["git", "-C", str(repo), "rev-parse", "-q", "--verify", "refs/heads/main"],
                               check=False, capture_output=True).returncode == 0
-    return ["HEAD", "--tags"] + (["main"] if has_main else [])
+    if has_main:
+        return ["HEAD", "--tags", "main"]
+    has_origin_main = subprocess.run(
+        ["git", "-C", str(repo), "rev-parse", "-q", "--verify", "refs/remotes/origin/main"],
+        check=False, capture_output=True).returncode == 0
+    if has_origin_main:
+        return ["HEAD", "--tags", "refs/remotes/origin/main"]
+    return ["HEAD", "--tags"]
 
 
 def main(out_dir, ids):

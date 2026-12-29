@@ -136,3 +136,7 @@ and the review or note that uses it. Sources go in `references.bib`.
 - Searched: OpenAlex from 2025, six wordings ("perfect cuboid"; with Chabauty; "Euler brick" with elliptic curve or rational points; with fiber/fibre/census; with genus 2 or bielliptic; "rational cuboid" with elliptic curve or descent), 89 works.
 - New since the last review: Ostex v12.0 (Zenodo 2026-12-18, S = u^2 + v^2 <= 300, other index), Sun (Zenodo 2026-12-27, tangent-parameter bound), Cespedes (figshare 2026-08-04, one fiber, no exclusion).
 - Verdict: R-047 reproduction; R-048 extension (no per-fiber exclusions with m > 100 found besides this project's). Used in `2026-12-28-novelty-review-r047-r048.md`.
+
+## 2026-12-29 — OpenAI December 2026 BSD manuscripts ("Christmas papers")
+- Searched: web search for YouTube video `FwmPSx2Iy-Y` ("The Number OpenAI Found Hiding Inside Zero", Bizarre Studios, 2026-12-27), `openai/math` Family 386 (2026-12-19) and Family 387 (2026-12-25, PR #11 merged 2026-12-27), and Andrew Sutherland's MIT verification checks.
+- Verdict: HYPOTHESIS / UNVERIFIED EXTERNAL PREPRINT (do not use as an unconditional dependency). Directly relevant to rank-0 certification, `Sha` finiteness, and leading-term BSD checks in future cycles. Used in `2026-12-29-openai-christmas-bsd.md`.

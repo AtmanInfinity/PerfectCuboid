@@ -176,6 +176,9 @@ def _init_schema(conn: sqlite3.Connection) -> None:
             has_generator INTEGER NOT NULL DEFAULT 0,
             min_gen_height REAL,
             best_pair_conductor TEXT,
+            pair_has_rank1 INTEGER NOT NULL DEFAULT 0,
+            e2_min_conductor TEXT,
+            rootno_pos_count INTEGER,
             PRIMARY KEY (m, n)
         );
 
@@ -326,8 +329,32 @@ def _scan_invariants(census_dir: Path, conn: sqlite3.Connection) -> dict[tuple[i
                         best_s = str(best)
                         if "best_pair_conductor" not in feat or best < int(feat["best_pair_conductor"]):
                             feat["best_pair_conductor"] = best_s
+                    has_r1 = any(
+                        _to_int(row.get(f"{p}_rank_upper")) == 1
+                        for p in ("uv", "uw", "vw")
+                    )
+                    if has_r1:
+                        feat["pair_has_rank1"] = 1
                     extra = {k: row[k] for k in ("flag_extra_torsion", "excluded_by") if row.get(k)}
                     inv_rows.append((m, n, kind, name, "pairs", best_s, None, None, None, None, json.dumps(extra) if extra else None))
+                elif kind == "e2":
+                    e2c = [c for c in (_to_int(row.get(k)) for k in ("e2a_conductor", "e2b_conductor")) if c is not None]
+                    if e2c:
+                        best2 = min(e2c)
+                        if "e2_min_conductor" not in feat or best2 < int(feat["e2_min_conductor"]):
+                            feat["e2_min_conductor"] = str(best2)
+                    extra = {
+                        k: row[k]
+                        for k in ("e2a_torsion", "e2b_torsion", "e2a_square_torsion_x", "excluded_by")
+                        if row.get(k)
+                    }
+                    inv_rows.append((m, n, kind, name, "E2", str(min(e2c)) if e2c else None, None, None, None, None, json.dumps(extra) if extra else None))
+                elif kind == "rootnumbers":
+                    rns = [_to_int(row.get(k)) for k in ("uv_rootno", "uw_rootno", "vw_rootno", "e2b_rootno")]
+                    rns = [x for x in rns if x is not None]
+                    if rns:
+                        feat["rootno_pos_count"] = sum(1 for x in rns if x == 1)
+                    inv_rows.append((m, n, kind, name, "rootnumbers", None, None, None, None, feat.get("rootno_pos_count"), None))
                 elif kind == "covering":
                     sd = _to_int(row.get("selmer_dim"))
                     surv = _to_int(row.get("survivors"))
@@ -550,6 +577,9 @@ def build_graph(repo_root: Path, db_path: Path) -> dict[str, Any]:
                     int(feat.get("has_generator", 0)),
                     feat.get("min_gen_height"),
                     feat.get("best_pair_conductor"),
+                    int(feat.get("pair_has_rank1", 0)),
+                    feat.get("e2_min_conductor"),
+                    feat.get("rootno_pos_count"),
                 )
             )
             for meth, st in fr["status"].items():
@@ -574,8 +604,9 @@ def build_graph(repo_root: Path, db_path: Path) -> dict[str, Any]:
             INSERT INTO fibers
             (m, n, band, overall, num_proofs, v2_2mn, height_proxy, e3_conductor, e3_torsion,
              e3_rank_lower, e3_rank_upper, selmer_dim, covering_survivors, other_classes,
-             has_generator, min_gen_height, best_pair_conductor)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+             has_generator, min_gen_height, best_pair_conductor, pair_has_rank1,
+             e2_min_conductor, rootno_pos_count)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             fiber_rows,
         )
@@ -721,7 +752,8 @@ def rank_open_fibers(
         v2_buckets[_v2_bucket(m, n)].append(item)
 
     query = """
-        SELECT f.m, f.n, f.band, f.v2_2mn, f.height_proxy, f.selmer_dim, s.status
+        SELECT f.m, f.n, f.band, f.v2_2mn, f.height_proxy, f.selmer_dim,
+               f.pair_has_rank1, f.best_pair_conductor, f.rootno_pos_count, s.status
         FROM fibers f
         JOIN fiber_status s ON s.m = f.m AND s.n = f.n
         WHERE f.overall = 'open' AND s.method = ?
@@ -734,7 +766,7 @@ def rank_open_fibers(
         query += " AND s.status = 'not_tried'"
 
     ranked: list[dict[str, Any]] = []
-    for m, n, b, v2v, hp, sd, st in conn.execute(query, params).fetchall():
+    for m, n, b, v2v, hp, sd, has_r1, bpc, rn_pos, st in conn.execute(query, params).fetchall():
         kb = (_v2_bucket(m, n), _height_bucket(m, n), _selmer_bucket(sd))
         obs = buckets.get(kb) or []
         if len(obs) >= 5:
@@ -755,7 +787,7 @@ def rank_open_fibers(
                 p_close = g_rate
                 est_sec = g_med_sec
                 basis = f"global(n={g_tot})"
-        # Small deterministic tie-breaker favoring smaller (v2, height)
+        cond_digits = len(bpc) if bpc else 999
         score = p_close / max(est_sec, 0.1)
         ranked.append(
             {
@@ -766,13 +798,95 @@ def rank_open_fibers(
                 "p_close": round(p_close, 4),
                 "est_seconds": round(est_sec, 2),
                 "score": round(score, 6),
+                "pair_has_rank1": int(has_r1 or 0),
+                "best_pair_cond_digits": cond_digits if bpc else None,
+                "rootno_pos_count": rn_pos,
                 "v2_2mn": v2v,
                 "height_proxy": hp,
                 "basis": basis,
             }
         )
-    ranked.sort(key=lambda r: (-r["score"], r["v2_2mn"], r["height_proxy"], r["m"], r["n"]))
+    ranked.sort(
+        key=lambda r: (
+            -r["score"],
+            -r["pair_has_rank1"],
+            r["best_pair_cond_digits"] if r["best_pair_cond_digits"] is not None else 999,
+            r["v2_2mn"],
+            r["height_proxy"],
+            r["m"],
+            r["n"],
+        )
+    )
     return ranked
+
+
+def compute_triage(conn: sqlite3.Connection) -> dict[str, Any]:
+    """Summarize open backlog, still-open near-misses, prime-cost caps, and next commands."""
+    open_by_band = [
+        {"band": b, "open": c}
+        for b, c in conn.execute(
+            "SELECT band, COUNT(*) FROM fibers WHERE overall = 'open' GROUP BY band ORDER BY band"
+        ).fetchall()
+    ]
+    near_misses = [
+        {
+            "method": r[0],
+            "m": r[1],
+            "n": r[2],
+            "band": r[3],
+            "target_label": r[4],
+            "p": r[5],
+            "final_surv": r[6],
+            "seconds": r[7],
+        }
+        for r in conn.execute(
+            """
+            SELECT q.method, q.m, q.n, f.band, q.target_label, q.p, q.final_surv, q.seconds
+            FROM qc_runs q JOIN fibers f ON f.m = q.m AND f.n = q.n
+            WHERE q.excluded = 0 AND q.final_surv > 0 AND q.final_surv <= 20 AND f.overall = 'open'
+            ORDER BY q.final_surv, q.method, q.m, q.n
+            """
+        ).fetchall()
+    ]
+    untried: dict[str, dict[str, int]] = defaultdict(dict)
+    for meth, b, c in conn.execute(
+        """
+        SELECT s.method, f.band, COUNT(*)
+        FROM fibers f JOIN fiber_status s ON s.m = f.m AND s.n = f.n
+        WHERE f.overall = 'open' AND s.status = 'not_tried'
+        GROUP BY s.method, f.band
+        ORDER BY s.method, f.band
+        """
+    ).fetchall():
+        untried[meth][b] = c
+
+    slow_primes = [
+        {"method": m, "p": p, "runs": runs, "closed": cl, "avg_seconds": avg_s}
+        for m, p, runs, cl, avg_s in conn.execute(
+            """
+            SELECT method, p, COUNT(*) runs, SUM(excluded) closed, ROUND(AVG(seconds), 2) avg_s
+            FROM qc_runs
+            WHERE p IS NOT NULL AND p >= 59 AND seconds IS NOT NULL
+            GROUP BY method, p
+            HAVING COUNT(*) >= 5
+            ORDER BY avg_s DESC
+            """
+        ).fetchall()
+    ]
+    commands = [
+        f"python3 tools/run_batch.py {meth} data/census/{meth}_ranked_{b.replace('-', '_')}.csv "
+        f"--band {b} --metadata-rank --deadline 30"
+        for meth in ("covering_qc", "e3_descent", "cross_qc")
+        for b, cnt in sorted(untried.get(meth, {}).items())
+        if cnt > 0
+    ]
+    return {
+        "open_by_band": open_by_band,
+        "still_open_near_misses": near_misses,
+        "untried_open": dict(untried),
+        "slow_primes_ge_59": slow_primes,
+        "recommended_commands": commands,
+    }
 
 
 def get_lineage_report(conn: sqlite3.Connection) -> dict[str, Any]:
@@ -820,6 +934,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--top", type=int, default=20, help="number of top rows to display (default: 20)")
     ap.add_argument("--write-csv", default=None, help="with --rank-open, write ranked (m,n) CSV to PATH")
     ap.add_argument("--audit-unused", action="store_true", help="report census CSV columns unused by tools/src")
+    ap.add_argument("--triage", action="store_true", help="print open backlog, near-misses, slow primes, and next commands")
     ap.add_argument("--out-json", default=None, help="write JSON report to PATH")
     ap.add_argument("--json", action="store_true", help="emit JSON report to stdout")
     ap.add_argument("--quiet", action="store_true", help="suppress human-readable stdout")
@@ -850,6 +965,8 @@ def main(argv: list[str] | None = None) -> int:
                 report["rank_open"]["csv_path"] = args.write_csv
         if args.audit_unused:
             report["lineage"] = get_lineage_report(conn)
+        if args.triage:
+            report["triage"] = compute_triage(conn)
     finally:
         conn.close()
 
@@ -885,7 +1002,7 @@ def main(argv: list[str] | None = None) -> int:
         for r in ro["top"][: args.top]:
             print(
                 f"  ({r['m']:3d}, {r['n']:3d}) [{r['band']:7s}] score={r['score']:.5f} "
-                f"p={r['p_close']:.3f} est={r['est_seconds']:6.2f}s {r['basis']}"
+                f"p={r['p_close']:.3f} est={r['est_seconds']:6.2f}s r1={r['pair_has_rank1']} {r['basis']}"
             )
         if ro.get("csv_path"):
             print(f"Wrote ranked jobs CSV: {ro['csv_path']}")
@@ -894,6 +1011,14 @@ def main(argv: list[str] | None = None) -> int:
         print(f"\nColumn lineage audit ({lin['total_columns']} distinct CSV columns): {lin['counts']}")
         print(f"  src_only ({len(lin['src_only'])}): {', '.join(x['column'] for x in lin['src_only'][:20])}")
         print(f"  unused_outside_csv ({len(lin['unused_outside_csv'])}): {', '.join(x['column'] for x in lin['unused_outside_csv'][:20])}")
+    if "triage" in report:
+        tr = report["triage"]
+        print(f"\nTriage open by band: {tr['open_by_band']}")
+        print(f"Still-open near-misses (<=20): {len(tr['still_open_near_misses'])}")
+        for sp in tr["slow_primes_ge_59"]:
+            print(f"  slow prime: {sp['method']} p={sp['p']} {sp['closed']}/{sp['runs']} avg={sp['avg_seconds']}s")
+        for cmd in tr["recommended_commands"]:
+            print(f"  next: {cmd}")
     return 0
 
 

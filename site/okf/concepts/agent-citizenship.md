@@ -33,7 +33,7 @@ sources:
   title: Folder layout convention
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/layout.md
   x-pc-path: docs/conventions/layout.md
-  x-pc-sha256: 6abf0005022995f58623fdc83cb20323127574bfee60f22c6bfc3742c7c823e6
+  x-pc-sha256: fabcda1db83121cd1944e1f5bb8a10a56b90e826e0e9ded8e3b18d6cca6995ce
 x-pc-scientific-status: GOVERNANCE
 ---
 
