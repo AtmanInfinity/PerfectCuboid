@@ -132,15 +132,20 @@ def _squarefree_part(n: int) -> int:
     return sgn * out * n
 
 
-def _ratpoints_quartic(coeffs: tuple[int, int, int, int, int], bound: int, ratpoints: Path) -> list[tuple[int, int, int]]:
+def _ratpoints_quartic(
+    coeffs: tuple[int, int, int, int, int],
+    bound: int,
+    ratpoints: Path,
+    timeout: float = 15.0,
+) -> list[tuple[int, int, int]]:
     """Run ratpoints on w^2 = c0 + c1*u + c2*u^2 + c3*u^3 + c4*u^4 and return (u, v, w) hits."""
-    if not ratpoints.is_file():
+    if not ratpoints.is_file() or timeout <= 0:
         return []
     c0, c1, c2, c3, c4 = coeffs
     poly_arg = f"{c0} {c1} {c2} {c3} {c4}"
     cmd = [str(ratpoints), poly_arg, str(bound), "-y", "-q"]
     try:
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=15, check=False)
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, check=False)
     except subprocess.TimeoutExpired:
         return []
     hits: list[tuple[int, int, int]] = []
@@ -183,7 +188,7 @@ def _divisors_squarefree(n: int, limit: int = 32) -> list[int]:
     primes: list[int] = []
     p = 2
     tmp = n
-    while p * p <= tmp and len(primes) < 10:
+    while p * p <= tmp and p <= 20000 and len(primes) < 10:
         if tmp % p == 0:
             primes.append(p)
             while tmp % p == 0:
@@ -202,41 +207,149 @@ def _divisors_squarefree(n: int, limit: int = 32) -> list[int]:
     return sorted(set(divs), key=lambda x: (abs(x), x))[:limit]
 
 
-def _call_with_timeout(seconds: float, fn, *args, **kwargs):
-    """Run fn with a POSIX SIGALRM wall-clock guard (returns None on timeout)."""
-    import signal
+def map_dual_2isogeny(
+    a: int, b: int, x_dual: Fraction, y_dual: Fraction
+) -> tuple[Fraction, Fraction] | None:
+    """Map (x', y') on E' : Y^2 = X^3 - 2a X^2 + (a^2 - 4b) X back to E via phi_hat."""
+    if x_dual == 0:
+        return None
+    b_dual = a * a - 4 * b
+    x = (y_dual * y_dual) / (4 * x_dual * x_dual)
+    y = (y_dual * (x_dual * x_dual - b_dual)) / (8 * x_dual * x_dual)
+    if not verify_point_on_curve(a, b, x, y):
+        return None
+    return x, y
 
-    if seconds <= 0 or not hasattr(signal, "SIGALRM"):
-        return fn(*args, **kwargs)
-    sec_int = max(1, math.ceil(seconds))
 
-    def _handler(_signum, _frame):
-        raise TimeoutError("qfsolve timed out")
-
-    old = signal.signal(signal.SIGALRM, _handler)
-    signal.alarm(sec_int)
+def _worker_entry(conn, fn, args, kwargs) -> None:
     try:
-        return fn(*args, **kwargs)
-    except TimeoutError:
+        conn.send(("ok", fn(*args, **kwargs)))
+    except (ValueError, RuntimeError, ArithmeticError, OSError) as exc:  # pragma: no cover - IPC boundary
+        conn.send(("err", repr(exc)))
+    finally:
+        conn.close()
+
+
+def _run_with_hard_timeout(seconds: float, fn, *args, **kwargs):
+    """Run fn in a forked subprocess with a strict wall-clock kill timeout.
+
+    Unlike POSIX SIGALRM, this interrupts blocking C calls inside cypari2/PARI.
+    Returns ``None`` on timeout or worker error.
+    """
+    import multiprocessing as mp
+
+    if seconds <= 0:
+        return None
+    ctx = mp.get_context("fork")
+    parent_conn, child_conn = ctx.Pipe(duplex=False)
+    proc = ctx.Process(target=_worker_entry, args=(child_conn, fn, args, kwargs))
+    proc.start()
+    child_conn.close()
+    try:
+        if parent_conn.poll(seconds):
+            try:
+                status, payload = parent_conn.recv()
+            except EOFError:
+                proc.join(timeout=1.0)
+                return None
+            proc.join(timeout=1.0)
+            return payload if status == "ok" else None
+        proc.terminate()
+        proc.join(timeout=0.5)
+        if proc.is_alive():
+            proc.kill()
+            proc.join(timeout=0.5)
         return None
     finally:
-        signal.alarm(0)
-        signal.signal(signal.SIGALRM, old)
+        parent_conn.close()
 
 
-def _selmer_xi1_candidates(pari, a: int, b: int, fallback_limit: int = 24) -> list[int]:
-    """Use exact Sel^(phi)(E) from fisher_two_power_descent when fast; fall back to squarefree divisors."""
-    try:
-        from fisher_two_power_descent import two_isogeny_selmer
+def _small_pari():
+    from cypari2 import Pari
 
-        res = _call_with_timeout(5.0, two_isogeny_selmer, a, b, pari)
-        if res is not None and res.sel_phi:
-            # Put non-trivial classes (skipping 1 if others exist) sorted by |d|
-            cands = sorted(set(res.sel_phi), key=lambda d: (d == 1, abs(d), d))
-            return cands[:fallback_limit]
-    except (ValueError, RuntimeError, TimeoutError, ArithmeticError):
-        return _divisors_squarefree(b, limit=fallback_limit)
-    return _divisors_squarefree(b, limit=fallback_limit)
+    return Pari(8_000_000)
+
+
+def _selmer_worker(a: int, b: int) -> tuple[tuple[int, ...], tuple[int, ...]] | None:
+    from fisher_two_power_descent import two_isogeny_selmer
+
+    res = two_isogeny_selmer(a, b, _small_pari())
+    return res.sel_phi, res.sel_phi_hat
+
+
+def _stage1_worker(a: int, b: int, xi1: int) -> Stage1Cover | None:
+    return stage1_from_xi1(a, b, xi1, _small_pari())
+
+
+def _stage2_worker(s1: Stage1Cover, xi2: int) -> Stage2Cover | None:
+    pari = _small_pari()
+    s2_raw = stage2_from_stage1(s1, xi2, pari)
+    if s2_raw is None:
+        return None
+    return reduce_stage2_forms(s2_raw, pari)
+
+
+def _selmer_classes(
+    a: int, b: int, fallback_limit: int = 24, timeout_s: float = 3.0
+) -> tuple[list[int], list[int]]:
+    """Return (sel_phi, sel_phi_hat) using hard-timed exact Selmer, falling back to small divisors."""
+    out = _run_with_hard_timeout(timeout_s, _selmer_worker, a, b)
+    if out is not None:
+        sel_phi, sel_phi_hat = out
+        if sel_phi:
+            return (
+                sorted(set(sel_phi), key=lambda d: (d == 1, abs(d) + abs(b // d), abs(d), d))[:fallback_limit],
+                sorted(set(sel_phi_hat), key=lambda d: (abs(d), d))[:fallback_limit],
+            )
+    b_dual = a * a - 4 * b
+    return (
+        _divisors_squarefree(b, limit=fallback_limit),
+        _divisors_squarefree(b_dual, limit=fallback_limit),
+    )
+
+
+def _bqf_real_represents_sign(q: BQF, sgn: int) -> bool:
+    """True iff A*u^2 + B*u*v + C*v^2 can take the sign of ``sgn`` over R."""
+    A, B, C = q
+    if A * sgn > 0 or C * sgn > 0:
+        return True
+    disc = B * B - 4 * A * C
+    return disc > 0
+
+
+def _candidate_xi2_classes(s1: Stage1Cover, sel_phi_hat: list[int], limit: int = 12) -> list[int]:
+    """Enumerate true second-descent xi2 classes compatible over R with both f and g."""
+    from fisher_2power_tower import bqf_disc
+
+    raw: list[int] = [1, -1]
+    raw.extend(sel_phi_hat)
+    for d in (bqf_disc(s1.f), bqf_disc(s1.g)):
+        if d != 0:
+            raw.extend(_divisors_squarefree(d, limit=8))
+    seen: set[int] = set()
+    out: list[int] = []
+    for xi2 in sorted(raw, key=lambda x: (abs(x), x)):
+        if xi2 == 0:
+            continue
+        sf = _squarefree_part(xi2)
+        if sf == 0 or sf in seen:
+            continue
+        seen.add(sf)
+        sgn = 1 if sf > 0 else -1
+        if not (_bqf_real_represents_sign(s1.f, sgn) and _bqf_real_represents_sign(s1.g, sgn)):
+            continue
+        out.append(sf)
+        if len(out) >= limit:
+            break
+    return out
+
+
+def _order_by_coeff_size(cands: list[int], b: int) -> list[int]:
+    """Order xi1 candidates by smallest max(|xi1|, |b/xi1|) so compact ELS quartics run first."""
+    return sorted(
+        {d for d in cands if d != 0 and b % d == 0},
+        key=lambda d: (max(abs(d), abs(b // d)), abs(d), d),
+    )
 
 
 def search_curve_fisher(
@@ -249,51 +362,82 @@ def search_curve_fisher(
     ratpoints: Path = DEFAULT_RATPOINTS,
     max_seconds: float = 30.0,
 ) -> FoundPoint | None:
-    """Clean-room search on exact Sel^(phi) Stage 1 (C_1) & reduced Stage 2 (C_2) quartics using PARI + ratpoints."""
+    """Clean-room search on E and dual E' Stage 1 (C_1) & reduced Stage 2 (C_2) quartics (zero Magma/GRH)."""
     t0 = time.time()
-    cands = xi1_candidates if xi1_candidates is not None else _selmer_xi1_candidates(pari, a, b, fallback_limit=24)
 
     def _rem() -> float:
         return max_seconds - (time.time() - t0)
 
-    # Pass 1: fast C-speed Stage 1 2-isogeny quartics across all Sel^(phi) classes first
-    for xi1 in cands:
-        if _rem() <= 0:
-            return None
-        if xi1 == 0 or b % xi1 != 0:
-            continue
-        c1 = (b // xi1, 0, a, 0, xi1)
-        for u, v, w in _ratpoints_quartic(c1, bound, ratpoints):
-            pt = map_stage1_point(a, b, xi1, u, v, w)
-            if pt is not None and is_infinite_order(pari, a, b, pt[0], pt[1]):
-                return FoundPoint(x=pt[0], y=pt[1], route="fisher_stage1_ratpoints", seconds=round(time.time() - t0, 3), xi1=xi1)
+    if xi1_candidates is not None:
+        raw_phi = xi1_candidates
+        a_dual, b_dual = -2 * a, a * a - 4 * b
+        raw_hat = _divisors_squarefree(b_dual, limit=16)
+    else:
+        a_dual, b_dual = -2 * a, a * a - 4 * b
+        sel_t = min(max(0.5, _rem() * 0.2), 3.0)
+        raw_phi, raw_hat = _selmer_classes(a, b, fallback_limit=24, timeout_s=sel_t)
 
-    # Pass 2: Stage 1 conic parametrization & reduced Stage 2 covers (with SIGALRM timeout guard)
-    for xi1 in cands:
+    cands_phi = _order_by_coeff_size(raw_phi, b)
+    cands_hat = _order_by_coeff_size(raw_hat, b_dual)
+
+    # Pass 1a: fast C-speed Stage 1 quartics on E (smallest coefficients first)
+    for xi1 in cands_phi:
         rem = _rem()
         if rem <= 0:
             return None
-        if xi1 == 0 or b % xi1 != 0:
-            continue
-        s1 = _call_with_timeout(min(rem, 4.0), stage1_from_xi1, a, b, xi1, pari)
+        c1 = (b // xi1, 0, a, 0, xi1)
+        for u, v, w in _ratpoints_quartic(c1, bound, ratpoints, timeout=min(2.5, rem)):
+            pt = map_stage1_point(a, b, xi1, u, v, w)
+            if pt is not None and is_infinite_order(pari, a, b, pt[0], pt[1]):
+                return FoundPoint(
+                    x=pt[0], y=pt[1], route="fisher_stage1_ratpoints",
+                    seconds=round(time.time() - t0, 3), xi1=xi1,
+                )
+
+    # Pass 1b: fast C-speed Stage 1 quartics on 2-isogenous dual E', mapped back via phi_hat
+    for xi1 in cands_hat:
+        rem = _rem()
+        if rem <= 0:
+            return None
+        c1_dual = (b_dual // xi1, 0, a_dual, 0, xi1)
+        for u, v, w in _ratpoints_quartic(c1_dual, bound, ratpoints, timeout=min(2.5, rem)):
+            pt_dual = map_stage1_point(a_dual, b_dual, xi1, u, v, w)
+            if pt_dual is None:
+                continue
+            pt = map_dual_2isogeny(a, b, pt_dual[0], pt_dual[1])
+            if pt is not None and is_infinite_order(pari, a, b, pt[0], pt[1]):
+                return FoundPoint(
+                    x=pt[0], y=pt[1], route="fisher_dual_stage1_ratpoints",
+                    seconds=round(time.time() - t0, 3), xi1=xi1,
+                )
+
+    # Pass 2: Stage 1 conic parametrization & reduced Stage 2 covers with true xi2 classes (hard-timed)
+    for xi1 in cands_phi:
+        rem = _rem()
+        if rem <= 0:
+            return None
+        s1 = _run_with_hard_timeout(min(rem, 2.5), _stage1_worker, a, b, xi1)
         if s1 is None:
             continue
         fg = _quartic_from_bqf_product(s1.f, s1.g)
-        for l, m, _w in _ratpoints_quartic(fg, min(bound, 5000), ratpoints):
+        for l, m, _w in _ratpoints_quartic(fg, min(bound, 5000), ratpoints, timeout=min(2.5, _rem())):
             pt = map_stage1_bqf_point(s1, l, m)
             if pt is not None and is_infinite_order(pari, a, b, pt[0], pt[1]):
-                return FoundPoint(x=pt[0], y=pt[1], route="fisher_c1_fg_ratpoints", seconds=round(time.time() - t0, 3), xi1=xi1)
+                return FoundPoint(
+                    x=pt[0], y=pt[1], route="fisher_c1_fg_ratpoints",
+                    seconds=round(time.time() - t0, 3), xi1=xi1,
+                )
 
-        for xi2 in (1, -1):
+        xi2_list = _candidate_xi2_classes(s1, raw_hat, limit=12)
+        for xi2 in xi2_list:
             rem = _rem()
             if rem <= 0:
                 return None
-            s2_raw = _call_with_timeout(min(rem, 3.0), stage2_from_stage1, s1, xi2, pari)
-            if s2_raw is None:
+            s2 = _run_with_hard_timeout(min(rem, 2.0), _stage2_worker, s1, xi2)
+            if s2 is None:
                 continue
-            s2 = reduce_stage2_forms(s2_raw, pari)
             q_s2 = _quartic_from_bqf_product(s2.q1, s2.q2)
-            for l, m, _w in _ratpoints_quartic(q_s2, min(bound, 2000), ratpoints):
+            for l, m, _w in _ratpoints_quartic(q_s2, min(bound, 2000), ratpoints, timeout=min(2.0, _rem())):
                 pt = map_stage2_point(s2, l, m)
                 if pt is not None and is_infinite_order(pari, a, b, pt[0], pt[1]):
                     return FoundPoint(
@@ -301,6 +445,101 @@ def search_curve_fisher(
                         seconds=round(time.time() - t0, 3), xi1=xi1, xi2=xi2,
                     )
     return None
+
+
+def _quad4_max_abs(Q) -> int:
+    return max(abs(Q[i][j]) for i in range(4) for j in range(4))
+
+
+def _quad4_congruence(Q, U: list[list[int]]) -> tuple[tuple[int, int, int, int], ...]:
+    """Compute U^T * Q * U for 4x4 integer matrices Q and U."""
+    QU = [[sum(Q[i][k] * U[k][j] for k in range(4)) for j in range(4)] for i in range(4)]
+    return tuple(
+        tuple(sum(U[k][i] * QU[k][j] for k in range(4)) for j in range(4))  # type: ignore[misc]
+        for i in range(4)
+    )
+
+
+def reduce_quadric_intersection_lll(
+    A: tuple[tuple[int, int, int, int], ...],
+    B: tuple[tuple[int, int, int, int], ...],
+    pari,
+    *,
+    max_iters: int = 3,
+) -> tuple[tuple[tuple[int, int, int, int], ...], tuple[tuple[int, int, int, int], ...]]:
+    """Clean-room GL_2(Z) x GL_4(Z) LLL reduction for a quadric intersection {A=0, B=0} in P^3.
+
+    Preserves the genus-1 curve up to exact unimodular equivalence over Z:
+    1. Pencil reduction: LLL-reduce the 2x10 upper-triangular basis (A, B) via pari.qflll.
+    2. Coordinate reduction: apply pari.qflllgram on a definite pencil member (or the
+       positive-definite Gram proxy A^2 + B^2 when no small member is definite) and keep
+       the unimodular change of basis U whenever max(|A|, |B|) strictly decreases.
+    """
+    cur_A, cur_B = A, B
+    best = max(_quad4_max_abs(cur_A), _quad4_max_abs(cur_B))
+
+    for _ in range(max_iters):
+        improved = False
+        # Step 1: GL_2(Z) pencil reduction on the 10 symmetric coordinates
+        cols = [
+            [cur_A[i][j] for i in range(4) for j in range(i, 4)],
+            [cur_B[i][j] for i in range(4) for j in range(i, 4)],
+        ]
+        # qflll takes column vectors as a 10x2 matrix
+        M = pari.matrix(10, 2, [cols[j][i] for i in range(10) for j in range(2)])
+        T = pari.qflll(M)
+        if T.ncols() == 2:
+            t00, t01 = int(T[0, 0]), int(T[0, 1])
+            t10, t11 = int(T[1, 0]), int(T[1, 1])
+            if abs(t00 * t11 - t01 * t10) == 1:
+                cand_A = tuple(
+                    tuple(t00 * cur_A[i][j] + t10 * cur_B[i][j] for j in range(4))
+                    for i in range(4)
+                )
+                cand_B = tuple(
+                    tuple(t01 * cur_A[i][j] + t11 * cur_B[i][j] for j in range(4))
+                    for i in range(4)
+                )
+                score = max(_quad4_max_abs(cand_A), _quad4_max_abs(cand_B))
+                if score < best:
+                    cur_A, cur_B = cand_A, cand_B  # type: ignore[assignment]
+                    best = score
+                    improved = True
+
+        # Step 2: GL_4(Z) coordinate reduction using positive-definite Gram proxy A^T A + B^T B
+        # (plus any definite small combination s*A + t*B when encountered)
+        proxies: list[list[list[int]]] = [
+            [
+                [sum(cur_A[k][i] * cur_A[k][j] + cur_B[k][i] * cur_B[k][j] for k in range(4)) for j in range(4)]
+                for i in range(4)
+            ]
+        ]
+        for s, t in ((1, 0), (0, 1), (1, 1), (1, -1)):
+            comb = [[s * cur_A[i][j] + t * cur_B[i][j] for j in range(4)] for i in range(4)]
+            G_test = pari.matrix(4, 4, [comb[i][j] for i in range(4) for j in range(4)])
+            sig = pari.qfsign(G_test)
+            if int(sig[0]) == 4:
+                proxies.append(comb)
+            elif int(sig[1]) == 4:
+                proxies.append([[-comb[i][j] for j in range(4)] for i in range(4)])
+
+        for P in proxies:
+            Gp = pari.matrix(4, 4, [P[i][j] for i in range(4) for j in range(4)])
+            if int(pari.qfsign(Gp)[0]) != 4:
+                continue
+            U_mat = pari.qflllgram(Gp)
+            U = [[int(U_mat[i, j]) for j in range(4)] for i in range(4)]
+            cand_A = _quad4_congruence(cur_A, U)
+            cand_B = _quad4_congruence(cur_B, U)
+            score = max(_quad4_max_abs(cand_A), _quad4_max_abs(cand_B))
+            if score < best:
+                cur_A, cur_B = cand_A, cand_B  # type: ignore[assignment]
+                best = score
+                improved = True
+
+        if not improved:
+            break
+    return cur_A, cur_B
 
 
 def _short_weierstrass_to_2tors(pari, curve_str: str) -> tuple[int, int] | None:

@@ -37,3 +37,51 @@ def test_search_curve_fisher_finds_congruent_number_5() -> None:
     assert pt is not None
     assert fds.verify_point_on_curve(0, -25, pt.x, pt.y)
     assert fds.is_infinite_order(pari, 0, -25, pt.x, pt.y)
+
+
+def test_map_dual_2isogeny_exact() -> None:
+    # E : y^2 = x^3 - 25x  (a=0, b=-25), E' : Y^2 = X^3 + 100X.
+    # Point (1, 10)? No: 1+100=101. Try X=5: 125+500=625=25^2 -> (5, 25) on E'.
+    pt = fds.map_dual_2isogeny(0, -25, Fraction(5, 1), Fraction(25, 1))
+    assert pt is not None
+    assert pt == (Fraction(25, 4), Fraction(-75, 8))
+    assert fds.verify_point_on_curve(0, -25, pt[0], pt[1])
+
+
+def test_run_with_hard_timeout_interrupts() -> None:
+    import time
+
+    def _slow():
+        time.sleep(5.0)
+        return 1
+
+    t0 = time.time()
+    assert fds._run_with_hard_timeout(0.2, _slow) is None
+    assert time.time() - t0 < 2.0
+
+
+def test_bqf_real_represents_sign() -> None:
+    assert fds._bqf_real_represents_sign((1, 0, 1), 1)
+    assert not fds._bqf_real_represents_sign((1, 0, 1), -1)
+    assert fds._bqf_real_represents_sign((-1, 0, -1), -1)
+    assert not fds._bqf_real_represents_sign((-1, 0, -1), 1)
+    assert fds._bqf_real_represents_sign((1, 0, -1), 1)
+    assert fds._bqf_real_represents_sign((1, 0, -1), -1)
+
+
+def test_reduce_quadric_intersection_lll_shrinks() -> None:
+    from fiber_curves import new_pari
+
+    pari = new_pari()
+    A = ((2, 0, 0, 0), (0, 2, 0, 0), (0, 0, 2, 0), (0, 0, 0, 2))
+    B = ((0, 0, 0, 2), (0, 0, -2, 0), (0, -2, 0, 0), (2, 0, 0, 0))
+    # Scramble the pencil unimodularly to inflate coefficients
+    A_big = tuple(tuple(13 * A[i][j] + 21 * B[i][j] for j in range(4)) for i in range(4))
+    B_big = tuple(tuple(8 * A[i][j] + 13 * B[i][j] for j in range(4)) for i in range(4))
+    assert fds._quad4_max_abs(A_big) >= 26
+    rA, rB = fds.reduce_quadric_intersection_lll(A_big, B_big, pari)
+    assert max(fds._quad4_max_abs(rA), fds._quad4_max_abs(rB)) < max(
+        fds._quad4_max_abs(A_big), fds._quad4_max_abs(B_big)
+    )
+    assert max(fds._quad4_max_abs(rA), fds._quad4_max_abs(rB)) <= 4
+
