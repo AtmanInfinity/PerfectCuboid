@@ -261,6 +261,7 @@ def build_queue(
     *,
     band: str | None = "101-200",
     methods: tuple[str, ...] = DEFAULT_METHODS,
+    primes: tuple[int, ...] = (11,),
     db_path: Path = Path("/tmp/fiber_metadata_graph.sqlite"),
 ) -> dict[str, Any]:
     """Generate a ranked shared queue from build_status.py open fibers and the metadata graph."""
@@ -293,10 +294,6 @@ def build_queue(
             for r in mg.rank_open_fibers(conn, meth, band=band, skip_tried=False):
                 scores[(meth, int(r["m"]), int(r["n"]))] = float(r["score"])
         e2_hqc: set[tuple[int, int]] = set()
-        for r in conn.execute(
-            "SELECT m, n, extra_json FROM curve_invariants WHERE source_kind = 'e2'"
-        ).fetchall():
-            pass
     finally:
         conn.close()
 
@@ -311,19 +308,21 @@ def build_queue(
     for m, n in open_fibers:
         if "covering_qc" in methods:
             base = scores.get(("covering_qc", m, n), 0.05)
-            for fam in ("X_pm", "X_puv", "X_muv"):
-                setting = f"fam={fam},p=11,ell=30000"
-                jobs.append(
-                    {
-                        "id": _job_id("covering_qc", m, n, setting),
-                        "method": "covering_qc",
-                        "m": m,
-                        "n": n,
-                        "family": fam,
-                        "setting": setting,
-                        "priority": round(base + 0.05, 6),
-                    }
-                )
+            for p_idx, p_val in enumerate(primes):
+                for fam in ("X_pm", "X_puv", "X_muv"):
+                    setting = f"fam={fam},p={p_val},ell=30000"
+                    jobs.append(
+                        {
+                            "id": _job_id("covering_qc", m, n, setting),
+                            "method": "covering_qc",
+                            "m": m,
+                            "n": n,
+                            "family": fam,
+                            "p": p_val,
+                            "setting": setting,
+                            "priority": round(base + 0.05 - 0.01 * p_idx, 6),
+                        }
+                    )
         if "h_qc" in methods and (m, n) in e2_hqc:
             setting = "p=19"
             jobs.append(
@@ -357,7 +356,7 @@ def build_queue(
         w = csv.writer(f)
         w.writerow(["m", "n"])
         w.writerows(open_fibers)
-    return {"open_fibers": len(open_fibers), "jobs": len(jobs), "band": band, "state_dir": str(state_dir)}
+    return {"open_fibers": len(open_fibers), "jobs": len(jobs), "band": band, "primes": list(primes), "state_dir": str(state_dir)}
 
 
 def _execute_job(
@@ -381,10 +380,15 @@ def _execute_job(
     try:
         if meth == "covering_qc":
             fam = job["family"]
+            p_val = int(job.get("p", 11))
             cand = work_dir / "cand.csv"
             open_csv = work_dir / "open.csv"
             out_csv = work_dir / "out.csv"
-            cand.write_text(f"m,n,family,p,prec,terms,sat_B,effort,sieve_primes,excluded\n{m},{n},{fam},11,14,18,500,1,,True\n", encoding="utf-8")
+            cand.write_text(
+                f"m,n,family,p,prec,terms,sat_B,effort,sieve_primes,excluded\n"
+                f"{m},{n},{fam},{p_val},14,18,500,1,,True\n",
+                encoding="utf-8",
+            )
             open_csv.write_text(f"m,n\n{m},{n}\n", encoding="utf-8")
             cov_csv = ROOT / "data" / "census" / ("covering_m101_150.csv" if m <= 150 else ("covering_m151_250.csv" if m <= 250 else "covering_m251_300.csv"))
             cmd = [
@@ -405,7 +409,7 @@ def _execute_job(
                     for r in csv.DictReader(f):
                         if r.get("excluded") == "True" and r.get("final_surv") == "0":
                             _save_closure(state_dir, meth, r)
-                            return "ok", True, dt, f"excluded {fam} p=11"
+                            return "ok", True, dt, f"excluded {fam} p={p_val}"
                         if (r.get("note") or "").lower() == "timeout":
                             return "timeout", False, dt, "timeout"
             return "not_closed", False, dt, "no_exclusion"
@@ -554,11 +558,16 @@ def get_status(state_dir: Path, *, yield_window_s: float = DEFAULT_YIELD_WINDOW_
     closed_fibers = sorted(
         {(int(ev["m"]), int(ev["n"])) for ev in events if ev.get("event") == "done" and ev.get("closed")}
     )
+    closed_set = set(closed_fibers)
+    remaining = sum(
+        1 for j in jobs
+        if j["id"] not in done_ids and (int(j["m"]), int(j["n"])) not in closed_set
+    )
     return {
         "state_dir": str(state_dir),
         "total_jobs": len(jobs),
         "done_jobs": len(done_ids),
-        "remaining_jobs": max(0, len(jobs) - len(done_ids)),
+        "remaining_jobs": remaining,
         "live_claims": live_claims,
         "closed_fibers": len(closed_fibers),
         "closed_list": closed_fibers,
@@ -574,6 +583,7 @@ def main(argv: list[str] | None = None) -> int:
     pb.add_argument("--state-dir", required=True)
     pb.add_argument("--band", default="101-200")
     pb.add_argument("--methods", default=",".join(DEFAULT_METHODS))
+    pb.add_argument("--primes", default="11", help="Comma-separated covering_qc primes (e.g. 19,31)")
 
     pr = sub.add_parser("run", help="Run continuous no-idle supervisor over the shared queue")
     pr.add_argument("--state-dir", required=True)
@@ -593,7 +603,8 @@ def main(argv: list[str] | None = None) -> int:
     state_dir = Path(args.state_dir)
     if args.cmd == "build":
         methods = tuple(m.strip() for m in args.methods.split(",") if m.strip())
-        res = build_queue(state_dir, band=args.band, methods=methods)
+        primes = tuple(int(p.strip()) for p in args.primes.split(",") if p.strip())
+        res = build_queue(state_dir, band=args.band, methods=methods, primes=primes)
         print(json.dumps(res, indent=2))
         return 0
     if args.cmd == "run":
