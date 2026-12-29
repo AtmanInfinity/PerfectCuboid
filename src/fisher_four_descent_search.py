@@ -9,6 +9,13 @@ and checked to have infinite order via PARI ellorder.
 
 Reference benchmark against Magma 2.30-1 FourDescent + PointSearch can be run with:
     PYTHONPATH=src python3 src/fisher_four_descent_search.py --benchmark MAGMA_LOG.jsonl
+
+Acceptance gate (docs/side-developments.md): this module replaces Magma as the default
+generator-search route only once it meets or exceeds Magma's measured benchmarks on the
+shared 101-300 curve set (generator hit rate >= Magma, median wall-clock <= Magma,
+zero Magma/GRH, every point PARI-verified and saturated). Current baseline (xi2 = ±1,
+bound = 5000, no C_4 reduction): 0/5 on the first 5 Magma-solved 201-300 curves
+(80.15s / 32.90s / 1.14s / 3.61s / 0.09s vs. Magma 84.1s / 20.8s / 78.7s / 38.9s / 79.4s).
 """
 from __future__ import annotations
 
