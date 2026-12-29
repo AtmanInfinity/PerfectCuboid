@@ -638,9 +638,9 @@ def full_2selmer_classes(
         _sf_triple(e3 - e1, e3 - e2),
     }
 
-    # Enumerate full subgroup when small (dim <= 5 -> <= 32 elements); otherwise return basis reps.
+    # Enumerate full subgroup when small (dim <= 8 -> <= 255 elements); otherwise return basis reps.
     all_vecs: list[list[int]] = []
-    if len(basis) <= 5:
+    if len(basis) <= 8:
         for mask in range(1, 1 << len(basis)):
             v = [0] * ncols
             for bit, bv in enumerate(basis):

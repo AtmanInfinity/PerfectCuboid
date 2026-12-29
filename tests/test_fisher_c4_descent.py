@@ -1,0 +1,58 @@
+# SPDX-FileCopyrightText: 2026 AtmanInfinity
+# SPDX-License-Identifier: Apache-2.0
+"""Tests for src/fisher_c4_descent.py."""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+import fisher_c4_descent as fc4
+import fisher_four_descent_search as fds
+
+
+def test_split_square_roots_204_149() -> None:
+    from fiber_curves import new_pari
+
+    pari = new_pari()
+    a, b = fds._short_weierstrass_to_2tors(pari, "1 0 0 -693808011377389790 -158208441402815316214348608")
+    roots = fc4.split_square_roots(a, b)
+    assert roots == (80207, 41377)
+
+
+def test_pairings_for_d_204_149() -> None:
+    pairings = fc4._pairings_for_d(149 * 353, 80207, 41377)
+    assert (149, 353, 1, 149 * 353) in pairings
+    assert len(pairings) == 4
+
+
+def test_conic_locally_soluble_filters() -> None:
+    from fiber_curves import new_pari
+
+    pari = new_pari()
+    # x^2 + y^2 = -z^2 is real-insoluble
+    assert not fc4._conic_locally_soluble(1, 1, -1, [2, 3], pari)
+    assert not fc4._conic_locally_soluble(1, 1, -1, [], pari)
+    assert fc4._conic_locally_soluble(1, 1, 1, [], pari)
+    # x^2 + y^2 = 3*z^2 is insoluble over Q_3 (x^2+y^2=0 mod 3 => 3|x,3|y => 9|3z^2 => 3|z)
+    assert not fc4._conic_locally_soluble(1, 1, 3, [2, 3], pari)
+    # x^2 + y^2 = 5*z^2 is soluble everywhere (1^2 + 2^2 = 5)
+    assert fc4._conic_locally_soluble(1, 1, 5, [2, 5], pari)
+
+
+def test_search_c4_tuple_solves_204_149_54_digit() -> None:
+    from fiber_curves import new_pari
+
+    pari = new_pari()
+    a, b = fds._short_weierstrass_to_2tors(pari, "1 0 0 -693808011377389790 -158208441402815316214348608")
+    res = fc4.search_c4_tuple(pari, a, b, 80207, 41377, (149, 353, 161, 8468117), bound=120000, timeout=5.0)
+    assert res is not None
+    x, y, al, be = res
+    assert len(str(abs(x.numerator))) == 54
+    assert fds.verify_point_on_curve(a, b, x, y)
+    assert fds.is_infinite_order(pari, a, b, x, y)
+    assert (al, be) == (24721, 103320)
