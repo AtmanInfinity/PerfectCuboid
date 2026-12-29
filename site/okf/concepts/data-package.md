@@ -12,10 +12,10 @@ tags:
 - csv
 generated:
   by: perfect-cuboid/build_discovery.py
-  at: '2026-12-25'
+  at: '2026-12-28'
 verified:
 - by: process:frictionless-validate
-  at: '2026-12-25'
+  at: '2026-12-28'
   x-pc-outcome: validated 239 resources
 sources:
 - id: datapackage

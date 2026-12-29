@@ -70,7 +70,7 @@ The sampled checks test the target sets, they do not prove them; the sets rest o
 the notes above. The scripts are in the cycle-30 run folder (`gate/t2_sample.py`,
 `gate/t2_target_equal.py`, `gate/cross_sample.py`, `gate/hqc_sample.py`).
 
-## 4. Still to do
+## 4. Records
 
-Ledger records, with novelty reviews where needed, for the proved t2 and cross reruns, H-QC and the
-Θ₄ re-proof; `docs/methods.md` marks each as "Needs a ledger record".
+Ledger records: `R-047` and `R-048` (cycle 30, interim) record the proved t2 and cross reruns, H-QC and the
+Θ₄ re-proof.

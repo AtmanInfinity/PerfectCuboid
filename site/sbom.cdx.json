@@ -1,7 +1,7 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:fd982e9c-baee-57d2-85d3-99af963c1d5a",
+  "serialNumber": "urn:uuid:7fac214c-27e2-5621-8bcb-18ac32a7294d",
   "version": 1,
   "metadata": {
     "tools": {
@@ -58,7 +58,7 @@
     "properties": [
       {
         "name": "pc:ledgerUpdated",
-        "value": "2026-12-25"
+        "value": "2026-12-28"
       }
     ]
   },

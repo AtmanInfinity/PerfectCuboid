@@ -3,7 +3,7 @@
   "project": "PerfectCuboid",
   "repository": "https://github.com/AtmanInfinity/PerfectCuboid",
   "site_url": "https://atmaninfinity.github.io/PerfectCuboid/",
-  "updated": "2026-12-25",
+  "updated": "2026-12-28",
   "licenses": {
     "code_and_proofs": "Apache-2.0",
     "text_and_data": "CC-BY-4.0 (text, results ledger); CC0-1.0 (data tables; LMFDB-derived tables CC-BY-SA-4.0, raw Magma replies CC-BY-4.0; see REUSE.toml)"
@@ -17,32 +17,32 @@
     "okf_bundle_index": {
       "path": "site/okf/index.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/site/okf/index.md",
-      "sha256": "32b5d6a24d8141b9e5c03878d89d0328af8cc3929d031cc475e21c95f24fc997"
+      "sha256": "dcd7faa9a9c22f71c990877ba02a56f01d83766fa7c4aebac44db18761a25a4d"
     },
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "6b8fb9892129f8581b071cf64b9bfda03f2332346d0dab48b1a7e69dcb5ac552"
+      "sha256": "0c839424af91a80c9c6e8a731f4e16c0dfb13509c638d25b0a1c13ed5acc1d8e"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/provenance/prov.jsonld",
-      "sha256": "39e2525ec265b41235ebdfb292e7edcb0f89749c32706c00eda39309d85f1d1c"
+      "sha256": "6d0e87a4d17f66319fa0d795c11aff10ff08aa4f5f904ebf2b14fe7f6654021e"
     },
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "172954f83db2a9ce946479ca67f5a1af82a72f7747b414ed64ab9300d7762d74"
+      "sha256": "393c89c7ecdb94311752a5942ae9b4245ff7a0b81806938191cb668289546157"
     },
     "codemeta": {
       "path": "codemeta.json",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/codemeta.json",
-      "sha256": "128a11d2dd0f80625e14f8891c5b757ccb0df5c8b06196335d6514631512de97"
+      "sha256": "2454eca4aac383e93506bc1e26130380a405fcfd1c4d003369a59d5acd120e3d"
     },
     "sbom": {
       "path": "site/sbom.cdx.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/sbom.cdx.json",
-      "sha256": "d7dfb28cd822a180305a8089bcb56aac6108d1ca08241039a4af76a6caf83017"
+      "sha256": "2bec7e24fcf749558963ce82a70e26433f3591ffcf84e5cfd43db769d9ca4e1d"
     },
     "transport_note": "Static GitHub Pages serves .well-known/ard.json as application/json; IETF draft-bu-dawn-ard-discovery-00 proposes application/ard+json."
   },
@@ -1988,19 +1988,19 @@
   },
   "ledger_summary": {
     "path": "results/ledger.json",
-    "sha256": "240143f50bedbc72e54b118001dfc268988eeea0fea0694a49e8d5e48458776e",
-    "total_results": 46,
-    "latest_id": "R-046",
+    "sha256": "6dd42a4437925a98348159e8c7068e89880a8f39bcb40b2c2c905e908ccb87a3",
+    "total_results": 48,
+    "latest_id": "R-048",
     "by_status": {
-      "COMPUTATIONAL": 32,
+      "COMPUTATIONAL": 34,
       "CONDITIONAL": 1,
       "GAP-FOUND": 3,
       "PROVED-LEAN": 10
     },
     "by_novelty": {
-      "extension": 28,
+      "extension": 29,
       "known": 11,
-      "reproduction": 7
+      "reproduction": 8
     }
   },
   "review_protocol": {

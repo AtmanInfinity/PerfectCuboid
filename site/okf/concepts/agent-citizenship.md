@@ -13,10 +13,10 @@ tags:
 - stewardship
 generated:
   by: perfect-cuboid/build_discovery.py
-  at: '2026-12-25'
+  at: '2026-12-28'
 verified:
 - by: process:tools/check_reports.py
-  at: '2026-12-25'
+  at: '2026-12-28'
   x-pc-outcome: pass
 sources:
 - id: citizenship

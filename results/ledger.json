@@ -1,7 +1,7 @@
 {
   "program": "PerfectCuboid",
   "schema": "schemas/result.schema.json",
-  "updated": "2026-12-25",
+  "updated": "2026-12-28",
   "results": [
     {
       "id": "R-001",
@@ -4627,6 +4627,417 @@
         "verdict": "extension"
       },
       "scope_note": "The projection c^2+d^2=g^2 is classified in [stolltesta2010, Sec. 5]; E_{H,K,L} is the negative quadratic twist of the pair curve E_{KL} (R-040), isomorphic over Q to E_{UW}^{(-1)} on 6 of the 8 ratios and 2-isogenous to E_{UW} on 3:4:5 and 5:12:13. The 8 explicit opposite-edge ratio exclusions were not found in the literature searched (reports/literature/2026-12-26-novelty-review-r046.md); no priority is claimed. Closes 0 canonical master-tuple (m, n) fibers."
+    },
+    {
+      "id": "R-047",
+      "title": "All 2,040 fibers with m <= 100 re-proved; (32, 15) and (65, 12) without Magma (reproduction)",
+      "statement": "All 2,040 canonical master-tuple fibers (m, n) with m <= 100 are shown empty with this project's own code and no Magma computation. (32, 15) is excluded by bielliptic quadratic Chabauty on the genus-2 quotient H : w^2 = (T^2+U^2)(T^2+V^2)(T^2+W^2) of the fiber curve, with Jac(H) ~ E_2a x E_2b both of rank 1 (src/h_qc.py, docs/math/h-quotient-qc.md), separately at p = 19, 43 and 59: every target has a proved root count and the Mordell-Weil sieve leaves no label. (65, 12) is settled by rank E_tr(Q) = 0 from a nontrivial Fisher Theta_4 pairing, checked exactly from a certificate and replayed with a second 4-covering (src/fisher_theta4.py [fisher2015]), replacing the earlier Magma-conditional re-proof. The 22 fibers with m <= 100 that the census had counted only through src/t2_qc.py / src/cross_qc.py (cycles 26-29, unproved root counts) are excluded by the same QC functionals with proved root counts (src/t2_qc_proved.py, src/cross_qc_proved.py; t2 target sets corrected in src/t2_targets.py).",
+      "plain": "The project's own code now independently rules out a perfect cuboid in every one of the 2,040 bins with m up to 100, all of which were settled earlier by other authors; the last two bins needed new methods.",
+      "status": "COMPUTATIONAL",
+      "novelty": "reproduction",
+      "sources": [
+        "Peschmann (2026) [peschmann2026b]",
+        "Cipollini (2026) [cipollini2026]",
+        "Bianchi (2020), p-adic sigma functions and heights on bielliptic curves [bianchi2020]",
+        "Bruin, Stoll (2010), the Mordell-Weil sieve [bruinstoll2010]",
+        "Fisher (2016), Higher descents on an elliptic curve with a rational 2-torsion point [fisher2015]"
+      ],
+      "depends_on": [
+        {
+          "ref": "R-045",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "docs/math/h-quotient-qc.md",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "docs/math/t2-qc-root-counts.md",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "docs/math/cross-qc-root-counts.md",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "docs/math/covering-qc-root-counts.md",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "fisher2015 (Thm 2.1, Lemma 2.2, Sections 5, 7, 9)",
+          "status": "PROVED-PEER"
+        },
+        {
+          "ref": "bianchi2020 (Thm 6.1, Rem. 6.2)",
+          "status": "PROVED-PEER"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "data",
+          "path": "data/census/h_qc_c30c_32_15_m2_100.csv",
+          "sha256": "ac9e9d0f966280cbe174f31fe1836897e3bfd41c3aab8803c95fc7fb2a3050fe"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/h_qc_c30c_32_15_m2_100.csv.log.jsonl",
+          "sha256": "0f75cc5aabae931cfb1a32e4874a7ad44c383c63e9a9aadff90f44cf406a2116"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/jobs/h_qc_c30c_32_15_m2_100.csv",
+          "sha256": "83e437460f2f1b650ae2fdf0a395b2a6930ae60448f5b9c0dbc5aa282fe29f55"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/generators_c30_32_15_m2_100.csv",
+          "sha256": "6bf5c06aa75dee7f53da83983eafb36939c28ef54d1e5aea6d41505084b21c17"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/fisher_theta4_c30_65_12.json",
+          "sha256": "7a53143cb99d7bafb2d840e36e3fd696270691a76f14e9b8470b6f87e983ebeb"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/fisher_theta4_c30_65_12_replay.json",
+          "sha256": "fb0615a2c86ad3f40c410c215618fad9a5b249d25c4def90470f5b4e59909fa4"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/fisher_theta4_c30_m2_100.csv",
+          "sha256": "8924c18ee196d1454d9f654303094ad46572f4bb286637f7a256ed34dce80f6f"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/fisher_theta4_c30_replay_m2_100.csv",
+          "sha256": "c9606d69adf02fdf6fd1193cd2120bb38d470ea7af228f1a01f17c0090c0ba35"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/t2_qc_proved_c30_m2_300.csv",
+          "sha256": "c021feb1bce8bd32e3c7589b1020609280d3a30463affffea6f4f97774267c4d"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/t2_qc_proved_c30fix_m2_300.csv",
+          "sha256": "f06e6df879822863f3102c2ebb85565a32b194c847d823986369ea9c72ceb7c8"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/cross_qc_proved_c30_m2_300.csv",
+          "sha256": "4f483a6328b0c74586be1f9544a2813cea0df5b96e444ee8e7c3b6abb27371cd"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/cross_qc_proved_c30_m2_300.csv.log.jsonl",
+          "sha256": "d406e56ea782f22195ffa8eb2bbf53e15a3b6714cd2fdaf76bd449ddde1e358f"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/generators_t2_c30_m2_300.csv",
+          "sha256": "439e47b722fb29d469ec65228297e4c37c52c806a583026ebf78b07d6a1ba22a"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/generators_cross_c30_m2_300.csv",
+          "sha256": "1c10e7da043a7aaa1211963d0776adeeadf978b3caad8785930e5e6dd0e5d508"
+        },
+        {
+          "kind": "script",
+          "path": "src/t2_qc_proved.py",
+          "sha256": "d4e689ab1b6338d6a568207896cb2927681ac8775da01ceedd112c1c8e015f7e"
+        },
+        {
+          "kind": "script",
+          "path": "src/t2_qc_series.py",
+          "sha256": "b6af5e4d69e5af9081bb61a6ba174d68218dc4fa62de8d3b5f694c66ff9e51b5"
+        },
+        {
+          "kind": "script",
+          "path": "src/t2_targets.py",
+          "sha256": "07f684147a874b32cc864af500b8dcc05fef0bd9f50571e7508006763877e48a"
+        },
+        {
+          "kind": "script",
+          "path": "src/cross_qc_proved.py",
+          "sha256": "d2b0cc43128ebef0c498cc7574636783911baa2a9b9209d0735de1fbc453f7bb"
+        },
+        {
+          "kind": "script",
+          "path": "src/cross_qc_series.py",
+          "sha256": "7c83eee41bee330fd1b3c744d9645fbeabae6694ae4ce4dd73cd581f236dc9b3"
+        },
+        {
+          "kind": "script",
+          "path": "src/h_qc.py",
+          "sha256": "033bb7860464768c74a8a79022869c4ff2a6153e3c580db50cd080adfbdea358"
+        },
+        {
+          "kind": "script",
+          "path": "src/h_qc_localsets.py",
+          "sha256": "826918739a6836aff4050a570d5c473b146cd51cbbf2e9d6f4a34f60f4a2f099"
+        },
+        {
+          "kind": "script",
+          "path": "src/fisher_theta4.py",
+          "sha256": "337ac48f8dc4a9c122b7c43cfbe883966a3f69cabf05e4c8337035ef06a6ba81"
+        },
+        {
+          "kind": "script",
+          "path": "tests/test_h_qc.py",
+          "sha256": "18a77c76a19d6b54d30f864b03cfe515dc7195d13417f9f6837b13eb04a2d07f"
+        },
+        {
+          "kind": "script",
+          "path": "tests/test_fisher_theta4.py",
+          "sha256": "a6135f57091b161dfcfaea4f2f46d29b9ad1e07bbc830c43cb9aabf1f22553b9"
+        },
+        {
+          "kind": "script",
+          "path": "tests/test_c30_t2_proved.py",
+          "sha256": "fd036c8ccf4b517ff154218b73b1b0c26c4d3295a31d3773f0e05b9ae9b75568"
+        },
+        {
+          "kind": "script",
+          "path": "tests/test_c30_h_qc_cross.py",
+          "sha256": "85afb09a1a6e372a6ef8e6d50d7227e3be11bd4f8485a2e716a7b3031033fad6"
+        },
+        {
+          "kind": "script",
+          "path": "tests/test_r047_r048_counts.py",
+          "sha256": "206c529a25894e6637047e19dcef82dee14eb2499c3ffe66b5228f3a5f8aa242"
+        },
+        {
+          "kind": "report",
+          "path": "reports/literature/2026-12-28-root-count-reruns.md",
+          "sha256": "0e3a626752a3f25beb504effce4ae5fece5244fe8b29eee17e6e7a3535d84f90"
+        },
+        {
+          "kind": "report",
+          "path": "reports/literature/2026-12-28-novelty-review-r047-r048.md",
+          "sha256": "c9e0479d3a4fecb69c97361857d474483737fdbf1c457eeb703d4e2e6910f4e2"
+        }
+      ],
+      "first_cycle": 30,
+      "updated": "2026-12-28",
+      "produced_by": [
+        "Claude (Anthropic), model Claude Opus 5.5 (claude-opus-5-5), cycle-30 sessions: main (gating, reruns, census), worker C (H-quotient QC), worker G (proved t2 and cross root counts, Theta_4 speed-up)"
+      ],
+      "checked_by": [
+        {
+          "by": "Claude (Anthropic), model Claude Opus 5.5 (claude-opus-5-5), cycle-30 main session (gate)",
+          "method": "Sampled q-adic points of C_{U,V,W} at every bad prime, local heights computed directly: all values inside the target sets of h_qc (32, 15), of t2 (after the src/t2_targets.py fix) and of cross_qc; t2 sets compared row by row with the old ones; tests/test_r047_r048_counts.py replays the census tags.",
+          "outcome": "consistent (not an independent review)",
+          "evidence": "reports/literature/2026-12-28-root-count-reruns.md"
+        }
+      ],
+      "novelty_review": {
+        "path": "reports/literature/2026-12-28-novelty-review-r047-r048.md",
+        "date": "2026-12-28",
+        "verdict": "known"
+      },
+      "scope_note": "Independent reproduction of fibers already settled in [peschmann2026b] and [cipollini2026]. Cycle 30, interim: labelled interim until the cycle report is promoted. The t2/cross reruns cover every t2/cross row counted in cycles 26-29 (reports/literature/2026-12-28-cycle-26-29-governance.md)."
+    },
+    {
+      "id": "R-048",
+      "title": "311 fibers with 101 <= m <= 300 excluded by proved t2, cross and H-quotient QC",
+      "statement": "For 311 canonical master-tuple fibers (m, n) with 101 <= m <= 300, quadratic Chabauty with proved root counts and the Mordell-Weil sieve leave no rational point on the relevant quotient of the fiber curve, so no perfect cuboid lies in them: 293 by the X = T^2 functional (src/t2_qc_proved.py, target sets of src/t2_targets.py), 17 by the cross / dual functionals (src/cross_qc_proved.py; (131, 96) with --ell-max 60000), and (246, 161) by QC on the genus-2 quotient H with Jac(H) ~ E_2a x E_2b (src/h_qc.py) at p = 43. 310 of them were counted by the census in cycles 26-29 through the unproved root counts of src/t2_qc.py and src/cross_qc.py; this result replaces those counts. At commit 4422551, 290 of the 311 fibers are settled by no other test in the census.",
+      "plain": "A careful rerun, with error bounds that are now proved, confirms 310 exclusions that earlier cycles had counted without proof, and one new method rules out one more bin.",
+      "status": "COMPUTATIONAL",
+      "novelty": "extension",
+      "sources": [
+        "Bianchi (2020), p-adic sigma functions and heights on bielliptic curves [bianchi2020]",
+        "Bruin, Stoll (2010), the Mordell-Weil sieve [bruinstoll2010]"
+      ],
+      "depends_on": [
+        {
+          "ref": "docs/math/t2-qc-root-counts.md",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "docs/math/cross-qc-root-counts.md",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "docs/math/h-quotient-qc.md",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "docs/math/covering-qc-root-counts.md",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "bianchi2020 (Thm 6.1, Rem. 6.2)",
+          "status": "PROVED-PEER"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "data",
+          "path": "data/census/t2_qc_proved_c30_m2_300.csv",
+          "sha256": "c021feb1bce8bd32e3c7589b1020609280d3a30463affffea6f4f97774267c4d"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/t2_qc_proved_c30fix_m2_300.csv",
+          "sha256": "f06e6df879822863f3102c2ebb85565a32b194c847d823986369ea9c72ceb7c8"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/cross_qc_proved_c30_m2_300.csv",
+          "sha256": "4f483a6328b0c74586be1f9544a2813cea0df5b96e444ee8e7c3b6abb27371cd"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/cross_qc_proved_c30_m2_300.csv.log.jsonl",
+          "sha256": "d406e56ea782f22195ffa8eb2bbf53e15a3b6714cd2fdaf76bd449ddde1e358f"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/cross_qc_proved_c30_131_96_m101_150.csv",
+          "sha256": "9d50111c43b44f932b51118dc391c67b51750fd25e87c81a19f0bcb23b1b8e5b"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/cross_qc_proved_c30_131_96_m101_150.csv.log.jsonl",
+          "sha256": "ccfb17dc60777fac647ead4753647cbc9deccbcbd34826ae7bb983e0d4e123f0"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/h_qc_c30c_m201_250.csv",
+          "sha256": "0841909bf57e4654a32d0ccb77ab442e4384baeb150641f8c2e853456013b098"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/h_qc_c30c_m201_250.csv.log.jsonl",
+          "sha256": "1f4c87f8770837a28db4be4f3bf3b8eb47c4e6815d026a0f34ad26b5906a0852"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/jobs/h_qc_c30c_m201_250.csv",
+          "sha256": "f110fa497565e6c0519ca3612bece302ef151e205d4392fc7645ef6dc5a4b071"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/generators_h_qc_c30_m201_250.csv",
+          "sha256": "a6d14be689faeb3a64795f703f2739e6164d4d4674a1562ddd8fc4a98ca56410"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/generators_t2_c30_m2_300.csv",
+          "sha256": "439e47b722fb29d469ec65228297e4c37c52c806a583026ebf78b07d6a1ba22a"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/generators_cross_c30_m2_300.csv",
+          "sha256": "1c10e7da043a7aaa1211963d0776adeeadf978b3caad8785930e5e6dd0e5d508"
+        },
+        {
+          "kind": "script",
+          "path": "src/t2_qc_proved.py",
+          "sha256": "d4e689ab1b6338d6a568207896cb2927681ac8775da01ceedd112c1c8e015f7e"
+        },
+        {
+          "kind": "script",
+          "path": "src/t2_qc_series.py",
+          "sha256": "b6af5e4d69e5af9081bb61a6ba174d68218dc4fa62de8d3b5f694c66ff9e51b5"
+        },
+        {
+          "kind": "script",
+          "path": "src/t2_targets.py",
+          "sha256": "07f684147a874b32cc864af500b8dcc05fef0bd9f50571e7508006763877e48a"
+        },
+        {
+          "kind": "script",
+          "path": "src/cross_qc_proved.py",
+          "sha256": "d2b0cc43128ebef0c498cc7574636783911baa2a9b9209d0735de1fbc453f7bb"
+        },
+        {
+          "kind": "script",
+          "path": "src/cross_qc_series.py",
+          "sha256": "7c83eee41bee330fd1b3c744d9645fbeabae6694ae4ce4dd73cd581f236dc9b3"
+        },
+        {
+          "kind": "script",
+          "path": "src/h_qc.py",
+          "sha256": "033bb7860464768c74a8a79022869c4ff2a6153e3c580db50cd080adfbdea358"
+        },
+        {
+          "kind": "script",
+          "path": "src/h_qc_localsets.py",
+          "sha256": "826918739a6836aff4050a570d5c473b146cd51cbbf2e9d6f4a34f60f4a2f099"
+        },
+        {
+          "kind": "script",
+          "path": "tests/test_t2_targets.py",
+          "sha256": "ff20b63ad68dc49d606988c4deefa486bb2641d6a5ac9f648f318f934b36cdf5"
+        },
+        {
+          "kind": "script",
+          "path": "tests/test_t2_qc_series.py",
+          "sha256": "78290556d58123a2949e8051fad1633049f9c7ab8a1dca85c66371395c76b0c1"
+        },
+        {
+          "kind": "script",
+          "path": "tests/test_cross_qc_series.py",
+          "sha256": "4e446772f680bdc28057c05a339a7a7c0ca3fbcd8a66c11857f69a76a3195fda"
+        },
+        {
+          "kind": "script",
+          "path": "tests/test_h_qc.py",
+          "sha256": "18a77c76a19d6b54d30f864b03cfe515dc7195d13417f9f6837b13eb04a2d07f"
+        },
+        {
+          "kind": "script",
+          "path": "tests/test_c30_t2_proved.py",
+          "sha256": "fd036c8ccf4b517ff154218b73b1b0c26c4d3295a31d3773f0e05b9ae9b75568"
+        },
+        {
+          "kind": "script",
+          "path": "tests/test_c30_h_qc_cross.py",
+          "sha256": "85afb09a1a6e372a6ef8e6d50d7227e3be11bd4f8485a2e716a7b3031033fad6"
+        },
+        {
+          "kind": "script",
+          "path": "tests/test_r047_r048_counts.py",
+          "sha256": "206c529a25894e6637047e19dcef82dee14eb2499c3ffe66b5228f3a5f8aa242"
+        },
+        {
+          "kind": "report",
+          "path": "reports/literature/2026-12-28-root-count-reruns.md",
+          "sha256": "0e3a626752a3f25beb504effce4ae5fece5244fe8b29eee17e6e7a3535d84f90"
+        },
+        {
+          "kind": "report",
+          "path": "reports/literature/2026-12-28-cycle-26-29-governance.md",
+          "sha256": "c2a42eb654cb0cedd8059ba2c66d7e8dead4ef8e0477764018d0407d0c624e8b"
+        },
+        {
+          "kind": "report",
+          "path": "reports/literature/2026-12-28-novelty-review-r047-r048.md",
+          "sha256": "c9e0479d3a4fecb69c97361857d474483737fdbf1c457eeb703d4e2e6910f4e2"
+        }
+      ],
+      "first_cycle": 30,
+      "updated": "2026-12-28",
+      "produced_by": [
+        "Claude (Anthropic), model Claude Opus 5.5 (claude-opus-5-5), cycle-30 sessions: main (gating, reruns, census), worker C (H-quotient QC), worker G (proved t2 and cross root counts, Theta_4 speed-up)"
+      ],
+      "checked_by": [
+        {
+          "by": "Claude (Anthropic), model Claude Opus 5.5 (claude-opus-5-5), cycle-30 main session (gate)",
+          "method": "Sampled q-adic points at every bad prime (3,711 (row, prime) pairs for t2, 353 for cross, 15 primes for (246, 161) h_qc): all inside the claimed target sets after the src/t2_targets.py fix; t2 sets compared row by row; tests/test_r047_r048_counts.py replays the census tags.",
+          "outcome": "consistent (not an independent review)",
+          "evidence": "reports/literature/2026-12-28-root-count-reruns.md"
+        }
+      ],
+      "novelty_review": {
+        "path": "reports/literature/2026-12-28-novelty-review-r047-r048.md",
+        "date": "2026-12-28",
+        "verdict": "extension"
+      },
+      "scope_note": "Per-fiber exclusions with m > 100 were not found in the literature searched (reports/literature/2026-12-28-novelty-review-r047-r048.md); no priority is claimed. Methods are known [bianchi2020], [bruinstoll2010]. Cycle 30, interim."
     }
   ]
 }

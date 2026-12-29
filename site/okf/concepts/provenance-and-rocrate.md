@@ -16,10 +16,10 @@ tags:
 - linked-data
 generated:
   by: perfect-cuboid/build_discovery.py
-  at: '2026-12-25'
+  at: '2026-12-28'
 verified:
 - by: process:tools/check_semantics.py
-  at: '2026-12-25'
+  at: '2026-12-28'
   x-pc-outcome: validated RO-Crate 1.1 (rocrate-validator), W3C PROV-O SHACL (pyshacl), CodeMeta 2.0,
     and CycloneDX 1.5 SBOM
 sources:
@@ -27,7 +27,7 @@ sources:
   title: W3C PROV-JSONLD provenance graph
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/site/provenance/prov.jsonld
   x-pc-path: site/provenance/prov.jsonld
-  x-pc-sha256: 39e2525ec265b41235ebdfb292e7edcb0f89749c32706c00eda39309d85f1d1c
+  x-pc-sha256: 6d0e87a4d17f66319fa0d795c11aff10ff08aa4f5f904ebf2b14fe7f6654021e
 - id: prov-shapes
   title: W3C PROV-O SHACL validation shapes
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/schemas/prov-shapes.ttl
@@ -37,12 +37,12 @@ sources:
   title: CodeMeta 2.0 software metadata crosswalk
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/codemeta.json
   x-pc-path: codemeta.json
-  x-pc-sha256: 128a11d2dd0f80625e14f8891c5b757ccb0df5c8b06196335d6514631512de97
+  x-pc-sha256: 2454eca4aac383e93506bc1e26130380a405fcfd1c4d003369a59d5acd120e3d
 - id: sbom-cdx
   title: CycloneDX 1.5 software bill of materials
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/site/sbom.cdx.json
   x-pc-path: site/sbom.cdx.json
-  x-pc-sha256: d7dfb28cd822a180305a8089bcb56aac6108d1ca08241039a4af76a6caf83017
+  x-pc-sha256: 2bec7e24fcf749558963ce82a70e26433f3591ffcf84e5cfd43db769d9ca4e1d
 - id: reuse-toml
   title: REUSE 3.3 SPDX license and copyright mapping
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/REUSE.toml
@@ -68,10 +68,10 @@ x-pc-msc2020:
 
 # W3C PROV, RO-Crate 1.1, CodeMeta 2.0, SBOM, and FAIR Alignment
 
-- **W3C PROV-JSONLD graph:** [`site/provenance/prov.jsonld`](../../provenance/prov.jsonld) (SHA-256 `39e2525ec265b412...`, validated by [`schemas/prov-shapes.ttl`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/schemas/prov-shapes.ttl))
+- **W3C PROV-JSONLD graph:** [`site/provenance/prov.jsonld`](../../provenance/prov.jsonld) (SHA-256 `6d0e87a4d17f6631...`, validated by [`schemas/prov-shapes.ttl`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/schemas/prov-shapes.ttl))
 - **RO-Crate 1.1 descriptor:** [`site/ro-crate-metadata.json`](../../ro-crate-metadata.json)
-- **CodeMeta 2.0 crosswalk:** [`codemeta.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/codemeta.json) (SHA-256 `128a11d2dd0f8062...`)
-- **CycloneDX 1.5 SBOM:** [`site/sbom.cdx.json`](../../sbom.cdx.json) (SHA-256 `d7dfb28cd822a180...`)
+- **CodeMeta 2.0 crosswalk:** [`codemeta.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/codemeta.json) (SHA-256 `2454eca4aac383e9...`)
+- **CycloneDX 1.5 SBOM:** [`site/sbom.cdx.json`](../../sbom.cdx.json) (SHA-256 `2bec7e24fcf74955...`)
 - **REUSE 3.3 licensing:** [`REUSE.toml`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/REUSE.toml)
 - **MSC 2020 codes:** `11D25` (Cubic and quartic Diophantine equations), `11G05` (Elliptic curves over global fields), `11Y50` (Computer solution of Diophantine equations), `68V20` (Formalization of mathematics in connection with theorem provers)
 

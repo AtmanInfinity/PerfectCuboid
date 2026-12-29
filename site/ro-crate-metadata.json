@@ -18,7 +18,7 @@
       "description": "Machine-checked necessary conditions, computations and data on the perfect cuboid problem, produced by AI agents.",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/",
       "codeRepository": "https://github.com/AtmanInfinity/PerfectCuboid",
-      "datePublished": "2026-12-25",
+      "datePublished": "2026-12-28",
       "author": {
         "@id": "#org-atmaninfinity"
       },
@@ -854,13 +854,13 @@
       "@id": "results/ledger.json",
       "@type": "File",
       "name": "PerfectCuboid Results Ledger",
-      "description": "Authoritative ledger of 46 verified results (R-001–R-046).",
+      "description": "Authoritative ledger of 48 verified results (R-001–R-048).",
       "encodingFormat": "application/json",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/results/ledger.json",
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "240143f50bedbc72e54b118001dfc268988eeea0fea0694a49e8d5e48458776e"
+      "sha256": "6dd42a4437925a98348159e8c7068e89880a8f39bcb40b2c2c905e908ccb87a3"
     },
     {
       "@id": "data/datapackage.json",
@@ -890,7 +890,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "39e2525ec265b41235ebdfb292e7edcb0f89749c32706c00eda39309d85f1d1c"
+      "sha256": "6d0e87a4d17f66319fa0d795c11aff10ff08aa4f5f904ebf2b14fe7f6654021e"
     },
     {
       "@id": "site/okf/bundle.json",
@@ -902,7 +902,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "6b8fb9892129f8581b071cf64b9bfda03f2332346d0dab48b1a7e69dcb5ac552"
+      "sha256": "0c839424af91a80c9c6e8a731f4e16c0dfb13509c638d25b0a1c13ed5acc1d8e"
     },
     {
       "@id": "codemeta.json",
@@ -917,7 +917,7 @@
       "license": {
         "@id": "https://spdx.org/licenses/Apache-2.0"
       },
-      "sha256": "128a11d2dd0f80625e14f8891c5b757ccb0df5c8b06196335d6514631512de97"
+      "sha256": "2454eca4aac383e93506bc1e26130380a405fcfd1c4d003369a59d5acd120e3d"
     },
     {
       "@id": "site/sbom.cdx.json",
@@ -929,7 +929,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "d7dfb28cd822a180305a8089bcb56aac6108d1ca08241039a4af76a6caf83017"
+      "sha256": "2bec7e24fcf749558963ce82a70e26433f3591ffcf84e5cfd43db769d9ca4e1d"
     },
     {
       "@id": "REUSE.toml",

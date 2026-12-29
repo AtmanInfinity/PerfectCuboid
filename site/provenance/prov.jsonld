@@ -76,6 +76,16 @@
       "rdfs:label": "Claude (Anthropic), model Claude Opus 5.5"
     },
     {
+      "@id": "pc:agent/claude-anthropic-model-claude-opus-5-5-claude-opus-5-5-cycle-30-main-session-gate",
+      "@type": "prov:SoftwareAgent",
+      "rdfs:label": "Claude (Anthropic), model Claude Opus 5.5 (claude-opus-5-5), cycle-30 main session (gate)"
+    },
+    {
+      "@id": "pc:agent/claude-anthropic-model-claude-opus-5-5-claude-opus-5-5-cycle-30-sessions-main-gating-reruns-census-worker-c-h-quotient-qc-worker-g-proved-t2-and-cross-root-counts-theta-4-speed-up",
+      "@type": "prov:SoftwareAgent",
+      "rdfs:label": "Claude (Anthropic), model Claude Opus 5.5 (claude-opus-5-5), cycle-30 sessions: main (gating, reruns, census), worker C (H-quotient QC), worker G (proved t2 and cross root counts, Theta_4 speed-up)"
+    },
+    {
       "@id": "pc:agent/claude-anthropic-model-claude-opus-5-5-corrected-e-tr-census-and-counts",
       "@type": "prov:SoftwareAgent",
       "rdfs:label": "Claude (Anthropic), model Claude Opus 5.5 (corrected E_tr census and counts)"
@@ -381,6 +391,38 @@
       "pc:sha256": "6c9ff742bab5c79c5634da0be782ed57a412d4986527a4c0728ebc8a2b25bc90"
     },
     {
+      "@id": "pc:file/data/census/cross_qc_proved_c30_131_96_m101_150.csv",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/census/cross_qc_proved_c30_131_96_m101_150.csv",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/cross_qc_proved_c30_131_96_m101_150.csv",
+      "pc:sha256": "9d50111c43b44f932b51118dc391c67b51750fd25e87c81a19f0bcb23b1b8e5b"
+    },
+    {
+      "@id": "pc:file/data/census/cross_qc_proved_c30_131_96_m101_150.csv.log.jsonl",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/census/cross_qc_proved_c30_131_96_m101_150.csv.log.jsonl",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/cross_qc_proved_c30_131_96_m101_150.csv.log.jsonl",
+      "pc:sha256": "ccfb17dc60777fac647ead4753647cbc9deccbcbd34826ae7bb983e0d4e123f0"
+    },
+    {
+      "@id": "pc:file/data/census/cross_qc_proved_c30_m2_300.csv",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/census/cross_qc_proved_c30_m2_300.csv",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/cross_qc_proved_c30_m2_300.csv",
+      "pc:sha256": "4f483a6328b0c74586be1f9544a2813cea0df5b96e444ee8e7c3b6abb27371cd"
+    },
+    {
+      "@id": "pc:file/data/census/cross_qc_proved_c30_m2_300.csv.log.jsonl",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/census/cross_qc_proved_c30_m2_300.csv.log.jsonl",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/cross_qc_proved_c30_m2_300.csv.log.jsonl",
+      "pc:sha256": "d406e56ea782f22195ffa8eb2bbf53e15a3b6714cd2fdaf76bd449ddde1e358f"
+    },
+    {
       "@id": "pc:file/data/census/e2_census_m2_100.csv",
       "@type": "prov:Entity",
       "rdfs:label": "data/census/e2_census_m2_100.csv",
@@ -453,12 +495,68 @@
       "pc:sha256": "e540cbbe6c85a398972ae46f4ddcdd183cb2b946c69fe82fe6a55ef4dbed1f4d"
     },
     {
+      "@id": "pc:file/data/census/fisher_theta4_c30_65_12.json",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/census/fisher_theta4_c30_65_12.json",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/fisher_theta4_c30_65_12.json",
+      "pc:sha256": "7a53143cb99d7bafb2d840e36e3fd696270691a76f14e9b8470b6f87e983ebeb"
+    },
+    {
+      "@id": "pc:file/data/census/fisher_theta4_c30_65_12_replay.json",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/census/fisher_theta4_c30_65_12_replay.json",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/fisher_theta4_c30_65_12_replay.json",
+      "pc:sha256": "fb0615a2c86ad3f40c410c215618fad9a5b249d25c4def90470f5b4e59909fa4"
+    },
+    {
+      "@id": "pc:file/data/census/fisher_theta4_c30_m2_100.csv",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/census/fisher_theta4_c30_m2_100.csv",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/fisher_theta4_c30_m2_100.csv",
+      "pc:sha256": "8924c18ee196d1454d9f654303094ad46572f4bb286637f7a256ed34dce80f6f"
+    },
+    {
+      "@id": "pc:file/data/census/fisher_theta4_c30_replay_m2_100.csv",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/census/fisher_theta4_c30_replay_m2_100.csv",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/fisher_theta4_c30_replay_m2_100.csv",
+      "pc:sha256": "c9606d69adf02fdf6fd1193cd2120bb38d470ea7af228f1a01f17c0090c0ba35"
+    },
+    {
       "@id": "pc:file/data/census/generators_c25_m2_100.csv",
       "@type": "prov:Entity",
       "rdfs:label": "data/census/generators_c25_m2_100.csv",
       "pc:kind": "data",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/generators_c25_m2_100.csv",
       "pc:sha256": "6abc9340fdebd877243197db19b679e4a79dd13a1f9357001db047f0c31839b7"
+    },
+    {
+      "@id": "pc:file/data/census/generators_c30_32_15_m2_100.csv",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/census/generators_c30_32_15_m2_100.csv",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/generators_c30_32_15_m2_100.csv",
+      "pc:sha256": "6bf5c06aa75dee7f53da83983eafb36939c28ef54d1e5aea6d41505084b21c17"
+    },
+    {
+      "@id": "pc:file/data/census/generators_cross_c30_m2_300.csv",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/census/generators_cross_c30_m2_300.csv",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/generators_cross_c30_m2_300.csv",
+      "pc:sha256": "1c10e7da043a7aaa1211963d0776adeeadf978b3caad8785930e5e6dd0e5d508"
+    },
+    {
+      "@id": "pc:file/data/census/generators_h_qc_c30_m201_250.csv",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/census/generators_h_qc_c30_m201_250.csv",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/generators_h_qc_c30_m201_250.csv",
+      "pc:sha256": "a6d14be689faeb3a64795f703f2739e6164d4d4674a1562ddd8fc4a98ca56410"
     },
     {
       "@id": "pc:file/data/census/generators_m101_150.csv",
@@ -475,6 +573,46 @@
       "pc:kind": "data",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/generators_m2_100.csv",
       "pc:sha256": "a1748a71d5181b352d57535765294e742309a2f2d292d355775ad564567908ee"
+    },
+    {
+      "@id": "pc:file/data/census/generators_t2_c30_m2_300.csv",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/census/generators_t2_c30_m2_300.csv",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/generators_t2_c30_m2_300.csv",
+      "pc:sha256": "439e47b722fb29d469ec65228297e4c37c52c806a583026ebf78b07d6a1ba22a"
+    },
+    {
+      "@id": "pc:file/data/census/h_qc_c30c_32_15_m2_100.csv",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/census/h_qc_c30c_32_15_m2_100.csv",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/h_qc_c30c_32_15_m2_100.csv",
+      "pc:sha256": "ac9e9d0f966280cbe174f31fe1836897e3bfd41c3aab8803c95fc7fb2a3050fe"
+    },
+    {
+      "@id": "pc:file/data/census/h_qc_c30c_32_15_m2_100.csv.log.jsonl",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/census/h_qc_c30c_32_15_m2_100.csv.log.jsonl",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/h_qc_c30c_32_15_m2_100.csv.log.jsonl",
+      "pc:sha256": "0f75cc5aabae931cfb1a32e4874a7ad44c383c63e9a9aadff90f44cf406a2116"
+    },
+    {
+      "@id": "pc:file/data/census/h_qc_c30c_m201_250.csv",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/census/h_qc_c30c_m201_250.csv",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/h_qc_c30c_m201_250.csv",
+      "pc:sha256": "0841909bf57e4654a32d0ccb77ab442e4384baeb150641f8c2e853456013b098"
+    },
+    {
+      "@id": "pc:file/data/census/h_qc_c30c_m201_250.csv.log.jsonl",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/census/h_qc_c30c_m201_250.csv.log.jsonl",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/h_qc_c30c_m201_250.csv.log.jsonl",
+      "pc:sha256": "1f4c87f8770837a28db4be4f3bf3b8eb47c4e6815d026a0f34ad26b5906a0852"
     },
     {
       "@id": "pc:file/data/census/isogeny_rank_m101_150.csv",
@@ -571,6 +709,22 @@
       "pc:kind": "data",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/covering_qc_r037_m2_100.csv",
       "pc:sha256": "d75dc6b2bfac634a148f1cea58c80e61bd1212434b6478d7deaab4981fe62092"
+    },
+    {
+      "@id": "pc:file/data/census/jobs/h_qc_c30c_32_15_m2_100.csv",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/census/jobs/h_qc_c30c_32_15_m2_100.csv",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/h_qc_c30c_32_15_m2_100.csv",
+      "pc:sha256": "83e437460f2f1b650ae2fdf0a395b2a6930ae60448f5b9c0dbc5aa282fe29f55"
+    },
+    {
+      "@id": "pc:file/data/census/jobs/h_qc_c30c_m201_250.csv",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/census/jobs/h_qc_c30c_m201_250.csv",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/h_qc_c30c_m201_250.csv",
+      "pc:sha256": "f110fa497565e6c0519ca3612bece302ef151e205d4392fc7645ef6dc5a4b071"
     },
     {
       "@id": "pc:file/data/census/jobs/magma_descent_c15_jobs.csv",
@@ -931,6 +1085,22 @@
       "pc:kind": "data",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/t2_qc_m101_150.csv",
       "pc:sha256": "59ab64d99ba6133db7c6f95241268deacfe5853f40c571ba1256e182f5788507"
+    },
+    {
+      "@id": "pc:file/data/census/t2_qc_proved_c30_m2_300.csv",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/census/t2_qc_proved_c30_m2_300.csv",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/t2_qc_proved_c30_m2_300.csv",
+      "pc:sha256": "c021feb1bce8bd32e3c7589b1020609280d3a30463affffea6f4f97774267c4d"
+    },
+    {
+      "@id": "pc:file/data/census/t2_qc_proved_c30fix_m2_300.csv",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/census/t2_qc_proved_c30fix_m2_300.csv",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/t2_qc_proved_c30fix_m2_300.csv",
+      "pc:sha256": "f06e6df879822863f3102c2ebb85565a32b194c847d823986369ea9c72ceb7c8"
     },
     {
       "@id": "pc:file/data/lvalues/covering_lcert_m101_150.csv",
@@ -1789,6 +1959,30 @@
       "pc:sha256": "1f6501513825c228c52a91ba9f784720ed7d710ca5378141172dbf8b0b360428"
     },
     {
+      "@id": "pc:file/reports/literature/2026-12-28-cycle-26-29-governance.md",
+      "@type": "prov:Entity",
+      "rdfs:label": "reports/literature/2026-12-28-cycle-26-29-governance.md",
+      "pc:kind": "report",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/literature/2026-12-28-cycle-26-29-governance.md",
+      "pc:sha256": "c2a42eb654cb0cedd8059ba2c66d7e8dead4ef8e0477764018d0407d0c624e8b"
+    },
+    {
+      "@id": "pc:file/reports/literature/2026-12-28-novelty-review-r047-r048.md",
+      "@type": "prov:Entity",
+      "rdfs:label": "reports/literature/2026-12-28-novelty-review-r047-r048.md",
+      "pc:kind": "report",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/literature/2026-12-28-novelty-review-r047-r048.md",
+      "pc:sha256": "c9e0479d3a4fecb69c97361857d474483737fdbf1c457eeb703d4e2e6910f4e2"
+    },
+    {
+      "@id": "pc:file/reports/literature/2026-12-28-root-count-reruns.md",
+      "@type": "prov:Entity",
+      "rdfs:label": "reports/literature/2026-12-28-root-count-reruns.md",
+      "pc:kind": "report",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/literature/2026-12-28-root-count-reruns.md",
+      "pc:sha256": "0e3a626752a3f25beb504effce4ae5fece5244fe8b29eee17e6e7a3535d84f90"
+    },
+    {
       "@id": "pc:file/reports/reviews/2026-12-17-chatgpt-abc-and-descent/descent/screen_full_m101_150_certificates.json",
       "@type": "prov:Entity",
       "rdfs:label": "reports/reviews/2026-12-17-chatgpt-abc-and-descent/descent/screen_full_m101_150_certificates.json",
@@ -2021,6 +2215,22 @@
       "pc:sha256": "e933bcb1557e6689c687f47c240e8435110a5f98270c1d69ea0de2cb0255d3e9"
     },
     {
+      "@id": "pc:file/src/cross_qc_proved.py",
+      "@type": "prov:Entity",
+      "rdfs:label": "src/cross_qc_proved.py",
+      "pc:kind": "script",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/cross_qc_proved.py",
+      "pc:sha256": "d2b0cc43128ebef0c498cc7574636783911baa2a9b9209d0735de1fbc453f7bb"
+    },
+    {
+      "@id": "pc:file/src/cross_qc_series.py",
+      "@type": "prov:Entity",
+      "rdfs:label": "src/cross_qc_series.py",
+      "pc:kind": "script",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/cross_qc_series.py",
+      "pc:sha256": "7c83eee41bee330fd1b3c744d9645fbeabae6694ae4ce4dd73cd581f236dc9b3"
+    },
+    {
       "@id": "pc:file/src/descent_cert.py",
       "@type": "prov:Entity",
       "rdfs:label": "src/descent_cert.py",
@@ -2077,12 +2287,36 @@
       "pc:sha256": "6c8ed69e289836b6ceee7bdcb9e015459c30e03fd4a505239570124499ecaa71"
     },
     {
+      "@id": "pc:file/src/fisher_theta4.py",
+      "@type": "prov:Entity",
+      "rdfs:label": "src/fisher_theta4.py",
+      "pc:kind": "script",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/fisher_theta4.py",
+      "pc:sha256": "337ac48f8dc4a9c122b7c43cfbe883966a3f69cabf05e4c8337035ef06a6ba81"
+    },
+    {
       "@id": "pc:file/src/generator_search.py",
       "@type": "prov:Entity",
       "rdfs:label": "src/generator_search.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/generator_search.py",
       "pc:sha256": "9e907fa8432d493b3e0964f2802bd4e384bbb7f11e8c93f32d6861d5b44a95c2"
+    },
+    {
+      "@id": "pc:file/src/h_qc.py",
+      "@type": "prov:Entity",
+      "rdfs:label": "src/h_qc.py",
+      "pc:kind": "script",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/h_qc.py",
+      "pc:sha256": "033bb7860464768c74a8a79022869c4ff2a6153e3c580db50cd080adfbdea358"
+    },
+    {
+      "@id": "pc:file/src/h_qc_localsets.py",
+      "@type": "prov:Entity",
+      "rdfs:label": "src/h_qc_localsets.py",
+      "pc:kind": "script",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/h_qc_localsets.py",
+      "pc:sha256": "826918739a6836aff4050a570d5c473b146cd51cbbf2e9d6f4a34f60f4a2f099"
     },
     {
       "@id": "pc:file/src/isogeny_rank.py",
@@ -2205,6 +2439,30 @@
       "pc:sha256": "02fc45f072ee01d429dc515197eccd81896edfff531882adf451b6ba1a6345c1"
     },
     {
+      "@id": "pc:file/src/t2_qc_proved.py",
+      "@type": "prov:Entity",
+      "rdfs:label": "src/t2_qc_proved.py",
+      "pc:kind": "script",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/t2_qc_proved.py",
+      "pc:sha256": "d4e689ab1b6338d6a568207896cb2927681ac8775da01ceedd112c1c8e015f7e"
+    },
+    {
+      "@id": "pc:file/src/t2_qc_series.py",
+      "@type": "prov:Entity",
+      "rdfs:label": "src/t2_qc_series.py",
+      "pc:kind": "script",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/t2_qc_series.py",
+      "pc:sha256": "b6af5e4d69e5af9081bb61a6ba174d68218dc4fa62de8d3b5f694c66ff9e51b5"
+    },
+    {
+      "@id": "pc:file/src/t2_targets.py",
+      "@type": "prov:Entity",
+      "rdfs:label": "src/t2_targets.py",
+      "pc:kind": "script",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/t2_targets.py",
+      "pc:sha256": "07f684147a874b32cc864af500b8dcc05fef0bd9f50571e7508006763877e48a"
+    },
+    {
       "@id": "pc:file/src/triage_open.py",
       "@type": "prov:Entity",
       "rdfs:label": "src/triage_open.py",
@@ -2219,6 +2477,22 @@
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/verify_ratio_certificates.py",
       "pc:sha256": "14b3c131d337ef4dd546f0462ed3977e4e0273bf5bee06620aa1847f147a267f"
+    },
+    {
+      "@id": "pc:file/tests/test_c30_h_qc_cross.py",
+      "@type": "prov:Entity",
+      "rdfs:label": "tests/test_c30_h_qc_cross.py",
+      "pc:kind": "script",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_c30_h_qc_cross.py",
+      "pc:sha256": "85afb09a1a6e372a6ef8e6d50d7227e3be11bd4f8485a2e716a7b3031033fad6"
+    },
+    {
+      "@id": "pc:file/tests/test_c30_t2_proved.py",
+      "@type": "prov:Entity",
+      "rdfs:label": "tests/test_c30_t2_proved.py",
+      "pc:kind": "script",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_c30_t2_proved.py",
+      "pc:sha256": "fd036c8ccf4b517ff154218b73b1b0c26c4d3295a31d3773f0e05b9ae9b75568"
     },
     {
       "@id": "pc:file/tests/test_covering_census.py",
@@ -2245,12 +2519,36 @@
       "pc:sha256": "b36db87d2abb3a6b873a99a6433d57fa71ac3780e19c81bd3d9bef75215ba014"
     },
     {
+      "@id": "pc:file/tests/test_cross_qc_series.py",
+      "@type": "prov:Entity",
+      "rdfs:label": "tests/test_cross_qc_series.py",
+      "pc:kind": "script",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_cross_qc_series.py",
+      "pc:sha256": "4e446772f680bdc28057c05a339a7a7c0ca3fbcd8a66c11857f69a76a3195fda"
+    },
+    {
+      "@id": "pc:file/tests/test_fisher_theta4.py",
+      "@type": "prov:Entity",
+      "rdfs:label": "tests/test_fisher_theta4.py",
+      "pc:kind": "script",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_fisher_theta4.py",
+      "pc:sha256": "a6135f57091b161dfcfaea4f2f46d29b9ad1e07bbc830c43cb9aabf1f22553b9"
+    },
+    {
       "@id": "pc:file/tests/test_golden_library_pilots.py",
       "@type": "prov:Entity",
       "rdfs:label": "tests/test_golden_library_pilots.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_golden_library_pilots.py",
       "pc:sha256": "b289b88216c420aeafd3dc333bfd4d1b2c1a5b29d9b83e236d23f8e86a3549d7"
+    },
+    {
+      "@id": "pc:file/tests/test_h_qc.py",
+      "@type": "prov:Entity",
+      "rdfs:label": "tests/test_h_qc.py",
+      "pc:kind": "script",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_h_qc.py",
+      "pc:sha256": "18a77c76a19d6b54d30f864b03cfe515dc7195d13417f9f6837b13eb04a2d07f"
     },
     {
       "@id": "pc:file/tests/test_isogeny_rank.py",
@@ -2427,6 +2725,30 @@
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_r045_counts.py",
       "pc:sha256": "5fcb9c4b1a0cdc5019585c49ef81cd115530c4ce9eb54695e79de93a106df2ea"
+    },
+    {
+      "@id": "pc:file/tests/test_r047_r048_counts.py",
+      "@type": "prov:Entity",
+      "rdfs:label": "tests/test_r047_r048_counts.py",
+      "pc:kind": "script",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_r047_r048_counts.py",
+      "pc:sha256": "206c529a25894e6637047e19dcef82dee14eb2499c3ffe66b5228f3a5f8aa242"
+    },
+    {
+      "@id": "pc:file/tests/test_t2_qc_series.py",
+      "@type": "prov:Entity",
+      "rdfs:label": "tests/test_t2_qc_series.py",
+      "pc:kind": "script",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_t2_qc_series.py",
+      "pc:sha256": "78290556d58123a2949e8051fad1633049f9c7ab8a1dca85c66371395c76b0c1"
+    },
+    {
+      "@id": "pc:file/tests/test_t2_targets.py",
+      "@type": "prov:Entity",
+      "rdfs:label": "tests/test_t2_targets.py",
+      "pc:kind": "script",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_t2_targets.py",
+      "pc:sha256": "ff20b63ad68dc49d606988c4deefa486bb2641d6a5ac9f648f318f934b36cdf5"
     },
     {
       "@id": "pc:file/tools/check_magma_isogenous.py",
@@ -3641,6 +3963,97 @@
         "pc:file/reports/literature/2026-12-26-opposite-edge-certificates.md"
       ],
       "pc:noveltyReview": "pc:file/reports/literature/2026-12-26-novelty-review-r046.md"
+    },
+    {
+      "@id": "pc:result/R-047",
+      "@type": "prov:Entity",
+      "rdfs:label": "R-047: All 2,040 fibers with m <= 100 re-proved; (32, 15) and (65, 12) without Magma (reproduction)",
+      "pc:resultId": "R-047",
+      "pc:status": "COMPUTATIONAL",
+      "pc:novelty": "reproduction",
+      "dct:modified": "2026-12-28",
+      "prov:wasGeneratedBy": "pc:activity/cycle-30",
+      "prov:wasAttributedTo": [
+        "pc:agent/claude-anthropic-model-claude-opus-5-5-claude-opus-5-5-cycle-30-sessions-main-gating-reruns-census-worker-c-h-quotient-qc-worker-g-proved-t2-and-cross-root-counts-theta-4-speed-up"
+      ],
+      "prov:wasDerivedFrom": [
+        "pc:file/data/census/h_qc_c30c_32_15_m2_100.csv",
+        "pc:file/data/census/h_qc_c30c_32_15_m2_100.csv.log.jsonl",
+        "pc:file/data/census/jobs/h_qc_c30c_32_15_m2_100.csv",
+        "pc:file/data/census/generators_c30_32_15_m2_100.csv",
+        "pc:file/data/census/fisher_theta4_c30_65_12.json",
+        "pc:file/data/census/fisher_theta4_c30_65_12_replay.json",
+        "pc:file/data/census/fisher_theta4_c30_m2_100.csv",
+        "pc:file/data/census/fisher_theta4_c30_replay_m2_100.csv",
+        "pc:file/data/census/t2_qc_proved_c30_m2_300.csv",
+        "pc:file/data/census/t2_qc_proved_c30fix_m2_300.csv",
+        "pc:file/data/census/cross_qc_proved_c30_m2_300.csv",
+        "pc:file/data/census/cross_qc_proved_c30_m2_300.csv.log.jsonl",
+        "pc:file/data/census/generators_t2_c30_m2_300.csv",
+        "pc:file/data/census/generators_cross_c30_m2_300.csv",
+        "pc:file/src/t2_qc_proved.py",
+        "pc:file/src/t2_qc_series.py",
+        "pc:file/src/t2_targets.py",
+        "pc:file/src/cross_qc_proved.py",
+        "pc:file/src/cross_qc_series.py",
+        "pc:file/src/h_qc.py",
+        "pc:file/src/h_qc_localsets.py",
+        "pc:file/src/fisher_theta4.py",
+        "pc:file/tests/test_h_qc.py",
+        "pc:file/tests/test_fisher_theta4.py",
+        "pc:file/tests/test_c30_t2_proved.py",
+        "pc:file/tests/test_c30_h_qc_cross.py",
+        "pc:file/tests/test_r047_r048_counts.py",
+        "pc:file/reports/literature/2026-12-28-root-count-reruns.md",
+        "pc:file/reports/literature/2026-12-28-novelty-review-r047-r048.md",
+        "pc:result/R-045"
+      ],
+      "pc:noveltyReview": "pc:file/reports/literature/2026-12-28-novelty-review-r047-r048.md"
+    },
+    {
+      "@id": "pc:result/R-048",
+      "@type": "prov:Entity",
+      "rdfs:label": "R-048: 311 fibers with 101 <= m <= 300 excluded by proved t2, cross and H-quotient QC",
+      "pc:resultId": "R-048",
+      "pc:status": "COMPUTATIONAL",
+      "pc:novelty": "extension",
+      "dct:modified": "2026-12-28",
+      "prov:wasGeneratedBy": "pc:activity/cycle-30",
+      "prov:wasAttributedTo": [
+        "pc:agent/claude-anthropic-model-claude-opus-5-5-claude-opus-5-5-cycle-30-sessions-main-gating-reruns-census-worker-c-h-quotient-qc-worker-g-proved-t2-and-cross-root-counts-theta-4-speed-up"
+      ],
+      "prov:wasDerivedFrom": [
+        "pc:file/data/census/t2_qc_proved_c30_m2_300.csv",
+        "pc:file/data/census/t2_qc_proved_c30fix_m2_300.csv",
+        "pc:file/data/census/cross_qc_proved_c30_m2_300.csv",
+        "pc:file/data/census/cross_qc_proved_c30_m2_300.csv.log.jsonl",
+        "pc:file/data/census/cross_qc_proved_c30_131_96_m101_150.csv",
+        "pc:file/data/census/cross_qc_proved_c30_131_96_m101_150.csv.log.jsonl",
+        "pc:file/data/census/h_qc_c30c_m201_250.csv",
+        "pc:file/data/census/h_qc_c30c_m201_250.csv.log.jsonl",
+        "pc:file/data/census/jobs/h_qc_c30c_m201_250.csv",
+        "pc:file/data/census/generators_h_qc_c30_m201_250.csv",
+        "pc:file/data/census/generators_t2_c30_m2_300.csv",
+        "pc:file/data/census/generators_cross_c30_m2_300.csv",
+        "pc:file/src/t2_qc_proved.py",
+        "pc:file/src/t2_qc_series.py",
+        "pc:file/src/t2_targets.py",
+        "pc:file/src/cross_qc_proved.py",
+        "pc:file/src/cross_qc_series.py",
+        "pc:file/src/h_qc.py",
+        "pc:file/src/h_qc_localsets.py",
+        "pc:file/tests/test_t2_targets.py",
+        "pc:file/tests/test_t2_qc_series.py",
+        "pc:file/tests/test_cross_qc_series.py",
+        "pc:file/tests/test_h_qc.py",
+        "pc:file/tests/test_c30_t2_proved.py",
+        "pc:file/tests/test_c30_h_qc_cross.py",
+        "pc:file/tests/test_r047_r048_counts.py",
+        "pc:file/reports/literature/2026-12-28-root-count-reruns.md",
+        "pc:file/reports/literature/2026-12-28-cycle-26-29-governance.md",
+        "pc:file/reports/literature/2026-12-28-novelty-review-r047-r048.md"
+      ],
+      "pc:noveltyReview": "pc:file/reports/literature/2026-12-28-novelty-review-r047-r048.md"
     },
     {
       "@id": "pc:activity/check-r-001-01",
@@ -5262,6 +5675,34 @@
       "pc:outcome": "confirmed"
     },
     {
+      "@id": "pc:activity/check-r-047-01",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #1 of R-047",
+      "prov:wasAssociatedWith": [
+        "pc:agent/claude-anthropic-model-claude-opus-5-5-claude-opus-5-5-cycle-30-main-session-gate"
+      ],
+      "prov:used": [
+        "pc:result/R-047",
+        "pc:file/reports/literature/2026-12-28-root-count-reruns.md"
+      ],
+      "pc:method": "Sampled q-adic points of C_{U,V,W} at every bad prime, local heights computed directly: all values inside the target sets of h_qc (32, 15), of t2 (after the src/t2_targets.py fix) and of cross_qc; t2 sets compared row by row with the old ones; tests/test_r047_r048_counts.py replays the census tags.",
+      "pc:outcome": "consistent (not an independent review)"
+    },
+    {
+      "@id": "pc:activity/check-r-048-01",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #1 of R-048",
+      "prov:wasAssociatedWith": [
+        "pc:agent/claude-anthropic-model-claude-opus-5-5-claude-opus-5-5-cycle-30-main-session-gate"
+      ],
+      "prov:used": [
+        "pc:result/R-048",
+        "pc:file/reports/literature/2026-12-28-root-count-reruns.md"
+      ],
+      "pc:method": "Sampled q-adic points at every bad prime (3,711 (row, prime) pairs for t2, 353 for cross, 15 primes for (246, 161) h_qc): all inside the claimed target sets after the src/t2_targets.py fix; t2 sets compared row by row; tests/test_r047_r048_counts.py replays the census tags.",
+      "pc:outcome": "consistent (not an independent review)"
+    },
+    {
       "@id": "pc:activity/cycle-01",
       "@type": "prov:Activity",
       "rdfs:label": "Research Cycle 01",
@@ -5736,6 +6177,52 @@
         "pc:file/src/verify_ratio_certificates.py",
         "pc:file/src/descent_cert.py",
         "pc:file/tests/test_opposite_edge_certificates.py"
+      ]
+    },
+    {
+      "@id": "pc:activity/cycle-30",
+      "@type": "prov:Activity",
+      "rdfs:label": "Research Cycle 30",
+      "prov:wasAssociatedWith": [
+        "pc:agent/claude-anthropic-model-claude-opus-5-5-claude-opus-5-5-cycle-30-sessions-main-gating-reruns-census-worker-c-h-quotient-qc-worker-g-proved-t2-and-cross-root-counts-theta-4-speed-up"
+      ],
+      "prov:used": [
+        "pc:file/data/census/h_qc_c30c_32_15_m2_100.csv",
+        "pc:file/data/census/h_qc_c30c_32_15_m2_100.csv.log.jsonl",
+        "pc:file/data/census/jobs/h_qc_c30c_32_15_m2_100.csv",
+        "pc:file/data/census/generators_c30_32_15_m2_100.csv",
+        "pc:file/data/census/fisher_theta4_c30_65_12.json",
+        "pc:file/data/census/fisher_theta4_c30_65_12_replay.json",
+        "pc:file/data/census/fisher_theta4_c30_m2_100.csv",
+        "pc:file/data/census/fisher_theta4_c30_replay_m2_100.csv",
+        "pc:file/data/census/t2_qc_proved_c30_m2_300.csv",
+        "pc:file/data/census/t2_qc_proved_c30fix_m2_300.csv",
+        "pc:file/data/census/cross_qc_proved_c30_m2_300.csv",
+        "pc:file/data/census/cross_qc_proved_c30_m2_300.csv.log.jsonl",
+        "pc:file/data/census/generators_t2_c30_m2_300.csv",
+        "pc:file/data/census/generators_cross_c30_m2_300.csv",
+        "pc:file/src/t2_qc_proved.py",
+        "pc:file/src/t2_qc_series.py",
+        "pc:file/src/t2_targets.py",
+        "pc:file/src/cross_qc_proved.py",
+        "pc:file/src/cross_qc_series.py",
+        "pc:file/src/h_qc.py",
+        "pc:file/src/h_qc_localsets.py",
+        "pc:file/src/fisher_theta4.py",
+        "pc:file/tests/test_h_qc.py",
+        "pc:file/tests/test_fisher_theta4.py",
+        "pc:file/tests/test_c30_t2_proved.py",
+        "pc:file/tests/test_c30_h_qc_cross.py",
+        "pc:file/tests/test_r047_r048_counts.py",
+        "pc:file/data/census/cross_qc_proved_c30_131_96_m101_150.csv",
+        "pc:file/data/census/cross_qc_proved_c30_131_96_m101_150.csv.log.jsonl",
+        "pc:file/data/census/h_qc_c30c_m201_250.csv",
+        "pc:file/data/census/h_qc_c30c_m201_250.csv.log.jsonl",
+        "pc:file/data/census/jobs/h_qc_c30c_m201_250.csv",
+        "pc:file/data/census/generators_h_qc_c30_m201_250.csv",
+        "pc:file/tests/test_t2_targets.py",
+        "pc:file/tests/test_t2_qc_series.py",
+        "pc:file/tests/test_cross_qc_series.py"
       ]
     }
   ]
