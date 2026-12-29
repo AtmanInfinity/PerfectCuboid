@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import fcntl
 import json
 import os
 import subprocess
@@ -52,14 +53,19 @@ def count_generators(gens_csv: Path, *, min_m: int = 101) -> dict[tuple[int, int
 
 
 def load_excluded_fibers(paths: tuple[Path, ...]) -> set[tuple[int, int]]:
-    """Load (m, n) fibers already excluded in CSV files."""
+    """Load (m, n) fibers already excluded with final_surv == 0 (when present) in CSV files."""
     excluded: set[tuple[int, int]] = set()
     for p in paths:
         if not p.is_file():
             continue
         with p.open(newline="", encoding="utf-8") as f:
             for r in csv.DictReader(f):
-                if r.get("m") and r.get("n") and r.get("excluded", "True") == "True":
+                if (
+                    r.get("m")
+                    and r.get("n")
+                    and r.get("excluded", "True") == "True"
+                    and str(r.get("final_surv", "0")).strip() in ("", "0")
+                ):
                     excluded.add((int(r["m"]), int(r["n"])))
     return excluded
 
@@ -96,6 +102,9 @@ def write_health(
     auto_closed_count: int,
     tested_count: int,
     last_event: str,
+    seen_count: int = 0,
+    excluded_count: int = 0,
+    runner_errors: int = 0,
     now: float | None = None,
 ) -> dict[str, Any]:
     """Atomically write health.json with Magma log age and stall flag."""
@@ -112,6 +121,9 @@ def write_health(
         "magma_stall_threshold_s": stall_s,
         "magma_stalled": magma_stalled,
         "auto_closed_count": auto_closed_count,
+        "seen_count": seen_count,
+        "excluded_count": excluded_count,
+        "runner_errors": runner_errors,
         "tested_count": tested_count,
         "last_event": last_event,
     }
@@ -123,13 +135,14 @@ def write_health(
 
 
 def _prepare_job_dir(job_dir: Path, m: int, n: int, primes: tuple[int, ...], ell_max: int) -> tuple[Path, Path, Path]:
-    """Create open.csv and cand.csv, clearing any stale out.csv/log from fewer generators."""
+    """Create open.csv and cand.csv, clearing any stale out.csv/log/runner.log from fewer generators."""
     job_dir.mkdir(parents=True, exist_ok=True)
     open_csv = job_dir / "open.csv"
     cand_csv = job_dir / "cand.csv"
     out_csv = job_dir / "out.csv"
     log_jsonl = job_dir / "out.csv.log.jsonl"
-    for stale in (out_csv, log_jsonl):
+    runner_log = job_dir / "runner.log"
+    for stale in (out_csv, log_jsonl, runner_log):
         if stale.exists():
             stale.unlink()
     with open_csv.open("w", newline="", encoding="utf-8") as f:
@@ -145,15 +158,37 @@ def _prepare_job_dir(job_dir: Path, m: int, n: int, primes: tuple[int, ...], ell
     return open_csv, cand_csv, out_csv
 
 
-def _append_closure(auto_closures: Path, out_csv: Path, row: dict[str, str]) -> None:
-    write_hdr = not auto_closures.is_file()
-    with out_csv.open(newline="", encoding="utf-8") as src:
-        fieldnames = csv.DictReader(src).fieldnames or list(row.keys())
-    with auto_closures.open("a", newline="", encoding="utf-8") as dst:
-        w = csv.DictWriter(dst, fieldnames=fieldnames)
-        if write_hdr:
-            w.writeheader()
-        w.writerow(row)
+def _append_closure(auto_closures: Path, out_csv: Path, row: dict[str, str]) -> bool:
+    """Append a closure row under an exclusive flock, aligned to any existing header and deduped on (m, n)."""
+    auto_closures.parent.mkdir(parents=True, exist_ok=True)
+    lock_path = auto_closures.with_suffix(auto_closures.suffix + ".lock")
+    target = (int(row["m"]), int(row["n"]))
+    with lock_path.open("a+", encoding="utf-8") as lf:
+        fcntl.flock(lf.fileno(), fcntl.LOCK_EX)
+        try:
+            existing_keys: set[tuple[int, int]] = set()
+            fieldnames: list[str] | None = None
+            if auto_closures.is_file() and auto_closures.stat().st_size > 0:
+                with auto_closures.open(newline="", encoding="utf-8") as cur:
+                    rdr = csv.DictReader(cur)
+                    fieldnames = list(rdr.fieldnames or [])
+                    for r in rdr:
+                        if r.get("m") and r.get("n"):
+                            existing_keys.add((int(r["m"]), int(r["n"])))
+            if target in existing_keys:
+                return False
+            write_hdr = not fieldnames
+            if write_hdr:
+                with out_csv.open(newline="", encoding="utf-8") as src:
+                    fieldnames = list(csv.DictReader(src).fieldnames or list(row.keys()))
+            with auto_closures.open("a", newline="", encoding="utf-8") as dst:
+                w = csv.DictWriter(dst, fieldnames=fieldnames, extrasaction="ignore")
+                if write_hdr:
+                    w.writeheader()
+                w.writerow(row)
+            return True
+        finally:
+            fcntl.flock(lf.fileno(), fcntl.LOCK_UN)
 
 
 def run_pass(
@@ -180,6 +215,7 @@ def run_pass(
     counts = count_generators(gens_csv, min_m=min_m)
     tested = 0
     closed = 0
+    runner_errors = 0
     last_event = "idle"
 
     for (m, n), cnt in counts.items():
@@ -210,12 +246,17 @@ def run_pass(
         ]
         env = dict(os.environ)
         env["PYTHONPATH"] = str(ROOT / "src")
+        rc = 0
         if runner is None:
-            subprocess.run(cmd, cwd=str(ROOT), env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
+            with (job_dir / "runner.log").open("w", encoding="utf-8") as rlog:
+                proc = subprocess.run(cmd, cwd=str(ROOT), env=env, stdout=rlog, stderr=subprocess.STDOUT, check=False)
+                rc = proc.returncode
         else:
             runner(m, n, cnt, cmd, out_csv)
 
         tested += 1
+        if rc != 0:
+            runner_errors += 1
         hit_row: dict[str, str] | None = None
         if out_csv.is_file():
             with out_csv.open(newline="", encoding="utf-8") as f:
@@ -230,8 +271,9 @@ def run_pass(
             last_event = f"closed ({m},{n}) {hit_row.get('family')} p={hit_row.get('p')}"
             print(f"[{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}] AUTO-CLOSED ({m},{n}): {hit_row}", flush=True)
         else:
-            last_event = f"open ({m},{n}) gens={cnt}"
-            print(f"[{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}] auto-open ({m},{n}) gens={cnt}", flush=True)
+            rc_note = f" rc={rc}" if rc != 0 else ""
+            last_event = f"open ({m},{n}) gens={cnt}{rc_note}"
+            print(f"[{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}] auto-open ({m},{n}) gens={cnt}{rc_note}", flush=True)
         append_seen(seen_path, key)
         seen.add(key)
 
@@ -240,6 +282,9 @@ def run_pass(
         magma_log=magma_log,
         stall_s=stall_s,
         auto_closed_count=len(load_excluded_fibers((auto_closures,))),
+        seen_count=len(seen),
+        excluded_count=len(excluded),
+        runner_errors=runner_errors,
         tested_count=tested,
         last_event=last_event,
     )

@@ -97,3 +97,32 @@ def test_health_stall_detection(tmp_path: Path) -> None:
     )
     assert health["magma_stalled"] is True
     assert health["magma_log_age_s"] >= 599.0
+
+
+def test_excluded_requires_zero_survivors_and_closure_dedups(tmp_path: Path) -> None:
+    excl = tmp_path / "excl.csv"
+    with excl.open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["m", "n", "final_surv", "excluded"])
+        w.writerow([210, 149, "0", "True"])
+        w.writerow([211, 38, "2", "True"])  # must NOT be treated as excluded
+    assert mw.load_excluded_fibers((excl,)) == {(210, 149)}
+
+    auto = tmp_path / "auto.csv"
+    with auto.open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["m", "n", "family", "p", "final_surv", "excluded"])
+        w.writerow([210, 149, "X_pm", "11", "0", "True"])
+
+    out_csv = tmp_path / "out.csv"
+    out_csv.write_text("m,n,family,p,final_surv,excluded,extra\n", encoding="utf-8")
+    # Duplicate (210, 149) must return False and not append.
+    assert mw._append_closure(auto, out_csv, {"m": "210", "n": "149", "family": "X_pm", "p": "11", "final_surv": "0", "excluded": "True", "extra": "x"}) is False
+    # New (211, 38) with extra column must align cleanly to existing header.
+    assert mw._append_closure(auto, out_csv, {"m": "211", "n": "38", "family": "X_puv", "p": "19", "final_surv": "0", "excluded": "True", "extra": "y"}) is True
+    with auto.open(newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 2
+    assert rows[1]["m"] == "211" and rows[1]["p"] == "19"
+    assert "extra" not in rows[1]
+
