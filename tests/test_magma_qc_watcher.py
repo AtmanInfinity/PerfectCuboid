@@ -126,3 +126,29 @@ def test_excluded_requires_zero_survivors_and_closure_dedups(tmp_path: Path) -> 
     assert rows[1]["m"] == "211" and rows[1]["p"] == "19"
     assert "extra" not in rows[1]
 
+
+def test_crash_without_out_csv_is_not_marked_seen(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    gens_csv = tmp_path / "gens.csv"
+    with gens_csv.open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["m", "n", "curve", "x", "y", "height", "route"])
+        w.writerow([250, 17, "c1", "1", "2", "1.0", "magma"])
+
+    class FakeProc:
+        returncode = 2
+
+    monkeypatch.setattr(mw.subprocess, "run", lambda *a, **k: FakeProc())
+    seen = tmp_path / "seen.txt"
+    res = mw.run_pass(
+        gens_csv=gens_csv,
+        work_dir=tmp_path / "work",
+        auto_closures=tmp_path / "auto.csv",
+        seen_path=seen,
+        health_path=tmp_path / "health.json",
+    )
+    assert res["tested"] == 1
+    assert res["health"]["runner_errors"] == 1
+    assert res["health"]["seen_count"] == 0
+    assert not seen.exists() or seen.read_text(encoding="utf-8").strip() == ""
+
+

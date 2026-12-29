@@ -270,12 +270,18 @@ def run_pass(
             closed += 1
             last_event = f"closed ({m},{n}) {hit_row.get('family')} p={hit_row.get('p')}"
             print(f"[{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}] AUTO-CLOSED ({m},{n}): {hit_row}", flush=True)
+            append_seen(seen_path, key)
+            seen.add(key)
+        elif rc != 0 and not out_csv.is_file():
+            # Crash before writing any result row: do NOT poison seen.txt so it retries cleanly.
+            last_event = f"crash ({m},{n}) gens={cnt} rc={rc}"
+            print(f"[{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}] auto-crash ({m},{n}) gens={cnt} rc={rc} (will retry)", flush=True)
         else:
             rc_note = f" rc={rc}" if rc != 0 else ""
             last_event = f"open ({m},{n}) gens={cnt}{rc_note}"
             print(f"[{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}] auto-open ({m},{n}) gens={cnt}{rc_note}", flush=True)
-        append_seen(seen_path, key)
-        seen.add(key)
+            append_seen(seen_path, key)
+            seen.add(key)
 
     health = write_health(
         health_path,
