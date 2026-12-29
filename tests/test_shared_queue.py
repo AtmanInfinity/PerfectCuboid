@@ -49,3 +49,32 @@ def test_claim_atomic_skip_closed_and_yield_demotion(tmp_path: Path) -> None:
     assert st["closed_list"] == [(151, 112)]
     assert st["method_yield"]["slow_m"]["demoted"] is True
     assert st["method_yield"]["fast_m"]["closed"] == 1
+
+
+def test_build_queue_rejects_non_3_mod_8_covering_qc_primes(tmp_path: Path) -> None:
+    import pytest
+
+    with pytest.raises(ValueError, match="p == 3 \\(mod 8\\)"):
+        sq.build_queue(tmp_path, band="201-300", methods=("covering_qc",), primes=(13, 17))
+
+
+def test_all_demoted_status_and_clean_stop(tmp_path: Path) -> None:
+    jobs = [
+        {"id": "j1", "method": "slow_m", "m": 201, "n": 10, "setting": "s1", "priority": 1.0},
+        {"id": "j2", "method": "slow_m", "m": 202, "n": 11, "setting": "s2", "priority": 0.9},
+    ]
+    (tmp_path / "queue.json").write_text(json.dumps(jobs), encoding="utf-8")
+    events = [
+        {"event": "done", "ts": time.time() - 8000, "method": "slow_m", "m": 101, "n": 2,
+         "status": "not_closed", "closed": False, "seconds": 7500.0},
+    ]
+    (tmp_path / "events.jsonl").write_text("\n".join(json.dumps(e) for e in events) + "\n", encoding="utf-8")
+
+    st = sq.get_status(tmp_path, yield_window_s=7200.0)
+    assert st["all_demoted"] is True
+    assert st["remaining_jobs"] == 2
+
+    res = sq.run_supervisor(tmp_path, workers=2, yield_window_s=7200.0, stop_when_all_demoted=True)
+    assert res["stopped_reason"] == "all_demoted"
+    assert res["completed"] == 0
+
