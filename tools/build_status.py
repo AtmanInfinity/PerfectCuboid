@@ -191,11 +191,12 @@ def main(out):
     _overlay_excl(s_151_250, "data/census/cross_qc_c29_166_133_m101_200.csv", "cross_qc_c27", m_lo=151, m_hi=250)
     _overlay_excl(s_151_250, "data/census/t2_qc_c29_nearmiss_m201_300.csv", "t2_qc_c27", m_lo=151, m_hi=250)
     # Cycle 30 (interim): gated by tests/test_c30_covering_qc_gate.py.
-    for batch in ("c30_m151_200", "c30_m201_250", "c30b_m201_250", "c30c_m151_200", "c30c_m201_250", "c30d_m151_200", "c30d_m201_250", "c30e_m151_200", "c30e_m201_250", "c30f_m201_250", "c30g_m151_200", "c30g_m201_250"):
+    for batch in ("c30_m151_200", "c30_m201_250", "c30b_m201_250", "c30c_m151_200", "c30c_m201_250", "c30d_m151_200", "c30d_m201_250", "c30e_m151_200", "c30e_m201_250", "c30f_m201_250", "c30g_m151_200", "c30g_m201_250", "c30h_186_29_m151_200"):
         _overlay_qc_proved(s_151_250, f"data/census/covering_qc_proved_{batch}.csv", "data/census/covering_m151_250.csv")
     _overlay_t2_proved(s_151_250, 151, 250)
     _overlay_c30_proved(s_151_250, 151, 250)
     _overlay_excl(s_151_250, "data/census/isogeny_rank_vw_c30a_m101_300.csv", "pair_vw_iso", key="rank0", m_lo=151, m_hi=250)
+    _overlay_excl(s_151_250, "data/census/h_qc_c30h_199_44_m151_200.csv", "h_qc", m_lo=151, m_hi=250)
     write(s_151_250, out / "status_m151_250.csv")
 
     s_251_300 = _status_251_300()
