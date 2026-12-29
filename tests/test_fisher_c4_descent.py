@@ -56,3 +56,21 @@ def test_search_c4_tuple_solves_204_149_54_digit() -> None:
     assert fds.verify_point_on_curve(a, b, x, y)
     assert fds.is_infinite_order(pari, a, b, x, y)
     assert (al, be) == (24721, 103320)
+
+
+def test_auto_processes_positive() -> None:
+    assert fc4._auto_processes(0) >= 1
+    assert fc4._auto_processes(2) == 2
+
+
+def test_parallel_c4_solves_204_149_blind() -> None:
+    from fiber_curves import new_pari
+
+    pari = new_pari()
+    a, b = fds._short_weierstrass_to_2tors(pari, "1 0 0 -693808011377389790 -158208441402815316214348608")
+    pt = fc4.search_c4_split_square(pari, a, b, bound=150000, max_seconds=30.0, max_tuples=3000, processes=2)
+    assert pt is not None
+    assert len(str(abs(pt.x.numerator))) == 54
+    assert fds.verify_point_on_curve(a, b, pt.x, pt.y)
+    assert fds.is_infinite_order(pari, a, b, pt.x, pt.y)
+

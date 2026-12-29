@@ -282,26 +282,55 @@ def search_c4_tuple(
     return None
 
 
-def search_c4_split_square(
-    pari,
+_WORKER_PARI = None
+
+
+def _init_c4_worker() -> None:
+    global _WORKER_PARI
+    from cypari2 import Pari
+
+    _WORKER_PARI = Pari(8_000_000)
+
+
+def _eval_c4_batch(
     a: int,
     b: int,
-    *,
-    bound: int = 150000,
-    ratpoints: Path = DEFAULT_RATPOINTS,
-    max_seconds: float = 30.0,
-    max_tuples: int = 200,
-    include_signs: bool = False,
-) -> C4FoundPoint | None:
-    """Blind clean-room C_4 generator search for y^2 = x(x - s1^2)(x - s2^2)."""
-    t0 = time.time()
-    roots = split_square_roots(a, b)
-    if roots is None:
-        return None
-    s1, s2 = roots
-    e1, e2 = s1 * s1, s2 * s2
+    s1: int,
+    s2: int,
+    batch: list[tuple[int, int, int, int]],
+    bound: int,
+    ratpoints: Path,
+    per_tuple_timeout: float,
+) -> tuple[Fraction, Fraction, int, int, tuple[int, int, int, int]] | None:
+    for cs in batch:
+        res = search_c4_tuple(
+            _WORKER_PARI, a, b, s1, s2, cs,
+            bound=bound, ratpoints=ratpoints, timeout=per_tuple_timeout,
+        )
+        if res is not None:
+            return res[0], res[1], res[2], res[3], cs
+    return None
+
+
+def _auto_processes(processes: int) -> int:
+    if processes > 0:
+        return processes
+    import os
+
+    cpus = os.cpu_count() or 1
+    try:
+        with open("/proc/meminfo", encoding="utf-8") as f:
+            for line in f:
+                if line.startswith("MemAvailable:"):
+                    avail_mb = int(line.split()[1]) // 1024
+                    return max(1, min(cpus, avail_mb // 256))
+    except OSError:
+        pass
+    return max(1, cpus)
+
+
+def _d3_eq_1_cosets(e1: int, e2: int) -> list[int]:
     tors, reps = full_2selmer_classes(e1, e2, 0)
-    # Extract distinct positive d where d1 == d2, d3 == 1 across all 2-torsion shifts of reps
     d_set: set[int] = set()
     for r in reps:
         for t in tors:
@@ -310,24 +339,97 @@ def search_c4_split_square(
             d3 = _squarefree_part(r[2] * t[2])
             if d1 == d2 and d3 == 1 and d1 > 0:
                 d_set.add(d1)
-    d_cosets = sorted(d_set)
+    return sorted(d_set)
+
+
+def search_c4_split_square(
+    pari,
+    a: int,
+    b: int,
+    *,
+    bound: int = 150000,
+    ratpoints: Path = DEFAULT_RATPOINTS,
+    max_seconds: float = 30.0,
+    max_tuples: int = 2000,
+    include_signs: bool = False,
+    processes: int = 1,
+    batch_size: int = 16,
+) -> C4FoundPoint | None:
+    """Blind clean-room C_4 generator search for y^2 = x(x - s1^2)(x - s2^2)."""
+    t0 = time.time()
+    roots = split_square_roots(a, b)
+    if roots is None:
+        return None
+    s1, s2 = roots
+    e1, e2 = s1 * s1, s2 * s2
+    d_cosets = _d3_eq_1_cosets(e1, e2)
     if not d_cosets:
         return None
 
-    for tested, cs in enumerate(iter_c4_candidates(s1, s2, d_cosets, pari, include_signs=include_signs), start=1):
-        rem = max_seconds - (time.time() - t0)
-        if rem <= 0 or tested > max_tuples:
-            break
-        res = search_c4_tuple(
-            pari, a, b, s1, s2, cs,
-            bound=bound, ratpoints=ratpoints, timeout=min(rem, 3.0),
-        )
-        if res is not None:
-            x, y, al, be = res
-            return C4FoundPoint(
-                x=x, y=y, cs=cs, alpha=al, beta=be,
-                seconds=round(time.time() - t0, 3), tested_tuples=tested,
+    workers = _auto_processes(processes)
+    if workers <= 1:
+        for tested, cs in enumerate(iter_c4_candidates(s1, s2, d_cosets, pari, include_signs=include_signs), start=1):
+            rem = max_seconds - (time.time() - t0)
+            if rem <= 0 or tested > max_tuples:
+                break
+            res = search_c4_tuple(
+                pari, a, b, s1, s2, cs,
+                bound=bound, ratpoints=ratpoints, timeout=min(rem, 3.0),
             )
+            if res is not None:
+                x, y, al, be = res
+                return C4FoundPoint(
+                    x=x, y=y, cs=cs, alpha=al, beta=be,
+                    seconds=round(time.time() - t0, 3), tested_tuples=tested,
+                )
+        return None
+
+    # Parallel multi-core path: materialize up to max_tuples candidates and dispatch in batches
+    from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
+
+    cands: list[tuple[int, int, int, int]] = []
+    for cs in iter_c4_candidates(s1, s2, d_cosets, pari, include_signs=include_signs):
+        cands.append(cs)
+        if len(cands) >= max_tuples or (time.time() - t0) >= max_seconds * 0.5:
+            break
+    if not cands:
+        return None
+
+    batches = [cands[i : i + batch_size] for i in range(0, len(cands), batch_size)]
+    tested = 0
+    with ProcessPoolExecutor(max_workers=workers, initializer=_init_c4_worker) as pool:
+        pending = set()
+        batch_iter = iter(batches)
+        while True:
+            rem = max_seconds - (time.time() - t0)
+            if rem <= 0:
+                for fut in pending:
+                    fut.cancel()
+                break
+            while len(pending) < workers * 2:
+                try:
+                    b_chunk = next(batch_iter)
+                except StopIteration:
+                    break
+                pending.add(
+                    pool.submit(
+                        _eval_c4_batch, a, b, s1, s2, b_chunk, bound, ratpoints, min(rem, 3.0)
+                    )
+                )
+            if not pending:
+                break
+            done, pending = wait(pending, timeout=min(rem, 1.0), return_when=FIRST_COMPLETED)
+            for fut in done:
+                tested += batch_size
+                res = fut.result()
+                if res is not None:
+                    for p_fut in pending:
+                        p_fut.cancel()
+                    x, y, al, be, cs = res
+                    return C4FoundPoint(
+                        x=x, y=y, cs=cs, alpha=al, beta=be,
+                        seconds=round(time.time() - t0, 3), tested_tuples=min(tested, len(cands)),
+                    )
     return None
 
 
@@ -337,20 +439,29 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--limit", type=int, default=10)
     ap.add_argument("--bound", type=int, default=150000)
     ap.add_argument("--max-seconds", type=float, default=30.0)
-    ap.add_argument("--max-tuples", type=int, default=200)
+    ap.add_argument("--max-tuples", type=int, default=2000)
+    ap.add_argument("--processes", type=int, default=0, help="worker count (0 = auto from CPU/RAM)")
+    ap.add_argument("--try-timeouts", action="store_true", help="target curves where Magma timed out / errored")
     args = ap.parse_args(argv)
 
     from fiber_curves import new_pari
 
     pari = new_pari()
+    workers = _auto_processes(args.processes)
     rows = []
     with open(args.benchmark, encoding="utf-8") as f:
         for line in f:
             r = json.loads(line)
-            if r.get("x"):
+            if args.try_timeouts:
+                if not r.get("x") and r.get("error"):
+                    rows.append(r)
+            elif r.get("x"):
                 rows.append(r)
     rows = rows[: args.limit]
+    mode = "timeout-rescue" if args.try_timeouts else "blind benchmark"
+    print(f"Running C_4 {mode} on {len(rows)} curves (processes={workers}, bound={args.bound}, max_tuples={args.max_tuples})", flush=True)
     found = 0
+    times: list[float] = []
     for r in rows:
         ab = _short_weierstrass_to_2tors(pari, r["curve"])
         if ab is None:
@@ -358,18 +469,22 @@ def main(argv: list[str] | None = None) -> int:
         t0 = time.time()
         pt = search_c4_split_square(
             pari, ab[0], ab[1],
-            bound=args.bound, max_seconds=args.max_seconds, max_tuples=args.max_tuples,
+            bound=args.bound, max_seconds=args.max_seconds,
+            max_tuples=args.max_tuples, processes=workers,
         )
         dt = time.time() - t0
+        times.append(dt)
         if pt is not None:
             found += 1
             print(
-                f"({r['m']},{r['n']}) FOUND in {dt:.3f}s (magma {r.get('seconds')}s) "
-                f"tuples={pt.tested_tuples} cs={pt.cs} log10|x|={len(str(abs(pt.x.numerator)))}"
+                f"({r['m']},{r['n']}) FOUND in {dt:.2f}s (magma {r.get('seconds')}s) "
+                f"tuples<={pt.tested_tuples} cs={pt.cs} log10|x|={len(str(abs(pt.x.numerator)))}",
+                flush=True,
             )
         else:
-            print(f"({r['m']},{r['n']}) miss in {dt:.3f}s (magma {r.get('seconds')}s)")
-    print(f"\nC_4 blind benchmark: {found}/{len(rows)} found locally without Magma/GRH!")
+            print(f"({r['m']},{r['n']}) miss in {dt:.2f}s (magma {r.get('seconds')}s)", flush=True)
+    med = sorted(times)[len(times) // 2] if times else 0.0
+    print(f"\nC_4 {mode}: {found}/{len(rows)} found locally without Magma/GRH (median {med:.2f}s/curve)", flush=True)
     return 0
 
 
