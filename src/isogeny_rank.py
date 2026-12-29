@@ -4,7 +4,7 @@ Rank is the same for isogenous curves, so if PARI's 2-descent gives rank upper b
 curve isogenous to E, then E has rank 0. This often works when the 2-descent on E itself is
 blocked (Sha[2] or 2-torsion effects), and takes about a second per curve.
 
-Candidates: the pair curves E_UV, E_UW with torsion of order 4, and E_2b with no torsion point
+Candidates: the pair curves E_UV, E_UW and E_VW (= E_3) with torsion of order 4, and E_2b with no torsion point
 whose X is a nonzero square (the exclusion conditions of docs/math/face-exclusion.md), on fibers
 listed in the input file. The fiber condition (torsion, square X) is checked on the curve itself;
 only the rank comes from the isogeny class.
@@ -72,7 +72,7 @@ def candidates(fibers, pair_census, e2_census):
         for r in csv.DictReader(f):
             mn = (int(r["m"]), int(r["n"]))
             if mn in want:
-                out += [(*mn, p) for p in ("uv", "uw") if r[f"{p}_torsion"] == "4" and r[f"{p}_rank_upper"] != "0"]
+                out += [(*mn, p) for p in ("uv", "uw", "vw") if r[f"{p}_torsion"] == "4" and r[f"{p}_rank_upper"] != "0"]
     with open(e2_census, newline="") as f:
         for r in csv.DictReader(f):
             mn = (int(r["m"]), int(r["n"]))
