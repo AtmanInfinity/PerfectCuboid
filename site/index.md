@@ -22,12 +22,12 @@ to check it.
 
 Every possible perfect cuboid falls into one of infinitely many numbered bins (fibers). Showing
 a bin is empty rules out every perfect cuboid in it, but cannot settle the whole problem.
-So far 15,848 of the 16,241 bins with 101 ≤ m ≤ 300 are shown empty unconditionally and 393 are
+So far 15,957 of the 16,241 bins with 101 ≤ m ≤ 300 are shown empty unconditionally and 284 are
 open. All 2,040 bins with m ≤ 100 were settled by earlier work, and all 2,040 are now unconditionally
 re-checked here with the project's own code (the last two in Cycle 30, interim).
 
 <figure>
-  <img src="{{ '/assets/img/fibers-bands.svg' | relative_url }}" alt="Bar chart of the census in bands of 100: 2–100, all 2,040 bins unconditionally re-checked here; 101–200, 6,019 of 6,116 shown empty and 97 open; 201–300, 9,829 of 10,125 shown empty and 296 open.">
+  <img src="{{ '/assets/img/fibers-bands.svg' | relative_url }}" alt="Bar chart of the census in bands of 100: 2–100, all 2,040 bins unconditionally re-checked here; 101–200, 6,048 of 6,116 shown empty and 68 open; 201–300, 9,909 of 10,125 shown empty and 216 open.">
   <figcaption>The census in bands of 100 values of m: bins shown empty, earlier work / conditional,
   and open. All of these are computer results; the tests are known methods. Details:
   <a href="{{ '/results.html' | relative_url }}">results</a>.</figcaption>

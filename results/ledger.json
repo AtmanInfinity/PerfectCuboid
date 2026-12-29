@@ -972,7 +972,7 @@
         {
           "kind": "script",
           "path": "src/isogeny_rank.py",
-          "sha256": "e14bb5380e5c8de92fa56cdd0253e4594195d19f63adfc70b771b3ae1106a3cb"
+          "sha256": "f96fd25551b01b86cec2cbeb278ae9852603dde463d614add934f3309757872d"
         },
         {
           "kind": "script",
@@ -2035,7 +2035,7 @@
         {
           "kind": "script",
           "path": "src/isogeny_rank.py",
-          "sha256": "e14bb5380e5c8de92fa56cdd0253e4594195d19f63adfc70b771b3ae1106a3cb"
+          "sha256": "f96fd25551b01b86cec2cbeb278ae9852603dde463d614add934f3309757872d"
         },
         {
           "kind": "script",
@@ -3470,7 +3470,7 @@
         {
           "kind": "script",
           "path": "src/isogeny_rank.py",
-          "sha256": "e14bb5380e5c8de92fa56cdd0253e4594195d19f63adfc70b771b3ae1106a3cb"
+          "sha256": "f96fd25551b01b86cec2cbeb278ae9852603dde463d614add934f3309757872d"
         },
         {
           "kind": "script",

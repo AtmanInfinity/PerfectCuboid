@@ -147,6 +147,11 @@ def _overlay_theta4(status, path, covering_csv):
                     _add_tag(status, mn, f"covering_{c}_theta4")
 
 
+def _overlay_vw_iso(status, path, m_lo=None, m_hi=None):
+    """Cycle 30 (interim): E_VW rank 0 through its isogeny class (src/isogeny_rank.py), tag pair_vw_iso."""
+    _overlay_excl(status, path, "pair_vw_iso", key="rank0", m_lo=m_lo, m_hi=m_hi)
+
+
 def main(out):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -181,6 +186,7 @@ def main(out):
     _overlay_qc_proved(s_101_150, "data/census/covering_qc_proved_c30e_m101_150.csv", "data/census/covering_m101_150.csv")
     _overlay_t2_proved(s_101_150, 101, 150)
     _overlay_c30_proved(s_101_150, 101, 150)
+    _overlay_vw_iso(s_101_150, "data/census/isogeny_rank_vw_c30a_m101_150.csv")
     write(s_101_150, out / "status_m101_150.csv")
 
     s_151_250 = _status_151_250()
@@ -194,6 +200,7 @@ def main(out):
         _overlay_qc_proved(s_151_250, f"data/census/covering_qc_proved_{batch}.csv", "data/census/covering_m151_250.csv")
     _overlay_t2_proved(s_151_250, 151, 250)
     _overlay_c30_proved(s_151_250, 151, 250)
+    _overlay_vw_iso(s_151_250, "data/census/isogeny_rank_vw_c30a_m151_250.csv")
     write(s_151_250, out / "status_m151_250.csv")
 
     s_251_300 = _status_251_300()
@@ -204,6 +211,7 @@ def main(out):
         _overlay_qc_proved(s_251_300, f"data/census/covering_qc_proved_{batch}.csv", "data/census/covering_m251_300.csv")
     _overlay_t2_proved(s_251_300, 251, 300)
     _overlay_c30_proved(s_251_300, 251, 300)
+    _overlay_vw_iso(s_251_300, "data/census/isogeny_rank_vw_c30a_m251_300.csv")
     write(s_251_300, out / "status_m251_300.csv")
 
 

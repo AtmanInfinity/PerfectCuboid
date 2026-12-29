@@ -22,17 +22,17 @@
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "78a1c28b2f7e90cd951a6066239a410a3b89a51eeef36acc9e82596fc0810222"
+      "sha256": "f08be4a0448acab83aec85528cdad74262138131274d0b21c7522b8e5b6f6946"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/provenance/prov.jsonld",
-      "sha256": "5ab6bcf3b7ab2bf7022229b002066cc0ea2f670ab1417c2a2bf5cf818247fc28"
+      "sha256": "b5b9b45ea6f1fa0fee82d1b2468c7d9f1f2f26d810ac2a58ded8c96d2f627a0b"
     },
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "a40b6f38bc58838891e914009b072ab8b0507eace98a868c1f7a3785c0cec38d"
+      "sha256": "fc611db737447ff3d0b540d6eabbc796ec363a2df67af0ad6e187ba2b9ffbd7d"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -308,8 +308,8 @@
   ],
   "datasets": {
     "datapackage_path": "data/datapackage.json",
-    "datapackage_sha256": "4ec70dbd7dc4eacf01f769fff5bda117045ced361acbaab5c666f3e271d5499b",
-    "count": 255,
+    "datapackage_sha256": "6b91ee5cbcaa28138cd72fbe5069dbb3d87f1e33a4892269373d45afc4ac47e7",
+    "count": 258,
     "resources": [
       {
         "name": "excluded_fibers_m101_150",
@@ -2095,12 +2095,33 @@
         "format": "csv",
         "sha256": "744719487f86c6ed57dc3db1fa9cf5767d6fb7d1360c6bb30b130ea3cdaac65c",
         "description": "Cycle 30 (interim), batch g: generators (from the merged main and worker tables) for the fibers of covering_qc_proved_c30g_m201_250.csv."
+      },
+      {
+        "name": "isogeny_rank_vw_c30a_m101_150",
+        "path": "data/census/isogeny_rank_vw_c30a_m101_150.csv",
+        "format": "csv",
+        "sha256": "aadc0ce0f67a37c0aa84b1a878d54b99927d6fab1a554621fd0f71d0fec3568a",
+        "description": "Cycle 30 (interim): E_VW (= E_3) through its isogeny class on the fibers with 101 ≤ m ≤ 150 open at 00:57 UTC on 2026-12-29 (13 rows, 0 with rank0 True): rational isogeny class size and PARI ellrank upper bound on each class curve (setrand(1)); rank0 is True when a curve with full rational 2-torsion has bound 0, so the bound needs no class group. E_VW's own torsion has order 4 (face exclusion, docs/math/face-exclusion.md). Four fibers whose only bound 0 is on a curve with one rational 2-torsion point are left out until checked. Rows from src/isogeny_rank.py with E_VW among the candidates, re-checked by the main session's gate."
+      },
+      {
+        "name": "isogeny_rank_vw_c30a_m151_250",
+        "path": "data/census/isogeny_rank_vw_c30a_m151_250.csv",
+        "format": "csv",
+        "sha256": "29342058b050ebf92b62a7496798d943bbf34c77ebac2451f2bc6d8aa5bac048",
+        "description": "Cycle 30 (interim): E_VW (= E_3) through its isogeny class on the fibers with 151 ≤ m ≤ 250 open at 00:57 UTC on 2026-12-29 (194 rows, 64 with rank0 True): rational isogeny class size and PARI ellrank upper bound on each class curve (setrand(1)); rank0 is True when a curve with full rational 2-torsion has bound 0, so the bound needs no class group. E_VW's own torsion has order 4 (face exclusion, docs/math/face-exclusion.md). Four fibers whose only bound 0 is on a curve with one rational 2-torsion point are left out until checked. Rows from src/isogeny_rank.py with E_VW among the candidates, re-checked by the main session's gate."
+      },
+      {
+        "name": "isogeny_rank_vw_c30a_m251_300",
+        "path": "data/census/isogeny_rank_vw_c30a_m251_300.csv",
+        "format": "csv",
+        "sha256": "b09f8fcb6f43696a8fc20961fb0e7ba39ea515517b1e2d6cb9d26644ab43e078",
+        "description": "Cycle 30 (interim): E_VW (= E_3) through its isogeny class on the fibers with 251 ≤ m ≤ 300 open at 00:57 UTC on 2026-12-29 (182 rows, 45 with rank0 True): rational isogeny class size and PARI ellrank upper bound on each class curve (setrand(1)); rank0 is True when a curve with full rational 2-torsion has bound 0, so the bound needs no class group. E_VW's own torsion has order 4 (face exclusion, docs/math/face-exclusion.md). Four fibers whose only bound 0 is on a curve with one rational 2-torsion point are left out until checked. Rows from src/isogeny_rank.py with E_VW among the candidates, re-checked by the main session's gate."
       }
     ]
   },
   "ledger_summary": {
     "path": "results/ledger.json",
-    "sha256": "74ec3ee6fd56201c4da80de5f15e9cca3af7385a2604c66f2657c218a484f83f",
+    "sha256": "5f00e1ec3676cb7a76158165a84e7227a375e8c0cba05c0ed9f03aada35a2cc3",
     "total_results": 48,
     "latest_id": "R-048",
     "by_status": {

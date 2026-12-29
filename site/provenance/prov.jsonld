@@ -2324,7 +2324,7 @@
       "rdfs:label": "src/isogeny_rank.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/isogeny_rank.py",
-      "pc:sha256": "e14bb5380e5c8de92fa56cdd0253e4594195d19f63adfc70b771b3ae1106a3cb"
+      "pc:sha256": "f96fd25551b01b86cec2cbeb278ae9852603dde463d614add934f3309757872d"
     },
     {
       "@id": "pc:file/src/lcert/__init__.py",
@@ -2556,7 +2556,7 @@
       "rdfs:label": "tests/test_isogeny_rank.py",
       "pc:kind": "verification-evidence",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_isogeny_rank.py",
-      "pc:sha256": "1f08dd0fb1e3d5bf851ccf115a3c41f28ac6001babffc45449bdc88c7d15b713"
+      "pc:sha256": "aa44a99241f5569390a16edae418610dd5e96d3f48d86491a1f74a04f3a47e2d"
     },
     {
       "@id": "pc:file/tests/test_lcert.py",
