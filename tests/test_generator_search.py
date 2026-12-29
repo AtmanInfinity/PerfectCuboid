@@ -204,6 +204,7 @@ def test_tried_counts_other_runs_attempts_with_a_higher_bound(tmp_path):
     other.write_text(
         '{"curve": "1 0 0 -7 6", "route": "ratpoints iso0.0.2", "setting": 100000, "x": null}\n'
         '{"curve": "1 0 0 -7 6", "route": "magma", "setting": 10000000}\n'
+        '{"curve": "1 0 0 -8 8", "route": "magma", "setting": 10000000, "error": "time limit"}\n'
         '{"curve": "1 0 0 -7 6", "route": "ratpoints 0.0", "setting": 1000\n')       # torn last line
     own = [{"curve": "1 0 0 -9 9", "route": "ratpoints 0.0", "setting": 1000000}]
     t = gs.Tried(own, [str(tmp_path / "*.jsonl")])
@@ -213,5 +214,6 @@ def test_tried_counts_other_runs_attempts_with_a_higher_bound(tmp_path):
     assert ("1 0 0 -7 6", "ratpoints iso0.0.2", 1000000) not in t      # higher bound: still to do
     assert ("1 0 0 -7 6", "ratpoints 0.0", 1000) not in t              # the torn line is ignored
     assert ("1 0 0 -7 6", "magma", 10000000) in t
+    assert ("1 0 0 -8 8", "magma", 10000000) not in t                 # an errored attempt does not count
     t.add(("1 0 0 -7 6", "ratpoints 0.0", 1000))
     assert ("1 0 0 -7 6", "ratpoints 0.0", 1000) in t

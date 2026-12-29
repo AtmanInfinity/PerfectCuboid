@@ -320,7 +320,8 @@ class Tried:
 
     (curve, route, setting) is in it if that exact attempt is logged, or if a shared log has the same
     curve and route with a numeric setting at least as large (a larger search bound covers a smaller
-    one)."""
+    one). A shared attempt that recorded an error (a Magma time-out or service error, a ratpoints
+    exit status) does not count."""
 
     def __init__(self, rows, shared=()):
         self.exact = {(r["curve"], r["route"], r["setting"]) for r in rows}
@@ -328,7 +329,7 @@ class Tried:
         for pattern in shared:
             for path in sorted(glob.glob(pattern)):
                 for r in _jsonl_lenient(path):
-                    if not isinstance(r, dict) or "curve" not in r or "route" not in r:
+                    if not isinstance(r, dict) or "curve" not in r or "route" not in r or r.get("error"):
                         continue
                     try:
                         val = float(r.get("setting"))
@@ -706,6 +707,8 @@ def ratpoints_search(pari, m, n, key, H, table, log, tried, exe, found, threads=
         row = {"m": m, "n": n, "curve": key, "route": f"ratpoints {name}", "setting": H,
                "x": str(P[0]) if P else None, "y": str(P[1]) if P else None,
                "seconds": round(time.time() - t, 1)}
+        if proc.returncode:
+            row["error"] = f"ratpoints exit status {proc.returncode}"
         _append(log, row)
         tried.add((key, f"ratpoints {name}", H))
         print(m, n, key[:40], name, H, "found" if P else "none", flush=True)
