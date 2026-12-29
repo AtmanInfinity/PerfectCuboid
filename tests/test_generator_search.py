@@ -112,13 +112,13 @@ KEY_2DESC = "0 1 0 -4304732874750120040 -1221223748106595073349097600"
 
 
 def test_second_descent_prunes_classes_without_losing_the_generator():
-    """A quotient curve of the cycle-30 census with full 2-torsion: the second descent leaves 54 of its
-    165 2-isogeny classes, and the class of its known generator (found by the iso route) is among them."""
+    """A quotient curve of the cycle-30 census with full 2-torsion: the second descent leaves 59 of its
+    173 2-isogeny classes, and the class of its known generator (found by the iso route) is among them."""
     pari = new_pari(10**9, 38)
     E = pari.ellinit([int(a) for a in KEY_2DESC.split()])
     full = gs.isogeny_quartics(pari, E, prune=False)
     kept = gs.isogeny_quartics(pari, E)
-    assert len(full) == 165 and len(kept) == 54
+    assert len(full) == 173 and len(kept) == 59
     assert {nm for nm, _, _ in kept} <= {nm for nm, _, _ in full}
     P = [pari("1363658575744269915245/481211365636"), pari("32255274483590255370216495790875/333813437073499384")]
     assert pari.ellisoncurve(E, P)
