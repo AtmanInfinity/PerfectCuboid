@@ -46,6 +46,17 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 
 ### Changed
 
+- More of the conventions are checked automatically:
+  - `tools/check_reports.py` checks citations, local links, image alt text and figure captions in
+    every Markdown file outside `reports/reviews/`, the structure of bibliography entries (required
+    fields, DOI form, no repeated DOI), and every `review-response.json` against its schema;
+  - `tools/check_census_sync.py` compares the counts drawn in the bands chart with the census;
+  - `tools/check_release_sync.py` compares novelty labels in the README, the census page and the
+    newest release notes and post with the ledger;
+  - `tools/check_layout.py` checks the word separators in file names (`_` for data and code, `-`
+    for documents);
+  - `tools/check_private_words.py` (new, a 15th check) fails on a private word in a tracked file
+    or an unpushed commit, where the owner's private-word list is present.
 - `docs/program.md` W2 and W3 give the current `101–200` and `201–300` counts; the Euclidean tensor
   geometry note has a dated correction.
 - `tools/check_census_sync.py` compares the newest release notes and post with the current counts
@@ -59,7 +70,10 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
   7, 13 and 19, and those for 17, 29 and 37 are in this repository only.
 - The README and census page footnotes describe Cycle 30, and `R-047` is listed with the `2–100`
   results.
-- `sutherland2026bsd` cites the verification page itself rather than a second-hand report.
+- `sutherland2026bsd` cites the verification page itself rather than a second-hand report, and
+  `cypari2` gives its year.
+- The `2–100` method chart no longer names an author beside a count of zero, and the census page
+  says "re-proved" as the README does.
 - The claim-owning job queue (`tools/shared_queue.py`) is listed as a side development.
 
 ### Fixed
