@@ -152,6 +152,7 @@ def iter_c4_candidates(
     *,
     max_g_primes: int = 8,
     include_signs: bool = False,
+    include_egg: bool = False,
 ) -> Iterator[tuple[int, int, int, int]]:
     """Yield locally soluble (c1, c2, c3, c4) tuples for E: y^2 = x(x - s1^2)(x - s2^2)."""
     p_s1 = sorted(set(prime_factors(2 * s1)))[:max_g_primes]
@@ -168,7 +169,13 @@ def iter_c4_candidates(
             + prime_factors(s1 + s2)
         )
     )
-    signs = ((1, 1), (1, -1)) if include_signs else ((1, 1),)
+    sign_quads: list[tuple[int, int, int, int]] = [(1, 1, 1, 1)]
+    if include_egg:
+        sign_quads.append((-1, 1, -1, 1))
+    if include_signs:
+        sign_quads.append((1, 1, -1, -1))
+        if include_egg:
+            sign_quads.append((-1, 1, 1, -1))
 
     seen: set[tuple[int, int, int, int]] = set()
     # Precompute pairings & prime places per d_coset once (avoids redundant factoring)
@@ -187,14 +194,14 @@ def iter_c4_candidates(
         ((g1, g2) for g1 in g1_list for g2 in g2_list),
         key=lambda pair: (pair[0], pair[1]),
     )
-    for sg1, sg2 in signs:
+    for sg1, sg2, sg3, sg4 in sign_quads:
         for g1, g2 in g_pairs:
             for _d, pairings, places in d_entries:
                 for a1, a2, a3, a4 in pairings:
                     c1 = sg1 * g1 * a1
-                    c2 = sg1 * g1 * a2
-                    c3 = sg2 * g2 * a3
-                    c4 = sg2 * g2 * a4
+                    c2 = sg2 * g1 * a2
+                    c3 = sg3 * g2 * a3
+                    c4 = sg4 * g2 * a4
                     # Exact involutions (u, v) -> (+/-u, +/-v) leave x = (u/v)^2 invariant:
                     # (u,-v) swaps (c1,c2) and (c3,c4); (-u,-v) negates all four.
                     canon = min(
