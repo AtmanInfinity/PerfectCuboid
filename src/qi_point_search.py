@@ -195,7 +195,7 @@ def search_qi_points_p3(
     *,
     bound: int = 30,
     max_points: int = 1,
-    sieve_primes: tuple[int, ...] = (5, 7, 11),
+    sieve_primes: tuple[int, ...] = (5, 7, 11, 13, 17, 19, 23, 29, 31, 37),
 ) -> list[tuple[int, int, int, int]]:
     """Search primitive integer points [x0:x1:x2:x3] on {A = 0, B = 0} with |x2|, |x3| <= bound.
 
@@ -216,11 +216,32 @@ def search_qi_points_p3(
                 if len(found) >= max_points:
                     return found
 
+    # Precompute mod-p feasibility table on (x2 mod p, x3 mod p) once per prime.
+    # For homogeneous A, B, solvability mod p depends only on (x2 % p, x3 % p),
+    # replacing O(B^2 * sum p^2) modular loops with O(sum p^2) table lookups.
+    mod_tables: list[tuple[int, list[bool]]] = []
+    for p in sieve_primes:
+        tbl = [False] * (p * p)
+        for r3 in range(p):
+            row_off = r3 * p
+            for r2 in range(p):
+                if r2 == 0 and r3 == 0:
+                    tbl[0] = True
+                else:
+                    tbl[row_off + r2] = _solve_system_x0_x1_mod_p(A, B, r2, r3, p)
+        mod_tables.append((p, tbl))
+
     for x3 in range(1, bound + 1):
+        row_checks = [(p, tbl, (x3 % p) * p) for p, tbl in mod_tables]
         for x2 in range(-bound, bound + 1):
             if gcd(abs(x2), x3) != 1:
                 continue
-            if sieve_primes and not all(_solve_system_x0_x1_mod_p(A, B, x2, x3, p) for p in sieve_primes):
+            ok = True
+            for p, tbl, r3_off in row_checks:
+                if not tbl[r3_off + (x2 % p)]:
+                    ok = False
+                    break
+            if not ok:
                 continue
             for pt in _solve_x0_x1_given_x2_x3(A, B, x2, x3):
                 if pt not in seen:

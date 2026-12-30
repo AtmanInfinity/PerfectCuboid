@@ -456,7 +456,7 @@ def search_v4_c8_tuple(
     qi_bound: int = 80,
     max_deltas: int = 64,
     max_seconds: float = 15.0,
-    sieve_primes: tuple[int, ...] = (5, 7, 11, 13),
+    sieve_primes: tuple[int, ...] = (5, 7, 11, 13, 17, 19, 23, 29, 31, 37),
 ) -> tuple[Fraction, Fraction, int, int] | None:
     """End-to-end V_4 biquadratic C_4 -> C_8 search for one (c1, c2, c3, c4) tuple."""
     import time
