@@ -122,3 +122,36 @@ def test_rejects_unlogged_literature_report_and_lychee_trap(tmp_path: Path) -> N
     problems = check_reports.check_repository(repo, check_git_commits=False)
     assert any("not logged by filename" in p for p in problems)
     assert any("lychee" in p for p in problems)
+
+
+def test_readme_citation_image_alt_and_figure_caption_are_checked(tmp_path):
+    repo = _make_minimal_repo(tmp_path)
+    (repo / "README.md").write_text(
+        "See [nokey2026].\n\n![](site/a.svg)\n\n<figure><img src=\"a.svg\" alt=\"x\"></figure>\n",
+        encoding="utf-8")
+    problems = check_reports.check_repository(repo, check_git_commits=False)
+    assert any("README.md: citation key [nokey2026]" in p for p in problems)
+    assert any("README.md: image site/a.svg has no alt text" in p for p in problems)
+    assert any("README.md: <figure> without <figcaption>" in p for p in problems)
+
+
+def test_bibliography_entry_structure_is_checked(tmp_path):
+    repo = _make_minimal_repo(tmp_path)
+    bib = repo / "reports/literature/references.bib"
+    bib.write_text(bib.read_text(encoding="utf-8")
+                   + "@article{bad2026,\n  title = {T}, year = {2026}, doi = {not-a-doi}\n}\n"
+                   + "@misc{twin2026,\n  title = {T}, doi = {10.1000/x}\n}\n"
+                   + "@misc{twin2027,\n  title = {T}, doi = {10.1000/X}\n}\n", encoding="utf-8")
+    problems = check_reports.check_repository(repo, check_git_commits=False)
+    assert any("bad2026 (article) has no author" in p for p in problems)
+    assert any("bad2026 has a malformed DOI" in p for p in problems)
+    assert any("twin2027 repeats the DOI of twin2026" in p for p in problems)
+
+
+def test_review_response_must_validate(tmp_path):
+    repo = _make_minimal_repo(tmp_path)
+    folder = repo / "reports/reviews/2026-12-30T0000-demo-review"
+    folder.mkdir(parents=True)
+    (folder / "review-response.json").write_text(json.dumps({"reviewer": "x"}), encoding="utf-8")
+    problems = check_reports.check_repository(repo, check_git_commits=False)
+    assert any("review-response.json: does not validate" in p for p in problems)

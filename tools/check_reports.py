@@ -9,6 +9,14 @@ Enforces docs/conventions/reports.md and docs/conventions/writing.md:
 - site/_posts/: every post must match YYYY-MM-DD-<title>.md and schemas/post.schema.json.
 - Single bibliography: only reports/literature/references.bib may exist; no duplicate keys; every
   [key] citation in reports/cycles/, reports/literature/, and docs/math/ must resolve there.
+- Every other Markdown file outside reports/reviews/ (README, site pages and posts, docs, release
+  notes): every [key] citation resolves, local links resolve, every image has alt text and every
+  <figure> has a <figcaption> (docs/conventions/site.md).
+- Bibliography entries: an article has author, title, journal and year; a DOI has the form 10.x/y;
+  no DOI is entered twice.
+- Every reports/reviews/*/review-response.json validates against
+  schemas/review-response.schema.json, except responses filed before a field they lack was
+  required (REVIEW_RESPONSE_EXEMPT, kept as received).
 - Local Markdown links and lychee math-link traps ([2](\\mathbb{...})) in reports/ and docs/.
 
 Run from the repository root:  python3 tools/check_reports.py
@@ -35,6 +43,17 @@ CITE_RE = re.compile(r"\[([a-z][a-z0-9]{2,}[0-9]{4}[a-z]?)(?:,[^\]]+)?\](?!\()")
 LYCHEE_MATH_TRAP_RE = re.compile(r"\[[0-9a-zA-Z]+\]\(\\mathbb\{")
 MD_LINK_RE = re.compile(r"(?<!!)\[[^\]]+\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 FENCE_RE = re.compile(r"```.*?```", re.DOTALL)
+
+IMG_MD_RE = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)")
+IMG_HTML_RE = re.compile(r"<img\b[^>]*>", re.IGNORECASE)
+FIGURE_RE = re.compile(r"<figure\b[^>]*>(.*?)</figure>", re.IGNORECASE | re.DOTALL)
+DOI_RE = re.compile(r"^10\.\d{4,9}/\S+$")
+COVERED_DIRS = ("reports/", "docs/math/", "docs/conventions/", "site/_posts/")
+# Responses filed before a schema field they lack became required; kept as received.
+REVIEW_RESPONSE_EXEMPT = {
+    "reports/reviews/2026-12-17T2349-chatgpt-independent-review/review-response.json":
+        "filed before the schema required `sources` (see that review's response.md)",
+}
 
 FRONT_MATTER_CYCLE_MIN = 12
 FRONT_MATTER_LIT_MIN_DATE = "2026-12-19"
@@ -113,8 +132,57 @@ def _check_markdown_links(root: Path, path: Path, rel: str, problems: list[str])
         if not target_path:
             continue
         resolved = (root / target_path.lstrip("/")) if target_path.startswith("/") else (path.parent / target_path)
-        if not resolved.exists():
+        if not resolved.exists() and not (resolved.suffix == ".html"
+                                          and resolved.with_suffix(".md").exists()):  # Jekyll pages
             problems.append(f"{rel}: broken local link ({target})")
+
+
+def _check_figures(path: Path, rel: str, problems: list[str]) -> None:
+    text = _strip_fenced_code(path.read_text(encoding="utf-8"))
+    for alt, target in IMG_MD_RE.findall(text):
+        if not alt.strip():
+            problems.append(f"{rel}: image {target} has no alt text")
+    for tag in IMG_HTML_RE.findall(text):
+        if not re.search(r'\balt="[^"]+"', tag):
+            problems.append(f"{rel}: <img> without alt text: {tag[:60]}")
+    for body in FIGURE_RE.findall(text):
+        if "<figcaption" not in body.lower():
+            problems.append(f"{rel}: <figure> without <figcaption>")
+
+
+def _bib_entries(text: str) -> list[tuple[str, str, dict[str, str]]]:
+    """(type, key, fields) for each entry, reading nested braces."""
+    entries = []
+    for m in re.finditer(r"@(\w+)\s*\{\s*([^,\s]+)\s*,", text):
+        depth, j = 1, m.end()
+        while depth and j < len(text):
+            depth += {"{": 1, "}": -1}.get(text[j], 0)
+            j += 1
+        body, fields, k = text[m.end():j - 1], {}, 0
+        while (fm := re.compile(r"(\w+)\s*=\s*").search(body, k)):
+            p = fm.end()
+            if p < len(body) and body[p] == "{":
+                d, q = 1, p + 1
+                while d and q < len(body):
+                    d += {"{": 1, "}": -1}.get(body[q], 0)
+                    q += 1
+                fields[fm.group(1).lower()] = body[p + 1:q - 1].strip()
+            else:
+                q = body.find(",", p)
+                q = len(body) if q < 0 else q
+                fields[fm.group(1).lower()] = body[p:q].strip().strip('"')
+            k = q
+        entries.append((m.group(1).lower(), m.group(2), fields))
+    return entries
+
+
+def _tracked_markdown(root: Path) -> list[Path]:
+    try:
+        out = subprocess.run(["git", "ls-files", "*.md"], cwd=root, capture_output=True, text=True,
+                             check=True).stdout.split()
+        return [root / p for p in out]
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return sorted(p for p in root.rglob("*.md") if ".git" not in p.parts)
 
 
 def check_repository(root: Path = ROOT, check_git_commits: bool = True) -> list[str]:
@@ -264,6 +332,49 @@ def check_repository(root: Path = ROOT, check_git_commits: bool = True) -> list[
             if folder == "docs/math":
                 _check_citations(p, rel, bib_keys, problems)
             _check_markdown_links(root, p, rel, problems)
+
+    # 6. Every other Markdown file: citations, local links, figures
+    for p in _tracked_markdown(root):
+        rel = p.relative_to(root).as_posix()
+        if rel.startswith("reports/reviews/") or not p.is_file():
+            continue
+        _check_figures(p, rel, problems)
+        if not rel.startswith(COVERED_DIRS):
+            _check_citations(p, rel, bib_keys, problems)
+            _check_markdown_links(root, p, rel, problems)
+
+    # 7. Bibliography entry structure
+    bib_path = root / "reports/literature/references.bib"
+    if bib_path.is_file():
+        seen_doi: dict[str, str] = {}
+        for typ, key, fields in _bib_entries(bib_path.read_text(encoding="utf-8")):
+            if typ == "article":
+                for need in ("author", "title", "journal", "year"):
+                    if need not in fields:
+                        problems.append(f"references.bib: {key} ({typ}) has no {need}")
+            elif "title" not in fields:
+                problems.append(f"references.bib: {key} has no title")
+            doi = fields.get("doi", "").lower()
+            if doi:
+                if not DOI_RE.match(doi):
+                    problems.append(f"references.bib: {key} has a malformed DOI {doi}")
+                if doi in seen_doi:
+                    problems.append(f"references.bib: {key} repeats the DOI of {seen_doi[doi]}")
+                seen_doi[doi] = key
+
+    # 8. Review responses against their schema
+    schema_path = root / "schemas/review-response.schema.json"
+    if schema_path.is_file():
+        response_schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        for p in sorted((root / "reports/reviews").glob("*/review-response.json")):
+            rel = p.relative_to(root).as_posix()
+            if rel in REVIEW_RESPONSE_EXEMPT:
+                continue
+            try:
+                jsonschema.validate(json.loads(p.read_text(encoding="utf-8")), response_schema)
+            except (jsonschema.ValidationError, json.JSONDecodeError) as exc:
+                problems.append(f"{rel}: does not validate against review-response.schema.json "
+                                f"({str(exc).splitlines()[0][:120]})")
 
     return problems
 

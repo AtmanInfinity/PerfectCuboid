@@ -74,7 +74,13 @@ enforces:
 - YAML front-matter schema validation for cycle reports (`cycle >= 12`), literature reports
   (`date >= 2026-12-19`), and all website posts (`site/_posts/*.md`);
 - git-commit validity of `baseline_commit` when present;
-- single bibliography, unique BibTeX keys, and zero unresolved `[key]` citations;
+- single bibliography, unique BibTeX keys, and zero unresolved `[key]` citations, in every
+  Markdown file outside `reports/reviews/` (README, site pages and posts, docs, release notes);
+- bibliography entries: an article has author, title, journal and year, a DOI has the form
+  `10.x/y`, and no DOI is entered twice;
+- every image has alt text and every `<figure>` a `<figcaption>`;
+- every `reports/reviews/*/review-response.json` validates against its schema (a response filed
+  before a field it lacks was required is listed, with the reason, in `REVIEW_RESPONSE_EXEMPT`);
 - `search-log.md` coverage of all `reports/literature/YYYY-MM-DD-*.md` reports;
 - offline local Markdown link checks and `lychee` math-link trap detection (avoid writing torsion
   brackets immediately followed by parenthesized math, such as `E[2]` followed by `(\mathbb{Q})`;
