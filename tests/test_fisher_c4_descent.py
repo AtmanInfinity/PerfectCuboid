@@ -163,3 +163,20 @@ def test_dual_2isogeny_c4_rescues_231_200() -> None:
     assert fds.verify_point_on_curve(a, b, pt.x, pt.y)
     assert fds.is_infinite_order(pari, a, b, pt.x, pt.y)
 
+
+def test_c4_rescues_271_144_magma_timeout() -> None:
+    """Clean-room C_4 rescues (271,144) (height 90.45) in 6.34s where Magma timed out at 299.4s."""
+    from fiber_curves import new_pari
+
+    pari = new_pari()
+    curve_str = "1 0 0 -1528763563807287540 -713763859083291648843988608"
+    a, b = fds._short_weierstrass_to_2tors(pari, curve_str)
+    s1, s2 = fc4.split_square_roots(a, b)
+    res = fc4.search_c4_tuple(pari, a, b, s1, s2, (415, 1, 1, 415), bound=12000, timeout=5.0)
+    assert res is not None
+    x, y, al, be = res
+    assert (al, be) == (-10580, 393)
+    assert fds.verify_point_on_curve(a, b, x, y)
+    assert fds.is_infinite_order(pari, a, b, x, y)
+
+
