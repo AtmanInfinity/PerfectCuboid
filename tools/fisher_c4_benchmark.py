@@ -50,7 +50,7 @@ def run_suite(
         else:
             ab = _short_weierstrass_to_2tors(pari, entry["curve"])
             if ab is None:
-                results.append({"id": cid, "found": False, "error": "no 2-torsion split"})
+                results.append({"id": cid, "found": False, "seconds": 0.0, "error": "no 2-torsion split"})
                 continue
             a, b = ab
         t0 = time.time()
@@ -103,7 +103,12 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     hits = sum(1 for r in results if r.get("found"))
     for r in results:
-        tag = f"HIT ({r['seconds']:.2f}s, log10|x|={r['log10_x']}, cs={r['cs']})" if r["found"] else f"miss ({r['seconds']:.2f}s)"
+        if r.get("error"):
+            tag = f"error ({r['error']})"
+        elif r["found"]:
+            tag = f"HIT ({r['seconds']:.2f}s, log10|x|={r['log10_x']}, cs={r['cs']})"
+        else:
+            tag = f"miss ({r.get('seconds', 0.0):.2f}s)"
         print(f"{r['id']}: {tag}")
     print(f"\nSummary: {hits}/{len(results)} found locally (zero Magma/GRH)")
     return 0
