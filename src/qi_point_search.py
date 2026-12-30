@@ -262,7 +262,7 @@ def search_c2_diagonal_c(
     bound: int = 5000,
     max_points: int = 1,
     timeout: float = 5.0,
-    binary: str = "/tmp/qi_search_c",
+    binary: str | None = None,
 ) -> list[tuple[int, int, int, int]]:
     """Run the compiled C99 multi-prime mod-p sieve on the canonical diagonal 2-covering.
 
@@ -271,12 +271,14 @@ def search_c2_diagonal_c(
 
     Every returned tuple ``(z1, z2, z3, w)`` is re-verified in exact Python integer arithmetic.
     Returns ``[]`` if the binary is absent, times out, or reports ``__int128`` overflow risk.
+    The binary is ``binary``, else $QI_SEARCH_C, else src/qi_search_c.c compiled once into the
+    user's cache folder (see qi_search_binary).
     """
     import subprocess
     from pathlib import Path
 
-    bin_path = Path(binary)
-    if not bin_path.is_file() or timeout <= 0:
+    bin_path = Path(binary) if binary else qi_search_binary()
+    if bin_path is None or not bin_path.is_file() or timeout <= 0:
         return []
     cmd = [str(bin_path), str(d1), str(d2), str(d3), str(c2), str(c3), str(bound), str(max_points)]
     try:
@@ -300,3 +302,30 @@ def search_c2_diagonal_c(
             out.append((z1, z2, z3, w))
     return out
 
+
+def qi_search_binary():
+    """Path of the compiled src/qi_search_c.c: $QI_SEARCH_C if set, else a build in
+    $XDG_CACHE_HOME/perfect-cuboid (or ~/.cache/perfect-cuboid), rebuilt when the source is newer.
+    None if no C compiler is available."""
+    import os
+    import shutil
+    import subprocess
+    from pathlib import Path
+
+    if os.environ.get("QI_SEARCH_C"):
+        return Path(os.environ["QI_SEARCH_C"])
+    src = Path(__file__).with_name("qi_search_c.c")
+    cache = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "perfect-cuboid"
+    out = cache / "qi_search_c"
+    if out.is_file() and out.stat().st_mtime >= src.stat().st_mtime:
+        return out
+    cc = shutil.which("cc") or shutil.which("gcc")
+    if cc is None:
+        return None
+    cache.mkdir(parents=True, exist_ok=True)
+    tmp = out.with_suffix(f".tmp{os.getpid()}")
+    r = subprocess.run([cc, "-O2", "-std=c99", "-o", str(tmp), str(src)], capture_output=True, check=False)
+    if r.returncode != 0:
+        return None
+    tmp.replace(out)
+    return out

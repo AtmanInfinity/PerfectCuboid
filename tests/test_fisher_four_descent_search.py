@@ -7,12 +7,19 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
 import fisher_four_descent_search as fds
+
+NEEDS_RATPOINTS = pytest.mark.skipif(
+    not __import__("fisher_four_descent_search").DEFAULT_RATPOINTS.is_file(),
+    reason="ratpoints not found (set RATPOINTS or put it on PATH)")
+
 
 
 def test_map_stage1_point_exact() -> None:
@@ -29,6 +36,7 @@ def test_quartic_from_bqf_product_exact() -> None:
     assert fds._quartic_from_bqf_product((1, 2, 3), (4, 5, 6)) == (18, 27, 28, 13, 4)
 
 
+@NEEDS_RATPOINTS
 def test_search_curve_fisher_finds_congruent_number_5() -> None:
     from fiber_curves import new_pari
 
@@ -86,6 +94,7 @@ def test_reduce_quadric_intersection_lll_shrinks() -> None:
     assert max(fds._quad4_max_abs(rA), fds._quad4_max_abs(rB)) <= 4
 
 
+@NEEDS_RATPOINTS
 def test_full_2selmer_classes_and_c2_map() -> None:
     from qi_point_search import search_c2_diagonal_c
 
@@ -102,6 +111,7 @@ def test_full_2selmer_classes_and_c2_map() -> None:
     assert fds.verify_point_on_curve(0, -25, pt[0], pt[1])
 
 
+@NEEDS_RATPOINTS
 def test_search_curve_fisher_hits_pass0_c99() -> None:
     from fiber_curves import new_pari
 
@@ -128,6 +138,7 @@ def test_short_weierstrass_to_2tors_preserves_j() -> None:
     assert int(pari.elltors(E_ours)[0]) == 4
 
 
+@NEEDS_RATPOINTS
 def test_search_curve_fisher_finds_congruent_157() -> None:
     from fiber_curves import new_pari
 

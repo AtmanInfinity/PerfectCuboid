@@ -6,6 +6,8 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 if str(SRC) not in sys.path:
@@ -13,6 +15,11 @@ if str(SRC) not in sys.path:
 
 import fisher_c4_descent as fc4
 import fisher_four_descent_search as fds
+
+NEEDS_RATPOINTS = pytest.mark.skipif(
+    not __import__("fisher_four_descent_search").DEFAULT_RATPOINTS.is_file(),
+    reason="ratpoints not found (set RATPOINTS or put it on PATH)")
+
 
 
 def test_split_square_roots_204_149() -> None:
@@ -44,6 +51,7 @@ def test_conic_locally_soluble_filters() -> None:
     assert fc4._conic_locally_soluble(1, 1, 5, [2, 5], pari)
 
 
+@NEEDS_RATPOINTS
 def test_search_c4_tuple_solves_204_149_54_digit() -> None:
     from fiber_curves import new_pari
 
@@ -63,6 +71,7 @@ def test_auto_processes_positive() -> None:
     assert fc4._auto_processes(2) == 2
 
 
+@NEEDS_RATPOINTS
 def test_parallel_c4_solves_204_149_blind() -> None:
     from fiber_curves import new_pari
 
@@ -75,6 +84,7 @@ def test_parallel_c4_solves_204_149_blind() -> None:
     assert fds.is_infinite_order(pari, a, b, pt.x, pt.y)
 
 
+@NEEDS_RATPOINTS
 def test_c4_rescues_221_120_magma_timeout() -> None:
     """Clean-room C_4 finds the (221,120) generator where Magma 2.30-1 timed out at 299.5s."""
     from fiber_curves import new_pari
@@ -91,6 +101,7 @@ def test_c4_rescues_221_120_magma_timeout() -> None:
     assert fds.is_infinite_order(pari, a, b, x, y)
 
 
+@NEEDS_RATPOINTS
 def test_c4_rescues_231_148_and_231_200_magma_timeouts() -> None:
     """Clean-room C_4 rescues (231,148) (Magma 299.3s timeout) and (231,200) (Magma 813.6s timeout)."""
     from fiber_curves import new_pari
@@ -149,6 +160,7 @@ def test_iter_c4_candidates_deduplicates_involutions() -> None:
         assert count > 0
 
 
+@NEEDS_RATPOINTS
 def test_dual_2isogeny_c4_rescues_231_200() -> None:
     """Dual 2-isogeny Pass 0 rescues (231,200) (d3 != 1) in < 2s vs Magma 181.3s."""
     from fiber_curves import new_pari
@@ -164,6 +176,7 @@ def test_dual_2isogeny_c4_rescues_231_200() -> None:
     assert fds.is_infinite_order(pari, a, b, pt.x, pt.y)
 
 
+@NEEDS_RATPOINTS
 def test_c4_rescues_271_144_magma_timeout() -> None:
     """Clean-room C_4 rescues (271,144) (height 90.45) in 6.34s where Magma timed out at 299.4s."""
     from fiber_curves import new_pari
