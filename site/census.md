@@ -20,7 +20,7 @@ The census is kept in bands of 100 values of m.
 | **201–300** | 10,125 | 10,125 | 9,944 | 181³ | 0 | **98.2 %** |
 | **New range (101–300)** | **16,241** | **16,241** | **16,019** | **222** | **0** | **98.6 %** |
 
-¹ All 2,040 fibers with `m ≤ 100` were settled earlier by Peschmann and Cipollini; all 2,040 are unconditionally re-checked with this project's own code (all 1,072 from Peschmann). The last two were re-checked in Cycle 30 (interim): `(65, 12)` by Fisher's Θ₄ pairing (`e_tr` has rank 0, no Magma) and `(32, 15)` by quadratic Chabauty on the genus-2 quotient of `E_2a × E_2b`.<br>
+¹ All 2,040 fibers with `m ≤ 100` were settled earlier by Peschmann and Cipollini; all 2,040 are unconditionally re-proved with this project's own code (all 1,072 from Peschmann). The last two were re-checked in Cycle 30 (interim): `(65, 12)` by Fisher's Θ₄ pairing (`e_tr` has rank 0, no Magma) and `(32, 15)` by quadratic Chabauty on the genus-2 quotient of `E_2a × E_2b`.<br>
 
 ² 101–200: Cycles 27–29 closed `(131, 96)` and `(166, 133)` via `cross_qc`, certified `(136, 135)` via `lcert`, and added unconditional `t2_qc` closures. Cycle 30 (interim) closed 78 more by proved covering QC (26 of them with generators first found through the Magma calculator and checked in PARI), 29 by rank 0 of `E_VW` through its isogeny class, and `(199, 44)` by QC on the genus-2 quotient H.
 

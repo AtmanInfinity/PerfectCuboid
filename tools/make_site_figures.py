@@ -171,7 +171,7 @@ def draw_map_m100(path, path_out):
                for i, (lab, _, c) in enumerate(ORDER) if groups[i][0]]
     if earlier_pts[0]:
         handles.append(Line2D([], [], marker="s", linestyle="", markersize=9, color=EARLIER,
-                              label=f"earlier work only\n(Cipollini) ({len(earlier_pts[0]):,})"))
+                              label=f"earlier work only\n({len(earlier_pts[0]):,})"))
     _legend(fig, handles)
     _save(fig, path_out, bbox_inches="tight", pad_inches=0.22, dpi=150, metadata={"Date": None})
     plt.close(fig)
@@ -337,7 +337,7 @@ def draw_method_bar(paths, m1, m2, done_upto, path_out):
             ax.text(mid - pad, y_top, f"{label} ({k:,})", ha="right", va="bottom",
                     color=INK, fontsize=9.5)
 
-    # Trailing bar: earlier work only (for 2-100, EARLIER) or open (for 101-200 / 201-250, OPEN).
+    # Trailing bar: earlier work only (for 2-100, EARLIER) or open (for 101-200 / 201-300, OPEN).
     if open_n > 0:
         if is_m100:
             ax.bar(left, 1.0, width=open_n, align="edge", color=EARLIER, edgecolor=INK,
@@ -360,8 +360,8 @@ def draw_method_bar(paths, m1, m2, done_upto, path_out):
 
     if is_m100:
         xlabel = f"bins (fibers) with {m1} ≤ m ≤ {m2}"
-        title = (f"{m1} ≤ m ≤ {m2}: {settled:,} of {total:,} bins re-proved here by method; "
-                 f"{open_n:,} settled by earlier work only (Cipollini)")
+        title = (f"{m1} ≤ m ≤ {m2}: {settled:,} of {total:,} bins re-proved here by method"
+                 + (f"; {open_n:,} settled by earlier work only" if open_n else ""))
     elif todo > 0:
         xlabel = f"computed bins (fibers) with {m1} ≤ m ≤ {done_upto} (of {total + todo:,} in {m1}–{m2})"
         title = (f"{m1} ≤ m ≤ {done_upto} (of {m1}–{m2}): {settled:,} of {total:,} shown empty by method; "
