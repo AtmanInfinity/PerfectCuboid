@@ -121,6 +121,8 @@ In any brick with whole-number face diagonals, some side is a multiple of 9.
 
 **Files:** [`lean/PerfectCuboid/EulerBrickCore.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/EulerBrickCore.lean), [`lean/PerfectCuboid/Nine.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/Nine.lean)
 
+**Submitted to:** <https://github.com/google-deepmind/formal-conjectures/pull/13221>
+
 ## R-004: Every primitive Euler brick has an edge divisible by 16
 
 In any brick with whole-number face diagonals and no common factor, some side is a multiple of 16.
@@ -138,6 +140,8 @@ In any brick with whole-number face diagonals and no common factor, some side is
 **Scope:** Classical results. Comparable Lean 4 formalizations already exist in yachi/lean-playground (GitHub, pull requests #3 and #5, October 2026); ours were written independently.
 
 **Files:** [`lean/PerfectCuboid/Sixteen.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/Sixteen.lean)
+
+**Submitted to:** <https://github.com/google-deepmind/formal-conjectures/pull/13221>
 
 ## R-005: Divisibility conditions for perfect cuboids: 7, 13, 17, 19, 29, 37
 
@@ -157,11 +161,13 @@ Any perfect cuboid would need sides (or diagonals) that are multiples of several
 
 **Checked by:** ChatGPT (OpenAI), model 6 Luna, reasoning Extra High: Review at 23acb70: Compared the original and split definitions and theorem statements, built all of Lean and printed the theorem axioms.. Outcome: confirmed.
 
-**Scope:** Classical results. Comparable Lean 4 formalizations already exist in yachi/lean-playground (GitHub, pull requests #3 and #5, October 2026); ours were written independently. Of these conditions, the formal-conjectures pull request carries those for 7, 13 and 19 (with the Euler-brick conditions of R-002); the conditions for 17, 29 and 37 are in this repository only.
+**Scope:** Classical results. Comparable Lean 4 formalizations already exist in yachi/lean-playground (GitHub, pull requests #3 and #5, October 2026); ours were written independently. Of these conditions, the formal-conjectures pull request carries those for 7, 13 and 19 (with the Euler-brick conditions of R-002); the conditions for 17, 29 and 37 are submitted in formal-conjectures pull request 13221.
 
 **Files:** [`lean/PerfectCuboid/Div3.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/Div3.lean), [`lean/PerfectCuboid/Div5.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/Div5.lean), [`lean/PerfectCuboid/Div7.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/Div7.lean), [`lean/PerfectCuboid/Div11.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/Div11.lean), [`lean/PerfectCuboid/Div13.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/Div13.lean), [`lean/PerfectCuboid/Div17.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/Div17.lean), [`lean/PerfectCuboid/Div19.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/Div19.lean), [`lean/PerfectCuboid/Div29.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/Div29.lean), [`lean/PerfectCuboid/Div37.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/Div37.lean)
 
 **Published in:** <https://github.com/google-deepmind/formal-conjectures/pull/10686>
+
+**Submitted to:** <https://github.com/google-deepmind/formal-conjectures/pull/13221>
 
 ## R-006: Korec: the space diagonal has no prime factor of the form 4k+3
 
@@ -180,6 +186,8 @@ If a perfect cuboid exists, its space diagonal can only be built from primes lik
 **Scope:** Classical results. Comparable Lean 4 formalizations already exist in yachi/lean-playground (GitHub, pull requests #3, #5 and #18, October 2026); ours were written independently.
 
 **Files:** [`lean/PerfectCuboid/Korec.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/Korec.lean)
+
+**Submitted to:** <https://github.com/google-deepmind/formal-conjectures/pull/13221>
 
 ## R-007: All primitive Euler bricks with odd edge below one million; none is perfect
 

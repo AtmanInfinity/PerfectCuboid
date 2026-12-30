@@ -66,8 +66,9 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
   releases (commitlint 19.2.1, lychee 0.25.0), and the SBOM records each pinned version.
 - The review prompt names every pinned version (Python and its packages, PARI/GP, Lean and Mathlib),
   which `tools/make_review_package.py` reads from the pin files.
-- `R-005` says where it is published: the formal-conjectures pull request carries the conditions for
-  7, 13 and 19, and those for 17, 29 and 37 are in this repository only.
+- `R-005` says where it is published: the merged formal-conjectures pull request carries the
+  conditions for 7, 13 and 19; those for 17, 29 and 37, and `R-003`, `R-004` and `R-006`, are
+  submitted in pull request 13221.
 - The README and census page footnotes describe Cycle 30, and `R-047` is listed with the `2–100`
   results.
 - `sutherland2026bsd` cites the verification page itself rather than a second-hand report, and
