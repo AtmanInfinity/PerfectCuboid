@@ -151,6 +151,11 @@
       "rdfs:label": "Google Antigravity, model Orchestrator Gemini Neon, reasoning High"
     },
     {
+      "@id": "pc:agent/lean-4-37-0-kernel-with-the-pinned-mathlib-lake-build",
+      "@type": "prov:SoftwareAgent",
+      "rdfs:label": "Lean 4.37.0 kernel with the pinned Mathlib (lake build)"
+    },
+    {
       "@id": "pc:software/cypari2",
       "@type": "prov:SoftwareAgent",
       "rdfs:label": "cypari2 2.2.9",
@@ -2503,7 +2508,7 @@
       "rdfs:label": "lean/PerfectCuboid/CoveringExclusions.lean",
       "pc:kind": "lean",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/lean/PerfectCuboid/CoveringExclusions.lean",
-      "pc:sha256": "663cf2b2f84888d2a4abdbad3db4e2d827c18daaeb8228554b86c760f069b32e"
+      "pc:sha256": "fc5f607448fd0b00d2877d599f4d822385fcf37816b5d70e594e6ce94dbe6b7b"
     },
     {
       "@id": "pc:file/lean/PerfectCuboid/CurveEquivalences.lean",
@@ -2511,7 +2516,7 @@
       "rdfs:label": "lean/PerfectCuboid/CurveEquivalences.lean",
       "pc:kind": "lean",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/lean/PerfectCuboid/CurveEquivalences.lean",
-      "pc:sha256": "a54fe17436fb16d81a592b108ef65ac9849fab10a3404a2f71f7d13984366b8b"
+      "pc:sha256": "2d02be09515dc6aa9857420e05e489bcff7a0746776d0c3b60feee771f4cdc00"
     },
     {
       "@id": "pc:file/lean/PerfectCuboid/Div11.lean",
@@ -2519,7 +2524,7 @@
       "rdfs:label": "lean/PerfectCuboid/Div11.lean",
       "pc:kind": "lean",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/lean/PerfectCuboid/Div11.lean",
-      "pc:sha256": "57119a5d99b6da79a7ac324dbd0805860854cb577479cd949fb79e78f295bb31"
+      "pc:sha256": "608743c1bbeae31d728779cfecd0535d27326a1ecd468a123f181f40cdd6c195"
     },
     {
       "@id": "pc:file/lean/PerfectCuboid/Div13.lean",
@@ -2527,7 +2532,7 @@
       "rdfs:label": "lean/PerfectCuboid/Div13.lean",
       "pc:kind": "lean",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/lean/PerfectCuboid/Div13.lean",
-      "pc:sha256": "4f43037ff994245af4cef2afd7d8c2816bece27600d71f293eda937f6e571c66"
+      "pc:sha256": "17af9c2756234eddc1a645992c1f10d18535570287f5abe8f5e0657d9589993e"
     },
     {
       "@id": "pc:file/lean/PerfectCuboid/Div17.lean",
@@ -2535,7 +2540,7 @@
       "rdfs:label": "lean/PerfectCuboid/Div17.lean",
       "pc:kind": "lean",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/lean/PerfectCuboid/Div17.lean",
-      "pc:sha256": "2ef6959269be6eb592368f8fc52a7b47bebf3ca4e1e0fa07a0d4c0f94bd49f51"
+      "pc:sha256": "ee125f353e6e3c43e9223cbdaf812fb39687d1b4ae595723aaf0044a344a8f51"
     },
     {
       "@id": "pc:file/lean/PerfectCuboid/Div19.lean",
@@ -2543,7 +2548,7 @@
       "rdfs:label": "lean/PerfectCuboid/Div19.lean",
       "pc:kind": "lean",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/lean/PerfectCuboid/Div19.lean",
-      "pc:sha256": "eb98d3b0814785f02a9ae1011df274df79ed9a87bddba37c038a184640662d71"
+      "pc:sha256": "c0d6aafc39018919108252c43a9ef87dfb19fdb303fca0eee2d80c802ec40ef9"
     },
     {
       "@id": "pc:file/lean/PerfectCuboid/Div29.lean",
@@ -2551,7 +2556,7 @@
       "rdfs:label": "lean/PerfectCuboid/Div29.lean",
       "pc:kind": "lean",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/lean/PerfectCuboid/Div29.lean",
-      "pc:sha256": "7648801abf44934117c7eb10ee02d88dd9213066908a7a9d4202cd98fc48796c"
+      "pc:sha256": "2376d1a567b32f9250b240d6902c9275ae6c9a475ad52b39d1335df4f477bd16"
     },
     {
       "@id": "pc:file/lean/PerfectCuboid/Div3.lean",
@@ -2559,7 +2564,7 @@
       "rdfs:label": "lean/PerfectCuboid/Div3.lean",
       "pc:kind": "lean",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/lean/PerfectCuboid/Div3.lean",
-      "pc:sha256": "b20d476731216370d8677391ea9abbf81c0439cdb5d21acc2de251d96c225124"
+      "pc:sha256": "4ae349bc2ecdaf0b16a5a543ea75d6252a93a4fdcdc5ba744783e824e454676a"
     },
     {
       "@id": "pc:file/lean/PerfectCuboid/Div37.lean",
@@ -2567,7 +2572,7 @@
       "rdfs:label": "lean/PerfectCuboid/Div37.lean",
       "pc:kind": "lean",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/lean/PerfectCuboid/Div37.lean",
-      "pc:sha256": "f611d3de486f4acc233792824b2ccda96e605e8608f1e08bfbfad8e2c6299618"
+      "pc:sha256": "773fa1459966599ae69230c03e61a17f1b987077d9e87228e3630ada2007979c"
     },
     {
       "@id": "pc:file/lean/PerfectCuboid/Div5.lean",
@@ -2575,7 +2580,7 @@
       "rdfs:label": "lean/PerfectCuboid/Div5.lean",
       "pc:kind": "lean",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/lean/PerfectCuboid/Div5.lean",
-      "pc:sha256": "9675ab6bd240b464e7f1b72f651229838b7ea5940f33d0d474b22b0475489999"
+      "pc:sha256": "639a4616382bd929199d1c266e841b8aaa40e3b9a97509ad13c8d5b88f1dd6bc"
     },
     {
       "@id": "pc:file/lean/PerfectCuboid/Div7.lean",
@@ -2583,7 +2588,7 @@
       "rdfs:label": "lean/PerfectCuboid/Div7.lean",
       "pc:kind": "lean",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/lean/PerfectCuboid/Div7.lean",
-      "pc:sha256": "426c054520d8e5e48445a3939d450bf9eac4364d5f6ccfab840b97399e21ed70"
+      "pc:sha256": "98ba788955fc878c73d1b0d1a19dd903ef2a45f58c5354e82bbc1682feb8f22a"
     },
     {
       "@id": "pc:file/lean/PerfectCuboid/E2bTorsion.lean",
@@ -2591,7 +2596,7 @@
       "rdfs:label": "lean/PerfectCuboid/E2bTorsion.lean",
       "pc:kind": "lean",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/lean/PerfectCuboid/E2bTorsion.lean",
-      "pc:sha256": "1b74a823b359394b00c27b88ac3bc08971d44dbad05eaf700103804caa7485ca"
+      "pc:sha256": "adbab434306e2f87847c55022a58997d9a4b6d712ff9acfc48e15d6db7dd2f40"
     },
     {
       "@id": "pc:file/lean/PerfectCuboid/EulerBrickCore.lean",
@@ -2599,7 +2604,7 @@
       "rdfs:label": "lean/PerfectCuboid/EulerBrickCore.lean",
       "pc:kind": "lean",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/lean/PerfectCuboid/EulerBrickCore.lean",
-      "pc:sha256": "c49e12fda454cef40871bdfc10743995e6da8b0b5a013d21ed4d71fcaed12a28"
+      "pc:sha256": "551fc3c4e5e43dd8477c22ab290d1d9f85f25e71ed3b886cfe57d48811ab4f1a"
     },
     {
       "@id": "pc:file/lean/PerfectCuboid/FaceExclusion.lean",
@@ -2607,7 +2612,7 @@
       "rdfs:label": "lean/PerfectCuboid/FaceExclusion.lean",
       "pc:kind": "lean",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/lean/PerfectCuboid/FaceExclusion.lean",
-      "pc:sha256": "24c4dcbe5c18e952f2512e8376fe0708de344a7bcdefc25ff265961170a36c72"
+      "pc:sha256": "0a8f55991b8072a8ee3d26c719d50337007c3598768ed49754543ec944d3c027"
     },
     {
       "@id": "pc:file/lean/PerfectCuboid/HalckeBrick.lean",
@@ -2615,7 +2620,7 @@
       "rdfs:label": "lean/PerfectCuboid/HalckeBrick.lean",
       "pc:kind": "lean",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/lean/PerfectCuboid/HalckeBrick.lean",
-      "pc:sha256": "b32b3d45238c9c66bf24918a186372857f4b41eae6a7141f5ae5905835b395ab"
+      "pc:sha256": "f297d4b4274fbaad49266d9d89e89798b44fd40141c812764e8cc634e86ecd34"
     },
     {
       "@id": "pc:file/lean/PerfectCuboid/Korec.lean",
@@ -2623,7 +2628,7 @@
       "rdfs:label": "lean/PerfectCuboid/Korec.lean",
       "pc:kind": "lean",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/lean/PerfectCuboid/Korec.lean",
-      "pc:sha256": "bcf126f83f427940795c34cfff5ce77600b66157dcbddb3147e0f6166d9e7f94"
+      "pc:sha256": "c882707a22e4183111752fd9c7ae3f5bfd8b9f613413dc1379748e5d7173411c"
     },
     {
       "@id": "pc:file/lean/PerfectCuboid/MasterTupleReduction.lean",
@@ -2631,7 +2636,7 @@
       "rdfs:label": "lean/PerfectCuboid/MasterTupleReduction.lean",
       "pc:kind": "lean",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/lean/PerfectCuboid/MasterTupleReduction.lean",
-      "pc:sha256": "92a5977168fffd4d21e811aee0459acfe87bbe359ee9cfd975da2713a8cee04b"
+      "pc:sha256": "2e4aad9dde4b7c41ddf26ff5948c09ccf564eb2b431b35a7e0038cb878706f2c"
     },
     {
       "@id": "pc:file/lean/PerfectCuboid/Nine.lean",
@@ -2639,7 +2644,7 @@
       "rdfs:label": "lean/PerfectCuboid/Nine.lean",
       "pc:kind": "lean",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/lean/PerfectCuboid/Nine.lean",
-      "pc:sha256": "b91615fff80f823a148d1c66f698a716c1b4d964a51b6641ae5b25f04738d469"
+      "pc:sha256": "f23d5468395457c8fdf0d20821d749ebbfd097209cdecb13b8e7d0261633494e"
     },
     {
       "@id": "pc:file/lean/PerfectCuboid/OppositeEdgeCertificates.lean",
@@ -2647,7 +2652,7 @@
       "rdfs:label": "lean/PerfectCuboid/OppositeEdgeCertificates.lean",
       "pc:kind": "lean",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/lean/PerfectCuboid/OppositeEdgeCertificates.lean",
-      "pc:sha256": "2425613d56c3e912a5dc3be9ebd9ea955f3cda5ca3221e2c2650cf98530f39c6"
+      "pc:sha256": "358f64c6166d325e9c73d03a40dafb27715adf984d58ee05bef87861d35b279b"
     },
     {
       "@id": "pc:file/lean/PerfectCuboid/Sixteen.lean",
@@ -2655,7 +2660,7 @@
       "rdfs:label": "lean/PerfectCuboid/Sixteen.lean",
       "pc:kind": "lean",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/lean/PerfectCuboid/Sixteen.lean",
-      "pc:sha256": "dd8b667d61942378931642c4ef3c6099da78313f1c451015d4edfbd0d820077a"
+      "pc:sha256": "78a54bb7c5ca25f73b7074d74f39125bce78403bd28a8bd54e6f09d2160bbf6e"
     },
     {
       "@id": "pc:file/lean/PerfectCuboid/TraceCurve.lean",
@@ -2663,7 +2668,7 @@
       "rdfs:label": "lean/PerfectCuboid/TraceCurve.lean",
       "pc:kind": "lean",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/lean/PerfectCuboid/TraceCurve.lean",
-      "pc:sha256": "30918764e8f80ef568c19bdd7f30facf17104dd5456b2555eb4bf458a1fc0b42"
+      "pc:sha256": "b5460cb9db1560fa9144032a01df277902eaa69eb257b7ef94f9b1dc675d9bff"
     },
     {
       "@id": "pc:file/reports/cycles/cycle-14.md",
@@ -3880,7 +3885,7 @@
       "pc:resultId": "R-001",
       "pc:status": "PROVED-LEAN",
       "pc:novelty": "known",
-      "dct:modified": "2026-12-25",
+      "dct:modified": "2026-12-30",
       "prov:wasGeneratedBy": "pc:activity/cycle-01",
       "prov:wasAttributedTo": [
         "pc:agent/claude-anthropic"
@@ -3896,7 +3901,7 @@
       "pc:resultId": "R-002",
       "pc:status": "PROVED-LEAN",
       "pc:novelty": "known",
-      "dct:modified": "2026-12-25",
+      "dct:modified": "2026-12-30",
       "prov:wasGeneratedBy": "pc:activity/cycle-04",
       "prov:wasAttributedTo": [
         "pc:agent/claude-anthropic"
@@ -4137,7 +4142,7 @@
       "pc:resultId": "R-014",
       "pc:status": "COMPUTATIONAL",
       "pc:novelty": "known",
-      "dct:modified": "2026-12-18",
+      "dct:modified": "2026-12-30",
       "prov:wasGeneratedBy": "pc:activity/cycle-08",
       "prov:wasAttributedTo": [
         "pc:agent/claude-anthropic"
@@ -4875,7 +4880,7 @@
       "pc:resultId": "R-039",
       "pc:status": "PROVED-LEAN",
       "pc:novelty": "known",
-      "dct:modified": "2026-12-25",
+      "dct:modified": "2026-12-30",
       "prov:wasGeneratedBy": "pc:activity/cycle-22",
       "prov:wasAttributedTo": [
         "pc:agent/google-antigravity-model-orchestrator-gemini-neon-reasoning-high"
@@ -4894,7 +4899,7 @@
       "pc:resultId": "R-040",
       "pc:status": "PROVED-LEAN",
       "pc:novelty": "known",
-      "dct:modified": "2026-12-25",
+      "dct:modified": "2026-12-30",
       "prov:wasGeneratedBy": "pc:activity/cycle-22",
       "prov:wasAttributedTo": [
         "pc:agent/google-antigravity-model-orchestrator-gemini-neon-reasoning-high"
@@ -4914,7 +4919,7 @@
       "pc:resultId": "R-041",
       "pc:status": "PROVED-LEAN",
       "pc:novelty": "known",
-      "dct:modified": "2026-12-25",
+      "dct:modified": "2026-12-30",
       "prov:wasGeneratedBy": "pc:activity/cycle-23",
       "prov:wasAttributedTo": [
         "pc:agent/google-antigravity-model-orchestrator-gemini-neon-reasoning-high"
@@ -4965,7 +4970,7 @@
       "pc:resultId": "R-043",
       "pc:status": "PROVED-LEAN",
       "pc:novelty": "known",
-      "dct:modified": "2026-12-25",
+      "dct:modified": "2026-12-30",
       "prov:wasGeneratedBy": "pc:activity/cycle-24",
       "prov:wasAttributedTo": [
         "pc:agent/google-antigravity-model-orchestrator-gemini-neon-reasoning-high"
@@ -5040,7 +5045,7 @@
       "pc:resultId": "R-046",
       "pc:status": "COMPUTATIONAL",
       "pc:novelty": "extension",
-      "dct:modified": "2026-12-26",
+      "dct:modified": "2026-12-30",
       "prov:wasGeneratedBy": "pc:activity/cycle-25",
       "prov:wasAttributedTo": [
         "pc:agent/codex-openai-gpt-6-luna-selector-6-luna-extra-high"
@@ -5399,6 +5404,19 @@
       "pc:outcome": "confirmed"
     },
     {
+      "@id": "pc:activity/check-r-001-02",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #2 of R-001",
+      "prov:wasAssociatedWith": [
+        "pc:agent/lean-4-37-0-kernel-with-the-pinned-mathlib-lake-build"
+      ],
+      "prov:used": [
+        "pc:result/R-001"
+      ],
+      "pc:method": "After the port to the Lean module system (35ff6b2), which changed only file headers, the project was rebuilt and every #print axioms report compared with the one before the port: identical, standard axioms only.",
+      "pc:outcome": "confirmed"
+    },
+    {
       "@id": "pc:activity/check-r-002-01",
       "@type": "prov:Activity",
       "rdfs:label": "Verification #1 of R-002",
@@ -5410,6 +5428,19 @@
         "pc:file/reports/reviews/2026-12-18T1543-antigravity-independent-review/REPORT.md"
       ],
       "pc:method": "Verified evidence SHA-256, read lean/PerfectCuboid/EulerBrickCore.lean, confirmed theorem statements match the ledger claim, and kernel-checked with Lean 4.37.0 lake build",
+      "pc:outcome": "confirmed"
+    },
+    {
+      "@id": "pc:activity/check-r-002-02",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #2 of R-002",
+      "prov:wasAssociatedWith": [
+        "pc:agent/lean-4-37-0-kernel-with-the-pinned-mathlib-lake-build"
+      ],
+      "prov:used": [
+        "pc:result/R-002"
+      ],
+      "pc:method": "After the port to the Lean module system (35ff6b2), which changed only file headers, the project was rebuilt and every #print axioms report compared with the one before the port: identical, standard axioms only.",
       "pc:outcome": "confirmed"
     },
     {
@@ -5427,6 +5458,19 @@
       "pc:outcome": "confirmed"
     },
     {
+      "@id": "pc:activity/check-r-003-02",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #2 of R-003",
+      "prov:wasAssociatedWith": [
+        "pc:agent/lean-4-37-0-kernel-with-the-pinned-mathlib-lake-build"
+      ],
+      "prov:used": [
+        "pc:result/R-003"
+      ],
+      "pc:method": "After the port to the Lean module system (35ff6b2), which changed only file headers, the project was rebuilt and every #print axioms report compared with the one before the port: identical, standard axioms only.",
+      "pc:outcome": "confirmed"
+    },
+    {
       "@id": "pc:activity/check-r-004-01",
       "@type": "prov:Activity",
       "rdfs:label": "Verification #1 of R-004",
@@ -5438,6 +5482,19 @@
         "pc:file/reports/reviews/2026-12-18T1543-antigravity-independent-review/REPORT.md"
       ],
       "pc:method": "Verified evidence SHA-256, read lean/PerfectCuboid/Sixteen.lean, confirmed primitive Euler brick and cuboid theorem statements, and kernel-checked with Lean 4.37.0 lake build",
+      "pc:outcome": "confirmed"
+    },
+    {
+      "@id": "pc:activity/check-r-004-02",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #2 of R-004",
+      "prov:wasAssociatedWith": [
+        "pc:agent/lean-4-37-0-kernel-with-the-pinned-mathlib-lake-build"
+      ],
+      "prov:used": [
+        "pc:result/R-004"
+      ],
+      "pc:method": "After the port to the Lean module system (35ff6b2), which changed only file headers, the project was rebuilt and every #print axioms report compared with the one before the port: identical, standard axioms only.",
       "pc:outcome": "confirmed"
     },
     {
@@ -5483,6 +5540,19 @@
       "pc:outcome": "confirmed"
     },
     {
+      "@id": "pc:activity/check-r-005-04",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #4 of R-005",
+      "prov:wasAssociatedWith": [
+        "pc:agent/lean-4-37-0-kernel-with-the-pinned-mathlib-lake-build"
+      ],
+      "prov:used": [
+        "pc:result/R-005"
+      ],
+      "pc:method": "After the port to the Lean module system (35ff6b2), which changed only file headers, the project was rebuilt and every #print axioms report compared with the one before the port: identical, standard axioms only.",
+      "pc:outcome": "confirmed"
+    },
+    {
       "@id": "pc:activity/check-r-006-01",
       "@type": "prov:Activity",
       "rdfs:label": "Verification #1 of R-006",
@@ -5494,6 +5564,19 @@
         "pc:file/reports/reviews/2026-12-18T1543-antigravity-independent-review/REPORT.md"
       ],
       "pc:method": "Verified evidence SHA-256, read lean/PerfectCuboid/Korec.lean, confirmed korec_space_diagonal matches the ledger claim, and kernel-checked with Lean 4.37.0 and Mathlib commit 863b4fa6ef1ceaa4cc239a10006b71955bb73dcd",
+      "pc:outcome": "confirmed"
+    },
+    {
+      "@id": "pc:activity/check-r-006-02",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #2 of R-006",
+      "prov:wasAssociatedWith": [
+        "pc:agent/lean-4-37-0-kernel-with-the-pinned-mathlib-lake-build"
+      ],
+      "prov:used": [
+        "pc:result/R-006"
+      ],
+      "pc:method": "After the port to the Lean module system (35ff6b2), which changed only file headers, the project was rebuilt and every #print axioms report compared with the one before the port: identical, standard axioms only.",
       "pc:outcome": "confirmed"
     },
     {
@@ -5966,6 +6049,19 @@
         "pc:file/reports/reviews/2026-12-18T1543-antigravity-independent-review/REPORT.md"
       ],
       "pc:method": "Independently verified the E_2b curve isomorphism to y^2 = x(x+U^4)(x+V^4), all group-law identities for Q_8, 2Q_8, 4Q_8, and T, and the split-cubic 2-descent criterion in SymPy; ran src/e2b_torsion.py; and kernel-checked lean/PerfectCuboid/E2bTorsion.lean with Lean 4.37.0 lake build",
+      "pc:outcome": "confirmed"
+    },
+    {
+      "@id": "pc:activity/check-r-014-05",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #5 of R-014",
+      "prov:wasAssociatedWith": [
+        "pc:agent/lean-4-37-0-kernel-with-the-pinned-mathlib-lake-build"
+      ],
+      "prov:used": [
+        "pc:result/R-014"
+      ],
+      "pc:method": "After the port to the Lean module system (35ff6b2), which changed only file headers, the project was rebuilt and every #print axioms report compared with the one before the port: identical, standard axioms only.",
       "pc:outcome": "confirmed"
     },
     {
@@ -7004,6 +7100,19 @@
       "pc:outcome": "confirmed"
     },
     {
+      "@id": "pc:activity/check-r-039-03",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #3 of R-039",
+      "prov:wasAssociatedWith": [
+        "pc:agent/lean-4-37-0-kernel-with-the-pinned-mathlib-lake-build"
+      ],
+      "prov:used": [
+        "pc:result/R-039"
+      ],
+      "pc:method": "After the port to the Lean module system (35ff6b2), which changed only file headers, the project was rebuilt and every #print axioms report compared with the one before the port: identical, standard axioms only.",
+      "pc:outcome": "confirmed"
+    },
+    {
       "@id": "pc:activity/check-r-040-01",
       "@type": "prov:Activity",
       "rdfs:label": "Verification #1 of R-040",
@@ -7032,6 +7141,19 @@
       "pc:outcome": "confirmed"
     },
     {
+      "@id": "pc:activity/check-r-040-03",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #3 of R-040",
+      "prov:wasAssociatedWith": [
+        "pc:agent/lean-4-37-0-kernel-with-the-pinned-mathlib-lake-build"
+      ],
+      "prov:used": [
+        "pc:result/R-040"
+      ],
+      "pc:method": "After the port to the Lean module system (35ff6b2), which changed only file headers, the project was rebuilt and every #print axioms report compared with the one before the port: identical, standard axioms only.",
+      "pc:outcome": "confirmed"
+    },
+    {
       "@id": "pc:activity/check-r-041-01",
       "@type": "prov:Activity",
       "rdfs:label": "Verification #1 of R-041",
@@ -7057,6 +7179,19 @@
         "pc:file/reports/reviews/2026-12-27T0038-chatgpt-review-r037-r046/REPORT.md"
       ],
       "pc:method": "Review of 045a7a2: CoveringExclusions.lean built; seven axiom reports, standard axioms only.",
+      "pc:outcome": "confirmed"
+    },
+    {
+      "@id": "pc:activity/check-r-041-03",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #3 of R-041",
+      "prov:wasAssociatedWith": [
+        "pc:agent/lean-4-37-0-kernel-with-the-pinned-mathlib-lake-build"
+      ],
+      "prov:used": [
+        "pc:result/R-041"
+      ],
+      "pc:method": "After the port to the Lean module system (35ff6b2), which changed only file headers, the project was rebuilt and every #print axioms report compared with the one before the port: identical, standard axioms only.",
       "pc:outcome": "confirmed"
     },
     {
@@ -7113,6 +7248,19 @@
         "pc:file/reports/reviews/2026-12-27T0038-chatgpt-review-r037-r046/REPORT.md"
       ],
       "pc:method": "Review of 045a7a2: TraceCurve.lean built; 21 axiom printouts, standard axioms only.",
+      "pc:outcome": "confirmed"
+    },
+    {
+      "@id": "pc:activity/check-r-043-03",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #3 of R-043",
+      "prov:wasAssociatedWith": [
+        "pc:agent/lean-4-37-0-kernel-with-the-pinned-mathlib-lake-build"
+      ],
+      "prov:used": [
+        "pc:result/R-043"
+      ],
+      "pc:method": "After the port to the Lean module system (35ff6b2), which changed only file headers, the project was rebuilt and every #print axioms report compared with the one before the port: identical, standard axioms only.",
       "pc:outcome": "confirmed"
     },
     {
@@ -7295,6 +7443,19 @@
         "pc:file/reports/reviews/2026-12-28T0328-claude-review-r005-r046-package/REPORT.md"
       ],
       "pc:method": "Review of the package at 58ea256: rank 0 and torsion 8 recomputed independently on the eight ratios; the reduction checked symbolically.",
+      "pc:outcome": "confirmed"
+    },
+    {
+      "@id": "pc:activity/check-r-046-06",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #6 of R-046",
+      "prov:wasAssociatedWith": [
+        "pc:agent/lean-4-37-0-kernel-with-the-pinned-mathlib-lake-build"
+      ],
+      "prov:used": [
+        "pc:result/R-046"
+      ],
+      "pc:method": "After the port to the Lean module system (35ff6b2), which changed only file headers, the project was rebuilt and every #print axioms report compared with the one before the port: identical, standard axioms only.",
       "pc:outcome": "confirmed"
     },
     {

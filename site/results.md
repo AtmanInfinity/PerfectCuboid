@@ -77,6 +77,8 @@ The oldest known Euler brick (Halcke, 1719) has whole-number face diagonals, but
 
 **Checked by:** Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode): Verified ledger evidence SHA-256, read lean/PerfectCuboid/HalckeBrick.lean, and compiled the full Lean 4.37.0 project from scratch with lake build (checking #print axioms output). Outcome: confirmed.
 
+**Checked by:** Lean 4.37.0 kernel with the pinned Mathlib (lake build): After the port to the Lean module system (35ff6b2), which changed only file headers, the project was rebuilt and every #print axioms report compared with the one before the port: identical, standard axioms only.. Outcome: confirmed.
+
 **Scope:** Classical results. Comparable Lean 4 formalizations already exist in yachi/lean-playground (GitHub, pull requests #3 and #5, October 2026); ours were written independently.
 
 **Files:** [`lean/PerfectCuboid/HalckeBrick.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/HalckeBrick.lean)
@@ -96,6 +98,8 @@ In any brick with whole-number face diagonals, two sides are multiples of 3, one
 **Produced by:** Claude (Anthropic)
 
 **Checked by:** Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode): Verified evidence SHA-256, read lean/PerfectCuboid/EulerBrickCore.lean, confirmed theorem statements match the ledger claim, and kernel-checked with Lean 4.37.0 lake build. Outcome: confirmed.
+
+**Checked by:** Lean 4.37.0 kernel with the pinned Mathlib (lake build): After the port to the Lean module system (35ff6b2), which changed only file headers, the project was rebuilt and every #print axioms report compared with the one before the port: identical, standard axioms only.. Outcome: confirmed.
 
 **Scope:** Classical results. Comparable Lean 4 formalizations already exist in yachi/lean-playground (GitHub, pull requests #3 and #5, October 2026); ours were written independently.
 
@@ -117,6 +121,8 @@ In any brick with whole-number face diagonals, some side is a multiple of 9.
 
 **Checked by:** Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode): Verified evidence SHA-256s, read lean/PerfectCuboid/EulerBrickCore.lean and lean/PerfectCuboid/Nine.lean, confirmed theorem statements, and kernel-checked with Lean 4.37.0 lake build. Outcome: confirmed.
 
+**Checked by:** Lean 4.37.0 kernel with the pinned Mathlib (lake build): After the port to the Lean module system (35ff6b2), which changed only file headers, the project was rebuilt and every #print axioms report compared with the one before the port: identical, standard axioms only.. Outcome: confirmed.
+
 **Scope:** Classical results. Comparable Lean 4 formalizations already exist in yachi/lean-playground (GitHub, pull requests #3 and #5, October 2026); ours were written independently.
 
 **Files:** [`lean/PerfectCuboid/EulerBrickCore.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/EulerBrickCore.lean), [`lean/PerfectCuboid/Nine.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/Nine.lean)
@@ -136,6 +142,8 @@ In any brick with whole-number face diagonals and no common factor, some side is
 **Produced by:** Claude (Anthropic)
 
 **Checked by:** Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode): Verified evidence SHA-256, read lean/PerfectCuboid/Sixteen.lean, confirmed primitive Euler brick and cuboid theorem statements, and kernel-checked with Lean 4.37.0 lake build. Outcome: confirmed.
+
+**Checked by:** Lean 4.37.0 kernel with the pinned Mathlib (lake build): After the port to the Lean module system (35ff6b2), which changed only file headers, the project was rebuilt and every #print axioms report compared with the one before the port: identical, standard axioms only.. Outcome: confirmed.
 
 **Scope:** Classical results. Comparable Lean 4 formalizations already exist in yachi/lean-playground (GitHub, pull requests #3 and #5, October 2026); ours were written independently.
 
@@ -161,6 +169,8 @@ Any perfect cuboid would need sides (or diagonals) that are multiples of several
 
 **Checked by:** ChatGPT (OpenAI), model 6 Luna, reasoning Extra High: Review at 23acb70: Compared the original and split definitions and theorem statements, built all of Lean and printed the theorem axioms.. Outcome: confirmed.
 
+**Checked by:** Lean 4.37.0 kernel with the pinned Mathlib (lake build): After the port to the Lean module system (35ff6b2), which changed only file headers, the project was rebuilt and every #print axioms report compared with the one before the port: identical, standard axioms only.. Outcome: confirmed.
+
 **Scope:** Classical results. Comparable Lean 4 formalizations already exist in yachi/lean-playground (GitHub, pull requests #3 and #5, October 2026); ours were written independently. Of these conditions, the formal-conjectures pull request carries those for 7, 13 and 19 (with the Euler-brick conditions of R-002); the conditions for 17, 29 and 37 are submitted in formal-conjectures pull request 13221.
 
 **Files:** [`lean/PerfectCuboid/Div3.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/Div3.lean), [`lean/PerfectCuboid/Div5.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/Div5.lean), [`lean/PerfectCuboid/Div7.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/Div7.lean), [`lean/PerfectCuboid/Div11.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/Div11.lean), [`lean/PerfectCuboid/Div13.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/Div13.lean), [`lean/PerfectCuboid/Div17.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/Div17.lean), [`lean/PerfectCuboid/Div19.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/Div19.lean), [`lean/PerfectCuboid/Div29.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/Div29.lean), [`lean/PerfectCuboid/Div37.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/Div37.lean)
@@ -182,6 +192,8 @@ If a perfect cuboid exists, its space diagonal can only be built from primes lik
 **Produced by:** Claude (Anthropic)
 
 **Checked by:** Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode): Verified evidence SHA-256, read lean/PerfectCuboid/Korec.lean, confirmed korec_space_diagonal matches the ledger claim, and kernel-checked with Lean 4.37.0 and Mathlib commit 863b4fa6ef1ceaa4cc239a10006b71955bb73dcd. Outcome: confirmed.
+
+**Checked by:** Lean 4.37.0 kernel with the pinned Mathlib (lake build): After the port to the Lean module system (35ff6b2), which changed only file headers, the project was rebuilt and every #print axioms report compared with the one before the port: identical, standard axioms only.. Outcome: confirmed.
 
 **Scope:** Classical results. Comparable Lean 4 formalizations already exist in yachi/lean-playground (GitHub, pull requests #3, #5 and #18, October 2026); ours were written independently.
 
@@ -394,6 +406,8 @@ A known fact (Ono 1996, Kubert 1976; used for cuboids by de Grey, Gibbs and Helm
 **Checked by:** ChatGPT (OpenAI), Codex agent, model 6 Luna, reasoning Extra high: Verified the polynomial identities with SymPy and the supplied symbolic script, then applied the split-cubic descent criterion and Mazur torsion classification.. Outcome: confirmed.
 
 **Checked by:** Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode): Independently verified the E_2b curve isomorphism to y^2 = x(x+U^4)(x+V^4), all group-law identities for Q_8, 2Q_8, 4Q_8, and T, and the split-cubic 2-descent criterion in SymPy; ran src/e2b_torsion.py; and kernel-checked lean/PerfectCuboid/E2bTorsion.lean with Lean 4.37.0 lake build. Outcome: confirmed.
+
+**Checked by:** Lean 4.37.0 kernel with the pinned Mathlib (lake build): After the port to the Lean module system (35ff6b2), which changed only file headers, the project was rebuilt and every #print axioms report compared with the one before the port: identical, standard axioms only.. Outcome: confirmed.
 
 **Scope:** Known: torsion by Ono (Acta Arith. 1996) and Kubert (1976), see also Halbeisen–Hungerbühler arXiv:2101.08163; exclusion criterion is de Grey–Gibbs–Helm EF2 (arXiv:2401.06784, Thm 1); formalized in yachi/lean-playground PR #27. See reports/literature/2026-12-17-novelty-review-r012-r014.md.
 
@@ -991,6 +1005,8 @@ A computer-checked proof in Lean 4 shows that every perfect cuboid scales to a p
 
 **Checked by:** ChatGPT (OpenAI), model 6 Luna, reasoning Extra High: Review of 045a7a2: MasterTupleReduction.lean built with the pinned Lean and Mathlib; only standard axioms.. Outcome: confirmed.
 
+**Checked by:** Lean 4.37.0 kernel with the pinned Mathlib (lake build): After the port to the Lean module system (35ff6b2), which changed only file headers, the project was rebuilt and every #print axioms report compared with the one before the port: identical, standard axioms only.. Outcome: confirmed.
+
 **Scope:** Classical parametrization of primitive Pythagorean triples sharing an odd leg, stated as Theorem 2.4 and Lemma 2.5 in [peschmann2026b]. Formalized here in Lean 4.37.0 (Mathlib 863b4fa) with zero sorry and standard axioms only; cross-checked on all 416 primitive Euler bricks with odd edge below 10^6.
 
 **Files:** [`lean/PerfectCuboid/MasterTupleReduction.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/MasterTupleReduction.lean), [`tests/test_golden_library_pilots.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/tests/test_golden_library_pilots.py), [`reports/literature/2026-12-25-peschmann-2604-28072-audit.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/reports/literature/2026-12-25-peschmann-2604-28072-audit.md), [`reports/cycles/cycle-22.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/reports/cycles/cycle-22.md)
@@ -1011,6 +1027,8 @@ Computer-checked Lean 4 proofs establish the exact algebraic maps linking a perf
 
 **Checked by:** ChatGPT (OpenAI), model 6 Luna, reasoning Extra High: Review of 045a7a2: FaceExclusion.lean and CurveEquivalences.lean built; only standard axioms.. Outcome: confirmed.
 
+**Checked by:** Lean 4.37.0 kernel with the pinned Mathlib (lake build): After the port to the Lean module system (35ff6b2), which changed only file headers, the project was rebuilt and every #print axioms report compared with the one before the port: identical, standard axioms only.. Outcome: confirmed.
+
 **Scope:** Classical algebraic reductions of docs/math/face-exclusion.md and [degrey2024] §7.1.3, plus exact symbolic equivalences with [peschmann2026b]'s E_3 and E_uV. Per-fiber rank/torsion certifications (PARI 2-descent, L(E, 1) != 0, Mazur's theorem) remain outside the Lean kernel.
 
 **Files:** [`lean/PerfectCuboid/FaceExclusion.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/FaceExclusion.lean), [`lean/PerfectCuboid/CurveEquivalences.lean`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/lean/PerfectCuboid/CurveEquivalences.lean), [`tests/test_golden_library_pilots.py`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/tests/test_golden_library_pilots.py), [`docs/math/face-exclusion.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/docs/math/face-exclusion.md), [`reports/cycles/cycle-22.md`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/reports/cycles/cycle-22.md)
@@ -1030,6 +1048,8 @@ A computer-checked Lean 4 proof verifies the Gaussian-rational identity that rul
 **Checked by:** Google Antigravity, model Orchestrator Gemini Neon, reasoning High: Lean 4.37.0 lake build and standalone lake env lean (#print axioms: only propext, Classical.choice, Quot.sound); tests/test_golden_library_pilots.py (E_pm -> C_pm and torsion checks across 4 fibers, Mutation 6 dropping V > 0, static Lean auditor hygiene check). Outcome: consistent (not an independent review).
 
 **Checked by:** ChatGPT (OpenAI), model 6 Luna, reasoning Extra High: Review of 045a7a2: CoveringExclusions.lean built; seven axiom reports, standard axioms only.. Outcome: confirmed.
+
+**Checked by:** Lean 4.37.0 kernel with the pinned Mathlib (lake build): After the port to the Lean module system (35ff6b2), which changed only file headers, the project was rebuilt and every #print axioms report compared with the one before the port: identical, standard axioms only.. Outcome: confirmed.
 
 **Scope:** Algebraic core of docs/math/covering-exclusions.md Sections 3 and 4.1. Kernel-checked in Lean 4.37.0 (Mathlib 863b4fa) with zero sorry and standard axioms only. The classical rank-0 structure of E_0(Q(i)) and per-fiber 2-Selmer/rank-0 certifications remain outside the Lean kernel.
 
@@ -1072,6 +1092,8 @@ A computer-checked Lean 4 proof verifies the algebraic trace-curve equations, th
 **Checked by:** Google Antigravity, model Orchestrator Gemini Neon, reasoning High: Lean 4.37.0 lake build (4,225 jobs) and #print axioms on all 14 public theorems (only propext, Classical.choice, Quot.sound); tests/test_golden_library_pilots.py (exact PARI twist match on E_tr and E_tr^{(-1)}, Mutation 7 catching untwisted R-017..R-019 model, 5-file Lean auditor check). Outcome: consistent (not an independent review).
 
 **Checked by:** ChatGPT (OpenAI), model 6 Luna, reasoning Extra High: Review of 045a7a2: TraceCurve.lean built; 21 axiom printouts, standard axioms only.. Outcome: confirmed.
+
+**Checked by:** Lean 4.37.0 kernel with the pinned Mathlib (lake build): After the port to the Lean module system (35ff6b2), which changed only file headers, the project was rebuilt and every #print axioms report compared with the one before the port: identical, standard axioms only.. Outcome: confirmed.
 
 **Scope:** Algebraic core of docs/math/covering-exclusions.md Section 4.2. Kernel-checked in Lean 4.37.0 (Mathlib 863b4fa) with zero sorry and standard axioms only. Fermat right-triangle theorem (Case 4 final step) and per-fiber 2-Selmer/rank-0 certifications remain outside the Lean kernel.
 
@@ -1152,6 +1174,8 @@ An independent check using a different way of slicing the cuboid equations prove
 **Checked by:** ChatGPT (OpenAI), model 6 Luna, reasoning Extra High: Review of the corrections at a6723e3: the 11 certificates replayed by a separate integer implementation, PARI rank [0,0] and torsion 8 on the eight ratios, the two generators confirmed as a full basis by mwrank 20250122, OppositeEdgeCertificates.lean built.. Outcome: confirmed.
 
 **Checked by:** Claude (Anthropic), model Claude Opus 5.5 (claude-opus-5-5[1m]), effort high, a Claude Duet task thread (cross-review of the other model's package): Review of the package at 58ea256: rank 0 and torsion 8 recomputed independently on the eight ratios; the reduction checked symbolically.. Outcome: confirmed.
+
+**Checked by:** Lean 4.37.0 kernel with the pinned Mathlib (lake build): After the port to the Lean module system (35ff6b2), which changed only file headers, the project was rebuilt and every #print axioms report compared with the one before the port: identical, standard axioms only.. Outcome: confirmed.
 
 **Scope:** The projection c^2+d^2=g^2 is classified in [stolltesta2010, Sec. 5]; E_{H,K,L} is the negative quadratic twist of the pair curve E_{KL} (R-040), isomorphic over Q to E_{UW}^{(-1)} on 6 of the 8 ratios and 2-isogenous to E_{UW} on 3:4:5 and 5:12:13. The 8 explicit opposite-edge ratio exclusions were not found in the literature searched (reports/literature/2026-12-26-novelty-review-r046.md); no priority is claimed. Closes 0 canonical master-tuple (m, n) fibers.
 

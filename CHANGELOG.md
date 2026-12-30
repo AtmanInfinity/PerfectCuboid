@@ -8,6 +8,12 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 
 ## [Unreleased]
 
+### Changed
+
+- The Lean files in `lean/PerfectCuboid/` use the Lean module system (a `module` header, public
+  imports and a public section). Proofs and axiom reports are unchanged; the evidence checksums of the
+  12 results that cite them were refreshed and the rebuild is recorded in `checked_by`.
+
 ## [0.9.0] - 2026-12-30
 
 ### Added

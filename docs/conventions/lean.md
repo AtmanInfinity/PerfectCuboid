@@ -10,6 +10,9 @@ The Lean project is in `lean/`. It follows the
   theorem. Only `propext`, `Classical.choice` and `Quot.sound` are accepted.
 - Each file begins with a docstring giving the statement in words and the source in the
   literature.
+- Each file uses the Lean module system: an ordinary comment may come first, then `module`,
+  `public import` lines, and `@[expose] public section`; module documentation (`/-! ... -/`) goes
+  after the header. The registry Palomar requires this of every `.lean` file in a repository.
 - Shared definitions live in one module and are imported, not repeated (work item F-A).
 - Toolchain and Mathlib versions are pinned in `lean/lean-toolchain` and `lean/lakefile.toml`.
 - A proof that depends on a library with other pins lives in its own Lake package in a subfolder
