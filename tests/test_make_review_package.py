@@ -51,6 +51,24 @@ def test_bundle_clone_has_tags_and_origin_main(tmp_path):
     assert _git(snap, "rev-list", "origin/main..HEAD") == head
 
 
+def test_bundle_refs_detached_clone_keeps_origin_main(tmp_path):
+    """A clone with origin/main but no local main (a detached checkout) bundles origin/main."""
+    src = tmp_path / "src"
+    src.mkdir()
+    _git(src, "init", "-q", "-b", "main")
+    _git(src, "config", "user.name", "t")
+    _git(src, "config", "user.email", "t@example.org")
+    _git(src, "config", "core.hooksPath", "/dev/null")
+    (src / "a.txt").write_text("a\n", encoding="utf-8")
+    _git(src, "add", "a.txt")
+    _git(src, "commit", "-q", "-m", "docs: add a")
+    clone = tmp_path / "clone"
+    subprocess.run(["git", "clone", "-q", str(src), str(clone)], check=True, capture_output=True)
+    _git(clone, "checkout", "-q", "--detach")
+    _git(clone, "branch", "-q", "-D", "main")
+    assert bundle_refs(clone) == ["HEAD", "--tags", "refs/remotes/origin/main"]
+
+
 def test_bundle_refs_without_main(tmp_path):
     repo = tmp_path / "repo"
     repo.mkdir()

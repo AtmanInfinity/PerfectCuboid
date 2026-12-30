@@ -71,14 +71,19 @@ def attach(out, paths):
 
 
 def bundle_refs(repo):
-    """Refs for the bundle: HEAD, every tag, and the main branch if there is one.
+    """Refs for the bundle: HEAD, every tag, and the main branch (or, in a detached clone, origin/main).
 
     A clone of the bundle then has the release tags (tools/check_census_sync.py skips the notes of a
     tagged release) and origin/main (tools/check_commits.py checks origin/main..HEAD).
     """
-    has_main = subprocess.run(["git", "-C", str(repo), "rev-parse", "-q", "--verify", "refs/heads/main"],
+    def has(ref):
+        return subprocess.run(["git", "-C", str(repo), "rev-parse", "-q", "--verify", ref],
                               check=False, capture_output=True).returncode == 0
-    return ["HEAD", "--tags"] + (["main"] if has_main else [])
+    if has("refs/heads/main"):
+        return ["HEAD", "--tags", "main"]
+    if has("refs/remotes/origin/main"):        # a detached clone: keep the remote-tracking base
+        return ["HEAD", "--tags", "refs/remotes/origin/main"]
+    return ["HEAD", "--tags"]
 
 
 def main(out_dir, ids):
@@ -97,7 +102,7 @@ def main(out_dir, ids):
     if missing:
         sys.exit(f"unknown ledger ids: {sorted(missing)}")
     files.update(a for a in os.environ.get("EXTRA_FILES", "").split(",") if a)
-    req = {"repository": URL, "commit": sha, "date": time.strftime("%Y-%m-%d"), "claims": claims,
+    req = {"repository": URL, "commit": sha, "date": time.strftime("%Y-%m-%d", time.gmtime()), "claims": claims,
            "files": [{"path": p, "sha256": sha256(p)} for p in sorted(files)],
            "questions": json.loads(os.environ["QUESTIONS"])}
     jsonschema.validate(req, json.loads((REPO / "schemas/review-request.schema.json").read_text(encoding="utf-8")))

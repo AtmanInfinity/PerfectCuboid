@@ -333,4 +333,3 @@ def run_t2_qc_proved(qc, affine_tiers=_AFFINE_TIERS, special_tiers=_SPECIAL_TIER
         return M1, M2, candidates, {"targets": len(targets), "raw_roots": n_roots, "ord_Gp": ord_Gp, "disks": disks}
     finally:
         cs.COMPARE = previous
-
