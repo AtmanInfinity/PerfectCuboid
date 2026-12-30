@@ -1,0 +1,337 @@
+{
+  "reviewer": "ChatGPT (OpenAI)",
+  "model": "6 Luna",
+  "model_version": "not shown",
+  "reasoning_setting": "Extra High",
+  "interface": "ChatGPT Work Mode, agent with code execution",
+  "tools": [
+    "Local shell, Python, Git and file reading",
+    "PARI/GP, cypari2, Lean 4, Mathlib, pytest, SymPy, jsonschema and repository validation tools",
+    "GitHub connector and web search / arXiv reading"
+  ],
+  "date": "2026-12-27",
+  "started": "2026-12-27T11:09:49-05:00",
+  "custom_instructions_or_memory": "Custom instructions and conversation memory were active.",
+  "read_all_files": false,
+  "sources": [
+    {
+      "id": "fisher2015",
+      "title": "Higher descents on an elliptic curve with a rational 2-torsion point",
+      "authors": "Tom Fisher",
+      "year": 2015,
+      "used_for": "Sections 2–4 and 9–10 on higher descent",
+      "venue": "Mathematics of Computation 86 (2017), 2493–2518; preprint 2015",
+      "arxiv": "1509.03234",
+      "doi": "10.1090/mcom/3163",
+      "url": "https://arxiv.org/abs/1509.03234",
+      "urldate": "2026-12-27"
+    },
+    {
+      "id": "fisher2022",
+      "title": "On binary quartics and the Cassels-Tate pairing",
+      "authors": "Tom Fisher",
+      "year": 2022,
+      "used_for": "Theorem 3.1 and Remarks 3.2–3.3",
+      "arxiv": "2208.14977",
+      "url": "https://arxiv.org/abs/2208.14977",
+      "urldate": "2026-12-27"
+    },
+    {
+      "id": "cipollini2026",
+      "title": "Elimination of René Peschmann's 968 Remaining Hard Fibers for the Perfect Cuboid Problem",
+      "authors": "Ricky Cipollini",
+      "year": 2026,
+      "used_for": "Sections 1–4 on bounded master-tuple fibers",
+      "arxiv": "2609.14526",
+      "url": "https://arxiv.org/abs/2609.14526",
+      "urldate": "2026-12-27"
+    },
+    {
+      "id": "peschmann2026",
+      "title": "A torsion-intersection proof of perfect-cuboid nonexistence on 1,072 explicit master-tuple fibers",
+      "authors": "René Peschmann",
+      "year": 2026,
+      "used_for": "Sections 2–4 on master tuples and torsion-intersection methods",
+      "arxiv": "2604.28072",
+      "url": "https://arxiv.org/abs/2604.28072",
+      "urldate": "2026-12-27"
+    },
+    {
+      "id": "atmaninfinity2026",
+      "title": "PerfectCuboid",
+      "authors": "AtmanInfinity and contributors",
+      "year": 2026,
+      "used_for": "Repository code, ledger, conventions, data and Lean statements at the specified commit",
+      "url": "https://github.com/AtmanInfinity/PerfectCuboid/tree/77d93a0b94a9324f70e846a372e9937f2215a55b",
+      "urldate": "2026-12-27",
+      "version": "77d93a0b94a9324f70e846a372e9937f2215a55b"
+    },
+    {
+      "id": "atmaninfinity2026a",
+      "title": "PerfectCuboid",
+      "authors": "AtmanInfinity and contributors",
+      "year": 2026,
+      "used_for": "Repository code, ledger, conventions, data and Lean statements at the specified commit",
+      "url": "https://github.com/AtmanInfinity/PerfectCuboid/tree/045a7a29857ff6e9afad915d9ad99da0fbc721ec",
+      "urldate": "2026-12-27",
+      "version": "045a7a29857ff6e9afad915d9ad99da0fbc721ec"
+    },
+    {
+      "id": "python2026",
+      "title": "Python",
+      "authors": "Python Software Foundation",
+      "year": 2026,
+      "used_for": "Python execution",
+      "url": "https://www.python.org/",
+      "urldate": "2026-12-27",
+      "version": "3.13.18"
+    },
+    {
+      "id": "parigp2026",
+      "title": "PARI/GP",
+      "authors": "PARI/GP developers",
+      "year": 2026,
+      "used_for": "Elliptic curves, local checks and torsion",
+      "url": "https://pari.math.u-bordeaux.fr/",
+      "urldate": "2026-12-27",
+      "version": "2.19.1"
+    },
+    {
+      "id": "defeo2026",
+      "title": "cypari2",
+      "authors": "Luca De Feo, Vincent Delecroix, Jeroen Demeyer, Vincent Klein",
+      "year": 2026,
+      "used_for": "Python interface to PARI",
+      "url": "https://github.com/sagemath/cypari2",
+      "urldate": "2026-12-27",
+      "version": "2.2.9"
+    },
+    {
+      "id": "lean2026",
+      "title": "Lean 4",
+      "authors": "Lean FRO and contributors",
+      "year": 2026,
+      "used_for": "Kernel and axiom checks",
+      "url": "https://github.com/leanprover/lean4",
+      "urldate": "2026-12-27",
+      "version": "4.37.0, 8ace68f13a4e75a6379035dc8cb6366221ca8c1d"
+    },
+    {
+      "id": "mathlib2026",
+      "title": "Mathlib",
+      "authors": "Mathlib community",
+      "year": 2026,
+      "used_for": "Pinned Lean library",
+      "url": "https://github.com/leanprover-community/mathlib4",
+      "urldate": "2026-12-27",
+      "version": "863b4fa6ef1ceaa4cc239a10006b71955bb73dcd"
+    },
+    {
+      "id": "sympy2026",
+      "title": "SymPy",
+      "authors": "SymPy development team",
+      "year": 2026,
+      "used_for": "Symbolic arithmetic",
+      "url": "https://github.com/sympy/sympy",
+      "urldate": "2026-12-27",
+      "version": "1.14.0"
+    },
+    {
+      "id": "pytest2026",
+      "title": "pytest",
+      "authors": "pytest contributors",
+      "year": 2026,
+      "used_for": "Test runner",
+      "url": "https://github.com/pytest-dev/pytest",
+      "urldate": "2026-12-27",
+      "version": "9.1.1"
+    },
+    {
+      "id": "jsonschema2026",
+      "title": "jsonschema",
+      "authors": "Julian Berman and contributors",
+      "year": 2026,
+      "used_for": "Response schema and repository validation",
+      "url": "https://github.com/python-jsonschema/jsonschema",
+      "urldate": "2026-12-27",
+      "version": "4.26.0"
+    },
+    {
+      "id": "git2026",
+      "title": "Git",
+      "authors": "Git contributors",
+      "year": 2026,
+      "used_for": "Git object and history checks",
+      "url": "https://git-scm.com/",
+      "urldate": "2026-12-27",
+      "version": "2.56.1"
+    },
+    {
+      "id": "uv2026",
+      "title": "uv",
+      "authors": "Astral and contributors",
+      "year": 2026,
+      "used_for": "Python environment installation",
+      "url": "https://github.com/astral-sh/uv",
+      "urldate": "2026-12-27",
+      "version": "0.13.15"
+    },
+    {
+      "id": "gcc2026",
+      "title": "GCC",
+      "authors": "GNU Project and contributors",
+      "year": 2026,
+      "used_for": "C compilation",
+      "url": "https://gcc.gnu.org/",
+      "urldate": "2026-12-27",
+      "version": "14.2.0"
+    },
+    {
+      "id": "cremona2026",
+      "title": "eclib / mwrank",
+      "authors": "John Cremona and contributors",
+      "year": 2026,
+      "used_for": "Independent rank-one descent runs",
+      "url": "https://github.com/passagemath/passagemath",
+      "urldate": "2026-12-27",
+      "version": "20250627, via passagemath-eclib 10.8.17"
+    },
+    {
+      "id": "pyyaml2026",
+      "title": "PyYAML",
+      "authors": "Kirill Simonov and contributors",
+      "year": 2026,
+      "used_for": "Workflow YAML parsing",
+      "url": "https://github.com/yaml/pyyaml",
+      "urldate": "2026-12-27",
+      "version": "6.0.3"
+    },
+    {
+      "id": "reuse2026",
+      "title": "reuse",
+      "authors": "Free Software Foundation Europe",
+      "year": 2026,
+      "used_for": "REUSE 3.3 lint",
+      "url": "https://reuse.software/",
+      "urldate": "2026-12-27",
+      "version": "6.3.0"
+    },
+    {
+      "id": "ruff2026",
+      "title": "Ruff",
+      "authors": "Astral Software Inc. and contributors",
+      "year": 2026,
+      "used_for": "Python lint",
+      "url": "https://github.com/astral-sh/ruff",
+      "urldate": "2026-12-27",
+      "version": "0.17.7"
+    },
+    {
+      "id": "frictionless2026",
+      "title": "Frictionless",
+      "authors": "Open Knowledge Foundation and contributors",
+      "year": 2026,
+      "used_for": "Data package validation",
+      "url": "https://github.com/frictionlessdata/frictionless-py",
+      "urldate": "2026-12-27",
+      "version": "5.21.0"
+    },
+    {
+      "id": "pyshacl2026",
+      "title": "pySHACL",
+      "authors": "Ashley Sommer and contributors",
+      "year": 2026,
+      "used_for": "SHACL checks",
+      "url": "https://github.com/RDFLib/pySHACL",
+      "urldate": "2026-12-27",
+      "version": "0.40.2"
+    },
+    {
+      "id": "rdflib2026",
+      "title": "RDFLib",
+      "authors": "Daniel Krech and contributors",
+      "year": 2026,
+      "used_for": "RDF processing",
+      "url": "https://github.com/RDFLib/rdflib",
+      "urldate": "2026-12-27",
+      "version": "7.6.0"
+    },
+    {
+      "id": "roc-validator2026",
+      "title": "RO-Crate Validator",
+      "authors": "Marco Enrico Piras and contributors",
+      "year": 2026,
+      "used_for": "RO-Crate validation",
+      "url": "https://github.com/crs4/rocrate-validator",
+      "urldate": "2026-12-27",
+      "version": "0.14.0"
+    },
+    {
+      "id": "matplotlib2026",
+      "title": "Matplotlib",
+      "authors": "John D. Hunter, Michael Droettboom and contributors",
+      "year": 2026,
+      "used_for": "SVG regeneration",
+      "url": "https://matplotlib.org/",
+      "urldate": "2026-12-27",
+      "version": "3.11.2"
+    },
+    {
+      "id": "sagebrush2026",
+      "title": "Sagebrush",
+      "authors": "SageMath, Inc. and contributors",
+      "year": 2026,
+      "used_for": "Repository optional dependency",
+      "url": "https://github.com/sagemathinc/sagebrush",
+      "urldate": "2026-12-27",
+      "version": "0.10.10"
+    }
+  ],
+  "report": "REPORT.md",
+  "commit": "77d93a0b94a9324f70e846a372e9937f2215a55b",
+  "verdicts": [
+    {
+      "id": "R-044",
+      "verdict": "confirmed",
+      "method": "Replayed both specified covering QC jobs in both comparison modes, re-enumerated bad-prime and q=2 local sets, and checked census rows.",
+      "evidence": [
+        "evidence/compare-results/24-64-49.json",
+        "evidence/compare-results/24-67-66.json",
+        "evidence/local-results",
+        "data/census/covering_qc_proved_c24_m2_100.csv"
+      ],
+      "prior_work": [
+        "cipollini2026"
+      ],
+      "notes": "Computational reproduction using the project implementation and its mathematical premises. Earlier census exclusions were not all replayed."
+    },
+    {
+      "id": "R-045",
+      "verdict": "confirmed",
+      "method": "Replayed all five jobs in both modes and checked local sets. Verified the three supplied points and 500-saturation in PARI.",
+      "evidence": [
+        "evidence/compare-results",
+        "evidence/local-results",
+        "evidence/generator-repro.json",
+        "data/census/covering_qc_proved_c25_m2_100.csv"
+      ],
+      "prior_work": [
+        "cipollini2026"
+      ],
+      "notes": "Historical Magma point discovery and timings were not reproduced."
+    },
+    {
+      "id": "R-046",
+      "verdict": "confirmed",
+      "method": "Compiled the Lean identities, checked each certificate and finite-field count, and ran PARI rank, torsion and point checks. Repeated rank-one descent with mwrank.",
+      "evidence": [
+        "evidence/ratio-independent.json",
+        "evidence/mwrank.log",
+        "evidence/opposite-lean.log",
+        "data/opposite_edge/"
+      ],
+      "prior_work": [],
+      "notes": "The eight ratios close no whole canonical fibers. Exact historical mwrank version was not available in this run. The final rank-bound-one case remains inconclusive. No priority claim is established."
+    }
+  ]
+}

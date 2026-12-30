@@ -1,0 +1,335 @@
+{
+  "reviewer": "ChatGPT (OpenAI)",
+  "model": "6 Luna",
+  "model_version": "not shown",
+  "reasoning_setting": "Extra High",
+  "interface": "ChatGPT Work mode, agent",
+  "tools": [
+    "file reading",
+    "shell and Python execution",
+    "PARI/GP 2.19.1 via cypari2 2.2.9",
+    "Lean 4 and pinned Mathlib",
+    "pytest, SymPy and jsonschema",
+    "web search and primary-source reading",
+    "Git, GCC and Matplotlib"
+  ],
+  "date": "2026-12-27",
+  "started": "2026-12-27T00:38:33-05:00",
+  "commit": "045a7a29857ff6e9afad915d9ad99da0fbc721ec",
+  "read_all_files": false,
+  "custom_instructions_or_memory": "Custom instructions and memory were active.",
+  "verdicts": [
+    {
+      "id": "R-037",
+      "verdict": "unclear",
+      "method": "Ran test_r037_counts.py and checked the 79/5/43/31 joins, local-set records and generator tests. Did not independently repeat all 43 QC runs or the multi-billion-term sums.",
+      "evidence": [
+        "https://github.com/AtmanInfinity/PerfectCuboid/blob/045a7a29857ff6e9afad915d9ad99da0fbc721ec/tests/test_r037_counts.py",
+        "https://github.com/AtmanInfinity/PerfectCuboid/blob/045a7a29857ff6e9afad915d9ad99da0fbc721ec/data/lvalues/lcert_r037_batch2_m2_100.csv",
+        "https://github.com/AtmanInfinity/PerfectCuboid/blob/045a7a29857ff6e9afad915d9ad99da0fbc721ec/data/census/covering_qc_proved_m2_100.csv"
+      ],
+      "prior_work": [
+        "peschmann2026b",
+        "cipollini2026"
+      ]
+    },
+    {
+      "id": "R-038",
+      "verdict": "unclear",
+      "method": "Ran test_r038_counts.py and exact-bound tests. Three of nine rows are marked certified. The three sums exceed two billion terms each and were not independently re-summed.",
+      "evidence": [
+        "https://github.com/AtmanInfinity/PerfectCuboid/blob/045a7a29857ff6e9afad915d9ad99da0fbc721ec/tests/test_r038_counts.py",
+        "https://github.com/AtmanInfinity/PerfectCuboid/blob/045a7a29857ff6e9afad915d9ad99da0fbc721ec/data/lvalues/lcert_c18_batch6_m151_250.csv",
+        "https://github.com/AtmanInfinity/PerfectCuboid/blob/045a7a29857ff6e9afad915d9ad99da0fbc721ec/docs/math/certified-l-values.md"
+      ],
+      "prior_work": []
+    },
+    {
+      "id": "R-039",
+      "verdict": "confirmed",
+      "method": "Built MasterTupleReduction.lean with the pinned toolchain. The printed axioms are standard. The uniqueness theorem fixes the labeling of the even edges, and the witness and scaling theorem compile.",
+      "evidence": [
+        "https://github.com/AtmanInfinity/PerfectCuboid/blob/045a7a29857ff6e9afad915d9ad99da0fbc721ec/lean/PerfectCuboid/MasterTupleReduction.lean"
+      ],
+      "prior_work": [
+        "peschmann2026b",
+        "cipollini2026"
+      ]
+    },
+    {
+      "id": "R-040",
+      "verdict": "confirmed",
+      "method": "Built FaceExclusion.lean and CurveEquivalences.lean and inspected their printed axioms and statements. The nonexistence implication retains its rank/point hypothesis.",
+      "evidence": [
+        "https://github.com/AtmanInfinity/PerfectCuboid/blob/045a7a29857ff6e9afad915d9ad99da0fbc721ec/lean/PerfectCuboid/FaceExclusion.lean",
+        "https://github.com/AtmanInfinity/PerfectCuboid/blob/045a7a29857ff6e9afad915d9ad99da0fbc721ec/lean/PerfectCuboid/CurveEquivalences.lean"
+      ],
+      "prior_work": [
+        "peschmann2026b",
+        "cipollini2026"
+      ]
+    },
+    {
+      "id": "R-041",
+      "verdict": "confirmed",
+      "method": "Built CoveringExclusions.lean and inspected the printed axioms. The infinity-class theorem assumes the stated Q(i) quartic condition as hE0. It does not prove that separate condition.",
+      "evidence": [
+        "https://github.com/AtmanInfinity/PerfectCuboid/blob/045a7a29857ff6e9afad915d9ad99da0fbc721ec/lean/PerfectCuboid/CoveringExclusions.lean"
+      ],
+      "prior_work": [
+        "peschmann2026b",
+        "cipollini2026"
+      ]
+    },
+    {
+      "id": "R-042",
+      "verdict": "unclear",
+      "method": "Ran test_r042_counts.py and checked the saved 50 specifications, 49 fibers and 1,268 local-set rows. The full 50 QC runs and local enumerations were not independently repeated.",
+      "evidence": [
+        "https://github.com/AtmanInfinity/PerfectCuboid/blob/045a7a29857ff6e9afad915d9ad99da0fbc721ec/tests/test_r042_counts.py",
+        "https://github.com/AtmanInfinity/PerfectCuboid/blob/045a7a29857ff6e9afad915d9ad99da0fbc721ec/data/census/covering_qc_proved_m151_200.csv",
+        "https://github.com/AtmanInfinity/PerfectCuboid/blob/045a7a29857ff6e9afad915d9ad99da0fbc721ec/data/census/covering_qc_proved_m201_250.csv"
+      ],
+      "prior_work": []
+    },
+    {
+      "id": "R-043",
+      "verdict": "confirmed",
+      "method": "Built TraceCurve.lean. Its 14 public theorems printed standard axioms only, including the twist scaling and four torsion cases. Seven additional printouts come from the imported CoveringExclusions module.",
+      "evidence": [
+        "https://github.com/AtmanInfinity/PerfectCuboid/blob/045a7a29857ff6e9afad915d9ad99da0fbc721ec/lean/PerfectCuboid/TraceCurve.lean"
+      ],
+      "prior_work": []
+    },
+    {
+      "id": "R-044",
+      "verdict": "confirmed",
+      "method": "Ran test_r044_counts.py and re-enumerated 48 local-set rows with identical JSON. @M44@ Both proved QC replays returned zero survivors.",
+      "evidence": [
+        "https://github.com/AtmanInfinity/PerfectCuboid/blob/045a7a29857ff6e9afad915d9ad99da0fbc721ec/tests/test_r044_counts.py",
+        "https://github.com/AtmanInfinity/PerfectCuboid/blob/045a7a29857ff6e9afad915d9ad99da0fbc721ec/data/census/covering_qc_proved_c24_m2_100.csv",
+        "https://github.com/AtmanInfinity/PerfectCuboid/blob/045a7a29857ff6e9afad915d9ad99da0fbc721ec/data/census/covering_qc_localsets_c24_m2_100.jsonl"
+      ],
+      "prior_work": [
+        "cipollini2026"
+      ]
+    },
+    {
+      "id": "R-045",
+      "verdict": "confirmed",
+      "method": "Ran test_r045_counts.py and re-enumerated 108 local-set rows with identical JSON. @M45@ All five proved QC replays returned zero survivors. I reran the q=2 class and tail checks for all seven curves. They resolved without outside values. All five Cycle 25 comparisons reproduced `same_as_old=True` and zero final survivors. The withdrawn approximate finder was used only for this comparison.",
+      "evidence": [
+        "https://github.com/AtmanInfinity/PerfectCuboid/blob/045a7a29857ff6e9afad915d9ad99da0fbc721ec/tests/test_r045_counts.py",
+        "https://github.com/AtmanInfinity/PerfectCuboid/blob/045a7a29857ff6e9afad915d9ad99da0fbc721ec/data/census/covering_qc_proved_c25_m2_100.csv",
+        "https://github.com/AtmanInfinity/PerfectCuboid/blob/045a7a29857ff6e9afad915d9ad99da0fbc721ec/data/census/covering_qc_localsets_c25_m2_100.jsonl"
+      ],
+      "prior_work": [
+        "cipollini2026"
+      ]
+    },
+    {
+      "id": "R-046",
+      "verdict": "unclear",
+      "method": "Verified all 11 graph certificates and their primes, recomputed the finite-field torsion bounds, checked the two rank-one points and their 500-saturation in PARI, and built the Lean identities. Rank bounds and interval exclusions are supported. Full saturation beyond 500 was not independently verified.",
+      "evidence": [
+        "https://github.com/AtmanInfinity/PerfectCuboid/blob/045a7a29857ff6e9afad915d9ad99da0fbc721ec/tests/test_opposite_edge_certificates.py",
+        "https://github.com/AtmanInfinity/PerfectCuboid/blob/045a7a29857ff6e9afad915d9ad99da0fbc721ec/src/descent_cert.py",
+        "https://github.com/AtmanInfinity/PerfectCuboid/blob/045a7a29857ff6e9afad915d9ad99da0fbc721ec/data/opposite_edge/verifier_summary.json",
+        "https://github.com/AtmanInfinity/PerfectCuboid/blob/045a7a29857ff6e9afad915d9ad99da0fbc721ec/lean/PerfectCuboid/OppositeEdgeCertificates.lean"
+      ],
+      "prior_work": [
+        "degrey2024",
+        "peschmann2026b"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "peschmann2026b",
+      "title": "A torsion-intersection proof of perfect-cuboid nonexistence on 1072 explicit master-tuple fibers",
+      "authors": "René Peschmann",
+      "year": 2026,
+      "arxiv": "2604.28072v1",
+      "used_for": "Sections 2–4 and Appendix A, master tuples and fixed-face exclusions."
+    },
+    {
+      "id": "cipollini2026",
+      "title": "Elimination of René Peschmann’s 968 remaining hard fibers for the perfect cuboid problem",
+      "authors": "Ricky Cipollini",
+      "year": 2026,
+      "arxiv": "2609.14526v1",
+      "used_for": "Proposition 1 and sections 2–4, master tuples and prior fixed-face exclusions."
+    },
+    {
+      "id": "fisher2015",
+      "title": "Higher descents on an elliptic curve with a rational 2-torsion point",
+      "authors": "Tom Fisher",
+      "year": 2015,
+      "arxiv": "1509.03234v1",
+      "used_for": "Sections 3–8, higher descent and 8-descent methods. The journal volume is dated 2017.",
+      "doi": "10.1090/mcom/3163"
+    },
+    {
+      "id": "degrey2024",
+      "title": "Novel required properties of, and efficient algorithms to seek, perfect cuboids",
+      "authors": "Aubrey de Grey, Philip Gibbs, Louie Helm",
+      "year": 2024,
+      "arxiv": "2401.06784v1",
+      "used_for": "Section 7, earlier aspect-ratio restrictions; no claim of the same eight certificates."
+    },
+    {
+      "id": "bryant2026",
+      "title": "Euclidean Tensor Geometry and Diversity Theory",
+      "authors": "David Bryant and Paul Tupper",
+      "year": 2026,
+      "arxiv": "2612.34058v1",
+      "used_for": "Sections 4–7, spectral diversities and future directions."
+    },
+    {
+      "id": "cambridge2026",
+      "title": "Professor Tom Fisher",
+      "authors": "University of Cambridge",
+      "year": 2026,
+      "url": "https://www.dpmms.cam.ac.uk/person/taf1000?page=2",
+      "urldate": "2026-12-27",
+      "used_for": "Publications list, journal year and DOI for the higher-descents paper."
+    },
+    {
+      "id": "atmaninfinity2026",
+      "title": "PerfectCuboid",
+      "authors": "AtmanInfinity and project contributors",
+      "year": 2026,
+      "url": "https://github.com/AtmanInfinity/PerfectCuboid/tree/045a7a29857ff6e9afad915d9ad99da0fbc721ec",
+      "urldate": "2026-12-27",
+      "version": "045a7a29857ff6e9afad915d9ad99da0fbc721ec",
+      "used_for": "Ledger, source, data, proofs, documentation and release alignment at the supplied snapshot."
+    },
+    {
+      "id": "pari2026",
+      "title": "PARI/GP",
+      "authors": "The PARI Group",
+      "year": 2026,
+      "venue": "Installed software distribution",
+      "version": "2.19.1",
+      "used_for": "Elliptic curves, local reduction, saturation and exact arithmetic."
+    },
+    {
+      "id": "cypari2026",
+      "title": "cypari2",
+      "authors": "Luca De Feo, Vincent Delecroix, Jeroen Demeyer, Vincent Klein",
+      "year": 2026,
+      "venue": "Installed software distribution",
+      "version": "2.2.9",
+      "used_for": "Python interface to PARI."
+    },
+    {
+      "id": "lean2026",
+      "title": "Lean 4",
+      "authors": "Lean contributors",
+      "year": 2026,
+      "venue": "Installed software distribution",
+      "version": "4.37.0, 8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+      "used_for": "Kernel checking and axiom reports."
+    },
+    {
+      "id": "mathlib2026",
+      "title": "Mathlib",
+      "authors": "Mathlib contributors",
+      "year": 2026,
+      "venue": "Installed software distribution",
+      "version": "863b4fa6ef1ceaa4cc239a10006b71955bb73dcd",
+      "used_for": "Pinned Lean library for the proof builds."
+    },
+    {
+      "id": "python2026",
+      "title": "Python",
+      "authors": "Python Software Foundation",
+      "year": 2026,
+      "venue": "Installed software distribution",
+      "version": "3.13.5",
+      "used_for": "Audit scripts and project tools."
+    },
+    {
+      "id": "pytest2026",
+      "title": "pytest",
+      "authors": "pytest contributors",
+      "year": 2026,
+      "venue": "Installed software distribution",
+      "version": "9.2.0",
+      "used_for": "Targeted and per-file tests."
+    },
+    {
+      "id": "sympy2026",
+      "title": "SymPy",
+      "authors": "SymPy development team",
+      "year": 2026,
+      "venue": "Installed software distribution",
+      "version": "1.14.0",
+      "used_for": "Symbolic identities in the project tests."
+    },
+    {
+      "id": "jsonschema2026",
+      "title": "jsonschema",
+      "authors": "jsonschema contributors",
+      "year": 2026,
+      "venue": "Installed software distribution",
+      "version": "4.26.0",
+      "used_for": "Validation of the response schema."
+    },
+    {
+      "id": "matplotlib2026",
+      "title": "Matplotlib",
+      "authors": "Matplotlib contributors",
+      "year": 2026,
+      "venue": "Installed software distribution",
+      "version": "3.11.2",
+      "used_for": "Regeneration of the seven SVG figures."
+    },
+    {
+      "id": "gcc2026",
+      "title": "GCC",
+      "authors": "GNU Project",
+      "year": 2026,
+      "venue": "Installed software distribution",
+      "version": "14.2.0",
+      "used_for": "Compilation of the L-value counting and summation code."
+    },
+    {
+      "id": "git2026",
+      "title": "Git",
+      "authors": "Git contributors",
+      "year": 2026,
+      "venue": "Installed software distribution",
+      "version": "2.56.1",
+      "used_for": "Bundle verification, read-only fetch and commit checks."
+    },
+    {
+      "id": "ruff2026",
+      "title": "Ruff",
+      "authors": "Ruff contributors",
+      "year": 2026,
+      "venue": "Installed software distribution",
+      "version": "0.17.8",
+      "used_for": "Repository code style check."
+    },
+    {
+      "id": "frictionless2026",
+      "title": "Frictionless",
+      "authors": "Frictionless Data contributors",
+      "year": 2026,
+      "venue": "Installed software distribution",
+      "version": "5.21.0",
+      "used_for": "Data package validation."
+    },
+    {
+      "id": "reuse2026",
+      "title": "REUSE tool",
+      "authors": "Free Software Foundation Europe",
+      "year": 2026,
+      "venue": "Installed software distribution",
+      "version": "6.3.0",
+      "used_for": "Licensing check."
+    }
+  ],
+  "report": "REPORT.md"
+}

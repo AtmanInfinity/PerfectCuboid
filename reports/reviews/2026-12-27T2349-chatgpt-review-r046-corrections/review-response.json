@@ -1,0 +1,145 @@
+{
+  "reviewer": "ChatGPT (OpenAI)",
+  "model": "6 Luna",
+  "model_version": "not shown",
+  "reasoning_setting": "Extra High",
+  "interface": "ChatGPT Work, chat",
+  "tools": [
+    "Git and Python execution",
+    "Node 24.24.0 independent integer verifier",
+    "PARI/GP via cypari2",
+    "eclib mwrank",
+    "Lean and Mathlib",
+    "GitHub connector",
+    "Web search and primary sources"
+  ],
+  "date": "2026-12-28",
+  "started": "2026-12-27T23:49:23-05:00",
+  "commit": "a6723e30813b701b2419047882f005186173f9f3",
+  "read_all_files": false,
+  "custom_instructions_or_memory": "Custom instructions and memory were active. The start time is the resumed review.",
+  "verdicts": [
+    {
+      "id": "R-046",
+      "verdict": "confirmed",
+      "method": "Replayed 11 certificates, independently checked arithmetic and PARI bounds and torsion, ran full mwrank saturation for both generators, compiled the Lean identity target. Subsequently ran the full project build on a scratch variant with a split-case Div37 proof. The unmodified full build was killed on Div37.",
+      "evidence": [
+        "data/opposite_edge/",
+        "src/verify_ratio_certificates.py",
+        "src/descent_cert.py",
+        "lean/PerfectCuboid/OppositeEdgeCertificates.lean",
+        "arithmetic.txt",
+        "lean.txt",
+        "lean-full-build-2026-12-28.txt",
+        "div37-memory-split-2026-12-28.patch"
+      ],
+      "notes": "Eight rank-zero ratio exclusions close zero whole master-tuple fibers. The third rank-one PARI result provides no exclusion. The unmodified full Lean build was killed on Div37. A scratch-only split-case variant passed all 28 project modules and 4,241 build jobs. See report.md and the included build report and patch."
+    }
+  ],
+  "sources": [
+    {
+      "id": "perfectcuboid2026",
+      "title": "PerfectCuboid",
+      "authors": "AtmanInfinity",
+      "year": 2026,
+      "url": "https://github.com/AtmanInfinity/PerfectCuboid",
+      "urldate": "2026-12-28",
+      "version": "58ea256a7cde124e466df59245f7940d5d6d5869; candidate a6723e30813b701b2419047882f005186173f9f3 from supplied bundle",
+      "used_for": "Repository conventions, claim, code and patch review."
+    },
+    {
+      "id": "stolltesta2010",
+      "title": "The surface parametrizing cuboids",
+      "authors": "Michael Stoll and Damiano Testa",
+      "year": 2010,
+      "arxiv": "1009.0388",
+      "used_for": "Background on cuboid surface fibrations."
+    },
+    {
+      "id": "kloosterman2007",
+      "title": "Elliptic K3 Surfaces with Geometric Mordell–Weil Rank 15",
+      "authors": "Remke Kloosterman",
+      "year": 2007,
+      "doi": "10.4153/CMB-2007-023-2",
+      "used_for": "Theorem 2.4, Shioda–Tate formula."
+    },
+    {
+      "id": "fisher2022",
+      "title": "On binary quartics and the Cassels–Tate pairing",
+      "authors": "Tom Fisher",
+      "year": 2022,
+      "doi": "10.1007/s40993-022-00376-z",
+      "arxiv": "2208.14977",
+      "used_for": "Theorem 3.1 and pairing reference."
+    },
+    {
+      "id": "bryant2026",
+      "title": "Euclidean tensor geometry and diversity theory",
+      "authors": "David Bryant and Paul F. Tupper",
+      "year": 2026,
+      "arxiv": "2612.34058",
+      "used_for": "Preprint author and title metadata."
+    },
+    {
+      "id": "parigp2026",
+      "title": "PARI/GP elliptic curve functions",
+      "authors": "PARI/GP development team",
+      "year": 2026,
+      "url": "https://pari.math.u-bordeaux.fr/dochtml/html/Elliptic_curves.html",
+      "urldate": "2026-12-28",
+      "version": "2.19.1",
+      "used_for": "ellrank and torsion computations; bounds checked with installed PARI."
+    },
+    {
+      "id": "eclib2025",
+      "title": "eclib and mwrank",
+      "authors": "John Cremona and contributors",
+      "year": 2025,
+      "url": "https://api.anaconda.org/package/conda-forge/eclib",
+      "urldate": "2026-12-28",
+      "version": "20250122",
+      "used_for": "Unconditional rank and full saturation rerun."
+    },
+    {
+      "id": "lean2026",
+      "title": "Lean 4",
+      "authors": "Lean contributors",
+      "year": 2026,
+      "url": "https://github.com/leanprover/lean4",
+      "urldate": "2026-12-28",
+      "version": "4.37.0, 8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+      "used_for": "Targeted kernel compilation and staged full project build on the scratch-only Div37 variant."
+    },
+    {
+      "id": "mathlib2020",
+      "title": "Mathlib4",
+      "authors": "Mathlib contributors",
+      "year": 2020,
+      "url": "https://github.com/leanprover-community/mathlib4",
+      "urldate": "2026-12-28",
+      "version": "863b4fa6ef1ceaa4cc239a10006b71955bb73dcd",
+      "used_for": "Pinned dependencies for targeted compilation and the staged full project build."
+    },
+    {
+      "id": "wagoid2026",
+      "title": "Commitlint GitHub Action package lock",
+      "authors": "Wagoid and contributors",
+      "year": 2026,
+      "url": "https://github.com/wagoid/commitlint-github-action/blob/v6.2.1/package-lock.json",
+      "urldate": "2026-12-28",
+      "version": "v6.2.1",
+      "used_for": "Verified commitlint and conventional config versions."
+    },
+    {
+      "id": "lychee2026",
+      "title": "Lychee action configuration",
+      "authors": "Lycheeverse contributors",
+      "year": 2026,
+      "url": "https://github.com/lycheeverse/lychee-action/blob/v2.9.0/action.yml",
+      "urldate": "2026-12-28",
+      "version": "v2.9.0",
+      "used_for": "Verified lycheeVersion input."
+    }
+  ],
+  "report": "report.md"
+}
