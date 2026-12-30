@@ -106,20 +106,28 @@ def write_health(
     excluded_count: int = 0,
     runner_errors: int = 0,
     now: float | None = None,
+    paused_since_mtime_s: float = 0.0,
+    host_pause_count: int = 0,
+    total_frozen_s: float = 0.0,
 ) -> dict[str, Any]:
-    """Atomically write health.json with Magma log age and stall flag."""
+    """Atomically write health.json with Magma log age, active (freeze-adjusted) age, and stall flag."""
     ts = time.time() if now is None else now
     magma_age: float | None = None
+    magma_active_age: float | None = None
     magma_stalled = False
     if magma_log is not None and magma_log.is_file():
         magma_age = round(max(0.0, ts - magma_log.stat().st_mtime), 1)
-        magma_stalled = magma_age > stall_s
+        magma_active_age = round(max(0.0, magma_age - max(0.0, paused_since_mtime_s)), 1)
+        magma_stalled = magma_active_age > stall_s
     payload: dict[str, Any] = {
         "ts": round(ts, 1),
         "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(ts)),
         "magma_log_age_s": magma_age,
+        "magma_log_active_age_s": magma_active_age,
         "magma_stall_threshold_s": stall_s,
         "magma_stalled": magma_stalled,
+        "host_pause_count": host_pause_count,
+        "total_frozen_s": round(total_frozen_s, 1),
         "auto_closed_count": auto_closed_count,
         "seen_count": seen_count,
         "excluded_count": excluded_count,
@@ -207,6 +215,9 @@ def run_pass(
     deadline: int = 45,
     stall_s: float = DEFAULT_STALL_S,
     runner=None,
+    paused_since_mtime_s: float = 0.0,
+    host_pause_count: int = 0,
+    total_frozen_s: float = 0.0,
 ) -> dict[str, Any]:
     """Run one scan over gens_csv, testing any fiber whose generator count increased."""
     validate_primes(primes)
@@ -293,6 +304,9 @@ def run_pass(
         runner_errors=runner_errors,
         tested_count=tested,
         last_event=last_event,
+        paused_since_mtime_s=paused_since_mtime_s,
+        host_pause_count=host_pause_count,
+        total_frozen_s=total_frozen_s,
     )
     return {"tested": tested, "closed": closed, "health": health}
 
@@ -305,6 +319,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--seen", required=True, help="Text file recording tested (m,n):count keys")
     ap.add_argument("--health", required=True, help="Path to atomic health.json heartbeat")
     ap.add_argument("--magma-log", default=None, help="Optional magma_log.jsonl for stall detection")
+    ap.add_argument("--host-pauses", default=None, help="Optional JSONL ledger for detected host pauses")
     ap.add_argument("--exclude-csv", action="append", default=[], help="Already-closed CSV(s) to skip")
     ap.add_argument("--min-m", type=int, default=101)
     ap.add_argument("--primes", default="11,19,43", help="Comma-separated primes p==3 mod 8")
@@ -320,16 +335,25 @@ def main(argv: list[str] | None = None) -> int:
     validate_primes(primes)
     exclude_csvs = tuple(Path(p) for p in args.exclude_csv)
     magma_log = Path(args.magma_log) if args.magma_log else None
+    health_path = Path(args.health)
+    pauses_path = Path(args.host_pauses) if args.host_pauses else health_path.with_name("host_pauses.jsonl")
 
     host_pause_count = 0
-    last_host_pause_s = 0.0
+    total_frozen_s = 0.0
+    paused_since_mtime_s = 0.0
+    last_magma_mtime: float | None = None
     while True:
+        if magma_log is not None and magma_log.is_file():
+            cur_mtime = magma_log.stat().st_mtime
+            if last_magma_mtime is None or cur_mtime > last_magma_mtime:
+                last_magma_mtime = cur_mtime
+                paused_since_mtime_s = 0.0
         res = run_pass(
             gens_csv=Path(args.gens),
             work_dir=Path(args.work_dir),
             auto_closures=Path(args.auto_closures),
             seen_path=Path(args.seen),
-            health_path=Path(args.health),
+            health_path=health_path,
             magma_log=magma_log,
             exclude_csvs=exclude_csvs,
             min_m=args.min_m,
@@ -338,12 +362,14 @@ def main(argv: list[str] | None = None) -> int:
             processes=args.processes,
             deadline=args.deadline,
             stall_s=args.stall_s,
+            paused_since_mtime_s=paused_since_mtime_s,
+            host_pause_count=host_pause_count,
+            total_frozen_s=total_frozen_s,
         )
         if res["health"]["magma_stalled"]:
-            msg = "HOST-PAUSE or magma_log idle" if last_host_pause_s > 0 else "magma_log idle"
             print(
-                f"[{res['health']['utc']}] WARNING: {msg} for "
-                f"{res['health']['magma_log_age_s']}s (> {args.stall_s}s)",
+                f"[{res['health']['utc']}] WARNING: magma_log active-idle for "
+                f"{res['health']['magma_log_active_age_s']}s (raw {res['health']['magma_log_age_s']}s, > {args.stall_s}s)",
                 flush=True,
             )
         if args.once:
@@ -351,19 +377,37 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         t_sleep0 = time.time()
         time.sleep(args.interval_s)
-        slept_s = time.time() - t_sleep0
+        t_sleep1 = time.time()
+        slept_s = t_sleep1 - t_sleep0
         gap_s = slept_s - args.interval_s
         if gap_s > max(args.interval_s * 2.0, 60.0):
             host_pause_count += 1
-            last_host_pause_s = round(gap_s, 1)
+            total_frozen_s += gap_s
+            paused_since_mtime_s += gap_s
+            raw_age = (
+                round(max(0.0, t_sleep1 - magma_log.stat().st_mtime), 1)
+                if (magma_log is not None and magma_log.is_file())
+                else None
+            )
+            utc_str = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t_sleep1))
+            rec = {
+                "pause_index": host_pause_count,
+                "utc": utc_str,
+                "ts_before": round(t_sleep0, 1),
+                "ts_after": round(t_sleep1, 1),
+                "sleep_s": args.interval_s,
+                "slept_s": round(slept_s, 1),
+                "frozen_s": round(gap_s, 1),
+                "magma_log_age_raw_s": raw_age,
+            }
+            pauses_path.parent.mkdir(parents=True, exist_ok=True)
+            with pauses_path.open("a", encoding="utf-8") as pf:
+                pf.write(json.dumps(rec) + "\n")
             print(
-                f"[{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}] "
-                f"HOST-PAUSE #{host_pause_count}: sleep({args.interval_s}s) took {slept_s:.1f}s "
-                f"(container frozen ~{last_host_pause_s:.1f}s)",
+                f"[{utc_str}] HOST-PAUSE #{host_pause_count}: sleep({args.interval_s}s) took {slept_s:.1f}s "
+                f"(container frozen ~{gap_s:.1f}s; recorded to {pauses_path.name})",
                 flush=True,
             )
-        else:
-            last_host_pause_s = 0.0
 
 
 if __name__ == "__main__":

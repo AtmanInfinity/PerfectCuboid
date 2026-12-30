@@ -99,6 +99,30 @@ def test_health_stall_detection(tmp_path: Path) -> None:
     assert health["magma_log_age_s"] >= 599.0
 
 
+def test_health_active_age_subtracts_host_pause(tmp_path: Path) -> None:
+    magma_log = tmp_path / "magma_log.jsonl"
+    magma_log.write_text("{}\n", encoding="utf-8")
+    old_ts = time.time() - 600
+    os.utime(magma_log, (old_ts, old_ts))
+
+    health = mw.write_health(
+        tmp_path / "health.json",
+        magma_log=magma_log,
+        stall_s=480.0,
+        auto_closed_count=8,
+        tested_count=0,
+        last_event="idle",
+        paused_since_mtime_s=500.0,
+        host_pause_count=2,
+        total_frozen_s=1663.8,
+    )
+    assert health["magma_stalled"] is False
+    assert health["magma_log_age_s"] >= 599.0
+    assert health["magma_log_active_age_s"] <= 110.0
+    assert health["host_pause_count"] == 2
+    assert health["total_frozen_s"] == 1663.8
+
+
 def test_excluded_requires_zero_survivors_and_closure_dedups(tmp_path: Path) -> None:
     excl = tmp_path / "excl.csv"
     with excl.open("w", newline="", encoding="utf-8") as f:
