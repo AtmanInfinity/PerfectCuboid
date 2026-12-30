@@ -67,6 +67,22 @@ def main() -> int:
                     if key not in fm:
                         errors.append(f"{posts[0].relative_to(ROOT)}: missing front-matter field {key!r}")
 
+    # 2b. Novelty labels written next to a result ID, as "`R-047` (reproduction)" or
+    #     "R-047 (reproduction)", agree with the ledger in the newest release notes and post,
+    #     the README and the census page.
+    novelty = {r["id"]: r["novelty"] for r in
+               json.loads((ROOT / "results/ledger.json").read_text(encoding="utf-8"))["results"]}
+    label_re = re.compile(r"`?(R-\d{3})`?\s*\((reproduction|extension|new|known|partly-known)\b")
+    docs = [ROOT / "README.md", ROOT / "site/census.md"]
+    if releases:
+        docs.append(releases[-1][1])
+        docs += list((ROOT / "site/_posts").glob(f"*-{slug}"))
+    for doc in docs:
+        for rid, label in label_re.findall(doc.read_text(encoding="utf-8")):
+            if novelty.get(rid) != label:
+                errors.append(f"{doc.relative_to(ROOT)}: {rid} labelled {label!r}, ledger says "
+                              f"{novelty.get(rid)!r}")
+
     # 3. No stale *.lock files under data/
     locks = sorted(str(p.relative_to(ROOT)) for p in (ROOT / "data").rglob("*.lock"))
     for lk in locks:
