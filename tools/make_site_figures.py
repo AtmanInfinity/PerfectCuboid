@@ -4,10 +4,10 @@
     python3 tools/make_site_figures.py --bands site/assets/img/fibers-bands.svg st/status_m*.csv
     python3 tools/make_site_figures.py --map-m100 st/status_m2_100.csv site/assets/img/fibers-map-m2-100.svg
     python3 tools/make_site_figures.py --band 101 200 200 site/assets/img/fibers-map-m101-200.svg st/status_m*.csv
-    python3 tools/make_site_figures.py --band 201 300 250 site/assets/img/fibers-map-m201-300.svg st/status_m*.csv
+    python3 tools/make_site_figures.py --band 201 300 300 site/assets/img/fibers-map-m201-300.svg st/status_m*.csv
     python3 tools/make_site_figures.py --method-bar 2 100 100 site/assets/img/fibers-methods-m2-100.svg st/status_m*.csv
     python3 tools/make_site_figures.py --method-bar 101 200 200 site/assets/img/fibers-methods-m101-200.svg st/status_m*.csv
-    python3 tools/make_site_figures.py --method-bar 201 300 250 site/assets/img/fibers-methods-m201-300.svg st/status_m*.csv
+    python3 tools/make_site_figures.py --method-bar 201 300 300 site/assets/img/fibers-methods-m201-300.svg st/status_m*.csv
 
 The census is shown in bands of 100 values of m. Each bin (fiber) is counted once, under the first test
 in ORDER that settles it. A band's bins beyond the last m computed (the third number of --band or
@@ -178,12 +178,15 @@ def draw_map_m100(path, path_out):
     print({lab: len(groups[i][0]) for i, (lab, _, _) in enumerate(ORDER)}, "earlier", len(earlier_pts[0]))
 
 
-def draw_bands(paths, path_out, done_upto=250):
+def draw_bands(paths, path_out, done_upto=None):
     """One bar per band of 100: closed, open and not started (for 2-100: re-proved here, and settled
     only by earlier work), sharing the exact EARLIER, OPEN and NOT_STARTED colours with the maps
-    and method bar charts."""
+    and method bar charts. Bins beyond done_upto count as not started; by default done_upto is the
+    largest m in the status tables, so the chart cannot fall behind the census."""
     _style("bands")
     st = read_status(paths)
+    if done_upto is None:
+        done_upto = max(m for m, _ in st)
     plt.rcParams["hatch.color"] = "#9aa3ad"
     fig, ax = plt.subplots(figsize=(12, 4.6))
     rows = []
@@ -191,7 +194,7 @@ def draw_bands(paths, path_out, done_upto=250):
         fs = fibers(m1, m2)
         total = len(fs)
         todo = sum(1 for m, _ in fs if m > done_upto)
-        closed = sum(1 for f in fs if f[0] <= done_upto and st[f])
+        closed = sum(1 for f in fs if f[0] <= done_upto and st.get(f))
         opened = total - todo - closed
         parts = ([(closed, CLOSED, "re-proved here", "white"), (opened, EARLIER, "earlier work only", INK)] if m1 == 2 else
                  [(closed, CLOSED, "shown empty", "white"), (opened, OPEN, "open", "white"),

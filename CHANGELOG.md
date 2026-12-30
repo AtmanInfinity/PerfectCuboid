@@ -56,6 +56,9 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 
 ### Fixed
 
+- The census bands chart (`site/assets/img/fibers-bands.svg`, Figure 2 of the README) stopped at
+  `m = 250` and drew 5,574 bins of `201–300` as not started; it now counts every `m` in the status
+  tables, and a test guards it.
 - `tools/shared_queue.py` no longer reads an earlier run's output or a failed command as a closure,
   and a worker whose stale claim was taken over no longer removes the new claim (review of
   2026-12-30).
