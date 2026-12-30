@@ -46,7 +46,9 @@ table and to `tools/check_layout.py` in the same change.
 ## File names
 
 - Lowercase only, words separated by `_` for data and code (`fiber_census_m2_100.json`,
-  `e3_census.py`) and by `-` for documents (`cycle-06.md`).
+  `e3_census.py`) and by `-` for documents (`cycle-06.md`). JSON Schemas in `schemas/` and files of
+  the website in `site/` are named as web files are, with `-` (`review-response.schema.json`,
+  `ro-crate-metadata.json`, which RO-Crate requires).
 - No spaces or special characters.
 - Ranges in names: `m2_100` means 2 ≤ m ≤ 100.
 - Dates as `YYYY-MM-DD` at the start of a name (`2026-12-16-chatgpt-novelty-audit`).

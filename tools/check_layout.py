@@ -38,6 +38,22 @@ ROOT_DIRS = {
     "tools",
 }
 NAME_OK = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
+CODE_DATA_EXT = (".py", ".json", ".jsonl", ".csv", ".tsv", ".gp", ".sage", ".m", ".c", ".h", ".sh",
+                 ".toml", ".txt", ".gz", ".parquet")
+WEB_NAMED = ("schemas/", "site/")  # web-style names with "-" (layout.md)
+
+
+def separator_ok(path: str) -> bool:
+    """Data and code use "_" between words, documents "-" (docs/conventions/layout.md)."""
+    parts = path.split("/")
+    name = parts[-1]
+    stem = name.split(".", 1)[0]
+    if (name in NAME_EXEMPT or path.startswith(WEB_NAMED) or parts[0] in ("lean", "LICENSES")
+            or path.startswith((".github/", "src/vendor/")) or (parts[:2] == ["reports", "reviews"])):
+        return True
+    if name.endswith(CODE_DATA_EXT) and "-" in stem:
+        return False
+    return not (name.endswith(".md") and "_" in stem)
 # Names required by tools or kept exactly as an outside contributor supplied them.
 NAME_EXEMPT = {
     "README.md",
@@ -80,6 +96,8 @@ def main() -> int:
         top = parts[0]
         if (len(parts) == 1 and top not in ROOT_FILES) or (len(parts) > 1 and top not in ROOT_DIRS):
             problems.append(f"not allowed in the root: {top}")
+        if not separator_ok(path):
+            problems.append(f"word separator: {path} (data and code use _, documents -)")
         bad = next((p for p in parts if not name_ok(parts, p)), None)
         if bad:
             problems.append(f"name breaks the naming rules: {path}")
