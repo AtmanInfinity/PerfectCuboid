@@ -182,3 +182,144 @@ def c8_verify_xvec(
             if verify_point_on_curve(a, b, x, y) and is_infinite_order(pari, a, b, x, y):
                 return x, y, al, be
     return None
+
+
+def _f2_solve_norm_coset(
+    norm_vecs: list[int],
+    target_vec: int,
+    n_bits: int,
+) -> tuple[int, list[int]] | None:
+    """Solve sum_j x_j * norm_vecs[j] == target_vec over GF(2).
+
+    Each vector is an integer bitmask of length n_bits. Returns (particular_mask, basis_masks)
+    where each mask selects a subset of generators, or None if no solution exists.
+    """
+    n_vars = len(norm_vecs)
+    rows: list[tuple[int, int]] = []
+    for b in range(n_bits):
+        row = 0
+        for j in range(n_vars):
+            if (norm_vecs[j] >> b) & 1:
+                row |= 1 << j
+        rhs = (target_vec >> b) & 1
+        rows.append((row, rhs))
+
+    pivots: dict[int, tuple[int, int]] = {}
+    for row, rhs in rows:
+        for col in sorted(pivots.keys(), reverse=True):
+            if (row >> col) & 1:
+                prow, prhs = pivots[col]
+                row ^= prow
+                rhs ^= prhs
+        if row == 0:
+            if rhs:
+                return None
+            continue
+        col = row.bit_length() - 1
+        pivots[col] = (row, rhs)
+
+    # Back-substitute
+    for col in sorted(pivots.keys()):
+        prow, prhs = pivots[col]
+        for ocol in list(pivots.keys()):
+            if ocol != col and ((pivots[ocol][0] >> col) & 1):
+                orow, orhs = pivots[ocol]
+                pivots[ocol] = (orow ^ prow, orhs ^ prhs)
+
+    part = 0
+    for col, (_prow, prhs) in pivots.items():
+        if prhs:
+            part |= 1 << col
+    pivot_cols = set(pivots.keys())
+    basis: list[int] = []
+    for free in range(n_vars):
+        if free in pivot_cols:
+            continue
+        vec = 1 << free
+        for col, (prow, _prhs) in pivots.items():
+            if (prow >> free) & 1:
+                vec |= 1 << col
+        basis.append(vec)
+    return part, basis
+
+
+def enumerate_v4_c8_deltas(
+    pari,
+    Fm,
+    c0: int,
+    bad_primes: list[int],
+    *,
+    max_deltas: int = 256,
+) -> list:
+    """Enumerate candidate delta in L(S, 2) with N_{L/Q}(delta) == c0 mod (Q^x)^2.
+
+    Uses PARI bnfinit + bnfsunit over the degree-4 V_4 field L = Q[x]/(Fm(x)) and solves
+    the exact GF(2) norm-parity linear system so only cosets matching core(c0) are returned.
+    """
+    B = pari.bnfinit(Fm, 1)
+    primes = sorted({int(p) for p in bad_primes if p > 1})
+    S = []
+    for p in primes:
+        S.extend(pari.idealprimedec(B, p))
+    su = pari.bnfsunit(B, S)
+    fu = list(pari("B -> B.fu")(B))
+    all_gens = (
+        [pari.Mod(pari(-1), Fm)]
+        + [pari.Mod(pari.nfbasistoalg(B, u), Fm) for u in fu]
+        + [pari.Mod(pari.nfbasistoalg(B, g), Fm) for g in su[0]]
+    )
+
+    # Collect prime basis for norm parity: -1 plus all primes dividing c0 or any generator norm
+    norm_ints: list[int] = []
+    prime_set: set[int] = set()
+    c0_abs = abs(c0)
+    if c0_abs > 1:
+        for p in pari.factor(c0_abs)[0]:
+            prime_set.add(int(p))
+    for g in all_gens:
+        nv_gen = pari.norm(g)
+        nv = int(pari.numerator(nv_gen)) * int(pari.denominator(nv_gen))
+        norm_ints.append(nv)
+        if abs(nv) > 1:
+            for p in pari.factor(abs(nv))[0]:
+                prime_set.add(int(p))
+    prime_list = sorted(prime_set)
+    p_idx = {p: i + 1 for i, p in enumerate(prime_list)}
+    n_bits = 1 + len(prime_list)
+
+    def _mask(val: int) -> int:
+        m = 1 if val < 0 else 0
+        av = abs(val)
+        if av > 1:
+            fac = pari.factor(av)
+            for i in range(len(fac[0])):
+                if int(fac[1][i]) % 2 == 1:
+                    p = int(fac[0][i])
+                    if p in p_idx:
+                        m |= 1 << p_idx[p]
+        return m
+
+    norm_vecs = [_mask(nv) for nv in norm_ints]
+    target = _mask(c0)
+    sol = _f2_solve_norm_coset(norm_vecs, target, n_bits)
+    if sol is None:
+        return []
+    part, basis = sol
+
+    def _build(mask: int):
+        d = pari.Mod(pari(1), Fm)
+        for j, gen in enumerate(all_gens):
+            if (mask >> j) & 1:
+                d *= gen
+        return pari.lift(d)
+
+    out = []
+    n_emit = min(max_deltas, 1 << min(len(basis), 16))
+    for idx in range(n_emit):
+        mask = part
+        for b_i, bvec in enumerate(basis):
+            if (idx >> b_i) & 1:
+                mask ^= bvec
+        out.append(_build(mask))
+    return out
+

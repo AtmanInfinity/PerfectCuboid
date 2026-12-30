@@ -59,3 +59,40 @@ def test_v4_c8_quadrics_round_trip_recovers_54_digit_204_149() -> None:
     assert len(str(abs(x.numerator))) == 54
     assert fds.verify_point_on_curve(a, b, x, y)
     assert fds.is_infinite_order(pari, a, b, x, y)
+
+
+def test_f2_solve_norm_coset_exact() -> None:
+    # Solve x0*(0b01) + x1*(0b10) + x2*(0b11) == 0b11 over GF(2)
+    sol = fc8._f2_solve_norm_coset([0b01, 0b10, 0b11], 0b11, 2)
+    assert sol is not None
+    part, basis = sol
+    assert len(basis) == 1
+    vecs = [0b01, 0b10, 0b11]
+    for mask in (part, part ^ basis[0]):
+        acc = 0
+        for j, v in enumerate(vecs):
+            if (mask >> j) & 1:
+                acc ^= v
+        assert acc == 0b11
+
+
+def test_enumerate_v4_c8_deltas_matches_core_c0() -> None:
+    from descent_cert import prime_factors
+    from fiber_curves import new_pari
+
+    pari = new_pari()
+    a, b = fds._short_weierstrass_to_2tors(pari, "1 0 0 -693808011377389790 -158208441402815316214348608")
+    s1, s2 = fc4.split_square_roots(a, b)
+    res = fc8.c4_monic_quartic(pari, s1, s2, (149, 353, 161, 8468117))
+    assert res is not None
+    _coeffs_desc, c0, Fm, _f, _gq = res
+    c0_ps = [int(p) for p in pari.factor(abs(c0))[0]]
+    bad = sorted(set(c0_ps + prime_factors(2 * s1 * s2 * (s1 - s2) * (s1 + s2))))
+    deltas = fc8.enumerate_v4_c8_deltas(pari, Fm, c0, bad, max_deltas=8)
+    assert len(deltas) > 0
+    target = int(pari.core(c0))
+    for d in deltas:
+        nv = pari.norm(pari.Mod(d, Fm))
+        sqc = int(pari.core(int(pari.numerator(nv)) * int(pari.denominator(nv))))
+        assert sqc == target
+
