@@ -29,7 +29,7 @@ def test_reports_location_but_never_the_word(tmp_path):
 
 def test_absent_word_passes_and_missing_list_is_skipped(tmp_path):
     words = tmp_path / "words.txt"
-    words.write_text("zq-not-in-the-repository-qz\n", encoding="utf-8")
+    words.write_text("".join(reversed("zq-yrotisoper-eht-ni-ton-qz")) + "\n", encoding="utf-8")
     assert _run(words).returncode == 0
     r = _run(tmp_path / "missing.txt")
     assert r.returncode == 0 and "skipped" in r.stdout

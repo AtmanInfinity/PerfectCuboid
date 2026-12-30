@@ -51,7 +51,7 @@ def test_check_all_count_matches_releases_md():
 
     src = (ROOT / "tools/check_all.py").read_text(encoding="utf-8")
     n_checks = len(re.findall(r'^\s+\("', src, re.MULTILINE))
-    assert n_checks == 14
+    assert n_checks == 15
     rel_md = (ROOT / "docs/conventions/releases.md").read_text(encoding="utf-8")
     assert f"all {n_checks} checks pass" in rel_md
 
