@@ -121,7 +121,7 @@ def _overlay_t2_proved(status, m_lo, m_hi):
 
 
 CROSS_PROVED = ("data/census/cross_qc_proved_c30_m2_300.csv", "data/census/cross_qc_proved_c30_131_96_m101_150.csv")
-H_QC = ("data/census/h_qc_c30c_32_15_m2_100.csv", "data/census/h_qc_c30c_m201_250.csv")
+H_QC = ("data/census/h_qc_c30c_32_15_m2_100.csv", "data/census/h_qc_c30c_m151_200.csv", "data/census/h_qc_c30c_m201_250.csv")
 
 
 def _overlay_c30_proved(status, m_lo, m_hi):
@@ -201,6 +201,7 @@ def main(out):
     _overlay_t2_proved(s_151_250, 151, 250)
     _overlay_c30_proved(s_151_250, 151, 250)
     _overlay_vw_iso(s_151_250, "data/census/isogeny_rank_vw_c30a_m151_250.csv")
+    _overlay_excl(s_151_250, "data/lvalues/lcert_vw_c30_m151_250.csv", "lcert", key="certified", tag_fn=_lcert_tag)
     write(s_151_250, out / "status_m151_250.csv")
 
     s_251_300 = _status_251_300()
@@ -212,6 +213,7 @@ def main(out):
     _overlay_t2_proved(s_251_300, 251, 300)
     _overlay_c30_proved(s_251_300, 251, 300)
     _overlay_vw_iso(s_251_300, "data/census/isogeny_rank_vw_c30a_m251_300.csv")
+    _overlay_excl(s_251_300, "data/lvalues/lcert_vw_c30_m251_300.csv", "lcert", key="certified", tag_fn=_lcert_tag)
     write(s_251_300, out / "status_m251_300.csv")
 
 

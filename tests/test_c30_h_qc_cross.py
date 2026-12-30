@@ -11,8 +11,8 @@ def _rows(name):
 
 
 def test_h_qc_rows_excluded_with_no_survivor():
-    rows = _rows("h_qc_c30c_32_15_m2_100.csv") + _rows("h_qc_c30c_m201_250.csv")
-    assert {(r["m"], r["n"]) for r in rows} == {("32", "15"), ("246", "161")}
+    rows = _rows("h_qc_c30c_32_15_m2_100.csv") + _rows("h_qc_c30c_m151_200.csv") + _rows("h_qc_c30c_m201_250.csv")
+    assert {(r["m"], r["n"]) for r in rows} == {("32", "15"), ("199", "44"), ("246", "161")}
     assert all(r["excluded"] == "True" and r["final_surv"] == "0" for r in rows)
 
 

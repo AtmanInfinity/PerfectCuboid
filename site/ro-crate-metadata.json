@@ -860,6 +860,21 @@
           "@id": "data/census/isogeny_rank_vw_c30a_m251_300.csv"
         },
         {
+          "@id": "data/lvalues/lcert_vw_c30_m151_250.csv"
+        },
+        {
+          "@id": "data/lvalues/lcert_vw_c30_m251_300.csv"
+        },
+        {
+          "@id": "data/census/h_qc_c30c_m151_200.csv"
+        },
+        {
+          "@id": "data/census/jobs/h_qc_c30c_m151_200.csv"
+        },
+        {
+          "@id": "data/census/generators_h_qc_c30_m151_200.csv"
+        },
+        {
           "@id": "src/fiber_status.py"
         },
         {
@@ -917,13 +932,13 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "5f00e1ec3676cb7a76158165a84e7227a375e8c0cba05c0ed9f03aada35a2cc3"
+      "sha256": "343e3e16233c88632a1c86b982425ce9da53689bc2975c76118cadf14821c9c1"
     },
     {
       "@id": "data/datapackage.json",
       "@type": "File",
       "name": "Frictionless Data Package Descriptor",
-      "description": "Column schemas, keys, and constraints for 258 tabular datasets.",
+      "description": "Column schemas, keys, and constraints for 263 tabular datasets.",
       "encodingFormat": "application/json",
       "conformsTo": {
         "@id": "https://datapackage.org/"
@@ -932,7 +947,7 @@
       "license": {
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "sha256": "6b91ee5cbcaa28138cd72fbe5069dbb3d87f1e33a4892269373d45afc4ac47e7"
+      "sha256": "3ab46f48adb2edf2c4ca53e27e52add4533c1507dace7ad359d5d646f70992e6"
     },
     {
       "@id": "site/provenance/prov.jsonld",
@@ -947,7 +962,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "b5b9b45ea6f1fa0fee82d1b2468c7d9f1f2f26d810ac2a58ded8c96d2f627a0b"
+      "sha256": "80655cbbc5eeb620bc47d78d5f40ebbfb1c86a77daa7f7ea33b7515ca7545551"
     },
     {
       "@id": "site/okf/bundle.json",
@@ -959,7 +974,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "f08be4a0448acab83aec85528cdad74262138131274d0b21c7522b8e5b6f6946"
+      "sha256": "d872f3bd3e74823cf3c486b3b1cf5bd1d3bbfc1deafe256556e1e57613af3ab5"
     },
     {
       "@id": "codemeta.json",
@@ -4064,7 +4079,7 @@
       "@id": "data/census/isogeny_rank_vw_c30a_m101_150.csv",
       "@type": "File",
       "name": "isogeny_rank_vw_c30a_m101_150",
-      "description": "Cycle 30 (interim): E_VW (= E_3) through its isogeny class on the fibers with 101 ≤ m ≤ 150 open at 00:57 UTC on 2026-12-29 (13 rows, 0 with rank0 True): rational isogeny class size and PARI ellrank upper bound on each class curve (setrand(1)); rank0 is True when a curve with full rational 2-torsion has bound 0, so the bound needs no class group. E_VW's own torsion has order 4 (face exclusion, docs/math/face-exclusion.md). Four fibers whose only bound 0 is on a curve with one rational 2-torsion point are left out until checked. Rows from src/isogeny_rank.py with E_VW among the candidates, re-checked by the main session's gate.",
+      "description": "Cycle 30 (interim): E_VW (= E_3) through its isogeny class on the fibers with 101 ≤ m ≤ 150 open at 00:57 UTC on 2026-12-29 (13 rows, 0 with rank0 True): rational isogeny class size and PARI ellrank upper bound on each class curve (setrand(1)); rank0 is True when a curve with full rational 2-torsion has bound 0, so the bound needs no class group. E_VW's own torsion has order 4 (face exclusion, docs/math/face-exclusion.md). Fibers whose only bound 0 is on a curve with one rational 2-torsion point are left out until a class-group certificate checks them. Rows from src/isogeny_rank.py with E_VW among the candidates, re-checked by the main session's gate.",
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/isogeny_rank_vw_c30a_m101_150.csv",
       "license": {
@@ -4076,25 +4091,85 @@
       "@id": "data/census/isogeny_rank_vw_c30a_m151_250.csv",
       "@type": "File",
       "name": "isogeny_rank_vw_c30a_m151_250",
-      "description": "Cycle 30 (interim): E_VW (= E_3) through its isogeny class on the fibers with 151 ≤ m ≤ 250 open at 00:57 UTC on 2026-12-29 (194 rows, 64 with rank0 True): rational isogeny class size and PARI ellrank upper bound on each class curve (setrand(1)); rank0 is True when a curve with full rational 2-torsion has bound 0, so the bound needs no class group. E_VW's own torsion has order 4 (face exclusion, docs/math/face-exclusion.md). Four fibers whose only bound 0 is on a curve with one rational 2-torsion point are left out until checked. Rows from src/isogeny_rank.py with E_VW among the candidates, re-checked by the main session's gate.",
+      "description": "Cycle 30 (interim): E_VW (= E_3) through its isogeny class on the fibers with 151 ≤ m ≤ 250 open at 00:57 UTC on 2026-12-29 (195 rows, 65 with rank0 True): rational isogeny class size and PARI ellrank upper bound on each class curve (setrand(1)); rank0 is True when a curve with full rational 2-torsion has bound 0, so the bound needs no class group. E_VW's own torsion has order 4 (face exclusion, docs/math/face-exclusion.md). (214, 13) is included after a class-group certificate (bound-0 curve with 2-division algebra Q x Q(i), class number 1 by bnfcertify); three other fibers whose only bound 0 is on a curve with one rational 2-torsion point are left out until checked. Rows from src/isogeny_rank.py with E_VW among the candidates, re-checked by the main session's gate.",
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/isogeny_rank_vw_c30a_m151_250.csv",
       "license": {
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "sha256": "29342058b050ebf92b62a7496798d943bbf34c77ebac2451f2bc6d8aa5bac048"
+      "sha256": "9f170587c6936a07233e2348567207c07d9eb30a941c15c593331c9350231703"
     },
     {
       "@id": "data/census/isogeny_rank_vw_c30a_m251_300.csv",
       "@type": "File",
       "name": "isogeny_rank_vw_c30a_m251_300",
-      "description": "Cycle 30 (interim): E_VW (= E_3) through its isogeny class on the fibers with 251 ≤ m ≤ 300 open at 00:57 UTC on 2026-12-29 (182 rows, 45 with rank0 True): rational isogeny class size and PARI ellrank upper bound on each class curve (setrand(1)); rank0 is True when a curve with full rational 2-torsion has bound 0, so the bound needs no class group. E_VW's own torsion has order 4 (face exclusion, docs/math/face-exclusion.md). Four fibers whose only bound 0 is on a curve with one rational 2-torsion point are left out until checked. Rows from src/isogeny_rank.py with E_VW among the candidates, re-checked by the main session's gate.",
+      "description": "Cycle 30 (interim): E_VW (= E_3) through its isogeny class on the fibers with 251 ≤ m ≤ 300 open at 00:57 UTC on 2026-12-29 (182 rows, 45 with rank0 True): rational isogeny class size and PARI ellrank upper bound on each class curve (setrand(1)); rank0 is True when a curve with full rational 2-torsion has bound 0, so the bound needs no class group. E_VW's own torsion has order 4 (face exclusion, docs/math/face-exclusion.md). Fibers whose only bound 0 is on a curve with one rational 2-torsion point are left out until a class-group certificate checks them. Rows from src/isogeny_rank.py with E_VW among the candidates, re-checked by the main session's gate.",
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/isogeny_rank_vw_c30a_m251_300.csv",
       "license": {
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "b09f8fcb6f43696a8fc20961fb0e7ba39ea515517b1e2d6cb9d26644ab43e078"
+    },
+    {
+      "@id": "data/lvalues/lcert_vw_c30_m151_250.csv",
+      "@type": "File",
+      "name": "lcert_vw_c30_m151_250",
+      "description": "Cycle 30 (interim): certified L(E_VW, 1) != 0 by src/lcert_census.py (rigorous tail and rounding bounds, docs/math/certified-l-values.md) for the 2 fibers with 151 <= m <= 250 whose E_VW isogeny-class 2-descent bound used a curve with one rational 2-torsion point; rank 0 by modularity, Gross-Zagier and Kolyvagin, with no class group or GRH. Run by the main session's gate; worker sessions' certificates agree.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/lcert_vw_c30_m151_250.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "2735cf3e75cd4e2d21614b281b5d80a78951d6b26e78ccc3df2c35a8608d232a"
+    },
+    {
+      "@id": "data/lvalues/lcert_vw_c30_m251_300.csv",
+      "@type": "File",
+      "name": "lcert_vw_c30_m251_300",
+      "description": "Cycle 30 (interim): certified L(E_VW, 1) != 0 by src/lcert_census.py (rigorous tail and rounding bounds, docs/math/certified-l-values.md) for the 2 fibers with 251 <= m <= 300 whose E_VW isogeny-class 2-descent bound used a curve with one rational 2-torsion point; rank 0 by modularity, Gross-Zagier and Kolyvagin, with no class group or GRH. Run by the main session's gate; worker sessions' certificates agree.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/lcert_vw_c30_m251_300.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "f9ea453dae709e1d130f04673f168e215d0f583860a2a7e80773f2e7958cf237"
+    },
+    {
+      "@id": "data/census/h_qc_c30c_m151_200.csv",
+      "@type": "File",
+      "name": "h_qc_c30c_m151_200",
+      "description": "Cycle 30 (interim): quadratic Chabauty on the genus-2 quotient H (src/h_qc.py, proved root counts) for (199, 44); rerun and target sets sampled by the main gate. ",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/h_qc_c30c_m151_200.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "d6de77fb9c8ae93560f600b87d89ac64af9b463578cdcb2fe011d4247a60c94c"
+    },
+    {
+      "@id": "data/census/jobs/h_qc_c30c_m151_200.csv",
+      "@type": "File",
+      "name": "h_qc_c30c_m151_200_jobs",
+      "description": "Cycle 30 (interim): the job list (m, n, p) run by src/h_qc.py for h_qc_c30c_m151_200.csv.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/h_qc_c30c_m151_200.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "7b0749d9b86420ad4f71fa888327cd5f3ba55c7b764d8fcf75fe0a8d3c5b02dc"
+    },
+    {
+      "@id": "data/census/generators_h_qc_c30_m151_200.csv",
+      "@type": "File",
+      "name": "generators_h_qc_c30_m151_200",
+      "description": "Cycle 30 (interim): the E_2b generator used by src/h_qc.py for (199, 44) (worker C's search; checked and saturated in PARI).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/generators_h_qc_c30_m151_200.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "7314819e2b70ae4f6887e637bd43b9dbeb0e1851c695cd469b8461250c48a8fb"
     },
     {
       "@id": "src/fiber_status.py",

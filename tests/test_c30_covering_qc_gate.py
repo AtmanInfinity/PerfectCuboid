@@ -66,7 +66,7 @@ def test_c30_excluding_rows_pass_both_gates(tag, band):
 
 
 def test_c30_counts(tmp_path):
-    """With the cycle-30 rows (interim): 6,048 of 6,116 settled in 101-200, 9,909 of 10,125 in 201-300."""
+    """With the cycle-30 rows (interim): 6,049 of 6,116 settled in 101-200, 9,913 of 10,125 in 201-300."""
     import subprocess
     import sys
 
@@ -85,4 +85,4 @@ def test_c30_counts(tmp_path):
                 sb = r["settled_by"].strip()
                 closed[band] += bool(sb) and not sb.startswith(("earlier", "conditional", "magma"))
     assert total == {"101-200": 6116, "201-300": 10125}
-    assert closed == {"101-200": 6048, "201-300": 9909}
+    assert closed == {"101-200": 6049, "201-300": 9913}

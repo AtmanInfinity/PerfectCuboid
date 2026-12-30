@@ -4801,12 +4801,12 @@
         {
           "kind": "script",
           "path": "tests/test_c30_h_qc_cross.py",
-          "sha256": "85afb09a1a6e372a6ef8e6d50d7227e3be11bd4f8485a2e716a7b3031033fad6"
+          "sha256": "418aeb8b86373fcb424025f1d61095f99e99dd2124d0ced6a94507614d64406d"
         },
         {
           "kind": "script",
           "path": "tests/test_r047_r048_counts.py",
-          "sha256": "206c529a25894e6637047e19dcef82dee14eb2499c3ffe66b5228f3a5f8aa242"
+          "sha256": "7be4642e073fe9983e9e74ea4a2764bcc247e491235484ba9356a362bf9829bf"
         },
         {
           "kind": "report",
@@ -4996,12 +4996,12 @@
         {
           "kind": "script",
           "path": "tests/test_c30_h_qc_cross.py",
-          "sha256": "85afb09a1a6e372a6ef8e6d50d7227e3be11bd4f8485a2e716a7b3031033fad6"
+          "sha256": "418aeb8b86373fcb424025f1d61095f99e99dd2124d0ced6a94507614d64406d"
         },
         {
           "kind": "script",
           "path": "tests/test_r047_r048_counts.py",
-          "sha256": "206c529a25894e6637047e19dcef82dee14eb2499c3ffe66b5228f3a5f8aa242"
+          "sha256": "7be4642e073fe9983e9e74ea4a2764bcc247e491235484ba9356a362bf9829bf"
         },
         {
           "kind": "report",

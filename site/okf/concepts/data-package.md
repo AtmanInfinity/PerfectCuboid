@@ -1,7 +1,7 @@
 ---
 type: DatasetCatalog
 title: Perfect Cuboid Frictionless Data Package
-description: Frictionless Data Package indexing 258 tabular census, Euler-brick, and certified L-value
+description: Frictionless Data Package indexing 263 tabular census, Euler-brick, and certified L-value
   CSV files with column schemas.
 resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json
 status: stable
@@ -16,20 +16,20 @@ generated:
 verified:
 - by: process:frictionless-validate
   at: '2026-12-28'
-  x-pc-outcome: validated 258 resources
+  x-pc-outcome: validated 263 resources
 sources:
 - id: datapackage
   title: Frictionless Data Package
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json
   x-pc-path: data/datapackage.json
-  x-pc-sha256: 6b91ee5cbcaa28138cd72fbe5069dbb3d87f1e33a4892269373d45afc4ac47e7
+  x-pc-sha256: 3ab46f48adb2edf2c4ca53e27e52add4533c1507dace7ad359d5d646f70992e6
 x-pc-scientific-status: COMPUTATIONAL
-x-pc-resource-count: 258
+x-pc-resource-count: 263
 ---
 
 # Perfect Cuboid Frictionless Data Package
 
-Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/datapackage.json) (SHA-256 `6b91ee5cbcaa2813...`; data license `CC0-1.0`, except the LMFDB-derived tables (`CC-BY-SA-4.0`) and the raw Magma replies (`CC-BY-4.0`), as `REUSE.toml` states).
+Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/datapackage.json) (SHA-256 `3ab46f48adb2edf2...`; data license `CC0-1.0`, except the LMFDB-derived tables (`CC-BY-SA-4.0`) and the raw Magma replies (`CC-BY-4.0`), as `REUSE.toml` states).
 
 | Resource | Path | Format |
 | --- | --- | --- |
@@ -291,5 +291,10 @@ Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity
 | `isogeny_rank_vw_c30a_m101_150` | `data/census/isogeny_rank_vw_c30a_m101_150.csv` | `csv` |
 | `isogeny_rank_vw_c30a_m151_250` | `data/census/isogeny_rank_vw_c30a_m151_250.csv` | `csv` |
 | `isogeny_rank_vw_c30a_m251_300` | `data/census/isogeny_rank_vw_c30a_m251_300.csv` | `csv` |
+| `lcert_vw_c30_m151_250` | `data/lvalues/lcert_vw_c30_m151_250.csv` | `csv` |
+| `lcert_vw_c30_m251_300` | `data/lvalues/lcert_vw_c30_m251_300.csv` | `csv` |
+| `h_qc_c30c_m151_200` | `data/census/h_qc_c30c_m151_200.csv` | `csv` |
+| `h_qc_c30c_m151_200_jobs` | `data/census/jobs/h_qc_c30c_m151_200.csv` | `csv` |
+| `generators_h_qc_c30_m151_200` | `data/census/generators_h_qc_c30_m151_200.csv` | `csv` |
 
 See also [Results Ledger](results-ledger.md) and [Bundle Index](../index.md).

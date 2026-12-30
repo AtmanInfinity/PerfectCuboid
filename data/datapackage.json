@@ -19272,7 +19272,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Cycle 30 (interim): E_VW (= E_3) through its isogeny class on the fibers with 101 ≤ m ≤ 150 open at 00:57 UTC on 2026-12-29 (13 rows, 0 with rank0 True): rational isogeny class size and PARI ellrank upper bound on each class curve (setrand(1)); rank0 is True when a curve with full rational 2-torsion has bound 0, so the bound needs no class group. E_VW's own torsion has order 4 (face exclusion, docs/math/face-exclusion.md). Four fibers whose only bound 0 is on a curve with one rational 2-torsion point are left out until checked. Rows from src/isogeny_rank.py with E_VW among the candidates, re-checked by the main session's gate.",
+      "description": "Cycle 30 (interim): E_VW (= E_3) through its isogeny class on the fibers with 101 ≤ m ≤ 150 open at 00:57 UTC on 2026-12-29 (13 rows, 0 with rank0 True): rational isogeny class size and PARI ellrank upper bound on each class curve (setrand(1)); rank0 is True when a curve with full rational 2-torsion has bound 0, so the bound needs no class group. E_VW's own torsion has order 4 (face exclusion, docs/math/face-exclusion.md). Fibers whose only bound 0 is on a curve with one rational 2-torsion point are left out until a class-group certificate checks them. Rows from src/isogeny_rank.py with E_VW among the candidates, re-checked by the main session's gate.",
       "schema": {
         "fields": [
           {
@@ -19348,7 +19348,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Cycle 30 (interim): E_VW (= E_3) through its isogeny class on the fibers with 151 ≤ m ≤ 250 open at 00:57 UTC on 2026-12-29 (194 rows, 64 with rank0 True): rational isogeny class size and PARI ellrank upper bound on each class curve (setrand(1)); rank0 is True when a curve with full rational 2-torsion has bound 0, so the bound needs no class group. E_VW's own torsion has order 4 (face exclusion, docs/math/face-exclusion.md). Four fibers whose only bound 0 is on a curve with one rational 2-torsion point are left out until checked. Rows from src/isogeny_rank.py with E_VW among the candidates, re-checked by the main session's gate.",
+      "description": "Cycle 30 (interim): E_VW (= E_3) through its isogeny class on the fibers with 151 ≤ m ≤ 250 open at 00:57 UTC on 2026-12-29 (195 rows, 65 with rank0 True): rational isogeny class size and PARI ellrank upper bound on each class curve (setrand(1)); rank0 is True when a curve with full rational 2-torsion has bound 0, so the bound needs no class group. E_VW's own torsion has order 4 (face exclusion, docs/math/face-exclusion.md). (214, 13) is included after a class-group certificate (bound-0 curve with 2-division algebra Q x Q(i), class number 1 by bnfcertify); three other fibers whose only bound 0 is on a curve with one rational 2-torsion point are left out until checked. Rows from src/isogeny_rank.py with E_VW among the candidates, re-checked by the main session's gate.",
       "schema": {
         "fields": [
           {
@@ -19424,7 +19424,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Cycle 30 (interim): E_VW (= E_3) through its isogeny class on the fibers with 251 ≤ m ≤ 300 open at 00:57 UTC on 2026-12-29 (182 rows, 45 with rank0 True): rational isogeny class size and PARI ellrank upper bound on each class curve (setrand(1)); rank0 is True when a curve with full rational 2-torsion has bound 0, so the bound needs no class group. E_VW's own torsion has order 4 (face exclusion, docs/math/face-exclusion.md). Four fibers whose only bound 0 is on a curve with one rational 2-torsion point are left out until checked. Rows from src/isogeny_rank.py with E_VW among the candidates, re-checked by the main session's gate.",
+      "description": "Cycle 30 (interim): E_VW (= E_3) through its isogeny class on the fibers with 251 ≤ m ≤ 300 open at 00:57 UTC on 2026-12-29 (182 rows, 45 with rank0 True): rational isogeny class size and PARI ellrank upper bound on each class curve (setrand(1)); rank0 is True when a curve with full rational 2-torsion has bound 0, so the bound needs no class group. E_VW's own torsion has order 4 (face exclusion, docs/math/face-exclusion.md). Fibers whose only bound 0 is on a curve with one rational 2-torsion point are left out until a class-group certificate checks them. Rows from src/isogeny_rank.py with E_VW among the candidates, re-checked by the main session's gate.",
       "schema": {
         "fields": [
           {
@@ -19480,6 +19480,496 @@
         "primaryKey": [
           "m",
           "n",
+          "curve"
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "lcert_vw_c30_m151_250",
+      "type": "table",
+      "path": "lvalues/lcert_vw_c30_m151_250.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Cycle 30 (interim): certified L(E_VW, 1) != 0 by src/lcert_census.py (rigorous tail and rounding bounds, docs/math/certified-l-values.md) for the 2 fibers with 151 <= m <= 250 whose E_VW isogeny-class 2-descent bound used a curve with one rational 2-torsion point; rank 0 by modularity, Gross-Zagier and Kolyvagin, with no class group or GRH. Run by the main session's gate; worker sessions' certificates agree.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 151,
+              "maximum": 250
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "vw"
+              ]
+            }
+          },
+          {
+            "name": "conductor",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "terms",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "S",
+            "type": "number",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "tail_bound",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "round_bound",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "certified",
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "lcert_vw_c30_m251_300",
+      "type": "table",
+      "path": "lvalues/lcert_vw_c30_m251_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Cycle 30 (interim): certified L(E_VW, 1) != 0 by src/lcert_census.py (rigorous tail and rounding bounds, docs/math/certified-l-values.md) for the 2 fibers with 251 <= m <= 300 whose E_VW isogeny-class 2-descent bound used a curve with one rational 2-torsion point; rank 0 by modularity, Gross-Zagier and Kolyvagin, with no class group or GRH. Run by the main session's gate; worker sessions' certificates agree.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 251,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "vw"
+              ]
+            }
+          },
+          {
+            "name": "conductor",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "terms",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "S",
+            "type": "number",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "tail_bound",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "round_bound",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "certified",
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "h_qc_c30c_m151_200",
+      "type": "table",
+      "path": "census/h_qc_c30c_m151_200.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Cycle 30 (interim): quadratic Chabauty on the genus-2 quotient H (src/h_qc.py, proved root counts) for (199, 44); rerun and target sets sampled by the main gate. ",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 151,
+              "maximum": 200
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "p",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 7
+            },
+            "description": "QC prime, 3 mod 4, good and ordinary for E_2a and E_2b"
+          },
+          {
+            "name": "prec",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "terms",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "sat_B",
+            "type": "integer",
+            "constraints": {
+              "minimum": 2
+            }
+          },
+          {
+            "name": "targets",
+            "type": "string",
+            "description": "number of target values for rho_1 and rho_2"
+          },
+          {
+            "name": "roots",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            },
+            "description": "roots counted, with proved counts, over all residue disks"
+          },
+          {
+            "name": "candidates",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            },
+            "description": "labels (k1 mod M1, torsion, k2 mod M2, torsion) of the roots"
+          },
+          {
+            "name": "M1",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "M2",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "final_surv",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            },
+            "description": "sieve survivors"
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string",
+            "description": "primes used by the Mordell-Weil sieve"
+          },
+          {
+            "name": "seconds",
+            "type": "number",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "excluded",
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "p"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m151_250",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "h_qc_c30c_m151_200_jobs",
+      "type": "table",
+      "path": "census/jobs/h_qc_c30c_m151_200.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Cycle 30 (interim): the job list (m, n, p) run by src/h_qc.py for h_qc_c30c_m151_200.csv.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 151,
+              "maximum": 200
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "p",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 3
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "p"
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "generators_h_qc_c30_m151_200",
+      "type": "table",
+      "path": "census/generators_h_qc_c30_m151_200.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Cycle 30 (interim): the E_2b generator used by src/h_qc.py for (199, 44) (worker C's search; checked and saturated in PARI).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 151,
+              "maximum": 200
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string",
+            "description": "a-invariants a1 a2 a3 a4 a6 of the minimal model",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "x",
+            "type": "string",
+            "description": "x-coordinate (rational)",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "y",
+            "type": "string",
+            "description": "y-coordinate (rational)",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "height",
+            "type": "number",
+            "description": "canonical height (PARI ellheight)",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "route",
+            "type": "string",
+            "description": "program and search that found the point",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
           "curve"
         ]
       },
