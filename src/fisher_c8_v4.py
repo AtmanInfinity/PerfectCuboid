@@ -250,6 +250,49 @@ def c4_polredbest_field(pari, Fm):
     return G, pari.Mod(g_to_fm, Fm)
 
 
+def _log_emb_on_roots(pari, roots: list, poly_lift) -> list[float] | None:
+    """Return [log|sigma_v(poly_lift)|] across roots, or None if any embedding vanishes."""
+    out: list[float] = []
+    for r in roots:
+        val = pari.abs(pari.subst(poly_lift, "x", r))
+        if pari.sign(val) <= 0:
+            return None
+        out.append(float(pari.log(val)))
+    return out
+
+
+def _solve_least_squares_int(cols: list[list[float]], target: list[float], *, step: int = 1) -> list[int]:
+    """Solve min ||target - sum_k (step * c_k) * cols[k]||_2^2 and round c_k to integers."""
+    r = len(cols)
+    if r == 0:
+        return []
+    m = len(target)
+    scaled = [[step * v for v in c] for c in cols]
+    A = [[sum(scaled[i][k] * scaled[j][k] for k in range(m)) for j in range(r)] for i in range(r)]
+    b = [sum(scaled[i][k] * target[k] for k in range(m)) for i in range(r)]
+    for i in range(r):
+        piv = max(range(i, r), key=lambda k: abs(A[k][i]))
+        A[i], A[piv] = A[piv], A[i]
+        b[i], b[piv] = b[piv], b[i]
+        if abs(A[i][i]) < 1e-18:
+            continue
+        for j in range(i + 1, r):
+            f = A[j][i] / A[i][i]
+            for k in range(i, r):
+                A[j][k] -= f * A[i][k]
+            b[j] -= f * b[i]
+    x = [0.0] * r
+    for i in range(r - 1, -1, -1):
+        if abs(A[i][i]) < 1e-18:
+            continue
+        x[i] = (b[i] - sum(A[i][k] * x[k] for k in range(i + 1, r))) / A[i][i]
+    return [round(v) for v in x]
+
+
+def _poly_max_num_digits(pari, poly_lift, deg: int = 4) -> int:
+    return max(len(str(abs(int(pari.numerator(pari.polcoef(poly_lift, k)))))) for k in range(deg))
+
+
 def enumerate_v4_c8_deltas(
     pari,
     Fm,
@@ -257,12 +300,14 @@ def enumerate_v4_c8_deltas(
     bad_primes: list[int],
     *,
     max_deltas: int = 256,
+    reduce_log_units: bool = True,
 ) -> list:
     """Enumerate candidate delta in L(S, 2) with N_{L/Q}(delta) == c0 mod (Q^x)^2.
 
     Uses polredbest(Fm) for compact bnfinit + bnfsunit over the degree-4 V_4 field,
-    maps generators back to Q[x]/(Fm(x)), and solves the exact GF(2) norm-parity
-    linear system so only cosets matching core(c0) are returned.
+    reduces S-unit generators modulo the fundamental unit log-lattice (preserving
+    <-1, fu, su> exactly and cutting coefficient bloat by up to 65 digits), maps
+    generators back to Q[x]/(Fm(x)), and solves the exact GF(2) norm-parity system.
     """
     G, red_map = c4_polredbest_field(pari, Fm)
     B = pari.bnfinit(G, 1)
@@ -273,14 +318,48 @@ def enumerate_v4_c8_deltas(
     su = pari.bnfsunit(B, S)
     fu = list(pari("B -> B.fu")(B))
 
-    def _to_fm(nf_elem):
-        alg = pari.nfbasistoalg(B, nf_elem)
-        return pari.Mod(pari.subst(pari.lift(alg), "x", red_map), Fm)
+    fu_alg = [pari.lift(pari.nfbasistoalg(B, u)) for u in fu]
+    su_alg = [pari.lift(pari.nfbasistoalg(B, g)) for g in su[0]]
+
+    if reduce_log_units and fu_alg and su_alg:
+        max_cdig = max(
+            [_poly_max_num_digits(pari, u) for u in fu_alg]
+            + [_poly_max_num_digits(pari, g) for g in su_alg]
+        )
+        need_bits = max(512, min(4096, int(10 * max_cdig) + 256))
+        g_roots = list(pari.polroots(G, precision=need_bits))
+        fu_logs_raw = [_log_emb_on_roots(pari, g_roots, u) for u in fu_alg]
+        if all(fl is not None for fl in fu_logs_raw):
+            fu_logs: list[list[float]] = [fl for fl in fu_logs_raw if fl is not None]
+            fu_mod = [pari.Mod(u, G) for u in fu_alg]
+            reduced_su = []
+            for alg in su_alg:
+                gl = _log_emb_on_roots(pari, g_roots, alg)
+                if gl is None:
+                    reduced_su.append(alg)
+                    continue
+                exps = _solve_least_squares_int(fu_logs, gl, step=1)
+                if not any(exps):
+                    reduced_su.append(alg)
+                    continue
+                cur = pari.Mod(alg, G)
+                for e, u in zip(exps, fu_mod):
+                    if e != 0:
+                        cur = cur * (u ** (-e))
+                cand = pari.lift(cur)
+                if _poly_max_num_digits(pari, cand) < _poly_max_num_digits(pari, alg):
+                    reduced_su.append(cand)
+                else:
+                    reduced_su.append(alg)
+            su_alg = reduced_su
+
+    def _alg_to_fm(alg):
+        return pari.Mod(pari.subst(alg, "x", red_map), Fm)
 
     all_gens = (
         [pari.Mod(pari(-1), Fm)]
-        + [_to_fm(u) for u in fu]
-        + [_to_fm(g) for g in su[0]]
+        + [_alg_to_fm(u) for u in fu_alg]
+        + [_alg_to_fm(g) for g in su_alg]
     )
 
     # Collect prime basis for norm parity: -1 plus all primes dividing c0 or any generator norm
