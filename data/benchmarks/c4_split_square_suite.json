@@ -44,7 +44,7 @@
     {
       "id": "pc_241_218_v4_high_height",
       "label": "(241,218) high-height V_4 C_8 target",
-      "curve": "1 0 0 -1723013347206784130 629194497253057491937877200",
+      "curve": "1 0 0 -2898804246123019569 1033634331568801376342825904",
       "model": "weierstrass",
       "expected_c4_hit": false,
       "route": "v4_c8_needed",
