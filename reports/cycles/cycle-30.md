@@ -106,8 +106,9 @@ ledger's `checked_by`.
   44 census curves tried) and the `Div37.lean` memory split (63 s and 0.8 GB here, standard axioms
   only). Still outside the branch: the main run's uncommitted `src/covering_qc_combine.py`.
 - `kraitchik1945` (the R-005 source) was added on the other branch, from second-hand records; `rathbun2001`'s title was wrong and is corrected.
-- `src/generator_search.py`, a ledger-pinned file, still names one machine's ratpoints path as a
-  fallback; it is left unchanged because the ledger pins it.
+- `src/generator_search.py` named another agent's ratpoints path as a fallback (also on `main`);
+  the line is removed with the owner's approval and its checksum updated in the ledger. Nothing
+  else in the file changes.
 
 ## 5. Checks
 

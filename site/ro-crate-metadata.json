@@ -1214,7 +1214,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "49d419e3a8c505548ad52ba05a8647182b850f56f375ef524b2d5a5a351b4b8c"
+      "sha256": "a7f41cb7d7992f4b19d87a355d7aede967bcf8d7d2c8985c6070e3acbe3f7463"
     },
     {
       "@id": "data/datapackage.json",
@@ -1244,7 +1244,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "6559ed4355fe4480ad5b83b18296fe25680a1fc55efd445aa1e0073d5953d677"
+      "sha256": "db09a5a4b2353a215080ea2b7801754c0486a68389da684da2c47493bd853855"
     },
     {
       "@id": "site/okf/bundle.json",
@@ -1256,7 +1256,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "887aaa2b208116d2d9944703bf162bd72e8abeb967e3dc8552b7416af805d09e"
+      "sha256": "0911e80ec07d4d8036cb2e278cbf6bc704afc7be43b876ddb67d908b96b7e360"
     },
     {
       "@id": "codemeta.json",

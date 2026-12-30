@@ -92,7 +92,6 @@ def _default_ratpoints():
     for cand in (
         os.environ.get("RATPOINTS"),
         shutil.which("ratpoints"),
-        "/home/antigravity/ext/ratpoints/ratpoints",
         "/home/claude/ext/ratpoints/ratpoints",
     ):
         if cand and os.path.exists(cand):

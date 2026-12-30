@@ -22,17 +22,17 @@
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "887aaa2b208116d2d9944703bf162bd72e8abeb967e3dc8552b7416af805d09e"
+      "sha256": "0911e80ec07d4d8036cb2e278cbf6bc704afc7be43b876ddb67d908b96b7e360"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/provenance/prov.jsonld",
-      "sha256": "6559ed4355fe4480ad5b83b18296fe25680a1fc55efd445aa1e0073d5953d677"
+      "sha256": "db09a5a4b2353a215080ea2b7801754c0486a68389da684da2c47493bd853855"
     },
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "4552b14e38ca1866bd2789d1ebed8ceab6142efc6303deb0223d147f5d7cb654"
+      "sha256": "3a514c6aa90641a8608e187fbf8498d82a298c903902c171bd77ede0acef2fd9"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -2814,7 +2814,7 @@
   },
   "ledger_summary": {
     "path": "results/ledger.json",
-    "sha256": "49d419e3a8c505548ad52ba05a8647182b850f56f375ef524b2d5a5a351b4b8c",
+    "sha256": "a7f41cb7d7992f4b19d87a355d7aede967bcf8d7d2c8985c6070e3acbe3f7463",
     "total_results": 52,
     "latest_id": "R-052",
     "by_status": {
