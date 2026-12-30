@@ -28,12 +28,12 @@ sources:
   title: Cycle and literature report convention
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/reports.md
   x-pc-path: docs/conventions/reports.md
-  x-pc-sha256: 40ac74a9cb69b5bc9da35b8393aaa934fed0b4d04bd74bdaff2900daab786d4e
+  x-pc-sha256: cc2c24245dcf69150def769a8205fb1f337de544bbef90e2f8e83ea5dfbc4e48
 - id: layout-conv
   title: Folder layout convention
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/layout.md
   x-pc-path: docs/conventions/layout.md
-  x-pc-sha256: fabcda1db83121cd1944e1f5bb8a10a56b90e826e0e9ded8e3b18d6cca6995ce
+  x-pc-sha256: dc623c063ca2f72df0ff26acf2f29c63b16475c5434e7c1a4acf3a8a4f64d096
 x-pc-scientific-status: GOVERNANCE
 ---
 

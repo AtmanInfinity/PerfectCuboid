@@ -22,7 +22,7 @@
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "9218bb54750ba71503425266078558a198f07e614de93f1d2229fe55fd5be474"
+      "sha256": "52e810f4927b9d50a51b4c2969db29b9bd249f6e38c0cb4cc5434cb55023ed28"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
@@ -32,7 +32,7 @@
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "8c7b131cce94b750d1523e71c8b0205797081ab27b5edcbacce33c08c336ed34"
+      "sha256": "33913b8882771d3fa27953e229b991611c36c0caabfa6bda33d3098af48410ab"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -80,14 +80,14 @@
       "id": "reports",
       "path": "docs/conventions/reports.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/reports.md",
-      "sha256": "40ac74a9cb69b5bc9da35b8393aaa934fed0b4d04bd74bdaff2900daab786d4e",
+      "sha256": "cc2c24245dcf69150def769a8205fb1f337de544bbef90e2f8e83ea5dfbc4e48",
       "purpose": "Cycle and literature report naming, front-matter schemas, single bibliography, and licensing."
     },
     {
       "id": "layout",
       "path": "docs/conventions/layout.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/layout.md",
-      "sha256": "fabcda1db83121cd1944e1f5bb8a10a56b90e826e0e9ded8e3b18d6cca6995ce",
+      "sha256": "dc623c063ca2f72df0ff26acf2f29c63b16475c5434e7c1a4acf3a8a4f64d096",
       "purpose": "Research-compendium folder allowlist, file naming rules, and excluded artifact policy."
     },
     {
@@ -168,6 +168,10 @@
         "command": "python3 tools/check_commits.py"
       },
       {
+        "name": "private words",
+        "command": "python3 tools/check_private_words.py"
+      },
+      {
         "name": "tests",
         "command": "sh -c PYTHONPATH=src python3 -m pytest -q tests"
       }
@@ -210,7 +214,7 @@
     {
       "id": "check-all",
       "path": "tools/check_all.py",
-      "sha256": "90afb6ac365a853baba4ad8e67a959611592af32fc92cb2bb8a477d055ce6011",
+      "sha256": "6228015aeca54e23b38d2e938c9adb6dcdc111cd8662c4b67f7dc444ca886ab3",
       "category": "verification",
       "invocation": "python3 tools/check_all.py",
       "purpose": "Master CI verification suite checking layout, reports, ledger, novelty gate, generated pages/surfaces, semantics, REUSE licensing, data package, lint, commits, and pytest."
@@ -218,7 +222,7 @@
     {
       "id": "check-reports",
       "path": "tools/check_reports.py",
-      "sha256": "7e7c92a298b8fcb607ecd7297a9c2a33304435ab339a296a85adf9cb64fceac0",
+      "sha256": "12908a54362f366d53d6f60e3d9e1bd9e33f201fbad1dbf272bc77075bfdfdde",
       "category": "verification",
       "invocation": "python3 tools/check_reports.py",
       "purpose": "Validates cycle/literature report front matter, baseline commits, bibliography keys, search-log coverage, and local Markdown links."
