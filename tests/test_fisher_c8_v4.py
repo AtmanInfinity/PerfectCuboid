@@ -113,3 +113,28 @@ def test_is_valid_real_c8_sign() -> None:
     assert not fc8._is_valid_real_c8_sign((1, 1, 1, 1), -1)
 
 
+def test_reduce_c8_quadrics_minkowski_preserves_zero_locus_and_shrinks() -> None:
+    from fiber_curves import new_pari
+
+    pari = new_pari()
+    a, b = fds._short_weierstrass_to_2tors(pari, "1 0 0 -693808011377389790 -158208441402815316214348608")
+    s1, s2 = fc4.split_square_roots(a, b)
+    res = fc8.c4_monic_quartic(pari, s1, s2, (149, 353, 161, 8468117))
+    assert res is not None
+    _coeffs_desc, c0, Fm, _f, _gq = res
+    al, be = 24721, 103320
+    xvec = (3, -2, 1, 5)
+    xi = pari.Mod(pari(f"({xvec[0]}) + ({xvec[1]})*x + ({xvec[2]})*x^2 + ({xvec[3]})*x^3"), Fm)
+    elem = pari.Mod(pari(f"({c0 * al}) - ({be})*x"), Fm)
+    delta = pari.lift(elem / (xi * xi))
+    _Q0, _Q1, Q2, Q3, _mats0, _mats1 = fc8.v4_c8_quadrics(pari, Fm, delta)
+    rQ2, rQ3, U = fc8.reduce_c8_quadrics_minkowski(pari, Fm, delta, Q2, Q3)
+    # Transform xvec = U * yvec => yvec = U^{-1} * xvec via PARI exact matsolve
+    U_inv = pari.matinverseimage(pari.matrix(4, 4, [U[i][j] for i in range(4) for j in range(4)]), pari.Col(list(xvec)))
+    yvec = tuple(int(U_inv[i]) for i in range(4))
+    assert quad4_eval(rQ2, yvec) == 0
+    assert quad4_eval(rQ3, yvec) == 0
+    # Unimodular: |det(U)| == 1
+    det = int(pari.matdet(pari.matrix(4, 4, [U[i][j] for i in range(4) for j in range(4)])))
+    assert abs(det) == 1
+

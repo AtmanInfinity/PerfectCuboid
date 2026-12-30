@@ -406,11 +406,129 @@ def search_v4_c8_tuple(
             if sgns is not None and not _is_valid_real_c8_sign(sgns, c0):
                 continue
         _Q0, _Q1, Q2, Q3, mats0, mats1 = v4_c8_quadrics(pari, Fm, delta)
-        pts = search_qi_points_p3(Q2, Q3, bound=qi_bound, max_points=4, sieve_primes=sieve_primes)
-        for xvec in pts:
-            hit = c8_verify_xvec(pari, a, b, s2, c3, c4, f, gq, c0, mats0, mats1, Q2, Q3, xvec)
+        rQ2, rQ3, U = reduce_c8_quadrics_minkowski(pari, Fm, delta, Q2, Q3)
+        if max(abs(v) for q in (rQ2, rQ3) for row in q for v in row) < max(
+            abs(v) for q in (Q2, Q3) for row in q for v in row
+        ):
+            use_q2, use_q3 = rQ2, rQ3
+        else:
+            use_q2, use_q3 = Q2, Q3
+            U = [[1 if i == j else 0 for j in range(4)] for i in range(4)]
+        pts = search_qi_points_p3(use_q2, use_q3, bound=qi_bound, max_points=4, sieve_primes=sieve_primes)
+        for yvec in pts:
+            xvec = tuple(sum(U[i][j] * yvec[j] for j in range(4)) for i in range(4))
+            hit = c8_verify_xvec(
+                pari, a, b, s2, c3, c4, f, gq, c0, mats0, mats1, Q2, Q3, xvec  # type: ignore[arg-type]
+            )
             if hit is not None:
                 return hit
     return None
 
 
+def _mat_congruence_4x4(Q: Quad4, U: list[list[int]]) -> Quad4:
+    """Compute U^T * Q * U for 4x4 integer matrices."""
+    tmp = [[sum(Q[i][k] * U[k][j] for k in range(4)) for j in range(4)] for i in range(4)]
+    res = [[sum(U[k][i] * tmp[k][j] for k in range(4)) for j in range(4)] for i in range(4)]
+    return tuple(tuple(row) for row in res)  # type: ignore[return-value]
+
+
+def _lll_reduce_gram_4x4(G_in: list[list[float]], *, delta: float = 0.75, max_iter: int = 200) -> list[list[int]]:
+    """Pure-Python 4x4 Gram-matrix LLL returning unimodular U in GL_4(Z) (columns = basis).
+
+    Operates directly on a positive-definite 4x4 Gram matrix using Python Decimal so it
+    never allocates on the PARI stack or triggers libpari gunclone_deep aborts.
+    """
+    from decimal import Decimal, localcontext
+
+    with localcontext() as ctx:
+        ctx.prec = 80
+        G = [[Decimal(str(G_in[i][j])) for j in range(4)] for i in range(4)]
+        U = [[1 if i == j else 0 for j in range(4)] for i in range(4)]
+        del_d = Decimal(str(delta))
+
+        def _gs():
+            mu = [[Decimal(0) for _ in range(4)] for _ in range(4)]
+            B = [Decimal(0) for _ in range(4)]
+            for i in range(4):
+                for j in range(i):
+                    if B[j] <= 0:
+                        mu[i][j] = Decimal(0)
+                        continue
+                    s = G[i][j] - sum(mu[i][k] * mu[j][k] * B[k] for k in range(j))
+                    mu[i][j] = s / B[j]
+                B[i] = G[i][i] - sum(mu[i][j] * mu[i][j] * B[j] for j in range(i))
+            return mu, B
+
+        def _recompute_g():
+            Gin = [[Decimal(str(G_in[i][j])) for j in range(4)] for i in range(4)]
+            tmp = [[sum(Gin[i][r] * U[r][j] for r in range(4)) for j in range(4)] for i in range(4)]
+            return [[sum(U[r][i] * tmp[r][j] for r in range(4)) for j in range(4)] for i in range(4)]
+
+        k = 1
+        it = 0
+        while k < 4 and it < max_iter:
+            it += 1
+            G = _recompute_g()
+            mu, B = _gs()
+            if B[k - 1] <= 0 or B[k] <= 0:
+                break
+            for j in range(k - 1, -1, -1):
+                if abs(mu[k][j]) > Decimal("0.5"):
+                    q = round(mu[k][j])
+                    if q != 0:
+                        for i in range(4):
+                            U[i][k] -= q * U[i][j]
+                        G = _recompute_g()
+                        mu, B = _gs()
+            if B[k] >= (del_d - mu[k][k - 1] * mu[k][k - 1]) * B[k - 1]:
+                k += 1
+            else:
+                for i in range(4):
+                    U[i][k], U[i][k - 1] = U[i][k - 1], U[i][k]
+                k = max(1, k - 1)
+        return U
+
+
+def reduce_c8_quadrics_minkowski(
+    pari,
+    Fm,
+    delta,
+    Q2: Quad4,
+    Q3: Quad4,
+    *,
+    Q0: Quad4 | None = None,
+    Q1: Quad4 | None = None,
+) -> tuple[Quad4, Quad4, list[list[int]]]:
+    """LLL-reduce C_8 quadrics Q2, Q3 with respect to T(x) = sum_v |sigma_v(delta)| |sigma_v(x)|^2.
+
+    Uses pure-Python Decimal Gram-matrix LLL (zero PARI stack overflow / double-free risk).
+    Returns (rQ2, rQ3, U) where rQ = U^T * Q * U.
+    """
+    cdig = max(len(str(abs(int(pari.numerator(pari.polcoef(delta, k)))))) for k in range(4))
+    need_bits = max(384, int(10 * cdig) + 256)
+    roots = list(pari.polroots(Fm, precision=need_bits))
+    d_abs = [pari.abs(pari.subst(delta, "x", r)) for r in roots]
+    log_ds = [pari.log(x) for x in d_abs]
+    scale = sum(log_ds[1:], log_ds[0]) / len(log_ds)
+    weights = [pari.exp(lx - scale) for lx in log_ds]
+    from decimal import Decimal, localcontext
+
+    with localcontext() as ctx:
+        ctx.prec = 120
+        T = [[Decimal(0) for _ in range(4)] for _ in range(4)]
+        for w, r in zip(weights, roots):
+            rp = [r**k for k in range(4)]
+            for i in range(4):
+                for j in range(4):
+                    val_s = str(pari.real(w * rp[i] * pari.conj(rp[j]))).replace(" ", "")
+                    T[i][j] += Decimal(val_s)
+        max_diag = max(T[i][i] for i in range(4))
+        if max_diag <= 0:
+            ident = [[1 if i == j else 0 for j in range(4)] for i in range(4)]
+            return Q2, Q3, ident
+        # Keep exact Decimal representation for _lll_reduce_gram_4x4 via string conversion
+        T_dec = [[T[i][j] / max_diag for j in range(4)] for i in range(4)]
+        for i in range(4):
+            T_dec[i][i] += Decimal("1e-60")
+        U = _lll_reduce_gram_4x4([[str(T_dec[i][j]) for j in range(4)] for i in range(4)])  # type: ignore[arg-type]
+    return _mat_congruence_4x4(Q2, U), _mat_congruence_4x4(Q3, U), U
