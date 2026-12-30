@@ -2,7 +2,7 @@
 kind: software-note
 title: "cypari2 / libpari 2.19.1 double-free in gunclone_deep after idealred/idealmin on degree-4 nfinit"
 date: "2026-12-30"
-status: reproduced
+status: not-yet-reproduced-standalone
 ---
 
 # `cypari2` / `libpari 2.19.1` double-free after `idealred` / `idealmin` on degree-4 `nfinit`
@@ -39,3 +39,12 @@ cypari2/gen.cpython-313-x86_64-linux-gnu.so
 - Keep `C₈` minimization and unit-lattice reduction in compact power-product form or over the small
   quadratic subfield `ℚ(√m₃)` (e.g. `m₃ = 5,610` on `(204, 149)`), and avoid holding expanded `B.fu`
   polynomials alongside `bnfsunit` objects across `cypari2` GC boundaries.
+
+## Check of the standalone reproducer (2026-12-30)
+
+`repro_pari_idealred_double_free.py` ran to the end without an abort in the reconciliation's cloud
+environment (Python 3.13, the cypari2 2.2.9 wheel with PARI 2.19.1, Linux x86_64): it prints
+"Completed without abort". The crash was seen only on the full trigger above. Before the finding
+is reported upstream, a standalone script that does abort is needed, and the same steps should be
+run in plain `gp` 2.19.1: an abort there points to PARI itself, none points to cypari2's memory
+handling (the trace ends in cypari2's `gen` module calling `gunclone_deep`).
