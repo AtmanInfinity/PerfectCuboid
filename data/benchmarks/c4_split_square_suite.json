@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "license": "Apache-2.0",
+  "description": "Small public benchmark suite of split-square elliptic curves y^2 = x(x - s1^2)(x - s2^2) (given in Weierstrass form) for clean-room C_4 / dual-2-isogeny generator search.",
+  "curves": [
+    {
+      "id": "pc_231_200_dual_rescue",
+      "label": "(231,200) dual 2-isogeny d3!=1 rescue",
+      "curve": "1 0 0 -19901665442 0",
+      "model": "2tors",
+      "a": -19901665442,
+      "b": 97494942336543303841,
+      "expected_c4_hit": true,
+      "route": "dual_2isogeny",
+      "magma_note": "Magma timeout 813.6s; local Pass 0 rescues in <1s"
+    },
+    {
+      "id": "pc_271_144_timeout_rescue",
+      "label": "(271,144) Magma-timeout C_4 rescue",
+      "curve": "1 0 0 -1528763563807287540 -713763859083291648843988608",
+      "model": "weierstrass",
+      "expected_c4_hit": true,
+      "route": "c4_d3_eq_1",
+      "magma_note": "Magma timeout 299.4s; local C_4 rescues in ~6s (log10|x|=42)"
+    },
+    {
+      "id": "pc_272_9_fast_hit",
+      "label": "(272,9) fast C_4 hit",
+      "curve": "1 0 0 -555125780681533000 148702699428734228874590000",
+      "model": "weierstrass",
+      "expected_c4_hit": true,
+      "route": "c4_d3_eq_1",
+      "magma_note": "Magma 6.3s; local C_4 hits in ~4.5s (log10|x|=27)"
+    },
+    {
+      "id": "pc_274_145_fast_hit",
+      "label": "(274,145) 20x faster C_4 hit",
+      "curve": "1 0 0 -6388455598537788825 -6186511507389024574100802600",
+      "model": "weierstrass",
+      "expected_c4_hit": true,
+      "route": "c4_d3_eq_1",
+      "magma_note": "Magma 135.1s; local C_4 hits in ~6.6s (log10|x|=45)"
+    },
+    {
+      "id": "pc_241_218_v4_high_height",
+      "label": "(241,218) high-height V_4 C_8 target",
+      "curve": "1 0 0 -1723013347206784130 629194497253057491937877200",
+      "model": "weierstrass",
+      "expected_c4_hit": false,
+      "route": "v4_c8_needed",
+      "magma_note": "Magma solved; C_4 quartic height max|al,be| ~ 5.73e13"
+    }
+  ]
+}
