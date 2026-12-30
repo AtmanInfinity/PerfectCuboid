@@ -254,6 +254,25 @@ def main() -> int:
                             if needle not in doc_text:
                                 errors.append(f"{doc_label}: missing method count {needle!r} ({name})")
 
+        # 3. The bands chart states the counts it draws; compare them with the census itself, so a
+        #    wrong default in the figure code cannot pass by regenerating the same wrong figure.
+        bands_svg = ROOT / "site/assets/img/fibers-bands.svg"
+        if bands_svg.is_file():
+            texts = [re.sub(r"<[^>]+>", "", t) for t in
+                     re.findall(r"<text[^>]*>.*?</text>", bands_svg.read_text(encoding="utf-8"), re.DOTALL)]
+            sys.path.insert(0, str(ROOT / "tools"))
+            from make_site_figures import fibers as _fibers
+            for lo, hi, (computed, closed, _open) in ((2, 100, b2_100), (101, 200, b101_200),
+                                                      (201, 300, b201_300)):
+                size = len(_fibers(lo, hi))
+                want = [f"({size:,} bins)", f"{closed:,}"]
+                want.append("100.0 % re-proved here" if lo == 2 and closed == size
+                            else f"of the {computed:,} computed")
+                for w in want:
+                    if not any(w in t for t in texts):
+                        errors.append(f"site/assets/img/fibers-bands.svg: band {lo}-{hi} lacks "
+                                      f"{w!r} (census: {computed:,} computed, {closed:,} closed)")
+
     if errors:
         for e in errors:
             print(f"FAIL: {e}")
