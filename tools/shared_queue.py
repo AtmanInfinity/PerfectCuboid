@@ -30,6 +30,7 @@ import sqlite3
 import subprocess
 import sys
 import time
+import uuid
 from collections import defaultdict
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from pathlib import Path
@@ -193,9 +194,13 @@ def claim_next_job(
             if not candidates:
                 return None
             candidates.sort(key=lambda x: (x[0], x[1]), reverse=True)
-            chosen = candidates[0][2]
+            chosen = dict(candidates[0][2])
+            # A token unique to this claim: worker ids repeat across supervisors and machines.
+            token = f"{worker_id}:{os.getpid()}:{uuid.uuid4().hex}"
+            chosen["_claim"] = token
             claim_file = claims_dir / f"{chosen['id']}.claim"
-            claim_file.write_text(f"{now:.3f} {worker_id} {chosen['method']} {chosen['m']},{chosen['n']}\n", encoding="utf-8")
+            claim_file.write_text(
+                f"{now:.3f} {worker_id} {chosen['method']} {chosen['m']},{chosen['n']} {token}\n", encoding="utf-8")
             _append_event(
                 state_dir / "events.jsonl",
                 {
@@ -226,17 +231,35 @@ def mark_job_done(
 ) -> None:
     done_dir = state_dir / "claims" / "done"
     done_dir.mkdir(parents=True, exist_ok=True)
-    now = time.time()
-    (done_dir / job["id"]).write_text(
-        f"{now:.3f} {worker_id} {status} closed={closed} {job['method']} {job['m']},{job['n']}\n",
-        encoding="utf-8",
-    )
     claim_file = state_dir / "claims" / f"{job['id']}.claim"
-    if claim_file.is_file():
+    token = job.get("_claim", "")
+    lost = False
+    # Under the queue lock, so a stale-claim takeover cannot interleave with this check.
+    with open(state_dir / ".queue.lock", "a+", encoding="utf-8") as lf:
+        fcntl.flock(lf.fileno(), fcntl.LOCK_EX)
         try:
-            claim_file.unlink()
-        except OSError:
-            pass
+            now = time.time()
+            current = ""
+            if claim_file.is_file():
+                try:
+                    current = claim_file.read_text(encoding="utf-8").split()[-1]
+                except (OSError, IndexError):
+                    current = ""
+            lost = bool(current) and current != token
+            if not lost:
+                # Only the worker that holds the claim marks the job done and releases it; a
+                # worker whose stale claim was taken over leaves the new worker's claim alone.
+                (done_dir / job["id"]).write_text(
+                    f"{now:.3f} {worker_id} {status} closed={closed} {job['method']} {job['m']},{job['n']}\n",
+                    encoding="utf-8",
+                )
+                if claim_file.is_file():
+                    try:
+                        claim_file.unlink()
+                    except OSError:
+                        pass
+        finally:
+            fcntl.flock(lf.fileno(), fcntl.LOCK_UN)
     _append_event(
         state_dir / "events.jsonl",
         {
@@ -252,6 +275,7 @@ def mark_job_done(
             "closed": bool(closed),
             "seconds": round(seconds, 2),
             "note": note[:200],
+            "claim_lost": lost,
         },
     )
 
@@ -389,6 +413,21 @@ def _execute_job(
     meth = job["method"]
     work_dir = state_dir / "work" / job["id"]
     work_dir.mkdir(parents=True, exist_ok=True)
+    # Outputs of an earlier run of this job must never be read as this run's result.
+    for old in ("out.csv", "gens.csv", "scan.jsonl", "gen.jsonl", "jobs.jsonl"):
+        try:
+            (work_dir / old).unlink()
+        except FileNotFoundError:
+            pass
+
+    def _mine(r: dict[str, Any], **extra: Any) -> bool:
+        """Is this output row about this job's fiber (and family, where given)?"""
+        try:
+            if (int(r["m"]), int(r["n"])) != (m, n):
+                return False
+        except (KeyError, TypeError, ValueError):
+            return False
+        return all(str(r.get(k, "")) == str(v) for k, v in extra.items())
     env = dict(os.environ)
     env["PYTHONPATH"] = str(ROOT / "src") + (f":{env['PYTHONPATH']}" if env.get("PYTHONPATH") else "")
     prefix = ["nice", "-n", str(nice)] if nice > 0 else []
@@ -418,11 +457,15 @@ def _execute_job(
             if generators_csv and generators_csv.is_file():
                 cmd.extend(["--generators", str(generators_csv)])
             cmd.append(str(cand))
-            subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True, timeout=deadline + 30, check=False)
+            proc = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True, timeout=deadline + 30, check=False)
             dt = time.time() - t0
+            if proc.returncode != 0:
+                return "error", False, dt, f"exit {proc.returncode}"
             if out_csv.is_file():
                 with open(out_csv, newline="", encoding="utf-8") as f:
                     for r in csv.DictReader(f):
+                        if not _mine(r, family=fam):
+                            continue
                         if r.get("excluded") == "True" and r.get("final_surv") == "0":
                             _save_closure(state_dir, meth, r)
                             return "ok", True, dt, f"excluded {fam} p={p_val}"
@@ -438,11 +481,15 @@ def _execute_job(
             if generators_csv and generators_csv.is_file():
                 cmd.extend(["--generators", str(generators_csv)])
             cmd.extend(["--processes", "1", "--deadline", str(deadline), str(jobs_csv), str(out_csv)])
-            subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True, timeout=deadline + 30, check=False)
+            proc = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True, timeout=deadline + 30, check=False)
             dt = time.time() - t0
+            if proc.returncode != 0:
+                return "error", False, dt, f"exit {proc.returncode}"
             if out_csv.is_file():
                 with open(out_csv, newline="", encoding="utf-8") as f:
                     for r in csv.DictReader(f):
+                        if not _mine(r):
+                            continue
                         if r.get("excluded") == "True" and r.get("final_surv") == "0":
                             _save_closure(state_dir, meth, r)
                             return "ok", True, dt, "excluded h_qc p=19"
@@ -463,13 +510,15 @@ def _execute_job(
                 "--threads", "1",
                 str(open_csv),
             ]
-            subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True, timeout=deadline + 30, check=False)
+            proc = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True, timeout=deadline + 30, check=False)
             dt = time.time() - t0
+            if proc.returncode != 0:
+                return "error", False, dt, f"exit {proc.returncode}"
             gens_out = work_dir / "gens.csv"
             n_found = 0
             if gens_out.is_file():
                 with open(gens_out, newline="", encoding="utf-8") as f:
-                    rows = list(csv.DictReader(f))
+                    rows = [r for r in csv.DictReader(f) if "m" not in r or _mine(r)]
                     n_found = len(rows)
                     if rows:
                         _append_generators(out_gen, list(rows[0].keys()), rows)
