@@ -29,6 +29,7 @@ CHECKS = [
     ("data package", ["frictionless", "validate", "data/datapackage.json"]),
     ("code style", ["ruff", "check", "--target-version", "py313", "src", "tests", "tools"]),
     ("commit messages", ["python3", "tools/check_commits.py"]),
+    ("private words", ["python3", "tools/check_private_words.py"]),
     ("tests", ["sh", "-c", "PYTHONPATH=src python3 -m pytest -q tests"]),
 ]
 
