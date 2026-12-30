@@ -56,7 +56,7 @@ and plain-language posts about each milestone.
 <sub>
 ¹ **2–100 (re-proof):** All 2,040 bins were settled earlier by Peschmann (`arXiv:2604.28072`) and Cipollini (`arXiv:2609.14526`); all 2,040 are unconditionally re-proved with this project's own code (all 1,072 from Peschmann). The last two, `(65, 12)` and `(32, 15)`, were re-proved in Cycle 30 (interim): `(65, 12)` by Fisher's Θ₄ pairing, which shows that `e_tr` has rank 0 without Magma, and `(32, 15)` by quadratic Chabauty on the genus-2 quotient of `E_2a × E_2b`.<br>
 ² **101–200:** Cycles 27–29 closed `(131, 96)` and `(166, 133)` via `cross_qc`, certified `(136, 135)` via `lcert`, and added unconditional `t2_qc` closures. Cycle 30 (interim) closed 78 more by proved covering QC (26 of them with generators first found through the Magma calculator and checked in PARI), 29 by rank 0 of `E_VW` through its isogeny class, and `(199, 44)` by QC on the genus-2 quotient H.<br>
-³ **201–300:** All 10,125 bins are computed through `m = 300`; 181 remain open after Cycle 30 (interim; 332 closed this cycle: 243 by proved covering QC, 3 by proved cross QC (30 of these with generators first found through the Magma calculator and checked in PARI), 81 by rank 0 of `E_VW` through its isogeny class, 3 by certified `L(E_VW, 1) ≠ 0`, `(248, 153)` by certified `L(E_UV, 1) ≠ 0`, and `(246, 161)` by QC on the genus-2 quotient H).
+³ **201–300:** All 10,125 bins are computed through `m = 300`; 181 remain open after Cycle 30 (interim). Cycle 30 closed 332: 243 by proved covering QC and 3 by proved cross QC (30 of these 246 with generators first found through the Magma calculator and checked in PARI), 81 by rank 0 of `E_VW` through its isogeny class, 3 by certified `L(E_VW, 1) ≠ 0`, `(248, 153)` by certified `L(E_UV, 1) ≠ 0`, and `(246, 161)` by QC on the genus-2 quotient H.
 </sub>
 
 <br>
@@ -84,7 +84,7 @@ open lists are in [data/census/](data/census/).
 
 All 2,040 bins were settled earlier by Peschmann and Cipollini; all 1,072 Peschmann fibers and
 all 2,040 fibers are unconditionally re-proved here (`R-008`, `R-010`, `R-035`, `R-037`, `R-044`,
-`R-045`, Cycle 27 runs, and Cycle 30, interim). Cycle 30 settled the last two: `(65, 12)` by Fisher's
+`R-045`, `R-047`, Cycle 27 runs, and Cycle 30, interim). Cycle 30 settled the last two: `(65, 12)` by Fisher's
 Θ₄ pairing (`e_tr` has rank 0, checked exactly, no Magma) and `(32, 15)` by quadratic Chabauty on the
 genus-2 quotient of `E_2a × E_2b` with proved root counts.
 
@@ -169,7 +169,7 @@ remain open.
 | :--- | :--- | :--- | :--- |
 | **Divisibility & reductions** | Classical moduli (3–37), Korec's bound, master-tuple, face, covering & `E_tr` reductions | `R-001`–`R-006`, `R-039`–`R-041`, `R-043` | `PROVED-LEAN` |
 | **Euler bricks** | 416 primitive bricks (odd edge < 1,000,000; Rathbun 2001) — none is perfect | `R-007` | `COMPUTATIONAL` *(reproduction)* |
-| **Fiber census, `2–100`** | `2,040 / 2,040` bins unconditionally re-proved (`827` via `E3`, `1,213` via pair/isogeny/covering/QC; `(65, 12)` and `(32, 15)` in Cycle 30, interim) | `R-008`, `R-010`, `R-035`, `R-037`, `R-044`, `R-045` | `COMPUTATIONAL` *(reproduction)* |
+| **Fiber census, `2–100`** | `2,040 / 2,040` bins unconditionally re-proved (`827` via `E3`, `1,213` via pair/isogeny/covering/QC; `(65, 12)` and `(32, 15)` in Cycle 30, interim) | `R-008`, `R-010`, `R-035`, `R-037`, `R-044`, `R-045`, `R-047` | `COMPUTATIONAL` *(reproduction)* |
 | **Fiber census, `101–200`** | `6,075 / 6,116` bins shown empty across 5 factor curves & 3 covering curves (`41` open) | [Results page](https://atmaninfinity.github.io/PerfectCuboid/results.html) | `COMPUTATIONAL` *(extension)* |
 | **Fiber census, `201–300`** | `9,944 / 10,125` bins shown empty through `m = 300` (`181` open) | [Results page](https://atmaninfinity.github.io/PerfectCuboid/results.html) | `COMPUTATIONAL` *(extension)* |
 | **Opposite-edge ratios** | 8 ratios `c:d:g` excluded by PARI-free 2-Selmer descent (`0` whole `(m, n)` bins closed) | `R-046` | `COMPUTATIONAL` *(extension)* |

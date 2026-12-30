@@ -28,8 +28,8 @@ re-checked here with the project's own code (the last two in Cycle 30, interim).
 
 <figure>
   <img src="{{ '/assets/img/fibers-bands.svg' | relative_url }}" alt="Bar chart of the census in bands of 100: 2–100, all 2,040 bins unconditionally re-checked here; 101–200, 6,075 of 6,116 shown empty and 41 open; 201–300, 9,944 of 10,125 shown empty and 181 open.">
-  <figcaption>The census in bands of 100 values of m: bins shown empty, earlier work / conditional,
-  and open. All of these are computer results; the tests are known methods. Details:
+  <figcaption>The census in bands of 100 values of m: bins shown empty (for m ≤ 100, re-proved
+  here) and open. All of these are computer results; the tests are known methods. Details:
   <a href="{{ '/results.html' | relative_url }}">results</a>.</figcaption>
 </figure>
 

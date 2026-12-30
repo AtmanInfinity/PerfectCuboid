@@ -21,8 +21,8 @@ The census is kept in bands of 100 values of m.
 | **New range (101–300)** | **16,241** | **16,241** | **16,019** | **222** | **0** | **98.6 %** |
 
 ¹ All 2,040 fibers with `m ≤ 100` were settled earlier by Peschmann and Cipollini; all 2,040 are unconditionally re-checked with this project's own code (all 1,072 from Peschmann). The last two were re-checked in Cycle 30 (interim): `(65, 12)` by Fisher's Θ₄ pairing (`e_tr` has rank 0, no Magma) and `(32, 15)` by quadratic Chabauty on the genus-2 quotient of `E_2a × E_2b`.<br>
-² In 101–200, Cycle 27 closed `(131, 96)` via `cross_qc`, certified `(136, 135)` via `lcert`, and added 48 unconditional `t2_qc` closures.  
-³ All 10,125 fibers in 201–300 are computed through `m = 300`; 181 remain open.
+² 101–200: Cycles 27–29 closed `(131, 96)` and `(166, 133)` via `cross_qc`, certified `(136, 135)` via `lcert`, and added unconditional `t2_qc` closures. Cycle 30 (interim) closed 78 more by proved covering QC (26 of them with generators first found through the Magma calculator and checked in PARI), 29 by rank 0 of `E_VW` through its isogeny class, and `(199, 44)` by QC on the genus-2 quotient H.  
+³ 201–300: All 10,125 fibers are computed through `m = 300`; 181 remain open after Cycle 30 (interim). Cycle 30 closed 332: 243 by proved covering QC and 3 by proved cross QC (30 of these 246 with generators first found through the Magma calculator and checked in PARI), 81 by rank 0 of `E_VW` through its isogeny class, 3 by certified `L(E_VW, 1) ≠ 0`, `(248, 153)` by certified `L(E_UV, 1) ≠ 0`, and `(246, 161)` by QC on the genus-2 quotient H.
 
 The sorting of perfect cuboids into fibers (master-tuple
 reduction, Theorem 2.4 of Peschmann), the algebraic face-exclusion and curve-equivalence
@@ -41,7 +41,7 @@ results made with known methods.
 
 Every fiber with m ≤ 100 was shown empty by Peschmann and by Cipollini. This project has
 unconditionally re-checked all 2,040 with its own code (results R-008, R-010, R-035, R-037, R-044,
-R-045, Cycle 27 runs and Cycle 30, interim), including all 1,072 fibers settled by Peschmann. Cycle 30
+R-045, R-047, Cycle 27 runs and Cycle 30, interim), including all 1,072 fibers settled by Peschmann. Cycle 30
 settled the last two: `(65, 12)` by Fisher's Θ₄ pairing and `(32, 15)` by quadratic Chabauty on the
 genus-2 quotient of `E_2a × E_2b`.
 
