@@ -1,6 +1,10 @@
-import Mathlib.NumberTheory.PythagoreanTriples
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.NumberTheory.PythagoreanTriples
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-!
 # Master-tuple reduction for primitive Euler bricks and perfect cuboids

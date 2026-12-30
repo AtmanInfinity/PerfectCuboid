@@ -5,7 +5,11 @@ divides the space diagonal g.  Each body triangle (edge, opposite face diagonal,
 as a sum of two squares; a prime p ≡ 3 mod 4 dividing a sum of two squares divides both
 terms, so p divides all three edges, contradicting primitivity.
 -/
-import Mathlib.NumberTheory.SumTwoSquares
+module
+
+public import Mathlib.NumberTheory.SumTwoSquares
+
+@[expose] public section
 
 def IsPerfectCuboid (a b c d e f g : ℕ) : Prop :=
   0 < a ∧ 0 < b ∧ 0 < c ∧

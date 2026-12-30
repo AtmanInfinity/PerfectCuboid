@@ -2,9 +2,13 @@
 SPDX-FileCopyrightText: 2026 AtmanInfinity
 SPDX-License-Identifier: Apache-2.0
 -/
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! # Opposite-edge certificate identities
 

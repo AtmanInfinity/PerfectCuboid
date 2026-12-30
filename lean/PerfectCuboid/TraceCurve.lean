@@ -1,9 +1,13 @@
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Positivity
-import PerfectCuboid.CoveringExclusions
+module
+
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Positivity
+public import PerfectCuboid.CoveringExclusions
+
+@[expose] public section
 
 /-!
 # Algebraic `ℚ(i)`-trace curve reduction `E_tr` (Golden Library Pilot E)

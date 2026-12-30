@@ -1,4 +1,8 @@
 /- Does a Perfect Cuboid Exist? — Cycle 1 divisibility lemma (core Lean 4, no Mathlib). -/
+module
+
+@[expose] public section
+
 set_option maxRecDepth 100000
 
 def IsPerfectCuboid (a b c d e f g : Nat) : Prop :=

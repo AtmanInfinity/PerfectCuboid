@@ -14,6 +14,10 @@ Proof idea (2-adic):
 Note: a plain residue check modulo 16, 32 or 64 cannot see this (Cycle 1, FR-002),
 because step 3 divides the whole triple by 4 before step 4 is applied.
 -/
+module
+
+@[expose] public section
+
 set_option maxRecDepth 100000
 
 def IsEulerBrick (a b c d e f : Nat) : Prop :=

@@ -1,10 +1,14 @@
 -- SPDX-FileCopyrightText: 2026 AtmanInfinity
 -- SPDX-License-Identifier: Apache-2.0
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-!
 # Fisher 2-isogeny descent certificate soundness

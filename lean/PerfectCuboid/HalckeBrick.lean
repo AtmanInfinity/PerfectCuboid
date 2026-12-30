@@ -3,6 +3,10 @@ Does a Perfect Cuboid Exist? — Cycle 1 formal lemmas (core Lean 4, no Mathlib)
 Every theorem is kernel-checked; `#print axioms` is logged at the end.
 -/
 
+module
+
+@[expose] public section
+
 def IsPerfectCuboid (a b c d e f g : Nat) : Prop :=
   0 < a ∧ 0 < b ∧ 0 < c ∧
   a^2 + b^2 = d^2 ∧ a^2 + c^2 = e^2 ∧ b^2 + c^2 = f^2 ∧

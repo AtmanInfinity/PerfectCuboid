@@ -1,10 +1,14 @@
 -- SPDX-FileCopyrightText: 2026 AtmanInfinity
 -- SPDX-License-Identifier: Apache-2.0
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # M5 Template: per-fiber nonexistence certificate via 2-isogeny descent

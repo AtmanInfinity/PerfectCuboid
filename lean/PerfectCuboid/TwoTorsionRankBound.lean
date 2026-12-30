@@ -1,7 +1,11 @@
 -- SPDX-FileCopyrightText: 2026 AtmanInfinity
 -- SPDX-License-Identifier: Apache-2.0
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-!
 # Full 2-torsion factorisation and 2-isogeny rank bound arithmetic

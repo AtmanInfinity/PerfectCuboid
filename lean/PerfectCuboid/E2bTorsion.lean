@@ -1,4 +1,8 @@
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # Torsion of the curve E_2b

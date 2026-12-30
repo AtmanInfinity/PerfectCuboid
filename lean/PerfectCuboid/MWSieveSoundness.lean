@@ -1,7 +1,11 @@
 -- SPDX-FileCopyrightText: 2026 AtmanInfinity
 -- SPDX-License-Identifier: Apache-2.0
-import Mathlib.Data.Finset.Basic
-import Mathlib.Data.Fintype.Basic
+module
+
+public import Mathlib.Data.Finset.Basic
+public import Mathlib.Data.Fintype.Basic
+
+@[expose] public section
 
 /-!
 # Abstract Mordell–Weil sieve exclusion soundness

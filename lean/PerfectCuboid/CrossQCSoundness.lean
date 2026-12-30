@@ -1,7 +1,11 @@
 -- SPDX-FileCopyrightText: 2026 AtmanInfinity
 -- SPDX-License-Identifier: Apache-2.0
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-!
 # Algebraic soundness identities for CrossQC and DualT2QC
