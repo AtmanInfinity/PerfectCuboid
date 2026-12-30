@@ -3855,7 +3855,7 @@
       "rdfs:label": "tools/build_status.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tools/build_status.py",
-      "pc:sha256": "12f0ca14dea3d4401d27162c05495e499831038f69c0ae664db71fc541b795ec"
+      "pc:sha256": "5d6cc518004fa40e734d02434bc3615ed47f7f7cc8de7edfb70849edc9cb79b0"
     },
     {
       "@id": "pc:file/tools/check_magma_isogenous.py",
@@ -3945,7 +3945,7 @@
       "pc:resultId": "R-005",
       "pc:status": "PROVED-LEAN",
       "pc:novelty": "known",
-      "dct:modified": "2026-12-25",
+      "dct:modified": "2026-12-30",
       "prov:wasGeneratedBy": "pc:activity/cycle-01",
       "prov:wasAttributedTo": [
         "pc:agent/claude-anthropic"

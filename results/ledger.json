@@ -202,11 +202,11 @@
         }
       ],
       "first_cycle": 1,
-      "updated": "2026-12-25",
+      "updated": "2026-12-30",
       "produced_by": [
         "Claude (Anthropic)"
       ],
-      "scope_note": "Classical results. Comparable Lean 4 formalizations already exist in yachi/lean-playground (GitHub, pull requests #3 and #5, October 2026); ours were written independently.",
+      "scope_note": "Classical results. Comparable Lean 4 formalizations already exist in yachi/lean-playground (GitHub, pull requests #3 and #5, October 2026); ours were written independently. Of these conditions, the formal-conjectures pull request carries those for 7, 13 and 19 (with the Euler-brick conditions of R-002); the conditions for 17, 29 and 37 are in this repository only.",
       "checked_by": [
         {
           "by": "Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode)",
@@ -6151,7 +6151,7 @@
         {
           "kind": "script",
           "path": "tools/build_status.py",
-          "sha256": "12f0ca14dea3d4401d27162c05495e499831038f69c0ae664db71fc541b795ec"
+          "sha256": "5d6cc518004fa40e734d02434bc3615ed47f7f7cc8de7edfb70849edc9cb79b0"
         },
         {
           "kind": "script",
