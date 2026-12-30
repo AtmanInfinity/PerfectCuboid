@@ -20,7 +20,7 @@
   },
   "prov_graph": {
     "path": "site/provenance/prov.jsonld",
-    "sha256": "db09a5a4b2353a215080ea2b7801754c0486a68389da684da2c47493bd853855"
+    "sha256": "3c0c5c77ba084b32953049f62b9427101f90333aef085cf02d08e35dca77ca29"
   },
   "codemeta": {
     "path": "codemeta.json",
@@ -114,7 +114,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "GOVERNANCE",
-      "sha256": "4877d2e6e019c1931690354391201bafa40c533cbfacda4255ecae52cbe37ce4"
+      "sha256": "579089d09de7ae31cce2e6ca1bb2245203c33d334802bef4e2481c2c6aaf66d8"
     },
     {
       "id": "concepts/agent-citizenship",

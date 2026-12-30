@@ -2999,7 +2999,7 @@
       "rdfs:label": "reports/literature/2026-12-30-novelty-review-r052.md",
       "pc:kind": "novelty-review",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/literature/2026-12-30-novelty-review-r052.md",
-      "pc:sha256": "d5bdc5cec309d8abb404c5ddb909a195c6f02b6afd1802c5a5bf04a6b581c656"
+      "pc:sha256": "1a862933d42978e99b8ffef4c7ca25ecee30f17ba1b3a91313ff60e99d142d4f"
     },
     {
       "@id": "pc:file/reports/reviews/2026-12-17-chatgpt-abc-and-descent/descent/screen_full_m101_150_certificates.json",
