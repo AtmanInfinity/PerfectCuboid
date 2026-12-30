@@ -46,4 +46,3 @@ When packaging standalone theorems from `PerfectCuboid/` for independent externa
 2. **Export on a build machine:** Build the proof module and emit a self-contained export via `lake env lean4export <Module> -- <names>` (with `LEAN_ABORT_ON_PANIC=1`).
 3. **Pin SHA-256 hashes:** Record `SHA256SUMS` covering `Challenge.lean`, `comparator.json`, `lean-toolchain`, `lake-manifest.json`, and the solution export.
 4. **Check on a fresh isolated environment:** Verify the hashes, rebuild `Challenge.lean` from source (no shared cache, network cut), export it, and run `lake comparator --config comparator.json --challenge-from-export <challenge.ndjson> --solution-from-export <solution.ndjson>` plus at least one independent kernel checker (`leanchecker-paranoid`, `nanoda`, or `con-leche`).
-
