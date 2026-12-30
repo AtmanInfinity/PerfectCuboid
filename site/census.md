@@ -17,8 +17,8 @@ The census is kept in bands of 100 values of m.
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | **2–100** *(re-check)*¹ | 2,040 | 2,040 | 2,040 | 0 | 0 | **100 %** |
 | **101–200** | 6,116 | 6,116 | 6,075 | 41² | 0 | **99.3 %** |
-| **201–300** | 10,125 | 10,125 | 9,936 | 189³ | 0 | **98.1 %** |
-| **New range (101–300)** | **16,241** | **16,241** | **16,011** | **230** | **0** | **98.6 %** |
+| **201–300** | 10,125 | 10,125 | 9,937 | 188³ | 0 | **98.1 %** |
+| **New range (101–300)** | **16,241** | **16,241** | **16,012** | **229** | **0** | **98.6 %** |
 
 ¹ All 2,040 fibers with `m ≤ 100` were settled earlier by Peschmann and Cipollini; all 2,040 are unconditionally re-checked with this project's own code (all 1,072 from Peschmann). The last two were re-checked in Cycle 30 (interim): `(65, 12)` by Fisher's Θ₄ pairing (`e_tr` has rank 0, no Magma) and `(32, 15)` by quadratic Chabauty on the genus-2 quotient of `E_2a × E_2b`.  
 ² In 101–200, Cycle 27 closed `(131, 96)` via `cross_qc`, certified `(136, 135)` via `lcert`, and added 48 unconditional `t2_qc` closures.  
@@ -31,7 +31,7 @@ in Lean 4 (results R-039, R-040, R-041 and R-043); the per-fiber exclusions them
 results made with known methods.
 
 <figure>
-  <img src="{{ '/assets/img/fibers-bands.svg' | relative_url }}" alt="Bar chart of the census in bands of 100: 2–100, all 2,040 unconditionally re-checked here; 101–200, 6,075 of 6,116 shown empty and 41 open; 201–300, 9,936 of 10,125 shown empty and 189 open.">
+  <img src="{{ '/assets/img/fibers-bands.svg' | relative_url }}" alt="Bar chart of the census in bands of 100: 2–100, all 2,040 unconditionally re-checked here; 101–200, 6,075 of 6,116 shown empty and 41 open; 201–300, 9,937 of 10,125 shown empty and 188 open.">
   <figcaption>The census in bands of 100 values of m.</figcaption>
 </figure>
 
@@ -77,12 +77,12 @@ genus-2 quotient of `E_2a × E_2b`.
 ## 201–300
 
 <figure>
-  <img src="{{ '/assets/img/fibers-methods-m201-300.svg' | relative_url }}" alt="Stacked bar chart of the 10,125 bins with 201 ≤ m ≤ 300 by the first test that shows each empty: E3 curve 666, pair curves 3,904, E_2b curve 1,594, isogenous curves 1,338, pair L-values 135, covering descent 1,820, covering L-values 30, quadratic Chabauty 449; 189 open.">
+  <img src="{{ '/assets/img/fibers-methods-m201-300.svg' | relative_url }}" alt="Stacked bar chart of the 10,125 bins with 201 ≤ m ≤ 300 by the first test that shows each empty: E3 curve 666, pair curves 3,904, E_2b curve 1,594, isogenous curves 1,338, pair L-values 135, covering descent 1,820, covering L-values 30, quadratic Chabauty 450; 188 open.">
   <figcaption>Breakdown of the 10,125 fibers with 201 ≤ m ≤ 300 by the first test that shows each fiber empty (same method colours across all three bands).</figcaption>
 </figure>
 
 <figure>
-  <img src="{{ '/assets/img/fibers-map-m201-300.svg' | relative_url }}" alt="Map of the 10,125 bins with 201 ≤ m ≤ 300, coloured by the first test that shows each empty, with 189 open bins in black.">
+  <img src="{{ '/assets/img/fibers-map-m201-300.svg' | relative_url }}" alt="Map of the 10,125 bins with 201 ≤ m ≤ 300, coloured by the first test that shows each empty, with 188 open bins in black.">
   <figcaption>The 10,125 fibers with 201 ≤ m ≤ 300, coloured the same way; open fibers are black.
   Details: <a href="{{ '/results.html' | relative_url }}">results</a> R-023 to R-028, R-031,
   R-033, R-036, R-038 and R-042.</figcaption>
