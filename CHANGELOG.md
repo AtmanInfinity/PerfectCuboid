@@ -8,6 +8,8 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-30
+
 ### Added
 
 - Cycle 30 (interim; `reports/cycles/cycle-30.md`): `R-047` (every fiber with m ≤ 100 re-proved),
@@ -53,6 +55,12 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
   releases (commitlint 19.2.1, lychee 0.25.0), and the SBOM records each pinned version.
 - The review prompt names every pinned version (Python and its packages, PARI/GP, Lean and Mathlib),
   which `tools/make_review_package.py` reads from the pin files.
+- `R-005` says where it is published: the formal-conjectures pull request carries the conditions for
+  7, 13 and 19, and those for 17, 29 and 37 are in this repository only.
+- The README and census page footnotes describe Cycle 30, and `R-047` is listed with the `2–100`
+  results.
+- `sutherland2026bsd` cites the verification page itself rather than a second-hand report.
+- The claim-owning job queue (`tools/shared_queue.py`) is listed as a side development.
 
 ### Fixed
 
@@ -82,8 +90,9 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
   is now decided by an exact Hensel test; the search could miss `Q_p` points (for example at `p = 2`
   with `u` divisible by 8), so `Sel^(phi)` could come out too small and the rank bound too low. No
   ledger result used the module's rank bounds.
-- `(32, 15)` is counted as settled by earlier work only, since no code in `src/` reproduces its
-  recorded `(e_minus, e2b)` exclusion (`2–100`: `2,038 / 2,040` unconditionally re-proved).
+- `(32, 15)` was counted as settled by earlier work only while no code in `src/` reproduced its
+  recorded `(e_minus, e2b)` exclusion; Cycle 30 then settled it by quadratic Chabauty on the
+  genus-2 quotient of `E_2a × E_2b`.
 - Exact local-square test in `src/fisher_ct_pairing.py` (a fixed `O(p^16)` precision misread
   high-valuation inputs).
 - The real place is passed as `"real"` to the Hilbert symbol in `src/fisher_2power_tower.py`.
