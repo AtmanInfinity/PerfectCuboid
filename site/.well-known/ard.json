@@ -15,7 +15,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "2051f0940027f2be0d363a1a8ccc61b928773dcec9bc840b34b4fc7ac245bde0",
+        "sha256": "02315873bd99cc3638e99b0089dc3b10852c51eda114a7ddafd352b0f158a2af",
         "repositoryPath": "site/integration-surface.json",
         "license": "CC-BY-4.0",
         "spec": "PerfectCuboid-Integration-Surface-1.0.0",
@@ -37,7 +37,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "6e85de63e2eed240c4e93fcacbe1ddc2c6693c43dccc36dd18828b6556d0da5e",
+        "sha256": "f4d0d1c9cd528a98552371704947a866982b9282d573aec44074c96c835ff490",
         "repositoryPath": "site/okf/bundle.json",
         "license": "CC-BY-4.0",
         "spec": "OKF-0.3",
@@ -59,7 +59,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "d386e404955e900f39c39c5a924d3d807c762463d205c044893ff045b60e84ce",
+        "sha256": "f95d46cf4e7e70c91d3424d639b5b714e3cc708e222d3a25a847566160efdd6a",
         "repositoryPath": "site/okf/index.md",
         "license": "CC-BY-4.0",
         "spec": "OKF-0.3",
@@ -81,7 +81,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "974a5e3f348ed0bcb9fab394423ce987fbffa861394a5eec692fba71c138a6df",
+        "sha256": "5e0d10cb63e0ba8f75d1b83f5ebceb1fec778d217796fea2aa265eabf2b25311",
         "repositoryPath": "site/provenance/prov.jsonld",
         "license": "CC-BY-4.0",
         "spec": "W3C-PROV-DM",
@@ -103,7 +103,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "85fddd9e7d2d9502b7af0d74119f59a761dc365acc1db94c67824cc3db85406a",
+        "sha256": "242a8e713b2db28d88011776c9e4043cb76277cc90cc31645434fd3da0f49eff",
         "repositoryPath": "site/ro-crate-metadata.json",
         "license": "CC-BY-4.0",
         "spec": "RO-Crate-1.1",
@@ -160,7 +160,7 @@
       "displayName": "PerfectCuboid Results Ledger",
       "type": "application/json",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/results/ledger.json",
-      "description": "Authoritative ledger of 52 verified Lean 4 and computational results (R-001–R-052) with status tags and SHA-256 evidence checksums.",
+      "description": "Authoritative ledger of 53 verified Lean 4 and computational results (R-001–R-053) with status tags and SHA-256 evidence checksums.",
       "representativeQueries": [
         "get all verified perfect cuboid fiber exclusion results and status tags",
         "verify SHA-256 evidence checksums for PerfectCuboid ledger claims"
@@ -169,7 +169,7 @@
         "identity": "https://atmaninfinity.github.io/PerfectCuboid/"
       },
       "metadata": {
-        "sha256": "3be6465f8eaab73f63a05e8fa22f6487f2522a30f4edb0d9ca2b22321992967a",
+        "sha256": "22905ab568d984a72a46ca9b7e72e25d9e9ca821bbec2e2cdfe4803560c2bdef",
         "repositoryPath": "results/ledger.json",
         "license": "CC-BY-4.0",
         "spec": "JSON-Schema-2020-12",

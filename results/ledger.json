@@ -6251,6 +6251,37 @@
           "evidence": "reports/reviews/2026-12-30T0150-chatgpt-review-r005-r052/REPORT.md"
         }
       ]
+    },
+    {
+      "id": "R-053",
+      "title": "Plick's constraint: a length divisible by 25 in every perfect cuboid",
+      "statement": "Let a, b, c, d, e, f, g be natural numbers with a^2 + b^2 = d^2, a^2 + c^2 = e^2, b^2 + c^2 = f^2 and a^2 + b^2 + c^2 = g^2. Then at least one of the seven lengths is divisible by 25, and either a second one is divisible by 25 or at least three of them are divisible by 5. Lengths are counted by position, so equal lengths in different positions count separately. This is Theorem 1 of [plick2017], which assumes positive lengths; the formal statement needs no positivity. Formalized in Lean 4 (lean/PerfectCuboid/Div25.lean) with standard axioms only.",
+      "plain": "A computer-checked proof in Lean 4 of a published result: in any perfect cuboid one of the seven lengths is divisible by 25, and either another is too or two others are divisible by 5.",
+      "status": "PROVED-LEAN",
+      "novelty": "known",
+      "sources": [
+        "T. A. Plick, A new constraint on perfect cuboids, Integers 17 (2017), A3, Theorem 1 [plick2017]"
+      ],
+      "evidence": [
+        {
+          "kind": "lean",
+          "path": "lean/PerfectCuboid/Div25.lean",
+          "sha256": "863110305f6bcd335cbfbd7877c1b865a3aeb9b91f610ab48d43e6f309714368"
+        }
+      ],
+      "first_cycle": 30,
+      "updated": "2026-12-30",
+      "produced_by": [
+        "Google Antigravity (model not recorded in its handoff), first draft for formal-conjectures",
+        "Claude (Anthropic), model Claude Opus 5.5 (claude-opus-5-5), port to this project's Lean and Mathlib pins"
+      ],
+      "checked_by": [
+        {
+          "by": "Lean 4.37.0 kernel with the pinned Mathlib (lake build)",
+          "method": "Built with the project's pins; #print axioms reports propext, Classical.choice and Quot.sound only; the statement was compared with Theorem 1 of [plick2017].",
+          "outcome": "confirmed"
+        }
+      ]
     }
   ]
 }

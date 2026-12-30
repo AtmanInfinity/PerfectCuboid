@@ -101,6 +101,11 @@
       "rdfs:label": "Claude (Anthropic), model Claude Opus 5.5 (claude-opus-5-5), cycle-30 sessions: main (gating, reruns, census), worker C (H-quotient QC), worker G (proved t2 and cross root counts, Theta_4 speed-up)"
     },
     {
+      "@id": "pc:agent/claude-anthropic-model-claude-opus-5-5-claude-opus-5-5-port-to-this-project-s-lean-and-mathlib-pins",
+      "@type": "prov:SoftwareAgent",
+      "rdfs:label": "Claude (Anthropic), model Claude Opus 5.5 (claude-opus-5-5), port to this project's Lean and Mathlib pins"
+    },
+    {
       "@id": "pc:agent/claude-anthropic-model-claude-opus-5-5-claude-opus-5-5-reconciliation-of-2026-12-30-the-rerun-from-committed-inputs-the-local-set-and-q-2-checks-and-the-record",
       "@type": "prov:SoftwareAgent",
       "rdfs:label": "Claude (Anthropic), model Claude Opus 5.5 (claude-opus-5-5), reconciliation of 2026-12-30: the rerun from committed inputs, the local-set and q = 2 checks, and the record"
@@ -139,6 +144,11 @@
       "@id": "pc:agent/google-antigravity-model-gemini-neon-high-reasoning-high-turbo-mode-covering-sieve-e-e-census-code",
       "@type": "prov:SoftwareAgent",
       "rdfs:label": "Google Antigravity, model Gemini Neon High, reasoning High (Turbo mode) (covering sieve, E_+/E_- census, code)"
+    },
+    {
+      "@id": "pc:agent/google-antigravity-model-not-recorded-in-its-handoff-first-draft-for-formal-conjectures",
+      "@type": "prov:SoftwareAgent",
+      "rdfs:label": "Google Antigravity (model not recorded in its handoff), first draft for formal-conjectures"
     },
     {
       "@id": "pc:agent/google-antigravity-model-orchestrator-gemini-neon-gemini-cycle-30-branch-b265f9f-generator-search-through-the-magma-calculator-and-the-proved-qc-runs",
@@ -2549,6 +2559,14 @@
       "pc:kind": "lean",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/lean/PerfectCuboid/Div19.lean",
       "pc:sha256": "c0d6aafc39018919108252c43a9ef87dfb19fdb303fca0eee2d80c802ec40ef9"
+    },
+    {
+      "@id": "pc:file/lean/PerfectCuboid/Div25.lean",
+      "@type": "prov:Entity",
+      "rdfs:label": "lean/PerfectCuboid/Div25.lean",
+      "pc:kind": "lean",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/lean/PerfectCuboid/Div25.lean",
+      "pc:sha256": "863110305f6bcd335cbfbd7877c1b865a3aeb9b91f610ab48d43e6f309714368"
     },
     {
       "@id": "pc:file/lean/PerfectCuboid/Div29.lean",
@@ -5390,6 +5408,23 @@
       "pc:noveltyReview": "pc:file/reports/literature/2026-12-30-novelty-review-r052.md"
     },
     {
+      "@id": "pc:result/R-053",
+      "@type": "prov:Entity",
+      "rdfs:label": "R-053: Plick's constraint: a length divisible by 25 in every perfect cuboid",
+      "pc:resultId": "R-053",
+      "pc:status": "PROVED-LEAN",
+      "pc:novelty": "known",
+      "dct:modified": "2026-12-30",
+      "prov:wasGeneratedBy": "pc:activity/cycle-30",
+      "prov:wasAttributedTo": [
+        "pc:agent/google-antigravity-model-not-recorded-in-its-handoff-first-draft-for-formal-conjectures",
+        "pc:agent/claude-anthropic-model-claude-opus-5-5-claude-opus-5-5-port-to-this-project-s-lean-and-mathlib-pins"
+      ],
+      "prov:wasDerivedFrom": [
+        "pc:file/lean/PerfectCuboid/Div25.lean"
+      ]
+    },
+    {
       "@id": "pc:activity/check-r-001-01",
       "@type": "prov:Activity",
       "rdfs:label": "Verification #1 of R-001",
@@ -7641,6 +7676,19 @@
       "pc:outcome": "confirmed"
     },
     {
+      "@id": "pc:activity/check-r-053-01",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #1 of R-053",
+      "prov:wasAssociatedWith": [
+        "pc:agent/lean-4-37-0-kernel-with-the-pinned-mathlib-lake-build"
+      ],
+      "prov:used": [
+        "pc:result/R-053"
+      ],
+      "pc:method": "Built with the project's pins; #print axioms reports propext, Classical.choice and Quot.sound only; the statement was compared with Theorem 1 of [plick2017].",
+      "pc:outcome": "confirmed"
+    },
+    {
       "@id": "pc:activity/cycle-01",
       "@type": "prov:Activity",
       "rdfs:label": "Research Cycle 01",
@@ -8127,7 +8175,9 @@
         "pc:agent/claude-anthropic-model-claude-opus-5-5-claude-opus-5-5-cycle-30-sessions-in-the-project-channel-worker-a-e-vw-isogeny-run-workers-b-c-d-certificates-main-run-independent-recomputation-in-its-gate",
         "pc:agent/claude-anthropic-model-claude-opus-5-5-claude-opus-5-5-the-large-l-value-run-2026-12-25-project-chat-and-for-199-44-cycle-30-worker-c-with-the-main-run-s-gate",
         "pc:agent/google-antigravity-model-orchestrator-gemini-neon-gemini-cycle-30-branch-b265f9f-generator-search-through-the-magma-calculator-and-the-proved-qc-runs",
-        "pc:agent/claude-anthropic-model-claude-opus-5-5-claude-opus-5-5-reconciliation-of-2026-12-30-the-rerun-from-committed-inputs-the-local-set-and-q-2-checks-and-the-record"
+        "pc:agent/claude-anthropic-model-claude-opus-5-5-claude-opus-5-5-reconciliation-of-2026-12-30-the-rerun-from-committed-inputs-the-local-set-and-q-2-checks-and-the-record",
+        "pc:agent/google-antigravity-model-not-recorded-in-its-handoff-first-draft-for-formal-conjectures",
+        "pc:agent/claude-anthropic-model-claude-opus-5-5-claude-opus-5-5-port-to-this-project-s-lean-and-mathlib-pins"
       ],
       "prov:used": [
         "pc:file/data/census/h_qc_c30c_32_15_m2_100.csv",

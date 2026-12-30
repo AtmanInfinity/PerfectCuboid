@@ -8,6 +8,12 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 
 ## [Unreleased]
 
+### Added
+
+- `R-053` (known): Plick's constraint ([plick2017], Theorem 1), proved in Lean 4 in
+  `lean/PerfectCuboid/Div25.lean`: one of the seven lengths of a perfect cuboid is divisible by 25,
+  and either another is too or two others are divisible by 5.
+
 ### Changed
 
 - The Lean files in `lean/PerfectCuboid/` use the Lean module system (a `module` header, public

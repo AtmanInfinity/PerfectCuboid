@@ -167,7 +167,7 @@ remain open.
 
 | Area | What is verified | Ledger | Status |
 | :--- | :--- | :--- | :--- |
-| **Divisibility & reductions** | Classical moduli (3–37), Korec's bound, master-tuple, face, covering & `E_tr` reductions | `R-001`–`R-006`, `R-039`–`R-041`, `R-043` | `PROVED-LEAN` |
+| **Divisibility & reductions** | Classical moduli (3–37), Plick's 25, Korec's bound, master-tuple, face, covering & `E_tr` reductions | `R-001`–`R-006`, `R-039`–`R-041`, `R-043`, `R-053` | `PROVED-LEAN` |
 | **Euler bricks** | 416 primitive bricks (odd edge < 1,000,000; Rathbun 2001) — none is perfect | `R-007` | `COMPUTATIONAL` *(reproduction)* |
 | **Fiber census, `2–100`** | `2,040 / 2,040` bins unconditionally re-proved (`827` via `E3`, `1,213` via pair/isogeny/covering/QC; `(65, 12)` and `(32, 15)` in Cycle 30, interim) | `R-008`, `R-010`, `R-035`, `R-037`, `R-044`, `R-045`, `R-047` | `COMPUTATIONAL` *(reproduction)* |
 | **Fiber census, `101–200`** | `6,075 / 6,116` bins shown empty across 5 factor curves & 3 covering curves (`41` open) | [Results page](https://atmaninfinity.github.io/PerfectCuboid/results.html) | `COMPUTATIONAL` *(extension)* |
