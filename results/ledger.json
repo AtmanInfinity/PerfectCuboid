@@ -219,6 +219,12 @@
           "method": "Review of the package at 58ea256: the Lean statements read in full and kernel-checked with standard axioms; a residue count reproduces each prime's conclusion.",
           "outcome": "confirmed",
           "evidence": "reports/reviews/2026-12-28T0328-claude-review-r005-r046-package/REPORT.md"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model 6 Luna, reasoning Extra High",
+          "method": "Review at 23acb70: Compared the original and split definitions and theorem statements, built all of Lean and printed the theorem axioms.",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-30T0150-chatgpt-review-r005-r052/REPORT.md"
         }
       ],
       "published_in": [
@@ -3314,7 +3320,7 @@
         {
           "kind": "script",
           "path": "src/generator_search.py",
-          "sha256": "afa10086b3723d419733d4226c8f34559e96735e8df97548b077975304ae84fa"
+          "sha256": "0819add3d0f8b09eb677379320f88d4be9243f46e5a69964f27ccef8b1c886d4"
         }
       ],
       "produced_by": [
@@ -3797,7 +3803,7 @@
         {
           "kind": "script",
           "path": "src/generator_search.py",
-          "sha256": "afa10086b3723d419733d4226c8f34559e96735e8df97548b077975304ae84fa"
+          "sha256": "0819add3d0f8b09eb677379320f88d4be9243f46e5a69964f27ccef8b1c886d4"
         },
         {
           "kind": "script",
@@ -4956,6 +4962,12 @@
           "method": "Review of the cycle-30 handoff package at 231d5d3: all 303 t2, 30 cross and the H-QC jobs at (32, 15) and (246, 161) replayed with matching fields and zero survivors; both Fisher Theta_4 certificates for (65, 12) evaluated exactly; disputed only the wording 'no Magma computation', since one generator for (32, 15) was first found with Magma (the statement now says so).",
           "outcome": "disputed",
           "evidence": "reports/reviews/2026-12-28T2111-chatgpt-review-r047-r048/REPORT.md"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model 6 Luna, reasoning Extra High",
+          "method": "Review at 23acb70: Rebuilt census counts, replayed the 22 formerly unproved-root-count fibers, three H primes and both Fisher certificates.",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-30T0150-chatgpt-review-r005-r052/REPORT.md"
         }
       ],
       "novelty_review": {
@@ -5162,6 +5174,12 @@
           "method": "Review of the cycle-30 handoff package at 231d5d3: all 303 t2 and 30 cross rows and the (246, 161) H-QC row replayed with matching fields and zero survivors; the series envelopes, target sets and sieve code inspected.",
           "outcome": "confirmed",
           "evidence": "reports/reviews/2026-12-28T2111-chatgpt-review-r047-r048/REPORT.md"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model 6 Luna, reasoning Extra High",
+          "method": "Review at 23acb70: Rebuilt census at 4422551 and replayed a seeded 30-fiber sample, the H case and the special 60000-prime-limit case.",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-30T0150-chatgpt-review-r005-r052/REPORT.md"
         }
       ],
       "novelty_review": {
@@ -5661,7 +5679,7 @@
         {
           "kind": "script",
           "path": "src/generator_search.py",
-          "sha256": "afa10086b3723d419733d4226c8f34559e96735e8df97548b077975304ae84fa"
+          "sha256": "0819add3d0f8b09eb677379320f88d4be9243f46e5a69964f27ccef8b1c886d4"
         },
         {
           "kind": "script",
@@ -5691,6 +5709,12 @@
           "method": "tests/test_c30_covering_qc_gate.py: final_surv = 0 and other_classes = 0 on every excluding row, a clean local-set check and a clean Claim E check at q = 2 for every excluded spec, no overlap between batches; tests/test_r049_r051_counts.py replays the census tags",
           "outcome": "consistent (not an independent review)",
           "evidence": "tests/test_c30_covering_qc_gate.py"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model 6 Luna, reasoning Extra High",
+          "method": "Review at 23acb70: Recomputed the counts and 31 covering rows spanning 30 distinct fibers, comparing moduli and final survivors.",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-30T0150-chatgpt-review-r005-r052/REPORT.md"
         }
       ]
     },
@@ -5807,6 +5831,12 @@
           "method": "Independent recomputation of every E_VW isogeny class and ellrank bound in the main run's gate; tests/test_c30_vw_iso.py checks the rows, the full two-torsion of the bound-zero curve on a sample and the four certified L-values; tests/test_lcert_exact_bounds.py rechecks the stored certificates with exact bounds",
           "outcome": "consistent (not an independent review)",
           "evidence": "tests/test_c30_vw_iso.py"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model 6 Luna, reasoning Extra High",
+          "method": "Review at 23acb70: Replayed all 110 rank-tagged rows and all four certified L-value sums, and recomputed exact bounds and torsion.",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-30T0150-chatgpt-review-r005-r052/REPORT.md"
         }
       ]
     },
@@ -5938,6 +5968,12 @@
           "method": "tests/test_lcert_exact_bounds.py rechecks the batch-7 certificates with exact bounds; the E_UV conductor and torsion of (248, 153) and other_classes = 0 of (179, 146) are checked against the census in tests/test_r049_r051_counts.py; tests/test_c30_h_qc_cross.py checks the (199, 44) rows",
           "outcome": "consistent (not an independent review); the long sums themselves were not re-summed",
           "evidence": "tests/test_r049_r051_counts.py"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model 6 Luna, reasoning Extra High",
+          "method": "Review at 23acb70: Replayed the eight L-value rows and both H primes. Compared conductors, torsion, root numbers, sums and bounds.",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-30T0150-chatgpt-review-r005-r052/REPORT.md"
         }
       ]
     },
@@ -6134,7 +6170,15 @@
         "date": "2026-12-30",
         "verdict": "extension"
       },
-      "scope_note": "Per-fiber exclusions with m > 100 were not found in the literature searched (reports/literature/2026-12-30-novelty-review-r052.md); no priority is claimed. Methods are known [bianchi2020], [bruinstoll2010]; Magma is cited for the point search only [bosma1997]. Cycle 30, interim."
+      "scope_note": "Per-fiber exclusions with m > 100 were not found in the literature searched (reports/literature/2026-12-30-novelty-review-r052.md); no priority is claimed. Methods are known [bianchi2020], [bruinstoll2010]; Magma is cited for the point search only [bosma1997]. Cycle 30, interim.",
+      "checked_by": [
+        {
+          "by": "ChatGPT (OpenAI), model 6 Luna, reasoning Extra High",
+          "method": "Review at 23acb70: Replayed every covering and cross row, the 53 local and q=2 tables, and all 37 points using PARI.",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-30T0150-chatgpt-review-r005-r052/REPORT.md"
+        }
+      ]
     }
   ]
 }

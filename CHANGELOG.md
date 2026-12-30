@@ -56,6 +56,14 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 
 ### Fixed
 
+- `tools/shared_queue.py` no longer reads an earlier run's output or a failed command as a closure,
+  and a worker whose stale claim was taken over no longer removes the new claim (review of
+  2026-12-30).
+- `tools/lean_export_check.py audit` says it is not a proof gate, and `--solution` fails on any
+  `sorry` or `admit`.
+- `src/generator_search.py` finds ratpoints by `RATPOINTS` or `PATH` only.
+- `site/results.md` has no lines of trailing spaces; a literature report's baseline commit names a
+  commit in this history.
 - `lean/PerfectCuboid/Div37.lean` is split into per-residue lemmas, so it builds in under 1 GB
   (63 s on Lean v4.37.0, standard axioms only).
 - `rathbun2001` has the right title (the rational cuboid table of Kraitchik).

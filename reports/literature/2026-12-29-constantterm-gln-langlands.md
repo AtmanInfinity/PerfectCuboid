@@ -2,7 +2,7 @@
 kind: literature-review
 title: Anonymous constantterm/gln Lean repository (Langlands reciprocity for GL_n) and MIT verification audit
 date: "2026-12-29"
-baseline_commit: "d0089ab"
+baseline_commit: "512b8de"
 agents:
   - Google Antigravity, model Gemini (orchestrator); direct browse of primary sources (math.mit.edu/~drew/gln/ and github.com/constantterm/gln) and AI Weekly alert
 status: CLAIMED-UNVERIFIED
@@ -62,3 +62,7 @@ Inspecting the top-level directory listing of [constantterm2026gln] and the 29 `
 1. **Monitor [sutherland2026gln]** until `comparator` exits and any statement-correspondence reviews of `Challenge.lean` appear (especially for `AbcConjecture/`, `ZilberPink/`, and `Results.section_conjecture_theorem`).
 2. **Adopt the lightweight verification pattern** from [sutherland2026gln] (`lean4export` + separate challenge file + hash-pinned manifest) if we submit standalone Lean 4 theorems from `lean/PerfectCuboid/` for external review.
 3. **Do not divert compute** from our active census (`201–300`) or clean-room `fisher_c4_descent.py` work to downloading/building the 100 GB export.
+
+<!-- Baseline note (2026-12-30): written on the Google Antigravity branch at d0089ab; when that
+branch was joined, its commit headers were reworded and a machine path was removed, so the same
+commit is 512b8de here. -->

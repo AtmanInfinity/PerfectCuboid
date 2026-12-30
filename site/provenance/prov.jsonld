@@ -3218,6 +3218,14 @@
       "pc:sha256": "13e324dc7fed7cbdce61157aaf97bce0e03542f9098141a599f380cf2220fd67"
     },
     {
+      "@id": "pc:file/reports/reviews/2026-12-30T0150-chatgpt-review-r005-r052/REPORT.md",
+      "@type": "prov:Entity",
+      "rdfs:label": "reports/reviews/2026-12-30T0150-chatgpt-review-r005-r052/REPORT.md",
+      "pc:kind": "verification-evidence",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/reviews/2026-12-30T0150-chatgpt-review-r005-r052/REPORT.md",
+      "pc:sha256": "d39661efc023a8f2e3273a31e5f88abe3421b4036dda102a49c59ea474918a9f"
+    },
+    {
       "@id": "pc:file/src/bseries.py",
       "@type": "prov:Entity",
       "rdfs:label": "src/bseries.py",
@@ -3359,7 +3367,7 @@
       "rdfs:label": "src/generator_search.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/generator_search.py",
-      "pc:sha256": "afa10086b3723d419733d4226c8f34559e96735e8df97548b077975304ae84fa"
+      "pc:sha256": "0819add3d0f8b09eb677379320f88d4be9243f46e5a69964f27ccef8b1c886d4"
     },
     {
       "@id": "pc:file/src/h_qc.py",
@@ -5461,6 +5469,20 @@
       "pc:outcome": "confirmed"
     },
     {
+      "@id": "pc:activity/check-r-005-03",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #3 of R-005",
+      "prov:wasAssociatedWith": [
+        "pc:agent/chatgpt-openai-model-6-luna-reasoning-extra-high"
+      ],
+      "prov:used": [
+        "pc:result/R-005",
+        "pc:file/reports/reviews/2026-12-30T0150-chatgpt-review-r005-r052/REPORT.md"
+      ],
+      "pc:method": "Review at 23acb70: Compared the original and split definitions and theorem statements, built all of Lean and printed the theorem axioms.",
+      "pc:outcome": "confirmed"
+    },
+    {
       "@id": "pc:activity/check-r-006-01",
       "@type": "prov:Activity",
       "rdfs:label": "Verification #1 of R-006",
@@ -7304,6 +7326,20 @@
       "pc:outcome": "disputed"
     },
     {
+      "@id": "pc:activity/check-r-047-03",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #3 of R-047",
+      "prov:wasAssociatedWith": [
+        "pc:agent/chatgpt-openai-model-6-luna-reasoning-extra-high"
+      ],
+      "prov:used": [
+        "pc:result/R-047",
+        "pc:file/reports/reviews/2026-12-30T0150-chatgpt-review-r005-r052/REPORT.md"
+      ],
+      "pc:method": "Review at 23acb70: Rebuilt census counts, replayed the 22 formerly unproved-root-count fibers, three H primes and both Fisher certificates.",
+      "pc:outcome": "confirmed"
+    },
+    {
       "@id": "pc:activity/check-r-048-01",
       "@type": "prov:Activity",
       "rdfs:label": "Verification #1 of R-048",
@@ -7332,6 +7368,20 @@
       "pc:outcome": "confirmed"
     },
     {
+      "@id": "pc:activity/check-r-048-03",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #3 of R-048",
+      "prov:wasAssociatedWith": [
+        "pc:agent/chatgpt-openai-model-6-luna-reasoning-extra-high"
+      ],
+      "prov:used": [
+        "pc:result/R-048",
+        "pc:file/reports/reviews/2026-12-30T0150-chatgpt-review-r005-r052/REPORT.md"
+      ],
+      "pc:method": "Review at 23acb70: Rebuilt census at 4422551 and replayed a seeded 30-fiber sample, the H case and the special 60000-prime-limit case.",
+      "pc:outcome": "confirmed"
+    },
+    {
       "@id": "pc:activity/check-r-049-01",
       "@type": "prov:Activity",
       "rdfs:label": "Verification #1 of R-049",
@@ -7344,6 +7394,20 @@
       ],
       "pc:method": "tests/test_c30_covering_qc_gate.py: final_surv = 0 and other_classes = 0 on every excluding row, a clean local-set check and a clean Claim E check at q = 2 for every excluded spec, no overlap between batches; tests/test_r049_r051_counts.py replays the census tags",
       "pc:outcome": "consistent (not an independent review)"
+    },
+    {
+      "@id": "pc:activity/check-r-049-02",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #2 of R-049",
+      "prov:wasAssociatedWith": [
+        "pc:agent/chatgpt-openai-model-6-luna-reasoning-extra-high"
+      ],
+      "prov:used": [
+        "pc:result/R-049",
+        "pc:file/reports/reviews/2026-12-30T0150-chatgpt-review-r005-r052/REPORT.md"
+      ],
+      "pc:method": "Review at 23acb70: Recomputed the counts and 31 covering rows spanning 30 distinct fibers, comparing moduli and final survivors.",
+      "pc:outcome": "confirmed"
     },
     {
       "@id": "pc:activity/check-r-050-01",
@@ -7360,6 +7424,20 @@
       "pc:outcome": "consistent (not an independent review)"
     },
     {
+      "@id": "pc:activity/check-r-050-02",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #2 of R-050",
+      "prov:wasAssociatedWith": [
+        "pc:agent/chatgpt-openai-model-6-luna-reasoning-extra-high"
+      ],
+      "prov:used": [
+        "pc:result/R-050",
+        "pc:file/reports/reviews/2026-12-30T0150-chatgpt-review-r005-r052/REPORT.md"
+      ],
+      "pc:method": "Review at 23acb70: Replayed all 110 rank-tagged rows and all four certified L-value sums, and recomputed exact bounds and torsion.",
+      "pc:outcome": "confirmed"
+    },
+    {
       "@id": "pc:activity/check-r-051-01",
       "@type": "prov:Activity",
       "rdfs:label": "Verification #1 of R-051",
@@ -7372,6 +7450,34 @@
       ],
       "pc:method": "tests/test_lcert_exact_bounds.py rechecks the batch-7 certificates with exact bounds; the E_UV conductor and torsion of (248, 153) and other_classes = 0 of (179, 146) are checked against the census in tests/test_r049_r051_counts.py; tests/test_c30_h_qc_cross.py checks the (199, 44) rows",
       "pc:outcome": "consistent (not an independent review); the long sums themselves were not re-summed"
+    },
+    {
+      "@id": "pc:activity/check-r-051-02",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #2 of R-051",
+      "prov:wasAssociatedWith": [
+        "pc:agent/chatgpt-openai-model-6-luna-reasoning-extra-high"
+      ],
+      "prov:used": [
+        "pc:result/R-051",
+        "pc:file/reports/reviews/2026-12-30T0150-chatgpt-review-r005-r052/REPORT.md"
+      ],
+      "pc:method": "Review at 23acb70: Replayed the eight L-value rows and both H primes. Compared conductors, torsion, root numbers, sums and bounds.",
+      "pc:outcome": "confirmed"
+    },
+    {
+      "@id": "pc:activity/check-r-052-01",
+      "@type": "prov:Activity",
+      "rdfs:label": "Verification #1 of R-052",
+      "prov:wasAssociatedWith": [
+        "pc:agent/chatgpt-openai-model-6-luna-reasoning-extra-high"
+      ],
+      "prov:used": [
+        "pc:result/R-052",
+        "pc:file/reports/reviews/2026-12-30T0150-chatgpt-review-r005-r052/REPORT.md"
+      ],
+      "pc:method": "Review at 23acb70: Replayed every covering and cross row, the 53 local and q=2 tables, and all 37 points using PARI.",
+      "pc:outcome": "confirmed"
     },
     {
       "@id": "pc:activity/cycle-01",

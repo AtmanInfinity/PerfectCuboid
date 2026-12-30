@@ -1,0 +1,234 @@
+{
+  "reviewer": "ChatGPT (OpenAI)",
+  "model": "6 Luna",
+  "model_version": "not shown",
+  "reasoning_setting": "Extra High",
+  "interface": "ChatGPT Work Mode / Codex agent",
+  "tools": [
+    "Shell and Git",
+    "Python and file reading",
+    "PARI/GP via cypari2",
+    "GCC and C programs",
+    "Lean and Lake",
+    "Web search and primary-source reading"
+  ],
+  "date": "2026-12-30",
+  "commit": "23acb70b8c2e2df48db689b21cac3b7415c0e304",
+  "read_all_files": false,
+  "custom_instructions_or_memory": "Yes. Custom instructions, project context and conversation memory were active.",
+  "started": "2026-12-30T01:50:44-05:00",
+  "verdicts": [
+    {
+      "id": "R-005",
+      "verdict": "confirmed",
+      "method": "Compared the original and split definitions and theorem statements, built all of Lean and printed the theorem axioms.",
+      "evidence": [
+        "lean-build.log",
+        "lean-axioms.log",
+        "atmaninfinity2026"
+      ],
+      "prior_work": [
+        "atmaninfinity2026"
+      ],
+      "notes": "Exactly the three standard axioms."
+    },
+    {
+      "id": "R-047",
+      "verdict": "confirmed",
+      "method": "Rebuilt census counts, replayed the 22 formerly unproved-root-count fibers, three H primes and both Fisher certificates.",
+      "evidence": [
+        "older-replay.jsonl",
+        "theta4-a.jsonl",
+        "theta4-b.jsonl",
+        "atmaninfinity2026"
+      ],
+      "prior_work": [
+        "atmaninfinity2026",
+        "fisher2015"
+      ],
+      "notes": "The revised Magma wording is acceptable for the replayed steps. Other historical closures rely on previously filed evidence."
+    },
+    {
+      "id": "R-048",
+      "verdict": "confirmed",
+      "method": "Rebuilt census at 4422551 and replayed a seeded 30-fiber sample, the H case and the special 60000-prime-limit case.",
+      "evidence": [
+        "older-replay.jsonl",
+        "r048-special.log",
+        "atmaninfinity2026"
+      ],
+      "prior_work": [
+        "atmaninfinity2026"
+      ],
+      "notes": "The 311 and 290 counts refer to the historical census. The remaining 279 rows were not individually rerun."
+    },
+    {
+      "id": "R-049",
+      "verdict": "confirmed",
+      "method": "Recomputed the counts and 31 covering rows spanning 30 distinct fibers, comparing moduli and final survivors.",
+      "evidence": [
+        "math-replay.jsonl",
+        "atmaninfinity2026"
+      ],
+      "prior_work": [
+        "atmaninfinity2026"
+      ],
+      "notes": "Seed 20261230, with a supplemental draw to reach 30 distinct fibers. All 269 stored other_classes values were checked. Full local replay was not performed for all 269."
+    },
+    {
+      "id": "R-050",
+      "verdict": "confirmed",
+      "method": "Replayed all 110 rank-tagged rows and all four certified L-value sums, and recomputed exact bounds and torsion.",
+      "evidence": [
+        "rank-replay.jsonl",
+        "atmaninfinity2026"
+      ],
+      "prior_work": [
+        "atmaninfinity2026"
+      ],
+      "notes": "109 rank-only plus four L-value rows make 113 distinct fibers, with one overlap. The mathematical implication follows the cited project note without GRH."
+    },
+    {
+      "id": "R-051",
+      "verdict": "confirmed",
+      "method": "Replayed the eight L-value rows and both H primes. Compared conductors, torsion, root numbers, sums and bounds.",
+      "evidence": [
+        "r051-248-full.log",
+        "r051-179-full.log",
+        "r051-uncertified.jsonl",
+        "h199-replay.jsonl",
+        "atmaninfinity2026"
+      ],
+      "prior_work": [
+        "atmaninfinity2026"
+      ],
+      "notes": "A noncertified sum does not establish L(E,1) = 0."
+    },
+    {
+      "id": "R-052",
+      "verdict": "confirmed",
+      "method": "Replayed every covering and cross row, the 53 local and q=2 tables, and all 37 points using PARI.",
+      "evidence": [
+        "math-replay.jsonl",
+        "local-replay.jsonl",
+        "generator-audit.jsonl",
+        "scripts/audit_mapping.py",
+        "atmaninfinity2026"
+      ],
+      "prior_work": [
+        "atmaninfinity2026"
+      ],
+      "notes": "Points were on-curve, infinite and saturated to the needed bounds. No Magma or GRH was used for these proof replays."
+    }
+  ],
+  "sources": [
+    {
+      "id": "atmaninfinity2026",
+      "title": "PerfectCuboid",
+      "authors": "PerfectCuboid contributors",
+      "year": 2026,
+      "used_for": "Repository ledger, mathematical notes, conventions and implementation at the pinned commit",
+      "url": "https://github.com/AtmanInfinity/PerfectCuboid",
+      "urldate": "2026-12-30",
+      "version": "23acb70b8c2e2df48db689b21cac3b7415c0e304"
+    },
+    {
+      "id": "fisher2015",
+      "title": "Higher descents on an elliptic curve with a rational 2-torsion point",
+      "authors": "Tom Fisher",
+      "year": 2016,
+      "used_for": "Sections 2, 5, 7–8, higher descent and pairing framework. Key follows the project’s preprint-year convention.",
+      "doi": "10.1090/mcom/3163",
+      "arxiv": "1509.03234",
+      "venue": "Mathematics of Computation"
+    },
+    {
+      "id": "peschmann2026b",
+      "title": "A torsion-intersection proof of perfect-cuboid nonexistence on 1072 explicit master-tuple fibers",
+      "authors": "René Peschmann",
+      "year": 2026,
+      "used_for": "Sections 4.3–4.5, stated scope and torsion-intersection method",
+      "arxiv": "2604.28072",
+      "url": "https://arxiv.org/abs/2604.28072",
+      "urldate": "2026-12-30"
+    },
+    {
+      "id": "cipollini2026",
+      "title": "Elimination of René Peschmann's 968 remaining hard fibers for the perfect cuboid problem",
+      "authors": "Ricky Cipollini",
+      "year": 2026,
+      "used_for": "Indexed abstract only, stated scope. Full text was unavailable, so detailed comparison is second-hand.",
+      "arxiv": "2609.14526",
+      "url": "https://arxiv.org/abs/2609.14526",
+      "urldate": "2026-12-30"
+    },
+    {
+      "id": "pari2026",
+      "title": "PARI/GP",
+      "authors": "The PARI Group",
+      "year": 2026,
+      "used_for": "Installed PARI exact curve, rank, torsion and saturation computations; version and local function behavior checked.",
+      "version": "2.19.1",
+      "url": "https://pari.math.u-bordeaux.fr/",
+      "urldate": "2026-12-30"
+    },
+    {
+      "id": "cypari2026",
+      "title": "cypari2",
+      "authors": "The SageMath developers",
+      "year": 2026,
+      "used_for": "Python interface to the installed PARI library; package version checked locally.",
+      "version": "2.2.9",
+      "url": "https://github.com/sagemath/cypari2",
+      "urldate": "2026-12-30"
+    },
+    {
+      "id": "lean2026",
+      "title": "Lean 4",
+      "authors": "The Lean FRO",
+      "year": 2026,
+      "used_for": "Built the repository and inspected the theorem and axioms; version checked locally.",
+      "version": "4.37.0, 8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+      "url": "https://github.com/leanprover/lean4",
+      "urldate": "2026-12-30"
+    },
+    {
+      "id": "mathlib2026",
+      "title": "Mathlib",
+      "authors": "The mathlib Community",
+      "year": 2026,
+      "used_for": "Mathlib dependency and compiled cache at the pinned commit; local Git tree and commit checked.",
+      "url": "https://github.com/leanprover-community/mathlib4",
+      "urldate": "2026-12-30",
+      "version": "863b4fa6ef1ceaa4cc239a10006b71955bb73dcd"
+    },
+    {
+      "id": "git2026",
+      "title": "Git",
+      "authors": "Git contributors",
+      "year": 2026,
+      "used_for": "Local version checked and used to replay the supplied history.",
+      "version": "2.56.1",
+      "venue": "Local Git executable"
+    },
+    {
+      "id": "gcc2026",
+      "title": "GNU Compiler Collection",
+      "authors": "GCC contributors",
+      "year": 2026,
+      "used_for": "Local C compiler used for the project programs.",
+      "version": "14.2.0 (Debian 14.2.0-19)",
+      "venue": "Local GCC executable"
+    },
+    {
+      "id": "python2026",
+      "title": "Python",
+      "authors": "Python Software Foundation",
+      "year": 2026,
+      "used_for": "Interpreter used for scripts and tests, version checked locally.",
+      "version": "3.13.5",
+      "venue": "Python Software Foundation"
+    }
+  ],
+  "report": "REPORT.md"
+}
