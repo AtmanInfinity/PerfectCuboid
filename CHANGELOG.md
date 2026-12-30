@@ -13,6 +13,8 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 - `R-053` (known): Plick's constraint ([plick2017], Theorem 1), proved in Lean 4 in
   `lean/PerfectCuboid/Div25.lean`: one of the seven lengths of a perfect cuboid is divisible by 25,
   and either another is too or two others are divisible by 5.
+- `lean/Palomar/Plick/`: statement, proof, comparator configuration and metadata for registering
+  `R-053` with the Palomar registry (library `Palomar`, built with `lake build Palomar`).
 
 ### Changed
 

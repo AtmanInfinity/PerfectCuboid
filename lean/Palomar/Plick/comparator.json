@@ -1,0 +1,8 @@
+{
+  "challenge_module": "Palomar.Plick.Challenge",
+  "solution_module": "Palomar.Plick.Solution",
+  "theorem_names": ["Plick2017.theorem_one"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

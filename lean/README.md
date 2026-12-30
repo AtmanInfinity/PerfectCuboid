@@ -38,6 +38,15 @@ lake build
 
 Each file also compiles on its own with `lake env lean PerfectCuboid/<File>.lean`.
 
+## Palomar registry entries
+
+Statement and proof pairs for the [Palomar registry](https://palomar-registry.org/) live in
+`Palomar/<Entry>/` (`Challenge.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml`,
+`README.md`) and form the library `Palomar`, which is not a default target because each Challenge
+ends in a deliberate `sorry`. Build them with `lake build Palomar`; `lake comparator` checks each
+pair. Palomar requires every `.lean` file in the repository to use the module system. The first
+entry is [`Palomar/Plick/`](Palomar/Plick/README.md) (`R-053`).
+
 ## External isolated verification pattern
 
 When packaging standalone theorems from `PerfectCuboid/` for independent external review (without asking the checker to build or trust our repository sources), follow the isolated export pattern documented in Andrew V. Sutherland's verification workflow (`sutherland2026gln`, see [`reports/literature/2026-12-29-constantterm-gln-langlands.md`](../reports/literature/2026-12-29-constantterm-gln-langlands.md)):

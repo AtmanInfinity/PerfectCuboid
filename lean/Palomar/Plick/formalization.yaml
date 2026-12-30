@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Plick's constraint on perfect cuboids"
+  description: >-
+    A Lean 4 proof of Theorem 1 of T. A. Plick, "A new constraint on perfect cuboids"
+    (Integers 17, 2017): among the seven lengths of a perfect cuboid (three edges, three face
+    diagonals and the space diagonal), at least one is divisible by 25, and either a second one is
+    divisible by 25 or two others are divisible by 5. The formal statement drops the paper's
+    positivity assumption and so covers every integer solution of the four defining equations.
+  authors:
+    - "AtmanInfinity"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "AtmanInfinity"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D09"]
+
+sources:
+  - title: "A new constraint on perfect cuboids"
+    authors:
+      - "Thomas A. Plick"
+    id: "Integers 17 (2017), A3"
+    type: "article"
+    location: "https://math.colgate.edu/~integers/r3/r3.pdf"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Theorem 1 of the source is formalized in full, for natural numbers a, b, c, d, e, f, g with
+    a^2 + b^2 = d^2, a^2 + c^2 = e^2, b^2 + c^2 = f^2 and a^2 + b^2 + c^2 = g^2. The seven lengths
+    are counted by position in the list [a, b, c, d, e, f, g]. "Two others divisible by 5" is
+    stated as "at least three of the seven are divisible by 5", which is equivalent because a
+    length divisible by 25 is divisible by 5. The source's positivity assumption is not needed.
+    Nothing else from the source is formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["not recorded"]
+      framework: "Google Antigravity"
+      tool_setup: >-
+        An AI agent wrote the first draft of the proof for the formal-conjectures repository and
+        built it with Lean 4.36.0; the draft was not submitted there.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "cloud"
+      prompting_notes: "n/a"
+    - method: "agent"
+      models: ["Claude Opus 5.5 (claude-opus-5-5)"]
+      framework: "Claude (claude.ai)"
+      tool_setup: >-
+        An AI agent ported the draft to the project's Lean 4.37.0 and Mathlib pins and to the Lean
+        module system, checked the statement against the paper, wrote the Challenge and ran lake
+        comparator with the con-ron, nanoda and Lean kernels.
+      cost:
+        wall_time: "about two hours"
+        spend_usd: "subscription-based"
+        hardware: "cloud"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based"
+  notes: >-
+    The proof was written and ported by AI agents. The project's maintainer chose the result,
+    directed the work and approved the submission. No human wrote proof code.
+
+fidelity:
+  divergences: >-
+    The source assumes positive lengths; the formal statement does not, so it is slightly more
+    general. Otherwise none known.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The Challenge statement was compared line by line with Theorem 1 of the source. The proof
+    builds with standard axioms only, and lake comparator accepts it with all three kernels.
+
+alignment:
+  namespace: "Plick2017"
+  statements:
+    - source: "Theorem 1"
+      lean: "Plick2017.theorem_one"
+      module: "Palomar.Plick.Challenge"
+      status: "proved"
+      note: >-
+        Proved by PerfectCuboid.Div25.plick_divisibility_by_25 in lean/PerfectCuboid/Div25.lean,
+        without the source's positivity assumption.
+
+acknowledgements: "Lean 4 and Mathlib."

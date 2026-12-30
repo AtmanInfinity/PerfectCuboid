@@ -22,7 +22,7 @@
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "f4d0d1c9cd528a98552371704947a866982b9282d573aec44074c96c835ff490"
+      "sha256": "649e4832fdcebcff41c5dbd66e59a5294e3a7b1a3048c97b3a2c0d9d4bb3f80b"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
@@ -32,7 +32,7 @@
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "242a8e713b2db28d88011776c9e4043cb76277cc90cc31645434fd3da0f49eff"
+      "sha256": "5550aacc9d2e27bc26eb2c2a77efff5cd3216dd3db6975591eeb77326bfcbd08"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -42,7 +42,7 @@
     "sbom": {
       "path": "site/sbom.cdx.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/sbom.cdx.json",
-      "sha256": "2bec7e24fcf749558963ce82a70e26433f3591ffcf84e5cfd43db769d9ca4e1d"
+      "sha256": "3499d7acf9d2c3ef477d8bc572154a065b68faf05f9b039cb18ebdd28a8eb905"
     },
     "transport_note": "Static GitHub Pages serves .well-known/ard.json as application/json; IETF draft-bu-dawn-ard-discovery-00 proposes application/ard+json."
   },

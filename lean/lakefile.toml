@@ -9,3 +9,9 @@ rev = "863b4fa6ef1ceaa4cc239a10006b71955bb73dcd"
 [[lean_lib]]
 name = "PerfectCuboid"
 globs = ["PerfectCuboid.+"]
+
+# Statement and proof pairs for the Palomar registry (Lean's lake comparator checks that each
+# Solution proves its Challenge's statement). Not a default target: a Challenge ends in `sorry`.
+[[lean_lib]]
+name = "Palomar"
+globs = ["Palomar.+"]

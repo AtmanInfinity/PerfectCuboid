@@ -1256,7 +1256,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "f4d0d1c9cd528a98552371704947a866982b9282d573aec44074c96c835ff490"
+      "sha256": "649e4832fdcebcff41c5dbd66e59a5294e3a7b1a3048c97b3a2c0d9d4bb3f80b"
     },
     {
       "@id": "codemeta.json",
@@ -1283,7 +1283,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "2bec7e24fcf749558963ce82a70e26433f3591ffcf84e5cfd43db769d9ca4e1d"
+      "sha256": "3499d7acf9d2c3ef477d8bc572154a065b68faf05f9b039cb18ebdd28a8eb905"
     },
     {
       "@id": "REUSE.toml",
@@ -5739,7 +5739,7 @@
       "license": {
         "@id": "https://spdx.org/licenses/Apache-2.0"
       },
-      "sha256": "92a0ffc564f013f1e90be05fbab13ca5137186b057c84eb565c31ccec3254316"
+      "sha256": "f6880e0d90e8a9452e6b9d6e029e3d286eed2c1cbacf903558f41622116d170d"
     },
     {
       "@id": "lean/lean-toolchain",

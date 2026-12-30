@@ -28,7 +28,7 @@
   },
   "sbom": {
     "path": "site/sbom.cdx.json",
-    "sha256": "2bec7e24fcf749558963ce82a70e26433f3591ffcf84e5cfd43db769d9ca4e1d"
+    "sha256": "3499d7acf9d2c3ef477d8bc572154a065b68faf05f9b039cb18ebdd28a8eb905"
   },
   "trust_tier_mapping": {
     "PROVED-LEAN": "machine-confirmed (Lean 4 kernel, standard axioms only)",
@@ -114,7 +114,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "GOVERNANCE",
-      "sha256": "5f486c394a785ec48df5f545f7bfec9d9d745ecd2e4a09b2f50cd947231784ae"
+      "sha256": "7639f3cf719db00bafb62b59cf42e4bf1b32a7e2876d74ee7baa9a5d89b2c996"
     },
     {
       "id": "concepts/agent-citizenship",

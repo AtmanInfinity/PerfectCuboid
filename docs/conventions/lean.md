@@ -8,6 +8,8 @@ The Lean project is in `lean/`. It follows the
 
 - Every file builds without errors or `sorry`, and ends with `#print axioms` for each main
   theorem. Only `propext`, `Classical.choice` and `Quot.sound` are accepted.
+  The one exception is a Palomar `Challenge.lean` (`lean/Palomar/<Entry>/`), whose statement ends
+  in a deliberate `sorry`; its `Solution.lean` follows the rule.
 - Each file begins with a docstring giving the statement in words and the source in the
   literature.
 - Each file uses the Lean module system: an ordinary comment may come first, then `module`,
