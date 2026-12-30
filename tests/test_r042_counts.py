@@ -44,7 +44,7 @@ def test_r042_counts_and_open_list():
     st = status()
     assert summary(st) == {"fibers": 8125, "settled": 7632, "open": 493}
     open_now = {k for k, t in st.items() if not t}
-    assert open_now == _fibers(CENSUS / "open_fibers_m151_250.csv")
+    assert open_now == _fibers(CENSUS / "jobs/undecided_after_r042_m151_250.csv")
     before = _fibers(CENSUS / "jobs/undecided_after_r038_m151_250.csv")
     new = before - open_now
     assert len(before) == 542 and len(new) == 49

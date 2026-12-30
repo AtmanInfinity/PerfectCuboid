@@ -136,3 +136,8 @@ and the review or note that uses it. Sources go in `references.bib`.
 - Searched: OpenAlex from 2025, six wordings ("perfect cuboid"; with Chabauty; "Euler brick" with elliptic curve or rational points; with fiber/fibre/census; with genus 2 or bielliptic; "rational cuboid" with elliptic curve or descent), 89 works.
 - New since the last review: Ostex v12.0 (Zenodo 2026-12-18, S = u^2 + v^2 <= 300, other index), Sun (Zenodo 2026-12-27, tangent-parameter bound), Cespedes (figshare 2026-08-04, one fiber, no exclusion).
 - Verdict: R-047 reproduction; R-048 extension (no per-fiber exclusions with m > 100 found besides this project's). Used in `2026-12-28-novelty-review-r047-r048.md`.
+
+## 2026-12-30 — Cycle 30 novelty review (R-049, R-050, R-051)
+- Searched: OpenAlex for works from 2026-12-26 on, five wordings ("perfect cuboid"; "Euler brick" with elliptic curve, rational points or isogeny; perfect cuboid or perfect box with fiber/fibre/census/Chabauty; "rational cuboid" with elliptic curve, descent or L-function; "perfect Euler brick"), 4 works; general web search for December 2026 preprints.
+- New since the last review: Ercan (Hexagon 2612.10202, 2026-12-28; cuboids over biquadratic fields, Hasse-principle failures; no rational fiber excluded).
+- Verdict: R-049, R-050, R-051 extension (no per-fiber exclusions with m > 100 found besides this project's). Used in `2026-12-30-novelty-review-r049-r051.md`.

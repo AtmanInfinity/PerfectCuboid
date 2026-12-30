@@ -1,7 +1,7 @@
 ---
 type: DatasetCatalog
 title: Perfect Cuboid Frictionless Data Package
-description: Frictionless Data Package indexing 263 tabular census, Euler-brick, and certified L-value
+description: Frictionless Data Package indexing 331 tabular census, Euler-brick, and certified L-value
   CSV files with column schemas.
 resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json
 status: stable
@@ -16,20 +16,20 @@ generated:
 verified:
 - by: process:frictionless-validate
   at: '2026-12-28'
-  x-pc-outcome: validated 263 resources
+  x-pc-outcome: validated 331 resources
 sources:
 - id: datapackage
   title: Frictionless Data Package
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json
   x-pc-path: data/datapackage.json
-  x-pc-sha256: 3ab46f48adb2edf2c4ca53e27e52add4533c1507dace7ad359d5d646f70992e6
+  x-pc-sha256: 701d727b5563bbcc7c31708239b442007bfacd43dea6421160777dcd4c0ddf4f
 x-pc-scientific-status: COMPUTATIONAL
-x-pc-resource-count: 263
+x-pc-resource-count: 331
 ---
 
 # Perfect Cuboid Frictionless Data Package
 
-Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/datapackage.json) (SHA-256 `3ab46f48adb2edf2...`; data license `CC0-1.0`, except the LMFDB-derived tables (`CC-BY-SA-4.0`) and the raw Magma replies (`CC-BY-4.0`), as `REUSE.toml` states).
+Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/datapackage.json) (SHA-256 `701d727b5563bbcc...`; data license `CC0-1.0`, except the LMFDB-derived tables (`CC-BY-SA-4.0`) and the raw Magma replies (`CC-BY-4.0`), as `REUSE.toml` states).
 
 | Resource | Path | Format |
 | --- | --- | --- |
@@ -61,7 +61,7 @@ Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity
 | `covering_qc_m101_150` | `data/census/covering_qc_m101_150.csv` | `csv` |
 | `t2_qc_m101_150` | `data/census/t2_qc_m101_150.csv` | `csv` |
 | `covering_etr_m101_150` | `data/census/covering_etr_m101_150.csv` | `csv` |
-| `open_fibers_m101_150` | `data/census/open_fibers_m101_150.csv` | `csv` |
+| `undecided_after_r034_m101_150` | `data/census/jobs/undecided_after_r034_m101_150.csv` | `csv` |
 | `covering_qc_r020_m101_150` | `data/census/covering_qc_r020_m101_150.csv` | `csv` |
 | `covering_qc_proved_m101_150` | `data/census/covering_qc_proved_m101_150.csv` | `csv` |
 | `covering_qc_proved_r034_m101_150` | `data/census/covering_qc_proved_r034_m101_150.csv` | `csv` |
@@ -85,7 +85,7 @@ Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity
 | `open_rank_effort3_m101_150` | `data/census/open_rank_effort3_m101_150.csv` | `csv` |
 | `magma_descent_c15_jobs` | `data/census/jobs/magma_descent_c15_jobs.csv` | `csv` |
 | `magma_descent_m101_150` | `data/census/magma_descent_m101_150.csv` | `csv` |
-| `open_fibers_conditional_m101_150` | `data/census/open_fibers_conditional_m101_150.csv` | `csv` |
+| `undecided_after_r034_conditional_m101_150` | `data/census/jobs/undecided_after_r034_conditional_m101_150.csv` | `csv` |
 | `lcert_c15_open_jobs` | `data/lvalues/jobs/lcert_c15_open_jobs.csv` | `csv` |
 | `lcert_c15_open_m101_150` | `data/lvalues/lcert_c15_open_m101_150.csv` | `csv` |
 | `magma_validation_jobs` | `data/census/jobs/magma_validation_lmfdb.csv` | `csv` |
@@ -95,7 +95,7 @@ Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity
 | `magma_isogenous_check_m101_150` | `data/census/magma_isogenous_check_m101_150.csv` | `csv` |
 | `pair_census_m151_250` | `data/census/pair_census_m151_250.csv` | `csv` |
 | `e2_census_undecided_m151_250` | `data/census/e2_census_undecided_m151_250.csv` | `csv` |
-| `open_fibers_m151_250` | `data/census/open_fibers_m151_250.csv` | `csv` |
+| `undecided_after_r042_m151_250` | `data/census/jobs/undecided_after_r042_m151_250.csv` | `csv` |
 | `undecided_after_pairs_m151_250` | `data/census/jobs/undecided_after_pairs_m151_250.csv` | `csv` |
 | `undecided_after_r023_m151_250` | `data/census/jobs/undecided_after_r023_m151_250.csv` | `csv` |
 | `isogeny_rank_m151_250` | `data/census/isogeny_rank_m151_250.csv` | `csv` |
@@ -139,7 +139,7 @@ Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity
 | `covering_etr_m2_100` | `data/census/covering_etr_m2_100.csv` | `csv` |
 | `undecided_after_e3_m2_100` | `data/census/jobs/undecided_after_e3_m2_100.csv` | `csv` |
 | `undecided_after_isogeny_m2_100` | `data/census/jobs/undecided_after_isogeny_m2_100.csv` | `csv` |
-| `not_reproved_m2_100` | `data/census/not_reproved_m2_100.csv` | `csv` |
+| `undecided_after_r045_m2_100` | `data/census/jobs/undecided_after_r045_m2_100.csv` | `csv` |
 | `lcert_r035_jobs_m2_100` | `data/lvalues/jobs/lcert_r035_jobs_m2_100.csv` | `csv` |
 | `lcert_r035_batch1_m2_100` | `data/lvalues/lcert_r035_batch1_m2_100.csv` | `csv` |
 | `lcert_c18_batch5_m151_250` | `data/lvalues/lcert_c18_batch5_m151_250.csv` | `csv` |
@@ -149,6 +149,7 @@ Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity
 | `undecided_after_r036_m151_250` | `data/census/jobs/undecided_after_r036_m151_250.csv` | `csv` |
 | `lcert_r037_batch2_m2_100` | `data/lvalues/lcert_r037_batch2_m2_100.csv` | `csv` |
 | `lcert_c18_batch6_m151_250` | `data/lvalues/lcert_c18_batch6_m151_250.csv` | `csv` |
+| `lcert_c18_batch7_m151_250` | `data/lvalues/lcert_c18_batch7_m151_250.csv` | `csv` |
 | `covering_qc_proved_m2_100` | `data/census/covering_qc_proved_m2_100.csv` | `csv` |
 | `covering_qc_r037_jobs_m2_100` | `data/census/jobs/covering_qc_r037_m2_100.csv` | `csv` |
 | `generators_m2_100` | `data/census/generators_m2_100.csv` | `csv` |
@@ -296,5 +297,72 @@ Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity
 | `h_qc_c30c_m151_200` | `data/census/h_qc_c30c_m151_200.csv` | `csv` |
 | `h_qc_c30c_m151_200_jobs` | `data/census/jobs/h_qc_c30c_m151_200.csv` | `csv` |
 | `generators_h_qc_c30_m151_200` | `data/census/generators_h_qc_c30_m151_200.csv` | `csv` |
+| `covering_etr_m2_100_log` | `data/census/covering_etr_m2_100.csv.log.jsonl` | `jsonl` |
+| `covering_m251_300` | `data/census/covering_m251_300.csv` | `csv` |
+| `covering_m2_100_log` | `data/census/covering_m2_100.csv.log.jsonl` | `jsonl` |
+| `covering_qc_proved_m101_150_log` | `data/census/covering_qc_proved_m101_150.csv.log.jsonl` | `jsonl` |
+| `covering_qc_proved_r034_m101_150_log` | `data/census/covering_qc_proved_r034_m101_150.csv.log.jsonl` | `jsonl` |
+| `cross_qc_c27_85_66_m2_100` | `data/census/cross_qc_c27_85_66_m2_100.csv` | `csv` |
+| `cross_qc_c27_96_89_m2_100` | `data/census/cross_qc_c27_96_89_m2_100.csv` | `csv` |
+| `cross_qc_c27_cond_m101_200` | `data/census/cross_qc_c27_cond_m101_200.csv` | `csv` |
+| `cross_qc_c27_m2_100` | `data/census/cross_qc_c27_m2_100.csv` | `csv` |
+| `cross_qc_c27_retry_m2_100` | `data/census/cross_qc_c27_retry_m2_100.csv` | `csv` |
+| `cross_qc_c28_untried_m2_300` | `data/census/cross_qc_c28_untried_m2_300.csv` | `csv` |
+| `cross_qc_c29_166_133_m101_200` | `data/census/cross_qc_c29_166_133_m101_200.csv` | `csv` |
+| `cross_qc_e2b_c27_32_15_m2_100` | `data/census/cross_qc_e2b_c27_32_15_m2_100.csv` | `csv` |
+| `cross_qc_proved_c30_131_96_m101_150_log` | `data/census/cross_qc_proved_c30_131_96_m101_150.csv.log.jsonl` | `jsonl` |
+| `cross_qc_proved_c30_m2_300_log` | `data/census/cross_qc_proved_c30_m2_300.csv.log.jsonl` | `jsonl` |
+| `e2_census_m251_300` | `data/census/e2_census_m251_300.csv` | `csv` |
+| `e2_census_m2_100_log` | `data/census/e2_census_m2_100.csv.log.jsonl` | `jsonl` |
+| `e3_c28_untried_m2_300` | `data/census/e3_c28_untried_m2_300.csv` | `csv` |
+| `fiber_census_m251_300` | `data/census/fiber_census_m251_300.csv` | `csv` |
+| `generators_c27_m2_100` | `data/census/generators_c27_m2_100.csv` | `csv` |
+| `h_qc_c30c_32_15_m2_100_log` | `data/census/h_qc_c30c_32_15_m2_100.csv.log.jsonl` | `jsonl` |
+| `h_qc_c30c_m201_250_log` | `data/census/h_qc_c30c_m201_250.csv.log.jsonl` | `jsonl` |
+| `isogeny_rank_m251_300` | `data/census/isogeny_rank_m251_300.csv` | `csv` |
+| `isogeny_rank_m2_100_log` | `data/census/isogeny_rank_m2_100.csv.log.jsonl` | `jsonl` |
+| `jobs_cross_qc_c28_untried_m2_300` | `data/census/jobs/cross_qc_c28_untried_m2_300.csv` | `csv` |
+| `jobs_e3_c28_untried_m2_300` | `data/census/jobs/e3_c28_untried_m2_300.csv` | `csv` |
+| `jobs_magma_c27_m2_100` | `data/census/jobs/magma_c27_m2_100.csv` | `csv` |
+| `jobs_rank1_scan_m101_150` | `data/census/jobs/rank1_scan_m101_150.jsonl` | `jsonl` |
+| `jobs_t2_qc_c28_untried_m2_300` | `data/census/jobs/t2_qc_c28_untried_m2_300.csv` | `csv` |
+| `jobs_t2_qc_c29_nearmiss_m201_300` | `data/census/jobs/t2_qc_c29_nearmiss_m201_300.csv` | `csv` |
+| `jobs_undecided_after_c27_m2_100` | `data/census/jobs/undecided_after_c27_m2_100.csv` | `csv` |
+| `jobs_undecided_after_covering_m251_300` | `data/census/jobs/undecided_after_covering_m251_300.csv` | `csv` |
+| `jobs_undecided_after_e2_m251_300` | `data/census/jobs/undecided_after_e2_m251_300.csv` | `csv` |
+| `jobs_undecided_after_e3_m251_300` | `data/census/jobs/undecided_after_e3_m251_300.csv` | `csv` |
+| `jobs_undecided_after_isogeny_m251_300` | `data/census/jobs/undecided_after_isogeny_m251_300.csv` | `csv` |
+| `jobs_undecided_after_pairs_m251_300` | `data/census/jobs/undecided_after_pairs_m251_300.csv` | `csv` |
+| `jobs_undecided_final0_m2_100` | `data/census/jobs/undecided_final0_m2_100.csv` | `csv` |
+| `jobs_undecided_final1_m2_100` | `data/census/jobs/undecided_final1_m2_100.csv` | `csv` |
+| `jobs_undecided_final2_m2_100` | `data/census/jobs/undecided_final2_m2_100.csv` | `csv` |
+| `jobs_undecided_final3_m2_100` | `data/census/jobs/undecided_final3_m2_100.csv` | `csv` |
+| `jobs_undecided_final4_m2_100` | `data/census/jobs/undecided_final4_m2_100.csv` | `csv` |
+| `jobs_undecided_final5_m2_100` | `data/census/jobs/undecided_final5_m2_100.csv` | `csv` |
+| `magma_descent_c27_m2_100` | `data/census/magma_descent_c27_m2_100.csv` | `csv` |
+| `magma_descent_c27_m2_100_jsonl` | `data/census/magma_descent_c27_m2_100.jsonl` | `jsonl` |
+| `magma_descent_c27_rem12_m2_100` | `data/census/magma_descent_c27_rem12_m2_100.csv` | `csv` |
+| `magma_descent_c27_rem12_m2_100_jsonl` | `data/census/magma_descent_c27_rem12_m2_100.jsonl` | `jsonl` |
+| `pair_census_m251_300` | `data/census/pair_census_m251_300.csv` | `csv` |
+| `pair_census_m2_100_log` | `data/census/pair_census_m2_100.csv.log.jsonl` | `jsonl` |
+| `t2_qc_c27_67_20_m2_100` | `data/census/t2_qc_c27_67_20_m2_100.csv` | `csv` |
+| `t2_qc_c27_ell25k_m2_100` | `data/census/t2_qc_c27_ell25k_m2_100.csv` | `csv` |
+| `t2_qc_c27_m101_200` | `data/census/t2_qc_c27_m101_200.csv` | `csv` |
+| `t2_qc_c27_m2_100` | `data/census/t2_qc_c27_m2_100.csv` | `csv` |
+| `t2_qc_c27_magma3_m2_100` | `data/census/t2_qc_c27_magma3_m2_100.csv` | `csv` |
+| `t2_qc_c28_untried_m2_300` | `data/census/t2_qc_c28_untried_m2_300.csv` | `csv` |
+| `t2_qc_c29_nearmiss_m201_300` | `data/census/t2_qc_c29_nearmiss_m201_300.csv` | `csv` |
+| `jobs_lcert_m251_300_filtered` | `data/lvalues/jobs/lcert_m251_300_filtered.csv` | `csv` |
+| `jobs_lcert_m251_300_jobs` | `data/lvalues/jobs/lcert_m251_300_jobs.csv` | `csv` |
+| `lcert_c18_large_m151_250` | `data/lvalues/lcert_c18_large_m151_250.csv` | `csv` |
+| `lcert_c18_open_m151_250` | `data/lvalues/lcert_c18_open_m151_250.csv` | `csv` |
+| `lcert_c27_136_135_m101_150` | `data/lvalues/lcert_c27_136_135_m101_150.csv` | `csv` |
+| `lcert_m251_300` | `data/lvalues/lcert_m251_300.csv` | `csv` |
+| `lcert_prescreen_m251_300` | `data/lvalues/lcert_prescreen_m251_300.csv` | `csv` |
+| `open_fibers_m101_150` | `data/census/open_fibers_m101_150.csv` | `csv` |
+| `open_fibers_conditional_m101_150` | `data/census/open_fibers_conditional_m101_150.csv` | `csv` |
+| `open_fibers_m151_250` | `data/census/open_fibers_m151_250.csv` | `csv` |
+| `not_reproved_m2_100` | `data/census/not_reproved_m2_100.csv` | `csv` |
+| `open_fibers_m251_300` | `data/census/open_fibers_m251_300.csv` | `csv` |
 
 See also [Results Ledger](results-ledger.md) and [Bundle Index](../index.md).

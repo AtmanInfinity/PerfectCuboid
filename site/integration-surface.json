@@ -17,22 +17,22 @@
     "okf_bundle_index": {
       "path": "site/okf/index.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/site/okf/index.md",
-      "sha256": "dcd7faa9a9c22f71c990877ba02a56f01d83766fa7c4aebac44db18761a25a4d"
+      "sha256": "c3e2cb9953f9231be3831e4605ac03f8f562145a496e5ec8036bb2b2cec25c47"
     },
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "d872f3bd3e74823cf3c486b3b1cf5bd1d3bbfc1deafe256556e1e57613af3ab5"
+      "sha256": "e6f2308ef280b37115c1bbdf09b7ff585685524c39a1e68077154d6d40fdd7b7"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/provenance/prov.jsonld",
-      "sha256": "80655cbbc5eeb620bc47d78d5f40ebbfb1c86a77daa7f7ea33b7515ca7545551"
+      "sha256": "c02ba9a9ebf4f16160724ba191d2e8c5dfa9a89117b52eb8dbe547217856f1df"
     },
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "e927285f3acbf6e1229bd1f0afb795aaee819a67d3725ef4b352bd59af217bb8"
+      "sha256": "86e5f0b5b4b11ac7f5915818e3c6f7982d021f8762236573d082e4e8360f0ad3"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -101,14 +101,14 @@
       "id": "program",
       "path": "docs/program.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/program.md",
-      "sha256": "0298bd12474b794b511faed8c9537845ce764ddb7c0fbdc0b795f445b4c49757",
+      "sha256": "fc2726702f5fec087c68982d6f5973d66de3ef9c8b8c877fe51048a8234354ca",
       "purpose": "Project aim, scientific status tags, work cycles, and open research directions."
     },
     {
       "id": "reproduce",
       "path": "docs/reproduce.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/reproduce.md",
-      "sha256": "68abbb3d8b9254cc0838db26a7996734c98226b6b29669acba6be2c7151ee847",
+      "sha256": "528aa36bc901e9605935a7a8a41d95b93de48af8333e00ec37ee762e62a58647",
       "purpose": "Exact software versions and commands to reproduce every recorded result."
     }
   ],
@@ -308,8 +308,8 @@
   ],
   "datasets": {
     "datapackage_path": "data/datapackage.json",
-    "datapackage_sha256": "3ab46f48adb2edf2c4ca53e27e52add4533c1507dace7ad359d5d646f70992e6",
-    "count": 263,
+    "datapackage_sha256": "701d727b5563bbcc7c31708239b442007bfacd43dea6421160777dcd4c0ddf4f",
+    "count": 331,
     "resources": [
       {
         "name": "excluded_fibers_m101_150",
@@ -508,11 +508,11 @@
         "description": "Corrected trace curves on all 423 fibers with 101 <= m <= 150 left open after R-016 (src/covering_census.py --etr-only): rank and torsion of E_tr with the sqfree(2UV) twist of docs/math/covering-exclusions.md section 4.2, and of its (-1)-twist. E_tr has rank 0 with torsion 4 on 153 fibers; E_tr^(-1) on none (part of R-020)."
       },
       {
-        "name": "open_fibers_m101_150",
-        "path": "data/census/open_fibers_m101_150.csv",
+        "name": "undecided_after_r034_m101_150",
+        "path": "data/census/jobs/undecided_after_r034_m101_150.csv",
         "format": "csv",
         "sha256": "035a9874fb23b489720e1efb0b89b549c1cb2fa18d2053bee18d97779d95d0c2",
-        "description": "The fibers with 101 <= m <= 150 that no unconditional test settles (45 after R-034; output of src/fiber_status.py with the inputs in docs/reproduce.md)."
+        "description": "The fibers with 101 <= m <= 150 left open after R-034 (copy of the open list as it stood then; never edited)."
       },
       {
         "name": "covering_qc_r020_m101_150",
@@ -676,11 +676,11 @@
         "description": "Magma V2.30-1 TwoPowerIsogenyDescentRankBound from each rational 2-torsion point (online calculator; src/magma_descent.py); full inputs and replies in magma_descent_m101_150.jsonl, matched by reply_sha256 (R-022, CONDITIONAL)."
       },
       {
-        "name": "open_fibers_conditional_m101_150",
-        "path": "data/census/open_fibers_conditional_m101_150.csv",
+        "name": "undecided_after_r034_conditional_m101_150",
+        "path": "data/census/jobs/undecided_after_r034_conditional_m101_150.csv",
         "format": "csv",
         "sha256": "b6a187a0f16796306a1f66b87fb2e7ea0794f5039f863ca9991cef6f8428792b",
-        "description": "The fibers with 101 <= m <= 150 left open (41 after R-034) if the Magma results of R-022 are also accepted."
+        "description": "The fibers with 101 <= m <= 150 left open after R-034 if the Magma results of R-022 are accepted (copy; never edited)."
       },
       {
         "name": "lcert_c15_open_jobs",
@@ -746,11 +746,11 @@
         "description": "E_2a and E_2b census on the 4,345 fibers with 151 <= m <= 250 that the pair curves leave undecided (src/e2_census.py; R-023)."
       },
       {
-        "name": "open_fibers_m151_250",
-        "path": "data/census/open_fibers_m151_250.csv",
+        "name": "undecided_after_r042_m151_250",
+        "path": "data/census/jobs/undecided_after_r042_m151_250.csv",
         "format": "csv",
         "sha256": "a6f20b6e8bd4a81fbf235a6bc2ee8dbc32663b80e81266f7b09359e2b47c5609",
-        "description": "The fibers with 151 <= m <= 250 that no test settles (493 after R-042; current open list)."
+        "description": "The fibers with 151 <= m <= 250 left open after R-042 (copy of the open list as it stood then; never edited)."
       },
       {
         "name": "undecided_after_pairs_m151_250",
@@ -1054,11 +1054,11 @@
         "description": "The 351 of them left after the pair, E_2b and isogeny stages (R-035)."
       },
       {
-        "name": "not_reproved_m2_100",
-        "path": "data/census/not_reproved_m2_100.csv",
+        "name": "undecided_after_r045_m2_100",
+        "path": "data/census/jobs/undecided_after_r045_m2_100.csv",
         "format": "csv",
         "sha256": "c5ae28a1d53a923e0a2174f20413592e1cfe72ce19ff3f2e7f78f1879b4d441a",
-        "description": "The 24 fibers with m <= 100 not yet re-proved by this project after R-045; all are settled in the literature (Cipollini)."
+        "description": "The fibers with m <= 100 not re-proved by this project after R-045 (copy; never edited)."
       },
       {
         "name": "lcert_r035_jobs_m2_100",
@@ -1122,6 +1122,13 @@
         "format": "csv",
         "sha256": "f1dc5a1f4a234f139a7051e65e589dd0f3bbdd14d931ed5fdec227c0b125a5fc",
         "description": "Certified L(E,1) runs (src/lcert_census.py) since R-036: 9 more curves of lcert_c18_large_jobs_m151_250; 3 certified (R-038)."
+      },
+      {
+        "name": "lcert_c18_batch7_m151_250",
+        "path": "data/lvalues/lcert_c18_batch7_m151_250.csv",
+        "format": "csv",
+        "sha256": "889fc491ee30fb4f631e2ddfd4516a2d35575911c30da62f2f339c33b1a7fe1e",
+        "description": "Seventh batch of certified L(E, 1) on the large curves with 151 <= m <= 250 (src/lcert_census.py with smalljac through src/lcert/sjgen.c; 8 curves, 2 certified: (248, 153) E_UV and (179, 146) E_-; R-051)."
       },
       {
         "name": "covering_qc_proved_m2_100",
@@ -2151,22 +2158,491 @@
         "format": "csv",
         "sha256": "7314819e2b70ae4f6887e637bd43b9dbeb0e1851c695cd469b8461250c48a8fb",
         "description": "Cycle 30 (interim): the E_2b generator used by src/h_qc.py for (199, 44) (worker C's search; checked and saturated in PARI)."
+      },
+      {
+        "name": "covering_etr_m2_100_log",
+        "path": "data/census/covering_etr_m2_100.csv.log.jsonl",
+        "format": "jsonl",
+        "sha256": "3b1126c4fec4bcb97dadfa820cccc9d23139bf2117e1659c83fc96a37c2462cc",
+        "description": "Run log of covering_etr_m2_100.csv (argv, per-job outcome and time)."
+      },
+      {
+        "name": "covering_m251_300",
+        "path": "data/census/covering_m251_300.csv",
+        "format": "csv",
+        "sha256": "bb4f977bbd227c93b6c1161154b03eff8216229cfa43a5d17517a386bfd8bf5d",
+        "description": "Results for 251 <= m <= 300 from src/covering_census.py; columns: m, n, selmer_dim, good_primes_used, survivors, id_classes, inf_classes, other_classes, e_plus_torsion, e_plus_pf_rank0, e_plus_iso_size, e_plus_iso_upper, e_plus_rank0, e_minus_torsion, e_minus_pf_rank0, e_minus_iso_size, e_minus_iso_upper, e_minus_rank0, e_tr_torsion, e_tr_pf_rank0, e_tr_iso_size, e_tr_iso_upper, e_tr_rank0, e_tr_m1_torsion, e_tr_m1_pf_rank0, e_tr_m1_iso_size, e_tr_m1_iso_upper, e_tr_m1_rank0, excluded_by, excluded."
+      },
+      {
+        "name": "covering_m2_100_log",
+        "path": "data/census/covering_m2_100.csv.log.jsonl",
+        "format": "jsonl",
+        "sha256": "98fcf9bededc53853cb8cb351dbe7f891b812b716747870c71b2d9440c781cbf",
+        "description": "Run log of covering_m2_100.csv (argv, per-job outcome and time)."
+      },
+      {
+        "name": "covering_qc_proved_m101_150_log",
+        "path": "data/census/covering_qc_proved_m101_150.csv.log.jsonl",
+        "format": "jsonl",
+        "sha256": "4bd04ad3805a2fe6879693a6e2b5b06c499337c9513d9d33ad90e6d01280815c",
+        "description": "Run log of covering_qc_proved_m101_150.csv (argv, per-job outcome and time)."
+      },
+      {
+        "name": "covering_qc_proved_r034_m101_150_log",
+        "path": "data/census/covering_qc_proved_r034_m101_150.csv.log.jsonl",
+        "format": "jsonl",
+        "sha256": "d9f4acb4684221acfdc3cc2f64e832d41f2093652aef6165312c9f442445af5e",
+        "description": "Run log of covering_qc_proved_r034_m101_150.csv (argv, per-job outcome and time)."
+      },
+      {
+        "name": "cross_qc_c27_85_66_m2_100",
+        "path": "data/census/cross_qc_c27_85_66_m2_100.csv",
+        "format": "csv",
+        "sha256": "322bfde0a266d05b92924dbb32d69ffeecb2cd146bef7fbb052721b8005e1ddd",
+        "description": "Results for 2 <= m <= 100 from src/cross_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n, mode, pair, p, prec, terms, sat_B, effort, targets, raw_roots, init_surv, final_M1, final_M2, final_surv, sieve_primes, seconds, excluded, note."
+      },
+      {
+        "name": "cross_qc_c27_96_89_m2_100",
+        "path": "data/census/cross_qc_c27_96_89_m2_100.csv",
+        "format": "csv",
+        "sha256": "f237b8f4334c9580d8d9cb778e699b39e9fc765b8997fad6971d8ba204b746c9",
+        "description": "Results for 2 <= m <= 100 from src/cross_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n, mode, pair, p, prec, terms, sat_B, effort, targets, raw_roots, init_surv, final_M1, final_M2, final_surv, sieve_primes, seconds, excluded, note."
+      },
+      {
+        "name": "cross_qc_c27_cond_m101_200",
+        "path": "data/census/cross_qc_c27_cond_m101_200.csv",
+        "format": "csv",
+        "sha256": "469ccf268659782432bfd4dc12327dd1940cc6a87ce75bf9d400922d6f327242",
+        "description": "Results for 101 <= m <= 200 from src/cross_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n, mode, pair, p, prec, terms, sat_B, effort, targets, raw_roots, init_surv, final_M1, final_M2, final_surv, sieve_primes, seconds, excluded, note."
+      },
+      {
+        "name": "cross_qc_c27_m2_100",
+        "path": "data/census/cross_qc_c27_m2_100.csv",
+        "format": "csv",
+        "sha256": "686c3e35bc00c66ba4281a205cae051e0384a2b41b627aae9a4cc2d3838bde28",
+        "description": "Results for 2 <= m <= 100 from src/cross_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n, mode, pair, p, prec, terms, sat_B, effort, targets, raw_roots, init_surv, final_M1, final_M2, final_surv, sieve_primes, seconds, excluded, note."
+      },
+      {
+        "name": "cross_qc_c27_retry_m2_100",
+        "path": "data/census/cross_qc_c27_retry_m2_100.csv",
+        "format": "csv",
+        "sha256": "f29adcdd1abb9e4f457928dae94f00a690371a9f6fb6a0b96a9ef6771094fbb3",
+        "description": "Results for 2 <= m <= 100 from src/cross_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n, mode, pair, p, prec, terms, sat_B, effort, targets, raw_roots, init_surv, final_M1, final_M2, final_surv, sieve_primes, seconds, excluded, note."
+      },
+      {
+        "name": "cross_qc_c28_untried_m2_300",
+        "path": "data/census/cross_qc_c28_untried_m2_300.csv",
+        "format": "csv",
+        "sha256": "2f01d4dd43645fc003ffe95a02b9e5101725ddb48a584c02656da3d29988400f",
+        "description": "Results for 2 <= m <= 300 from src/cross_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n, mode, pair, p, prec, terms, sat_B, effort, targets, raw_roots, init_surv, final_M1, final_M2, final_surv, sieve_primes, seconds, excluded, note."
+      },
+      {
+        "name": "cross_qc_c29_166_133_m101_200",
+        "path": "data/census/cross_qc_c29_166_133_m101_200.csv",
+        "format": "csv",
+        "sha256": "f0c81f1a8dc3ee8c89e40a044bb21ddf0ee4e53f0abbaf022e55080ae41e4aa2",
+        "description": "Results for 101 <= m <= 200 from src/cross_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n, mode, pair, p, prec, terms, sat_B, effort, targets, raw_roots, init_surv, final_M1, final_M2, final_surv, sieve_primes, seconds, excluded, note."
+      },
+      {
+        "name": "cross_qc_e2b_c27_32_15_m2_100",
+        "path": "data/census/cross_qc_e2b_c27_32_15_m2_100.csv",
+        "format": "csv",
+        "sha256": "385f2f6fb183e92676c1d8a28b74da849f178687167c4b94f246c6e48ffdbecb",
+        "description": "Results for 2 <= m <= 100 from src/cross_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n, mode, pair, p, prec, terms, sat_B, effort, targets, raw_roots, init_surv, final_M1, final_M2, final_surv, sieve_primes, seconds, excluded, note."
+      },
+      {
+        "name": "cross_qc_proved_c30_131_96_m101_150_log",
+        "path": "data/census/cross_qc_proved_c30_131_96_m101_150.csv.log.jsonl",
+        "format": "jsonl",
+        "sha256": "ccfb17dc60777fac647ead4753647cbc9deccbcbd34826ae7bb983e0d4e123f0",
+        "description": "Run log of cross_qc_proved_c30_131_96_m101_150.csv (argv, per-job outcome and time)."
+      },
+      {
+        "name": "cross_qc_proved_c30_m2_300_log",
+        "path": "data/census/cross_qc_proved_c30_m2_300.csv.log.jsonl",
+        "format": "jsonl",
+        "sha256": "d406e56ea782f22195ffa8eb2bbf53e15a3b6714cd2fdaf76bd449ddde1e358f",
+        "description": "Run log of cross_qc_proved_c30_m2_300.csv (argv, per-job outcome and time)."
+      },
+      {
+        "name": "e2_census_m251_300",
+        "path": "data/census/e2_census_m251_300.csv",
+        "format": "csv",
+        "sha256": "4509feaf7055bc116ab97ae3211595c1cd0d38f533be8f8f30ddea2bfa74bc55",
+        "description": "Results for 251 <= m <= 300 from src/e2_census.py; columns: m, n, e2a_torsion, e2a_rank_lower, e2a_rank_upper, e2a_conductor, e2a_square_torsion_x, e2b_torsion, e2b_rank_lower, e2b_rank_upper, e2b_conductor, e2b_square_torsion_x, excluded_by."
+      },
+      {
+        "name": "e2_census_m2_100_log",
+        "path": "data/census/e2_census_m2_100.csv.log.jsonl",
+        "format": "jsonl",
+        "sha256": "db0247c0985773d1da6f837f78c64ea0d84cbc00005d8505c27fb435c0c629ab",
+        "description": "Run log of e2_census_m2_100.csv (argv, per-job outcome and time)."
+      },
+      {
+        "name": "e3_c28_untried_m2_300",
+        "path": "data/census/e3_c28_untried_m2_300.csv",
+        "format": "csv",
+        "sha256": "ed5d45cb2a48370781df3d33c4d17372490afc1da8318a8e6403172e2bccc32d",
+        "description": "Results for 2 <= m <= 300 from src/e3_census.py; columns: m, n, torsion, rank_lower, rank_upper, conductor."
+      },
+      {
+        "name": "fiber_census_m251_300",
+        "path": "data/census/fiber_census_m251_300.csv",
+        "format": "csv",
+        "sha256": "97185201322f8c08b6d09650a3e57f12ad56d3e41031f70b0c05e0eb5902741f",
+        "description": "E3 census for 251 <= m <= 300 (src/e3_census.py), one row per fiber: torsion order, ellrank lower and upper bounds and conductor of the minimal model of E3."
+      },
+      {
+        "name": "generators_c27_m2_100",
+        "path": "data/census/generators_c27_m2_100.csv",
+        "format": "csv",
+        "sha256": "9156a543cfddfafbe353eb962af28e9b5ecb7e95e5360e74a2e2dbdf09662664",
+        "description": "Results for 2 <= m <= 100 from src/generator_search.py; columns: m, n, curve, x, y, height, route."
+      },
+      {
+        "name": "h_qc_c30c_32_15_m2_100_log",
+        "path": "data/census/h_qc_c30c_32_15_m2_100.csv.log.jsonl",
+        "format": "jsonl",
+        "sha256": "0f75cc5aabae931cfb1a32e4874a7ad44c383c63e9a9aadff90f44cf406a2116",
+        "description": "Run log of h_qc_c30c_32_15_m2_100.csv (argv, per-job outcome and time)."
+      },
+      {
+        "name": "h_qc_c30c_m201_250_log",
+        "path": "data/census/h_qc_c30c_m201_250.csv.log.jsonl",
+        "format": "jsonl",
+        "sha256": "1f4c87f8770837a28db4be4f3bf3b8eb47c4e6815d026a0f34ad26b5906a0852",
+        "description": "Run log of h_qc_c30c_m201_250.csv (argv, per-job outcome and time)."
+      },
+      {
+        "name": "isogeny_rank_m251_300",
+        "path": "data/census/isogeny_rank_m251_300.csv",
+        "format": "csv",
+        "sha256": "22456eb484eba85928645baec0755be511bdaaf660722fd415bae12f4013e53a",
+        "description": "Results for 251 <= m <= 300 from src/isogeny_rank.py; columns: m, n, curve, class_size, upper_bounds, rank0."
+      },
+      {
+        "name": "isogeny_rank_m2_100_log",
+        "path": "data/census/isogeny_rank_m2_100.csv.log.jsonl",
+        "format": "jsonl",
+        "sha256": "3accaf5443f41653511fba88616758ce000cc160b293d52a56381eba75d3106b",
+        "description": "Run log of isogeny_rank_m2_100.csv (argv, per-job outcome and time)."
+      },
+      {
+        "name": "jobs_cross_qc_c28_untried_m2_300",
+        "path": "data/census/jobs/cross_qc_c28_untried_m2_300.csv",
+        "format": "csv",
+        "sha256": "31366814a32eb033d71a1b8aeab0a49136e85f429b7e5493ce66f26c543eceaf",
+        "description": "Job list for 2 <= m <= 300 from src/cross_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n."
+      },
+      {
+        "name": "jobs_e3_c28_untried_m2_300",
+        "path": "data/census/jobs/e3_c28_untried_m2_300.csv",
+        "format": "csv",
+        "sha256": "2999a4f1d7a6483fb302b333f5a6095210bb5c767889d31fe20f35ee27aed044",
+        "description": "Job list for 2 <= m <= 300 from src/e3_census.py; columns: m, n."
+      },
+      {
+        "name": "jobs_magma_c27_m2_100",
+        "path": "data/census/jobs/magma_c27_m2_100.csv",
+        "format": "csv",
+        "sha256": "0704f01a7e4c8cda1b5f91e7838a909737136776e548218580540e66f7d1ee94",
+        "description": "Cycle 27 Magma 4-descent job list for 2 <= m <= 100 (input to src/magma_descent.py; columns m, n, curve)."
+      },
+      {
+        "name": "jobs_rank1_scan_m101_150",
+        "path": "data/census/jobs/rank1_scan_m101_150.jsonl",
+        "format": "jsonl",
+        "sha256": "28d12842e200e8db3e1d99ba5449cfb094660aa327c029b153b5ac5a6d8ffd7a",
+        "description": "JSON-lines output for 101 <= m <= 150 of src/generator_search.py (rank scan)."
+      },
+      {
+        "name": "jobs_t2_qc_c28_untried_m2_300",
+        "path": "data/census/jobs/t2_qc_c28_untried_m2_300.csv",
+        "format": "csv",
+        "sha256": "3f9a8d4454d24ad4040d248e6199b0f7c7613a6e3cf443a9bfee6bbeb2c6fde6",
+        "description": "Job list for 2 <= m <= 300 from src/t2_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n."
+      },
+      {
+        "name": "jobs_t2_qc_c29_nearmiss_m201_300",
+        "path": "data/census/jobs/t2_qc_c29_nearmiss_m201_300.csv",
+        "format": "csv",
+        "sha256": "444fa3d77f8704926e03468f3d629cadb07ec557f052f0869a2257d9d5c01aec",
+        "description": "Job list for 201 <= m <= 300 from src/t2_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n."
+      },
+      {
+        "name": "jobs_undecided_after_c27_m2_100",
+        "path": "data/census/jobs/undecided_after_c27_m2_100.csv",
+        "format": "csv",
+        "sha256": "8d2efdf8740cf15f98f8d1605d26c12366d4fdd953d278ce761829bfb3cf09c0",
+        "description": "Job list for 2 <= m <= 100 from the census pipeline (fibers left open after a stage); columns: m, n."
+      },
+      {
+        "name": "jobs_undecided_after_covering_m251_300",
+        "path": "data/census/jobs/undecided_after_covering_m251_300.csv",
+        "format": "csv",
+        "sha256": "e17c65ed9a3c04a2c39e61bebfa2300f2cbc129c2d005885abd3544d7210bec2",
+        "description": "Job list for 251 <= m <= 300 from the census pipeline (fibers left open after a stage); columns: m, n."
+      },
+      {
+        "name": "jobs_undecided_after_e2_m251_300",
+        "path": "data/census/jobs/undecided_after_e2_m251_300.csv",
+        "format": "csv",
+        "sha256": "0df88da8c47a64eeafc4dab97676b459b0d5d86c6dbb77ee9f551a2b38a03ef6",
+        "description": "Job list for 251 <= m <= 300 from the census pipeline (fibers left open after a stage); columns: m, n."
+      },
+      {
+        "name": "jobs_undecided_after_e3_m251_300",
+        "path": "data/census/jobs/undecided_after_e3_m251_300.csv",
+        "format": "csv",
+        "sha256": "6cb0ad893787150a344d719a9b8d83a896321a52e269ffeda5378fdea4263c93",
+        "description": "Job list for 251 <= m <= 300 from the census pipeline (fibers left open after a stage); columns: m, n."
+      },
+      {
+        "name": "jobs_undecided_after_isogeny_m251_300",
+        "path": "data/census/jobs/undecided_after_isogeny_m251_300.csv",
+        "format": "csv",
+        "sha256": "a04d2beb76ffa55d8864d5f6c3f074833f608c2d3b8a4becaada7a93a13553db",
+        "description": "Job list for 251 <= m <= 300 from the census pipeline (fibers left open after a stage); columns: m, n."
+      },
+      {
+        "name": "jobs_undecided_after_pairs_m251_300",
+        "path": "data/census/jobs/undecided_after_pairs_m251_300.csv",
+        "format": "csv",
+        "sha256": "f56c788fd7613e7b1a04026d62fbe74c8e7fecf12575d4a7b08842a387d525f5",
+        "description": "Job list for 251 <= m <= 300 from the census pipeline (fibers left open after a stage); columns: m, n."
+      },
+      {
+        "name": "jobs_undecided_final0_m2_100",
+        "path": "data/census/jobs/undecided_final0_m2_100.csv",
+        "format": "csv",
+        "sha256": "a31cf9a0da17c8a1dbd70413110a54129dbde79d88fe2424820b78e5777ada3b",
+        "description": "Job list for 2 <= m <= 100 from the census pipeline (fibers left open after a stage); columns: m, n."
+      },
+      {
+        "name": "jobs_undecided_final1_m2_100",
+        "path": "data/census/jobs/undecided_final1_m2_100.csv",
+        "format": "csv",
+        "sha256": "331886a28df554a9ecc3b31b7fe6986714bf18343dbedb639f5bf8431f127fbc",
+        "description": "Job list for 2 <= m <= 100 from the census pipeline (fibers left open after a stage); columns: m, n."
+      },
+      {
+        "name": "jobs_undecided_final2_m2_100",
+        "path": "data/census/jobs/undecided_final2_m2_100.csv",
+        "format": "csv",
+        "sha256": "29182fb605955135446bb6ed44eb378f88ba598fe47ce72f26468743218e8e9e",
+        "description": "Job list for 2 <= m <= 100 from the census pipeline (fibers left open after a stage); columns: m, n."
+      },
+      {
+        "name": "jobs_undecided_final3_m2_100",
+        "path": "data/census/jobs/undecided_final3_m2_100.csv",
+        "format": "csv",
+        "sha256": "df8f3b6319bf4e0c1bf3bc7f9b0f1a7707a58eec39fc0eec00efd7ec69f7bb46",
+        "description": "Job list for 2 <= m <= 100 from the census pipeline (fibers left open after a stage); columns: m, n."
+      },
+      {
+        "name": "jobs_undecided_final4_m2_100",
+        "path": "data/census/jobs/undecided_final4_m2_100.csv",
+        "format": "csv",
+        "sha256": "7d18ee1da22a09afcf909534814cd4933915ceedcc19f913df5be09c2204d673",
+        "description": "Job list for 2 <= m <= 100 from the census pipeline (fibers left open after a stage); columns: m, n."
+      },
+      {
+        "name": "jobs_undecided_final5_m2_100",
+        "path": "data/census/jobs/undecided_final5_m2_100.csv",
+        "format": "csv",
+        "sha256": "c1af3f861136214f4d6b3ee6aa02aa1b7073e27a9bef7e2b416b9219ed28e605",
+        "description": "Job list for 2 <= m <= 100 from the census pipeline (fibers left open after a stage); columns: m, n."
+      },
+      {
+        "name": "magma_descent_c27_m2_100",
+        "path": "data/census/magma_descent_c27_m2_100.csv",
+        "format": "csv",
+        "sha256": "94961e463cdbb78455468d6c1a90645ffe24d333baa8be9ad01fbd2f0105510a",
+        "description": "Results for 2 <= m <= 100 from src/magma_descent.py (free Magma calculator; conditional on Magma, cite bosma1997); columns: m, n, curve, a_invariants, torsion, required_torsion, magma_version, bounds, rank_bound, magma_seconds, reply_sha256, status."
+      },
+      {
+        "name": "magma_descent_c27_m2_100_jsonl",
+        "path": "data/census/magma_descent_c27_m2_100.jsonl",
+        "format": "jsonl",
+        "sha256": "7bc7f71d6c52478b42e95b443a385150b7c474b4982011558bee9330dd916b8c",
+        "description": "JSON-lines output for 2 <= m <= 100 of src/magma_descent.py (free Magma calculator; conditional on Magma, cite bosma1997)."
+      },
+      {
+        "name": "magma_descent_c27_rem12_m2_100",
+        "path": "data/census/magma_descent_c27_rem12_m2_100.csv",
+        "format": "csv",
+        "sha256": "ba4fde2a29467e29d3dce2d6e2c4ccb0ba63ccc217c38a4d514b3f4e07185ae3",
+        "description": "Results for 2 <= m <= 100 from src/magma_descent.py (free Magma calculator; conditional on Magma, cite bosma1997); columns: m, n, curve, a_invariants, torsion, required_torsion, magma_version, bounds, rank_bound, magma_seconds, reply_sha256, status."
+      },
+      {
+        "name": "magma_descent_c27_rem12_m2_100_jsonl",
+        "path": "data/census/magma_descent_c27_rem12_m2_100.jsonl",
+        "format": "jsonl",
+        "sha256": "a3c14329c4294bbdb825bfee842548a1eb6b8cfd21f6b6f67d5dce2891834bd5",
+        "description": "JSON-lines output for 2 <= m <= 100 of src/magma_descent.py (free Magma calculator; conditional on Magma, cite bosma1997)."
+      },
+      {
+        "name": "pair_census_m251_300",
+        "path": "data/census/pair_census_m251_300.csv",
+        "format": "csv",
+        "sha256": "91c46770b3e0b9df9c976002b0efed024f299c3dc1bc34b2d5cf93cfea6e581d",
+        "description": "Results for 251 <= m <= 300 from src/pair_census.py; columns: m, n, uv_torsion, uv_rank_lower, uv_rank_upper, uv_conductor, uw_torsion, uw_rank_lower, uw_rank_upper, uw_conductor, vw_torsion, vw_rank_lower, vw_rank_upper, vw_conductor, excluded_by, flag_extra_torsion."
+      },
+      {
+        "name": "pair_census_m2_100_log",
+        "path": "data/census/pair_census_m2_100.csv.log.jsonl",
+        "format": "jsonl",
+        "sha256": "cb0c00ce914b0987c8f7c88bd67f0589bd5491fbeaaf19b8d2b960b153b946ee",
+        "description": "Run log of pair_census_m2_100.csv (argv, per-job outcome and time)."
+      },
+      {
+        "name": "t2_qc_c27_67_20_m2_100",
+        "path": "data/census/t2_qc_c27_67_20_m2_100.csv",
+        "format": "csv",
+        "sha256": "a7f41426cb25bd0b671a9e97cc1344bf3fc246c4b0f98118a83011891d9d0c01",
+        "description": "Results for 2 <= m <= 100 from src/t2_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n, pair, p, prec, terms, sat_B, effort, targets, raw_roots, init_surv, final_M1, final_M2, final_surv, sieve_primes, seconds, excluded, note."
+      },
+      {
+        "name": "t2_qc_c27_ell25k_m2_100",
+        "path": "data/census/t2_qc_c27_ell25k_m2_100.csv",
+        "format": "csv",
+        "sha256": "ebf4fb0d8e1b0efd7585ca4e8fb964ff5ab1d6d385fe5054c8016f0e8e8d9033",
+        "description": "Results for 2 <= m <= 100 from src/t2_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n, pair, p, prec, terms, sat_B, effort, targets, raw_roots, init_surv, final_M1, final_M2, final_surv, sieve_primes, seconds, excluded, note."
+      },
+      {
+        "name": "t2_qc_c27_m101_200",
+        "path": "data/census/t2_qc_c27_m101_200.csv",
+        "format": "csv",
+        "sha256": "0a5e32779cd8c0f224e40a3aab0c07046efda022e477c01e44593b0862af6611",
+        "description": "Results for 101 <= m <= 200 from src/t2_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n, pair, p, prec, terms, sat_B, effort, targets, raw_roots, init_surv, final_M1, final_M2, final_surv, sieve_primes, seconds, excluded, note."
+      },
+      {
+        "name": "t2_qc_c27_m2_100",
+        "path": "data/census/t2_qc_c27_m2_100.csv",
+        "format": "csv",
+        "sha256": "b7d04a3ecd20ee2a0dd0df09f0786c13c569732167cf31ca82c29d15df5e4add",
+        "description": "Results for 2 <= m <= 100 from src/t2_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n, pair, p, prec, terms, sat_B, effort, targets, raw_roots, init_surv, final_M1, final_M2, final_surv, sieve_primes, seconds, excluded, note."
+      },
+      {
+        "name": "t2_qc_c27_magma3_m2_100",
+        "path": "data/census/t2_qc_c27_magma3_m2_100.csv",
+        "format": "csv",
+        "sha256": "ffb18609224c22af0e5e93e7fc7cb1d243890c95036aba3aa6c564686f1cc7ee",
+        "description": "Results for 2 <= m <= 100 from src/t2_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n, pair, p, prec, terms, sat_B, effort, targets, raw_roots, init_surv, final_M1, final_M2, final_surv, sieve_primes, seconds, excluded, note."
+      },
+      {
+        "name": "t2_qc_c28_untried_m2_300",
+        "path": "data/census/t2_qc_c28_untried_m2_300.csv",
+        "format": "csv",
+        "sha256": "559a0482d06b070099e1cee56bcdc5ecb772594b2abbdd221aef1695df75027e",
+        "description": "Results for 2 <= m <= 300 from src/t2_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n, pair, p, prec, terms, sat_B, effort, targets, raw_roots, init_surv, final_M1, final_M2, final_surv, sieve_primes, seconds, excluded, note."
+      },
+      {
+        "name": "t2_qc_c29_nearmiss_m201_300",
+        "path": "data/census/t2_qc_c29_nearmiss_m201_300.csv",
+        "format": "csv",
+        "sha256": "456f84cc597d1e25f5e857963a9747062d155e9b10b5781091ed0a251ffc8bda",
+        "description": "Results for 201 <= m <= 300 from src/t2_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n, pair, p, prec, terms, sat_B, effort, targets, raw_roots, init_surv, final_M1, final_M2, final_surv, sieve_primes, seconds, excluded, note."
+      },
+      {
+        "name": "jobs_lcert_m251_300_filtered",
+        "path": "data/lvalues/jobs/lcert_m251_300_filtered.csv",
+        "format": "csv",
+        "sha256": "c9c5ec7ffbcfc4d3d773e6eee9bb016ccd3cb93857c4e79519ea56670b46e264",
+        "description": "Job list for 251 <= m <= 300 from src/lcert_census.py; columns: m, n, curve."
+      },
+      {
+        "name": "jobs_lcert_m251_300_jobs",
+        "path": "data/lvalues/jobs/lcert_m251_300_jobs.csv",
+        "format": "csv",
+        "sha256": "8d1608747d926fdbd7bd7de4efcb31f648b4fcc693fac6cf60902c59a89b1aff",
+        "description": "Job list for 251 <= m <= 300 from src/lcert_census.py; columns: m, n, curve."
+      },
+      {
+        "name": "lcert_c18_large_m151_250",
+        "path": "data/lvalues/lcert_c18_large_m151_250.csv",
+        "format": "csv",
+        "sha256": "437e75dda0adb7071f97e3776903d2a81e0137ba5352112ee8e706fc39bca326",
+        "description": "Results for 151 <= m <= 250 from src/lcert_census.py; columns: m, n, curve, conductor, terms, S, tail_bound, round_bound, certified."
+      },
+      {
+        "name": "lcert_c18_open_m151_250",
+        "path": "data/lvalues/lcert_c18_open_m151_250.csv",
+        "format": "csv",
+        "sha256": "091f8a4a10cb481e2f4303b3b53443d74c8b6d473706b2e05a43cad0da0922c8",
+        "description": "Results for 151 <= m <= 250 from src/lcert_census.py; columns: m, n, curve, conductor, terms, S, tail_bound, round_bound, certified."
+      },
+      {
+        "name": "lcert_c27_136_135_m101_150",
+        "path": "data/lvalues/lcert_c27_136_135_m101_150.csv",
+        "format": "csv",
+        "sha256": "06a1a5bd089a5f448dd96259566fa651a969e6cb52254224df08825e857e907b",
+        "description": "Results for 101 <= m <= 150 from src/lcert_census.py; columns: m, n, curve, conductor, terms, S, tail_bound, round_bound, certified."
+      },
+      {
+        "name": "lcert_m251_300",
+        "path": "data/lvalues/lcert_m251_300.csv",
+        "format": "csv",
+        "sha256": "9765004e80b04603a348b6ea29b1076e427cffe237e6b85440db056eb60f4ba0",
+        "description": "Results for 251 <= m <= 300 from src/lcert_census.py; columns: m, n, curve, conductor, terms, S, tail_bound, round_bound, certified."
+      },
+      {
+        "name": "lcert_prescreen_m251_300",
+        "path": "data/lvalues/lcert_prescreen_m251_300.csv",
+        "format": "csv",
+        "sha256": "7fe3b99fec4147494807183eb752583d057a67adb79f73dbc8f5144216dce238",
+        "description": "Results for 251 <= m <= 300 from src/lcert_census.py (prescreen); columns: m, n, curve, cond, lo, up."
+      },
+      {
+        "name": "open_fibers_m101_150",
+        "path": "data/census/open_fibers_m101_150.csv",
+        "format": "csv",
+        "sha256": "957cfe9bd2f0339a55c0447d12cd174f76f2016877d65bb29abfeeec43cc81a0",
+        "description": "The fibers with 101 <= m <= 150 still open after the latest result (13 after cycle 30; current list)."
+      },
+      {
+        "name": "open_fibers_conditional_m101_150",
+        "path": "data/census/open_fibers_conditional_m101_150.csv",
+        "format": "csv",
+        "sha256": "d679184e037341100537e5133c8a9a8a94e67d6579d53f74ebd6e39eb829c350",
+        "description": "The fibers with 101 <= m <= 150 that would still be open if conditional (Magma) results were accepted; empty after cycle 30, which leaves no conditional fiber (current list)."
+      },
+      {
+        "name": "open_fibers_m151_250",
+        "path": "data/census/open_fibers_m151_250.csv",
+        "format": "csv",
+        "sha256": "a12d00f16f6b10e0df7544e2505a97dcb0c1ae85722f38a20a7ff52d4895bc91",
+        "description": "The fibers with 151 <= m <= 250 still open after the latest result (128 after cycle 30; current list)."
+      },
+      {
+        "name": "not_reproved_m2_100",
+        "path": "data/census/not_reproved_m2_100.csv",
+        "format": "csv",
+        "sha256": "d679184e037341100537e5133c8a9a8a94e67d6579d53f74ebd6e39eb829c350",
+        "description": "The fibers with m <= 100 not yet re-proved by this project; empty after cycle 30 (R-047) (current list)."
+      },
+      {
+        "name": "open_fibers_m251_300",
+        "path": "data/census/open_fibers_m251_300.csv",
+        "format": "csv",
+        "sha256": "18b11feffad8222a502cf0988482850494ab9f6bb21614d19e137504fc905837",
+        "description": "The fibers with 251 <= m <= 300 still open after the latest result (137 after cycle 30; current list)."
       }
     ]
   },
   "ledger_summary": {
     "path": "results/ledger.json",
-    "sha256": "343e3e16233c88632a1c86b982425ce9da53689bc2975c76118cadf14821c9c1",
-    "total_results": 48,
-    "latest_id": "R-048",
+    "sha256": "ba2378e5c580f4335edb92375a2690dd9529bc95783849eccfb63b790d441f6d",
+    "total_results": 51,
+    "latest_id": "R-051",
     "by_status": {
-      "COMPUTATIONAL": 34,
+      "COMPUTATIONAL": 37,
       "CONDITIONAL": 1,
       "GAP-FOUND": 3,
       "PROVED-LEAN": 10
     },
     "by_novelty": {
-      "extension": 29,
+      "extension": 32,
       "known": 11,
       "reproduction": 8
     }

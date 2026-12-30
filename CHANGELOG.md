@@ -10,6 +10,16 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 
 ### Added
 
+- Cycle 30 (interim; `reports/cycles/cycle-30.md`): `R-047` (every fiber with m ≤ 100 re-proved),
+  `R-048` (310 fibers rerun with proved t2 / cross root counts, and `(246, 161)` by H-QC), `R-049`
+  (269 fibers by covering QC), `R-050` (113 fibers by rank 0 of `E_VW` through its isogeny class or a
+  certified L-value) and `R-051` (`(248, 153)` and `(199, 44)`), with novelty reviews. Census:
+  `2–100` 2,040 / 2,040, `101–200` 6,049 / 6,116, `201–300` 9,914 / 10,125; 278 open, none
+  conditional.
+- `data/census/open_fibers_m251_300.csv`; the earlier open lists are kept as
+  `data/census/jobs/undecided_after_r034_*`, `_r042_*` and `_r045_*`.
+- Five returned reviews filed under `reports/reviews/` with responses, and their verdicts in the
+  ledger.
 - External-package audit against `58ea256` (`reports/literature/2026-12-28-external-package-audit.md`)
   and the bibliography entries `fisher2022` and `bryant2026`.
 - Patch reviews: the review prompt asks for a patch to be checked against the repository's own
@@ -32,6 +42,13 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 
 ### Fixed
 
+- The current open lists (`data/census/open_fibers_*.csv`, `not_reproved_m2_100.csv`) are rebuilt
+  from the census; they had not changed since `R-034`, `R-042` and `R-045`.
+- `data/datapackage.json` describes every tracked data file (62 had no entry).
+- `tools/make_site_figures.py` writes SVGs without trailing spaces; `src/t2_qc_series.py` no longer
+  ends with a blank line.
+- `tools/make_review_package.py` dates the request in UTC, like the package name, and keeps
+  `origin/main` in the bundle of a detached clone.
 - `src/fisher_two_power_descent.py`: a 2-isogeny Selmer candidate that the local point search rejects
   is now decided by an exact Hensel test; the search could miss `Q_p` points (for example at `p = 2`
   with `u` divisible by 8), so `Sel^(phi)` could come out too small and the rank bound too low. No

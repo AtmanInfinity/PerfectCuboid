@@ -118,8 +118,9 @@ recorded proofs used. Adding the two proved output files (`covering_qc_proved_r0
 `covering_qc_proved_r034b_m101_150.csv`) as further `--covering-qc-proved` inputs gives
 2,497 settled and 45 open (41 with the Magma file); `tests/test_r034_counts.py` runs this.
 
-The open fibers are listed in `data/census/open_fibers_m101_150.csv` (45, unconditional) and
-`data/census/open_fibers_conditional_m101_150.csv` (41, if the Magma results of R-022 are accepted).
+The open fibers after R-034 are kept in `data/census/jobs/undecided_after_r034_m101_150.csv` (45,
+unconditional) and `data/census/jobs/undecided_after_r034_conditional_m101_150.csv` (41, if the Magma
+results of R-022 are accepted); `data/census/open_fibers_*.csv` always hold the current lists.
 
 These commands reproduce the recorded tables (the initial 519-fiber `isogeny_rank_m101_150.csv`
 gave 1,994 settled / 548 open and was used to build the `R-016` triage input below).
@@ -283,7 +284,7 @@ Library cross-checks and planted-mistake tests.
 
 Excludes 28 of 32 ready fibers in `151–200` (`696` local-set rows) and 21 of 24 ready fibers (22
 specs) in `201–250` (`572` local-set rows), bringing `151 ≤ m ≤ 250` to `7,632` settled and `493`
-open (`data/census/open_fibers_m151_250.csv`). `tests/test_r042_counts.py` checks the counts.
+open (`data/census/jobs/undecided_after_r042_m151_250.csv`). `tests/test_r042_counts.py` checks the counts.
 
 ## Deeper primes on m ≤ 100 (R-044)
 
@@ -314,7 +315,7 @@ Excludes `(40, 1)` (`X_muv`, `p = 11`), `(61, 14)` (`X_puv`, `p = 11`), `(79, 58
 `p = 11`), `(83, 54)` (`X_puv`, `p = 19`), and `(87, 28)` (`X_pm`, `p = 19`), with `108`
 bad-prime local-set rows (`0` outside, `0` errors) and Claim E `q = 2` checks verified on all
 five. Brings `2 ≤ m ≤ 100` to `2,016` re-proved and `24` remaining
-(`data/census/not_reproved_m2_100.csv`). `tests/test_r045_counts.py` checks the counts.
+(`data/census/jobs/undecided_after_r045_m2_100.csv`). `tests/test_r045_counts.py` checks the counts.
 
 ## Opposite-edge ratio certificates (R-046)
 
@@ -337,8 +338,8 @@ ratios, 2 rank-1 generator certificates, 1 inconclusive bound) and checks the Le
     python3 tools/make_site_figures.py --map-m100 st/status_m2_100.csv site/assets/img/fibers-map-m2-100.svg
     python3 tools/make_site_figures.py --method-bar 101 200 200 site/assets/img/fibers-methods-m101-200.svg st/status_m*.csv
     python3 tools/make_site_figures.py --band 101 200 200 site/assets/img/fibers-map-m101-200.svg st/status_m*.csv
-    python3 tools/make_site_figures.py --method-bar 201 300 250 site/assets/img/fibers-methods-m201-300.svg st/status_m*.csv
-    python3 tools/make_site_figures.py --band 201 300 250 site/assets/img/fibers-map-m201-300.svg st/status_m*.csv
+    python3 tools/make_site_figures.py --method-bar 201 300 300 site/assets/img/fibers-methods-m201-300.svg st/status_m*.csv
+    python3 tools/make_site_figures.py --band 201 300 300 site/assets/img/fibers-map-m201-300.svg st/status_m*.csv
 
 The census is shown in bands of 100 values of m; the third number of `--band` and `--method-bar`
 is the last m computed, and bins beyond it are drawn as not started. The status of 151 ≤ m ≤ 250

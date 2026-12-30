@@ -3146,14 +3146,14 @@
       }
     },
     {
-      "name": "open_fibers_m101_150",
+      "name": "undecided_after_r034_m101_150",
       "type": "table",
-      "path": "census/open_fibers_m101_150.csv",
+      "path": "census/jobs/undecided_after_r034_m101_150.csv",
       "scheme": "file",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "The fibers with 101 <= m <= 150 that no unconditional test settles (45 after R-034; output of src/fiber_status.py with the inputs in docs/reproduce.md).",
+      "description": "The fibers with 101 <= m <= 150 left open after R-034 (copy of the open list as it stood then; never edited).",
       "schema": {
         "fields": [
           {
@@ -5831,9 +5831,9 @@
       }
     },
     {
-      "name": "open_fibers_conditional_m101_150",
+      "name": "undecided_after_r034_conditional_m101_150",
       "type": "table",
-      "path": "census/open_fibers_conditional_m101_150.csv",
+      "path": "census/jobs/undecided_after_r034_conditional_m101_150.csv",
       "scheme": "file",
       "format": "csv",
       "mediatype": "text/csv",
@@ -5846,7 +5846,7 @@
           "doubleQuote": true
         }
       },
-      "description": "The fibers with 101 <= m <= 150 left open (41 after R-034) if the Magma results of R-022 are also accepted.",
+      "description": "The fibers with 101 <= m <= 150 left open after R-034 if the Magma results of R-022 are accepted (copy; never edited).",
       "schema": {
         "fields": [
           {
@@ -6574,14 +6574,14 @@
       }
     },
     {
-      "name": "open_fibers_m151_250",
+      "name": "undecided_after_r042_m151_250",
       "type": "table",
-      "path": "census/open_fibers_m151_250.csv",
+      "path": "census/jobs/undecided_after_r042_m151_250.csv",
       "scheme": "file",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "The fibers with 151 <= m <= 250 that no test settles (493 after R-042; current open list).",
+      "description": "The fibers with 151 <= m <= 250 left open after R-042 (copy of the open list as it stood then; never edited).",
       "schema": {
         "fields": [
           {
@@ -10101,14 +10101,14 @@
       }
     },
     {
-      "name": "not_reproved_m2_100",
+      "name": "undecided_after_r045_m2_100",
       "type": "table",
-      "path": "census/not_reproved_m2_100.csv",
+      "path": "census/jobs/undecided_after_r045_m2_100.csv",
       "scheme": "file",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "The 24 fibers with m <= 100 not yet re-proved by this project after R-045; all are settled in the literature (Cipollini).",
+      "description": "The fibers with m <= 100 not re-proved by this project after R-045 (copy; never edited).",
       "schema": {
         "fields": [
           {
@@ -10684,6 +10684,95 @@
         }
       },
       "description": "Certified L(E,1) runs (src/lcert_census.py) since R-036: 9 more curves of lcert_c18_large_jobs_m151_250; 3 certified (R-038).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 151,
+              "maximum": 250
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "conductor",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "S",
+            "type": "number"
+          },
+          {
+            "name": "tail_bound",
+            "type": "number"
+          },
+          {
+            "name": "round_bound",
+            "type": "number"
+          },
+          {
+            "name": "certified",
+            "type": "boolean"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m151_250",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "lcert_c18_batch7_m151_250",
+      "type": "table",
+      "path": "lvalues/lcert_c18_batch7_m151_250.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Seventh batch of certified L(E, 1) on the large curves with 151 <= m <= 250 (src/lcert_census.py with smalljac through src/lcert/sjgen.c; 8 curves, 2 certified: (248, 153) E_UV and (179, 146) E_-; R-051).",
       "schema": {
         "fields": [
           {
@@ -19971,6 +20060,3980 @@
         ],
         "primaryKey": [
           "curve"
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "covering_etr_m2_100_log",
+      "type": "file",
+      "path": "census/covering_etr_m2_100.csv.log.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Run log of covering_etr_m2_100.csv (argv, per-job outcome and time)."
+    },
+    {
+      "name": "covering_m251_300",
+      "type": "table",
+      "path": "census/covering_m251_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Results for 251 <= m <= 300 from src/covering_census.py; columns: m, n, selmer_dim, good_primes_used, survivors, id_classes, inf_classes, other_classes, e_plus_torsion, e_plus_pf_rank0, e_plus_iso_size, e_plus_iso_upper, e_plus_rank0, e_minus_torsion, e_minus_pf_rank0, e_minus_iso_size, e_minus_iso_upper, e_minus_rank0, e_tr_torsion, e_tr_pf_rank0, e_tr_iso_size, e_tr_iso_upper, e_tr_rank0, e_tr_m1_torsion, e_tr_m1_pf_rank0, e_tr_m1_iso_size, e_tr_m1_iso_upper, e_tr_m1_rank0, excluded_by, excluded.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 251,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "selmer_dim",
+            "type": "integer"
+          },
+          {
+            "name": "good_primes_used",
+            "type": "string"
+          },
+          {
+            "name": "survivors",
+            "type": "integer"
+          },
+          {
+            "name": "id_classes",
+            "type": "integer"
+          },
+          {
+            "name": "inf_classes",
+            "type": "integer"
+          },
+          {
+            "name": "other_classes",
+            "type": "integer"
+          },
+          {
+            "name": "e_plus_torsion",
+            "type": "integer"
+          },
+          {
+            "name": "e_plus_pf_rank0",
+            "type": "boolean"
+          },
+          {
+            "name": "e_plus_iso_size",
+            "type": "integer"
+          },
+          {
+            "name": "e_plus_iso_upper",
+            "type": "string"
+          },
+          {
+            "name": "e_plus_rank0",
+            "type": "boolean"
+          },
+          {
+            "name": "e_minus_torsion",
+            "type": "integer"
+          },
+          {
+            "name": "e_minus_pf_rank0",
+            "type": "boolean"
+          },
+          {
+            "name": "e_minus_iso_size",
+            "type": "integer"
+          },
+          {
+            "name": "e_minus_iso_upper",
+            "type": "string"
+          },
+          {
+            "name": "e_minus_rank0",
+            "type": "boolean"
+          },
+          {
+            "name": "e_tr_torsion",
+            "type": "integer"
+          },
+          {
+            "name": "e_tr_pf_rank0",
+            "type": "boolean"
+          },
+          {
+            "name": "e_tr_iso_size",
+            "type": "integer"
+          },
+          {
+            "name": "e_tr_iso_upper",
+            "type": "string"
+          },
+          {
+            "name": "e_tr_rank0",
+            "type": "boolean"
+          },
+          {
+            "name": "e_tr_m1_torsion",
+            "type": "integer"
+          },
+          {
+            "name": "e_tr_m1_pf_rank0",
+            "type": "boolean"
+          },
+          {
+            "name": "e_tr_m1_iso_size",
+            "type": "integer"
+          },
+          {
+            "name": "e_tr_m1_iso_upper",
+            "type": "string"
+          },
+          {
+            "name": "e_tr_m1_rank0",
+            "type": "boolean"
+          },
+          {
+            "name": "excluded_by",
+            "type": "string"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "covering_m2_100_log",
+      "type": "file",
+      "path": "census/covering_m2_100.csv.log.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Run log of covering_m2_100.csv (argv, per-job outcome and time)."
+    },
+    {
+      "name": "covering_qc_proved_m101_150_log",
+      "type": "file",
+      "path": "census/covering_qc_proved_m101_150.csv.log.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Run log of covering_qc_proved_m101_150.csv (argv, per-job outcome and time)."
+    },
+    {
+      "name": "covering_qc_proved_r034_m101_150_log",
+      "type": "file",
+      "path": "census/covering_qc_proved_r034_m101_150.csv.log.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Run log of covering_qc_proved_r034_m101_150.csv (argv, per-job outcome and time)."
+    },
+    {
+      "name": "cross_qc_c27_85_66_m2_100",
+      "type": "table",
+      "path": "census/cross_qc_c27_85_66_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Results for 2 <= m <= 100 from src/cross_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n, mode, pair, p, prec, terms, sat_B, effort, targets, raw_roots, init_surv, final_M1, final_M2, final_surv, sieve_primes, seconds, excluded, note.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "mode",
+            "type": "string"
+          },
+          {
+            "name": "pair",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "targets",
+            "type": "integer"
+          },
+          {
+            "name": "raw_roots",
+            "type": "integer"
+          },
+          {
+            "name": "init_surv",
+            "type": "integer"
+          },
+          {
+            "name": "final_M1",
+            "type": "integer"
+          },
+          {
+            "name": "final_M2",
+            "type": "integer"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "cross_qc_c27_96_89_m2_100",
+      "type": "table",
+      "path": "census/cross_qc_c27_96_89_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Results for 2 <= m <= 100 from src/cross_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n, mode, pair, p, prec, terms, sat_B, effort, targets, raw_roots, init_surv, final_M1, final_M2, final_surv, sieve_primes, seconds, excluded, note.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "mode",
+            "type": "string"
+          },
+          {
+            "name": "pair",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "targets",
+            "type": "integer"
+          },
+          {
+            "name": "raw_roots",
+            "type": "integer"
+          },
+          {
+            "name": "init_surv",
+            "type": "integer"
+          },
+          {
+            "name": "final_M1",
+            "type": "integer"
+          },
+          {
+            "name": "final_M2",
+            "type": "integer"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "cross_qc_c27_cond_m101_200",
+      "type": "table",
+      "path": "census/cross_qc_c27_cond_m101_200.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Results for 101 <= m <= 200 from src/cross_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n, mode, pair, p, prec, terms, sat_B, effort, targets, raw_roots, init_surv, final_M1, final_M2, final_surv, sieve_primes, seconds, excluded, note.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 200
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "mode",
+            "type": "string"
+          },
+          {
+            "name": "pair",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "targets",
+            "type": "integer"
+          },
+          {
+            "name": "raw_roots",
+            "type": "integer"
+          },
+          {
+            "name": "init_surv",
+            "type": "integer"
+          },
+          {
+            "name": "final_M1",
+            "type": "integer"
+          },
+          {
+            "name": "final_M2",
+            "type": "integer"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "cross_qc_c27_m2_100",
+      "type": "table",
+      "path": "census/cross_qc_c27_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Results for 2 <= m <= 100 from src/cross_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n, mode, pair, p, prec, terms, sat_B, effort, targets, raw_roots, init_surv, final_M1, final_M2, final_surv, sieve_primes, seconds, excluded, note.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "mode",
+            "type": "string"
+          },
+          {
+            "name": "pair",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "targets",
+            "type": "integer"
+          },
+          {
+            "name": "raw_roots",
+            "type": "integer"
+          },
+          {
+            "name": "init_surv",
+            "type": "integer"
+          },
+          {
+            "name": "final_M1",
+            "type": "integer"
+          },
+          {
+            "name": "final_M2",
+            "type": "integer"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "cross_qc_c27_retry_m2_100",
+      "type": "table",
+      "path": "census/cross_qc_c27_retry_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Results for 2 <= m <= 100 from src/cross_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n, mode, pair, p, prec, terms, sat_B, effort, targets, raw_roots, init_surv, final_M1, final_M2, final_surv, sieve_primes, seconds, excluded, note.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "mode",
+            "type": "string"
+          },
+          {
+            "name": "pair",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "targets",
+            "type": "integer"
+          },
+          {
+            "name": "raw_roots",
+            "type": "integer"
+          },
+          {
+            "name": "init_surv",
+            "type": "integer"
+          },
+          {
+            "name": "final_M1",
+            "type": "integer"
+          },
+          {
+            "name": "final_M2",
+            "type": "integer"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "cross_qc_c28_untried_m2_300",
+      "type": "table",
+      "path": "census/cross_qc_c28_untried_m2_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Results for 2 <= m <= 300 from src/cross_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n, mode, pair, p, prec, terms, sat_B, effort, targets, raw_roots, init_surv, final_M1, final_M2, final_surv, sieve_primes, seconds, excluded, note.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "mode",
+            "type": "string"
+          },
+          {
+            "name": "pair",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "targets",
+            "type": "integer"
+          },
+          {
+            "name": "raw_roots",
+            "type": "integer"
+          },
+          {
+            "name": "init_surv",
+            "type": "integer"
+          },
+          {
+            "name": "final_M1",
+            "type": "integer"
+          },
+          {
+            "name": "final_M2",
+            "type": "integer"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "cross_qc_c29_166_133_m101_200",
+      "type": "table",
+      "path": "census/cross_qc_c29_166_133_m101_200.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Results for 101 <= m <= 200 from src/cross_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n, mode, pair, p, prec, terms, sat_B, effort, targets, raw_roots, init_surv, final_M1, final_M2, final_surv, sieve_primes, seconds, excluded, note.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 200
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "mode",
+            "type": "string"
+          },
+          {
+            "name": "pair",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "targets",
+            "type": "integer"
+          },
+          {
+            "name": "raw_roots",
+            "type": "integer"
+          },
+          {
+            "name": "init_surv",
+            "type": "integer"
+          },
+          {
+            "name": "final_M1",
+            "type": "integer"
+          },
+          {
+            "name": "final_M2",
+            "type": "integer"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "cross_qc_e2b_c27_32_15_m2_100",
+      "type": "table",
+      "path": "census/cross_qc_e2b_c27_32_15_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Results for 2 <= m <= 100 from src/cross_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n, mode, pair, p, prec, terms, sat_B, effort, targets, raw_roots, init_surv, final_M1, final_M2, final_surv, sieve_primes, seconds, excluded, note.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "mode",
+            "type": "string"
+          },
+          {
+            "name": "pair",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "targets",
+            "type": "integer"
+          },
+          {
+            "name": "raw_roots",
+            "type": "integer"
+          },
+          {
+            "name": "init_surv",
+            "type": "integer"
+          },
+          {
+            "name": "final_M1",
+            "type": "integer"
+          },
+          {
+            "name": "final_M2",
+            "type": "integer"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "p"
+        ]
+      }
+    },
+    {
+      "name": "cross_qc_proved_c30_131_96_m101_150_log",
+      "type": "file",
+      "path": "census/cross_qc_proved_c30_131_96_m101_150.csv.log.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Run log of cross_qc_proved_c30_131_96_m101_150.csv (argv, per-job outcome and time)."
+    },
+    {
+      "name": "cross_qc_proved_c30_m2_300_log",
+      "type": "file",
+      "path": "census/cross_qc_proved_c30_m2_300.csv.log.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Run log of cross_qc_proved_c30_m2_300.csv (argv, per-job outcome and time)."
+    },
+    {
+      "name": "e2_census_m251_300",
+      "type": "table",
+      "path": "census/e2_census_m251_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Results for 251 <= m <= 300 from src/e2_census.py; columns: m, n, e2a_torsion, e2a_rank_lower, e2a_rank_upper, e2a_conductor, e2a_square_torsion_x, e2b_torsion, e2b_rank_lower, e2b_rank_upper, e2b_conductor, e2b_square_torsion_x, excluded_by.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 251,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "e2a_torsion",
+            "type": "any"
+          },
+          {
+            "name": "e2a_rank_lower",
+            "type": "any"
+          },
+          {
+            "name": "e2a_rank_upper",
+            "type": "any"
+          },
+          {
+            "name": "e2a_conductor",
+            "type": "any"
+          },
+          {
+            "name": "e2a_square_torsion_x",
+            "type": "any"
+          },
+          {
+            "name": "e2b_torsion",
+            "type": "integer"
+          },
+          {
+            "name": "e2b_rank_lower",
+            "type": "integer"
+          },
+          {
+            "name": "e2b_rank_upper",
+            "type": "integer"
+          },
+          {
+            "name": "e2b_conductor",
+            "type": "integer"
+          },
+          {
+            "name": "e2b_square_torsion_x",
+            "type": "any"
+          },
+          {
+            "name": "excluded_by",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "e2_census_m2_100_log",
+      "type": "file",
+      "path": "census/e2_census_m2_100.csv.log.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Run log of e2_census_m2_100.csv (argv, per-job outcome and time)."
+    },
+    {
+      "name": "e3_c28_untried_m2_300",
+      "type": "table",
+      "path": "census/e3_c28_untried_m2_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Results for 2 <= m <= 300 from src/e3_census.py; columns: m, n, torsion, rank_lower, rank_upper, conductor.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "torsion",
+            "type": "integer"
+          },
+          {
+            "name": "rank_lower",
+            "type": "integer"
+          },
+          {
+            "name": "rank_upper",
+            "type": "integer"
+          },
+          {
+            "name": "conductor",
+            "type": "integer"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "fiber_census_m251_300",
+      "type": "table",
+      "path": "census/fiber_census_m251_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "E3 census for 251 <= m <= 300 (src/e3_census.py), one row per fiber: torsion order, ellrank lower and upper bounds and conductor of the minimal model of E3.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 251,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "torsion",
+            "type": "integer"
+          },
+          {
+            "name": "rank_lower",
+            "type": "integer"
+          },
+          {
+            "name": "rank_upper",
+            "type": "integer"
+          },
+          {
+            "name": "conductor",
+            "type": "integer"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "generators_c27_m2_100",
+      "type": "table",
+      "path": "census/generators_c27_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Results for 2 <= m <= 100 from src/generator_search.py; columns: m, n, curve, x, y, height, route.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "x",
+            "type": "string"
+          },
+          {
+            "name": "y",
+            "type": "string"
+          },
+          {
+            "name": "height",
+            "type": "number"
+          },
+          {
+            "name": "route",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "h_qc_c30c_32_15_m2_100_log",
+      "type": "file",
+      "path": "census/h_qc_c30c_32_15_m2_100.csv.log.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Run log of h_qc_c30c_32_15_m2_100.csv (argv, per-job outcome and time)."
+    },
+    {
+      "name": "h_qc_c30c_m201_250_log",
+      "type": "file",
+      "path": "census/h_qc_c30c_m201_250.csv.log.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Run log of h_qc_c30c_m201_250.csv (argv, per-job outcome and time)."
+    },
+    {
+      "name": "isogeny_rank_m251_300",
+      "type": "table",
+      "path": "census/isogeny_rank_m251_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Results for 251 <= m <= 300 from src/isogeny_rank.py; columns: m, n, curve, class_size, upper_bounds, rank0.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 251,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "class_size",
+            "type": "integer"
+          },
+          {
+            "name": "upper_bounds",
+            "type": "string"
+          },
+          {
+            "name": "rank0",
+            "type": "boolean"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ]
+      }
+    },
+    {
+      "name": "isogeny_rank_m2_100_log",
+      "type": "file",
+      "path": "census/isogeny_rank_m2_100.csv.log.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Run log of isogeny_rank_m2_100.csv (argv, per-job outcome and time)."
+    },
+    {
+      "name": "jobs_cross_qc_c28_untried_m2_300",
+      "type": "table",
+      "path": "census/jobs/cross_qc_c28_untried_m2_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Job list for 2 <= m <= 300 from src/cross_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "jobs_e3_c28_untried_m2_300",
+      "type": "table",
+      "path": "census/jobs/e3_c28_untried_m2_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Job list for 2 <= m <= 300 from src/e3_census.py; columns: m, n.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "jobs_magma_c27_m2_100",
+      "type": "table",
+      "path": "census/jobs/magma_c27_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Cycle 27 Magma 4-descent job list for 2 <= m <= 100 (input to src/magma_descent.py; columns m, n, curve).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "jobs_rank1_scan_m101_150",
+      "type": "file",
+      "path": "census/jobs/rank1_scan_m101_150.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "JSON-lines output for 101 <= m <= 150 of src/generator_search.py (rank scan)."
+    },
+    {
+      "name": "jobs_t2_qc_c28_untried_m2_300",
+      "type": "table",
+      "path": "census/jobs/t2_qc_c28_untried_m2_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Job list for 2 <= m <= 300 from src/t2_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "jobs_t2_qc_c29_nearmiss_m201_300",
+      "type": "table",
+      "path": "census/jobs/t2_qc_c29_nearmiss_m201_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Job list for 201 <= m <= 300 from src/t2_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 201,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "jobs_undecided_after_c27_m2_100",
+      "type": "table",
+      "path": "census/jobs/undecided_after_c27_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Job list for 2 <= m <= 100 from the census pipeline (fibers left open after a stage); columns: m, n.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "jobs_undecided_after_covering_m251_300",
+      "type": "table",
+      "path": "census/jobs/undecided_after_covering_m251_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Job list for 251 <= m <= 300 from the census pipeline (fibers left open after a stage); columns: m, n.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 251,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "jobs_undecided_after_e2_m251_300",
+      "type": "table",
+      "path": "census/jobs/undecided_after_e2_m251_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Job list for 251 <= m <= 300 from the census pipeline (fibers left open after a stage); columns: m, n.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 251,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "jobs_undecided_after_e3_m251_300",
+      "type": "table",
+      "path": "census/jobs/undecided_after_e3_m251_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Job list for 251 <= m <= 300 from the census pipeline (fibers left open after a stage); columns: m, n.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 251,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "jobs_undecided_after_isogeny_m251_300",
+      "type": "table",
+      "path": "census/jobs/undecided_after_isogeny_m251_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Job list for 251 <= m <= 300 from the census pipeline (fibers left open after a stage); columns: m, n.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 251,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "jobs_undecided_after_pairs_m251_300",
+      "type": "table",
+      "path": "census/jobs/undecided_after_pairs_m251_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Job list for 251 <= m <= 300 from the census pipeline (fibers left open after a stage); columns: m, n.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 251,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "jobs_undecided_final0_m2_100",
+      "type": "table",
+      "path": "census/jobs/undecided_final0_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Job list for 2 <= m <= 100 from the census pipeline (fibers left open after a stage); columns: m, n.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "jobs_undecided_final1_m2_100",
+      "type": "table",
+      "path": "census/jobs/undecided_final1_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Job list for 2 <= m <= 100 from the census pipeline (fibers left open after a stage); columns: m, n.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "jobs_undecided_final2_m2_100",
+      "type": "table",
+      "path": "census/jobs/undecided_final2_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Job list for 2 <= m <= 100 from the census pipeline (fibers left open after a stage); columns: m, n.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "jobs_undecided_final3_m2_100",
+      "type": "table",
+      "path": "census/jobs/undecided_final3_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Job list for 2 <= m <= 100 from the census pipeline (fibers left open after a stage); columns: m, n.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "jobs_undecided_final4_m2_100",
+      "type": "table",
+      "path": "census/jobs/undecided_final4_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Job list for 2 <= m <= 100 from the census pipeline (fibers left open after a stage); columns: m, n.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "jobs_undecided_final5_m2_100",
+      "type": "table",
+      "path": "census/jobs/undecided_final5_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Job list for 2 <= m <= 100 from the census pipeline (fibers left open after a stage); columns: m, n.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "magma_descent_c27_m2_100",
+      "type": "table",
+      "path": "census/magma_descent_c27_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Results for 2 <= m <= 100 from src/magma_descent.py (free Magma calculator; conditional on Magma, cite bosma1997); columns: m, n, curve, a_invariants, torsion, required_torsion, magma_version, bounds, rank_bound, magma_seconds, reply_sha256, status.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "a_invariants",
+            "type": "string"
+          },
+          {
+            "name": "torsion",
+            "type": "integer"
+          },
+          {
+            "name": "required_torsion",
+            "type": "integer"
+          },
+          {
+            "name": "magma_version",
+            "type": "string"
+          },
+          {
+            "name": "bounds",
+            "type": "string"
+          },
+          {
+            "name": "rank_bound",
+            "type": "integer"
+          },
+          {
+            "name": "magma_seconds",
+            "type": "number"
+          },
+          {
+            "name": "reply_sha256",
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "magma_descent_c27_m2_100_jsonl",
+      "type": "file",
+      "path": "census/magma_descent_c27_m2_100.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "JSON-lines output for 2 <= m <= 100 of src/magma_descent.py (free Magma calculator; conditional on Magma, cite bosma1997)."
+    },
+    {
+      "name": "magma_descent_c27_rem12_m2_100",
+      "type": "table",
+      "path": "census/magma_descent_c27_rem12_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Results for 2 <= m <= 100 from src/magma_descent.py (free Magma calculator; conditional on Magma, cite bosma1997); columns: m, n, curve, a_invariants, torsion, required_torsion, magma_version, bounds, rank_bound, magma_seconds, reply_sha256, status.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "a_invariants",
+            "type": "string"
+          },
+          {
+            "name": "torsion",
+            "type": "integer"
+          },
+          {
+            "name": "required_torsion",
+            "type": "integer"
+          },
+          {
+            "name": "magma_version",
+            "type": "string"
+          },
+          {
+            "name": "bounds",
+            "type": "string"
+          },
+          {
+            "name": "rank_bound",
+            "type": "integer"
+          },
+          {
+            "name": "magma_seconds",
+            "type": "number"
+          },
+          {
+            "name": "reply_sha256",
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ]
+      }
+    },
+    {
+      "name": "magma_descent_c27_rem12_m2_100_jsonl",
+      "type": "file",
+      "path": "census/magma_descent_c27_rem12_m2_100.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "JSON-lines output for 2 <= m <= 100 of src/magma_descent.py (free Magma calculator; conditional on Magma, cite bosma1997)."
+    },
+    {
+      "name": "pair_census_m251_300",
+      "type": "table",
+      "path": "census/pair_census_m251_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Results for 251 <= m <= 300 from src/pair_census.py; columns: m, n, uv_torsion, uv_rank_lower, uv_rank_upper, uv_conductor, uw_torsion, uw_rank_lower, uw_rank_upper, uw_conductor, vw_torsion, vw_rank_lower, vw_rank_upper, vw_conductor, excluded_by, flag_extra_torsion.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 251,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "uv_torsion",
+            "type": "integer"
+          },
+          {
+            "name": "uv_rank_lower",
+            "type": "integer"
+          },
+          {
+            "name": "uv_rank_upper",
+            "type": "integer"
+          },
+          {
+            "name": "uv_conductor",
+            "type": "integer"
+          },
+          {
+            "name": "uw_torsion",
+            "type": "integer"
+          },
+          {
+            "name": "uw_rank_lower",
+            "type": "integer"
+          },
+          {
+            "name": "uw_rank_upper",
+            "type": "integer"
+          },
+          {
+            "name": "uw_conductor",
+            "type": "integer"
+          },
+          {
+            "name": "vw_torsion",
+            "type": "any"
+          },
+          {
+            "name": "vw_rank_lower",
+            "type": "any"
+          },
+          {
+            "name": "vw_rank_upper",
+            "type": "any"
+          },
+          {
+            "name": "vw_conductor",
+            "type": "any"
+          },
+          {
+            "name": "excluded_by",
+            "type": "string"
+          },
+          {
+            "name": "flag_extra_torsion",
+            "type": "any"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "pair_census_m2_100_log",
+      "type": "file",
+      "path": "census/pair_census_m2_100.csv.log.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Run log of pair_census_m2_100.csv (argv, per-job outcome and time)."
+    },
+    {
+      "name": "t2_qc_c27_67_20_m2_100",
+      "type": "table",
+      "path": "census/t2_qc_c27_67_20_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Results for 2 <= m <= 100 from src/t2_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n, pair, p, prec, terms, sat_B, effort, targets, raw_roots, init_surv, final_M1, final_M2, final_surv, sieve_primes, seconds, excluded, note.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "pair",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "targets",
+            "type": "integer"
+          },
+          {
+            "name": "raw_roots",
+            "type": "integer"
+          },
+          {
+            "name": "init_surv",
+            "type": "integer"
+          },
+          {
+            "name": "final_M1",
+            "type": "integer"
+          },
+          {
+            "name": "final_M2",
+            "type": "integer"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "any"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "t2_qc_c27_ell25k_m2_100",
+      "type": "table",
+      "path": "census/t2_qc_c27_ell25k_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Results for 2 <= m <= 100 from src/t2_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n, pair, p, prec, terms, sat_B, effort, targets, raw_roots, init_surv, final_M1, final_M2, final_surv, sieve_primes, seconds, excluded, note.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "pair",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "targets",
+            "type": "integer"
+          },
+          {
+            "name": "raw_roots",
+            "type": "integer"
+          },
+          {
+            "name": "init_surv",
+            "type": "integer"
+          },
+          {
+            "name": "final_M1",
+            "type": "integer"
+          },
+          {
+            "name": "final_M2",
+            "type": "integer"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "any"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "t2_qc_c27_m101_200",
+      "type": "table",
+      "path": "census/t2_qc_c27_m101_200.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Results for 101 <= m <= 200 from src/t2_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n, pair, p, prec, terms, sat_B, effort, targets, raw_roots, init_surv, final_M1, final_M2, final_surv, sieve_primes, seconds, excluded, note.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 200
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "pair",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "targets",
+            "type": "integer"
+          },
+          {
+            "name": "raw_roots",
+            "type": "integer"
+          },
+          {
+            "name": "init_surv",
+            "type": "integer"
+          },
+          {
+            "name": "final_M1",
+            "type": "integer"
+          },
+          {
+            "name": "final_M2",
+            "type": "integer"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "t2_qc_c27_m2_100",
+      "type": "table",
+      "path": "census/t2_qc_c27_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Results for 2 <= m <= 100 from src/t2_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n, pair, p, prec, terms, sat_B, effort, targets, raw_roots, init_surv, final_M1, final_M2, final_surv, sieve_primes, seconds, excluded, note.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "pair",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "targets",
+            "type": "integer"
+          },
+          {
+            "name": "raw_roots",
+            "type": "integer"
+          },
+          {
+            "name": "init_surv",
+            "type": "integer"
+          },
+          {
+            "name": "final_M1",
+            "type": "integer"
+          },
+          {
+            "name": "final_M2",
+            "type": "integer"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "t2_qc_c27_magma3_m2_100",
+      "type": "table",
+      "path": "census/t2_qc_c27_magma3_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Results for 2 <= m <= 100 from src/t2_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n, pair, p, prec, terms, sat_B, effort, targets, raw_roots, init_surv, final_M1, final_M2, final_surv, sieve_primes, seconds, excluded, note.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "pair",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "targets",
+            "type": "integer"
+          },
+          {
+            "name": "raw_roots",
+            "type": "integer"
+          },
+          {
+            "name": "init_surv",
+            "type": "integer"
+          },
+          {
+            "name": "final_M1",
+            "type": "integer"
+          },
+          {
+            "name": "final_M2",
+            "type": "integer"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "t2_qc_c28_untried_m2_300",
+      "type": "table",
+      "path": "census/t2_qc_c28_untried_m2_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Results for 2 <= m <= 300 from src/t2_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n, pair, p, prec, terms, sat_B, effort, targets, raw_roots, init_surv, final_M1, final_M2, final_surv, sieve_primes, seconds, excluded, note.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "pair",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "targets",
+            "type": "integer"
+          },
+          {
+            "name": "raw_roots",
+            "type": "integer"
+          },
+          {
+            "name": "init_surv",
+            "type": "integer"
+          },
+          {
+            "name": "final_M1",
+            "type": "integer"
+          },
+          {
+            "name": "final_M2",
+            "type": "integer"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "t2_qc_c29_nearmiss_m201_300",
+      "type": "table",
+      "path": "census/t2_qc_c29_nearmiss_m201_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Results for 201 <= m <= 300 from src/t2_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n, pair, p, prec, terms, sat_B, effort, targets, raw_roots, init_surv, final_M1, final_M2, final_surv, sieve_primes, seconds, excluded, note.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 201,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "pair",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "targets",
+            "type": "integer"
+          },
+          {
+            "name": "raw_roots",
+            "type": "integer"
+          },
+          {
+            "name": "init_surv",
+            "type": "integer"
+          },
+          {
+            "name": "final_M1",
+            "type": "integer"
+          },
+          {
+            "name": "final_M2",
+            "type": "integer"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "jobs_lcert_m251_300_filtered",
+      "type": "table",
+      "path": "lvalues/jobs/lcert_m251_300_filtered.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Job list for 251 <= m <= 300 from src/lcert_census.py; columns: m, n, curve.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 251,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ]
+      }
+    },
+    {
+      "name": "jobs_lcert_m251_300_jobs",
+      "type": "table",
+      "path": "lvalues/jobs/lcert_m251_300_jobs.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Job list for 251 <= m <= 300 from src/lcert_census.py; columns: m, n, curve.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 251,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ]
+      }
+    },
+    {
+      "name": "lcert_c18_large_m151_250",
+      "type": "table",
+      "path": "lvalues/lcert_c18_large_m151_250.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Results for 151 <= m <= 250 from src/lcert_census.py; columns: m, n, curve, conductor, terms, S, tail_bound, round_bound, certified.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 151,
+              "maximum": 250
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "conductor",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "S",
+            "type": "number"
+          },
+          {
+            "name": "tail_bound",
+            "type": "number"
+          },
+          {
+            "name": "round_bound",
+            "type": "number"
+          },
+          {
+            "name": "certified",
+            "type": "boolean"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ]
+      }
+    },
+    {
+      "name": "lcert_c18_open_m151_250",
+      "type": "table",
+      "path": "lvalues/lcert_c18_open_m151_250.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Results for 151 <= m <= 250 from src/lcert_census.py; columns: m, n, curve, conductor, terms, S, tail_bound, round_bound, certified.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 151,
+              "maximum": 250
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "conductor",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "S",
+            "type": "number"
+          },
+          {
+            "name": "tail_bound",
+            "type": "number"
+          },
+          {
+            "name": "round_bound",
+            "type": "number"
+          },
+          {
+            "name": "certified",
+            "type": "boolean"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ]
+      }
+    },
+    {
+      "name": "lcert_c27_136_135_m101_150",
+      "type": "table",
+      "path": "lvalues/lcert_c27_136_135_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Results for 101 <= m <= 150 from src/lcert_census.py; columns: m, n, curve, conductor, terms, S, tail_bound, round_bound, certified.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "conductor",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "S",
+            "type": "number"
+          },
+          {
+            "name": "tail_bound",
+            "type": "number"
+          },
+          {
+            "name": "round_bound",
+            "type": "number"
+          },
+          {
+            "name": "certified",
+            "type": "boolean"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "lcert_m251_300",
+      "type": "table",
+      "path": "lvalues/lcert_m251_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Results for 251 <= m <= 300 from src/lcert_census.py; columns: m, n, curve, conductor, terms, S, tail_bound, round_bound, certified.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 251,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "conductor",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "S",
+            "type": "number"
+          },
+          {
+            "name": "tail_bound",
+            "type": "number"
+          },
+          {
+            "name": "round_bound",
+            "type": "number"
+          },
+          {
+            "name": "certified",
+            "type": "boolean"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "lcert_prescreen_m251_300",
+      "type": "table",
+      "path": "lvalues/lcert_prescreen_m251_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Results for 251 <= m <= 300 from src/lcert_census.py (prescreen); columns: m, n, curve, cond, lo, up.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 251,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "cond",
+            "type": "integer"
+          },
+          {
+            "name": "lo",
+            "type": "integer"
+          },
+          {
+            "name": "up",
+            "type": "integer"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ]
+      }
+    },
+    {
+      "name": "open_fibers_m101_150",
+      "type": "table",
+      "path": "census/open_fibers_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "The fibers with 101 <= m <= 150 still open after the latest result (13 after cycle 30; current list).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "open_fibers_conditional_m101_150",
+      "type": "table",
+      "path": "census/open_fibers_conditional_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "The fibers with 101 <= m <= 150 that would still be open if conditional (Magma) results were accepted; empty after cycle 30, which leaves no conditional fiber (current list).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "open_fibers_m151_250",
+      "type": "table",
+      "path": "census/open_fibers_m151_250.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "The fibers with 151 <= m <= 250 still open after the latest result (128 after cycle 30; current list).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 151,
+              "maximum": 250
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m151_250",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "not_reproved_m2_100",
+      "type": "table",
+      "path": "census/not_reproved_m2_100.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "The fibers with m <= 100 not yet re-proved by this project; empty after cycle 30 (R-047) (current list).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 2,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m2_100",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "open_fibers_m251_300",
+      "type": "table",
+      "path": "census/open_fibers_m251_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "The fibers with 251 <= m <= 300 still open after the latest result (137 after cycle 30; current list).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "description": "fiber parameter m",
+            "constraints": {
+              "required": true,
+              "minimum": 251,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "fiber parameter n",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "m",
+              "n"
+            ],
+            "reference": {
+              "resource": "pair_census_m251_300",
+              "fields": [
+                "m",
+                "n"
+              ]
+            }
+          }
         ]
       },
       "dialect": {

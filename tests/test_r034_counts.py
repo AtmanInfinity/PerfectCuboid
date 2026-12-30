@@ -33,9 +33,9 @@ def test_r034_counts_and_open_lists():
     cond = _r020_status(extra_lcert=EXTRA, covering_qc_proved=PROVED, magma_descent=MAGMA)
     assert summary(base) == {"fibers": 2542, "settled": 2497, "open": 45}
     assert summary(cond)["open"] == 41
-    assert _open("open_fibers_m101_150.csv") == {k for k, t in base.items() if not t}
-    assert _open("open_fibers_conditional_m101_150.csv") == {k for k, t in cond.items() if not t}
-    assert _open("jobs/undecided_after_r032_m101_150.csv") - _open("open_fibers_m101_150.csv") == NEW
+    assert _open("jobs/undecided_after_r034_m101_150.csv") == {k for k, t in base.items() if not t}
+    assert _open("jobs/undecided_after_r034_conditional_m101_150.csv") == {k for k, t in cond.items() if not t}
+    assert _open("jobs/undecided_after_r032_m101_150.csv") - _open("jobs/undecided_after_r034_m101_150.csv") == NEW
 
 
 def test_r034_rows():

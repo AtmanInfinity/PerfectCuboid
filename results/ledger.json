@@ -213,6 +213,12 @@
           "method": "Verified all nine evidence SHA-256s, read Div3.lean through Div37.lean, confirmed theorem statements match the divisibility claim for 7, 13, 17, 19, 29, and 37, and kernel-checked all modules with Lean 4.37.0 lake build",
           "outcome": "confirmed",
           "evidence": "reports/reviews/2026-12-18T1543-antigravity-independent-review/REPORT.md"
+        },
+        {
+          "by": "Claude (Anthropic), model Claude Opus 5.5 (claude-opus-5-5[1m]), effort high, a Claude Duet task thread (cross-review of the other model's package)",
+          "method": "Review of the package at 58ea256: the Lean statements read in full and kernel-checked with standard axioms; a residue count reproduces each prime's conclusion.",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-28T0328-claude-review-r005-r046-package/REPORT.md"
         }
       ],
       "published_in": [
@@ -1677,7 +1683,7 @@
         },
         {
           "kind": "data",
-          "path": "data/census/open_fibers_m101_150.csv",
+          "path": "data/census/jobs/undecided_after_r034_m101_150.csv",
           "sha256": "035a9874fb23b489720e1efb0b89b549c1cb2fa18d2053bee18d97779d95d0c2"
         },
         {
@@ -1798,7 +1804,7 @@
         },
         {
           "kind": "data",
-          "path": "data/census/open_fibers_conditional_m101_150.csv",
+          "path": "data/census/jobs/undecided_after_r034_conditional_m101_150.csv",
           "sha256": "b6a187a0f16796306a1f66b87fb2e7ea0794f5039f863ca9991cef6f8428792b"
         },
         {
@@ -2118,12 +2124,12 @@
         },
         {
           "kind": "data",
-          "path": "data/census/open_fibers_m101_150.csv",
+          "path": "data/census/jobs/undecided_after_r034_m101_150.csv",
           "sha256": "035a9874fb23b489720e1efb0b89b549c1cb2fa18d2053bee18d97779d95d0c2"
         },
         {
           "kind": "data",
-          "path": "data/census/open_fibers_conditional_m101_150.csv",
+          "path": "data/census/jobs/undecided_after_r034_conditional_m101_150.csv",
           "sha256": "b6a187a0f16796306a1f66b87fb2e7ea0794f5039f863ca9991cef6f8428792b"
         },
         {
@@ -2341,7 +2347,7 @@
         },
         {
           "kind": "data",
-          "path": "data/census/open_fibers_m151_250.csv",
+          "path": "data/census/jobs/undecided_after_r042_m151_250.csv",
           "sha256": "a6f20b6e8bd4a81fbf235a6bc2ee8dbc32663b80e81266f7b09359e2b47c5609"
         },
         {
@@ -2455,7 +2461,7 @@
         },
         {
           "kind": "data",
-          "path": "data/census/open_fibers_m151_250.csv",
+          "path": "data/census/jobs/undecided_after_r042_m151_250.csv",
           "sha256": "a6f20b6e8bd4a81fbf235a6bc2ee8dbc32663b80e81266f7b09359e2b47c5609"
         },
         {
@@ -2580,12 +2586,12 @@
         },
         {
           "kind": "data",
-          "path": "data/census/open_fibers_m101_150.csv",
+          "path": "data/census/jobs/undecided_after_r034_m101_150.csv",
           "sha256": "035a9874fb23b489720e1efb0b89b549c1cb2fa18d2053bee18d97779d95d0c2"
         },
         {
           "kind": "data",
-          "path": "data/census/open_fibers_conditional_m101_150.csv",
+          "path": "data/census/jobs/undecided_after_r034_conditional_m101_150.csv",
           "sha256": "b6a187a0f16796306a1f66b87fb2e7ea0794f5039f863ca9991cef6f8428792b"
         },
         {
@@ -3188,7 +3194,7 @@
       "title": "10 more fibers with 101 ≤ m ≤ 150 excluded by covering-curve QC with new generators",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
-      "statement": "Of the 55 fibers with 101 ≤ m ≤ 150 left open by R-032 (data/census/jobs/undecided_after_r032_m101_150.csv), 52 had been marked no_rank1_pair and 3 had ended with sieve survivors or a timeout in the earlier covering-QC runs (data/census/covering_qc_m101_150.csv, data/census/covering_qc_r020_m101_150.csv). A rescan with ellrank at effort 1 (data/census/jobs/rank1_scan_m101_150.jsonl) and a search for the missing generators show that ten of them, (104, 3), (104, 23), (106, 3), (107, 84), (108, 89), (113, 24), (127, 46), (129, 128), (133, 118) and (139, 88), have a covering curve whose two quotients have rank 1 with generators. On (106, 3) and (133, 118) ellrank finds both; on the other eight it finds none on one or both quotients, and the points come from other routes, raced by src/generator_search.py (its working files are not kept; the points used are) (data/census/generators_m101_150.csv): 4-descent and point search on the free Magma calculator [cfoss2008], [cfoss2015], [bosma1997] (with class groups bounded under GRH where the unconditional class-group step does not finish), ratpoints 3.2.0 on a two-cover of an isogenous curve [ratpoints2026], and mwrank. Only the point is taken: src/covering_qc_proved.py --generators checks each on its curve and that it has infinite order, and saturates it with ellsaturation up to 500, so neither Magma nor GRH enters the result. The same proved run as R-032 (proved root counts on every residue disk, bad-prime target sets by Theorem 2.1′, the Bruin–Stoll sieve; settings in data/census/jobs/covering_qc_r034_m101_150.csv) leaves no survivor on any of the ten (data/census/covering_qc_proved_r034_m101_150.csv; for (129, 128) at p = 11 and (139, 88) at p = 59, data/census/covering_qc_proved_r034b_m101_150.csv, run on data/census/jobs/covering_qc_r034b_m101_150.csv, which also records the primes that left survivors), and each fiber's covering census row has other_classes = 0 (docs/math/covering-exclusions.md). So the ten fibers are excluded; (127, 46) was the last of the eight fibers on which no attached curve has root number +1. Together with earlier results: 2,497 of 2,542 fibers excluded, 45 undecided (data/census/open_fibers_m101_150.csv); 41 if the Magma results of R-022 are accepted (data/census/open_fibers_conditional_m101_150.csv).",
+      "statement": "Of the 55 fibers with 101 ≤ m ≤ 150 left open by R-032 (data/census/jobs/undecided_after_r032_m101_150.csv), 52 had been marked no_rank1_pair and 3 had ended with sieve survivors or a timeout in the earlier covering-QC runs (data/census/covering_qc_m101_150.csv, data/census/covering_qc_r020_m101_150.csv). A rescan with ellrank at effort 1 (data/census/jobs/rank1_scan_m101_150.jsonl) and a search for the missing generators show that ten of them, (104, 3), (104, 23), (106, 3), (107, 84), (108, 89), (113, 24), (127, 46), (129, 128), (133, 118) and (139, 88), have a covering curve whose two quotients have rank 1 with generators. On (106, 3) and (133, 118) ellrank finds both; on the other eight it finds none on one or both quotients, and the points come from other routes, raced by src/generator_search.py (its working files are not kept; the points used are) (data/census/generators_m101_150.csv): 4-descent and point search on the free Magma calculator [cfoss2008], [cfoss2015], [bosma1997] (with class groups bounded under GRH where the unconditional class-group step does not finish), ratpoints 3.2.0 on a two-cover of an isogenous curve [ratpoints2026], and mwrank. Only the point is taken: src/covering_qc_proved.py --generators checks each on its curve and that it has infinite order, and saturates it with ellsaturation up to 500, so neither Magma nor GRH enters the result. The same proved run as R-032 (proved root counts on every residue disk, bad-prime target sets by Theorem 2.1′, the Bruin–Stoll sieve; settings in data/census/jobs/covering_qc_r034_m101_150.csv) leaves no survivor on any of the ten (data/census/covering_qc_proved_r034_m101_150.csv; for (129, 128) at p = 11 and (139, 88) at p = 59, data/census/covering_qc_proved_r034b_m101_150.csv, run on data/census/jobs/covering_qc_r034b_m101_150.csv, which also records the primes that left survivors), and each fiber's covering census row has other_classes = 0 (docs/math/covering-exclusions.md). So the ten fibers are excluded; (127, 46) was the last of the eight fibers on which no attached curve has root number +1. Together with earlier results: 2,497 of 2,542 fibers excluded, 45 undecided (data/census/jobs/undecided_after_r034_m101_150.csv); 41 if the Magma results of R-022 are accepted (data/census/jobs/undecided_after_r034_conditional_m101_150.csv).",
       "plain": "A rescan, and points found by two other programs, let the proved p-adic method close 10 more bins in 101 to 150: 2,497 of 2,542 closed, 45 open (41 if Magma is trusted).",
       "sources": [
         "Bianchi (2020), p-adic sigma functions and heights on bielliptic curves [bianchi2020]",
@@ -3262,12 +3268,12 @@
         },
         {
           "kind": "data",
-          "path": "data/census/open_fibers_m101_150.csv",
+          "path": "data/census/jobs/undecided_after_r034_m101_150.csv",
           "sha256": "035a9874fb23b489720e1efb0b89b549c1cb2fa18d2053bee18d97779d95d0c2"
         },
         {
           "kind": "data",
-          "path": "data/census/open_fibers_conditional_m101_150.csv",
+          "path": "data/census/jobs/undecided_after_r034_conditional_m101_150.csv",
           "sha256": "b6a187a0f16796306a1f66b87fb2e7ea0794f5039f863ca9991cef6f8428792b"
         },
         {
@@ -3539,6 +3545,12 @@
           "method": "independent review of tag v0.3.0 from the public repository: all five census stages rerun on the 1,213 fibers (identical tables), counts reproduced, models, torsion, other_classes and all L-value rows and certified bounds checked, three sums replayed outside the project's C code",
           "outcome": "confirmed",
           "evidence": "reports/reviews/2026-12-25T0631-antigravity-review-r034-r036-repo/REPORT.md"
+        },
+        {
+          "by": "Claude (Anthropic), model Claude Opus 5.5 (claude-opus-5-5[1m]), effort high, a Claude Duet task thread (cross-review of the other model's package)",
+          "method": "Review of the package at 58ea256: fiber counts and lists reconciled; samples of the E_2b, pair and isogeny stages agree; 18 of 37 modelled L-values agree numerically.",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-28T0328-claude-review-r005-r046-package/REPORT.md"
         }
       ],
       "first_cycle": 20,
@@ -3825,6 +3837,18 @@
           "method": "tests/test_r037_counts.py (counts, lists, rows, other_classes, local sets, generators on their curves with infinite order); nine exclusions found on a second machine rerun here with identical rows; tests/test_lcert_exact_bounds.py rechecks the new certificates with exact bounds",
           "outcome": "consistent (not an independent review)",
           "evidence": "tests/test_r037_counts.py"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model 6 Luna, reasoning Extra High",
+          "method": "Independent review of the v0.6.0 snapshot (045a7a2): count tests and CSV joins reproduced, QC rows and local sets checked; the multi-billion-term L-value sums and the 43 QC runs were not re-run.",
+          "outcome": "unclear",
+          "evidence": "reports/reviews/2026-12-27T0038-chatgpt-review-r037-r046/REPORT.md"
+        },
+        {
+          "by": "Claude (Anthropic), model Claude Opus 5.5 (claude-opus-5-5[1m]), effort high, a Claude Duet task thread (cross-review of the other model's package)",
+          "method": "Review of the package at 58ea256: the 48 removed fibers match; all 43 QC rows reproduce identically; all 39 generators on their curves with infinite order.",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-28T0328-claude-review-r005-r046-package/REPORT.md"
         }
       ]
     },
@@ -3934,6 +3958,12 @@
           "method": "tests/test_lcert_exact_bounds.py rechecks every stored certificate with exact bounds (now including this batch); tests/test_r038_counts.py reproduces the counts",
           "outcome": "consistent (not an independent review)",
           "evidence": "tests/test_r038_counts.py"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model 6 Luna, reasoning Extra High",
+          "method": "Review of 045a7a2: the three certified rows, the count 7,583 / 8,125 and the exact bounds checked; the three sums of over 2 x 10^9 terms were not re-summed.",
+          "outcome": "unclear",
+          "evidence": "reports/reviews/2026-12-27T0038-chatgpt-review-r037-r046/REPORT.md"
         }
       ]
     },
@@ -3981,6 +4011,12 @@
           "method": "Lean 4.37.0 lake build and standalone lake env lean (#print axioms: only propext, Classical.choice, Quot.sound); tests/test_golden_library_pilots.py (all 416 primitive Euler bricks, non-primitive brick mutation test, static Lean auditor hygiene check)",
           "outcome": "consistent (not an independent review)",
           "evidence": "tests/test_golden_library_pilots.py"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model 6 Luna, reasoning Extra High",
+          "method": "Review of 045a7a2: MasterTupleReduction.lean built with the pinned Lean and Mathlib; only standard axioms.",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-27T0038-chatgpt-review-r037-r046/REPORT.md"
         }
       ]
     },
@@ -4034,6 +4070,12 @@
           "method": "Lean 4.37.0 lake build and standalone lake env lean (#print axioms: only propext, Classical.choice, Quot.sound); tests/test_golden_library_pilots.py (PARI exact minimal-model & quadratic-twist match against src/fiber_curves.py, ellisomat 2-isogeny E_uV ~_2 E_2b, Halcke witness, 4 planted-mistake tests, static Lean auditor)",
           "outcome": "consistent (not an independent review)",
           "evidence": "tests/test_golden_library_pilots.py"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model 6 Luna, reasoning Extra High",
+          "method": "Review of 045a7a2: FaceExclusion.lean and CurveEquivalences.lean built; only standard axioms.",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-27T0038-chatgpt-review-r037-r046/REPORT.md"
         }
       ]
     },
@@ -4082,13 +4124,19 @@
           "method": "Lean 4.37.0 lake build and standalone lake env lean (#print axioms: only propext, Classical.choice, Quot.sound); tests/test_golden_library_pilots.py (E_pm -> C_pm and torsion checks across 4 fibers, Mutation 6 dropping V > 0, static Lean auditor hygiene check)",
           "outcome": "consistent (not an independent review)",
           "evidence": "tests/test_golden_library_pilots.py"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model 6 Luna, reasoning Extra High",
+          "method": "Review of 045a7a2: CoveringExclusions.lean built; seven axiom reports, standard axioms only.",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-27T0038-chatgpt-review-r037-r046/REPORT.md"
         }
       ]
     },
     {
       "id": "R-042",
       "title": "49 further fibers with 151 <= m <= 250 excluded by proved covering-curve QC",
-      "statement": "Continuing R-038 on the 542 fibers with 151 <= m <= 250 it left open (data/census/jobs/undecided_after_r038_m151_250.csv): Cycle 23 rank-1 scans identified 56 generator-ready fibers (32 in 151-200, 24 in 201-250). Running src/covering_qc_proved.py --candidates with proved root counts and bad-prime target sets by Theorem 2.1 prime (data/census/covering_qc_proved_m151_200.csv and data/census/covering_qc_proved_m201_250.csv) excludes 49 new fibers (28 in 151-200, 21 in 201-250; 50 covering-curve specs total), each with final_surv == 0, other_classes == 0 (docs/math/covering-exclusions.md), and zero bad-prime local-set exceptions (data/census/covering_qc_localsets_m151_200.jsonl: 696 rows, 0 outside; data/census/covering_qc_localsets_m201_250.jsonl: 572 rows, 0 outside). Seven of the 56 ready fibers remain open ((166,133), (177,64), (183,130), (198,107), (202,121), (240,169), (242,39)). Together with earlier results: 7,632 of 8,125 fibers in 151 <= m <= 250 excluded, 493 undecided (210 in 151-200, 283 in 201-250; data/census/open_fibers_m151_250.csv).",
+      "statement": "Continuing R-038 on the 542 fibers with 151 <= m <= 250 it left open (data/census/jobs/undecided_after_r038_m151_250.csv): Cycle 23 rank-1 scans identified 56 generator-ready fibers (32 in 151-200, 24 in 201-250). Running src/covering_qc_proved.py --candidates with proved root counts and bad-prime target sets by Theorem 2.1 prime (data/census/covering_qc_proved_m151_200.csv and data/census/covering_qc_proved_m201_250.csv) excludes 49 new fibers (28 in 151-200, 21 in 201-250; 50 covering-curve specs total), each with final_surv == 0, other_classes == 0 (docs/math/covering-exclusions.md), and zero bad-prime local-set exceptions (data/census/covering_qc_localsets_m151_200.jsonl: 696 rows, 0 outside; data/census/covering_qc_localsets_m201_250.jsonl: 572 rows, 0 outside). Seven of the 56 ready fibers remain open ((166,133), (177,64), (183,130), (198,107), (202,121), (240,169), (242,39)). Together with earlier results: 7,632 of 8,125 fibers in 151 <= m <= 250 excluded, 493 undecided (210 in 151-200, 283 in 201-250; data/census/jobs/undecided_after_r042_m151_250.csv).",
       "plain": "Proved quadratic Chabauty on covering curves closes 49 more bins in 151 to 250 (28 in 151-200 and 21 in 201-250): 7,632 of 8,125 closed, 493 open.",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
@@ -4173,7 +4221,7 @@
         },
         {
           "kind": "data",
-          "path": "data/census/open_fibers_m151_250.csv",
+          "path": "data/census/jobs/undecided_after_r042_m151_250.csv",
           "sha256": "a6f20b6e8bd4a81fbf235a6bc2ee8dbc32663b80e81266f7b09359e2b47c5609"
         },
         {
@@ -4189,7 +4237,7 @@
         {
           "kind": "script",
           "path": "tests/test_r042_counts.py",
-          "sha256": "9fbb2b4b6b391e7c2f1de6a788b29892abc7a6b258597e2faba5710c9816ff59"
+          "sha256": "64a34e9dcd23439f52136f6d45e8f0cbe0acefb632b96b0d85c2fd6d228b7863"
         },
         {
           "kind": "report",
@@ -4209,6 +4257,12 @@
           "method": "tests/test_r042_counts.py (fiber_status.collect replay, final_surv == 0, other_classes == 0, bad-prime local sets 696 + 572 rows with 0 outside and 0 errors)",
           "outcome": "consistent (not an independent review)",
           "evidence": "tests/test_r042_counts.py"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model 6 Luna, reasoning Extra High",
+          "method": "Review of 045a7a2: row and open-list tests and the saved local sets checked; the 50 QC runs were not re-run.",
+          "outcome": "unclear",
+          "evidence": "reports/reviews/2026-12-27T0038-chatgpt-review-r037-r046/REPORT.md"
         }
       ]
     },
@@ -4257,6 +4311,12 @@
           "method": "Lean 4.37.0 lake build (4,225 jobs) and #print axioms on all 14 public theorems (only propext, Classical.choice, Quot.sound); tests/test_golden_library_pilots.py (exact PARI twist match on E_tr and E_tr^{(-1)}, Mutation 7 catching untwisted R-017..R-019 model, 5-file Lean auditor check)",
           "outcome": "consistent (not an independent review)",
           "evidence": "tests/test_golden_library_pilots.py"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model 6 Luna, reasoning Extra High",
+          "method": "Review of 045a7a2: TraceCurve.lean built; 21 axiom printouts, standard axioms only.",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-27T0038-chatgpt-review-r037-r046/REPORT.md"
         }
       ]
     },
@@ -4358,13 +4418,31 @@
           "method": "tests/test_r044_counts.py (fiber_status.collect replay, final_surv == 0, other_classes == 0, 48 local-set rows with 0 outside and 0 errors)",
           "outcome": "consistent (not an independent review)",
           "evidence": "tests/test_r044_counts.py"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model 6 Luna, reasoning Extra High",
+          "method": "Review of 045a7a2: both fibers replayed with zero survivors; all 48 local-set rows identical.",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-27T0038-chatgpt-review-r037-r046/REPORT.md"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model 6 Luna, reasoning Extra High",
+          "method": "Review of 77d93a0: both excluding rows reproduced in old and new comparison modes; 48 local-set rows identical.",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-27T1109-chatgpt-review-r044-r046/REPORT.md"
+        },
+        {
+          "by": "Claude (Anthropic), model Claude Opus 5.5 (claude-opus-5-5[1m]), effort high, a Claude Duet task thread (cross-review of the other model's package)",
+          "method": "Review of the package at 58ea256: both excluding rows reproduce identically.",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-28T0328-claude-review-r005-r046-package/REPORT.md"
         }
       ]
     },
     {
       "id": "R-045",
       "title": "5 further fibers with m <= 100 re-proved by covering-curve QC (reproduction)",
-      "statement": "Continuing R-044 on the 29 fibers with m <= 100 left to the literature (data/census/jobs/undecided_after_r044_m2_100.csv): 5 more are excluded with src/covering_qc_proved.py --candidates (data/census/jobs/covering_qc_c25_m2_100.csv): (40, 1) (X_muv, p = 11, 5.5 s) and (87, 28) (X_pm, p = 19, 4.2 s) unlocked via ellisomat isogeny-class rank-(1, 1) discovery with PARI generators; (83, 54) (X_puv, p = 19, ell_max = 20001, 238.9 s) after p = 11 at ell_max = 50001 left final_surv = 2; and (61, 14) (X_puv, p = 11, 4.2 s) and (79, 58) (X_puv, p = 11, 13.2 s) unlocked via Magma 2.30-1 TwoDescent+FourDescent on 2-isogenous curves [bosma1997], [cfoss2008], [cfoss2015] (data/census/generators_c25_m2_100.csv; all three points mapped back, verified on-curve with infinite order, and 500-saturated in PARI, so neither Magma nor GRH enters the result). All 5 have other_classes == 0, final_surv == 0, same_as_old == True, verified bad-prime local sets (data/census/covering_qc_localsets_c25_m2_100.jsonl: 108 rows, 0 outside, 0 errors), and Claim E q = 2 checks verified with outside = [] and unresolved = 0. All five fibers were already settled in [cipollini2026]; this is an independent reproduction. Together with R-008, R-010, R-035, R-037, and R-044: 2,016 of 2,040 fibers with m <= 100 re-proved by the project code, 24 remaining (data/census/not_reproved_m2_100.csv).",
+      "statement": "Continuing R-044 on the 29 fibers with m <= 100 left to the literature (data/census/jobs/undecided_after_r044_m2_100.csv): 5 more are excluded with src/covering_qc_proved.py --candidates (data/census/jobs/covering_qc_c25_m2_100.csv): (40, 1) (X_muv, p = 11, 5.5 s) and (87, 28) (X_pm, p = 19, 4.2 s) unlocked via ellisomat isogeny-class rank-(1, 1) discovery with PARI generators; (83, 54) (X_puv, p = 19, ell_max = 20001, 238.9 s) after p = 11 at ell_max = 50001 left final_surv = 2; and (61, 14) (X_puv, p = 11, 4.2 s) and (79, 58) (X_puv, p = 11, 13.2 s) unlocked via Magma 2.30-1 TwoDescent+FourDescent on 2-isogenous curves [bosma1997], [cfoss2008], [cfoss2015] (data/census/generators_c25_m2_100.csv; all three points mapped back, verified on-curve with infinite order, and 500-saturated in PARI, so neither Magma nor GRH enters the result). All 5 have other_classes == 0, final_surv == 0, same_as_old == True, verified bad-prime local sets (data/census/covering_qc_localsets_c25_m2_100.jsonl: 108 rows, 0 outside, 0 errors), and Claim E q = 2 checks verified with outside = [] and unresolved = 0. All five fibers were already settled in [cipollini2026]; this is an independent reproduction. Together with R-008, R-010, R-035, R-037, and R-044: 2,016 of 2,040 fibers with m <= 100 re-proved by the project code, 24 remaining (data/census/jobs/undecided_after_r045_m2_100.csv).",
       "plain": "Isogeny-class rank-1 discovery, alternate primes, and Magma 2+4 descent on 2-isogenous curves re-prove 5 more bins with m <= 100: 2,016 of 2,040 are now checked by this project code, 24 left.",
       "status": "COMPUTATIONAL",
       "novelty": "reproduction",
@@ -4434,7 +4512,7 @@
         },
         {
           "kind": "data",
-          "path": "data/census/not_reproved_m2_100.csv",
+          "path": "data/census/jobs/undecided_after_r045_m2_100.csv",
           "sha256": "c5ae28a1d53a923e0a2174f20413592e1cfe72ce19ff3f2e7f78f1879b4d441a"
         },
         {
@@ -4450,7 +4528,7 @@
         {
           "kind": "script",
           "path": "tests/test_r045_counts.py",
-          "sha256": "5fcb9c4b1a0cdc5019585c49ef81cd115530c4ce9eb54695e79de93a106df2ea"
+          "sha256": "bfcf4edd52c850d53c78457024b578a51471b4e51a0af7d8d2b23a48250bd784"
         },
         {
           "kind": "report",
@@ -4470,6 +4548,24 @@
           "method": "tests/test_r045_counts.py (fiber_status.collect replay, final_surv == 0, other_classes == 0, 108 local-set rows with 0 outside and 0 errors) and src/covering_qc_q2.py:q2_classes Claim E q = 2 check on all 5 curves",
           "outcome": "consistent (not an independent review)",
           "evidence": "tests/test_r045_counts.py"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model 6 Luna, reasoning Extra High",
+          "method": "Review of 045a7a2: five fibers replayed with zero survivors; 108 local-set rows and the q = 2 checks identical.",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-27T0038-chatgpt-review-r037-r046/REPORT.md"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model 6 Luna, reasoning Extra High",
+          "method": "Review of 77d93a0: five rows reproduced; 108 local-set rows identical; the three generators checked on their curves, of infinite order and 500-saturated in PARI.",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-27T1109-chatgpt-review-r044-r046/REPORT.md"
+        },
+        {
+          "by": "Claude (Anthropic), model Claude Opus 5.5 (claude-opus-5-5[1m]), effort high, a Claude Duet task thread (cross-review of the other model's package)",
+          "method": "Review of the package at 58ea256: all five excluding rows reproduce identically.",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-28T0328-claude-review-r005-r046-package/REPORT.md"
         }
       ]
     },
@@ -4619,6 +4715,30 @@
           "method": "Replayed all 11/11 certificates via src/descent_cert.py:verify_isogeny_graph_certificate, recomputed F_p torsion bounds for all 10 ratios, verified both rank-1 generators and torsion 8 in PARI/GP 2.19.1, verified K3 invariants and positive-rank family in SymPy 1.14.0 and PARI/GP 2.19.1, and compiled lean/PerfectCuboid/OppositeEdgeCertificates.lean under Lean 4.37.0 (standard axioms only).",
           "outcome": "confirmed",
           "evidence": "tests/test_opposite_edge_certificates.py"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model 6 Luna, reasoning Extra High",
+          "method": "Review of 045a7a2: the 11 certificates and the eight rank-zero ratios checked independently; the mwrank full-basis statement for two ratios was not independently proved.",
+          "outcome": "unclear",
+          "evidence": "reports/reviews/2026-12-27T0038-chatgpt-review-r037-r046/REPORT.md"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model 6 Luna, reasoning Extra High",
+          "method": "Review of 77d93a0: the eight rank-zero certificates and finite-field point counts checked; the two rank-1 generators confirmed by mwrank (eclib 20250627) and PARI.",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-27T1109-chatgpt-review-r044-r046/REPORT.md"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model 6 Luna, reasoning Extra High",
+          "method": "Review of the corrections at a6723e3: the 11 certificates replayed by a separate integer implementation, PARI rank [0,0] and torsion 8 on the eight ratios, the two generators confirmed as a full basis by mwrank 20250122, OppositeEdgeCertificates.lean built.",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-27T2349-chatgpt-review-r046-corrections/report.md"
+        },
+        {
+          "by": "Claude (Anthropic), model Claude Opus 5.5 (claude-opus-5-5[1m]), effort high, a Claude Duet task thread (cross-review of the other model's package)",
+          "method": "Review of the package at 58ea256: rank 0 and torsion 8 recomputed independently on the eight ratios; the reduction checked symbolically.",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-28T0328-claude-review-r005-r046-package/REPORT.md"
         }
       ],
       "novelty_review": {
@@ -4630,8 +4750,8 @@
     },
     {
       "id": "R-047",
-      "title": "All 2,040 fibers with m <= 100 re-proved; (32, 15) and (65, 12) without Magma (reproduction)",
-      "statement": "All 2,040 canonical master-tuple fibers (m, n) with m <= 100 are shown empty with this project's own code and no Magma computation. (32, 15) is excluded by bielliptic quadratic Chabauty on the genus-2 quotient H : w^2 = (T^2+U^2)(T^2+V^2)(T^2+W^2) of the fiber curve, with Jac(H) ~ E_2a x E_2b both of rank 1 (src/h_qc.py, docs/math/h-quotient-qc.md), separately at p = 19, 43 and 59: every target has a proved root count and the Mordell-Weil sieve leaves no label. (65, 12) is settled by rank E_tr(Q) = 0 from a nontrivial Fisher Theta_4 pairing, checked exactly from a certificate and replayed with a second 4-covering (src/fisher_theta4.py [fisher2015]), replacing the earlier Magma-conditional re-proof. The 22 fibers with m <= 100 that the census had counted only through src/t2_qc.py / src/cross_qc.py (cycles 26-29, unproved root counts) are excluded by the same QC functionals with proved root counts (src/t2_qc_proved.py, src/cross_qc_proved.py; t2 target sets corrected in src/t2_targets.py).",
+      "title": "All 2,040 fibers with m <= 100 re-proved, none depending on Magma (reproduction)",
+      "statement": "All 2,040 canonical master-tuple fibers (m, n) with m <= 100 are shown empty with this project's own code; no step depends on a Magma computation (one generator of E_2b at (32, 15) was first found with Magma's TwoDescent and is used only after it is checked on its curve and saturated in PARI, docs/math/h-quotient-qc.md). (32, 15) is excluded by bielliptic quadratic Chabauty on the genus-2 quotient H : w^2 = (T^2+U^2)(T^2+V^2)(T^2+W^2) of the fiber curve, with Jac(H) ~ E_2a x E_2b both of rank 1 (src/h_qc.py, docs/math/h-quotient-qc.md), separately at p = 19, 43 and 59: every target has a proved root count and the Mordell-Weil sieve leaves no label. (65, 12) is settled by rank E_tr(Q) = 0 from a nontrivial Fisher Theta_4 pairing, checked exactly from a certificate and replayed with a second 4-covering (src/fisher_theta4.py [fisher2015]), replacing the earlier Magma-conditional re-proof. The 22 fibers with m <= 100 that the census had counted only through src/t2_qc.py / src/cross_qc.py (cycles 26-29, unproved root counts) are excluded by the same QC functionals with proved root counts (src/t2_qc_proved.py, src/cross_qc_proved.py; t2 target sets corrected in src/t2_targets.py).",
       "plain": "The project's own code now independently rules out a perfect cuboid in every one of the 2,040 bins with m up to 100, all of which were settled earlier by other authors; the last two bins needed new methods.",
       "status": "COMPUTATIONAL",
       "novelty": "reproduction",
@@ -4751,7 +4871,7 @@
         {
           "kind": "script",
           "path": "src/t2_qc_series.py",
-          "sha256": "b6af5e4d69e5af9081bb61a6ba174d68218dc4fa62de8d3b5f694c66ff9e51b5"
+          "sha256": "2b621869a510a85a805921a5c1c87e714e1bbfd7d241d36613754baf1aa808d0"
         },
         {
           "kind": "script",
@@ -4830,6 +4950,12 @@
           "method": "Sampled q-adic points of C_{U,V,W} at every bad prime, local heights computed directly: all values inside the target sets of h_qc (32, 15), of t2 (after the src/t2_targets.py fix) and of cross_qc; t2 sets compared row by row with the old ones; tests/test_r047_r048_counts.py replays the census tags.",
           "outcome": "consistent (not an independent review)",
           "evidence": "reports/literature/2026-12-28-root-count-reruns.md"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model 6 Luna, reasoning Extra High",
+          "method": "Review of the cycle-30 handoff package at 231d5d3: all 303 t2, 30 cross and the H-QC jobs at (32, 15) and (246, 161) replayed with matching fields and zero survivors; both Fisher Theta_4 certificates for (65, 12) evaluated exactly; disputed only the wording 'no Magma computation', since one generator for (32, 15) was first found with Magma (the statement now says so).",
+          "outcome": "disputed",
+          "evidence": "reports/reviews/2026-12-28T2111-chatgpt-review-r047-r048/REPORT.md"
         }
       ],
       "novelty_review": {
@@ -4941,7 +5067,7 @@
         {
           "kind": "script",
           "path": "src/t2_qc_series.py",
-          "sha256": "b6af5e4d69e5af9081bb61a6ba174d68218dc4fa62de8d3b5f694c66ff9e51b5"
+          "sha256": "2b621869a510a85a805921a5c1c87e714e1bbfd7d241d36613754baf1aa808d0"
         },
         {
           "kind": "script",
@@ -5030,6 +5156,12 @@
           "method": "Sampled q-adic points at every bad prime (3,711 (row, prime) pairs for t2, 353 for cross, 15 primes for (246, 161) h_qc): all inside the claimed target sets after the src/t2_targets.py fix; t2 sets compared row by row; tests/test_r047_r048_counts.py replays the census tags.",
           "outcome": "consistent (not an independent review)",
           "evidence": "reports/literature/2026-12-28-root-count-reruns.md"
+        },
+        {
+          "by": "ChatGPT (OpenAI), model 6 Luna, reasoning Extra High",
+          "method": "Review of the cycle-30 handoff package at 231d5d3: all 303 t2 and 30 cross rows and the (246, 161) H-QC row replayed with matching fields and zero survivors; the series envelopes, target sets and sieve code inspected.",
+          "outcome": "confirmed",
+          "evidence": "reports/reviews/2026-12-28T2111-chatgpt-review-r047-r048/REPORT.md"
         }
       ],
       "novelty_review": {
@@ -5038,6 +5170,776 @@
         "verdict": "extension"
       },
       "scope_note": "Per-fiber exclusions with m > 100 were not found in the literature searched (reports/literature/2026-12-28-novelty-review-r047-r048.md); no priority is claimed. Methods are known [bianchi2020], [bruinstoll2010]. Cycle 30, interim."
+    },
+    {
+      "id": "R-049",
+      "title": "269 fibers with 101 <= m <= 300 excluded by cycle-30 covering-curve QC with proved root counts",
+      "statement": "The covering-curve quadratic Chabauty of R-032 and R-034 with proved root counts (src/covering_qc_proved.py --candidates) excludes 269 canonical master-tuple fibers (m, n) with 101 <= m <= 300 in the cycle-30 batches data/census/covering_qc_proved_c30*_m*.csv: 2 with 101 <= m <= 150, 51 with 151 <= m <= 200, 83 with 201 <= m <= 250 and 133 with 251 <= m <= 300. On each, both quotients of one covering curve have rank 1 with generators saturated in PARI (data/census/generators_c30*_m*.csv; points found by ratpoints on 2-covers, by second 2-isogeny descent quartics or by Magma's FourDescent are used only after they are checked on their curve, shown to have infinite order and saturated in PARI, so neither Magma nor GRH enters the result), every target has a proved root count (docs/math/covering-qc-root-counts.md), the Mordell-Weil sieve leaves no survivor, the bad-prime local sets hold with nothing outside them (data/census/covering_qc_localsets_c30*.jsonl), Claim E holds at q = 2 (data/census/covering_qc_q2_c30*.jsonl), and the covering census row has other_classes = 0 (docs/math/covering-exclusions.md). 268 of the 269 are settled by no other test in the census; (131, 96) is also settled by cross QC (R-048).",
+      "plain": "The method that rules out a bin through two rank-1 curves, with its error bounds proved, rules out 269 more bins between 101 and 300.",
+      "status": "COMPUTATIONAL",
+      "novelty": "extension",
+      "sources": [
+        "Bianchi (2020), p-adic sigma functions and heights on bielliptic curves [bianchi2020]",
+        "Bruin, Stoll (2010), the Mordell-Weil sieve [bruinstoll2010]",
+        "Cremona, Fisher, O'Neil, Simon, Stoll (2008, 2015), explicit n-descent [cfoss2008], [cfoss2015]",
+        "Bosma, Cannon, Playoust (1997), Magma (point search only) [bosma1997]"
+      ],
+      "depends_on": [
+        {
+          "ref": "R-034",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "docs/math/covering-qc-root-counts.md",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "docs/math/covering-exclusions.md",
+          "status": "PROVED-PREPRINT"
+        },
+        {
+          "ref": "bianchi2020 (Thm 6.1, Rem. 6.2)",
+          "status": "PROVED-PEER"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_c30_m151_200.csv",
+          "sha256": "29b42da43a3bba8920317421eea73c9f2d00a415b2f41a19e8a1435713ed7456"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_c30_m201_250.csv",
+          "sha256": "e40f599f4d0c2bd3c7da5bfb741a6c8bfe2d123f9efd255516e52e4ac80751d2"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_c30_m251_300.csv",
+          "sha256": "d763b9b18f57a4c02f65fd4e624a41515f2c4f6d80ce087cff2fc1f4637b63b5"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_c30b_m201_250.csv",
+          "sha256": "15feab6e7b61c7851a1fe86bfc6cf09c4c47ea8aab0964f5d7a9b99dbe7e3ddc"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_c30b_m251_300.csv",
+          "sha256": "b542b986ce270552a54c71883233d711506c468770ed15c032e0f96acf4b002e"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_c30c_m101_150.csv",
+          "sha256": "cc1770f798e3bdfb3f8351a27af9e4883d5272f496ac0e7537c91ae32261be52"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_c30c_m151_200.csv",
+          "sha256": "76fd7360c69258991956ff28d8979951713deba4eb54acc28681dd3c50c8dce5"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_c30c_m201_250.csv",
+          "sha256": "bc4acbd8d4596b3c7e3a979d26143b40c4c8b75aa8b82f508328f31416ad2650"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_c30c_m251_300.csv",
+          "sha256": "a4547f0167e0ef081432e8777cddd9f70b9549918d18de5063a64a0ea09d0a25"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_c30d_m151_200.csv",
+          "sha256": "a5648573c98ed55696cf977da16952da675da6f865075a6142236d93cc1b8ef5"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_c30d_m201_250.csv",
+          "sha256": "b208d0d8279473f798f8574ae97ababfa33c68731592dc38fe6ddb9243f2c11d"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_c30d_m251_300.csv",
+          "sha256": "40171ca889ef3617400bb938fd113660eec9e4996801fe5490c2a69fa7760c51"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_c30e_m101_150.csv",
+          "sha256": "4a9c31102ae32ac08e08aa452a5a4af75ce2d72a3ace467aa035ab26cd13c934"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_c30e_m151_200.csv",
+          "sha256": "c42a57f0ffac93b0165ceb7f10a98e41114fa501af2e3f208f958719f296f2ad"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_c30e_m201_250.csv",
+          "sha256": "54e531eac8f8b0533876976c3b44c5172a45ba08121e3e681daa2cc1154c761c"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_c30e_m251_300.csv",
+          "sha256": "9d92a3ef4862060efa24be3ea8b8a9ec7147111655a2226e7e040b2683815d0e"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_c30f_m201_250.csv",
+          "sha256": "e347a80e61f2843aa27ac379776bb5533217cb792004f208b6e12f33f7fd2b93"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_c30f_m251_300.csv",
+          "sha256": "760cd095b8321980e1a7e178f944e763a13990182a663acfe81965203ab2d9a1"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_c30g_m151_200.csv",
+          "sha256": "410c79c21e9c2a35b3b86a50d893525661352fa99dac262eb99a5ee066153922"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_c30g_m201_250.csv",
+          "sha256": "63404fa737ef60ad8f3cdf173b41713ea1925272497e166970885da16f113b4b"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_c30_m151_200.csv.log.jsonl",
+          "sha256": "72ee0a1f1dcc802139db23461988c97fd1b03f0e719035f2678088ebea3f8c00"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_c30_m201_250.csv.log.jsonl",
+          "sha256": "ea3e27c525969a7d41917c73dbb9af3a51d179d1052820e7109dfb97ba638ed6"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_c30_m251_300.csv.log.jsonl",
+          "sha256": "770e0f47a376821fbe574d08c6a8271a4c52e3b0d8ff9ca4878a197244e3c5e4"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_localsets_c30_m151_200.jsonl",
+          "sha256": "0b8c61144221b9aa3be964db0ad1d7a99483fb340b1ef5ef7b156d59ccf9ea88"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_localsets_c30_m201_250.jsonl",
+          "sha256": "41cd1c8d2892b6c62331da87d81db3a7369d0a6271b302ae6b220a35aadd3c54"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_localsets_c30_m251_300.jsonl",
+          "sha256": "50a758a912381fb709cc20b92f3de8316b063ea36b3732dacc022e12723ffc80"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_localsets_c30b_m201_250.jsonl",
+          "sha256": "966156e6aa9f4f23af05b01c884c02dc71ff0c08a54232fbb581c6e3229e9f7d"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_localsets_c30b_m251_300.jsonl",
+          "sha256": "1bf1afc88770c42234b0e607bc03ce771638cac24a6054c52f4de00795aff4d0"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_localsets_c30c_m101_150.jsonl",
+          "sha256": "04206a8dee7e23edfd8858eee1abd93254e3d0149283b4c61f3d206251062d6b"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_localsets_c30c_m151_200.jsonl",
+          "sha256": "2e97aca548d48fe45d413af2996dc7dde285e0549e8134e0dff518f0bf238d37"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_localsets_c30c_m201_250.jsonl",
+          "sha256": "5cddb5b3fa9080ac7ce2f0a80ac4d2889a107f21321f5acfa9428fa8e762c913"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_localsets_c30c_m251_300.jsonl",
+          "sha256": "936fc1279943f85ff5efe88650d538ff9063484f64c96a26b1c5db0171d82841"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_localsets_c30d_m151_200.jsonl",
+          "sha256": "e38726dfa69718340540d87982e2f20a8edc044b1c6f6e419f04908d0228292f"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_localsets_c30d_m201_250.jsonl",
+          "sha256": "aef42a4e3ae654dbb149e057b2de1890b15f6afa1cb95133dbb4eb76656056a5"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_localsets_c30d_m251_300.jsonl",
+          "sha256": "d9fe3fad6d5b0cc01e38b1728a35e53e7baa4c77fbed13201662768a6428d7ed"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_localsets_c30e_m101_150.jsonl",
+          "sha256": "59f0968fb005baa1a89821ecf32344953c5334845c4f85ab651f7136196489c7"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_localsets_c30e_m151_200.jsonl",
+          "sha256": "0e8a28ecbced03db186f394cbbc7cb3c8c2d3f707842c44dc31eb5c2d97fc1f9"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_localsets_c30e_m201_250.jsonl",
+          "sha256": "af557c642404e72f9b94a346c8528df36f1f88fc278d1c45c7fcec8c5c5e592b"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_localsets_c30e_m251_300.jsonl",
+          "sha256": "7f55b4fbe908d46f2f633bfd9640564e22b49862370852c554bc55f86b0f684a"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_localsets_c30f_m201_250.jsonl",
+          "sha256": "4ad885f88b1f651a5979188a951e673012e7b7d72fc9dfe3bda8f3874ab16c36"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_localsets_c30f_m251_300.jsonl",
+          "sha256": "393656df8706c252554dbd457ea09a56771f94b44437afcb83f67fe75e36f931"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_localsets_c30g_m151_200.jsonl",
+          "sha256": "20ba74b5eacc506b74bbcfeb9566a2f3ff70d39db9658462b79be2dc018c2577"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_localsets_c30g_m201_250.jsonl",
+          "sha256": "17048ddeb9cc440da99081ead15a17f8f4963748762e361e366b26a8a756db2c"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_q2_c30_m151_200.jsonl",
+          "sha256": "5ffad6b70ad38dc2dd4d4f11808e5c1bae4c4c476a850875bde98ac6d00cc0c0"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_q2_c30_m201_250.jsonl",
+          "sha256": "1341ef37fb183dc87c4cb3205011a70611642988bfb6a7ae91711466faefc34c"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_q2_c30_m251_300.jsonl",
+          "sha256": "97b63430f90dd473c31b8812027fce03358f08c9292a243e084aa2f75327fc07"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_q2_c30b_m201_250.jsonl",
+          "sha256": "fa7b39040e71cf6daae58e6ca02ccaad6fbef8b915d78940bf7d5552271dc9f5"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_q2_c30b_m251_300.jsonl",
+          "sha256": "f59169d402a6ce104f3dd2dd50f123313ac9f9cdb25716755819736a18d4e846"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_q2_c30c_m101_150.jsonl",
+          "sha256": "5896c6be92a944b5760c97ef2e13a376c454cf6e2b3a2f9672dbd25272819f4f"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_q2_c30c_m151_200.jsonl",
+          "sha256": "61b85f873893f94d5e02bccf38eb7c132754fbc566442d0e1177d41d09dc30db"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_q2_c30c_m201_250.jsonl",
+          "sha256": "403a5ee0b4e4a54336a0cee9542ca9c6c77e266ad79dfc67cd1e9e373029d7f9"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_q2_c30c_m251_300.jsonl",
+          "sha256": "2f086c680baf336b1f3bf5390957751839273565735c7e27af15cf3fa9d987e9"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_q2_c30d_m151_200.jsonl",
+          "sha256": "04ebf93a19055796b137a3b993fb7bd08abc4ef3c48a21af3c00cb8a0a8d9383"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_q2_c30d_m201_250.jsonl",
+          "sha256": "b48c67078ab2d74b15b09c80c34b3682e96bd22becd9502d2d827a0589d4403c"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_q2_c30d_m251_300.jsonl",
+          "sha256": "d2fdca319eb29bd46e7fffef034806a2fad75efadc19e14b79f1792c2f802cfa"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_q2_c30e_m101_150.jsonl",
+          "sha256": "49b599552912e9e4c19b38092fb3e9b24b40f4c55ac789bf1d820eb0f019d5ad"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_q2_c30e_m151_200.jsonl",
+          "sha256": "d45b63a96becb8872dd7f8c4383c568ff7d7d56c0ce921c196b3aab3226264e1"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_q2_c30e_m201_250.jsonl",
+          "sha256": "20cf35d0720193701a164044e9194bf7d5686f22e4c93d1e805b2a9fd1b378f7"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_q2_c30e_m251_300.jsonl",
+          "sha256": "42497418578fb820de97747f360440915411999d191720ea38fc53d35891b862"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_q2_c30f_m201_250.jsonl",
+          "sha256": "77cdfdcfc1861ff2e31698c6ee8c9c3759283fe5134fad76c13ef10a402dfb76"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_q2_c30f_m251_300.jsonl",
+          "sha256": "9cd67bed3dc0134f2aac0035004cad2f68b09efc86eaab79aa1e9876d16d12b7"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_q2_c30g_m151_200.jsonl",
+          "sha256": "99dc1cda24e3f8f4a1ed8972c8f19dc4e992e9c8a2c0056cb2b2596524e5e950"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_q2_c30g_m201_250.jsonl",
+          "sha256": "7f320c9cc797c45847148e4b0f7cd9b061ab15be08b94feea0509d08a3ab355e"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/generators_c30b_m201_250.csv",
+          "sha256": "61ccfba6c2eb313dcd3513b35b31325d3d3e57f9900db35308df9e2bbb02bf7a"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/generators_c30b_m251_300.csv",
+          "sha256": "99ce7aa6089b6dbc7f5f9fe9d93ef2816b31e9d2bd532e6ba49a384019b622a9"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/generators_c30c_m101_150.csv",
+          "sha256": "6ef9669d06eac737d2953937b08a6857e1753807c0e8dcf39368751f5fd12176"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/generators_c30c_m151_200.csv",
+          "sha256": "54b6db0a01d346c926660b951f6fc82cf703af5b9739ee6436d2509654a83c6a"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/generators_c30c_m201_250.csv",
+          "sha256": "d0fa97573e8938cab3485e5a8ae82d33b72eeea3daf7a4506ec7404debbceec7"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/generators_c30c_m251_300.csv",
+          "sha256": "ca19eb1e2438c6e00459c44ce48318252977eb7bb764431e71c8db16bcc18577"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/generators_c30d_m151_200.csv",
+          "sha256": "d708bd0f39a4ad4dad2212561830eacbc0280b0c067d07706eb768b0bf039d3f"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/generators_c30d_m201_250.csv",
+          "sha256": "a6d7169d62bd35a81fc8543b327eb2f7d3024d0522cb0c41eb6ce8b70066478e"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/generators_c30d_m251_300.csv",
+          "sha256": "aaf47d8b309a63b0e731fa43c077bf9db2ac42254e5b86b2c4ea15f6ddabeffb"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/generators_c30e_m101_150.csv",
+          "sha256": "94b0239ba77808b04fce79cb4f3d413807bb307c79112cc29b70deb61ff04036"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/generators_c30e_m151_200.csv",
+          "sha256": "c2e09d743968582ff48c38c25bdf5cb5b217fe16aafe3bebc8bd22334c44ecdd"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/generators_c30e_m201_250.csv",
+          "sha256": "2a52bfc3fa55d65d385c06c71bf8f71bb2e3bc0a1692dccd0fbdbe1890d944f2"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/generators_c30e_m251_300.csv",
+          "sha256": "24089f39b463f66a79cb7b3974b2aa842a90960849d2a5cb20bfb8f62ae0dde2"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/generators_c30f_m201_250.csv",
+          "sha256": "32a4dea36ea31c9efbe61555bc5b0ef110866bbcd9d2ab2213ca3298f1b5b06d"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/generators_c30f_m251_300.csv",
+          "sha256": "bfd96b3f42a3d1b3871b46983e02bd2be85e02b1d715c0334e576d1be244be13"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/generators_c30g_m151_200.csv",
+          "sha256": "069df0c01f51a704f8303f0449ebd2f2f709aa3515fc86ec46633eb2598a8f7b"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/generators_c30g_m201_250.csv",
+          "sha256": "744719487f86c6ed57dc3db1fa9cf5767d6fb7d1360c6bb30b130ea3cdaac65c"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/generators_c30_m151_200.csv",
+          "sha256": "608ce9ec66e232be31511eff142bdfca9899fd8fe39a369a0a8d97ad053f89a1"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/generators_c30_m201_250.csv",
+          "sha256": "f86276c9992d511bb4f55c243029d7ff1238cd397f9fb87bfb1c4ca55e061b0e"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/generators_c30_m251_300.csv",
+          "sha256": "c01094ff0f338b15ebf9361f9348e3bf187dc6a78d933d77be3c9225af33e01c"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/jobs/covering_qc_c30_m151_200.csv",
+          "sha256": "6ec908968ea110f9d6e08adfcb064e164619f345470e86bc52479ec9c4c3e335"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/jobs/covering_qc_c30_m201_250.csv",
+          "sha256": "4446ffff888b54020cc6ce1ed8ddb35790fddcd2b4628cbcc18c9d192822bcf6"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/jobs/covering_qc_c30_m251_300.csv",
+          "sha256": "a076ae859f9634307d13929125c73e58d16ed8abbb8def0ee6ca39c623d3a773"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_m101_150.csv",
+          "sha256": "f79f7af0244c894536cecedafebe7d9a80e19ba9165f5811482e1e1c63c92887"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_m151_250.csv",
+          "sha256": "d182e7b792a97426027dc6f174bac887ace5813cdf1de59f6b252753009e735e"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_m251_300.csv",
+          "sha256": "bb4f977bbd227c93b6c1161154b03eff8216229cfa43a5d17517a386bfd8bf5d"
+        },
+        {
+          "kind": "script",
+          "path": "src/covering_qc_proved.py",
+          "sha256": "c4eef469aebc01fba52ac950899120b25a4924a9d38ac9cf2c85ea70b5dd5f6f"
+        },
+        {
+          "kind": "script",
+          "path": "src/covering_qc_localsets.py",
+          "sha256": "cb81ea2937925444d6f45026356eb075d362a625c3195eae1bee9be2529c6574"
+        },
+        {
+          "kind": "script",
+          "path": "src/generator_search.py",
+          "sha256": "f2404dafdd2d9a67b4242eb31ce24dc341428043a599a4130ab2de4bca2a6d32"
+        },
+        {
+          "kind": "script",
+          "path": "tests/test_c30_covering_qc_gate.py",
+          "sha256": "5e2623103c182f79da8e4cbc9aeed0ed516a5c1d0da99e96c015f598183170ac"
+        },
+        {
+          "kind": "script",
+          "path": "tests/test_r049_r051_counts.py",
+          "sha256": "5c0778fcded92d302811ec6a5b236c0922d3995dff4e14034fab60a5f7b7d435"
+        }
+      ],
+      "produced_by": [
+        "Claude (Anthropic), model Claude Opus 5.5 (claude-opus-5-5), cycle-30 sessions in the project channel (main run: gating and census; workers A, B, D, E, F, G: generator search and covering QC)"
+      ],
+      "first_cycle": 30,
+      "updated": "2026-12-30",
+      "novelty_review": {
+        "path": "reports/literature/2026-12-30-novelty-review-r049-r051.md",
+        "date": "2026-12-30",
+        "verdict": "extension"
+      },
+      "scope_note": "Per-fiber exclusions with m > 100 were not found in the literature searched (reports/literature/2026-12-30-novelty-review-r049-r051.md); no priority is claimed. Methods are known [bianchi2020], [bruinstoll2010]. Cycle 30, interim.",
+      "checked_by": [
+        {
+          "by": "Claude (Anthropic), model Claude Opus 5.5 (claude-opus-5-5), cycle-30 main session (gate)",
+          "method": "tests/test_c30_covering_qc_gate.py: final_surv = 0 and other_classes = 0 on every excluding row, a clean local-set check and a clean Claim E check at q = 2 for every excluded spec, no overlap between batches; tests/test_r049_r051_counts.py replays the census tags",
+          "outcome": "consistent (not an independent review)",
+          "evidence": "tests/test_c30_covering_qc_gate.py"
+        }
+      ]
+    },
+    {
+      "id": "R-050",
+      "title": "113 fibers with 101 <= m <= 300 excluded by rank 0 of E_VW through its isogeny class",
+      "statement": "For 113 canonical master-tuple fibers (m, n) with 101 <= m <= 300 the face curve E_VW of the fiber (docs/math/face-exclusion.md, the pair (V, W)) has rank 0 and torsion order 4, so no perfect cuboid lies in them. For 109, PARI's ellrank gives rank upper bound 0 on a curve isogenous to E_VW with three rational 2-torsion points (src/isogeny_rank.py, which before cycle 30 never tried E_VW; data/census/isogeny_rank_vw_c30a_m101_150.csv, _m151_250.csv, _m251_300.csv), and rank is an isogeny invariant. For the other 4, (214, 13), (250, 167), (269, 2) and (293, 24), the bound came from a curve with one rational 2-torsion point, and L(E_VW, 1) != 0 is certified instead (src/lcert_census.py; data/lvalues/lcert_vw_c30_m151_250.csv, _m251_300.csv), so rank 0 by modularity, Gross-Zagier and Kolyvagin (docs/math/certified-l-values.md). By band: 29 with 101 <= m <= 200 and 84 with 201 <= m <= 300. None of the 113 is settled by another test in the census.",
+      "plain": "A face curve the earlier census never tested through its related curves turns out to have no points of infinite order on 113 more bins, which rules them out.",
+      "status": "COMPUTATIONAL",
+      "novelty": "extension",
+      "sources": [
+        "Silverman (2009), The Arithmetic of Elliptic Curves, 2nd ed. [silverman2009]",
+        "Cremona (1997), Algorithms for Modular Elliptic Curves, 2nd ed. [cremona1997]",
+        "Breuil, Conrad, Diamond, Taylor (2001), modularity [bcdt2001]",
+        "Gross, Zagier (1986) [grosszagier1986]",
+        "Kolyvagin (1988) [kolyvagin1988]"
+      ],
+      "depends_on": [
+        {
+          "ref": "docs/math/face-exclusion.md",
+          "status": "PROVED-PEER"
+        },
+        {
+          "ref": "docs/math/certified-l-values.md (Gross-Zagier, Kolyvagin; modularity)",
+          "status": "PROVED-PEER"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "data",
+          "path": "data/census/isogeny_rank_vw_c30a_m101_150.csv",
+          "sha256": "aadc0ce0f67a37c0aa84b1a878d54b99927d6fab1a554621fd0f71d0fec3568a"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/isogeny_rank_vw_c30a_m151_250.csv",
+          "sha256": "9f170587c6936a07233e2348567207c07d9eb30a941c15c593331c9350231703"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/isogeny_rank_vw_c30a_m251_300.csv",
+          "sha256": "b09f8fcb6f43696a8fc20961fb0e7ba39ea515517b1e2d6cb9d26644ab43e078"
+        },
+        {
+          "kind": "data",
+          "path": "data/lvalues/lcert_vw_c30_m151_250.csv",
+          "sha256": "2735cf3e75cd4e2d21614b281b5d80a78951d6b26e78ccc3df2c35a8608d232a"
+        },
+        {
+          "kind": "data",
+          "path": "data/lvalues/lcert_vw_c30_m251_300.csv",
+          "sha256": "f9ea453dae709e1d130f04673f168e215d0f583860a2a7e80773f2e7958cf237"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/pair_census_m101_150.csv",
+          "sha256": "4e3b23b73d79afa4b39290d8915ceeb52d4c87c466ee233c9a48faaa478837c2"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/pair_census_m151_250.csv",
+          "sha256": "a527179a456e0e0dfb418bd5fd1b4fb41d6ac2c72a092401e2de1d96f6a11872"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/pair_census_m251_300.csv",
+          "sha256": "91c46770b3e0b9df9c976002b0efed024f299c3dc1bc34b2d5cf93cfea6e581d"
+        },
+        {
+          "kind": "script",
+          "path": "src/isogeny_rank.py",
+          "sha256": "f96fd25551b01b86cec2cbeb278ae9852603dde463d614add934f3309757872d"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert_census.py",
+          "sha256": "4a1c41c2f3ce7fb1a25c9cc7b8ce8b60ea63c73e089185ee48775b845e0d59e2"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert/__init__.py",
+          "sha256": "c81c677ec53904333fc4944171a006cccdfe5e4c26eddc65bb73e26069a77c2a"
+        },
+        {
+          "kind": "script",
+          "path": "tests/test_c30_vw_iso.py",
+          "sha256": "0c2d5771a2d43b17f5f46a90f8a12ac86fe44b82c7d7d9fe54ab4f9cdbf506d5"
+        },
+        {
+          "kind": "script",
+          "path": "tests/test_lcert_exact_bounds.py",
+          "sha256": "c2405d9138796b1dcb2d6b1c8102711795a5c0a2dfb3949348a806101f27cc88"
+        },
+        {
+          "kind": "script",
+          "path": "tests/test_r049_r051_counts.py",
+          "sha256": "5c0778fcded92d302811ec6a5b236c0922d3995dff4e14034fab60a5f7b7d435"
+        }
+      ],
+      "produced_by": [
+        "Claude (Anthropic), model Claude Opus 5.5 (claude-opus-5-5), cycle-30 sessions in the project channel (worker A: E_VW isogeny run; workers B, C, D: certificates; main run: independent recomputation in its gate)"
+      ],
+      "first_cycle": 30,
+      "updated": "2026-12-30",
+      "novelty_review": {
+        "path": "reports/literature/2026-12-30-novelty-review-r049-r051.md",
+        "date": "2026-12-30",
+        "verdict": "extension"
+      },
+      "scope_note": "Per-fiber exclusions with m > 100 were not found in the literature searched (reports/literature/2026-12-30-novelty-review-r049-r051.md); no priority is claimed. The method (rank 0 of a face curve, through its isogeny class) is the project's own rank-zero test of earlier cycles applied to E_VW. Cycle 30, interim.",
+      "checked_by": [
+        {
+          "by": "Claude (Anthropic), model Claude Opus 5.5 (claude-opus-5-5), cycle-30 main session (gate)",
+          "method": "Independent recomputation of every E_VW isogeny class and ellrank bound in the main run's gate; tests/test_c30_vw_iso.py checks the rows, the full two-torsion of the bound-zero curve on a sample and the four certified L-values; tests/test_lcert_exact_bounds.py rechecks the stored certificates with exact bounds",
+          "outcome": "consistent (not an independent review)",
+          "evidence": "tests/test_c30_vw_iso.py"
+        }
+      ]
+    },
+    {
+      "id": "R-051",
+      "title": "(248, 153) excluded by certified L(E_UV, 1) and (199, 44) by QC on the genus-2 quotient H",
+      "statement": "Two more fibers with 151 <= m <= 250 are excluded. (248, 153): the seventh batch of the large L-value run of R-036 and R-038 (data/lvalues/lcert_c18_large_m151_250.csv; data/lvalues/lcert_c18_batch7_m151_250.csv, 8 curves, a_p for large primes counted by smalljac through src/lcert/sjgen.c) certifies L(E_UV, 1) != 0 on its face curve E_UV, which has torsion order 4 (data/census/pair_census_m151_250.csv), so rank 0 by modularity, Gross-Zagier and Kolyvagin, and the face argument applies (docs/math/face-exclusion.md, docs/math/certified-l-values.md). The same batch certifies L(E_-, 1) != 0 on (179, 146), with other_classes = 0 in its covering census row: a second proof of a fiber already settled by R-048. For the other 6 curves the sum is too small to certify; this does not show that L(E, 1) = 0. (199, 44): quadratic Chabauty on the genus-2 quotient H of the fiber curve with Jac(H) ~ E_2a x E_2b, both of rank 1 (src/h_qc.py, docs/math/h-quotient-qc.md), at p = 19 and p = 43 separately: every target has a proved root count and the Mordell-Weil sieve leaves no label (data/census/h_qc_c30c_m151_200.csv). One generator was found by Magma's FourDescent and is used only after it is checked on its curve and saturated in PARI (data/census/generators_h_qc_c30_m151_200.csv). Neither fiber is settled by another test.",
+      "plain": "A long L-value sum rules out one more bin, and the quotient-curve method of R-048 rules out another.",
+      "status": "COMPUTATIONAL",
+      "novelty": "extension",
+      "sources": [
+        "Cremona (1997), Algorithms for Modular Elliptic Curves, 2nd ed. [cremona1997]",
+        "Breuil, Conrad, Diamond, Taylor (2001), modularity [bcdt2001]",
+        "Gross, Zagier (1986) [grosszagier1986]",
+        "Kolyvagin (1988) [kolyvagin1988]",
+        "Kedlaya, Sutherland (2008); smalljac [kedlayasutherland2008], [smalljac2008]",
+        "Bianchi (2020), p-adic sigma functions and heights on bielliptic curves [bianchi2020]",
+        "Bruin, Stoll (2010), the Mordell-Weil sieve [bruinstoll2010]"
+      ],
+      "depends_on": [
+        {
+          "ref": "R-038",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "R-048",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "docs/math/certified-l-values.md (Gross-Zagier, Kolyvagin; modularity)",
+          "status": "PROVED-PEER"
+        },
+        {
+          "ref": "docs/math/h-quotient-qc.md",
+          "status": "COMPUTATIONAL"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "data",
+          "path": "data/lvalues/lcert_c18_batch7_m151_250.csv",
+          "sha256": "889fc491ee30fb4f631e2ddfd4516a2d35575911c30da62f2f339c33b1a7fe1e"
+        },
+        {
+          "kind": "data",
+          "path": "data/lvalues/lcert_c18_large_m151_250.csv",
+          "sha256": "437e75dda0adb7071f97e3776903d2a81e0137ba5352112ee8e706fc39bca326"
+        },
+        {
+          "kind": "data",
+          "path": "data/lvalues/jobs/lcert_c18_large_jobs_m151_250.csv",
+          "sha256": "c987898ec66210f7b613a6bd7c6dfff9408c7479cb4b4c57a7ba44fbbd754b3d"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/pair_census_m151_250.csv",
+          "sha256": "a527179a456e0e0dfb418bd5fd1b4fb41d6ac2c72a092401e2de1d96f6a11872"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/h_qc_c30c_m151_200.csv",
+          "sha256": "d6de77fb9c8ae93560f600b87d89ac64af9b463578cdcb2fe011d4247a60c94c"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/jobs/h_qc_c30c_m151_200.csv",
+          "sha256": "7b0749d9b86420ad4f71fa888327cd5f3ba55c7b764d8fcf75fe0a8d3c5b02dc"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/generators_h_qc_c30_m151_200.csv",
+          "sha256": "7314819e2b70ae4f6887e637bd43b9dbeb0e1851c695cd469b8461250c48a8fb"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert/__init__.py",
+          "sha256": "c81c677ec53904333fc4944171a006cccdfe5e4c26eddc65bb73e26069a77c2a"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert/lcert.c",
+          "sha256": "79dbe96d1474aeda8cab2fce95f500bd2a36bec8a51df809092720a4da8fa46f"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert/sjgen.c",
+          "sha256": "72bd6e80ffee448cdec65d3d728ab047bbacc2d84e8a573a8e1aebf8a56db654"
+        },
+        {
+          "kind": "script",
+          "path": "src/lcert_census.py",
+          "sha256": "4a1c41c2f3ce7fb1a25c9cc7b8ce8b60ea63c73e089185ee48775b845e0d59e2"
+        },
+        {
+          "kind": "script",
+          "path": "src/h_qc.py",
+          "sha256": "033bb7860464768c74a8a79022869c4ff2a6153e3c580db50cd080adfbdea358"
+        },
+        {
+          "kind": "script",
+          "path": "tests/test_lcert_exact_bounds.py",
+          "sha256": "c2405d9138796b1dcb2d6b1c8102711795a5c0a2dfb3949348a806101f27cc88"
+        },
+        {
+          "kind": "script",
+          "path": "tests/test_c30_h_qc_cross.py",
+          "sha256": "418aeb8b86373fcb424025f1d61095f99e99dd2124d0ced6a94507614d64406d"
+        },
+        {
+          "kind": "script",
+          "path": "tests/test_r049_r051_counts.py",
+          "sha256": "5c0778fcded92d302811ec6a5b236c0922d3995dff4e14034fab60a5f7b7d435"
+        }
+      ],
+      "produced_by": [
+        "Claude (Anthropic), model Claude Opus 5.5 (claude-opus-5-5): the large L-value run (2026-12-25, project chat) and, for (199, 44), cycle-30 worker C with the main run's gate"
+      ],
+      "first_cycle": 30,
+      "updated": "2026-12-30",
+      "novelty_review": {
+        "path": "reports/literature/2026-12-30-novelty-review-r049-r051.md",
+        "date": "2026-12-30",
+        "verdict": "extension"
+      },
+      "scope_note": "Per-fiber exclusions with m > 100 were not found in the literature searched (reports/literature/2026-12-30-novelty-review-r049-r051.md); no priority is claimed. Methods as in R-038 and R-048. Cycle 30, interim.",
+      "checked_by": [
+        {
+          "by": "Claude (Anthropic), model Claude Opus 5.5 (claude-opus-5-5), reconciliation session 2026-12-30",
+          "method": "tests/test_lcert_exact_bounds.py rechecks the batch-7 certificates with exact bounds; the E_UV conductor and torsion of (248, 153) and other_classes = 0 of (179, 146) are checked against the census in tests/test_r049_r051_counts.py; tests/test_c30_h_qc_cross.py checks the (199, 44) rows",
+          "outcome": "consistent (not an independent review); the long sums themselves were not re-summed",
+          "evidence": "tests/test_r049_r051_counts.py"
+        }
+      ]
     }
   ]
 }
