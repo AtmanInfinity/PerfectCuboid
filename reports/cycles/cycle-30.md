@@ -114,4 +114,6 @@ ledger's `checked_by`.
 
 `python3 tools/check_all.py` passes (twice, see the release request); `tests/test_r049_r051_counts.py`
 replays the census tags of R-049 to R-051, and `tests/test_r052_counts.py` those of R-052, its
-reruns and the current open lists.
+reruns and the current open lists. `lake build` in `lean/` (Lean v4.37.0, the pinned Mathlib)
+completes (4,241 jobs) with no `sorry` and only the standard axioms (`propext`, `Classical.choice`,
+`Quot.sound`) in every `#print axioms`.
