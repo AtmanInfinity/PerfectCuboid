@@ -243,6 +243,13 @@ def _f2_solve_norm_coset(
     return part, basis
 
 
+def c4_polredbest_field(pari, Fm):
+    """Return (G, g_to_fm) where G = polredbest(Fm) and G(g_to_fm) == 0 mod Fm."""
+    G, fm_to_g = pari.polredbest(Fm, 1)
+    g_to_fm = pari.lift(pari.modreverse(pari.Mod(fm_to_g, G)))
+    return G, pari.Mod(g_to_fm, Fm)
+
+
 def enumerate_v4_c8_deltas(
     pari,
     Fm,
@@ -253,20 +260,27 @@ def enumerate_v4_c8_deltas(
 ) -> list:
     """Enumerate candidate delta in L(S, 2) with N_{L/Q}(delta) == c0 mod (Q^x)^2.
 
-    Uses PARI bnfinit + bnfsunit over the degree-4 V_4 field L = Q[x]/(Fm(x)) and solves
-    the exact GF(2) norm-parity linear system so only cosets matching core(c0) are returned.
+    Uses polredbest(Fm) for compact bnfinit + bnfsunit over the degree-4 V_4 field,
+    maps generators back to Q[x]/(Fm(x)), and solves the exact GF(2) norm-parity
+    linear system so only cosets matching core(c0) are returned.
     """
-    B = pari.bnfinit(Fm, 1)
+    G, red_map = c4_polredbest_field(pari, Fm)
+    B = pari.bnfinit(G, 1)
     primes = sorted({int(p) for p in bad_primes if p > 1})
     S = []
     for p in primes:
         S.extend(pari.idealprimedec(B, p))
     su = pari.bnfsunit(B, S)
     fu = list(pari("B -> B.fu")(B))
+
+    def _to_fm(nf_elem):
+        alg = pari.nfbasistoalg(B, nf_elem)
+        return pari.Mod(pari.subst(pari.lift(alg), "x", red_map), Fm)
+
     all_gens = (
         [pari.Mod(pari(-1), Fm)]
-        + [pari.Mod(pari.nfbasistoalg(B, u), Fm) for u in fu]
-        + [pari.Mod(pari.nfbasistoalg(B, g), Fm) for g in su[0]]
+        + [_to_fm(u) for u in fu]
+        + [_to_fm(g) for g in su[0]]
     )
 
     # Collect prime basis for norm parity: -1 plus all primes dividing c0 or any generator norm
