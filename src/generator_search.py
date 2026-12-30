@@ -89,14 +89,11 @@ if not found then print "NONE"; end if;"""
 
 
 def _default_ratpoints():
-    for cand in (
-        os.environ.get("RATPOINTS"),
-        shutil.which("ratpoints"),
-        "/home/claude/ext/ratpoints/ratpoints",
-    ):
+    """ratpoints from $RATPOINTS, else from PATH; no machine-specific fallback."""
+    for cand in (os.environ.get("RATPOINTS"), shutil.which("ratpoints")):
         if cand and os.path.exists(cand):
             return cand
-    return "/home/claude/ext/ratpoints/ratpoints"
+    return "ratpoints"
 
 
 DEFAULT_RATPOINTS = _default_ratpoints()
