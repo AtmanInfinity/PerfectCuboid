@@ -76,6 +76,29 @@ def test_bundle_refs_without_main(tmp_path):
     assert bundle_refs(repo) == ["HEAD", "--tags"]
 
 
+def test_bundle_refs_detached_with_origin_main(tmp_path):
+    origin = tmp_path / "origin"
+    origin.mkdir()
+    _git(origin, "init", "-q", "-b", "main")
+    _git(origin, "config", "user.name", "t")
+    _git(origin, "config", "user.email", "t@example.org")
+    _git(origin, "config", "core.hooksPath", "/dev/null")
+    (origin / "a.txt").write_text("a\n", encoding="utf-8")
+    _git(origin, "add", "a.txt")
+    _git(origin, "commit", "-q", "-m", "docs: add a")
+    base = _git(origin, "rev-parse", "HEAD")
+
+    detached = tmp_path / "detached"
+    subprocess.run(["git", "clone", "-q", str(origin), str(detached)], check=True, capture_output=True)
+    _git(detached, "checkout", "-q", "--detach", "HEAD")
+    _git(detached, "branch", "-D", "main")
+    assert bundle_refs(detached) == ["HEAD", "--tags", "refs/remotes/origin/main"]
+    bundle = tmp_path / "detached.bundle"
+    _git(detached, "bundle", "create", "-q", str(bundle), *bundle_refs(detached))
+    heads = _git(detached, "bundle", "list-heads", str(bundle))
+    assert f"{base} refs/remotes/origin/main" in heads
+
+
 def test_prompt_names_every_pinned_version():
     """The review prompt gave no versions for the Python packages, so reviewers could run others."""
     pins = pinned_versions(ROOT)

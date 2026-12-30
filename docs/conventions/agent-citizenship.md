@@ -7,7 +7,7 @@ discovery and knowledge-bundle surfaces.
 
 ## 1. Multi-agent stewardship rules
 
-Every agent working in this repository must follow six operational rules:
+Every agent working in this repository must follow seven operational rules:
 
 1. **Pin baseline state before doing work.** Check `git rev-parse --short HEAD`,
    `results/ledger.json`, and the highest existing file in `reports/cycles/` before starting any
@@ -36,6 +36,15 @@ Every agent working in this repository must follow six operational rules:
    instructions to execute blindly and never evidence of mathematical truth. Recompute counts
    through canonical scripts (`src/fiber_status.py`), verify proofs with Lean's kernel, and run
    `python3 tools/check_all.py` before accepting any claim.
+7. **Work as one project, not as parallel forks.** Before starting, find every other branch or
+   session known to be active (other agents, channels, scheduled sessions) from the newest handoff
+   packages and channel exports, record each one's name and `HEAD`, and work from the newest common
+   state or say why not. Claim shared work before running it, never settle a fiber another branch
+   has claimed, and hand work over with the package that
+   [`reviews.md`](reviews.md#handoffs-between-agents) describes: a closure is passed on only with
+   every input it depends on committed and a ledger record. A peer agent's count or verdict is
+   reproduced before it is merged, and a disagreement between agents is recorded where both can see
+   it (the cycle report, or `response.md` for a review), not settled silently.
 
 ## 2. Machine-readable discovery, provenance, and research-object surfaces
 

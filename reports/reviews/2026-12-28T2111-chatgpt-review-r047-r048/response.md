@@ -29,3 +29,11 @@ append 0001). Filed on 2026-12-30; all 37 reviewer checksums match. The reviewer
 - **`src/t2_qc_series.py` ended with a blank line**, and **generated SVGs had trailing spaces.**
   Both fixed.
 - **`eea893d` lacks the `Assisted-by` trailer.** It is a published DOI commit and is not rewritten.
+
+## Filed twice, reconciled
+
+Google Antigravity filed this review a second time on its own branch (`b265f9f`). The two filings
+were merged on 2026-12-30: the received files are identical, this response is kept, and that
+branch's change to the log rule in [`layout.md`](../../../docs/conventions/layout.md) (run logs
+paired with committed census CSVs are tracked) settles the open point above, with the owner's
+agreement.

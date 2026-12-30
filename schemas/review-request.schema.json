@@ -10,6 +10,15 @@
     "repository": {"type": "string", "format": "uri"},
     "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
     "date": {"type": "string", "format": "date"},
+    "prepared_by": {
+      "description": "The agent that built the package, as its product shows it (docs/conventions/reviews.md).",
+      "type": "object", "required": ["product", "model", "reasoning"], "additionalProperties": false,
+      "properties": {
+        "product": {"type": "string", "minLength": 1},
+        "model": {"type": "string", "minLength": 1},
+        "reasoning": {"type": "string", "minLength": 1}
+      }
+    },
     "claims": {
       "type": "array", "minItems": 1,
       "items": {

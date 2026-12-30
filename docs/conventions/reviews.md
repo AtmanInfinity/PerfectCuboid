@@ -61,6 +61,80 @@ each append gets at least the fast checks and this verification, recorded in its
 Supporting files outside the commits are labelled in `STATE.md` as interim, gated or ungated, as
 they stand; they enter the repository only through a commit.
 
+## Handoffs between agents
+
+A handoff package passes running work from one agent to another (a new session, another product,
+or the owner's next chat). It is built like a review package and may be appended to as above. What
+follows is what a receiving agent needs, learned from the cycle-30 handoffs, where a missing item
+cost a whole reconciliation. A package without one of these items says so in its `HANDOFF.md`,
+with the reason.
+
+**Where the work stands**
+
+- The branch, its `HEAD`, `origin/main`, and the merge base with **every other branch known to be
+  active** (another agent's or a channel's), with that branch's name, `HEAD` and owner. Two agents
+  working from one base without knowing of each other is the most expensive mistake a handoff can
+  hide.
+- Whether any process is still running, and for each long run its checkpoint file and the exact
+  command that resumes it. The owner's standing stop or resume instruction, quoted with its date.
+- The census as `tools/fiber_history.py --write-open` rebuilds it on that `HEAD`, with the open
+  list's SHA-256, and the fibers it settles or reopens compared with the last package of every other
+  active branch (both lists, not only counts). Counts in `README.md` and `site/` must agree with it
+  (`tools/check_census_sync.py` passes) before a package states them.
+
+**What every closure needs**
+
+- A ledger record (or a change to one) for every result labelled `new` or `extension`, with its
+  novelty review, in the same commits as the data, never later. Counts are not stated for closures
+  that have no record.
+- Every input the closure depends on, **committed**: the source job rows with all their settings,
+  the exact command lines, the run logs, and every point used that a PARI search did not find
+  itself (a `generators_*.csv` with curve, x, y and the route that found it: tool, version, and how
+  it was reached, for example Magma through the free calculator, ratpoints with its height bound, or
+  project code at a commit). A receiving agent must be able to reproduce the closure from the
+  repository alone.
+- A label for any assumption: a result that depends on GRH, on a Magma computation, or on anything
+  else outside the code says so, and says which computation carries the assumption. A point first
+  found with Magma and then checked and saturated in PARI does not make a closure conditional, but
+  its route is recorded and Magma is cited [bosma1997].
+
+**What the package carries**
+
+- `HANDOFF.md` (the narrative above), `STATE.json` (machine-readable counts and run state),
+  `PROMPT.txt` (a ready prompt for the receiving agent), `ENVIRONMENT.txt` (toolchain versions),
+  `SHA256SUMS.txt` over every file, the repository as `.zip` and `.bundle`, the unpushed commits as
+  one `.mbox`, and every uncommitted file the work needs, each with a line on why it is not
+  committed.
+- The output of `python3 tools/check_all.py --keep-going` on that `HEAD`, and, when `lean/`
+  changed, the `lake build` log with `#print axioms` for each changed theorem and its peak memory.
+- A licence note for every external code, data or method reused (name, licence, URL), and the
+  confirmation that nothing came from an unlicensed source.
+- The producing agent's product, model and reasoning setting, as its product shows them, in
+  `HANDOFF.md` and in `review-request.json` (`prepared_by`, filled from `PREPARED_BY` by
+  `tools/make_review_package.py`).
+- No real names, computer names, user names or e-mail addresses anywhere in it.
+
+**Where it goes and how big it is**
+
+- One folder per package in the owner's private handoff store, which the owner names to each agent
+  outside the repository. The repository never names that store, its folders or its file IDs.
+- No file larger than 9 MB: a larger ZIP is split into numbered parts of at most 9 MB, with the
+  SHA-256 of each part and of the rejoined file and the command that rejoins it, so that an agent
+  with a size-limited connector can still read it. A larger single file is still allowed when the
+  owner will attach it to a chat by hand, and the package says so.
+- A channel or other agent that knows of files in that store it has not read lists them by name,
+  size and time in its own export, so the next agent knows what to ask for.
+
+**What comes back**
+
+- The receiving agent ends with a handback prompt (`HANDBACK-PROMPT.md` in the same folder, and
+  printed in full as its last message): the folder path, every file with its size and SHA-256,
+  the rejoin command for split files, what it could not provide and why, and the questions that
+  need the owner.
+- A receiving agent checks every SHA-256 before it uses a file, verifies the bundle, rebuilds the
+  census itself, and reproduces closures it takes over; it reports any file that is missing or does
+  not match.
+
 ## The prompt
 
 The request is sent with this prompt, unchanged except for the parts in angle brackets, which

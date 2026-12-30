@@ -1,6 +1,6 @@
 """Build a review package for the given ledger ids at HEAD, as docs/conventions/reviews.md describes.
 
-usage: QUESTIONS='[...]' [EXTRA_FILES=a,b] [ATTACH=x.mbox,NOTES.md] python3 tools/make_review_package.py OUT_DIR R-028 ...
+usage: QUESTIONS='[...]' [PREPARED_BY='{"product": ..., "model": ..., "reasoning": ...}'] [EXTRA_FILES=a,b] [ATTACH=x.mbox,NOTES.md] python3 tools/make_review_package.py OUT_DIR R-028 ...
 
 Writes OUT_DIR/review-package-<UTC time>/ and its .zip: review-request.json (validated against
 schemas/review-request.schema.json), PROMPT.txt (the prompt in reviews.md, filled in, with the versions read from the pin files), both schemas,
@@ -105,6 +105,8 @@ def main(out_dir, ids):
     req = {"repository": URL, "commit": sha, "date": time.strftime("%Y-%m-%d", time.gmtime()), "claims": claims,
            "files": [{"path": p, "sha256": sha256(p)} for p in sorted(files)],
            "questions": json.loads(os.environ["QUESTIONS"])}
+    if os.environ.get("PREPARED_BY"):     # {"product", "model", "reasoning"} of the agent building the package
+        req["prepared_by"] = json.loads(os.environ["PREPARED_BY"])
     jsonschema.validate(req, json.loads((REPO / "schemas/review-request.schema.json").read_text(encoding="utf-8")))
     (out / "review-request.json").write_text(json.dumps(req, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     md = (REPO / "docs/conventions/reviews.md").read_text(encoding="utf-8")

@@ -54,6 +54,14 @@ def test_build_graph_funnel_lineage_and_rank(tmp_path: Path) -> None:
         assert scores == sorted(scores, reverse=True)
         # Uses measured qc_runs runtimes rather than flat 10.0s default
         assert any(row["est_seconds"] != 10.0 for row in r1)
+        assert "pair_has_rank1" in r1[0]
+        assert "best_pair_cond_digits" in r1[0]
+
+        triage = mg.compute_triage(conn)
+        assert "open_by_band" in triage
+        assert "still_open_near_misses" in triage
+        assert "recommended_commands" in triage
+        assert len(triage["open_by_band"]) > 0
 
         out_csv = tmp_path / "ranked.csv"
         mg._write_mn_csv(out_csv, r1)

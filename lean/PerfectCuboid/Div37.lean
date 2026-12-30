@@ -18,13 +18,247 @@ theorem sq_zero_mod37 (n : Nat) (h : n^2 % 37 = 0) : 37 ∣ n := by
   have key : ∀ m, m < 37 → m^2 % 37 = 0 → m = 0 := by decide
   exact Nat.dvd_of_mod_eq_zero (key _ (Nat.mod_lt _ (by decide)) h)
 
+private def Mod37Claim (x y z : Fin 37) : Prop :=
+    ((x.val^2 + y.val^2) % 37 = 0 ∨ (x.val^2 + y.val^2) % 37 = 1 ∨ (x.val^2 + y.val^2) % 37 = 3 ∨ (x.val^2 + y.val^2) % 37 = 4 ∨ (x.val^2 + y.val^2) % 37 = 7 ∨ (x.val^2 + y.val^2) % 37 = 9 ∨ (x.val^2 + y.val^2) % 37 = 10 ∨ (x.val^2 + y.val^2) % 37 = 11 ∨ (x.val^2 + y.val^2) % 37 = 12 ∨ (x.val^2 + y.val^2) % 37 = 16 ∨ (x.val^2 + y.val^2) % 37 = 21 ∨ (x.val^2 + y.val^2) % 37 = 25 ∨ (x.val^2 + y.val^2) % 37 = 26 ∨ (x.val^2 + y.val^2) % 37 = 27 ∨ (x.val^2 + y.val^2) % 37 = 28 ∨ (x.val^2 + y.val^2) % 37 = 30 ∨ (x.val^2 + y.val^2) % 37 = 33 ∨ (x.val^2 + y.val^2) % 37 = 34 ∨ (x.val^2 + y.val^2) % 37 = 36) →
+    ((x.val^2 + z.val^2) % 37 = 0 ∨ (x.val^2 + z.val^2) % 37 = 1 ∨ (x.val^2 + z.val^2) % 37 = 3 ∨ (x.val^2 + z.val^2) % 37 = 4 ∨ (x.val^2 + z.val^2) % 37 = 7 ∨ (x.val^2 + z.val^2) % 37 = 9 ∨ (x.val^2 + z.val^2) % 37 = 10 ∨ (x.val^2 + z.val^2) % 37 = 11 ∨ (x.val^2 + z.val^2) % 37 = 12 ∨ (x.val^2 + z.val^2) % 37 = 16 ∨ (x.val^2 + z.val^2) % 37 = 21 ∨ (x.val^2 + z.val^2) % 37 = 25 ∨ (x.val^2 + z.val^2) % 37 = 26 ∨ (x.val^2 + z.val^2) % 37 = 27 ∨ (x.val^2 + z.val^2) % 37 = 28 ∨ (x.val^2 + z.val^2) % 37 = 30 ∨ (x.val^2 + z.val^2) % 37 = 33 ∨ (x.val^2 + z.val^2) % 37 = 34 ∨ (x.val^2 + z.val^2) % 37 = 36) →
+    ((y.val^2 + z.val^2) % 37 = 0 ∨ (y.val^2 + z.val^2) % 37 = 1 ∨ (y.val^2 + z.val^2) % 37 = 3 ∨ (y.val^2 + z.val^2) % 37 = 4 ∨ (y.val^2 + z.val^2) % 37 = 7 ∨ (y.val^2 + z.val^2) % 37 = 9 ∨ (y.val^2 + z.val^2) % 37 = 10 ∨ (y.val^2 + z.val^2) % 37 = 11 ∨ (y.val^2 + z.val^2) % 37 = 12 ∨ (y.val^2 + z.val^2) % 37 = 16 ∨ (y.val^2 + z.val^2) % 37 = 21 ∨ (y.val^2 + z.val^2) % 37 = 25 ∨ (y.val^2 + z.val^2) % 37 = 26 ∨ (y.val^2 + z.val^2) % 37 = 27 ∨ (y.val^2 + z.val^2) % 37 = 28 ∨ (y.val^2 + z.val^2) % 37 = 30 ∨ (y.val^2 + z.val^2) % 37 = 33 ∨ (y.val^2 + z.val^2) % 37 = 34 ∨ (y.val^2 + z.val^2) % 37 = 36) →
+    ((x.val^2 + y.val^2 + z.val^2) % 37 = 0 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 1 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 3 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 4 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 7 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 9 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 10 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 11 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 12 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 16 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 21 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 25 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 26 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 27 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 28 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 30 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 33 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 34 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 36) →
+    x.val = 0 ∨ y.val = 0 ∨ z.val = 0 ∨ (x.val^2 + y.val^2) % 37 = 0 ∨ (x.val^2 + z.val^2) % 37 = 0 ∨ (y.val^2 + z.val^2) % 37 = 0 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 0
+
+private theorem mod37_case_0 : ∀ y z : Fin 37, Mod37Claim ⟨0, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_1 : ∀ y z : Fin 37, Mod37Claim ⟨1, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_2 : ∀ y z : Fin 37, Mod37Claim ⟨2, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_3 : ∀ y z : Fin 37, Mod37Claim ⟨3, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_4 : ∀ y z : Fin 37, Mod37Claim ⟨4, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_5 : ∀ y z : Fin 37, Mod37Claim ⟨5, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_6 : ∀ y z : Fin 37, Mod37Claim ⟨6, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_7 : ∀ y z : Fin 37, Mod37Claim ⟨7, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_8 : ∀ y z : Fin 37, Mod37Claim ⟨8, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_9 : ∀ y z : Fin 37, Mod37Claim ⟨9, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_10 : ∀ y z : Fin 37, Mod37Claim ⟨10, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_11 : ∀ y z : Fin 37, Mod37Claim ⟨11, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_12 : ∀ y z : Fin 37, Mod37Claim ⟨12, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_13 : ∀ y z : Fin 37, Mod37Claim ⟨13, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_14 : ∀ y z : Fin 37, Mod37Claim ⟨14, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_15 : ∀ y z : Fin 37, Mod37Claim ⟨15, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_16 : ∀ y z : Fin 37, Mod37Claim ⟨16, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_17 : ∀ y z : Fin 37, Mod37Claim ⟨17, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_18 : ∀ y z : Fin 37, Mod37Claim ⟨18, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_19 : ∀ y z : Fin 37, Mod37Claim ⟨19, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_20 : ∀ y z : Fin 37, Mod37Claim ⟨20, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_21 : ∀ y z : Fin 37, Mod37Claim ⟨21, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_22 : ∀ y z : Fin 37, Mod37Claim ⟨22, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_23 : ∀ y z : Fin 37, Mod37Claim ⟨23, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_24 : ∀ y z : Fin 37, Mod37Claim ⟨24, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_25 : ∀ y z : Fin 37, Mod37Claim ⟨25, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_26 : ∀ y z : Fin 37, Mod37Claim ⟨26, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_27 : ∀ y z : Fin 37, Mod37Claim ⟨27, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_28 : ∀ y z : Fin 37, Mod37Claim ⟨28, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_29 : ∀ y z : Fin 37, Mod37Claim ⟨29, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_30 : ∀ y z : Fin 37, Mod37Claim ⟨30, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_31 : ∀ y z : Fin 37, Mod37Claim ⟨31, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_32 : ∀ y z : Fin 37, Mod37Claim ⟨32, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_33 : ∀ y z : Fin 37, Mod37Claim ⟨33, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_34 : ∀ y z : Fin 37, Mod37Claim ⟨34, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_35 : ∀ y z : Fin 37, Mod37Claim ⟨35, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
+private theorem mod37_case_36 : ∀ y z : Fin 37, Mod37Claim ⟨36, by decide⟩ y z := by
+  unfold Mod37Claim
+  decide +kernel
+
 theorem local_mod37 : ∀ x y z : Fin 37,
     ((x.val^2 + y.val^2) % 37 = 0 ∨ (x.val^2 + y.val^2) % 37 = 1 ∨ (x.val^2 + y.val^2) % 37 = 3 ∨ (x.val^2 + y.val^2) % 37 = 4 ∨ (x.val^2 + y.val^2) % 37 = 7 ∨ (x.val^2 + y.val^2) % 37 = 9 ∨ (x.val^2 + y.val^2) % 37 = 10 ∨ (x.val^2 + y.val^2) % 37 = 11 ∨ (x.val^2 + y.val^2) % 37 = 12 ∨ (x.val^2 + y.val^2) % 37 = 16 ∨ (x.val^2 + y.val^2) % 37 = 21 ∨ (x.val^2 + y.val^2) % 37 = 25 ∨ (x.val^2 + y.val^2) % 37 = 26 ∨ (x.val^2 + y.val^2) % 37 = 27 ∨ (x.val^2 + y.val^2) % 37 = 28 ∨ (x.val^2 + y.val^2) % 37 = 30 ∨ (x.val^2 + y.val^2) % 37 = 33 ∨ (x.val^2 + y.val^2) % 37 = 34 ∨ (x.val^2 + y.val^2) % 37 = 36) →
     ((x.val^2 + z.val^2) % 37 = 0 ∨ (x.val^2 + z.val^2) % 37 = 1 ∨ (x.val^2 + z.val^2) % 37 = 3 ∨ (x.val^2 + z.val^2) % 37 = 4 ∨ (x.val^2 + z.val^2) % 37 = 7 ∨ (x.val^2 + z.val^2) % 37 = 9 ∨ (x.val^2 + z.val^2) % 37 = 10 ∨ (x.val^2 + z.val^2) % 37 = 11 ∨ (x.val^2 + z.val^2) % 37 = 12 ∨ (x.val^2 + z.val^2) % 37 = 16 ∨ (x.val^2 + z.val^2) % 37 = 21 ∨ (x.val^2 + z.val^2) % 37 = 25 ∨ (x.val^2 + z.val^2) % 37 = 26 ∨ (x.val^2 + z.val^2) % 37 = 27 ∨ (x.val^2 + z.val^2) % 37 = 28 ∨ (x.val^2 + z.val^2) % 37 = 30 ∨ (x.val^2 + z.val^2) % 37 = 33 ∨ (x.val^2 + z.val^2) % 37 = 34 ∨ (x.val^2 + z.val^2) % 37 = 36) →
     ((y.val^2 + z.val^2) % 37 = 0 ∨ (y.val^2 + z.val^2) % 37 = 1 ∨ (y.val^2 + z.val^2) % 37 = 3 ∨ (y.val^2 + z.val^2) % 37 = 4 ∨ (y.val^2 + z.val^2) % 37 = 7 ∨ (y.val^2 + z.val^2) % 37 = 9 ∨ (y.val^2 + z.val^2) % 37 = 10 ∨ (y.val^2 + z.val^2) % 37 = 11 ∨ (y.val^2 + z.val^2) % 37 = 12 ∨ (y.val^2 + z.val^2) % 37 = 16 ∨ (y.val^2 + z.val^2) % 37 = 21 ∨ (y.val^2 + z.val^2) % 37 = 25 ∨ (y.val^2 + z.val^2) % 37 = 26 ∨ (y.val^2 + z.val^2) % 37 = 27 ∨ (y.val^2 + z.val^2) % 37 = 28 ∨ (y.val^2 + z.val^2) % 37 = 30 ∨ (y.val^2 + z.val^2) % 37 = 33 ∨ (y.val^2 + z.val^2) % 37 = 34 ∨ (y.val^2 + z.val^2) % 37 = 36) →
     ((x.val^2 + y.val^2 + z.val^2) % 37 = 0 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 1 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 3 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 4 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 7 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 9 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 10 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 11 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 12 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 16 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 21 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 25 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 26 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 27 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 28 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 30 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 33 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 34 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 36) →
     x.val = 0 ∨ y.val = 0 ∨ z.val = 0 ∨ (x.val^2 + y.val^2) % 37 = 0 ∨ (x.val^2 + z.val^2) % 37 = 0 ∨ (y.val^2 + z.val^2) % 37 = 0 ∨ (x.val^2 + y.val^2 + z.val^2) % 37 = 0 := by
-  decide +kernel
+  intro x
+  change ∀ y z : Fin 37, Mod37Claim x y z
+  rcases x with ⟨n, hn⟩
+  have h : n = 0 ∨ n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 4 ∨ n = 5 ∨ n = 6 ∨ n = 7 ∨ n = 8 ∨ n = 9 ∨ n = 10 ∨ n = 11 ∨ n = 12 ∨ n = 13 ∨ n = 14 ∨ n = 15 ∨ n = 16 ∨ n = 17 ∨ n = 18 ∨ n = 19 ∨ n = 20 ∨ n = 21 ∨ n = 22 ∨ n = 23 ∨ n = 24 ∨ n = 25 ∨ n = 26 ∨ n = 27 ∨ n = 28 ∨ n = 29 ∨ n = 30 ∨ n = 31 ∨ n = 32 ∨ n = 33 ∨ n = 34 ∨ n = 35 ∨ n = 36 := by omega
+  rcases h with h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h
+  · subst n
+    exact mod37_case_0
+  · subst n
+    exact mod37_case_1
+  · subst n
+    exact mod37_case_2
+  · subst n
+    exact mod37_case_3
+  · subst n
+    exact mod37_case_4
+  · subst n
+    exact mod37_case_5
+  · subst n
+    exact mod37_case_6
+  · subst n
+    exact mod37_case_7
+  · subst n
+    exact mod37_case_8
+  · subst n
+    exact mod37_case_9
+  · subst n
+    exact mod37_case_10
+  · subst n
+    exact mod37_case_11
+  · subst n
+    exact mod37_case_12
+  · subst n
+    exact mod37_case_13
+  · subst n
+    exact mod37_case_14
+  · subst n
+    exact mod37_case_15
+  · subst n
+    exact mod37_case_16
+  · subst n
+    exact mod37_case_17
+  · subst n
+    exact mod37_case_18
+  · subst n
+    exact mod37_case_19
+  · subst n
+    exact mod37_case_20
+  · subst n
+    exact mod37_case_21
+  · subst n
+    exact mod37_case_22
+  · subst n
+    exact mod37_case_23
+  · subst n
+    exact mod37_case_24
+  · subst n
+    exact mod37_case_25
+  · subst n
+    exact mod37_case_26
+  · subst n
+    exact mod37_case_27
+  · subst n
+    exact mod37_case_28
+  · subst n
+    exact mod37_case_29
+  · subst n
+    exact mod37_case_30
+  · subst n
+    exact mod37_case_31
+  · subst n
+    exact mod37_case_32
+  · subst n
+    exact mod37_case_33
+  · subst n
+    exact mod37_case_34
+  · subst n
+    exact mod37_case_35
+  · subst n
+    exact mod37_case_36
+
 
 theorem cuboid_dvd_37 {a b c d e f g : Nat} (h : IsPerfectCuboid a b c d e f g) :
     37 ∣ a ∨ 37 ∣ b ∨ 37 ∣ c ∨ 37 ∣ d ∨ 37 ∣ e ∨ 37 ∣ f ∨ 37 ∣ g := by
