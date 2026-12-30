@@ -1,0 +1,2 @@
+m,n,family,p,prec,terms,sat_B,effort,ell_max,M1,M2,candidates_old,candidates,same_as_old,final_surv,seconds,excluded,note
+267,200,X_pm,11,14,18,500,1,100001,242,242,,992,,0,5.2,True,
