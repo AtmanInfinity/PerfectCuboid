@@ -147,3 +147,19 @@ def test_iter_c4_candidates_deduplicates_involutions() -> None:
             if count >= 200:
                 break
         assert count > 0
+
+
+def test_dual_2isogeny_c4_rescues_231_200() -> None:
+    """Dual 2-isogeny Pass 0 rescues (231,200) (d3 != 1) in < 2s vs Magma 181.3s."""
+    from fiber_curves import new_pari
+
+    pari = new_pari()
+    curve_str = "1 0 0 -1963813061695766980 212911298495770461205414400"
+    a, b = fds._short_weierstrass_to_2tors(pari, curve_str)
+    s1, s2 = fc4.split_square_roots(a, b)
+    pt = fc4.search_dual_c4_2isogeny(pari, a, b, s1, s2, bound=100000, max_seconds=5.0)
+    assert pt is not None
+    assert pt.cs == (1, 1, 0, 0)
+    assert fds.verify_point_on_curve(a, b, pt.x, pt.y)
+    assert fds.is_infinite_order(pari, a, b, pt.x, pt.y)
+

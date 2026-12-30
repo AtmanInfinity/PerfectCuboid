@@ -366,6 +366,69 @@ def _d3_eq_1_cosets(e1: int, e2: int) -> list[int]:
     return sorted(d_set)
 
 
+def search_dual_c4_2isogeny(
+    pari,
+    a: int,
+    b: int,
+    s1: int,
+    s2: int,
+    *,
+    bound: int = 100000,
+    ratpoints: Path = DEFAULT_RATPOINTS,
+    max_seconds: float = 5.0,
+) -> C4FoundPoint | None:
+    """Fast (~0.5-1.5s) dual 2-isogeny search on E': Y^2 = X(X + (s1-s2)^2)(X + (s1+s2)^2).
+
+    Every point P in E(Q) maps under phi : E -> E' (kernel <(0,0)>) to X' = (y/x)^2 = (u/v)^2,
+    so u^2 + (s1-s2)^2*v^2 = d*t1^2 and u^2 + (s1+s2)^2*v^2 = d*t2^2 for a positive squarefree
+    divisor d | 4*s1*s2. Each hit maps back to E(Q) via the dual 2-isogeny phi_hat.
+    """
+    t0 = time.time()
+    a1_p, a2_p = s1 - s2, s1 + s2
+    b_p = a1_p * a1_p * a2_p * a2_p
+    ps = sorted(set(prime_factors(2 * s1 * s2)))
+    if len(ps) > 8:
+        ps = ps[:8]
+    places = sorted(set([2] + ps + prime_factors(a1_p) + prime_factors(a2_p)))
+    d_list = _squarefree_divisors_of_primes(ps)
+    tested = 0
+    for d in d_list:
+        rem = max_seconds - (time.time() - t0)
+        if rem <= 0:
+            break
+        if not _conic_locally_soluble(1, a1_p * a1_p, d, places, pari):
+            continue
+        if not _conic_locally_soluble(1, a2_p * a2_p, d, places, pari):
+            continue
+        tested += 1
+        par = parametrize_conic_abc(1, 0, a1_p * a1_p, pari, D=d)
+        if par is None:
+            continue
+        f, gq, _h = _lll_reduce_bqf_triple(par[0], par[1], par[2], pari)
+        f2, g2 = _bqf_square(f), _bqf_square(gq)
+        coeffs = _strip_square_content([d * (f2[i] + a2_p * a2_p * g2[i]) for i in range(5)], pari=pari)
+        hits = _ratpoints_quartic(tuple(coeffs), bound, ratpoints, timeout=min(rem, 2.0))  # type: ignore[arg-type]
+        for al, be, _w in hits:
+            u = bqf_eval(f, al, be)
+            v = bqf_eval(gq, al, be)
+            if u == 0 or v == 0:
+                continue
+            Xp = Fraction(u * u, v * v)
+            Yp2 = Xp * (Xp + a1_p * a1_p) * (Xp + a2_p * a2_p)
+            rn, rd = isqrt(Yp2.numerator), isqrt(Yp2.denominator)
+            if rn * rn != Yp2.numerator or rd * rd != Yp2.denominator:
+                continue
+            Yp = Fraction(rn, rd)
+            x = (Yp * Yp) / (4 * Xp * Xp)
+            y = (Yp * (b_p - Xp * Xp)) / (8 * Xp * Xp)
+            if verify_point_on_curve(a, b, x, y) and is_infinite_order(pari, a, b, x, y):
+                return C4FoundPoint(
+                    x=x, y=y, cs=(d, d, 0, 0), alpha=al, beta=be,
+                    seconds=round(time.time() - t0, 3), tested_tuples=tested,
+                )
+    return None
+
+
 def search_c4_split_square(
     pari,
     a: int,
@@ -378,6 +441,7 @@ def search_c4_split_square(
     include_signs: bool = False,
     processes: int = 1,
     batch_size: int = 16,
+    try_dual_2isog: bool = True,
 ) -> C4FoundPoint | None:
     """Blind clean-room C_4 generator search for y^2 = x(x - s1^2)(x - s2^2)."""
     t0 = time.time()
@@ -385,6 +449,14 @@ def search_c4_split_square(
     if roots is None:
         return None
     s1, s2 = roots
+    if try_dual_2isog:
+        dual_hit = search_dual_c4_2isogeny(
+            pari, a, b, s1, s2,
+            bound=min(bound, 200000), ratpoints=ratpoints,
+            max_seconds=min(max_seconds * 0.25, 5.0),
+        )
+        if dual_hit is not None:
+            return dual_hit
     e1, e2 = s1 * s1, s2 * s2
     d_cosets = _d3_eq_1_cosets(e1, e2)
     if not d_cosets:
