@@ -47,3 +47,17 @@ def test_audit_challenge_flags_nonstandard_axiom(tmp_path: Path) -> None:
     info_bad = lec.audit_challenge(bad)
     assert info_bad["ok"] is False
     assert info_bad["non_standard_axioms"] == ["fake_ax"]
+
+
+def test_audit_is_not_a_proof_gate_and_solution_mode_rejects_sorry(tmp_path: Path) -> None:
+    f = tmp_path / "T.lean"
+    f.write_text("theorem t : False := by sorry\n", encoding="utf-8")
+    challenge = lec.audit_challenge(f)
+    assert challenge["sorry_count"] == 1 and challenge["proof_gate"] is False
+    assert challenge["ok"] is True                    # a challenge states its theorem with sorry
+    solution = lec.audit_challenge(f, solution=True)
+    assert solution["ok"] is False                    # a solution may not
+    assert lec.main(["audit", "--solution", str(f)]) == 1
+    g = tmp_path / "A.lean"
+    g.write_text("theorem t : True := by admit\n", encoding="utf-8")
+    assert lec.audit_challenge(g, solution=True)["ok"] is False

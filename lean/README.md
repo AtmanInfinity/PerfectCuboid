@@ -46,3 +46,9 @@ When packaging standalone theorems from `PerfectCuboid/` for independent externa
 2. **Export on a build machine:** Build the proof module and emit a self-contained export via `lake env lean4export <Module> -- <names>` (with `LEAN_ABORT_ON_PANIC=1`).
 3. **Pin SHA-256 hashes:** Record `SHA256SUMS` covering `Challenge.lean`, `comparator.json`, `lean-toolchain`, `lake-manifest.json`, and the solution export.
 4. **Check on a fresh isolated environment:** Verify the hashes, rebuild `Challenge.lean` from source (no shared cache, network cut), export it, and run `lake comparator --config comparator.json --challenge-from-export <challenge.ndjson> --solution-from-export <solution.ndjson>` plus at least one independent kernel checker (`leanchecker-paranoid`, `nanoda`, or `con-leche`).
+
+`tools/lean_export_check.py` writes and verifies the `SHA256SUMS` of step 3. Its `audit` command is a
+text scan, not a proof gate: a challenge file passes with its `sorry` placeholders, and
+`audit --solution` also fails on any `sorry` or `admit`. A proof is accepted only by step 4 and by
+`#print axioms` on each named theorem showing exactly `propext`, `Classical.choice` and
+`Quot.sound`.

@@ -11,6 +11,12 @@ Subcommands:
     verify   <dir>              Verify every entry in <dir>/SHA256SUMS matches disk.
     audit    <challenge.lean>   Check a Challenge.lean file for permitted structure
                                 (line count, sorry count, axiom declarations).
+    audit --solution <file>     The same, and also fail on any sorry or admit.
+
+The audit is a text scan, not a proof gate: a challenge file states its theorems with `sorry` on
+purpose, so it can pass with sorries. A proof is accepted only when the solution module builds,
+the comparator matches it to the challenge, and `#print axioms` on each named theorem shows only
+propext, Classical.choice and Quot.sound (lean/README.md).
 """
 from __future__ import annotations
 
@@ -71,11 +77,14 @@ def verify_manifest(base_dir: Path) -> tuple[int, list[str]]:
     return checked, errors
 
 
-def audit_challenge(path: Path) -> dict[str, object]:
-    """Summarize size, sorry occurrences, and axiom declarations in a Lean file."""
+def audit_challenge(path: Path, *, solution: bool = False) -> dict[str, object]:
+    """Summarize size, sorry occurrences, and axiom declarations in a Lean file.
+
+    With ``solution=True`` a sorry or admit also fails the audit. Either way this is a scan,
+    not a proof check (see the module docstring)."""
     text = path.read_text(encoding="utf-8")
     lines = text.splitlines()
-    sorry_count = len(re.findall(r"\bsorry\b", text))
+    sorry_count = len(re.findall(r"\b(?:sorry|admit)\b", text))
     axiom_decls = re.findall(r"^\s*axiom\s+([A-Za-z0-9_'.]+)", text, flags=re.MULTILINE)
     non_standard = [ax for ax in axiom_decls if ax not in PERMITTED_AXIOMS]
     return {
@@ -85,7 +94,9 @@ def audit_challenge(path: Path) -> dict[str, object]:
         "sorry_count": sorry_count,
         "axiom_decls": axiom_decls,
         "non_standard_axioms": non_standard,
-        "ok": len(non_standard) == 0,
+        "kind": "solution" if solution else "challenge",
+        "proof_gate": False,
+        "ok": len(non_standard) == 0 and (sorry_count == 0 or not solution),
     }
 
 
@@ -102,6 +113,7 @@ def main(argv: list[str] | None = None) -> int:
 
     p_aud = sub.add_parser("audit", help="Audit a Challenge.lean file")
     p_aud.add_argument("file", type=Path)
+    p_aud.add_argument("--solution", action="store_true", help="also fail on any sorry or admit")
 
     args = ap.parse_args(argv)
     if args.cmd == "manifest":
@@ -116,7 +128,7 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         print(f"OK: verified {checked} file(s)")
         return 0
-    info = audit_challenge(args.file)
+    info = audit_challenge(args.file, solution=args.solution)
     print(json.dumps(info, indent=2))
     return 0 if info["ok"] else 1
 
