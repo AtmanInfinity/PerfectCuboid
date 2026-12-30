@@ -13,11 +13,25 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 - Cycle 30 (interim; `reports/cycles/cycle-30.md`): `R-047` (every fiber with m ≤ 100 re-proved),
   `R-048` (310 fibers rerun with proved t2 / cross root counts, and `(246, 161)` by H-QC), `R-049`
   (269 fibers by covering QC), `R-050` (113 fibers by rank 0 of `E_VW` through its isogeny class or a
-  certified L-value) and `R-051` (`(248, 153)` and `(199, 44)`), with novelty reviews. Census:
-  `2–100` 2,040 / 2,040, `101–200` 6,049 / 6,116, `201–300` 9,914 / 10,125; 278 open, none
-  conditional.
+  certified L-value), `R-051` (`(248, 153)` and `(199, 44)`) and `R-052` (56 fibers by proved
+  covering and cross QC with generators first found through the Magma calculator and checked in
+  PARI), with novelty reviews. Census: `2–100` 2,040 / 2,040, `101–200` 6,075 / 6,116, `201–300`
+  9,944 / 10,125; 222 open, none conditional.
+- The Google Antigravity branch of cycle 30 (`b265f9f`) is joined: its 56 closures (with the
+  generators, job rows, local-set and q = 2 checks they lacked), the clean-room 4-descent and C_8
+  quadric search side developments (`src/fisher_*`, `src/qi_*`), `tools/magma_qc_watcher.py`,
+  `tools/shared_queue.py`, `tools/lean_export_check.py`, the C_4 benchmark suite
+  (`data/benchmarks/`) and a reproducer of a cypari2 `idealred` double free.
+- `src/quadric_intersection.py`: minimisation and reduction of 4-coverings after [cfs2010].
+- `src/qi_point_search.py` builds its C sieve (`src/qi_search_c.c`) into the user's cache folder
+  instead of expecting a prebuilt `/tmp/qi_search_c`; tests that need ratpoints are skipped where
+  it is not installed.
+- Handoffs between agents (`docs/conventions/reviews.md`) and rule 7 of
+  `docs/conventions/agent-citizenship.md` (one project, not parallel forks); review requests may
+  name the agent that built them (`prepared_by`).
 - `data/census/open_fibers_m251_300.csv`; the earlier open lists are kept as
-  `data/census/jobs/undecided_after_r034_*`, `_r042_*` and `_r045_*`.
+  `data/census/jobs/undecided_after_r034_*`, `_r042_*`, `_r045_*` and `_r051_*`.
+- The bibliography entry `kraitchik1945` (the R-005 source), from the joined branch.
 - Five returned reviews filed under `reports/reviews/` with responses, and their verdicts in the
   ledger.
 - External-package audit against `58ea256` (`reports/literature/2026-12-28-external-package-audit.md`)
@@ -42,6 +56,10 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 
 ### Fixed
 
+- `lean/PerfectCuboid/Div37.lean` is split into per-residue lemmas, so it builds in under 1 GB
+  (63 s on Lean v4.37.0, standard axioms only).
+- `rathbun2001` has the right title (the rational cuboid table of Kraitchik).
+- Run logs paired with committed census CSVs are tracked (`docs/conventions/layout.md`).
 - The current open lists (`data/census/open_fibers_*.csv`, `not_reproved_m2_100.csv`) are rebuilt
   from the census; they had not changed since `R-034`, `R-042` and `R-045`.
 - `data/datapackage.json` describes every tracked data file (62 had no entry).

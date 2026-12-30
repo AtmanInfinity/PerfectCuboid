@@ -155,3 +155,8 @@ and the review or note that uses it. Sources go in `references.bib`.
 - Searched: OpenAlex for works from 2026-12-26 on, five wordings ("perfect cuboid"; "Euler brick" with elliptic curve, rational points or isogeny; perfect cuboid or perfect box with fiber/fibre/census/Chabauty; "rational cuboid" with elliptic curve, descent or L-function; "perfect Euler brick"), 4 works; general web search for December 2026 preprints.
 - New since the last review: Ercan (Hexagon 2612.10202, 2026-12-28; cuboids over biquadratic fields, Hasse-principle failures; no rational fiber excluded).
 - Verdict: R-049, R-050, R-051 extension (no per-fiber exclusions with m > 100 found besides this project's). Used in `2026-12-30-novelty-review-r049-r051.md`.
+
+## 2026-12-30 — Novelty review of R-052
+- Searched: OpenAlex, works of 2026 newest first, five wordings ("perfect cuboid"; "Euler brick" with elliptic, Chabauty, fiber or fibre; "perfect Euler brick"; "rational cuboid" with elliptic, descent or Chabauty; perfect box or perfect cuboid with census, fiber, fibre or master tuple), 87 works.
+- New since the review of R-049 to R-051 (same day): nothing.
+- Verdict: R-052 extension. Used in `2026-12-30-novelty-review-r052.md`.

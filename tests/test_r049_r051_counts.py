@@ -22,18 +22,24 @@ def _status():
         return out
 
 
+R052_BATCHES = ("c30h_", "c30i_", "c30j_", "c30k_")    # the closures of R-052, recorded later
+
+
 def _fibers(pattern, key, base=CENSUS):
     out = set()
     for path in sorted(base.glob(pattern)):
+        if any(b in path.name for b in R052_BATCHES):
+            continue
         with open(path, newline="") as f:
             out |= {(int(r["m"]), int(r["n"])) for r in csv.DictReader(f) if r.get(key) == "True"}
     return out
 
 
 def _open_lists():
+    """The open lists as R-051 left them (kept under jobs/ once R-052 settled more)."""
     out = set()
-    for name in ("open_fibers_m101_150.csv", "open_fibers_m151_250.csv", "open_fibers_m251_300.csv",
-                 "not_reproved_m2_100.csv"):
+    for name in ("open_fibers_m101_150.csv", "jobs/undecided_after_r051_m151_250.csv",
+                 "jobs/undecided_after_r051_m251_300.csv", "not_reproved_m2_100.csv"):
         with open(CENSUS / name, newline="") as f:
             out |= {(int(r["m"]), int(r["n"])) for r in csv.DictReader(f)}
     return out
@@ -77,6 +83,7 @@ def test_r051_single_exclusions():
 def test_census_and_open_lists_after_r051():
     st = _status()
     open_now = {k for k, v in st.items() if not v}
-    assert len(st) == 18281 and len(open_now) == 278
-    assert open_now == _open_lists()
-    assert not [k for k in open_now if k[0] <= 100]
+    r051 = _open_lists()
+    assert len(st) == 18281 and len(r051) == 278
+    assert open_now <= r051 and len(r051 - open_now) == 56     # R-052 settled 56 of them
+    assert not [k for k in r051 if k[0] <= 100]

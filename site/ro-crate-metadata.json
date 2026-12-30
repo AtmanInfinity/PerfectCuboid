@@ -1079,6 +1079,84 @@
           "@id": "data/census/open_fibers_m251_300.csv"
         },
         {
+          "@id": "data/benchmarks/c4_split_square_suite.json"
+        },
+        {
+          "@id": "data/census/covering_qc_localsets_c30h_186_29_m151_200.jsonl"
+        },
+        {
+          "@id": "data/census/covering_qc_localsets_c30i_m151_200.jsonl"
+        },
+        {
+          "@id": "data/census/covering_qc_localsets_c30j_m151_200.jsonl"
+        },
+        {
+          "@id": "data/census/covering_qc_localsets_c30k_m151_200.jsonl"
+        },
+        {
+          "@id": "data/census/covering_qc_localsets_c30k_m201_250.jsonl"
+        },
+        {
+          "@id": "data/census/covering_qc_localsets_c30k_m251_300.jsonl"
+        },
+        {
+          "@id": "data/census/covering_qc_proved_c30h_186_29_m151_200.csv"
+        },
+        {
+          "@id": "data/census/covering_qc_proved_c30i_m151_200.csv"
+        },
+        {
+          "@id": "data/census/covering_qc_proved_c30j_m151_200.csv"
+        },
+        {
+          "@id": "data/census/covering_qc_proved_c30k_m151_200.csv"
+        },
+        {
+          "@id": "data/census/covering_qc_proved_c30k_m201_250.csv"
+        },
+        {
+          "@id": "data/census/covering_qc_proved_c30k_m251_300.csv"
+        },
+        {
+          "@id": "data/census/covering_qc_q2_c30h_186_29_m151_200.jsonl"
+        },
+        {
+          "@id": "data/census/covering_qc_q2_c30i_m151_200.jsonl"
+        },
+        {
+          "@id": "data/census/covering_qc_q2_c30j_m151_200.jsonl"
+        },
+        {
+          "@id": "data/census/covering_qc_q2_c30k_m151_200.jsonl"
+        },
+        {
+          "@id": "data/census/covering_qc_q2_c30k_m201_250.jsonl"
+        },
+        {
+          "@id": "data/census/covering_qc_q2_c30k_m251_300.jsonl"
+        },
+        {
+          "@id": "data/census/cross_qc_proved_c30k_m201_300.csv"
+        },
+        {
+          "@id": "data/census/generators_c30k_m151_300.csv"
+        },
+        {
+          "@id": "data/census/jobs/covering_qc_c30k_jobs_m151_300.csv"
+        },
+        {
+          "@id": "data/census/jobs/rerun_c30k_covering_m151_300.csv"
+        },
+        {
+          "@id": "data/census/jobs/rerun_c30k_cross_m201_300.csv"
+        },
+        {
+          "@id": "data/census/jobs/undecided_after_r051_m151_250.csv"
+        },
+        {
+          "@id": "data/census/jobs/undecided_after_r051_m251_300.csv"
+        },
+        {
           "@id": "src/fiber_status.py"
         },
         {
@@ -1130,19 +1208,19 @@
       "@id": "results/ledger.json",
       "@type": "File",
       "name": "PerfectCuboid Results Ledger",
-      "description": "Authoritative ledger of 51 verified results (R-001–R-051).",
+      "description": "Authoritative ledger of 52 verified results (R-001–R-052).",
       "encodingFormat": "application/json",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/results/ledger.json",
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "ba2378e5c580f4335edb92375a2690dd9529bc95783849eccfb63b790d441f6d"
+      "sha256": "49d419e3a8c505548ad52ba05a8647182b850f56f375ef524b2d5a5a351b4b8c"
     },
     {
       "@id": "data/datapackage.json",
       "@type": "File",
       "name": "Frictionless Data Package Descriptor",
-      "description": "Column schemas, keys, and constraints for 331 tabular datasets.",
+      "description": "Column schemas, keys, and constraints for 357 tabular datasets.",
       "encodingFormat": "application/json",
       "conformsTo": {
         "@id": "https://datapackage.org/"
@@ -1151,7 +1229,7 @@
       "license": {
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "sha256": "701d727b5563bbcc7c31708239b442007bfacd43dea6421160777dcd4c0ddf4f"
+      "sha256": "a2e27996735b425aaca6d9f70a045f504e733f4d41f13d2ee5448d1a98c4646e"
     },
     {
       "@id": "site/provenance/prov.jsonld",
@@ -1166,7 +1244,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "c02ba9a9ebf4f16160724ba191d2e8c5dfa9a89117b52eb8dbe547217856f1df"
+      "sha256": "6559ed4355fe4480ad5b83b18296fe25680a1fc55efd445aa1e0073d5953d677"
     },
     {
       "@id": "site/okf/bundle.json",
@@ -1178,7 +1256,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "e6f2308ef280b37115c1bbdf09b7ff585685524c39a1e68077154d6d40fdd7b7"
+      "sha256": "887aaa2b208116d2d9944703bf162bd72e8abeb967e3dc8552b7416af805d09e"
     },
     {
       "@id": "codemeta.json",
@@ -5165,7 +5243,7 @@
       "license": {
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "sha256": "a12d00f16f6b10e0df7544e2505a97dcb0c1ae85722f38a20a7ff52d4895bc91"
+      "sha256": "1c47e34e78630d8b2c3dc61631e9970957d3ed9277fe0ea186840272e2e3934d"
     },
     {
       "@id": "data/census/not_reproved_m2_100.csv",
@@ -5186,6 +5264,318 @@
       "description": "The fibers with 251 <= m <= 300 still open after the latest result (137 after cycle 30; current list).",
       "encodingFormat": "text/csv",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/open_fibers_m251_300.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "cdb2c53c9c3d3b6c9136e938b46c5e1eec6b4b72681bffb7449925d437888dc7"
+    },
+    {
+      "@id": "data/benchmarks/c4_split_square_suite.json",
+      "@type": "File",
+      "name": "benchmarks_c4_split_square_suite_json",
+      "description": "Public benchmark suite of split-square C_4 curves for 4-descent point searches (tools/fisher_c4_benchmark.py).",
+      "encodingFormat": "application/json",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/benchmarks/c4_split_square_suite.json",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "dcaa6be9e67e41238b2924e419f87f36a8f870636ebf0bd978b8cdb46e5139ac"
+    },
+    {
+      "@id": "data/census/covering_qc_localsets_c30h_186_29_m151_200.jsonl",
+      "@type": "File",
+      "name": "covering_qc_localsets_c30h_186_29_m151_200_jsonl",
+      "description": "Bad-prime local-set check (src/covering_qc_localsets.py), one line per prime and target, for 151 <= m <= 200, for the R-052 covering-QC rows.",
+      "encodingFormat": "application/jsonl",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_localsets_c30h_186_29_m151_200.jsonl",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "0641f946b00f4de039194664ba50185338b84d8565e448104e3f1be7db9a0e1a"
+    },
+    {
+      "@id": "data/census/covering_qc_localsets_c30i_m151_200.jsonl",
+      "@type": "File",
+      "name": "covering_qc_localsets_c30i_m151_200_jsonl",
+      "description": "Bad-prime local-set check (src/covering_qc_localsets.py), one line per prime and target, for 151 <= m <= 200, for the R-052 covering-QC rows.",
+      "encodingFormat": "application/jsonl",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_localsets_c30i_m151_200.jsonl",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "c6ceb20f16a34cab6537ac4dccdcaa23a0faa5aad7d906e52a9049eac30484cf"
+    },
+    {
+      "@id": "data/census/covering_qc_localsets_c30j_m151_200.jsonl",
+      "@type": "File",
+      "name": "covering_qc_localsets_c30j_m151_200_jsonl",
+      "description": "Bad-prime local-set check (src/covering_qc_localsets.py), one line per prime and target, for 151 <= m <= 200, for the R-052 covering-QC rows.",
+      "encodingFormat": "application/jsonl",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_localsets_c30j_m151_200.jsonl",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "f5571ace8124c08e0098c9836dbc30fb74d8b0982cb662a6a44edde083e617b5"
+    },
+    {
+      "@id": "data/census/covering_qc_localsets_c30k_m151_200.jsonl",
+      "@type": "File",
+      "name": "covering_qc_localsets_c30k_m151_200_jsonl",
+      "description": "Bad-prime local-set check (src/covering_qc_localsets.py), one line per prime and target, for 151 <= m <= 200, for the R-052 covering-QC rows.",
+      "encodingFormat": "application/jsonl",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_localsets_c30k_m151_200.jsonl",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "6e1689e0d797d7b6717084afbb5a847fa418aaac7a57f74dbc961f59041730e5"
+    },
+    {
+      "@id": "data/census/covering_qc_localsets_c30k_m201_250.jsonl",
+      "@type": "File",
+      "name": "covering_qc_localsets_c30k_m201_250_jsonl",
+      "description": "Bad-prime local-set check (src/covering_qc_localsets.py), one line per prime and target, for 201 <= m <= 250, for the R-052 covering-QC rows.",
+      "encodingFormat": "application/jsonl",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_localsets_c30k_m201_250.jsonl",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "146a44f0ca11a9d21a7919688951bdbd7ccc0cde77b6dcd11d4c34f8df4d0f6f"
+    },
+    {
+      "@id": "data/census/covering_qc_localsets_c30k_m251_300.jsonl",
+      "@type": "File",
+      "name": "covering_qc_localsets_c30k_m251_300_jsonl",
+      "description": "Bad-prime local-set check (src/covering_qc_localsets.py), one line per prime and target, for 251 <= m <= 300, for the R-052 covering-QC rows.",
+      "encodingFormat": "application/jsonl",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_localsets_c30k_m251_300.jsonl",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "8ab5954e007da4536a1bf8fa4ad1b1412d80b2a292225d3c80807f7927aba23a"
+    },
+    {
+      "@id": "data/census/covering_qc_proved_c30h_186_29_m151_200.csv",
+      "@type": "File",
+      "name": "covering_qc_proved_c30h_186_29_m151_200_csv",
+      "description": "Results for 151 <= m <= 200 from src/covering_qc_proved.py; columns: m, n, family, p, prec, terms, sat_B, effort, ell_max, M1, M2, candidates_old, candidates, same_as_old, final_surv, seconds, excluded, note.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_proved_c30h_186_29_m151_200.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "3f8328ae99876b19b0cc4338d1a9a50269a7ce6918d4ea014593ee5ad5901a9d"
+    },
+    {
+      "@id": "data/census/covering_qc_proved_c30i_m151_200.csv",
+      "@type": "File",
+      "name": "covering_qc_proved_c30i_m151_200_csv",
+      "description": "Results for 151 <= m <= 200 from src/covering_qc_proved.py; columns: m, n, family, p, prec, terms, sat_B, effort, ell_max, M1, M2, candidates_old, candidates, same_as_old, final_surv, seconds, excluded, note.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_proved_c30i_m151_200.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "752b54e4cc7c3299113113d891b16ae3269e603f890ac893e44f29b8b591eb14"
+    },
+    {
+      "@id": "data/census/covering_qc_proved_c30j_m151_200.csv",
+      "@type": "File",
+      "name": "covering_qc_proved_c30j_m151_200_csv",
+      "description": "Results for 151 <= m <= 200 from src/covering_qc_proved.py; columns: m, n, family, p, prec, terms, sat_B, effort, ell_max, M1, M2, candidates_old, candidates, same_as_old, final_surv, seconds, excluded, note.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_proved_c30j_m151_200.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "9482b164438dda9fb95d9319efe66e954c004ced1f66ca178626b0c706de7c89"
+    },
+    {
+      "@id": "data/census/covering_qc_proved_c30k_m151_200.csv",
+      "@type": "File",
+      "name": "covering_qc_proved_c30k_m151_200_csv",
+      "description": "Results for 151 <= m <= 200 from src/covering_qc_proved.py; columns: m, n, family, p, prec, terms, sat_B, effort, ell_max, M1, M2, candidates_old, candidates, same_as_old, final_surv, seconds, excluded, note.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_proved_c30k_m151_200.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "f2658c7935ffcec9aa600bd12d65115e315a0b8b4377225518aff5b96319b639"
+    },
+    {
+      "@id": "data/census/covering_qc_proved_c30k_m201_250.csv",
+      "@type": "File",
+      "name": "covering_qc_proved_c30k_m201_250_csv",
+      "description": "Results for 201 <= m <= 250 from src/covering_qc_proved.py; columns: m, n, family, p, prec, terms, sat_B, effort, ell_max, M1, M2, candidates_old, candidates, same_as_old, final_surv, seconds, excluded, note.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_proved_c30k_m201_250.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "80242fb6956cef47181c3287e4f10446b6781d5538777ada835b60f363c7c40a"
+    },
+    {
+      "@id": "data/census/covering_qc_proved_c30k_m251_300.csv",
+      "@type": "File",
+      "name": "covering_qc_proved_c30k_m251_300_csv",
+      "description": "Results for 251 <= m <= 300 from src/covering_qc_proved.py; columns: m, n, family, p, prec, terms, sat_B, effort, ell_max, M1, M2, candidates_old, candidates, same_as_old, final_surv, seconds, excluded, note.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_proved_c30k_m251_300.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "ffe6c6708ca5e15460194614a11315d5a022b13da37cd9e3ffd2f6eccbd672e3"
+    },
+    {
+      "@id": "data/census/covering_qc_q2_c30h_186_29_m151_200.jsonl",
+      "@type": "File",
+      "name": "covering_qc_q2_c30h_186_29_m151_200_jsonl",
+      "description": "Claim E check at q = 2 (src/covering_qc_q2.py), one line per spec, for 151 <= m <= 200, for the R-052 covering-QC rows.",
+      "encodingFormat": "application/jsonl",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_q2_c30h_186_29_m151_200.jsonl",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "36955f0a621dbea0985e614b610f88faf9a179ed9d16568b3029738f894409a7"
+    },
+    {
+      "@id": "data/census/covering_qc_q2_c30i_m151_200.jsonl",
+      "@type": "File",
+      "name": "covering_qc_q2_c30i_m151_200_jsonl",
+      "description": "Claim E check at q = 2 (src/covering_qc_q2.py), one line per spec, for 151 <= m <= 200, for the R-052 covering-QC rows.",
+      "encodingFormat": "application/jsonl",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_q2_c30i_m151_200.jsonl",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "0da14488a3c1128595d65c3f80b4f5b7749f0c00f7e9b2c06e174217412a356d"
+    },
+    {
+      "@id": "data/census/covering_qc_q2_c30j_m151_200.jsonl",
+      "@type": "File",
+      "name": "covering_qc_q2_c30j_m151_200_jsonl",
+      "description": "Claim E check at q = 2 (src/covering_qc_q2.py), one line per spec, for 151 <= m <= 200, for the R-052 covering-QC rows.",
+      "encodingFormat": "application/jsonl",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_q2_c30j_m151_200.jsonl",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "10761c894a0a7261049387f43cd9da008cb52c9d72ed47a4563a40cd2a558af7"
+    },
+    {
+      "@id": "data/census/covering_qc_q2_c30k_m151_200.jsonl",
+      "@type": "File",
+      "name": "covering_qc_q2_c30k_m151_200_jsonl",
+      "description": "Claim E check at q = 2 (src/covering_qc_q2.py), one line per spec, for 151 <= m <= 200, for the R-052 covering-QC rows.",
+      "encodingFormat": "application/jsonl",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_q2_c30k_m151_200.jsonl",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "df1b120f71210e8eaf21db6828394ba549bb1fea2aa83c3313e822be166e2998"
+    },
+    {
+      "@id": "data/census/covering_qc_q2_c30k_m201_250.jsonl",
+      "@type": "File",
+      "name": "covering_qc_q2_c30k_m201_250_jsonl",
+      "description": "Claim E check at q = 2 (src/covering_qc_q2.py), one line per spec, for 201 <= m <= 250, for the R-052 covering-QC rows.",
+      "encodingFormat": "application/jsonl",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_q2_c30k_m201_250.jsonl",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "cbda2c8945093bce9626119f8bf7069f74046fea104ad7157577f36d12161a8e"
+    },
+    {
+      "@id": "data/census/covering_qc_q2_c30k_m251_300.jsonl",
+      "@type": "File",
+      "name": "covering_qc_q2_c30k_m251_300_jsonl",
+      "description": "Claim E check at q = 2 (src/covering_qc_q2.py), one line per spec, for 251 <= m <= 300, for the R-052 covering-QC rows.",
+      "encodingFormat": "application/jsonl",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/covering_qc_q2_c30k_m251_300.jsonl",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "65a7d3d3ac032c63c90b881e161171dd7ffa3245f53dba056c2dc9949d23d326"
+    },
+    {
+      "@id": "data/census/cross_qc_proved_c30k_m201_300.csv",
+      "@type": "File",
+      "name": "cross_qc_proved_c30k_m201_300_csv",
+      "description": "Results for 201 <= m <= 300 from src/cross_qc_proved.py; columns: m, n, mode, pair, p, prec, terms, sat_B, effort, ell_max, M1, M2, candidates_old, candidates, same_as_old, final_surv, sieve_primes, seconds, excluded, note.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/cross_qc_proved_c30k_m201_300.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "81c49e9ac31d55de62f40c4dff25be6b71ca6b02275978a57645ffa5e983b5da"
+    },
+    {
+      "@id": "data/census/generators_c30k_m151_300.csv",
+      "@type": "File",
+      "name": "generators_c30k_m151_300_csv",
+      "description": "Points used by R-052 where PARI found none: curve (a-invariants), x, y, canonical height and the route that found each (Magma calculator 4-descent or ratpoints run through it). Each is checked on its curve, of infinite order and saturated in PARI before use.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/generators_c30k_m151_300.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "9879957d63fc50828a750d127cb1d8e884a1791ef083208990a7b51f098672b9"
+    },
+    {
+      "@id": "data/census/jobs/covering_qc_c30k_jobs_m151_300.csv",
+      "@type": "File",
+      "name": "jobs_covering_qc_c30k_jobs_m151_300_csv",
+      "description": "Source job rows (settings per fiber, family and prime) from which src/covering_qc_proved.py reruns the 53 covering-QC exclusions of R-052.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/covering_qc_c30k_jobs_m151_300.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "3db9d2d40b55c27740323f6b2b14838e6f7f15f443e4a5beb43e60904f5cce0f"
+    },
+    {
+      "@id": "data/census/jobs/rerun_c30k_covering_m151_300.csv",
+      "@type": "File",
+      "name": "jobs_rerun_c30k_covering_m151_300_csv",
+      "description": "Rerun of the 53 covering-QC exclusions of R-052 from the committed job rows and generators alone (2026-12-30); same verdicts as the original rows.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/rerun_c30k_covering_m151_300.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "3c1bd75d6f3c69831c795bd3854540cf7e4fb98346a5613144c83adb40457521"
+    },
+    {
+      "@id": "data/census/jobs/rerun_c30k_cross_m201_300.csv",
+      "@type": "File",
+      "name": "jobs_rerun_c30k_cross_m201_300_csv",
+      "description": "Rerun of the 3 cross-QC exclusions of R-052 from the committed generators alone (2026-12-30); same verdicts as the original rows.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/rerun_c30k_cross_m201_300.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "268a7d17024281b8d7b2628148bd184be5eab51d18dd4c0fda567867cefa5455"
+    },
+    {
+      "@id": "data/census/jobs/undecided_after_r051_m151_250.csv",
+      "@type": "File",
+      "name": "jobs_undecided_after_r051_m151_250_csv",
+      "description": "Job list for 151 <= m <= 250 from the census pipeline (fibers left open after a stage); columns: m, n.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/undecided_after_r051_m151_250.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "a12d00f16f6b10e0df7544e2505a97dcb0c1ae85722f38a20a7ff52d4895bc91"
+    },
+    {
+      "@id": "data/census/jobs/undecided_after_r051_m251_300.csv",
+      "@type": "File",
+      "name": "jobs_undecided_after_r051_m251_300_csv",
+      "description": "Job list for 251 <= m <= 300 from the census pipeline (fibers left open after a stage); columns: m, n.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/undecided_after_r051_m251_300.csv",
       "license": {
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },

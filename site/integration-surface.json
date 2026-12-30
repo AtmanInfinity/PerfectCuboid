@@ -17,22 +17,22 @@
     "okf_bundle_index": {
       "path": "site/okf/index.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/site/okf/index.md",
-      "sha256": "c3e2cb9953f9231be3831e4605ac03f8f562145a496e5ec8036bb2b2cec25c47"
+      "sha256": "d386e404955e900f39c39c5a924d3d807c762463d205c044893ff045b60e84ce"
     },
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "e6f2308ef280b37115c1bbdf09b7ff585685524c39a1e68077154d6d40fdd7b7"
+      "sha256": "887aaa2b208116d2d9944703bf162bd72e8abeb967e3dc8552b7416af805d09e"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/provenance/prov.jsonld",
-      "sha256": "c02ba9a9ebf4f16160724ba191d2e8c5dfa9a89117b52eb8dbe547217856f1df"
+      "sha256": "6559ed4355fe4480ad5b83b18296fe25680a1fc55efd445aa1e0073d5953d677"
     },
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "86e5f0b5b4b11ac7f5915818e3c6f7982d021f8762236573d082e4e8360f0ad3"
+      "sha256": "4552b14e38ca1866bd2789d1ebed8ceab6142efc6303deb0223d147f5d7cb654"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -73,7 +73,7 @@
       "id": "agent-citizenship",
       "path": "docs/conventions/agent-citizenship.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/agent-citizenship.md",
-      "sha256": "f8ef070a3d05de0eb9c3637b460ab1627c3bb3df989b7a1a501009493545b096",
+      "sha256": "926328e30e81f551463fadc1a25974c7aaf10bf9b4aec8c55ebb73bd13972017",
       "purpose": "Multi-agent stewardship rules, discovery surfaces, OKF/PROV/RO-Crate/FAIR alignment, and A2A deferral policy."
     },
     {
@@ -87,21 +87,21 @@
       "id": "layout",
       "path": "docs/conventions/layout.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/layout.md",
-      "sha256": "6abf0005022995f58623fdc83cb20323127574bfee60f22c6bfc3742c7c823e6",
+      "sha256": "fabcda1db83121cd1944e1f5bb8a10a56b90e826e0e9ded8e3b18d6cca6995ce",
       "purpose": "Research-compendium folder allowlist, file naming rules, and excluded artifact policy."
     },
     {
       "id": "reviews",
       "path": "docs/conventions/reviews.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/reviews.md",
-      "sha256": "0df43e3c00fae59fab6ec2ed329e571a72a3315a700d873c7c8e9cc3f3c2f93d",
+      "sha256": "f86bb0bfb7d916a909052b3540081a77ff465983be9da774fc0056a9201b8dc2",
       "purpose": "Static file-based external review request/response contract and archival rules."
     },
     {
       "id": "program",
       "path": "docs/program.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/program.md",
-      "sha256": "fc2726702f5fec087c68982d6f5973d66de3ef9c8b8c877fe51048a8234354ca",
+      "sha256": "c45f92d2f74e4cd1316a812f310adde5dba3fe835fe88c3a530ff40244953262",
       "purpose": "Project aim, scientific status tags, work cycles, and open research directions."
     },
     {
@@ -295,7 +295,7 @@
       "name": "review-request.schema.json",
       "path": "schemas/review-request.schema.json",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/schemas/review-request.schema.json",
-      "sha256": "58a6d90e9449414de4c7f6f51b71a8a4ec37e4a8f815adbbcf31f115d2596698",
+      "sha256": "3f86ed7d8be6a5f99bf1f443d551c6fdc528f5a4f8b6a74e7ec832c238efd809",
       "title": "PerfectCuboid review request"
     },
     {
@@ -308,8 +308,8 @@
   ],
   "datasets": {
     "datapackage_path": "data/datapackage.json",
-    "datapackage_sha256": "701d727b5563bbcc7c31708239b442007bfacd43dea6421160777dcd4c0ddf4f",
-    "count": 331,
+    "datapackage_sha256": "a2e27996735b425aaca6d9f70a045f504e733f4d41f13d2ee5448d1a98c4646e",
+    "count": 357,
     "resources": [
       {
         "name": "excluded_fibers_m101_150",
@@ -2611,7 +2611,7 @@
         "name": "open_fibers_m151_250",
         "path": "data/census/open_fibers_m151_250.csv",
         "format": "csv",
-        "sha256": "a12d00f16f6b10e0df7544e2505a97dcb0c1ae85722f38a20a7ff52d4895bc91",
+        "sha256": "1c47e34e78630d8b2c3dc61631e9970957d3ed9277fe0ea186840272e2e3934d",
         "description": "The fibers with 151 <= m <= 250 still open after the latest result (128 after cycle 30; current list)."
       },
       {
@@ -2625,24 +2625,206 @@
         "name": "open_fibers_m251_300",
         "path": "data/census/open_fibers_m251_300.csv",
         "format": "csv",
-        "sha256": "18b11feffad8222a502cf0988482850494ab9f6bb21614d19e137504fc905837",
+        "sha256": "cdb2c53c9c3d3b6c9136e938b46c5e1eec6b4b72681bffb7449925d437888dc7",
         "description": "The fibers with 251 <= m <= 300 still open after the latest result (137 after cycle 30; current list)."
+      },
+      {
+        "name": "benchmarks_c4_split_square_suite_json",
+        "path": "data/benchmarks/c4_split_square_suite.json",
+        "format": "json",
+        "sha256": "dcaa6be9e67e41238b2924e419f87f36a8f870636ebf0bd978b8cdb46e5139ac",
+        "description": "Public benchmark suite of split-square C_4 curves for 4-descent point searches (tools/fisher_c4_benchmark.py)."
+      },
+      {
+        "name": "covering_qc_localsets_c30h_186_29_m151_200_jsonl",
+        "path": "data/census/covering_qc_localsets_c30h_186_29_m151_200.jsonl",
+        "format": "jsonl",
+        "sha256": "0641f946b00f4de039194664ba50185338b84d8565e448104e3f1be7db9a0e1a",
+        "description": "Bad-prime local-set check (src/covering_qc_localsets.py), one line per prime and target, for 151 <= m <= 200, for the R-052 covering-QC rows."
+      },
+      {
+        "name": "covering_qc_localsets_c30i_m151_200_jsonl",
+        "path": "data/census/covering_qc_localsets_c30i_m151_200.jsonl",
+        "format": "jsonl",
+        "sha256": "c6ceb20f16a34cab6537ac4dccdcaa23a0faa5aad7d906e52a9049eac30484cf",
+        "description": "Bad-prime local-set check (src/covering_qc_localsets.py), one line per prime and target, for 151 <= m <= 200, for the R-052 covering-QC rows."
+      },
+      {
+        "name": "covering_qc_localsets_c30j_m151_200_jsonl",
+        "path": "data/census/covering_qc_localsets_c30j_m151_200.jsonl",
+        "format": "jsonl",
+        "sha256": "f5571ace8124c08e0098c9836dbc30fb74d8b0982cb662a6a44edde083e617b5",
+        "description": "Bad-prime local-set check (src/covering_qc_localsets.py), one line per prime and target, for 151 <= m <= 200, for the R-052 covering-QC rows."
+      },
+      {
+        "name": "covering_qc_localsets_c30k_m151_200_jsonl",
+        "path": "data/census/covering_qc_localsets_c30k_m151_200.jsonl",
+        "format": "jsonl",
+        "sha256": "6e1689e0d797d7b6717084afbb5a847fa418aaac7a57f74dbc961f59041730e5",
+        "description": "Bad-prime local-set check (src/covering_qc_localsets.py), one line per prime and target, for 151 <= m <= 200, for the R-052 covering-QC rows."
+      },
+      {
+        "name": "covering_qc_localsets_c30k_m201_250_jsonl",
+        "path": "data/census/covering_qc_localsets_c30k_m201_250.jsonl",
+        "format": "jsonl",
+        "sha256": "146a44f0ca11a9d21a7919688951bdbd7ccc0cde77b6dcd11d4c34f8df4d0f6f",
+        "description": "Bad-prime local-set check (src/covering_qc_localsets.py), one line per prime and target, for 201 <= m <= 250, for the R-052 covering-QC rows."
+      },
+      {
+        "name": "covering_qc_localsets_c30k_m251_300_jsonl",
+        "path": "data/census/covering_qc_localsets_c30k_m251_300.jsonl",
+        "format": "jsonl",
+        "sha256": "8ab5954e007da4536a1bf8fa4ad1b1412d80b2a292225d3c80807f7927aba23a",
+        "description": "Bad-prime local-set check (src/covering_qc_localsets.py), one line per prime and target, for 251 <= m <= 300, for the R-052 covering-QC rows."
+      },
+      {
+        "name": "covering_qc_proved_c30h_186_29_m151_200_csv",
+        "path": "data/census/covering_qc_proved_c30h_186_29_m151_200.csv",
+        "format": "csv",
+        "sha256": "3f8328ae99876b19b0cc4338d1a9a50269a7ce6918d4ea014593ee5ad5901a9d",
+        "description": "Results for 151 <= m <= 200 from src/covering_qc_proved.py; columns: m, n, family, p, prec, terms, sat_B, effort, ell_max, M1, M2, candidates_old, candidates, same_as_old, final_surv, seconds, excluded, note."
+      },
+      {
+        "name": "covering_qc_proved_c30i_m151_200_csv",
+        "path": "data/census/covering_qc_proved_c30i_m151_200.csv",
+        "format": "csv",
+        "sha256": "752b54e4cc7c3299113113d891b16ae3269e603f890ac893e44f29b8b591eb14",
+        "description": "Results for 151 <= m <= 200 from src/covering_qc_proved.py; columns: m, n, family, p, prec, terms, sat_B, effort, ell_max, M1, M2, candidates_old, candidates, same_as_old, final_surv, seconds, excluded, note."
+      },
+      {
+        "name": "covering_qc_proved_c30j_m151_200_csv",
+        "path": "data/census/covering_qc_proved_c30j_m151_200.csv",
+        "format": "csv",
+        "sha256": "9482b164438dda9fb95d9319efe66e954c004ced1f66ca178626b0c706de7c89",
+        "description": "Results for 151 <= m <= 200 from src/covering_qc_proved.py; columns: m, n, family, p, prec, terms, sat_B, effort, ell_max, M1, M2, candidates_old, candidates, same_as_old, final_surv, seconds, excluded, note."
+      },
+      {
+        "name": "covering_qc_proved_c30k_m151_200_csv",
+        "path": "data/census/covering_qc_proved_c30k_m151_200.csv",
+        "format": "csv",
+        "sha256": "f2658c7935ffcec9aa600bd12d65115e315a0b8b4377225518aff5b96319b639",
+        "description": "Results for 151 <= m <= 200 from src/covering_qc_proved.py; columns: m, n, family, p, prec, terms, sat_B, effort, ell_max, M1, M2, candidates_old, candidates, same_as_old, final_surv, seconds, excluded, note."
+      },
+      {
+        "name": "covering_qc_proved_c30k_m201_250_csv",
+        "path": "data/census/covering_qc_proved_c30k_m201_250.csv",
+        "format": "csv",
+        "sha256": "80242fb6956cef47181c3287e4f10446b6781d5538777ada835b60f363c7c40a",
+        "description": "Results for 201 <= m <= 250 from src/covering_qc_proved.py; columns: m, n, family, p, prec, terms, sat_B, effort, ell_max, M1, M2, candidates_old, candidates, same_as_old, final_surv, seconds, excluded, note."
+      },
+      {
+        "name": "covering_qc_proved_c30k_m251_300_csv",
+        "path": "data/census/covering_qc_proved_c30k_m251_300.csv",
+        "format": "csv",
+        "sha256": "ffe6c6708ca5e15460194614a11315d5a022b13da37cd9e3ffd2f6eccbd672e3",
+        "description": "Results for 251 <= m <= 300 from src/covering_qc_proved.py; columns: m, n, family, p, prec, terms, sat_B, effort, ell_max, M1, M2, candidates_old, candidates, same_as_old, final_surv, seconds, excluded, note."
+      },
+      {
+        "name": "covering_qc_q2_c30h_186_29_m151_200_jsonl",
+        "path": "data/census/covering_qc_q2_c30h_186_29_m151_200.jsonl",
+        "format": "jsonl",
+        "sha256": "36955f0a621dbea0985e614b610f88faf9a179ed9d16568b3029738f894409a7",
+        "description": "Claim E check at q = 2 (src/covering_qc_q2.py), one line per spec, for 151 <= m <= 200, for the R-052 covering-QC rows."
+      },
+      {
+        "name": "covering_qc_q2_c30i_m151_200_jsonl",
+        "path": "data/census/covering_qc_q2_c30i_m151_200.jsonl",
+        "format": "jsonl",
+        "sha256": "0da14488a3c1128595d65c3f80b4f5b7749f0c00f7e9b2c06e174217412a356d",
+        "description": "Claim E check at q = 2 (src/covering_qc_q2.py), one line per spec, for 151 <= m <= 200, for the R-052 covering-QC rows."
+      },
+      {
+        "name": "covering_qc_q2_c30j_m151_200_jsonl",
+        "path": "data/census/covering_qc_q2_c30j_m151_200.jsonl",
+        "format": "jsonl",
+        "sha256": "10761c894a0a7261049387f43cd9da008cb52c9d72ed47a4563a40cd2a558af7",
+        "description": "Claim E check at q = 2 (src/covering_qc_q2.py), one line per spec, for 151 <= m <= 200, for the R-052 covering-QC rows."
+      },
+      {
+        "name": "covering_qc_q2_c30k_m151_200_jsonl",
+        "path": "data/census/covering_qc_q2_c30k_m151_200.jsonl",
+        "format": "jsonl",
+        "sha256": "df1b120f71210e8eaf21db6828394ba549bb1fea2aa83c3313e822be166e2998",
+        "description": "Claim E check at q = 2 (src/covering_qc_q2.py), one line per spec, for 151 <= m <= 200, for the R-052 covering-QC rows."
+      },
+      {
+        "name": "covering_qc_q2_c30k_m201_250_jsonl",
+        "path": "data/census/covering_qc_q2_c30k_m201_250.jsonl",
+        "format": "jsonl",
+        "sha256": "cbda2c8945093bce9626119f8bf7069f74046fea104ad7157577f36d12161a8e",
+        "description": "Claim E check at q = 2 (src/covering_qc_q2.py), one line per spec, for 201 <= m <= 250, for the R-052 covering-QC rows."
+      },
+      {
+        "name": "covering_qc_q2_c30k_m251_300_jsonl",
+        "path": "data/census/covering_qc_q2_c30k_m251_300.jsonl",
+        "format": "jsonl",
+        "sha256": "65a7d3d3ac032c63c90b881e161171dd7ffa3245f53dba056c2dc9949d23d326",
+        "description": "Claim E check at q = 2 (src/covering_qc_q2.py), one line per spec, for 251 <= m <= 300, for the R-052 covering-QC rows."
+      },
+      {
+        "name": "cross_qc_proved_c30k_m201_300_csv",
+        "path": "data/census/cross_qc_proved_c30k_m201_300.csv",
+        "format": "csv",
+        "sha256": "81c49e9ac31d55de62f40c4dff25be6b71ca6b02275978a57645ffa5e983b5da",
+        "description": "Results for 201 <= m <= 300 from src/cross_qc_proved.py; columns: m, n, mode, pair, p, prec, terms, sat_B, effort, ell_max, M1, M2, candidates_old, candidates, same_as_old, final_surv, sieve_primes, seconds, excluded, note."
+      },
+      {
+        "name": "generators_c30k_m151_300_csv",
+        "path": "data/census/generators_c30k_m151_300.csv",
+        "format": "csv",
+        "sha256": "9879957d63fc50828a750d127cb1d8e884a1791ef083208990a7b51f098672b9",
+        "description": "Points used by R-052 where PARI found none: curve (a-invariants), x, y, canonical height and the route that found each (Magma calculator 4-descent or ratpoints run through it). Each is checked on its curve, of infinite order and saturated in PARI before use."
+      },
+      {
+        "name": "jobs_covering_qc_c30k_jobs_m151_300_csv",
+        "path": "data/census/jobs/covering_qc_c30k_jobs_m151_300.csv",
+        "format": "csv",
+        "sha256": "3db9d2d40b55c27740323f6b2b14838e6f7f15f443e4a5beb43e60904f5cce0f",
+        "description": "Source job rows (settings per fiber, family and prime) from which src/covering_qc_proved.py reruns the 53 covering-QC exclusions of R-052."
+      },
+      {
+        "name": "jobs_rerun_c30k_covering_m151_300_csv",
+        "path": "data/census/jobs/rerun_c30k_covering_m151_300.csv",
+        "format": "csv",
+        "sha256": "3c1bd75d6f3c69831c795bd3854540cf7e4fb98346a5613144c83adb40457521",
+        "description": "Rerun of the 53 covering-QC exclusions of R-052 from the committed job rows and generators alone (2026-12-30); same verdicts as the original rows."
+      },
+      {
+        "name": "jobs_rerun_c30k_cross_m201_300_csv",
+        "path": "data/census/jobs/rerun_c30k_cross_m201_300.csv",
+        "format": "csv",
+        "sha256": "268a7d17024281b8d7b2628148bd184be5eab51d18dd4c0fda567867cefa5455",
+        "description": "Rerun of the 3 cross-QC exclusions of R-052 from the committed generators alone (2026-12-30); same verdicts as the original rows."
+      },
+      {
+        "name": "jobs_undecided_after_r051_m151_250_csv",
+        "path": "data/census/jobs/undecided_after_r051_m151_250.csv",
+        "format": "csv",
+        "sha256": "a12d00f16f6b10e0df7544e2505a97dcb0c1ae85722f38a20a7ff52d4895bc91",
+        "description": "Job list for 151 <= m <= 250 from the census pipeline (fibers left open after a stage); columns: m, n."
+      },
+      {
+        "name": "jobs_undecided_after_r051_m251_300_csv",
+        "path": "data/census/jobs/undecided_after_r051_m251_300.csv",
+        "format": "csv",
+        "sha256": "18b11feffad8222a502cf0988482850494ab9f6bb21614d19e137504fc905837",
+        "description": "Job list for 251 <= m <= 300 from the census pipeline (fibers left open after a stage); columns: m, n."
       }
     ]
   },
   "ledger_summary": {
     "path": "results/ledger.json",
-    "sha256": "ba2378e5c580f4335edb92375a2690dd9529bc95783849eccfb63b790d441f6d",
-    "total_results": 51,
-    "latest_id": "R-051",
+    "sha256": "49d419e3a8c505548ad52ba05a8647182b850f56f375ef524b2d5a5a351b4b8c",
+    "total_results": 52,
+    "latest_id": "R-052",
     "by_status": {
-      "COMPUTATIONAL": 37,
+      "COMPUTATIONAL": 38,
       "CONDITIONAL": 1,
       "GAP-FOUND": 3,
       "PROVED-LEAN": 10
     },
     "by_novelty": {
-      "extension": 32,
+      "extension": 33,
       "known": 11,
       "reproduction": 8
     }
@@ -2652,7 +2834,7 @@
     "request_schema": {
       "path": "schemas/review-request.schema.json",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/schemas/review-request.schema.json",
-      "sha256": "58a6d90e9449414de4c7f6f51b71a8a4ec37e4a8f815adbbcf31f115d2596698"
+      "sha256": "3f86ed7d8be6a5f99bf1f443d551c6fdc528f5a4f8b6a74e7ec832c238efd809"
     },
     "response_schema": {
       "path": "schemas/review-response.schema.json",
@@ -2662,7 +2844,7 @@
     "convention": {
       "path": "docs/conventions/reviews.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/reviews.md",
-      "sha256": "0df43e3c00fae59fab6ec2ed329e571a72a3315a700d873c7c8e9cc3f3c2f93d"
+      "sha256": "f86bb0bfb7d916a909052b3540081a77ff465983be9da774fc0056a9201b8dc2"
     },
     "a2a_runtime": {
       "status": "deferred",

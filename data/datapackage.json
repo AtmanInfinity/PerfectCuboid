@@ -24044,6 +24044,1376 @@
           "doubleQuote": true
         }
       }
+    },
+    {
+      "name": "benchmarks_c4_split_square_suite_json",
+      "type": "file",
+      "path": "benchmarks/c4_split_square_suite.json",
+      "scheme": "file",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "description": "Public benchmark suite of split-square C_4 curves for 4-descent point searches (tools/fisher_c4_benchmark.py)."
+    },
+    {
+      "name": "covering_qc_localsets_c30h_186_29_m151_200_jsonl",
+      "type": "file",
+      "path": "census/covering_qc_localsets_c30h_186_29_m151_200.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Bad-prime local-set check (src/covering_qc_localsets.py), one line per prime and target, for 151 <= m <= 200, for the R-052 covering-QC rows."
+    },
+    {
+      "name": "covering_qc_localsets_c30i_m151_200_jsonl",
+      "type": "file",
+      "path": "census/covering_qc_localsets_c30i_m151_200.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Bad-prime local-set check (src/covering_qc_localsets.py), one line per prime and target, for 151 <= m <= 200, for the R-052 covering-QC rows."
+    },
+    {
+      "name": "covering_qc_localsets_c30j_m151_200_jsonl",
+      "type": "file",
+      "path": "census/covering_qc_localsets_c30j_m151_200.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Bad-prime local-set check (src/covering_qc_localsets.py), one line per prime and target, for 151 <= m <= 200, for the R-052 covering-QC rows."
+    },
+    {
+      "name": "covering_qc_localsets_c30k_m151_200_jsonl",
+      "type": "file",
+      "path": "census/covering_qc_localsets_c30k_m151_200.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Bad-prime local-set check (src/covering_qc_localsets.py), one line per prime and target, for 151 <= m <= 200, for the R-052 covering-QC rows."
+    },
+    {
+      "name": "covering_qc_localsets_c30k_m201_250_jsonl",
+      "type": "file",
+      "path": "census/covering_qc_localsets_c30k_m201_250.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Bad-prime local-set check (src/covering_qc_localsets.py), one line per prime and target, for 201 <= m <= 250, for the R-052 covering-QC rows."
+    },
+    {
+      "name": "covering_qc_localsets_c30k_m251_300_jsonl",
+      "type": "file",
+      "path": "census/covering_qc_localsets_c30k_m251_300.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Bad-prime local-set check (src/covering_qc_localsets.py), one line per prime and target, for 251 <= m <= 300, for the R-052 covering-QC rows."
+    },
+    {
+      "name": "covering_qc_proved_c30h_186_29_m151_200_csv",
+      "type": "table",
+      "path": "census/covering_qc_proved_c30h_186_29_m151_200.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Results for 151 <= m <= 200 from src/covering_qc_proved.py; columns: m, n, family, p, prec, terms, sat_B, effort, ell_max, M1, M2, candidates_old, candidates, same_as_old, final_surv, seconds, excluded, note.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 151,
+              "maximum": 200
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "family",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "ell_max",
+            "type": "integer"
+          },
+          {
+            "name": "M1",
+            "type": "integer"
+          },
+          {
+            "name": "M2",
+            "type": "integer"
+          },
+          {
+            "name": "candidates_old",
+            "type": "any"
+          },
+          {
+            "name": "candidates",
+            "type": "integer"
+          },
+          {
+            "name": "same_as_old",
+            "type": "any"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "any"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "covering_qc_proved_c30i_m151_200_csv",
+      "type": "table",
+      "path": "census/covering_qc_proved_c30i_m151_200.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Results for 151 <= m <= 200 from src/covering_qc_proved.py; columns: m, n, family, p, prec, terms, sat_B, effort, ell_max, M1, M2, candidates_old, candidates, same_as_old, final_surv, seconds, excluded, note.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 151,
+              "maximum": 200
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "family",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "ell_max",
+            "type": "integer"
+          },
+          {
+            "name": "M1",
+            "type": "integer"
+          },
+          {
+            "name": "M2",
+            "type": "integer"
+          },
+          {
+            "name": "candidates_old",
+            "type": "any"
+          },
+          {
+            "name": "candidates",
+            "type": "integer"
+          },
+          {
+            "name": "same_as_old",
+            "type": "any"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "any"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "covering_qc_proved_c30j_m151_200_csv",
+      "type": "table",
+      "path": "census/covering_qc_proved_c30j_m151_200.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Results for 151 <= m <= 200 from src/covering_qc_proved.py; columns: m, n, family, p, prec, terms, sat_B, effort, ell_max, M1, M2, candidates_old, candidates, same_as_old, final_surv, seconds, excluded, note.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 151,
+              "maximum": 200
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "family",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "ell_max",
+            "type": "integer"
+          },
+          {
+            "name": "M1",
+            "type": "integer"
+          },
+          {
+            "name": "M2",
+            "type": "integer"
+          },
+          {
+            "name": "candidates_old",
+            "type": "any"
+          },
+          {
+            "name": "candidates",
+            "type": "integer"
+          },
+          {
+            "name": "same_as_old",
+            "type": "any"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "any"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "covering_qc_proved_c30k_m151_200_csv",
+      "type": "table",
+      "path": "census/covering_qc_proved_c30k_m151_200.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Results for 151 <= m <= 200 from src/covering_qc_proved.py; columns: m, n, family, p, prec, terms, sat_B, effort, ell_max, M1, M2, candidates_old, candidates, same_as_old, final_surv, seconds, excluded, note.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 151,
+              "maximum": 200
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "family",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "ell_max",
+            "type": "integer"
+          },
+          {
+            "name": "M1",
+            "type": "integer"
+          },
+          {
+            "name": "M2",
+            "type": "integer"
+          },
+          {
+            "name": "candidates_old",
+            "type": "any"
+          },
+          {
+            "name": "candidates",
+            "type": "integer"
+          },
+          {
+            "name": "same_as_old",
+            "type": "any"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "any"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "covering_qc_proved_c30k_m201_250_csv",
+      "type": "table",
+      "path": "census/covering_qc_proved_c30k_m201_250.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Results for 201 <= m <= 250 from src/covering_qc_proved.py; columns: m, n, family, p, prec, terms, sat_B, effort, ell_max, M1, M2, candidates_old, candidates, same_as_old, final_surv, seconds, excluded, note.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 201,
+              "maximum": 250
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "family",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "ell_max",
+            "type": "integer"
+          },
+          {
+            "name": "M1",
+            "type": "integer"
+          },
+          {
+            "name": "M2",
+            "type": "integer"
+          },
+          {
+            "name": "candidates_old",
+            "type": "any"
+          },
+          {
+            "name": "candidates",
+            "type": "integer"
+          },
+          {
+            "name": "same_as_old",
+            "type": "any"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "any"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "covering_qc_proved_c30k_m251_300_csv",
+      "type": "table",
+      "path": "census/covering_qc_proved_c30k_m251_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Results for 251 <= m <= 300 from src/covering_qc_proved.py; columns: m, n, family, p, prec, terms, sat_B, effort, ell_max, M1, M2, candidates_old, candidates, same_as_old, final_surv, seconds, excluded, note.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 251,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "family",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "ell_max",
+            "type": "integer"
+          },
+          {
+            "name": "M1",
+            "type": "integer"
+          },
+          {
+            "name": "M2",
+            "type": "integer"
+          },
+          {
+            "name": "candidates_old",
+            "type": "any"
+          },
+          {
+            "name": "candidates",
+            "type": "integer"
+          },
+          {
+            "name": "same_as_old",
+            "type": "any"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "any"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "covering_qc_q2_c30h_186_29_m151_200_jsonl",
+      "type": "file",
+      "path": "census/covering_qc_q2_c30h_186_29_m151_200.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Claim E check at q = 2 (src/covering_qc_q2.py), one line per spec, for 151 <= m <= 200, for the R-052 covering-QC rows."
+    },
+    {
+      "name": "covering_qc_q2_c30i_m151_200_jsonl",
+      "type": "file",
+      "path": "census/covering_qc_q2_c30i_m151_200.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Claim E check at q = 2 (src/covering_qc_q2.py), one line per spec, for 151 <= m <= 200, for the R-052 covering-QC rows."
+    },
+    {
+      "name": "covering_qc_q2_c30j_m151_200_jsonl",
+      "type": "file",
+      "path": "census/covering_qc_q2_c30j_m151_200.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Claim E check at q = 2 (src/covering_qc_q2.py), one line per spec, for 151 <= m <= 200, for the R-052 covering-QC rows."
+    },
+    {
+      "name": "covering_qc_q2_c30k_m151_200_jsonl",
+      "type": "file",
+      "path": "census/covering_qc_q2_c30k_m151_200.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Claim E check at q = 2 (src/covering_qc_q2.py), one line per spec, for 151 <= m <= 200, for the R-052 covering-QC rows."
+    },
+    {
+      "name": "covering_qc_q2_c30k_m201_250_jsonl",
+      "type": "file",
+      "path": "census/covering_qc_q2_c30k_m201_250.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Claim E check at q = 2 (src/covering_qc_q2.py), one line per spec, for 201 <= m <= 250, for the R-052 covering-QC rows."
+    },
+    {
+      "name": "covering_qc_q2_c30k_m251_300_jsonl",
+      "type": "file",
+      "path": "census/covering_qc_q2_c30k_m251_300.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Claim E check at q = 2 (src/covering_qc_q2.py), one line per spec, for 251 <= m <= 300, for the R-052 covering-QC rows."
+    },
+    {
+      "name": "cross_qc_proved_c30k_m201_300_csv",
+      "type": "table",
+      "path": "census/cross_qc_proved_c30k_m201_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Results for 201 <= m <= 300 from src/cross_qc_proved.py; columns: m, n, mode, pair, p, prec, terms, sat_B, effort, ell_max, M1, M2, candidates_old, candidates, same_as_old, final_surv, sieve_primes, seconds, excluded, note.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 201,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "mode",
+            "type": "string"
+          },
+          {
+            "name": "pair",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "ell_max",
+            "type": "integer"
+          },
+          {
+            "name": "M1",
+            "type": "integer"
+          },
+          {
+            "name": "M2",
+            "type": "integer"
+          },
+          {
+            "name": "candidates_old",
+            "type": "any"
+          },
+          {
+            "name": "candidates",
+            "type": "integer"
+          },
+          {
+            "name": "same_as_old",
+            "type": "any"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "generators_c30k_m151_300_csv",
+      "type": "table",
+      "path": "census/generators_c30k_m151_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Points used by R-052 where PARI found none: curve (a-invariants), x, y, canonical height and the route that found each (Magma calculator 4-descent or ratpoints run through it). Each is checked on its curve, of infinite order and saturated in PARI before use.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 151,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "x",
+            "type": "string"
+          },
+          {
+            "name": "y",
+            "type": "string"
+          },
+          {
+            "name": "height",
+            "type": "number"
+          },
+          {
+            "name": "route",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ]
+      }
+    },
+    {
+      "name": "jobs_covering_qc_c30k_jobs_m151_300_csv",
+      "type": "table",
+      "path": "census/jobs/covering_qc_c30k_jobs_m151_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Source job rows (settings per fiber, family and prime) from which src/covering_qc_proved.py reruns the 53 covering-QC exclusions of R-052.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 151,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "family",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "ell_max",
+            "type": "integer"
+          },
+          {
+            "name": "M1",
+            "type": "integer"
+          },
+          {
+            "name": "M2",
+            "type": "integer"
+          },
+          {
+            "name": "candidates_old",
+            "type": "any"
+          },
+          {
+            "name": "candidates",
+            "type": "integer"
+          },
+          {
+            "name": "same_as_old",
+            "type": "any"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "any"
+          },
+          {
+            "name": "sieve_primes",
+            "type": "any"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "jobs_rerun_c30k_covering_m151_300_csv",
+      "type": "table",
+      "path": "census/jobs/rerun_c30k_covering_m151_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Rerun of the 53 covering-QC exclusions of R-052 from the committed job rows and generators alone (2026-12-30); same verdicts as the original rows.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 151,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "family",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "ell_max",
+            "type": "integer"
+          },
+          {
+            "name": "M1",
+            "type": "integer"
+          },
+          {
+            "name": "M2",
+            "type": "integer"
+          },
+          {
+            "name": "candidates_old",
+            "type": "any"
+          },
+          {
+            "name": "candidates",
+            "type": "integer"
+          },
+          {
+            "name": "same_as_old",
+            "type": "any"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "any"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "jobs_rerun_c30k_cross_m201_300_csv",
+      "type": "table",
+      "path": "census/jobs/rerun_c30k_cross_m201_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Rerun of the 3 cross-QC exclusions of R-052 from the committed generators alone (2026-12-30); same verdicts as the original rows.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 201,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "mode",
+            "type": "string"
+          },
+          {
+            "name": "pair",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "ell_max",
+            "type": "integer"
+          },
+          {
+            "name": "M1",
+            "type": "integer"
+          },
+          {
+            "name": "M2",
+            "type": "integer"
+          },
+          {
+            "name": "candidates_old",
+            "type": "any"
+          },
+          {
+            "name": "candidates",
+            "type": "integer"
+          },
+          {
+            "name": "same_as_old",
+            "type": "any"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "jobs_undecided_after_r051_m151_250_csv",
+      "type": "table",
+      "path": "census/jobs/undecided_after_r051_m151_250.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Job list for 151 <= m <= 250 from the census pipeline (fibers left open after a stage); columns: m, n.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 151,
+              "maximum": 250
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "jobs_undecided_after_r051_m251_300_csv",
+      "type": "table",
+      "path": "census/jobs/undecided_after_r051_m251_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Job list for 251 <= m <= 300 from the census pipeline (fibers left open after a stage); columns: m, n.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 251,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
     }
   ],
   "name": "perfect-cuboid-data",

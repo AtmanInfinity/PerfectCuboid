@@ -28,6 +28,7 @@ def test_r047_r048_fiber_counts():
     assert len(low) == 23 and (32, 15) in low            # 22 t2/cross fibers and (32, 15) by h_qc
     assert st[(65, 12)] == {"covering_e_tr_theta4"}
     later = {(199, 44)}                                  # h_qc after R-048 was recorded; not part of R-048
+    later |= {(210, 149), (289, 276), (298, 277)}        # cross_qc_proved rows of R-052
     assert len(high - later) == 311 and (246, 161) in high and later <= high
     assert not [k for k, v in st.items() if v and v <= OLD]  # nothing rests on the unproved root counts alone
     assert all(st[k] for k in st if k[0] <= 100)        # every fiber with m <= 100 settled

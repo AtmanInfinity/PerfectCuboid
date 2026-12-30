@@ -1,7 +1,7 @@
 ---
 type: DatasetCatalog
 title: Perfect Cuboid Frictionless Data Package
-description: Frictionless Data Package indexing 331 tabular census, Euler-brick, and certified L-value
+description: Frictionless Data Package indexing 357 tabular census, Euler-brick, and certified L-value
   CSV files with column schemas.
 resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json
 status: stable
@@ -16,20 +16,20 @@ generated:
 verified:
 - by: process:frictionless-validate
   at: '2026-12-28'
-  x-pc-outcome: validated 331 resources
+  x-pc-outcome: validated 357 resources
 sources:
 - id: datapackage
   title: Frictionless Data Package
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/datapackage.json
   x-pc-path: data/datapackage.json
-  x-pc-sha256: 701d727b5563bbcc7c31708239b442007bfacd43dea6421160777dcd4c0ddf4f
+  x-pc-sha256: a2e27996735b425aaca6d9f70a045f504e733f4d41f13d2ee5448d1a98c4646e
 x-pc-scientific-status: COMPUTATIONAL
-x-pc-resource-count: 331
+x-pc-resource-count: 357
 ---
 
 # Perfect Cuboid Frictionless Data Package
 
-Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/datapackage.json) (SHA-256 `701d727b5563bbcc...`; data license `CC0-1.0`, except the LMFDB-derived tables (`CC-BY-SA-4.0`) and the raw Magma replies (`CC-BY-4.0`), as `REUSE.toml` states).
+Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity/PerfectCuboid/blob/main/data/datapackage.json) (SHA-256 `a2e27996735b425a...`; data license `CC0-1.0`, except the LMFDB-derived tables (`CC-BY-SA-4.0`) and the raw Magma replies (`CC-BY-4.0`), as `REUSE.toml` states).
 
 | Resource | Path | Format |
 | --- | --- | --- |
@@ -364,5 +364,31 @@ Canonical descriptor: [`data/datapackage.json`](https://github.com/AtmanInfinity
 | `open_fibers_m151_250` | `data/census/open_fibers_m151_250.csv` | `csv` |
 | `not_reproved_m2_100` | `data/census/not_reproved_m2_100.csv` | `csv` |
 | `open_fibers_m251_300` | `data/census/open_fibers_m251_300.csv` | `csv` |
+| `benchmarks_c4_split_square_suite_json` | `data/benchmarks/c4_split_square_suite.json` | `json` |
+| `covering_qc_localsets_c30h_186_29_m151_200_jsonl` | `data/census/covering_qc_localsets_c30h_186_29_m151_200.jsonl` | `jsonl` |
+| `covering_qc_localsets_c30i_m151_200_jsonl` | `data/census/covering_qc_localsets_c30i_m151_200.jsonl` | `jsonl` |
+| `covering_qc_localsets_c30j_m151_200_jsonl` | `data/census/covering_qc_localsets_c30j_m151_200.jsonl` | `jsonl` |
+| `covering_qc_localsets_c30k_m151_200_jsonl` | `data/census/covering_qc_localsets_c30k_m151_200.jsonl` | `jsonl` |
+| `covering_qc_localsets_c30k_m201_250_jsonl` | `data/census/covering_qc_localsets_c30k_m201_250.jsonl` | `jsonl` |
+| `covering_qc_localsets_c30k_m251_300_jsonl` | `data/census/covering_qc_localsets_c30k_m251_300.jsonl` | `jsonl` |
+| `covering_qc_proved_c30h_186_29_m151_200_csv` | `data/census/covering_qc_proved_c30h_186_29_m151_200.csv` | `csv` |
+| `covering_qc_proved_c30i_m151_200_csv` | `data/census/covering_qc_proved_c30i_m151_200.csv` | `csv` |
+| `covering_qc_proved_c30j_m151_200_csv` | `data/census/covering_qc_proved_c30j_m151_200.csv` | `csv` |
+| `covering_qc_proved_c30k_m151_200_csv` | `data/census/covering_qc_proved_c30k_m151_200.csv` | `csv` |
+| `covering_qc_proved_c30k_m201_250_csv` | `data/census/covering_qc_proved_c30k_m201_250.csv` | `csv` |
+| `covering_qc_proved_c30k_m251_300_csv` | `data/census/covering_qc_proved_c30k_m251_300.csv` | `csv` |
+| `covering_qc_q2_c30h_186_29_m151_200_jsonl` | `data/census/covering_qc_q2_c30h_186_29_m151_200.jsonl` | `jsonl` |
+| `covering_qc_q2_c30i_m151_200_jsonl` | `data/census/covering_qc_q2_c30i_m151_200.jsonl` | `jsonl` |
+| `covering_qc_q2_c30j_m151_200_jsonl` | `data/census/covering_qc_q2_c30j_m151_200.jsonl` | `jsonl` |
+| `covering_qc_q2_c30k_m151_200_jsonl` | `data/census/covering_qc_q2_c30k_m151_200.jsonl` | `jsonl` |
+| `covering_qc_q2_c30k_m201_250_jsonl` | `data/census/covering_qc_q2_c30k_m201_250.jsonl` | `jsonl` |
+| `covering_qc_q2_c30k_m251_300_jsonl` | `data/census/covering_qc_q2_c30k_m251_300.jsonl` | `jsonl` |
+| `cross_qc_proved_c30k_m201_300_csv` | `data/census/cross_qc_proved_c30k_m201_300.csv` | `csv` |
+| `generators_c30k_m151_300_csv` | `data/census/generators_c30k_m151_300.csv` | `csv` |
+| `jobs_covering_qc_c30k_jobs_m151_300_csv` | `data/census/jobs/covering_qc_c30k_jobs_m151_300.csv` | `csv` |
+| `jobs_rerun_c30k_covering_m151_300_csv` | `data/census/jobs/rerun_c30k_covering_m151_300.csv` | `csv` |
+| `jobs_rerun_c30k_cross_m201_300_csv` | `data/census/jobs/rerun_c30k_cross_m201_300.csv` | `csv` |
+| `jobs_undecided_after_r051_m151_250_csv` | `data/census/jobs/undecided_after_r051_m151_250.csv` | `csv` |
+| `jobs_undecided_after_r051_m251_300_csv` | `data/census/jobs/undecided_after_r051_m251_300.csv` | `csv` |
 
 See also [Results Ledger](results-ledger.md) and [Bundle Index](../index.md).
