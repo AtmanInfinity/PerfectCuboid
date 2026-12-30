@@ -96,3 +96,20 @@ def test_enumerate_v4_c8_deltas_matches_core_c0() -> None:
         sqc = int(pari.core(int(pari.numerator(nv)) * int(pari.denominator(nv))))
         assert sqc == target
 
+
+def test_is_valid_real_c8_sign() -> None:
+    # For c0 > 0, valid patterns are strictly monotonic with product +1:
+    assert fc8._is_valid_real_c8_sign((1, 1, 1, 1), 1)
+    assert fc8._is_valid_real_c8_sign((-1, -1, -1, -1), 1)
+    assert fc8._is_valid_real_c8_sign((1, 1, -1, -1), 1)
+    assert fc8._is_valid_real_c8_sign((-1, -1, 1, 1), 1)
+    # Non-monotonic or wrong product rejected:
+    assert not fc8._is_valid_real_c8_sign((1, -1, 1, -1), 1)
+    assert not fc8._is_valid_real_c8_sign((1, -1, -1, 1), 1)
+    assert not fc8._is_valid_real_c8_sign((1, 1, 1, -1), 1)
+    # For c0 < 0, product must be -1 and still strictly monotonic:
+    assert fc8._is_valid_real_c8_sign((1, 1, 1, -1), -1)
+    assert fc8._is_valid_real_c8_sign((1, -1, -1, -1), -1)
+    assert not fc8._is_valid_real_c8_sign((1, 1, 1, 1), -1)
+
+

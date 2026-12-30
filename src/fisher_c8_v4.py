@@ -323,3 +323,80 @@ def enumerate_v4_c8_deltas(
         out.append(_build(mask))
     return out
 
+
+def _real_sign_pattern(pari, roots: list, poly) -> tuple[int, ...] | None:
+    """Return tuple of signs (+1/-1) of poly evaluated at sorted real roots."""
+    out: list[int] = []
+    for r in roots:
+        sgn = int(pari.sign(pari.real(pari.subst(poly, "x", r))))
+        if sgn == 0:
+            return None
+        out.append(sgn)
+    return tuple(out)
+
+
+def _is_valid_real_c8_sign(signs: tuple[int, ...], c0: int) -> bool:
+    """Check whether signs match c0*al - be*r_i for sorted real roots r_1 < ... < r_n.
+
+    Valid sign sequences are strictly monotonic (all +1 then all -1, or vice versa),
+    and the sign product must match the sign of c0 (since F(al,be) > 0).
+    """
+    if not signs:
+        return True
+    prod = 1
+    for s in signs:
+        prod *= s
+    if (c0 > 0 and prod < 0) or (c0 < 0 and prod > 0):
+        return False
+    changes = sum(1 for i in range(len(signs) - 1) if signs[i] != signs[i + 1])
+    return changes <= 1
+
+
+def search_v4_c8_tuple(
+    pari,
+    a: int,
+    b: int,
+    s1: int,
+    s2: int,
+    cs: tuple[int, int, int, int],
+    *,
+    qi_bound: int = 80,
+    max_deltas: int = 64,
+    max_seconds: float = 15.0,
+    sieve_primes: tuple[int, ...] = (5, 7, 11, 13),
+) -> tuple[Fraction, Fraction, int, int] | None:
+    """End-to-end V_4 biquadratic C_4 -> C_8 search for one (c1, c2, c3, c4) tuple."""
+    import time
+
+    from descent_cert import prime_factors
+    from qi_point_search import search_qi_points_p3
+
+    t0 = time.time()
+    res = c4_monic_quartic(pari, s1, s2, cs)
+    if res is None:
+        return None
+    _coeffs_desc, c0, Fm, f, gq = res
+    c0_ps = [int(p) for p in pari.factor(abs(c0))[0]] if abs(c0) > 1 else []
+    bad = sorted(set(c0_ps + prime_factors(2 * s1 * s2 * (s1 - s2) * (s1 + s2))))
+    deltas = enumerate_v4_c8_deltas(pari, Fm, c0, bad, max_deltas=max_deltas)
+    if not deltas:
+        return None
+    raw_roots = list(pari.polrootsreal(Fm))
+    real_roots = sorted(raw_roots, key=float)
+    c3, c4 = cs[2], cs[3]
+    for delta in deltas:
+        if time.time() - t0 > max_seconds:
+            break
+        if real_roots:
+            sgns = _real_sign_pattern(pari, real_roots, delta)
+            if sgns is not None and not _is_valid_real_c8_sign(sgns, c0):
+                continue
+        _Q0, _Q1, Q2, Q3, mats0, mats1 = v4_c8_quadrics(pari, Fm, delta)
+        pts = search_qi_points_p3(Q2, Q3, bound=qi_bound, max_points=4, sieve_primes=sieve_primes)
+        for xvec in pts:
+            hit = c8_verify_xvec(pari, a, b, s2, c3, c4, f, gq, c0, mats0, mats1, Q2, Q3, xvec)
+            if hit is not None:
+                return hit
+    return None
+
+
