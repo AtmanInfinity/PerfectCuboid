@@ -321,6 +321,8 @@ def main(argv: list[str] | None = None) -> int:
     exclude_csvs = tuple(Path(p) for p in args.exclude_csv)
     magma_log = Path(args.magma_log) if args.magma_log else None
 
+    host_pause_count = 0
+    last_host_pause_s = 0.0
     while True:
         res = run_pass(
             gens_csv=Path(args.gens),
@@ -338,15 +340,30 @@ def main(argv: list[str] | None = None) -> int:
             stall_s=args.stall_s,
         )
         if res["health"]["magma_stalled"]:
+            msg = "HOST-PAUSE or magma_log idle" if last_host_pause_s > 0 else "magma_log idle"
             print(
-                f"[{res['health']['utc']}] WARNING: magma_log idle for "
+                f"[{res['health']['utc']}] WARNING: {msg} for "
                 f"{res['health']['magma_log_age_s']}s (> {args.stall_s}s)",
                 flush=True,
             )
         if args.once:
             print(json.dumps(res, indent=2))
             return 0
+        t_sleep0 = time.time()
         time.sleep(args.interval_s)
+        slept_s = time.time() - t_sleep0
+        gap_s = slept_s - args.interval_s
+        if gap_s > max(args.interval_s * 2.0, 60.0):
+            host_pause_count += 1
+            last_host_pause_s = round(gap_s, 1)
+            print(
+                f"[{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}] "
+                f"HOST-PAUSE #{host_pause_count}: sleep({args.interval_s}s) took {slept_s:.1f}s "
+                f"(container frozen ~{last_host_pause_s:.1f}s)",
+                flush=True,
+            )
+        else:
+            last_host_pause_s = 0.0
 
 
 if __name__ == "__main__":
