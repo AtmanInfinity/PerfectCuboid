@@ -148,7 +148,3 @@ def test_search_curve_fisher_finds_congruent_157() -> None:
     assert fds.verify_point_on_curve(0, -157 * 157, pt.x, pt.y)
     assert fds.is_infinite_order(pari, 0, -157 * 157, pt.x, pt.y)
     assert pt.route == "full_2selmer_conic_sub_ratpoints"
-
-
-
-

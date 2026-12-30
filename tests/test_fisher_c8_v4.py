@@ -137,4 +137,3 @@ def test_reduce_c8_quadrics_minkowski_preserves_zero_locus_and_shrinks() -> None
     # Unimodular: |det(U)| == 1
     det = int(pari.matdet(pari.matrix(4, 4, [U[i][j] for i in range(4) for j in range(4)])))
     assert abs(det) == 1
-

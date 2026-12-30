@@ -174,5 +174,3 @@ def test_crash_without_out_csv_is_not_marked_seen(tmp_path: Path, monkeypatch: p
     assert res["health"]["runner_errors"] == 1
     assert res["health"]["seen_count"] == 0
     assert not seen.exists() or seen.read_text(encoding="utf-8").strip() == ""
-
-

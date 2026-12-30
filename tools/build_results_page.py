@@ -37,20 +37,20 @@ for r in ledger["results"]:
     lines.append(f"**Status:** `{r['status']}`")
     if r.get("depends_on"):
         deps = "; ".join(f"{d['ref']} ({d['status']})" for d in r["depends_on"])
-        lines.append(f"  \n**Depends on:** {deps}")
+        lines.append(f"\n**Depends on:** {deps}")
     if r.get("sources"):
-        lines.append(f"  \n**Sources:** {'; '.join(r['sources'])}")
-    lines.append(f"  \n**Produced by:** {', '.join(r['produced_by'])}")
+        lines.append(f"\n**Sources:** {'; '.join(r['sources'])}")
+    lines.append(f"\n**Produced by:** {', '.join(r['produced_by'])}")
     for c in r.get("checked_by", []):
-        lines.append(f"  \n**Checked by:** {c['by']}: {c['method']}. Outcome: {c['outcome']}.")
+        lines.append(f"\n**Checked by:** {c['by']}: {c['method']}. Outcome: {c['outcome']}.")
     if r.get("scope_note"):
-        lines.append(f"  \n**Scope:** {r['scope_note']}")
+        lines.append(f"\n**Scope:** {r['scope_note']}")
     files = ", ".join(f"[`{e['path']}`]({REPO}{e['path']})" for e in r["evidence"])
-    lines.append(f"  \n**Files:** {files}")
+    lines.append(f"\n**Files:** {files}")
     if r.get("published_in"):
-        lines.append("  \n**Published in:** " + ", ".join(f"<{u}>" for u in r["published_in"]))
+        lines.append("\n**Published in:** " + ", ".join(f"<{u}>" for u in r["published_in"]))
     if r.get("submitted_in"):
-        lines.append("  \n**Submitted to:** " + ", ".join(f"<{u}>" for u in r["submitted_in"]))
+        lines.append("\n**Submitted to:** " + ", ".join(f"<{u}>" for u in r["submitted_in"]))
     lines.append("")
 
 (ROOT / "site/results.md").write_text("\n".join(lines), encoding="utf-8")

@@ -191,5 +191,3 @@ def test_c4_rescues_271_144_magma_timeout() -> None:
     assert (al, be) == (-10580, 393)
     assert fds.verify_point_on_curve(a, b, x, y)
     assert fds.is_infinite_order(pari, a, b, x, y)
-
-
