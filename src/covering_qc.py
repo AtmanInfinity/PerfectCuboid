@@ -37,6 +37,7 @@ from __future__ import annotations
 import argparse
 import csv
 import math
+import os
 import time
 from fractions import Fraction
 
@@ -113,6 +114,34 @@ def build_quotients(pari, c: int, roots: tuple[int, int, int]):
     return E1, E1m, ch1, E2, E2m, ch2
 
 
+_EXTRA_POINTS = None
+
+
+def extra_point(pari, Em):
+    """A non-torsion point of Em from the tables named by PC_EXTRA_GENERATORS (paths joined by os.pathsep; CSV
+    columns min_curve, x, y, with min_curve the minimal model 'a1 a2 a3 a4 a6' and the point on it), or None.
+    It only supplies a point where ellrank proved the rank bound but found none: the point is checked on Em
+    and of infinite order here, and the caller saturates it as it does ellrank's own points."""
+    global _EXTRA_POINTS
+    if _EXTRA_POINTS is None:
+        _EXTRA_POINTS = {}
+        for path in [q for q in os.environ.get("PC_EXTRA_GENERATORS", "").split(os.pathsep) if q]:
+            try:
+                with open(path, newline="") as f:
+                    for r in csv.DictReader(f):
+                        if r.get("min_curve") and r.get("x") and r.get("y"):
+                            _EXTRA_POINTS.setdefault(r["min_curve"], (r["x"], r["y"]))
+            except (OSError, csv.Error):
+                continue
+    xy = _EXTRA_POINTS.get(" ".join(str(int(a)) for a in Em[:5]))
+    if xy is None:
+        return None
+    P = [pari(xy[0]), pari(xy[1])]
+    if not pari.ellisoncurve(Em, P) or int(pari.ellorder(Em, P)) != 0:
+        return None
+    return P
+
+
 def find_saturated_generator(pari, Em, max_effort: int = 0, sat_B: int = 500):
     """Prove rk(Em) == 1 (via Em or its Q-isogeny class) and return (upper_bound, B-saturated G, effort_used)."""
     seed_rand(pari, unseeded_by_default=True)
@@ -147,6 +176,10 @@ def find_saturated_generator(pari, Em, max_effort: int = 0, sat_B: int = 500):
                     if list(P_tr) != [0] and int(pari.ellorder(Em, P_tr)) == 0:
                         pts = [P_tr]
                         break
+        if not pts:
+            P_extra = extra_point(pari, Em)
+            if P_extra is not None:
+                pts = [P_extra]
         if pts:
             sat = pari.ellsaturation(Em, [pts[0]], sat_B)
             G = sat[0]

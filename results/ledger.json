@@ -1469,7 +1469,7 @@
         {
           "kind": "script",
           "path": "src/covering_qc.py",
-          "sha256": "c79e722a3ecc889a3b074ca6edcc6df2760ddb98d432dd112e358cd491eddc9f"
+          "sha256": "7c1ea627a70182184205e305843b4ef69665c4b720183564fa3999e6a1ff1ed1"
         },
         {
           "kind": "script",
@@ -3070,7 +3070,7 @@
         {
           "kind": "script",
           "path": "src/covering_qc.py",
-          "sha256": "c79e722a3ecc889a3b074ca6edcc6df2760ddb98d432dd112e358cd491eddc9f"
+          "sha256": "7c1ea627a70182184205e305843b4ef69665c4b720183564fa3999e6a1ff1ed1"
         },
         {
           "kind": "script",

@@ -222,3 +222,18 @@ def test_r019_datasets_and_fiber_status_counts(tmp_path):
     )
     # Historical (withdrawn, GAP-FOUND) R-019 count, reproduced only with the legacy flag.
     assert summary(status) == {"fibers": 2542, "settled": 2520, "open": 22}
+
+
+def test_extra_point_supplies_a_checked_point(tmp_path, monkeypatch):
+    import covering_qc as cq
+    from fiber_curves import new_pari
+
+    pari = new_pari(10**8, 38)
+    table = tmp_path / "extra.csv"
+    table.write_text("min_curve,x,y\n0 0 0 0 -2,3,5\n0 0 0 -1 0,0,0\n")
+    monkeypatch.setenv("PC_EXTRA_GENERATORS", str(table))
+    monkeypatch.setattr(cq, "_EXTRA_POINTS", None)
+    E = pari.ellinit([0, 0, 0, 0, -2])
+    assert [int(c) for c in cq.extra_point(pari, E)] == [3, 5]
+    assert cq.extra_point(pari, pari.ellinit([0, 0, 0, -1, 0])) is None   # (0,0) is torsion
+    assert cq.extra_point(pari, pari.ellinit([0, 0, 0, 1, 1])) is None    # no entry
