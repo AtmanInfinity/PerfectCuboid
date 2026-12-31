@@ -1,2 +1,4 @@
 m,n,mode,pair,p,prec,terms,sat_B,effort,targets,raw_roots,init_surv,final_M1,final_M2,final_surv,sieve_primes,seconds,excluded,note
 226,65,cross,e_minus_uw,67,14,18,100,0,81920,322462,852096,143648,125692,0,11 19 127 1039 1549 1607 1861,746.02,True,cross_qc_excluded
+244,27,cross,e_plus_uw,59,14,18,100,1,65536,128916,110080,146202,194936,0,11 907 929 941 947 967 971,287.58,True,cross_qc_excluded
+183,148,cross,e_plus_uw,43,14,18,100,1,61440,360162,1171968,103544,110940,0,11 17 23 29 31 317 337 359 373,742.77,True,cross_qc_excluded
