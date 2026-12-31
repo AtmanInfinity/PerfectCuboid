@@ -50,7 +50,14 @@ from bseries import (
 )
 from covering_qc import _crt_combine
 from cross_qc import _BasePoleQC
-from fiber_curves import new_pari, padic_height, padic_log, run_resumable, sides
+from fiber_curves import (
+    new_pari,
+    padic_height,
+    padic_log,
+    run_resumable,
+    seed_rand,
+    sides,
+)
 from h_qc_localsets import bad_primes, c_rational, curves, local_sets
 from qc_common import mw_tables
 
@@ -308,6 +315,7 @@ def prove(pari, m, n, p, P2, sat_B=200, prec=30, n_terms=18, ell_max=5000, max_p
     t0 = time.time()
     U, V, W = sides(m, n)
     a4, a2, a0, E1, E2 = curves(pari, U, V, W)
+    seed_rand(pari, unseeded_by_default=True)
     r1 = pari.ellrank(E1)
     r2 = pari.ellrank(E2)
     if int(r1[1]) != 1 or int(r2[1]) != 1:

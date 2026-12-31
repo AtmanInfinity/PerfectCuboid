@@ -12,6 +12,11 @@ Curves attached to a fiber (see docs/math/face-exclusion.md):
 Routines. rank_bounds and l_value apply a time limit and a fixed random seed; run_resumable writes
 one CSV row per job as soon as it is computed and skips jobs already in the file.
 
+Seeds. PARI's ellrank searches for points at random, so a run's result can depend on the seed. Every
+randomized search seeds PARI through seed_rand() with search_seed(): the run's --seed, else the seed recorded in the log of
+an earlier run on the same output (so a rerun or resume repeats the search), else 1. run_resumable
+records the seed in each start event of the log.
+
 Dependency: PARI/GP through cypari2.
 """
 import csv
@@ -104,10 +109,52 @@ def conductor(pari, E):
     return int(pari.ellglobalred(E)[0])
 
 
-def rank_bounds(pari, E, seconds=60, seed=1, effort=0):
-    """(lower, upper) from PARI's ellrank with a fixed seed; (-1, -1) on timeout."""
+SEED_ENV = "PC_SEARCH_SEED"   # set by run_resumable for its worker processes
+DEFAULT_SEED = 1
+
+
+def search_seed():
+    """The seed for PARI's random point searches in this run (see "Seeds" above); 1 when unset."""
+    try:
+        return int(os.environ.get(SEED_ENV, DEFAULT_SEED))
+    except ValueError:
+        return DEFAULT_SEED
+
+
+def seed_rand(pari, unseeded_by_default=False):
+    """Seed PARI's generator with search_seed() before a randomized search (ellrank).
+
+    Seed 1 reproduces every earlier run: scripts that always called setrand(1) still do, and a script that
+    never seeded PARI (unseeded_by_default=True) keeps PARI's start state at seed 1, as before; any other
+    seed is set explicitly."""
+    s = search_seed()
+    if unseeded_by_default and s == DEFAULT_SEED:
+        return
+    pari.setrand(s)
+
+
+def logged_seed(log):
+    """The seed of the newest start event in a run_resumable log, or None if the log has none."""
+    import json as _json
+    seed = None
+    try:
+        with open(log) as f:
+            for line in f:
+                try:
+                    e = _json.loads(line)
+                except ValueError:
+                    continue
+                if e.get("event") == "start" and e.get("seed") is not None:
+                    seed = int(e["seed"])
+    except OSError:
+        return None
+    return seed
+
+
+def rank_bounds(pari, E, seconds=60, seed=None, effort=0):
+    """(lower, upper) from PARI's ellrank with a fixed seed (default: search_seed()); (-1, -1) on timeout."""
     from cysignals.alarm import AlarmInterrupt, alarm, cancel_alarm
-    pari.setrand(seed)
+    pari.setrand(search_seed() if seed is None else seed)
     try:
         alarm(seconds)
         r = pari.ellrank(E, effort)
@@ -224,7 +271,9 @@ def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadl
     - shard: optional (k, n) tuple (0 <= k < n) to process only jobs with index % n == k;
     - json_summary: optional path where a machine-readable JSON summary is written atomically at finish;
     - json_output: if True, emit machine-readable JSON on stdout for --dry-run (and diagnostics to stderr);
-    - seed: optional RNG seed recorded in the manifest and json_summary for provenance;
+    - seed: seed for PARI's random searches (search_seed()); unset, the seed of the newest start event
+      in `log` is reused, so a resume or rerun repeats the search, else 1. Recorded in every start event
+      and the json_summary; a change from the logged seed is logged as a seed_change event;
     - signals: first SIGTERM/SIGINT drains in-flight jobs and flushes cleanly; second kills immediately;
     - time_budget: if set (seconds), stop starting new jobs once elapsed >= time_budget and let
       in-flight jobs finish and flush cleanly;
@@ -270,6 +319,8 @@ def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadl
         return False
 
     if dry_run:
+        if seed is None:
+            seed = logged_seed(log or out + ".log.jsonl")
         done = set()
         retrying = 0
         if os.path.exists(out):
@@ -320,6 +371,13 @@ def run_resumable(jobs, key, work, out, fields, processes=1, progress=100, deadl
         if not jobs:
             event("abort", reason="no jobs")
             raise SystemExit("no jobs: check the input files")
+        prev_seed = logged_seed(log)
+        if seed is None:
+            seed = DEFAULT_SEED if prev_seed is None else prev_seed
+        elif prev_seed is not None and int(seed) != prev_seed:
+            event("seed_change", previous=prev_seed, seed=int(seed))
+        seed = int(seed)
+        os.environ[SEED_ENV] = str(seed)
         done = set()
         retrying = 0
         if os.path.exists(out):
@@ -589,7 +647,8 @@ def add_run_control_args(ap):
     ap.add_argument("--json", dest="json_output", action="store_true",
                     help="emit machine-readable JSON on stdout (diagnostics to stderr)")
     ap.add_argument("--seed", type=int, default=None,
-                    help="optional seed recorded in the run manifest and JSON summary")
+                    help="seed for PARI's random point searches (default: the seed logged by an earlier run on "
+                         "the same output, else 1); recorded in the log and JSON summary")
     ap.add_argument("--config", default=None,
                     help="TOML or JSON file providing default flag values (CLI flags override)")
 

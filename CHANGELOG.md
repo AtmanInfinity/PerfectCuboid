@@ -10,6 +10,11 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 
 ### Added
 
+- Seeds for randomized point searches: PARI's `ellrank` is seeded through `fiber_curves.seed_rand` with the run's
+  `--seed` (default 1, which reproduces every earlier run). `run_resumable` records the seed in each start event of
+  its log and reuses the logged seed when a run is resumed or rerun without `--seed`; `src/generator_search.py`
+  records it in every `--scan` row.
+
 - `R-053` (known): Plick's constraint ([plick2017], Theorem 1), proved in Lean 4 in
   `lean/PerfectCuboid/Div25.lean`: one of the seven lengths of a perfect cuboid is divisible by 25,
   and either another is too or two others are divisible by 5.

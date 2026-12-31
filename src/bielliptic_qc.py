@@ -33,10 +33,12 @@ class BiellipticQC:
             N = int(pari.ellglobalred(Ei)[0])
             if N % p == 0 or int(pari.ellap(Ei, p)) % p == 0:
                 raise ValueError(f"p={p} must be good ordinary for E{i}")
-        from fiber_curves import padic_height, padic_log
+        from fiber_curves import padic_height, padic_log, seed_rand
 
         self.S = {i: sigma_series(pari, self.E[i], p, n, 4 * terms + 20) for i in (1, 2)}
         self.c = {}
+        if not gens:
+            seed_rand(pari, unseeded_by_default=True)
         for i in (1, 2):
             G = gens[i] if gens else pari.ellrank(self.E[i])[3][0]
             self.gen = getattr(self, "gen", {})

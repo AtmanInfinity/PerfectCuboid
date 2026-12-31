@@ -46,6 +46,7 @@ from fiber_curves import (
     padic_log,
     read_fibers,
     run_resumable,
+    seed_rand,
     sides,
 )
 from local_heights import plog, psi, sigma_series, w_table_minimal
@@ -114,6 +115,7 @@ def build_quotients(pari, c: int, roots: tuple[int, int, int]):
 
 def find_saturated_generator(pari, Em, max_effort: int = 0, sat_B: int = 500):
     """Prove rk(Em) == 1 (via Em or its Q-isogeny class) and return (upper_bound, B-saturated G, effort_used)."""
+    seed_rand(pari, unseeded_by_default=True)
     for effort in range(max_effort + 1):
         rk = pari.ellrank(Em, effort)
         lo, up = int(rk[0]), int(rk[1])

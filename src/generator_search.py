@@ -65,7 +65,7 @@ from covering_qc import (
     choose_good_ordinary_primes,
     curve_spec,
 )
-from fiber_curves import new_pari
+from fiber_curves import SEED_ENV, new_pari, search_seed, seed_rand
 
 GEN_FIELDS = ["m", "n", "curve", "x", "y", "height", "route"]
 JOB_FIELDS = ["m", "n", "family", "p", "prec", "terms", "sat_B", "effort", "sieve_primes", "excluded"]
@@ -251,14 +251,14 @@ class Claims:
 
 def _rank_entry(pari, E):
     """{'lo', 'hi', 'points'} for E, tightening bounds via ellisomat when ellrank(E, 1) leaves lo < hi."""
-    pari.setrand(1)
+    seed_rand(pari)
     rk = pari.ellrank(E, 1)
     lo, hi = int(rk[0]), int(rk[1])
     has_pt = len(rk) > 3 and len(rk[3]) > 0
     if lo < hi:
         for e in list(pari.ellisomat(E)[0])[1:]:
             C = pari.ellinit(e[0])
-            pari.setrand(1)
+            seed_rand(pari)
             rkc = pari.ellrank(C, 1)
             lo = max(lo, int(rkc[0]))
             hi = min(hi, int(rkc[1]))
@@ -282,7 +282,7 @@ def scan(pari, fibers, path):
                 if k in curves:
                     continue
                 curves[k] = _rank_entry(pari, E)
-        row = {"m": m, "n": n, "curves": curves}
+        row = {"m": m, "n": n, "curves": curves, "seed": search_seed()}
         _append(path, row)
         done[(m, n)] = row
     return [done[f] for f in fibers]
@@ -787,7 +787,16 @@ def main(argv=None):
                     help="soft wall-clock limit in minutes for the ratpoints loop")
     ap.add_argument("--threads", type=int, default=0,
                     help="ratpoints sieve threads (0 = auto from CPU and available RAM)")
+    ap.add_argument("--seed", type=int, default=None,
+                    help="seed for ellrank's random point search (default: the seed recorded in --scan, else 1); "
+                         "recorded in every --scan row")
     x = ap.parse_args(argv)
+    seeds = [r["seed"] for r in _jsonl(x.scan) if isinstance(r, dict) and r.get("seed") is not None]
+    seed = x.seed if x.seed is not None else (int(seeds[-1]) if seeds else 1)
+    if x.seed is not None and seeds and int(seeds[-1]) != x.seed:
+        print(f"seed {x.seed} differs from the seed {seeds[-1]} recorded in {x.scan}; new rows record {x.seed}",
+              flush=True)
+    os.environ[SEED_ENV] = str(seed)
     threads = default_processes(x.threads)
     t0 = time.time()
     pari = new_pari(10**9, 38)

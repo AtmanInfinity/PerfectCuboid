@@ -10,7 +10,8 @@ also need other_classes == 0 for the fiber (covering_census.py); that guard is t
 Each row records whether the proved candidate set equals the old root finder's (same_as_old); a
 difference is reported, not trusted either way. A fiber counts as excluded only when the proved run
 leaves no sieve survivor. Generators are searched as cross_qc.evaluate_fiber does (ellrank, seed fixed
-with setrand(1), up to two effort levels above the row's); where ellrank proves rank 1 but finds no
+with fiber_curves.seed_rand: the run's --seed, 1 by default; up to two effort levels above the row's);
+where ellrank proves rank 1 but finds no
 point, a point from --generators is used once it is checked on the curve, of infinite order, and
 saturated below sat_B by PARI's ellsaturation.
 
@@ -25,7 +26,7 @@ import json
 import os
 import time
 
-from fiber_curves import new_pari, run_resumable
+from fiber_curves import new_pari, run_resumable, seed_rand
 
 FIELDS = ["m", "n", "mode", "pair", "p", "prec", "terms", "sat_B", "effort", "ell_max", "M1", "M2",
           "candidates_old", "candidates", "same_as_old", "final_surv", "sieve_primes", "seconds",
@@ -95,7 +96,7 @@ def prove(pari, m, n, mode, pair, s, compare=True):
     for i, Em in zip((1, 2), curves, strict=True):
         u, G = None, None
         for extra in range(3):
-            pari.setrand(1)
+            seed_rand(pari)
             u, G, _ = find_saturated_generator(pari, Em, max_effort=effort + extra, sat_B=sat_B)
             if u == 1 and G is None:
                 G = _from_file(pari, Em, sat_B)

@@ -13,7 +13,8 @@ when the proved run leaves no sieve survivor, and only for fibers whose covering
 other_classes == 0 (docs/math/covering-exclusions.md). The bad-prime target sets are those of
 docs/math/covering-qc-local-sets.md (Theorem 2.1').
 
-ellrank's point search is random, so the seed is fixed (setrand(1)) before generators are searched,
+ellrank's point search is random, so the seed is fixed (fiber_curves.seed_rand: the run's --seed,
+1 by default) before generators are searched,
 and two effort levels above the row's are allowed: any saturated generators serve, and the proof does
 not depend on which are found. Where ellrank proves rank 1 but finds no point, a point from
 --generators (found by another route: 4-descent, ratpoints, mwrank) is used once it is checked here:
@@ -35,7 +36,7 @@ import json
 import os
 import time
 
-from fiber_curves import new_pari, run_resumable
+from fiber_curves import new_pari, run_resumable, seed_rand
 
 FIELDS = ["m", "n", "family", "p", "prec", "terms", "sat_B", "effort", "ell_max", "M1", "M2",
           "candidates_old", "candidates", "same_as_old", "final_surv", "seconds", "excluded", "note"]
@@ -119,7 +120,7 @@ def prove(pari, m, n, family, s, compare=True):
         c, roots, _, _ = curve_spec(m, n, family)
         _, E1m, _, _, E2m, _ = build_quotients(pari, c, roots)
         for extra in range(3):
-            pari.setrand(1)
+            seed_rand(pari)
             u1, G1, _ = find_saturated_generator(pari, E1m, max_effort=effort + extra, sat_B=sat_B)
             u2, G2, _ = find_saturated_generator(pari, E2m, max_effort=effort + extra, sat_B=sat_B)
             if u1 == 1 and G1 is None:

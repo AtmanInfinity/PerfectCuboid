@@ -89,3 +89,35 @@ def test_a_second_writer_is_refused(tmp_path):
         fcntl.flock(held, fcntl.LOCK_EX)
         with pytest.raises(SystemExit, match="another run"):
             run_resumable([(1,)], ["k"], square, str(out), FIELDS, processes=1)
+
+
+def seeded(job):
+    from fiber_curves import search_seed
+    return {"k": job[0], "v": search_seed()}
+
+
+def test_seed_reaches_workers_and_is_reused_on_resume(tmp_path, monkeypatch):
+    import json
+
+    from fiber_curves import SEED_ENV, logged_seed
+    monkeypatch.delenv(SEED_ENV, raising=False)
+    out = str(tmp_path / "out.csv")
+    run_resumable([(i,) for i in range(2)], ("k",), seeded, out, FIELDS, processes=2, seed=3)
+    assert {r["v"] for r in rows(out)} == {"3"}
+    assert logged_seed(out + ".log.jsonl") == 3
+    monkeypatch.delenv(SEED_ENV, raising=False)
+    run_resumable([(i,) for i in range(4)], ("k",), seeded, out, FIELDS, processes=2)   # no --seed: reuse 3
+    assert {r["v"] for r in rows(out)} == {"3"}
+    starts = [json.loads(line) for line in open(out + ".log.jsonl") if '"start"' in line]
+    assert [s["seed"] for s in starts] == [3, 3]
+
+
+def test_default_seed_is_one_and_a_change_is_logged(tmp_path, monkeypatch):
+    from fiber_curves import SEED_ENV
+    monkeypatch.delenv(SEED_ENV, raising=False)
+    out = str(tmp_path / "out.csv")
+    run_resumable([(0,)], ("k",), seeded, out, FIELDS)
+    assert rows(out)[0]["v"] == "1"
+    run_resumable([(0,), (1,)], ("k",), seeded, out, FIELDS, seed=5)
+    assert rows(out)[1]["v"] == "5"
+    assert any('"seed_change"' in line for line in open(out + ".log.jsonl"))
