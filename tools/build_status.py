@@ -111,7 +111,7 @@ def write(status, path):
             w.writerow([m, n, " ".join(sorted(tests))])
 
 
-T2_PROVED = ("data/census/t2_qc_proved_c30_m2_300.csv", "data/census/t2_qc_proved_c31g_m201_250.csv", "data/census/t2_qc_proved_c30fix_m2_300.csv",
+T2_PROVED = ("data/census/t2_qc_proved_c30_m2_300.csv", "data/census/t2_qc_proved_c31g_m201_250.csv", "data/census/t2_qc_proved_c31h_m101_200.csv", "data/census/t2_qc_proved_c30fix_m2_300.csv",
              "data/census/t2_qc_proved_c31_m251_300.csv", "data/census/t2_qc_proved_c31c_m251_300.csv",
              "data/census/t2_qc_proved_c31d_m101_200.csv",
              "data/census/t2_qc_proved_c31e_m251_300.csv",

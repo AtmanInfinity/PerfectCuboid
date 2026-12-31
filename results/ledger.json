@@ -6223,7 +6223,7 @@
         {
           "kind": "script",
           "path": "tools/build_status.py",
-          "sha256": "bc5707b4714d2c83dfaf847355c8911f16e3dab24b73007714bc6f158dfe7b4d"
+          "sha256": "50a55ffe2da687c81d0d102d0bb7fc3c827ad0051ce8b27749f4ceebe2842bb4"
         },
         {
           "kind": "script",
