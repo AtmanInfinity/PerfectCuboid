@@ -25416,9 +25416,9 @@
       }
     },
     {
-      "name": "covering_qc_proved_ag_c1_m201_250",
+      "name": "covering_qc_proved_c31a_m201_250",
       "type": "file",
-      "path": "census/covering_qc_proved_ag_c1_m201_250.csv",
+      "path": "census/covering_qc_proved_c31a_m201_250.csv",
       "scheme": "file",
       "format": "csv",
       "mediatype": "text/csv",
@@ -25426,9 +25426,9 @@
       "description": "Proved covering-QC results (src/covering_qc_proved.py) for (208,113) and (234,193) in 201 <= m <= 250 on base 1abc7a6."
     },
     {
-      "name": "covering_qc_localsets_ag_c1_m201_250_jsonl",
+      "name": "covering_qc_localsets_c31a_m201_250_jsonl",
       "type": "file",
-      "path": "census/covering_qc_localsets_ag_c1_m201_250.jsonl",
+      "path": "census/covering_qc_localsets_c31a_m201_250.jsonl",
       "scheme": "file",
       "format": "jsonl",
       "mediatype": "application/jsonl",
@@ -25436,9 +25436,9 @@
       "description": "Bad-prime local-set check (src/covering_qc_localsets.py) for (208,113) X_muv and (234,193) X_pm."
     },
     {
-      "name": "covering_qc_q2_ag_c1_m201_250_jsonl",
+      "name": "covering_qc_q2_c31a_m201_250_jsonl",
       "type": "file",
-      "path": "census/covering_qc_q2_ag_c1_m201_250.jsonl",
+      "path": "census/covering_qc_q2_c31a_m201_250.jsonl",
       "scheme": "file",
       "format": "jsonl",
       "mediatype": "application/jsonl",
@@ -25446,14 +25446,14 @@
       "description": "q = 2 bad-prime local-set check (src/covering_qc_q2.py) for (208,113) X_muv and (234,193) X_pm."
     },
     {
-      "name": "generators_ag_c1_m201_250",
+      "name": "generators_c31a_m201_250",
       "type": "file",
-      "path": "census/generators_ag_c1_m201_250.csv",
+      "path": "census/generators_c31a_m201_250.csv",
       "scheme": "file",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "PARI-verified and 500-saturated quotient generators used in covering_qc_proved_ag_c1_m201_250.csv."
+      "description": "PARI-verified and 500-saturated quotient generators used in covering_qc_proved_c31a_m201_250.csv."
     }
   ],
   "name": "perfect-cuboid-data",
