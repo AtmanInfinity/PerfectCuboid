@@ -217,6 +217,7 @@ def main(out):
     _overlay_c30_proved(s_251_300, 251, 300)
     _overlay_vw_iso(s_251_300, "data/census/isogeny_rank_vw_c30a_m251_300.csv")
     _overlay_excl(s_251_300, "data/lvalues/lcert_vw_c30_m251_300.csv", "lcert", key="certified", tag_fn=_lcert_tag)
+    _overlay_excl(s_251_300, "data/lvalues/lcert_c31_m251_300.csv", "lcert", key="certified", tag_fn=_lcert_tag)
     write(s_251_300, out / "status_m251_300.csv")
 
 

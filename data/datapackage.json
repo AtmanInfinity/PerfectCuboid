@@ -964,7 +964,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Complete 640-fiber table (1,920 rows, 180 excluded fibers) for every candidate factor curve (E_UV, E_UW with torsion 4; E_2b with no torsion point of square X) on all 640 fibers with 101 \u2264 m \u2264 150 undecided by R-013: rational isogeny class size and PARI ellrank upper bound on each curve (setrand(1), 60 s limit; -1 = time-out). rank0 is True when some bound is 0.",
+      "description": "Complete 640-fiber table (1,920 rows, 180 excluded fibers) for every candidate factor curve (E_UV, E_UW with torsion 4; E_2b with no torsion point of square X) on all 640 fibers with 101 ≤ m ≤ 150 undecided by R-013: rational isogeny class size and PARI ellrank upper bound on each curve (setrand(1), 60 s limit; -1 = time-out). rank0 is True when some bound is 0.",
       "schema": {
         "fields": [
           {
@@ -1057,7 +1057,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Certified sums for L(E,1) (src/lcert) on candidate pair curves (E_UV, E_UW, E_VW with torsion 4, root number +1, no point found) of fibers with 101 \u2264 m \u2264 150 undecided by R-013 and R-015: the 234 curves of the first run and the 23 E_UW curves run afterwards (data/lvalues/jobs/). S is the partial sum of the first `terms` terms; tail_bound and round_bound are proved bounds (docs/math/certified-l-values.md); certified is True when |S| > tail_bound + round_bound, i.e. L(E,1) \u2260 0. Recomputed 2026-12-18 with the bounds of that note.",
+      "description": "Certified sums for L(E,1) (src/lcert) on candidate pair curves (E_UV, E_UW, E_VW with torsion 4, root number +1, no point found) of fibers with 101 ≤ m ≤ 150 undecided by R-013 and R-015: the 234 curves of the first run and the 23 E_UW curves run afterwards (data/lvalues/jobs/). S is the partial sum of the first `terms` terms; tail_bound and round_bound are proved bounds (docs/math/certified-l-values.md); certified is True when |S| > tail_bound + round_bound, i.e. L(E,1) ≠ 0. Recomputed 2026-12-18 with the bounds of that note.",
       "schema": {
         "fields": [
           {
@@ -1174,7 +1174,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Certified sums for L(E3,1) (src/lcert) on the 1,150 E3 curves with m \u2264 150 whose numerical L-value was nonzero (R-010, R-011). Columns as in lcert_m101_150; certified is True when |S| > tail_bound + round_bound, i.e. L(E3,1) \u2260 0. Recomputed 2026-12-18 with the bounds of docs/math/certified-l-values.md.",
+      "description": "Certified sums for L(E3,1) (src/lcert) on the 1,150 E3 curves with m ≤ 150 whose numerical L-value was nonzero (R-010, R-011). Columns as in lcert_m101_150; certified is True when |S| > tail_bound + round_bound, i.e. L(E3,1) ≠ 0. Recomputed 2026-12-18 with the bounds of docs/math/certified-l-values.md.",
       "schema": {
         "fields": [
           {
@@ -1291,7 +1291,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "PARI root numbers and 2-descent lower bounds of the four factor curves for the fibers with 101 \u2264 m \u2264 150 open after R-013. Input of src/triage_open.py.",
+      "description": "PARI root numbers and 2-descent lower bounds of the four factor curves for the fibers with 101 ≤ m ≤ 150 open after R-013. Input of src/triage_open.py.",
       "schema": {
         "fields": [
           {
@@ -1731,7 +1731,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Independent PARI-free positive-witness full 2-Selmer certification summary (src/descent_cert.py) across all descent-excluded factor curves in R-009, R-013, and complete R-015 for 101 \u2264 m \u2264 150.",
+      "description": "Independent PARI-free positive-witness full 2-Selmer certification summary (src/descent_cert.py) across all descent-excluded factor curves in R-009, R-013, and complete R-015 for 101 ≤ m ≤ 150.",
       "schema": {
         "fields": [
           {
@@ -1869,7 +1869,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "The 11 smallest untested LIVE E_UV candidate curves (conductor N <= 2e14) on the 423 open fibers of 101 \u2264 m \u2264 150 tested in Cycle 9.",
+      "description": "The 11 smallest untested LIVE E_UV candidate curves (conductor N <= 2e14) on the 423 open fibers of 101 ≤ m ≤ 150 tested in Cycle 9.",
       "schema": {
         "fields": [
           {
@@ -11239,7 +11239,7 @@
       "format": "jsonl",
       "mediatype": "application/jsonl",
       "encoding": "utf-8",
-      "description": "R-037 bad-prime local-set checks (src/covering_qc_localsets.py, Theorem 2.1\u2032) on each excluded family: nothing outside the claimed sets."
+      "description": "R-037 bad-prime local-set checks (src/covering_qc_localsets.py, Theorem 2.1′) on each excluded family: nothing outside the claimed sets."
     },
     {
       "name": "covering_qc_proved_m2_100_log",
@@ -11938,7 +11938,7 @@
       "format": "jsonl",
       "mediatype": "application/jsonl",
       "encoding": "utf-8",
-      "description": "R-042 bad-prime local-set checks (src/covering_qc_localsets.py, Theorem 2.1\u2032) on the 28 excluded families in 151 <= m <= 200: 696 rows, 0 outside, 0 errors."
+      "description": "R-042 bad-prime local-set checks (src/covering_qc_localsets.py, Theorem 2.1′) on the 28 excluded families in 151 <= m <= 200: 696 rows, 0 outside, 0 errors."
     },
     {
       "name": "covering_qc_proved_m201_250",
@@ -12133,7 +12133,7 @@
       "format": "jsonl",
       "mediatype": "application/jsonl",
       "encoding": "utf-8",
-      "description": "R-042 bad-prime local-set checks (src/covering_qc_localsets.py, Theorem 2.1\u2032) on the 22 excluded specs in 201 <= m <= 250: 572 rows, 0 outside, 0 errors."
+      "description": "R-042 bad-prime local-set checks (src/covering_qc_localsets.py, Theorem 2.1′) on the 22 excluded specs in 201 <= m <= 250: 572 rows, 0 outside, 0 errors."
     },
     {
       "name": "covering_qc_proved_c24_m2_100",
@@ -12328,7 +12328,7 @@
       "format": "jsonl",
       "mediatype": "application/jsonl",
       "encoding": "utf-8",
-      "description": "R-044 bad-prime local-set checks (src/covering_qc_localsets.py, Theorem 2.1\u2032) on (64,49,X_puv) and (67,66,X_muv): 48 rows, 0 outside, 0 errors."
+      "description": "R-044 bad-prime local-set checks (src/covering_qc_localsets.py, Theorem 2.1′) on (64,49,X_puv) and (67,66,X_muv): 48 rows, 0 outside, 0 errors."
     },
     {
       "name": "magma_c24_84_47_jobs",
@@ -19361,7 +19361,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Cycle 30 (interim): E_VW (= E_3) through its isogeny class on the fibers with 101 \u2264 m \u2264 150 open at 00:57 UTC on 2026-12-29 (13 rows, 0 with rank0 True): rational isogeny class size and PARI ellrank upper bound on each class curve (setrand(1)); rank0 is True when a curve with full rational 2-torsion has bound 0, so the bound needs no class group. E_VW's own torsion has order 4 (face exclusion, docs/math/face-exclusion.md). Fibers whose only bound 0 is on a curve with one rational 2-torsion point are left out until a class-group certificate checks them. Rows from src/isogeny_rank.py with E_VW among the candidates, re-checked by the main session's gate.",
+      "description": "Cycle 30 (interim): E_VW (= E_3) through its isogeny class on the fibers with 101 ≤ m ≤ 150 open at 00:57 UTC on 2026-12-29 (13 rows, 0 with rank0 True): rational isogeny class size and PARI ellrank upper bound on each class curve (setrand(1)); rank0 is True when a curve with full rational 2-torsion has bound 0, so the bound needs no class group. E_VW's own torsion has order 4 (face exclusion, docs/math/face-exclusion.md). Fibers whose only bound 0 is on a curve with one rational 2-torsion point are left out until a class-group certificate checks them. Rows from src/isogeny_rank.py with E_VW among the candidates, re-checked by the main session's gate.",
       "schema": {
         "fields": [
           {
@@ -19437,7 +19437,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Cycle 30 (interim): E_VW (= E_3) through its isogeny class on the fibers with 151 \u2264 m \u2264 250 open at 00:57 UTC on 2026-12-29 (195 rows, 65 with rank0 True): rational isogeny class size and PARI ellrank upper bound on each class curve (setrand(1)); rank0 is True when a curve with full rational 2-torsion has bound 0, so the bound needs no class group. E_VW's own torsion has order 4 (face exclusion, docs/math/face-exclusion.md). (214, 13) is included after a class-group certificate (bound-0 curve with 2-division algebra Q x Q(i), class number 1 by bnfcertify); three other fibers whose only bound 0 is on a curve with one rational 2-torsion point are left out until checked. Rows from src/isogeny_rank.py with E_VW among the candidates, re-checked by the main session's gate.",
+      "description": "Cycle 30 (interim): E_VW (= E_3) through its isogeny class on the fibers with 151 ≤ m ≤ 250 open at 00:57 UTC on 2026-12-29 (195 rows, 65 with rank0 True): rational isogeny class size and PARI ellrank upper bound on each class curve (setrand(1)); rank0 is True when a curve with full rational 2-torsion has bound 0, so the bound needs no class group. E_VW's own torsion has order 4 (face exclusion, docs/math/face-exclusion.md). (214, 13) is included after a class-group certificate (bound-0 curve with 2-division algebra Q x Q(i), class number 1 by bnfcertify); three other fibers whose only bound 0 is on a curve with one rational 2-torsion point are left out until checked. Rows from src/isogeny_rank.py with E_VW among the candidates, re-checked by the main session's gate.",
       "schema": {
         "fields": [
           {
@@ -19513,7 +19513,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Cycle 30 (interim): E_VW (= E_3) through its isogeny class on the fibers with 251 \u2264 m \u2264 300 open at 00:57 UTC on 2026-12-29 (182 rows, 45 with rank0 True): rational isogeny class size and PARI ellrank upper bound on each class curve (setrand(1)); rank0 is True when a curve with full rational 2-torsion has bound 0, so the bound needs no class group. E_VW's own torsion has order 4 (face exclusion, docs/math/face-exclusion.md). Fibers whose only bound 0 is on a curve with one rational 2-torsion point are left out until a class-group certificate checks them. Rows from src/isogeny_rank.py with E_VW among the candidates, re-checked by the main session's gate.",
+      "description": "Cycle 30 (interim): E_VW (= E_3) through its isogeny class on the fibers with 251 ≤ m ≤ 300 open at 00:57 UTC on 2026-12-29 (182 rows, 45 with rank0 True): rational isogeny class size and PARI ellrank upper bound on each class curve (setrand(1)); rank0 is True when a curve with full rational 2-torsion has bound 0, so the bound needs no class group. E_VW's own torsion has order 4 (face exclusion, docs/math/face-exclusion.md). Fibers whose only bound 0 is on a curve with one rational 2-torsion point are left out until a class-group certificate checks them. Rows from src/isogeny_rank.py with E_VW among the candidates, re-checked by the main session's gate.",
       "schema": {
         "fields": [
           {
@@ -19716,6 +19716,220 @@
               "required": true,
               "enum": [
                 "vw"
+              ]
+            }
+          },
+          {
+            "name": "conductor",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "terms",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "S",
+            "type": "number",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "tail_bound",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "round_bound",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "certified",
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "lcert_c31_m251_300",
+      "type": "table",
+      "path": "lvalues/lcert_c31_m251_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Certified L(E, 1) != 0 (src/lcert_census.py, --prescreen) on pair and covering curves of 12 open fibers in 251-300 (cycle 31, Duet channel; independent PARI cross-check of root number, torsion and L(E, 1)).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 251,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "uv",
+                "uw",
+                "vw",
+                "e_plus",
+                "e_minus",
+                "e_tr",
+                "e_tr_m1",
+                "e2b"
+              ]
+            }
+          },
+          {
+            "name": "conductor",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "terms",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "S",
+            "type": "number",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "tail_bound",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "round_bound",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "certified",
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "lcert_vw_c31_m151_250",
+      "type": "table",
+      "path": "lvalues/lcert_vw_c31_m151_250.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Certified L(E_VW, 1) != 0 (src/lcert_census.py) for three open fibers in 201-250 untried by certified L-values (cycle 31).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 151,
+              "maximum": 250
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "uv",
+                "uw",
+                "vw",
+                "e_plus",
+                "e_minus",
+                "e_tr",
+                "e_tr_m1",
+                "e2b"
               ]
             }
           },
