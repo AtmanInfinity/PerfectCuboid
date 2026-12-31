@@ -1,0 +1,21 @@
+m,n,mode,pair,p,prec,terms,sat_B,effort,targets,raw_roots,init_surv,final_M1,final_M2,final_surv,sieve_primes,seconds,excluded,note
+291,26,,,0,14,18,100,3,0,0,0,0,0,-1,,26.13,False,no_pair_excluded
+292,215,,,0,14,18,100,3,0,0,0,0,0,-1,,39.4,False,no_pair_excluded
+292,223,,,0,14,18,100,3,0,0,0,0,0,-1,,3600.0,False,error
+293,118,,,0,14,18,100,3,0,0,0,0,0,-1,,26.25,False,no_pair_excluded
+293,190,,,0,14,18,100,3,0,0,0,0,0,-1,,26.37,False,no_pair_excluded
+293,196,,,0,14,18,100,3,0,0,0,0,0,-1,,7.24,False,no_pair_excluded
+293,164,,,0,14,18,100,3,0,0,0,0,0,-1,,35.29,False,no_pair_excluded
+293,282,,,0,14,18,100,3,0,0,0,0,0,-1,,11.44,False,no_pair_excluded
+296,83,,,0,14,18,100,3,0,0,0,0,0,-1,,33.12,False,no_pair_excluded
+295,252,,,0,14,18,100,3,0,0,0,0,0,-1,,38.68,False,no_pair_excluded
+294,149,,,0,14,18,100,3,0,0,0,0,0,-1,,43.08,False,no_pair_excluded
+296,223,,,0,14,18,100,3,0,0,0,0,0,-1,,25.53,False,no_pair_excluded
+298,29,,,0,14,18,100,3,0,0,0,0,0,-1,,28.57,False,no_pair_excluded
+298,39,,,0,14,18,100,3,0,0,0,0,0,-1,,9.78,False,no_pair_excluded
+298,191,,,0,14,18,100,3,0,0,0,0,0,-1,,29.7,False,no_pair_excluded
+298,207,,,0,14,18,100,3,0,0,0,0,0,-1,,35.17,False,no_pair_excluded
+299,50,,,0,14,18,100,3,0,0,0,0,0,-1,,28.03,False,no_pair_excluded
+298,213,,,0,14,18,100,3,0,0,0,0,0,-1,,42.31,False,no_pair_excluded
+299,292,,,0,14,18,100,3,0,0,0,0,0,-1,,17.51,False,no_pair_excluded
+296,201,cross,e_plus_uw,83,14,18,100,0,46080,91222,871808,192892,248004,0,11 17 53 641 643 659,2794.85,True,cross_qc_excluded
