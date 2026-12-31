@@ -1,0 +1,4 @@
+m,n,curve,conductor,rootno,torsion,want_torsion,lfun1,verdict
+252,205,e_plus,1217783658558155745,1,8,8,lfun_skipped,pass
+291,22,vw,22953210653505,1,4,4,1.26746,pass
+293,270,uv,1415139162618578145,1,4,4,lfun_skipped,pass

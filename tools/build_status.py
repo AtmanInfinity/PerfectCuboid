@@ -111,7 +111,8 @@ def write(status, path):
             w.writerow([m, n, " ".join(sorted(tests))])
 
 
-T2_PROVED = ("data/census/t2_qc_proved_c30_m2_300.csv", "data/census/t2_qc_proved_c30fix_m2_300.csv")
+T2_PROVED = ("data/census/t2_qc_proved_c30_m2_300.csv", "data/census/t2_qc_proved_c30fix_m2_300.csv",
+             "data/census/t2_qc_proved_c31_m251_300.csv")
 
 
 def _overlay_t2_proved(status, m_lo, m_hi):
@@ -218,6 +219,7 @@ def main(out):
     _overlay_vw_iso(s_251_300, "data/census/isogeny_rank_vw_c30a_m251_300.csv")
     _overlay_excl(s_251_300, "data/lvalues/lcert_vw_c30_m251_300.csv", "lcert", key="certified", tag_fn=_lcert_tag)
     _overlay_excl(s_251_300, "data/lvalues/lcert_c31_m251_300.csv", "lcert", key="certified", tag_fn=_lcert_tag)
+    _overlay_excl(s_251_300, "data/lvalues/lcert_c31b_m251_300.csv", "lcert", key="certified", tag_fn=_lcert_tag)
     write(s_251_300, out / "status_m251_300.csv")
 
 

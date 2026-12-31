@@ -4468,6 +4468,174 @@
       }
     },
     {
+      "name": "t2_qc_proved_c31_m251_300",
+      "type": "table",
+      "path": "census/t2_qc_proved_c31_m251_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Cycle 31 (Duet channel, batch 2): src/t2_qc_proved.py (proved root counts) on 15 fibers in 251-300 whose cycle-28 X = T^2 QC timed out and was rerun with a 1-hour limit (t2_qc_c31_m251_300.csv). All 15 excluded, same_as_old True.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 251,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "pair",
+            "type": "string",
+            "description": "The two pair curves of the X = T^2 quotient (src/t2_qc.py T2_PAIRS).",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "uv_e2a",
+                "uv_uw",
+                "uv_vw",
+                "uw_e2a",
+                "uw_vw",
+                "vw_e2a"
+              ]
+            }
+          },
+          {
+            "name": "p",
+            "type": "integer",
+            "constraints": {
+              "minimum": 3
+            }
+          },
+          {
+            "name": "prec",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "terms",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "sat_B",
+            "type": "integer",
+            "constraints": {
+              "minimum": 2
+            }
+          },
+          {
+            "name": "effort",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "ell_max",
+            "type": "integer",
+            "description": "upper end of the sieve primes",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "M1",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "M2",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "candidates_old",
+            "type": "integer",
+            "description": "candidates from the old root finder (src/covering_qc.py)",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "candidates",
+            "type": "integer",
+            "description": "candidates from the proved root counts",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "same_as_old",
+            "type": "boolean"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer",
+            "description": "sieve survivors",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string",
+            "description": "Mordell-Weil sieve primes used, space-separated."
+          },
+          {
+            "name": "seconds",
+            "type": "number",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "excluded",
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "pair"
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
       "name": "generators_t2_c30_m2_300",
       "type": "table",
       "path": "census/generators_t2_c30_m2_300.csv",
@@ -19889,6 +20057,243 @@
       }
     },
     {
+      "name": "lcert_c31_crosscheck_m251_300",
+      "type": "table",
+      "path": "lvalues/lcert_c31_crosscheck_m251_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Cycle 31 (Duet channel, batch 1): PARI cross-check of the certified L-value rows (root number, torsion, lfun at 1 where the conductor is at most 1e15).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 251,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "conductor",
+            "type": "integer"
+          },
+          {
+            "name": "rootno",
+            "type": "integer"
+          },
+          {
+            "name": "torsion",
+            "type": "integer"
+          },
+          {
+            "name": "want_torsion",
+            "type": "integer"
+          },
+          {
+            "name": "lfun1",
+            "type": "string"
+          },
+          {
+            "name": "verdict",
+            "type": "string",
+            "constraints": {
+              "enum": [
+                "pass",
+                "fail"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "lcert_c31b_m251_300",
+      "type": "table",
+      "path": "lvalues/lcert_c31b_m251_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Cycle 31 (Duet channel, batch 2): certified L(E,1) != 0 (src/lcert_census.py) closing (252,205), (291,22), (293,270).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 251,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "uv",
+                "uw",
+                "vw",
+                "e_plus",
+                "e_minus",
+                "e_tr",
+                "e_tr_m1",
+                "e2b"
+              ]
+            }
+          },
+          {
+            "name": "conductor",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "terms",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "S",
+            "type": "number",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "tail_bound",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "round_bound",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "certified",
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "lcert_c31b_crosscheck_m251_300",
+      "type": "table",
+      "path": "lvalues/lcert_c31b_crosscheck_m251_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Cycle 31 (Duet channel, batch 2): PARI cross-check of the certified L-value rows (root number, torsion, lfun at 1 where the conductor is at most 1e15).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 251,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "conductor",
+            "type": "integer"
+          },
+          {
+            "name": "rootno",
+            "type": "integer"
+          },
+          {
+            "name": "torsion",
+            "type": "integer"
+          },
+          {
+            "name": "want_torsion",
+            "type": "integer"
+          },
+          {
+            "name": "lfun1",
+            "type": "string"
+          },
+          {
+            "name": "verdict",
+            "type": "string",
+            "constraints": {
+              "enum": [
+                "pass",
+                "fail"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
       "name": "lcert_vw_c31_m151_250",
       "type": "table",
       "path": "lvalues/lcert_vw_c31_m151_250.csv",
@@ -23550,6 +23955,130 @@
           "n"
         ]
       }
+    },
+    {
+      "name": "t2_qc_c31_m251_300",
+      "type": "table",
+      "path": "census/t2_qc_c31_m251_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Cycle 31 (Duet channel, batch 2): src/t2_qc.py rows, --deadline 3600, for the 15 fibers in t2_qc_proved_c31_m251_300.csv.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 251,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "pair",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "targets",
+            "type": "integer"
+          },
+          {
+            "name": "raw_roots",
+            "type": "integer"
+          },
+          {
+            "name": "init_surv",
+            "type": "integer"
+          },
+          {
+            "name": "final_M1",
+            "type": "integer"
+          },
+          {
+            "name": "final_M2",
+            "type": "integer"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "t2_target_sample_c31_m251_300",
+      "type": "file",
+      "path": "census/t2_target_sample_c31_m251_300.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Cycle 31 (Duet channel, batch 2): sampled q-adic check of the bad-prime target sets (src/t2_targets.exact_t2_W_q, 120 points per bad prime) for the 15 fibers of t2_qc_proved_c31_m251_300.csv; no value outside any set.",
+      "licenses": [
+        {
+          "name": "CC0-1.0",
+          "path": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "title": "CC0 1.0 Universal (from v0.2.0; earlier releases: CC BY 4.0)"
+        }
+      ]
     },
     {
       "name": "t2_qc_c29_nearmiss_m201_300",
