@@ -29400,9 +29400,9 @@
       }
     },
     {
-      "name": "cross_qc_proved_c31f_m151_200",
+      "name": "cross_qc_proved_c31f_m101_200",
       "type": "table",
-      "path": "census/cross_qc_proved_c31f_m151_200.csv",
+      "path": "census/cross_qc_proved_c31f_m101_200.csv",
       "scheme": "file",
       "format": "csv",
       "mediatype": "text/csv",
@@ -29415,7 +29415,7 @@
           "doubleQuote": true
         }
       },
-      "description": "Cycle 31 (Luna handback 1315Z): src/cross_qc_proved.py excludes (160, 89) (pair e_plus_vw), (161, 120) (e_minus_uw) and (198, 23) (e_plus_uw), all at p = 43 with ell_max 30000 and no supplied points; the reconciler's independent reruns give no survivors.",
+      "description": "Cycle 31 (Luna handbacks 1315Z and 1321Z): src/cross_qc_proved.py excludes (135, 118) (pair e_plus_vw), (160, 89) (e_plus_vw), (161, 120) (e_minus_uw), (189, 178) (e_minus_uw) and (198, 23) (e_plus_uw), all at p = 43 with ell_max 30000 and no supplied points; the reconciler's independent reruns give no survivors.",
       "schema": {
         "fields": [
           {
@@ -29423,7 +29423,7 @@
             "type": "integer",
             "constraints": {
               "required": true,
-              "minimum": 151,
+              "minimum": 101,
               "maximum": 200
             }
           },
