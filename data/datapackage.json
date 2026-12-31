@@ -27862,7 +27862,7 @@
           "doubleQuote": true
         }
       },
-      "description": "Cycle 31 (reconciler, device-1): src/cross_qc.py (--max-effort 3, 1-hour limit) on the 8 open fibers in 251-290 without an effort-3 run; excludes (253, 76), (260, 119), (263, 52), all p = 67.",
+      "description": "Cycle 31 (reconciler, device-1): src/cross_qc.py (--max-effort 3, 1-hour limit) on the 8 open fibers in 251-290 without an effort-3 run; excludes (253, 76), (260, 119), (263, 52) (p = 67) and (274, 253) (p = 59); (264, 169) timed out.",
       "schema": {
         "fields": [
           {
@@ -27973,7 +27973,7 @@
           "doubleQuote": true
         }
       },
-      "description": "Cycle 31 (reconciler): src/cross_qc_proved.py confirms the cross QC exclusions of (253, 76), (260, 119) and (263, 52) with proved root counts.",
+      "description": "Cycle 31 (reconciler): src/cross_qc_proved.py confirms the cross QC exclusions of (253, 76), (260, 119), (263, 52) (cloud) and (274, 253) (device-1, code at 1abc7a6) with proved root counts.",
       "schema": {
         "fields": [
           {

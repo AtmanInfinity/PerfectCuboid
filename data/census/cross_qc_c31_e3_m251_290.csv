@@ -5,3 +5,5 @@ m,n,mode,pair,p,prec,terms,sat_B,effort,targets,raw_roots,init_surv,final_M1,fin
 272,9,,,0,14,18,100,3,0,0,0,0,0,-1,,19.6,False,no_pair_excluded
 274,57,,,0,14,18,100,3,0,0,0,0,0,-1,,7.95,False,no_pair_excluded
 253,76,cross,e_plus_uw,67,14,18,100,0,55296,217902,851456,62846,179560,0,13 29 547 1021 1307,525.77,True,cross_qc_excluded
+274,253,cross,e_minus_uw,59,14,18,100,0,46080,135650,439808,167088,48734,0,13 19 37 431 491 971 1103,431.96,True,cross_qc_excluded
+264,169,,,0,14,18,100,3,0,0,0,0,0,-1,,3600.0,False,timeout
