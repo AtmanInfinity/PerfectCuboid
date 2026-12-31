@@ -4636,6 +4636,342 @@
       }
     },
     {
+      "name": "t2_qc_proved_not_excluded_c31c_m251_300",
+      "type": "table",
+      "path": "census/t2_qc_proved_not_excluded_c31c_m251_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Cycle 31 (Duet channel, batch 3): (279,110) and (280,53): src/t2_qc.py reported exclusions that the proved rerun does not confirm (4 and 8 survivors); both stay open. Evidence that only proved rows count (docs/math/t2-qc-root-counts.md).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 251,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "pair",
+            "type": "string",
+            "description": "The two pair curves of the X = T^2 quotient (src/t2_qc.py T2_PAIRS).",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "uv_e2a",
+                "uv_uw",
+                "uv_vw",
+                "uw_e2a",
+                "uw_vw",
+                "vw_e2a"
+              ]
+            }
+          },
+          {
+            "name": "p",
+            "type": "integer",
+            "constraints": {
+              "minimum": 3
+            }
+          },
+          {
+            "name": "prec",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "terms",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "sat_B",
+            "type": "integer",
+            "constraints": {
+              "minimum": 2
+            }
+          },
+          {
+            "name": "effort",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "ell_max",
+            "type": "integer",
+            "description": "upper end of the sieve primes",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "M1",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "M2",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "candidates_old",
+            "type": "integer",
+            "description": "candidates from the old root finder (src/covering_qc.py)",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "candidates",
+            "type": "integer",
+            "description": "candidates from the proved root counts",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "same_as_old",
+            "type": "boolean"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer",
+            "description": "sieve survivors",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string",
+            "description": "Mordell-Weil sieve primes used, space-separated."
+          },
+          {
+            "name": "seconds",
+            "type": "number",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "excluded",
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "pair"
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "t2_qc_proved_c31c_m251_300",
+      "type": "table",
+      "path": "census/t2_qc_proved_c31c_m251_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Cycle 31 (Duet channel, batch 3): src/t2_qc_proved.py on 7 more 1-hour t2_qc retries of cycle-28 timeouts in 251-300; all excluded.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 251,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "pair",
+            "type": "string",
+            "description": "The two pair curves of the X = T^2 quotient (src/t2_qc.py T2_PAIRS).",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "uv_e2a",
+                "uv_uw",
+                "uv_vw",
+                "uw_e2a",
+                "uw_vw",
+                "vw_e2a"
+              ]
+            }
+          },
+          {
+            "name": "p",
+            "type": "integer",
+            "constraints": {
+              "minimum": 3
+            }
+          },
+          {
+            "name": "prec",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "terms",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "sat_B",
+            "type": "integer",
+            "constraints": {
+              "minimum": 2
+            }
+          },
+          {
+            "name": "effort",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "ell_max",
+            "type": "integer",
+            "description": "upper end of the sieve primes",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "M1",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "M2",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "candidates_old",
+            "type": "integer",
+            "description": "candidates from the old root finder (src/covering_qc.py)",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "candidates",
+            "type": "integer",
+            "description": "candidates from the proved root counts",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "same_as_old",
+            "type": "boolean"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer",
+            "description": "sieve survivors",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string",
+            "description": "Mordell-Weil sieve primes used, space-separated."
+          },
+          {
+            "name": "seconds",
+            "type": "number",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "excluded",
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "pair"
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
       "name": "generators_t2_c30_m2_300",
       "type": "table",
       "path": "census/generators_t2_c30_m2_300.csv",
@@ -24064,6 +24400,113 @@
       }
     },
     {
+      "name": "t2_qc_c31c_m251_300",
+      "type": "table",
+      "path": "census/t2_qc_c31c_m251_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Cycle 31 (Duet channel, batch 3): the src/t2_qc.py stage rows of t2_qc_proved_c31c_m251_300.csv.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 251,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "pair",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "targets",
+            "type": "integer"
+          },
+          {
+            "name": "raw_roots",
+            "type": "integer"
+          },
+          {
+            "name": "init_surv",
+            "type": "integer"
+          },
+          {
+            "name": "final_M1",
+            "type": "integer"
+          },
+          {
+            "name": "final_M2",
+            "type": "integer"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
       "name": "t2_target_sample_c31_m251_300",
       "type": "file",
       "path": "census/t2_target_sample_c31_m251_300.jsonl",
@@ -24072,6 +24515,23 @@
       "mediatype": "application/jsonl",
       "encoding": "utf-8",
       "description": "Cycle 31 (Duet channel, batch 2): sampled q-adic check of the bad-prime target sets (src/t2_targets.exact_t2_W_q, 120 points per bad prime) for the 15 fibers of t2_qc_proved_c31_m251_300.csv; no value outside any set.",
+      "licenses": [
+        {
+          "name": "CC0-1.0",
+          "path": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "title": "CC0 1.0 Universal (from v0.2.0; earlier releases: CC BY 4.0)"
+        }
+      ]
+    },
+    {
+      "name": "t2_target_sample_c31c_m251_300",
+      "type": "file",
+      "path": "census/t2_target_sample_c31c_m251_300.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Cycle 31 (Duet channel, batch 3): sampled target-set check for the 7 fibers of t2_qc_proved_c31c_m251_300.csv; no value outside.",
       "licenses": [
         {
           "name": "CC0-1.0",
@@ -26395,6 +26855,16 @@
       "description": "Proved covering-QC results (src/covering_qc_proved.py) for (208,113) and (234,193) in 201 <= m <= 250 on base 1abc7a6."
     },
     {
+      "name": "covering_qc_proved_c31c_m251_300",
+      "type": "file",
+      "path": "census/covering_qc_proved_c31c_m251_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Cycle 31 (Duet channel, batch 3): src/covering_qc_proved.py (ell-max 30000) excluding (265,38) X_muv, (283,78) X_pm, (286,113) X_muv; other_classes 0."
+    },
+    {
       "name": "covering_qc_localsets_c31a_m201_250_jsonl",
       "type": "file",
       "path": "census/covering_qc_localsets_c31a_m201_250.jsonl",
@@ -26403,6 +26873,16 @@
       "mediatype": "application/jsonl",
       "encoding": "utf-8",
       "description": "Bad-prime local-set check (src/covering_qc_localsets.py) for (208,113) X_muv and (234,193) X_pm."
+    },
+    {
+      "name": "covering_qc_localsets_c31c_m251_300_jsonl",
+      "type": "file",
+      "path": "census/covering_qc_localsets_c31c_m251_300.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Cycle 31 (Duet channel, batch 3): src/covering_qc_localsets.py check of the three covering QC proofs: 82 rows, 0 outside."
     },
     {
       "name": "covering_qc_q2_c31a_m201_250_jsonl",
@@ -26415,6 +26895,16 @@
       "description": "q = 2 bad-prime local-set check (src/covering_qc_q2.py) for (208,113) X_muv and (234,193) X_pm."
     },
     {
+      "name": "covering_qc_q2_c31c_m251_300_jsonl",
+      "type": "file",
+      "path": "census/covering_qc_q2_c31c_m251_300.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Cycle 31 (Duet channel, batch 3): src/covering_qc_q2.py check of the three covering QC proofs: 0 outside, 0 unresolved."
+    },
+    {
       "name": "generators_c31a_m201_250",
       "type": "file",
       "path": "census/generators_c31a_m201_250.csv",
@@ -26423,6 +26913,16 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "description": "PARI-verified and 500-saturated quotient generators used in covering_qc_proved_c31a_m201_250.csv."
+    },
+    {
+      "name": "generators_c31c_m251_300",
+      "type": "file",
+      "path": "census/generators_c31c_m251_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Cycle 31 (Duet channel, batch 3): points used by the covering QC runs of covering_qc_proved_c31c_m251_300.csv (PARI ellrank; ratpoints 3.2.0)."
     }
   ],
   "name": "perfect-cuboid-data",
