@@ -28199,7 +28199,7 @@
           "doubleQuote": true
         }
       },
-      "description": "Cycle 31 (reconciler, device-1): src/t2_qc.py (--effort 3, 2-hour limit) on open fibers in 276-300 that the Duet channel ran only at effort 0 (first rows of a resumable run); excludes (289, 128), pair uw_vw, p = 11.",
+      "description": "Cycle 31 (reconciler, device-1): src/t2_qc.py (--effort 3, 2-hour limit) on open fibers in 276-300 that the Duet channel ran only at effort 0 (rows of a resumable run so far); excludes (289, 128), pair uw_vw, and (294, 149), pair uv_uw, both p = 11.",
       "schema": {
         "fields": [
           {
@@ -28298,7 +28298,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Cycle 31 (reconciler, device-1, code at 1abc7a6): src/t2_qc_proved.py confirms the t2 QC exclusion of (289, 128) with proved root counts.",
+      "description": "Cycle 31 (reconciler, device-1, code at 1abc7a6): src/t2_qc_proved.py confirms the t2 QC exclusions of (289, 128) and (294, 149) with proved root counts.",
       "schema": {
         "fields": [
           {
