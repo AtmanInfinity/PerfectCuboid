@@ -28457,6 +28457,308 @@
           "doubleQuote": true
         }
       }
+    },
+    {
+      "name": "t2_qc_c31d_m251_300",
+      "type": "table",
+      "path": "census/t2_qc_c31d_m251_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Cycle 31 (Duet channel, batch 7): src/t2_qc.py with rank-one generators from extra_generators_c31d_m251_300.csv (PC_EXTRA_GENERATORS) excludes (278, 173), pair vw_e2a, and (291, 182), pair uw_e2a, both p = 19.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 251,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "pair",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "targets",
+            "type": "integer"
+          },
+          {
+            "name": "raw_roots",
+            "type": "integer"
+          },
+          {
+            "name": "init_surv",
+            "type": "integer"
+          },
+          {
+            "name": "final_M1",
+            "type": "integer"
+          },
+          {
+            "name": "final_M2",
+            "type": "integer"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "t2_qc_proved_c31d_m251_300",
+      "type": "table",
+      "path": "census/t2_qc_proved_c31d_m251_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Cycle 31 (Duet channel, batch 7): src/t2_qc_proved.py with the same generator table confirms (278, 173) and (291, 182) with proved root counts; the reconciler's independent rerun gives the same survivors (none).",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 251,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "pair",
+            "type": "string",
+            "description": "The two pair curves of the X = T^2 quotient (src/t2_qc.py T2_PAIRS).",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "uv_e2a",
+                "uv_uw",
+                "uv_vw",
+                "uw_e2a",
+                "uw_vw",
+                "vw_e2a"
+              ]
+            }
+          },
+          {
+            "name": "p",
+            "type": "integer",
+            "constraints": {
+              "minimum": 3
+            }
+          },
+          {
+            "name": "prec",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "terms",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "sat_B",
+            "type": "integer",
+            "constraints": {
+              "minimum": 2
+            }
+          },
+          {
+            "name": "effort",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "ell_max",
+            "type": "integer",
+            "description": "upper end of the sieve primes",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "M1",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "M2",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "candidates_old",
+            "type": "integer",
+            "description": "candidates from the old root finder (src/covering_qc.py)",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "candidates",
+            "type": "integer",
+            "description": "candidates from the proved root counts",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "same_as_old",
+            "type": "boolean"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer",
+            "description": "sieve survivors",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string",
+            "description": "Mordell-Weil sieve primes used, space-separated."
+          },
+          {
+            "name": "seconds",
+            "type": "number",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "excluded",
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "pair"
+        ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      }
+    },
+    {
+      "name": "extra_generators_c31d_m251_300",
+      "type": "file",
+      "path": "census/extra_generators_c31d_m251_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Cycle 31 (Duet channel, batch 7): checked rank-one points (minimal model, point, census curve, route) supplied to src/covering_qc.py through PC_EXTRA_GENERATORS for (278, 173) and (291, 182)."
+    },
+    {
+      "name": "t2_target_sample_c31d_m251_300",
+      "type": "file",
+      "path": "census/t2_target_sample_c31d_m251_300.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Cycle 31 (Duet channel, batch 7): sample gate for the t2 QC targets of (278, 173) and (291, 182) (0 outside).",
+      "licenses": [
+        {
+          "name": "CC0-1.0",
+          "path": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "title": "CC0 1.0 Universal (from v0.2.0; earlier releases: CC BY 4.0)"
+        }
+      ]
     }
   ],
   "name": "perfect-cuboid-data",

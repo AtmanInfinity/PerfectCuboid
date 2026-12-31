@@ -1,0 +1,3 @@
+m,n,pair,p,prec,terms,sat_B,effort,ell_max,M1,M2,candidates_old,candidates,same_as_old,final_surv,sieve_primes,seconds,excluded,note
+278,173,vw_e2a,19,14,18,500,0,8000,2166,4332,1664,2544,False,0,137 431 17 1307 1789 281 947 2647 5741 2819,152.9,True,"disks 2, targets 240"
+291,182,uw_e2a,19,14,18,500,0,8000,2166,2888,2816,2816,True,0,151 439 463 2389 2791,69.9,True,"disks 2, targets 240"

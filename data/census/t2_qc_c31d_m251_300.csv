@@ -1,0 +1,3 @@
+m,n,pair,p,prec,terms,sat_B,effort,targets,raw_roots,init_surv,final_M1,final_M2,final_surv,sieve_primes,seconds,excluded,note
+278,173,vw_e2a,19,14,18,500,0,120,224,1664,2166,4332,0,137 431 17 1307 1789 281 947 2647,175.39,True,
+291,182,uw_e2a,19,14,18,500,0,240,460,2816,2166,2888,0,151 439 463 2389 2791,61.01,True,
