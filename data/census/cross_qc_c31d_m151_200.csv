@@ -1,0 +1,2 @@
+m,n,mode,pair,p,prec,terms,sat_B,effort,targets,raw_roots,init_surv,final_M1,final_M2,final_surv,sieve_primes,seconds,excluded,note
+174,59,cross,e_minus_uw,83,14,18,100,1,28800,56900,172736,165336,179114,0,13 131 683 691 739,309.78,True,cross_qc_excluded
