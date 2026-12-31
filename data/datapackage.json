@@ -27981,6 +27981,16 @@
       "description": "Proved covering-QC results (src/covering_qc_proved.py) for (208,113) and (234,193) in 201 <= m <= 250 on base 1abc7a6."
     },
     {
+      "name": "covering_qc_proved_c31i_m151_200",
+      "type": "file",
+      "path": "census/covering_qc_proved_c31i_m151_200.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Proved covering-QC result (src/covering_qc_proved.py, ell_max 100000) for (197,94) in 151 <= m <= 200 on base 1abc7a6, with the two rank-1 generators found by the Magma calculator (generators_c31h_m101_200.csv)."
+    },
+    {
       "name": "covering_qc_proved_c31c_m251_300",
       "type": "file",
       "path": "census/covering_qc_proved_c31c_m251_300.csv",
