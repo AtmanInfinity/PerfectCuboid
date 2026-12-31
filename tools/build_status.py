@@ -129,7 +129,7 @@ CROSS_PROVED = ("data/census/cross_qc_proved_c30_m2_300.csv", "data/census/cross
                 "data/census/cross_qc_proved_c31_m101_150.csv",
                 "data/census/cross_qc_proved_c31d_m151_200.csv",
                 "data/census/cross_qc_proved_c31_m251_300.csv",
-                "data/census/cross_qc_proved_c31d_m251_300.csv", "data/census/cross_qc_proved_c31f_m101_200.csv")
+                "data/census/cross_qc_proved_c31d_m251_300.csv", "data/census/cross_qc_proved_c31f_m101_200.csv", "data/census/cross_qc_proved_c31e_m251_300.csv")
 H_QC = ("data/census/h_qc_c30c_32_15_m2_100.csv", "data/census/h_qc_c30c_m151_200.csv", "data/census/h_qc_c30c_m201_250.csv")
 
 
@@ -221,7 +221,7 @@ def main(out):
     _overlay_excl(s_251_300, "data/census/t2_qc_c28_untried_m2_300.csv", "t2_qc_c27", m_lo=251, m_hi=300)
     _overlay_excl(s_251_300, "data/census/cross_qc_c28_untried_m2_300.csv", "cross_qc_c27", m_lo=251, m_hi=300)
     _overlay_excl(s_251_300, "data/census/t2_qc_c29_nearmiss_m201_300.csv", "t2_qc_c27", m_lo=251, m_hi=300)
-    for batch in ("c30_m251_300", "c30b_m251_300", "c30c_m251_300", "c30d_m251_300", "c30e_m251_300", "c30f_m251_300", "c30k_m251_300", "c31c_m251_300"):
+    for batch in ("c30_m251_300", "c30b_m251_300", "c30c_m251_300", "c30d_m251_300", "c30e_m251_300", "c30f_m251_300", "c30k_m251_300", "c31c_m251_300", "c31e_m251_300"):
         _overlay_qc_proved(s_251_300, f"data/census/covering_qc_proved_{batch}.csv", "data/census/covering_m251_300.csv")
     _overlay_t2_proved(s_251_300, 251, 300)
     _overlay_c30_proved(s_251_300, 251, 300)

@@ -1,0 +1,13 @@
+m,n,mode,pair,p,prec,terms,sat_B,effort,targets,raw_roots,init_surv,final_M1,final_M2,final_surv,sieve_primes,seconds,excluded,note
+252,107,cross,e_plus_uw,83,14,18,100,1,100800,198978,436608,55112,151558,0,11 19 647 659 1307 2647,155.63,True,cross_qc_excluded (wide: candidate 3 of 8)
+264,169,cross,e_minus_uw,67,14,18,100,2,39600,234054,1418048,179560,161604,0,17 29 37 173 1117 1321,185.42,True,cross_qc_excluded (wide: candidate 6 of 8)
+265,108,cross,e_plus_vw,83,14,18,100,0,268800,530988,874240,165336,275560,0,13 23 101 647 1951 1997 2617,316.18,True,cross_qc_excluded (wide: candidate 3 of 8)
+271,144,cross,e_minus_uw,43,14,18,100,0,134400,262384,235264,73960,155316,0,11 13 673 709 733,196.78,True,cross_qc_excluded (wide: candidate 6 of 8)
+272,9,cross,e_minus_vw,43,14,18,100,0,691200,1350970,59136,36980,147920,0,11 13 359 661 673 677 691,712.93,True,cross_qc_excluded (wide: candidate 6 of 8)
+279,110,cross,e_minus_vw,59,14,18,100,3,,,,,,0,17 19 67 487 929 27767,1530.8,True,direct proved run by worker E (no first-pass row); this row only names the pair and prime
+281,2,cross,e_plus_uw,83,14,18,100,3,36864,72888,217088,62001,192892,0,11 1301 1361 1427,110.42,True,cross_qc_excluded (wide: candidate 3 of 8)
+283,224,cross,e_plus_vw,43,14,18,100,1,658944,1288440,118272,162712,110940,0,11 17 23 347 349 367,677.07,True,cross_qc_excluded (wide: candidate 6 of 8)
+286,229,cross,e_plus_vw,83,14,18,100,0,345600,1024136,876352,137780,137780,0,17 23 29 2011 2663 2729 3307 3331,592.08,True,cross_qc_excluded (wide: candidate 5 of 8)
+289,8,cross,e_plus_uw,43,14,18,100,1,591360,2311220,88608,184900,129430,0,13 347 359 367 373,951.71,True,cross_qc_excluded (wide: candidate 7 of 8)
+289,186,cross,e_minus_vw,59,14,18,100,3,278784,1096306,332640,48734,104430,0,11 463 521,456.33,True,cross_qc_excluded (wide: candidate 6 of 8)
+298,213,cross,e_minus_uw,67,14,18,100,0,288000,567602,285760,161604,80802,0,11 29 37 547 571 659,319.72,True,cross_qc_excluded (wide: candidate 4 of 8)

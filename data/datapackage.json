@@ -27884,6 +27884,16 @@
       "description": "Cycle 31 (Duet channel, batch 3): src/covering_qc_proved.py (ell-max 30000) excluding (265,38) X_muv, (283,78) X_pm, (286,113) X_muv; other_classes 0."
     },
     {
+      "name": "covering_qc_proved_c31e_m251_300",
+      "type": "file",
+      "path": "census/covering_qc_proved_c31e_m251_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Cycle 31 (Duet channel, batch 11; Duet stopped for the day before the reconciler's checks): src/covering_qc_proved.py (ell_max 30000) excludes (281, 192) X_muv, (283, 92) X_muv, (284, 1) X_puv, (284, 197) X_pm, (286, 3) X_pm, (287, 218) X_puv, (299, 292) X_pm; other_classes 0; the reconciler's independent reruns."
+    },
+    {
       "name": "covering_qc_localsets_c31a_m201_250_jsonl",
       "type": "file",
       "path": "census/covering_qc_localsets_c31a_m201_250.jsonl",
@@ -27902,6 +27912,16 @@
       "mediatype": "application/jsonl",
       "encoding": "utf-8",
       "description": "Cycle 31 (Duet channel, batch 3): src/covering_qc_localsets.py check of the three covering QC proofs: 82 rows, 0 outside."
+    },
+    {
+      "name": "covering_qc_localsets_c31e_m251_300_jsonl",
+      "type": "file",
+      "path": "census/covering_qc_localsets_c31e_m251_300.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Cycle 31 (Duet channel, batch 11; Duet stopped for the day before the reconciler's checks): src/covering_qc_localsets.py check of the seven covering QC proofs: 172 rows, 0 outside."
     },
     {
       "name": "covering_qc_q2_c31a_m201_250_jsonl",
@@ -27924,6 +27944,16 @@
       "description": "Cycle 31 (Duet channel, batch 3): src/covering_qc_q2.py check of the three covering QC proofs: 0 outside, 0 unresolved."
     },
     {
+      "name": "covering_qc_q2_c31e_m251_300_jsonl",
+      "type": "file",
+      "path": "census/covering_qc_q2_c31e_m251_300.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Cycle 31 (Duet channel, batch 11; Duet stopped for the day before the reconciler's checks): src/covering_qc_q2.py check of the seven covering QC proofs: 0 outside, 0 unresolved."
+    },
+    {
       "name": "generators_c31a_m201_250",
       "type": "file",
       "path": "census/generators_c31a_m201_250.csv",
@@ -27942,6 +27972,16 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "description": "Cycle 31 (Duet channel, batch 3): points used by the covering QC runs of covering_qc_proved_c31c_m251_300.csv (PARI ellrank; ratpoints 3.2.0)."
+    },
+    {
+      "name": "generators_c31e_m251_300",
+      "type": "file",
+      "path": "census/generators_c31e_m251_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Cycle 31 (Duet channel, batch 11; Duet stopped for the day before the reconciler's checks): 45 checked points the cross and covering QC runs of batch 11 could use (Magma FourDescent, ratpoints and 4-descent searches, PARI ellrank)."
     },
     {
       "name": "generators_c31d_m101_200",
@@ -29560,6 +29600,117 @@
       }
     },
     {
+      "name": "cross_qc_c31e_m251_300",
+      "type": "table",
+      "path": "census/cross_qc_c31e_m251_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Cycle 31 (Duet channel, batch 11; Duet stopped for the day before the reconciler's checks): src/cross_qc.py first-pass rows for the 12 fibers of cross_qc_proved_c31e_m251_300.csv; (279, 110) had no first-pass row, so its row names only the pair, prime and effort.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 251,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "mode",
+            "type": "string"
+          },
+          {
+            "name": "pair",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "targets",
+            "type": "integer"
+          },
+          {
+            "name": "raw_roots",
+            "type": "integer"
+          },
+          {
+            "name": "init_surv",
+            "type": "integer"
+          },
+          {
+            "name": "final_M1",
+            "type": "integer"
+          },
+          {
+            "name": "final_M2",
+            "type": "integer"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
       "name": "cross_qc_proved_c31d_m251_300",
       "type": "table",
       "path": "census/cross_qc_proved_c31d_m251_300.csv",
@@ -29576,6 +29727,121 @@
         }
       },
       "description": "Cycle 31 (Duet channel, batches 9 and 10): src/cross_qc_proved.py confirms (254, 209) and (289, 40); the reconciler's independent reruns (device-1) give no survivors.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 251,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "mode",
+            "type": "string"
+          },
+          {
+            "name": "pair",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "ell_max",
+            "type": "integer"
+          },
+          {
+            "name": "M1",
+            "type": "integer"
+          },
+          {
+            "name": "M2",
+            "type": "integer"
+          },
+          {
+            "name": "candidates_old",
+            "type": "any"
+          },
+          {
+            "name": "candidates",
+            "type": "integer"
+          },
+          {
+            "name": "same_as_old",
+            "type": "any"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "cross_qc_proved_c31e_m251_300",
+      "type": "table",
+      "path": "census/cross_qc_proved_c31e_m251_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Cycle 31 (Duet channel, batch 11; Duet stopped for the day before the reconciler's checks): src/cross_qc_proved.py (ell_max 30000, points from generators_c31e_m251_300.csv) excludes 12 fibers; these are the reconciler's independent reruns (device-1), all with no survivors.",
       "schema": {
         "fields": [
           {
@@ -29798,6 +30064,23 @@
       "mediatype": "application/jsonl",
       "encoding": "utf-8",
       "description": "Cycle 31 (Duet channel, batches 9 and 10): sample gates for the cross QC targets of (254, 209) and (289, 40) (0 outside).",
+      "licenses": [
+        {
+          "name": "CC0-1.0",
+          "path": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "title": "CC0 1.0 Universal (from v0.2.0; earlier releases: CC BY 4.0)"
+        }
+      ]
+    },
+    {
+      "name": "cross_target_sample_c31e_m251_300",
+      "type": "file",
+      "path": "census/cross_target_sample_c31e_m251_300.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Cycle 31 (Duet channel, batch 11; Duet stopped for the day before the reconciler's checks): sampled target-set check at every bad prime for the 12 fibers of cross_qc_proved_c31e_m251_300.csv: none outside, no errors.",
       "licenses": [
         {
           "name": "CC0-1.0",
