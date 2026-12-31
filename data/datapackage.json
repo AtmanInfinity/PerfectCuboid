@@ -29400,6 +29400,121 @@
       }
     },
     {
+      "name": "cross_qc_proved_c31f_m151_200",
+      "type": "table",
+      "path": "census/cross_qc_proved_c31f_m151_200.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Cycle 31 (Luna handback 1315Z): src/cross_qc_proved.py excludes (160, 89) (pair e_plus_vw), (161, 120) (e_minus_uw) and (198, 23) (e_plus_uw), all at p = 43 with ell_max 30000 and no supplied points; the reconciler's independent reruns give no survivors.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 151,
+              "maximum": 200
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "mode",
+            "type": "string"
+          },
+          {
+            "name": "pair",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "ell_max",
+            "type": "integer"
+          },
+          {
+            "name": "M1",
+            "type": "integer"
+          },
+          {
+            "name": "M2",
+            "type": "integer"
+          },
+          {
+            "name": "candidates_old",
+            "type": "any"
+          },
+          {
+            "name": "candidates",
+            "type": "integer"
+          },
+          {
+            "name": "same_as_old",
+            "type": "any"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
       "name": "cross_target_sample_c31d_m251_300",
       "type": "file",
       "path": "census/cross_target_sample_c31d_m251_300.jsonl",

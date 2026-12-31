@@ -129,7 +129,7 @@ CROSS_PROVED = ("data/census/cross_qc_proved_c30_m2_300.csv", "data/census/cross
                 "data/census/cross_qc_proved_c31_m101_150.csv",
                 "data/census/cross_qc_proved_c31d_m151_200.csv",
                 "data/census/cross_qc_proved_c31_m251_300.csv",
-                "data/census/cross_qc_proved_c31d_m251_300.csv")
+                "data/census/cross_qc_proved_c31d_m251_300.csv", "data/census/cross_qc_proved_c31f_m151_200.csv")
 H_QC = ("data/census/h_qc_c30c_32_15_m2_100.csv", "data/census/h_qc_c30c_m151_200.csv", "data/census/h_qc_c30c_m201_250.csv")
 
 
