@@ -28088,7 +28088,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Cycle 31 (reconciler): rank-one points for (120, 23), (130, 71) and (167, 58) (curve uw, minimal model) from the free Magma calculator, each checked on the curve, of infinite order and saturated in PARI."
+      "description": "Cycle 31 (reconciler): rank-one points for (120, 23), (130, 71), (130, 77), (154, 15) and (167, 58) (minimal models) from the free Magma calculator, each checked on the curve, of infinite order and saturated in PARI."
     },
     {
       "name": "generators_c31e_m251_300",
@@ -29900,7 +29900,7 @@
           "doubleQuote": true
         }
       },
-      "description": "Cycle 31 (reconciler, device-1): src/cross_qc.py with uw points from generators_c31h_m101_200.csv (PC_EXTRA_GENERATORS) excludes (130, 71) (pair e_minus_uw, p = 43) and (167, 58) (e_minus_uv, p = 43).",
+      "description": "Cycle 31 (reconciler, device-1): src/cross_qc.py with points from generators_c31h_m101_200.csv (PC_EXTRA_GENERATORS) excludes (130, 71) (cross e_minus_uw, p = 43), (130, 77) (dual_t2 uw_e2b, p = 59) and (167, 58) (cross e_minus_uv, p = 43).",
       "schema": {
         "fields": [
           {
@@ -30237,7 +30237,7 @@
           "doubleQuote": true
         }
       },
-      "description": "Cycle 31 (reconciler): src/cross_qc_proved.py (ell_max 30000) confirms (130, 71) and (167, 58) with no survivors, using only the points in generators_c31h_m101_200.csv.",
+      "description": "Cycle 31 (reconciler): src/cross_qc_proved.py (ell_max 30000) confirms (130, 71), (130, 77) and (167, 58) with no survivors, using only the points in generators_c31h_m101_200.csv.",
       "schema": {
         "fields": [
           {
