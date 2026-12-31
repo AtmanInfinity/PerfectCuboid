@@ -1,3 +1,6 @@
 m,n,pair,p,prec,terms,sat_B,effort,ell_max,M1,M2,candidates_old,candidates,same_as_old,final_surv,sieve_primes,seconds,excluded,note
 278,173,vw_e2a,19,14,18,500,0,8000,2166,4332,1664,2544,False,0,137 431 17 1307 1789 281 947 2647 5741 2819,152.9,True,"disks 2, targets 240"
 291,182,uw_e2a,19,14,18,500,0,8000,2166,2888,2816,2816,True,0,151 439 463 2389 2791,69.9,True,"disks 2, targets 240"
+289,96,uv_vw,19,14,18,500,0,8000,2166,722,5632,5632,True,0,619 151 41 5749 619 13 2957 499 2957 647 619 2957,8.8,True,"disks 2, targets 5544"
+274,57,uw_vw,11,14,18,500,0,8000,484,484,7360,7360,True,0,1913 1993,1.8,True,"disks 2, targets 480"
+278,125,vw_e2a,11,14,18,500,0,8000,968,968,2784,2784,True,0,911 167,91.8,True,"disks 2, targets 280"

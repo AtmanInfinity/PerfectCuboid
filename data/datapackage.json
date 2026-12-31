@@ -28474,7 +28474,7 @@
           "doubleQuote": true
         }
       },
-      "description": "Cycle 31 (Duet channel, batch 7): src/t2_qc.py with rank-one generators from extra_generators_c31d_m251_300.csv (PC_EXTRA_GENERATORS) excludes (278, 173), pair vw_e2a, and (291, 182), pair uw_e2a, both p = 19.",
+      "description": "Cycle 31 (Duet channel, batches 7, 9 and 10): src/t2_qc.py with rank-one generators from extra_generators_c31d_m251_300.csv (PC_EXTRA_GENERATORS) excludes (278, 173), (291, 182), (289, 96), (274, 57) and (278, 125).",
       "schema": {
         "fields": [
           {
@@ -28573,7 +28573,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Cycle 31 (Duet channel, batch 7): src/t2_qc_proved.py with the same generator table confirms (278, 173) and (291, 182) with proved root counts; the reconciler's independent rerun gives the same survivors (none).",
+      "description": "Cycle 31 (Duet channel, batches 7, 9 and 10): src/t2_qc_proved.py with the same generator table confirms all five; the reconciler's independent reruns give no survivors.",
       "schema": {
         "fields": [
           {
@@ -28741,7 +28741,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Cycle 31 (Duet channel, batch 7): checked rank-one points (minimal model, point, census curve, route) supplied to src/covering_qc.py through PC_EXTRA_GENERATORS for (278, 173) and (291, 182)."
+      "description": "Cycle 31 (Duet channel, batches 7, 9 and 10): checked rank-one points (minimal model, point, census curve, route) supplied to src/covering_qc.py through PC_EXTRA_GENERATORS."
     },
     {
       "name": "t2_target_sample_c31d_m251_300",
@@ -28751,7 +28751,7 @@
       "format": "jsonl",
       "mediatype": "application/jsonl",
       "encoding": "utf-8",
-      "description": "Cycle 31 (Duet channel, batch 7): sample gate for the t2 QC targets of (278, 173) and (291, 182) (0 outside).",
+      "description": "Cycle 31 (Duet channel, batches 7, 9 and 10): sample gates for the t2 QC targets (0 outside).",
       "licenses": [
         {
           "name": "CC0-1.0",
