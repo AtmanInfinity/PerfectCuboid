@@ -3,8 +3,12 @@ Residues modulo a prime p < 2^32 stored in a 64-bit word, with operations proved
 Products of two residues are below 2^64, so `UInt64` multiplication followed by `%` is exact.
 Part of the checked a_p certificates (docs/math/ap-certificates.md).
 -/
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Algebra.Ring.InjSurj
+module
+
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Algebra.Ring.InjSurj
+
+@[expose] public section
 
 namespace APCheck
 

@@ -5,8 +5,12 @@ Benchmark and batch driver for the a_p certificate checks: reads a curve "a1 a2 
 1 and 2 time the primality and factor steps alone. Not a proof: the accepted lines rest on the
 soundness theorems in `APCheck.Check`. See docs/math/ap-certificates.md.
 -/
-import VerifiedLmfdb.Verification.EllipticCurve.SparsePointCount
-import APCheck.Check
+module
+
+public import VerifiedLmfdb.Verification.EllipticCurve.SparsePointCount
+public import APCheck.Check
+
+@[expose] public section
 
 open VerifiedLmfdb.EllipticCurve
 

@@ -4,9 +4,13 @@ the point computed by the runnable Jacobian formulas of `APCheck.Fast`. `fastChe
 it always gives the same answer, so `fastCheck_sound` is verified-lcalc's soundness theorem.
 See docs/math/ap-certificates.md.
 -/
-import VerifiedLmfdb.Verification.EllipticCurve.SparsePointCount
-import APCheck.Fast
-import APCheck.Word
+module
+
+public import VerifiedLmfdb.Verification.EllipticCurve.SparsePointCount
+public import APCheck.Fast
+public import APCheck.Word
+
+@[expose] public section
 
 namespace APCheck
 

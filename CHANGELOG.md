@@ -21,6 +21,9 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 - The Lean files in `lean/PerfectCuboid/` use the Lean module system (a `module` header, public
   imports and a public section). Proofs and axiom reports are unchanged; the evidence checksums of the
   12 results that cite them were refreshed and the rebuild is recorded in `checked_by`.
+- The five files of `lean/apcheck/` use the module system too, so every `.lean` file in the repository
+  does, as the Palomar registry requires. Rebuilt with its own pins; the 12 axiom reports are
+  unchanged (standard axioms only).
 
 ## [0.9.0] - 2026-12-30
 

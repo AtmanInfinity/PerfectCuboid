@@ -3,7 +3,11 @@ Runnable Jacobian doubling for Weierstrass curves, proved equal to Mathlib's `db
 (whose agreement with the group law Mathlib proves: `Jacobian.Point.toAffine_add`,
 `Jacobian.add_self`). Part of the checked a_p certificates (docs/math/ap-certificates.md).
 -/
-import Mathlib.AlgebraicGeometry.EllipticCurve.Jacobian.Point
+module
+
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Jacobian.Point
+
+@[expose] public section
 
 namespace APCheck
 
