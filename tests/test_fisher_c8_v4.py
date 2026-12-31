@@ -137,3 +137,54 @@ def test_reduce_c8_quadrics_minkowski_preserves_zero_locus_and_shrinks() -> None
     # Unimodular: |det(U)| == 1
     det = int(pari.matdet(pari.matrix(4, 4, [U[i][j] for i in range(4) for j in range(4)])))
     assert abs(det) == 1
+
+
+def test_rat_matrix_to_int_always_even_diagonal() -> None:
+    from fractions import Fraction
+
+    M = [
+        [Fraction(1, 2), Fraction(1, 4), Fraction(0), Fraction(0)],
+        [Fraction(1, 4), Fraction(3, 2), Fraction(0), Fraction(0)],
+        [Fraction(0), Fraction(0), Fraction(1, 2), Fraction(1, 2)],
+        [Fraction(0), Fraction(0), Fraction(1, 2), Fraction(5, 2)],
+    ]
+    Q = fc8._rat_matrix_to_int(M)
+    for i in range(4):
+        assert Q[i][i] % 2 == 0
+    # Verify quad4_eval matches exact (1/2) * x^T M x up to a constant nonzero scalar
+    x = (1, 2, -1, 3)
+    exact = sum(M[i][j] * x[i] * x[j] for i in range(4) for j in range(4)) / 2
+    got = fc8.quad4_eval(Q, x)
+    assert exact != 0 and got != 0
+    assert (got / exact).denominator == 1
+
+
+def test_build_c8_is_candidates_contains_true_ideal_on_204_149() -> None:
+    from descent_cert import prime_factors
+    from fiber_curves import new_pari
+
+    pari = new_pari()
+    a, b = fds._short_weierstrass_to_2tors(pari, "1 0 0 -693808011377389790 -158208441402815316214348608")
+    s1, s2 = fc4.split_square_roots(a, b)
+    res = fc8.c4_monic_quartic(pari, s1, s2, (149, 353, 161, 8468117))
+    assert res is not None
+    _coeffs_desc, c0, Fm, _f, _gq = res
+    c0_ps = [int(p) for p in pari.factor(abs(c0))[0]]
+    bad = sorted(set(c0_ps + prime_factors(2 * s1 * s2 * (s1 - s2) * (s1 + s2))))
+    G, red_map = fc8.c4_polredbest_field(pari, Fm)
+    fm_to_g = pari.lift(pari.modreverse(red_map))
+    B = pari.bnfinit(G, 1)
+
+    is_list = fc8.build_c8_is_candidates(pari, B, G, Fm, fm_to_g, c0, bad)
+    assert len(is_list) == 24
+
+    al_t, be_t = 24721, 103320
+    etg = pari.Mod(pari.subst(pari.lift(pari.Mod(pari(f"({c0 * al_t}) - ({be_t})*x"), Fm)), "x", fm_to_g), G)
+    fac = pari.idealfactor(B, pari.lift(etg))
+    I_S_true = pari.idealhnf(B, 1)
+    for i in range(len(fac[0])):
+        if int(fac[1][i]) % 2 == 1:
+            I_S_true = pari.idealmul(B, I_S_true, fac[0][i])
+    target_hnf = str(pari.idealhnf(B, I_S_true))
+    assert any(str(pari.idealhnf(B, s)) == target_hnf for _m, s, _c in is_list)
+

@@ -55,6 +55,8 @@ def _rat_matrix_to_int(M: list[list[Fraction]]) -> Quad4:
             g //= 2
         if g > 1:
             int_m = [[int_m[i][j] // g for j in range(4)] for i in range(4)]
+    if any(int_m[i][i] % 2 != 0 for i in range(4)):
+        int_m = [[int_m[i][j] * 2 for j in range(4)] for i in range(4)]
     return tuple(tuple(row) for row in int_m)  # type: ignore[return-value]
 
 
@@ -611,3 +613,338 @@ def reduce_c8_quadrics_minkowski(
             T_dec[i][i] += Decimal("1e-60")
         U = _lll_reduce_gram_4x4([[str(T_dec[i][j]) for j in range(4)] for i in range(4)])  # type: ignore[arg-type]
     return _mat_congruence_4x4(Q2, U), _mat_congruence_4x4(Q3, U), U
+
+
+def padic_split_parities(pari, Fm, c0: int, p: int, prec: int = 30):
+    r"""Return (parity_vectors, p-adic_roots) for a prime p where Fm splits completely in Q_p.
+
+    Returns None if Fm does not split into linear factors over Q_p. Each parity vector
+    encodes the possible mod-2 valuations v_{P_i}(c0*alpha - beta*theta) over primitive
+    (alpha, beta) in Z_p^2 \ p*Z_p^2.
+    """
+    fp = pari.factorpadic(Fm, p, prec)
+    facs = list(fp[0])
+    degs = [int(pari.poldegree(g)) for g in facs]
+    if any(d != 1 for d in degs):
+        return None
+    roots = [-pari.polcoef(g, 0) / pari.polcoef(g, 1) for g in facs]
+    n = len(roots)
+    v_c0 = 0
+    tmp = abs(c0)
+    while tmp % p == 0:
+        v_c0 += 1
+        tmp //= p
+
+    def _vp(z) -> int:
+        v = pari.valuation(z, p)
+        return 10**6 if v == pari("oo") else int(v)
+
+    v_r = [_vp(r) for r in roots]
+    max_diff = max([_vp(roots[i] - roots[j]) for i in range(n) for j in range(i + 1, n)] + [0])
+    opts: set[tuple[int, ...]] = set()
+    # Case A: p | beta, p !| alpha
+    for vb in range(1, max(v_c0 + 2, 3)):
+        opts.add(tuple(min(v_c0, vb + v_r[i]) % 2 for i in range(n)))
+    # Case B: p !| beta, t = c0*alpha/beta not congruent mod p to any root
+    opts.add(tuple(0 for _ in range(n)))
+    # Case C: p !| beta, t close to root r_k
+    for k in range(n):
+        for m in range(1, max_diff + 3):
+            opts.add(tuple((m if i == k else min(m, _vp(roots[k] - roots[i]))) % 2 for i in range(n)))
+    # Case D: v_c0 > 0 and alpha = 0 mod p
+    if v_c0 > 0:
+        for va in range(max(v_r) + 2):
+            opts.add(tuple(min(v_c0 + va, v_r[i]) % 2 for i in range(n)))
+    return sorted(opts), roots
+
+
+def build_c8_is_candidates(
+    pari,
+    B,
+    G,
+    Fm,
+    fm_to_g,
+    c0: int,
+    bad_primes: list[int],
+    *,
+    prec: int = 30,
+) -> list[tuple[list[tuple[int, tuple[int, ...]]], object, list[int]]]:
+    """Enumerate norm-compatible odd-valuation ideals I_S with cl(I_S) in 2*Cl(L).
+
+    Uses factorpadic(Fm, p, prec) at split bad primes and bijective max-idealval matching
+    from p-adic roots to idealprimedec(B, p) so colliding roots mod p map to distinct primes.
+    Sorted by ideal norm ascending.
+    """
+    from itertools import product
+
+    th_m = pari.Mod(fm_to_g, G)
+    per_prime_ideals = []
+    for p in sorted({int(q) for q in bad_primes if q > 1}):
+        res = padic_split_parities(pari, Fm, c0, p, prec=prec)
+        if res is None:
+            continue
+        opts, roots = res
+        P_list = list(pari.idealprimedec(B, p))
+        root_to_P = []
+        for r in roots:
+            r_int = int(pari.lift(r))
+            elem_r = pari.lift(th_m - pari.Mod(r_int, G))
+            best_p = max(P_list, key=lambda pr: int(pari.idealval(B, elem_r, pr)))
+            root_to_P.append(best_p)
+        if len({str(pr) for pr in root_to_P}) != len(P_list):
+            continue
+        v_c0 = 0
+        tmp = abs(c0)
+        while tmp % p == 0:
+            v_c0 += 1
+            tmp //= p
+        seen_opts = []
+        for vec in opts:
+            if sum(vec) % 2 != v_c0 % 2:
+                continue
+            id_p = pari.idealhnf(B, 1)
+            for bit, pr in zip(vec, root_to_P):
+                if bit:
+                    id_p = pari.idealmul(B, id_p, pr)
+            seen_opts.append((p, vec, id_p))
+        if seen_opts:
+            per_prime_ideals.append(seen_opts)
+
+    if not per_prime_ideals:
+        I_one = pari.idealhnf(B, 1)
+        cl_one = [int(x) for x in pari.bnfisprincipal(B, I_one)[0]]
+        return [([], I_one, cl_one)] if all(ek % 2 == 0 for ek in cl_one) else []
+
+    out = []
+    for combo in product(*per_prime_ideals):
+        I_S = pari.idealhnf(B, 1)
+        meta: list[tuple[int, tuple[int, ...]]] = []
+        for p, vec, idp in combo:
+            I_S = pari.idealmul(B, I_S, idp)
+            meta.append((p, vec))
+        cl_IS = [int(x) for x in pari.bnfisprincipal(B, I_S)[0]]
+        if any(ek % 2 != 0 for ek in cl_IS):
+            continue
+        out.append((meta, I_S, cl_IS))
+    out.sort(key=lambda t: int(pari.idealnorm(B, t[1])))
+    return out
+
+
+def c8_jinv_lll_quadrics(
+    pari,
+    G,
+    M_th_inv,
+    d_cur,
+    g_roots: list,
+    basis_vals: list[list],
+    MJ_p,
+    dj: int,
+    *,
+    dec_prec: int = 1000,
+    scale_exp: int = 400,
+) -> tuple[Quad4, Quad4, list[list[Fraction]], list[list[Fraction]]] | None:
+    """Build Q2, Q3 in the pari.qflll-reduced Z-basis of J_red^-1 weighted by sqrt(|sigma_v(d_cur)|).
+
+    Returns (Q2, Q3, mats0, mats1) with guaranteed even diagonal entries, or None if an
+    embedding underflows at the current precision.
+    """
+    from decimal import Decimal, localcontext
+
+    dl_cur = pari.lift(d_cur)
+    w_g = [pari.abs(pari.subst(dl_cur, "x", r)) for r in g_roots]
+    if any(pari.sign(w) <= 0 for w in w_g):
+        return None
+    logs_w = [pari.log(w) for w in w_g]
+    sc = sum(logs_w[1:], logs_w[0]) / len(logs_w)
+    ws_sqrt = [pari.sqrt(pari.exp(lw - sc)) for lw in logs_w]
+    with localcontext() as ctx:
+        ctx.prec = dec_prec
+        M_dec = [
+            [Decimal(str(pari.real(ws * v)).replace(" ", "")) for v in bv]
+            for ws, bv in zip(ws_sqrt, basis_vals)
+        ]
+        mx = max(abs(M_dec[v][j]) for v in range(4) for j in range(4))
+        if mx <= 0:
+            return None
+        scale_i = Decimal(10) ** scale_exp
+        M_int = [[int((M_dec[v][j] / mx) * scale_i) for j in range(4)] for v in range(4)]
+    M_p = pari(f"[{';'.join(','.join(str(v) for v in row) for row in M_int)}]")
+    U_J = pari.qflll(M_p)
+    B_red = (MJ_p * U_J) / pari(dj)
+    b_mod = [
+        pari.Mod(sum((B_red[i, j] * pari(f"x^{i}") for i in range(4)), pari(0)), G)
+        for j in range(4)
+    ]
+    mats: list[list[list[Fraction]]] = [
+        [[Fraction(0) for _ in range(4)] for _ in range(4)] for _ in range(4)
+    ]
+    for i in range(4):
+        for j in range(i, 4):
+            prod = pari.lift(d_cur * b_mod[i] * b_mod[j])
+            pv = pari(f"[{';'.join(str(pari.polcoef(prod, k)) for k in range(4))}]")
+            tv = M_th_inv * pv
+            for k in range(4):
+                val = 2 * Fraction(str(tv[k, 0]))
+                mats[k][i][j] = val
+                mats[k][j][i] = val
+    return _rat_matrix_to_int(mats[2]), _rat_matrix_to_int(mats[3]), mats[0], mats[1]
+
+
+def search_v4_c8_tuple_blind(
+    pari,
+    a: int,
+    b: int,
+    s1: int,
+    s2: int,
+    cs: tuple[int, int, int, int],
+    *,
+    qi_bound: int = 20,
+    max_seconds: float = 300.0,
+    real_bit_prec: int = 2500,
+    sieve_primes: tuple[int, ...] = (5, 7, 11, 13, 17, 19, 23, 29, 31, 37),
+) -> tuple[Fraction, Fraction, int, int] | None:
+    """Exact blind V_4 biquadratic C_4 -> C_8 search using I_S * J_0^2 + Cl(L)[2] + <-1,fu>.
+
+    Works in the pari.qflll-reduced Z-basis of J_red^-1, reducing 226-digit quadrics to
+    ~16-digit quadrics and 100-digit points to max|y| < 20 on the (204, 149) benchmark.
+    """
+    import time
+    from math import lcm
+
+    from descent_cert import prime_factors
+    from qi_point_search import search_qi_points_p3
+
+    t0 = time.time()
+    prev_prec = pari.default("realbitprecision")
+    try:
+        pari.default("realbitprecision", real_bit_prec)
+        res = c4_monic_quartic(pari, s1, s2, cs)
+        if res is None:
+            return None
+        _coeffs_desc, c0, Fm, f, gq = res
+        c0_ps = [int(p) for p in pari.factor(abs(c0))[0]] if abs(c0) > 1 else []
+        bad = sorted(set(c0_ps + prime_factors(2 * s1 * s2 * (s1 - s2) * (s1 + s2))))
+        G, red_map = c4_polredbest_field(pari, Fm)
+        fm_to_g = pari.lift(pari.modreverse(red_map))
+        B = pari.bnfinit(G, 1)
+        cyc = [int(x) for x in pari("B -> B.clgp.cyc")(B)]
+        cl_gens = list(pari("B -> B.clgp.gen")(B))
+        fu_mod = [pari.Mod(pari.lift(pari.nfbasistoalg(B, u)), G) for u in list(pari("B -> B.fu")(B))]
+        fu_alg = [pari.lift(u) for u in fu_mod]
+        g_roots = list(pari.polroots(G, precision=real_bit_prec))
+        g_roots_real_sorted = sorted(
+            g_roots, key=lambda r: float(pari.real(pari.subst(fm_to_g, "x", r)))
+        )
+        fu_logs_raw = [_log_emb_on_roots(pari, g_roots, u) for u in fu_alg]
+        if any(fl is None for fl in fu_logs_raw):
+            return None
+        fu_logs: list[list[float]] = [fl for fl in fu_logs_raw if fl is not None]
+
+        th_m = pari.Mod(fm_to_g, G)
+        cols_th = [pari.lift(th_m**k) for k in range(4)]
+        M_th = pari(f"[{';'.join(','.join(str(pari.polcoef(cols_th[j], i)) for j in range(4)) for i in range(4))}]")
+        M_th_inv = pari.matinverseimage(M_th, pari.matid(4))
+        zk = list(pari("B -> B.zk")(B))
+        M_zk = [[Fraction(str(pari.polcoef(zk[j], i))) for j in range(4)] for i in range(4)]
+
+        is_list = build_c8_is_candidates(pari, B, G, Fm, fm_to_g, c0, bad)
+        even_cl_idx = [i for i, ci in enumerate(cyc) if ci % 2 == 0]
+        cl2_masks = list(range(1 << len(even_cl_idx)))
+        unit_gens = [pari.Mod(pari(-1), G)] + fu_mod
+        n_u = len(unit_gens)
+        c3, c4 = cs[2], cs[3]
+
+        def _valid_real_signs_g(d_g) -> bool:
+            dl = pari.lift(d_g)
+            sgns: list[int] = []
+            for r in g_roots_real_sorted:
+                s = int(pari.sign(pari.real(pari.subst(dl, "x", r))))
+                if s == 0:
+                    return False
+                sgns.append(s)
+            return _is_valid_real_c8_sign(tuple(sgns), c0)
+
+        for _meta, I_S, cl_IS in is_list:
+            if time.time() - t0 > max_seconds:
+                break
+            cl_J0 = [((-ek) // 2) % ck for ck, ek in zip(cyc, cl_IS)]
+            for kmask in cl2_masks:
+                if time.time() - t0 > max_seconds:
+                    break
+                J_cls = pari.idealhnf(B, 1)
+                for idx_c, (ck, gk, e0) in enumerate(zip(cyc, cl_gens, cl_J0)):
+                    ek = (
+                        (ck // 2)
+                        if (idx_c in even_cl_idx and ((kmask >> even_cl_idx.index(idx_c)) & 1))
+                        else 0
+                    )
+                    ej = (e0 + ek) % ck
+                    if ej:
+                        J_cls = pari.idealmul(B, J_cls, pari.idealpow(B, gk, ej))
+                J_red = pari.idealred(B, [J_cls, 1])[0]
+                prod_id = pari.idealmul(B, I_S, pari.idealpow(B, J_red, 2))
+                d_g = pari.Mod(pari.lift(pari.nfbasistoalg(B, pari.bnfisprincipal(B, prod_id, 3)[1])), G)
+                d_logs = _log_emb_on_roots(pari, g_roots, pari.lift(d_g))
+                if d_logs is None:
+                    continue
+                exps2 = _solve_least_squares_int(fu_logs, d_logs, step=2)
+                for e, u in zip(exps2, fu_mod):
+                    if e != 0:
+                        d_g = d_g * (u ** (-2 * e))
+
+                J_inv = pari.idealinv(B, J_red)
+                Jinv_hnf = [[Fraction(str(J_inv[i, j])) for j in range(4)] for i in range(4)]
+                M_Jinv = [[sum(M_zk[i][k] * Jinv_hnf[k][j] for k in range(4)) for j in range(4)] for i in range(4)]
+                dj = 1
+                for i in range(4):
+                    for j in range(4):
+                        dj = lcm(dj, M_Jinv[i][j].denominator)
+                MJ_int = [[int(M_Jinv[i][j] * dj) for j in range(4)] for i in range(4)]
+                MJ_p = pari(f"[{';'.join(','.join(str(v) for v in row) for row in MJ_int)}]")
+                basis_polys = [
+                    sum((pari(MJ_int[i][j]) * pari(f"x^{i}") for i in range(4)), pari(0))
+                    for j in range(4)
+                ]
+                basis_vals = [[pari.subst(bp, "x", r) for bp in basis_polys] for r in g_roots]
+
+                for umask in range(1 << n_u):
+                    if time.time() - t0 > max_seconds:
+                        break
+                    d_cur = d_g
+                    for ui in range(n_u):
+                        if (umask >> ui) & 1:
+                            d_cur = d_cur * unit_gens[ui]
+                    if not _valid_real_signs_g(d_cur):
+                        continue
+                    qres = c8_jinv_lll_quadrics(pari, G, M_th_inv, d_cur, g_roots, basis_vals, MJ_p, dj)
+                    if qres is None:
+                        continue
+                    Q2, Q3, mats0, mats1 = qres
+                    pts = search_qi_points_p3(
+                        Q2, Q3, bound=qi_bound, max_points=4, sieve_primes=sieve_primes
+                    )
+                    for pt in pts:
+                        ab = c8_recover_alpha_beta(mats0, mats1, c0, pt)
+                        if ab is None:
+                            continue
+                        al, be = ab
+                        t3 = bqf_eval(f, al, be)
+                        t4 = bqf_eval(gq, al, be)
+                        u_num = c3 * t3 * t3 + c4 * t4 * t4
+                        v_num = c4 * t4 * t4 - c3 * t3 * t3
+                        if v_num == 0:
+                            continue
+                        x = Fraction(s2 * u_num, v_num) ** 2
+                        y2 = x * (x * x + a * x + b)
+                        if (
+                            y2 >= 0
+                            and isqrt(y2.numerator) ** 2 == y2.numerator
+                            and isqrt(y2.denominator) ** 2 == y2.denominator
+                        ):
+                            y = Fraction(isqrt(y2.numerator), isqrt(y2.denominator))
+                            if verify_point_on_curve(a, b, x, y) and is_infinite_order(pari, a, b, x, y):
+                                return x, y, al, be
+        return None
+    finally:
+        pari.default("realbitprecision", prev_prec)
+
