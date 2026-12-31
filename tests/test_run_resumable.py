@@ -1,6 +1,7 @@
 """The shared job runner: skipping, the weight budget and stopping after repeated failures."""
 import csv
 import time
+from pathlib import Path
 
 import pytest
 
@@ -108,7 +109,7 @@ def test_seed_reaches_workers_and_is_reused_on_resume(tmp_path, monkeypatch):
     monkeypatch.delenv(SEED_ENV, raising=False)
     run_resumable([(i,) for i in range(4)], ("k",), seeded, out, FIELDS, processes=2)   # no --seed: reuse 3
     assert {r["v"] for r in rows(out)} == {"3"}
-    starts = [json.loads(line) for line in open(out + ".log.jsonl") if '"start"' in line]
+    starts = [json.loads(line) for line in Path(out + ".log.jsonl").read_text().splitlines() if '"start"' in line]
     assert [s["seed"] for s in starts] == [3, 3]
 
 
@@ -120,4 +121,4 @@ def test_default_seed_is_one_and_a_change_is_logged(tmp_path, monkeypatch):
     assert rows(out)[0]["v"] == "1"
     run_resumable([(0,), (1,)], ("k",), seeded, out, FIELDS, seed=5)
     assert rows(out)[1]["v"] == "5"
-    assert any('"seed_change"' in line for line in open(out + ".log.jsonl"))
+    assert '"seed_change"' in Path(out + ".log.jsonl").read_text()
