@@ -1,0 +1,21 @@
+name: palomar preflight
+# Palomar's own mechanical preflight for the registry entry in lean/Palomar/Plick/
+# (https://palomar-registry.org/). It runs only by hand or when this file changes.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/palomar-preflight.yml"]
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: plick2017r53
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"lean","comparator_config_path":"lean/Palomar/Plick/comparator.json","formalization_metadata_path":"lean/Palomar/Plick/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
