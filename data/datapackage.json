@@ -27973,7 +27973,7 @@
           "doubleQuote": true
         }
       },
-      "description": "Cycle 31 (reconciler): src/cross_qc_proved.py confirms the cross QC exclusions of (253, 76), (260, 119), (263, 52) (cloud), (274, 253) and (296, 201) (device-1, code at 1abc7a6) with proved root counts.",
+      "description": "Cycle 31 (reconciler): src/cross_qc_proved.py confirms the cross QC exclusions of (253, 76), (260, 119), (263, 52) (cloud), (274, 253), (296, 201) and (264, 169) (device-1, code at 1abc7a6) with proved root counts.",
       "schema": {
         "fields": [
           {
@@ -29061,6 +29061,117 @@
           "title": "CC0 1.0 Universal (from v0.2.0; earlier releases: CC BY 4.0)"
         }
       ]
+    },
+    {
+      "name": "cross_qc_c31_3h_m251_290",
+      "type": "table",
+      "path": "census/cross_qc_c31_3h_m251_290.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Cycle 31 (reconciler, device-1): src/cross_qc.py (--max-effort 3, 3-hour limit) retry of (264, 169), which timed out at 1 hour; excludes it, pair e_minus_uw, p = 67.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 251,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "mode",
+            "type": "string"
+          },
+          {
+            "name": "pair",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "integer"
+          },
+          {
+            "name": "prec",
+            "type": "integer"
+          },
+          {
+            "name": "terms",
+            "type": "integer"
+          },
+          {
+            "name": "sat_B",
+            "type": "integer"
+          },
+          {
+            "name": "effort",
+            "type": "integer"
+          },
+          {
+            "name": "targets",
+            "type": "integer"
+          },
+          {
+            "name": "raw_roots",
+            "type": "integer"
+          },
+          {
+            "name": "init_surv",
+            "type": "integer"
+          },
+          {
+            "name": "final_M1",
+            "type": "integer"
+          },
+          {
+            "name": "final_M2",
+            "type": "integer"
+          },
+          {
+            "name": "final_surv",
+            "type": "integer"
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string"
+          },
+          {
+            "name": "seconds",
+            "type": "number"
+          },
+          {
+            "name": "excluded",
+            "type": "boolean"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
     }
   ],
   "name": "perfect-cuboid-data",
