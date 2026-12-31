@@ -113,7 +113,8 @@ def write(status, path):
 
 T2_PROVED = ("data/census/t2_qc_proved_c30_m2_300.csv", "data/census/t2_qc_proved_c30fix_m2_300.csv",
              "data/census/t2_qc_proved_c31_m251_300.csv", "data/census/t2_qc_proved_c31c_m251_300.csv",
-             "data/census/t2_qc_proved_c31d_m101_200.csv")
+             "data/census/t2_qc_proved_c31d_m101_200.csv",
+             "data/census/t2_qc_proved_c31e_m251_300.csv")
 
 
 def _overlay_t2_proved(status, m_lo, m_hi):
