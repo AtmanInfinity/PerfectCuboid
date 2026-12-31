@@ -25080,7 +25080,7 @@
           "doubleQuote": true
         }
       },
-      "description": "Cycle 31 (reconciler): src/t2_qc.py, default effort, --deadline 600, no supplied points, excludes (202, 107) (pair uv_e2a, p = 11).",
+      "description": "Cycle 31 (reconciler): src/t2_qc.py, default effort, no supplied points, excludes (202, 107) (pair uv_e2a, p = 11) and (231, 148) (uv_e2a, p = 19).",
       "schema": {
         "fields": [
           {
@@ -28573,7 +28573,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Cycle 31 (reconciler): src/t2_qc_proved.py confirms the t2 QC exclusion of (202, 107) with proved root counts; no supplied points.",
+      "description": "Cycle 31 (reconciler): src/t2_qc_proved.py confirms the t2 QC exclusions of (202, 107) and (231, 148) with proved root counts; no supplied points.",
       "schema": {
         "fields": [
           {
