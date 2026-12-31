@@ -21903,7 +21903,7 @@
           "doubleQuote": true
         }
       },
-      "description": "Cycle 31: src/cross_qc.py rerun with a 1-hour limit on fibers that timed out at 180 s; excluded rows so far (226, 65), (244, 27), (183, 148), (168, 89), (229, 204), (223, 136), (221, 56), (248, 61), (176, 1). Run on device-1.",
+      "description": "Cycle 31: src/cross_qc.py rerun with a 1-hour limit on fibers that timed out at 180 s; excluded rows so far (226, 65), (244, 27), (183, 148), (168, 89), (229, 204), (223, 136), (221, 56), (248, 61), (176, 1), (216, 215). Run on device-1.",
       "schema": {
         "fields": [
           {
@@ -26262,7 +26262,7 @@
           "doubleQuote": true
         }
       },
-      "description": "Cycle 31: src/cross_qc_proved.py (proved root counts) confirms the exclusions of (226, 65), (244, 27), (183, 148), (168, 89), (229, 204), (223, 136), (221, 56), (248, 61) and (176, 1) from cross_qc_c31_retry_m101_250.csv.",
+      "description": "Cycle 31: src/cross_qc_proved.py (proved root counts) confirms the exclusions of (226, 65), (244, 27), (183, 148), (168, 89), (229, 204), (223, 136), (221, 56), (248, 61), (176, 1) and (216, 215) from cross_qc_c31_retry_m101_250.csv.",
       "schema": {
         "fields": [
           {
