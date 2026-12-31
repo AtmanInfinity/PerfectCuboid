@@ -112,7 +112,8 @@ def write(status, path):
 
 
 T2_PROVED = ("data/census/t2_qc_proved_c30_m2_300.csv", "data/census/t2_qc_proved_c30fix_m2_300.csv",
-             "data/census/t2_qc_proved_c31_m251_300.csv", "data/census/t2_qc_proved_c31c_m251_300.csv")
+             "data/census/t2_qc_proved_c31_m251_300.csv", "data/census/t2_qc_proved_c31c_m251_300.csv",
+             "data/census/t2_qc_proved_c31d_m101_200.csv")
 
 
 def _overlay_t2_proved(status, m_lo, m_hi):
@@ -204,6 +205,7 @@ def main(out):
     _overlay_vw_iso(s_151_250, "data/census/isogeny_rank_vw_c30a_m151_250.csv")
     _overlay_excl(s_151_250, "data/lvalues/lcert_vw_c30_m151_250.csv", "lcert", key="certified", tag_fn=_lcert_tag)
     _overlay_excl(s_151_250, "data/lvalues/lcert_vw_c31_m151_250.csv", "lcert", key="certified", tag_fn=_lcert_tag)
+    _overlay_excl(s_151_250, "data/lvalues/lcert_c31d_m151_200.csv", "lcert", key="certified", tag_fn=_lcert_tag)
     # Seventh batch of the large L-value run (R-051): (248, 153) by E_UV, and a second proof of (179, 146).
     _overlay_excl(s_151_250, "data/lvalues/lcert_c18_batch7_m151_250.csv", "lcert", key="certified", tag_fn=_lcert_tag)
     write(s_151_250, out / "status_m151_250.csv")
