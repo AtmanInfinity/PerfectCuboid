@@ -2,3 +2,4 @@ m,n,mode,pair,p,prec,terms,sat_B,effort,targets,raw_roots,init_surv,final_M1,fin
 130,71,cross,e_minus_uw,43,14,18,100,0,12288,36030,463872,44376,36980,0,11 19 29 331 641 659,99.54,True,cross_qc_excluded
 130,77,dual_t2,uw_e2b,59,14,18,100,0,73728,145166,220224,153164,97468,0,19 29 479 491 523 571 853,411.04,True,dual_t2_excluded
 167,58,cross,e_minus_uv,43,14,18,100,0,39600,77512,233344,29584,7396,0,11 59 311 317 331,176.28,True,cross_qc_excluded
+154,15,cross,e_minus_uw,43,14,18,100,0,76032,148350,234240,110940,155316,0,17 19 37 349 641 643 647,318.72,True,cross_qc_excluded
