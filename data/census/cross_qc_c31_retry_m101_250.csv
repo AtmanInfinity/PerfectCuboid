@@ -9,3 +9,4 @@ m,n,mode,pair,p,prec,terms,sat_B,effort,targets,raw_roots,init_surv,final_M1,fin
 248,61,cross,e_plus_uw,83,14,18,100,0,38400,228042,1089888,330672,151558,0,13 19 59 71 191 1297 1951 2593 3061,2005.3,True,cross_qc_excluded
 176,1,cross,e_minus_vw,83,14,18,100,2,95040,187952,109088,124002,75779,0,17 19 683 3299 3301 3607,822.18,True,cross_qc_excluded
 216,215,cross,e_minus_vw,67,14,18,100,2,40320,158926,1701120,71824,179560,0,11 139 569 643 661,505.53,True,cross_qc_excluded
+241,184,cross,e_minus_uw,59,14,18,100,0,84480,166110,110240,76582,48734,0,11 487 491 499 521,446.64,True,cross_qc_excluded
