@@ -326,6 +326,32 @@ five. Brings `2 ≤ m ≤ 100` to `2,016` re-proved and `24` remaining
 Replays all 11 certificates under `data/opposite_edge/` through `src/descent_cert.py` (8 excluded
 ratios, 2 rank-1 generator certificates, 1 inconclusive bound) and checks the Lean 4 identities.
 
+## Cycle 30 results (R-047 to R-052)
+
+The commands and inputs of each result are in its ledger statement and in
+`reports/cycles/cycle-30.md`. `tests/test_r047_r048_counts.py`, `tests/test_r049_r051_counts.py`
+and `tests/test_r052_counts.py` rebuild the census from the committed rows and check what each
+result settled.
+
+## Cycle 31 exclusions (R-054)
+
+Each batch reruns from the job rows committed beside it, with the same settings:
+
+    python3 src/t2_qc_proved.py data/census/t2_qc_c31d_m101_200.csv \
+        --out data/census/t2_qc_proved_c31d_m101_200.csv --processes 2
+    python3 src/cross_qc_proved.py data/census/cross_qc_c31d_m151_200.csv \
+        --generators data/census/extra_generators_c31d_m151_200.csv \
+        --out data/census/cross_qc_proved_c31d_m151_200.csv --processes 2
+    python3 src/covering_qc_proved.py <job rows> --candidates --covering data/census/covering_m151_250.csv \
+        --generators data/census/generators_c31a_m201_250.csv \
+        --out data/census/covering_qc_proved_c31a_m201_250.csv --ell-max 30000
+
+and likewise for the other `*_qc_proved_c31*.csv` batches (the `t2_qc_c31*`, `cross_qc_c31*` and
+`generators_c31*` files are their inputs). The certified L-values are in
+`data/lvalues/lcert*_c31*.csv`, with PARI cross-checks in `lcert_c31*_crosscheck_*.csv`.
+`tests/test_r054_counts.py` ties each of the 117 closures to its excluding or certified row and
+checks `final_surv = 0` and, for covering rows, `other_classes = 0`.
+
 ## Certified E3 L-values (R-010, R-011)
 
     python3 src/lcert_census.py data/lvalues/jobs/e3_lcert_m2_150_jobs.csv e3_lcert.csv
