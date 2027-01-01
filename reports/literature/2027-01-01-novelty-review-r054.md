@@ -33,14 +33,14 @@ searches only for work that appeared after it.
 
 ## What is new since the R-052 review
 
-- Kong, *An explicit 2-Selmer presentation for Euler-brick face curves, with a determinant
-  criterion* (Zenodo, 2026-12-30, doi:10.5281/zenodo.25798170; preprint, not peer reviewed). It
+- [kong2026] (Zenodo, 2026-12-30; preprint, not peer reviewed; read through its abstract only). It
   studies one face shape U:V at a time and gives a determinant test that, when it applies, shows the
   face curve has rank 0, so no Euler brick has that face. It works with face ratios, not with this
   project's fibers (m, n), and it excludes none of the fibers of R-054. Its central step awaits
   specialist review, by its own account.
-- An alphaXiv note of 2026-12-30 classifying primitive Euler-brick completions of Pythagorean faces
-  below hypotenuse 150 (not perfect cuboids, no fiber excluded).
+- A note on alphaXiv of 2026-12-30 (ID 2612.euler-brick-pythagorean-face-completions, seen only as a
+  search result, not read) on primitive Euler-brick completions of Pythagorean faces below
+  hypotenuse 150; by its summary it treats Euler bricks, not perfect cuboid fibers.
 
 The other recent hits were already noted in earlier reviews, are general essays or Zenodo notes
 without fiber results, or are this project's own record.
