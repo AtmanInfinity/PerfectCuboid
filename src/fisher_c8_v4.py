@@ -947,4 +947,3 @@ def search_v4_c8_tuple_blind(
         return None
     finally:
         pari.default("realbitprecision", prev_prec)
-

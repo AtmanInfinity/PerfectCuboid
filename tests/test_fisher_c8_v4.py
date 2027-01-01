@@ -187,4 +187,3 @@ def test_build_c8_is_candidates_contains_true_ideal_on_204_149() -> None:
             I_S_true = pari.idealmul(B, I_S_true, fac[0][i])
     target_hnf = str(pari.idealhnf(B, I_S_true))
     assert any(str(pari.idealhnf(B, s)) == target_hnf for _m, s, _c in is_list)
-
