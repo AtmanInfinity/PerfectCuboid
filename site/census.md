@@ -16,15 +16,15 @@ The census is kept in bands of 100 values of m.
 | Band of `m` | Total bins | Computed | Shown empty | Remaining | Not started | Share empty |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | **2–100** *(re-check)*¹ | 2,040 | 2,040 | 2,040 | 0 | 0 | **100 %** |
-| **101–200** | 6,116 | 6,116 | 6,075 | 41² | 0 | **99.3 %** |
-| **201–300** | 10,125 | 10,125 | 9,944 | 181³ | 0 | **98.2 %** |
-| **New range (101–300)** | **16,241** | **16,241** | **16,019** | **222** | **0** | **98.6 %** |
+| **101–200** | 6,116 | 6,116 | 6,104 | 12² | 0 | **99.8 %** |
+| **201–300** | 10,125 | 10,125 | 10,032 | 93³ | 0 | **99.1 %** |
+| **New range (101–300)** | **16,241** | **16,241** | **16,136** | **105** | **0** | **99.4 %** |
 
 ¹ All 2,040 fibers with `m ≤ 100` were settled earlier by Peschmann and Cipollini; all 2,040 are unconditionally re-proved with this project's own code (all 1,072 from Peschmann). The last two were re-checked in Cycle 30 (interim): `(65, 12)` by Fisher's Θ₄ pairing (`e_tr` has rank 0, no Magma) and `(32, 15)` by quadratic Chabauty on the genus-2 quotient of `E_2a × E_2b`.<br>
 
-² 101–200: Cycles 27–29 closed `(131, 96)` and `(166, 133)` via `cross_qc`, certified `(136, 135)` via `lcert`, and added unconditional `t2_qc` closures. Cycle 30 (interim) closed 78 more by proved covering QC (26 of them with generators first found through the Magma calculator and checked in PARI), 29 by rank 0 of `E_VW` through its isogeny class, and `(199, 44)` by QC on the genus-2 quotient H.
+² 101–200: Cycles 27–29 closed `(131, 96)` and `(166, 133)` via `cross_qc`, certified `(136, 135)` via `lcert`, and added unconditional `t2_qc` closures. Cycle 30 (interim) closed 78 more by proved covering QC (26 of them with generators first found through the Magma calculator and checked in PARI), 29 by rank 0 of `E_VW` through its isogeny class, and `(199, 44)` by QC on the genus-2 quotient H. Cycle 31 closed 29 more: 15 by proved cross QC (one also by proved `t2_qc`), 9 by proved `t2_qc`, 4 by certified `L(E_VW, 1) ≠ 0` and `(197, 94)` by proved covering QC; 12 remain open.
 
-³ 201–300: All 10,125 fibers are computed through `m = 300`; 181 remain open after Cycle 30 (interim). Cycle 30 closed 332: 243 by proved covering QC and 3 by proved cross QC (30 of these 246 with generators first found through the Magma calculator and checked in PARI), 81 by rank 0 of `E_VW` through its isogeny class, 3 by certified `L(E_VW, 1) ≠ 0`, `(248, 153)` by certified `L(E_UV, 1) ≠ 0`, and `(246, 161)` by QC on the genus-2 quotient H.
+³ 201–300: All 10,125 fibers are computed through `m = 300`; 181 remained open after Cycle 30 (interim). Cycle 30 closed 332: 243 by proved covering QC and 3 by proved cross QC (30 of these 246 with generators first found through the Magma calculator and checked in PARI), 81 by rank 0 of `E_VW` through its isogeny class, 3 by certified `L(E_VW, 1) ≠ 0`, `(248, 153)` by certified `L(E_UV, 1) ≠ 0`, and `(246, 161)` by QC on the genus-2 quotient H. Cycle 31 closed 88 more: 31 by proved `t2_qc`, 27 by proved cross QC, 12 by proved covering QC and 18 by certified L-values (12 of `L(E_VW, 1)`, 3 of `L(E_UV, 1)` and 3 on covering curves); 93 remain open.
 
 The sorting of perfect cuboids into fibers (master-tuple
 reduction, Theorem 2.4 of Peschmann), the algebraic face-exclusion and curve-equivalence
@@ -33,7 +33,7 @@ in Lean 4 (results R-039, R-040, R-041 and R-043); the per-fiber exclusions them
 results made with known methods.
 
 <figure>
-  <img src="{{ '/assets/img/fibers-bands.svg' | relative_url }}" alt="Bar chart of the census in bands of 100: 2–100, all 2,040 unconditionally re-checked here; 101–200, 6,075 of 6,116 shown empty and 41 open; 201–300, 9,944 of 10,125 shown empty and 181 open.">
+  <img src="{{ '/assets/img/fibers-bands.svg' | relative_url }}" alt="Bar chart of the census in bands of 100: 2–100, all 2,040 unconditionally re-checked here; 101–200, 6,104 of 6,116 shown empty and 12 open; 201–300, 10,032 of 10,125 shown empty and 93 open.">
   <figcaption>The census in bands of 100 values of m.</figcaption>
 </figure>
 
@@ -63,7 +63,7 @@ genus-2 quotient of `E_2a × E_2b`.
 ## 101–200
 
 <figure>
-  <img src="{{ '/assets/img/fibers-methods-m101-200.svg' | relative_url }}" alt="Stacked bar chart of the 6,116 bins with 101 ≤ m ≤ 200 by the first test that shows each empty: E3 curve 1,052, pair curves 2,280, E_2b curve 784, isogenous curves 638, pair L-values 83, covering descent 929, covering L-values 28, quadratic Chabauty 281; 41 open.">
+  <img src="{{ '/assets/img/fibers-methods-m101-200.svg' | relative_url }}" alt="Stacked bar chart of the 6,116 bins with 101 ≤ m ≤ 200 by the first test that shows each empty: E3 curve 1,052, pair curves 2,280, E_2b curve 784, isogenous curves 638, pair L-values 87, covering descent 929, covering L-values 28, quadratic Chabauty 306; 12 open.">
   <figcaption>Breakdown of 101 ≤ m ≤ 200 by the first test that shows each fiber empty (same method colours across all three bands).</figcaption>
 </figure>
 
@@ -79,7 +79,7 @@ genus-2 quotient of `E_2a × E_2b`.
 ## 201–300
 
 <figure>
-  <img src="{{ '/assets/img/fibers-methods-m201-300.svg' | relative_url }}" alt="Stacked bar chart of the 10,125 bins with 201 ≤ m ≤ 300 by the first test that shows each empty: E3 curve 666, pair curves 3,904, E_2b curve 1,594, isogenous curves 1,339, pair L-values 139, covering descent 1,820, covering L-values 30, quadratic Chabauty 452; 181 open.">
+  <img src="{{ '/assets/img/fibers-methods-m201-300.svg' | relative_url }}" alt="Stacked bar chart of the 10,125 bins with 201 ≤ m ≤ 300 by the first test that shows each empty: E3 curve 666, pair curves 3,904, E_2b curve 1,594, isogenous curves 1,339, pair L-values 154, covering descent 1,820, covering L-values 33, quadratic Chabauty 522; 93 open.">
   <figcaption>Breakdown of the 10,125 fibers with 201 ≤ m ≤ 300 by the first test that shows each fiber empty (same method colours across all three bands).</figcaption>
 </figure>
 
