@@ -337,11 +337,18 @@ result settled.
 
 Each batch reruns from the job rows committed beside it, with the same settings:
 
+    export PC_EXTRA_GENERATORS=<generators_c31*.csv and extra_generators_c31*.csv as min_curve,x,y>
     python3 src/t2_qc_proved.py data/census/t2_qc_c31d_m101_200.csv \
+        --generators data/census/generators_c31d_m101_200.csv \
         --out data/census/t2_qc_proved_c31d_m101_200.csv --processes 2
     python3 src/cross_qc_proved.py data/census/cross_qc_c31d_m151_200.csv \
         --generators data/census/extra_generators_c31d_m151_200.csv \
         --out data/census/cross_qc_proved_c31d_m151_200.csv --processes 2
+
+A job row with `effort = 0` takes its generators from these files and fails without them. On
+2027-01-01 these two batches were rerun this way from the committed rows: all 8 `t2_qc` and both
+cross exclusions came out the same
+(`data/census/jobs/rerun_c31d_t2_m101_200.csv`, `rerun_c31d_cross_m151_200.csv`).
     PC_EXTRA_GENERATORS=data/census/jobs/rerun_c31_extra_generators_m101_200.csv \
     python3 src/covering_qc_proved.py data/census/jobs/rerun_c31_covering_jobs_m151_300.csv --candidates \
         --covering <covering_m151_250.csv and covering_m251_300.csv joined> \

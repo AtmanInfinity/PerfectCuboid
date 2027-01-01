@@ -22,7 +22,7 @@
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "9eb66e437b2e93448e3aa747687e455bde32b327847e76aead0cf2c02aed492e"
+      "sha256": "360b8ca54f2bd844459300ad66d866e5d9fb9eefef05cd686fbfc1cc5fda5b17"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
@@ -32,7 +32,7 @@
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "a81be2a6e6930c3f3bc214da62207291466e5c1f3c6ee6960d8d1470aeee7586"
+      "sha256": "f7f9b958c02e3708e7c06b40bced6eedf4afe626cb3afda4cc6340c2408a34cd"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -108,7 +108,7 @@
       "id": "reproduce",
       "path": "docs/reproduce.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/reproduce.md",
-      "sha256": "f3a0d0b699c411477615690ffb4aee0f67a4406313792058fec4947aa276dd96",
+      "sha256": "6b40baee56b365c6b75891a1c67b037fb6e45efb3ea1cce713f4bf397b590120",
       "purpose": "Exact software versions and commands to reproduce every recorded result."
     }
   ],
@@ -312,8 +312,8 @@
   ],
   "datasets": {
     "datapackage_path": "data/datapackage.json",
-    "datapackage_sha256": "62f9d32a3243d3b5640037b2bcacb5a99e59d4c50a9aed959a83dda227d27a38",
-    "count": 427,
+    "datapackage_sha256": "55cc41433de0ba6dfc718bcfa5542de8d4b45329a420501e53e3f62bb72fea37",
+    "count": 429,
     "resources": [
       {
         "name": "excluded_fibers_m101_150",
@@ -3303,6 +3303,20 @@
         "format": "csv",
         "sha256": "413f834897678a8f1faf743495c5571aafac5de580181287c0ce9d29dce8b316",
         "description": "Cycle 31: generators_c31h_m101_200.csv in the min_curve, x, y form that PC_EXTRA_GENERATORS reads, used to rerun (197, 94)."
+      },
+      {
+        "name": "jobs_rerun_c31d_t2_m101_200_csv",
+        "path": "data/census/jobs/rerun_c31d_t2_m101_200.csv",
+        "format": "csv",
+        "sha256": "69c4412c263a1e3ed6690a420bd9bc753ca90b081637a5e005d6f15c97ffdc06",
+        "description": "Cycle 31: rerun of the 8 proved t2 QC exclusions of t2_qc_proved_c31d_m101_200.csv from their job rows and generators; same verdicts."
+      },
+      {
+        "name": "jobs_rerun_c31d_cross_m151_200_csv",
+        "path": "data/census/jobs/rerun_c31d_cross_m151_200.csv",
+        "format": "csv",
+        "sha256": "3fdc7152b9827753951c1fb353bbb7ae9a708f02c3c5c95292316d7622445db7",
+        "description": "Cycle 31: rerun of the 2 proved cross QC exclusions of cross_qc_proved_c31d_m151_200.csv from their job rows and generators; same verdicts."
       }
     ]
   },

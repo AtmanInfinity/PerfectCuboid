@@ -15,8 +15,8 @@
   },
   "datapackage": {
     "path": "data/datapackage.json",
-    "sha256": "62f9d32a3243d3b5640037b2bcacb5a99e59d4c50a9aed959a83dda227d27a38",
-    "resource_count": 427
+    "sha256": "55cc41433de0ba6dfc718bcfa5542de8d4b45329a420501e53e3f62bb72fea37",
+    "resource_count": 429
   },
   "prov_graph": {
     "path": "site/provenance/prov.jsonld",
@@ -54,7 +54,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "COMPUTATIONAL",
-      "sha256": "e245a0fd84b431d4ef14d66af39a35920d726f398106957f74d376f08653b397"
+      "sha256": "240f42a35c164d699b69cf448655506cedd485ea885f09e255daf8c968e8c649"
     },
     {
       "id": "concepts/fiber-status",
@@ -64,7 +64,7 @@
       "status": "stable",
       "trust_tier": "machine-confirmed",
       "scientific_status": "COMPUTATIONAL",
-      "sha256": "ed6a01b2bc729e93ad6f3b77273562070c1a0a86028784bac35546301298acea"
+      "sha256": "7e78bbe9f8e80a7ec70bea4147573008421e0115ba8104bcc556cc57f46fa33f"
     },
     {
       "id": "concepts/certified-l-values",

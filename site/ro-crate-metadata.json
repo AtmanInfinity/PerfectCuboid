@@ -1367,6 +1367,12 @@
           "@id": "data/census/jobs/rerun_c31_extra_generators_m101_200.csv"
         },
         {
+          "@id": "data/census/jobs/rerun_c31d_t2_m101_200.csv"
+        },
+        {
+          "@id": "data/census/jobs/rerun_c31d_cross_m151_200.csv"
+        },
+        {
           "@id": "src/fiber_status.py"
         },
         {
@@ -1430,7 +1436,7 @@
       "@id": "data/datapackage.json",
       "@type": "File",
       "name": "Frictionless Data Package Descriptor",
-      "description": "Column schemas, keys, and constraints for 427 tabular datasets.",
+      "description": "Column schemas, keys, and constraints for 429 tabular datasets.",
       "encodingFormat": "application/json",
       "conformsTo": {
         "@id": "https://datapackage.org/"
@@ -1439,7 +1445,7 @@
       "license": {
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "sha256": "62f9d32a3243d3b5640037b2bcacb5a99e59d4c50a9aed959a83dda227d27a38"
+      "sha256": "55cc41433de0ba6dfc718bcfa5542de8d4b45329a420501e53e3f62bb72fea37"
     },
     {
       "@id": "site/provenance/prov.jsonld",
@@ -1466,7 +1472,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "9eb66e437b2e93448e3aa747687e455bde32b327847e76aead0cf2c02aed492e"
+      "sha256": "360b8ca54f2bd844459300ad66d866e5d9fb9eefef05cd686fbfc1cc5fda5b17"
     },
     {
       "@id": "codemeta.json",
@@ -6630,6 +6636,30 @@
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "413f834897678a8f1faf743495c5571aafac5de580181287c0ce9d29dce8b316"
+    },
+    {
+      "@id": "data/census/jobs/rerun_c31d_t2_m101_200.csv",
+      "@type": "File",
+      "name": "jobs_rerun_c31d_t2_m101_200_csv",
+      "description": "Cycle 31: rerun of the 8 proved t2 QC exclusions of t2_qc_proved_c31d_m101_200.csv from their job rows and generators; same verdicts.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/rerun_c31d_t2_m101_200.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "69c4412c263a1e3ed6690a420bd9bc753ca90b081637a5e005d6f15c97ffdc06"
+    },
+    {
+      "@id": "data/census/jobs/rerun_c31d_cross_m151_200.csv",
+      "@type": "File",
+      "name": "jobs_rerun_c31d_cross_m151_200_csv",
+      "description": "Cycle 31: rerun of the 2 proved cross QC exclusions of cross_qc_proved_c31d_m151_200.csv from their job rows and generators; same verdicts.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/rerun_c31d_cross_m151_200.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "3fdc7152b9827753951c1fb353bbb7ae9a708f02c3c5c95292316d7622445db7"
     },
     {
       "@id": "src/fiber_status.py",
