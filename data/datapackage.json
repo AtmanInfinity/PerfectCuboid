@@ -20790,7 +20790,19 @@
               ]
             }
           }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
         ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
       }
     },
     {
@@ -20962,7 +20974,19 @@
               ]
             }
           }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
         ]
+      },
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
       }
     },
     {
@@ -28101,43 +28125,421 @@
     },
     {
       "name": "covering_qc_proved_c31a_m201_250",
-      "type": "file",
+      "type": "table",
       "path": "census/covering_qc_proved_c31a_m201_250.csv",
       "scheme": "file",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Proved covering-QC results (src/covering_qc_proved.py) for (208,113) and (234,193) in 201 <= m <= 250 on base 1abc7a6."
+      "description": "Proved covering-QC results (src/covering_qc_proved.py) for (208,113) and (234,193) in 201 <= m <= 250 on base 1abc7a6.",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "family",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "string"
+          },
+          {
+            "name": "prec",
+            "type": "string"
+          },
+          {
+            "name": "terms",
+            "type": "string"
+          },
+          {
+            "name": "sat_B",
+            "type": "string"
+          },
+          {
+            "name": "effort",
+            "type": "string"
+          },
+          {
+            "name": "ell_max",
+            "type": "string"
+          },
+          {
+            "name": "M1",
+            "type": "string"
+          },
+          {
+            "name": "M2",
+            "type": "string"
+          },
+          {
+            "name": "candidates_old",
+            "type": "string"
+          },
+          {
+            "name": "candidates",
+            "type": "string"
+          },
+          {
+            "name": "same_as_old",
+            "type": "string"
+          },
+          {
+            "name": "final_surv",
+            "type": "string"
+          },
+          {
+            "name": "seconds",
+            "type": "string"
+          },
+          {
+            "name": "excluded",
+            "type": "string"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "family",
+          "p"
+        ]
+      }
     },
     {
       "name": "covering_qc_proved_c31i_m151_200",
-      "type": "file",
+      "type": "table",
       "path": "census/covering_qc_proved_c31i_m151_200.csv",
       "scheme": "file",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Proved covering-QC result (src/covering_qc_proved.py, ell_max 100000) for (197,94) in 151 <= m <= 200 on base 1abc7a6, with the two rank-1 generators found by the Magma calculator (generators_c31h_m101_200.csv)."
+      "description": "Proved covering-QC result (src/covering_qc_proved.py, ell_max 100000) for (197,94) in 151 <= m <= 200 on base 1abc7a6, with the two rank-1 generators found by the Magma calculator (generators_c31h_m101_200.csv).",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "family",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "string"
+          },
+          {
+            "name": "prec",
+            "type": "string"
+          },
+          {
+            "name": "terms",
+            "type": "string"
+          },
+          {
+            "name": "sat_B",
+            "type": "string"
+          },
+          {
+            "name": "effort",
+            "type": "string"
+          },
+          {
+            "name": "ell_max",
+            "type": "string"
+          },
+          {
+            "name": "M1",
+            "type": "string"
+          },
+          {
+            "name": "M2",
+            "type": "string"
+          },
+          {
+            "name": "candidates_old",
+            "type": "string"
+          },
+          {
+            "name": "candidates",
+            "type": "string"
+          },
+          {
+            "name": "same_as_old",
+            "type": "string"
+          },
+          {
+            "name": "final_surv",
+            "type": "string"
+          },
+          {
+            "name": "seconds",
+            "type": "string"
+          },
+          {
+            "name": "excluded",
+            "type": "string"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
     },
     {
       "name": "covering_qc_proved_c31c_m251_300",
-      "type": "file",
+      "type": "table",
       "path": "census/covering_qc_proved_c31c_m251_300.csv",
       "scheme": "file",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Cycle 31 (Duet channel, batch 3): src/covering_qc_proved.py (ell-max 30000) excluding (265,38) X_muv, (283,78) X_pm, (286,113) X_muv; other_classes 0."
+      "description": "Cycle 31 (Duet channel, batch 3): src/covering_qc_proved.py (ell-max 30000) excluding (265,38) X_muv, (283,78) X_pm, (286,113) X_muv; other_classes 0.",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "family",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "string"
+          },
+          {
+            "name": "prec",
+            "type": "string"
+          },
+          {
+            "name": "terms",
+            "type": "string"
+          },
+          {
+            "name": "sat_B",
+            "type": "string"
+          },
+          {
+            "name": "effort",
+            "type": "string"
+          },
+          {
+            "name": "ell_max",
+            "type": "string"
+          },
+          {
+            "name": "M1",
+            "type": "string"
+          },
+          {
+            "name": "M2",
+            "type": "string"
+          },
+          {
+            "name": "candidates_old",
+            "type": "string"
+          },
+          {
+            "name": "candidates",
+            "type": "string"
+          },
+          {
+            "name": "same_as_old",
+            "type": "string"
+          },
+          {
+            "name": "final_surv",
+            "type": "string"
+          },
+          {
+            "name": "seconds",
+            "type": "string"
+          },
+          {
+            "name": "excluded",
+            "type": "string"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
     },
     {
       "name": "covering_qc_proved_c31e_m251_300",
-      "type": "file",
+      "type": "table",
       "path": "census/covering_qc_proved_c31e_m251_300.csv",
       "scheme": "file",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Cycle 31 (Duet channel, batch 11; Duet stopped for the day before the reconciler's checks): src/covering_qc_proved.py (ell_max 30000) excludes (281, 192) X_muv, (283, 92) X_muv, (284, 1) X_puv, (284, 197) X_pm, (286, 3) X_pm, (287, 218) X_puv, (299, 292) X_pm; other_classes 0; the reconciler's independent reruns."
+      "description": "Cycle 31 (Duet channel, batch 11; Duet stopped for the day before the reconciler's checks): src/covering_qc_proved.py (ell_max 30000) excludes (281, 192) X_muv, (283, 92) X_muv, (284, 1) X_puv, (284, 197) X_pm, (286, 3) X_pm, (287, 218) X_puv, (299, 292) X_pm; other_classes 0; the reconciler's independent reruns.",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "family",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "string"
+          },
+          {
+            "name": "prec",
+            "type": "string"
+          },
+          {
+            "name": "terms",
+            "type": "string"
+          },
+          {
+            "name": "sat_B",
+            "type": "string"
+          },
+          {
+            "name": "effort",
+            "type": "string"
+          },
+          {
+            "name": "ell_max",
+            "type": "string"
+          },
+          {
+            "name": "M1",
+            "type": "string"
+          },
+          {
+            "name": "M2",
+            "type": "string"
+          },
+          {
+            "name": "candidates_old",
+            "type": "string"
+          },
+          {
+            "name": "candidates",
+            "type": "string"
+          },
+          {
+            "name": "same_as_old",
+            "type": "string"
+          },
+          {
+            "name": "final_surv",
+            "type": "string"
+          },
+          {
+            "name": "seconds",
+            "type": "string"
+          },
+          {
+            "name": "excluded",
+            "type": "string"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
     },
     {
       "name": "covering_qc_localsets_c31a_m201_250_jsonl",
@@ -28201,53 +28603,309 @@
     },
     {
       "name": "generators_c31a_m201_250",
-      "type": "file",
+      "type": "table",
       "path": "census/generators_c31a_m201_250.csv",
       "scheme": "file",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "PARI-verified and 500-saturated quotient generators used in covering_qc_proved_c31a_m201_250.csv."
+      "description": "PARI-verified and 500-saturated quotient generators used in covering_qc_proved_c31a_m201_250.csv.",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "x",
+            "type": "string"
+          },
+          {
+            "name": "y",
+            "type": "string"
+          },
+          {
+            "name": "height",
+            "type": "string"
+          },
+          {
+            "name": "route",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ]
+      }
     },
     {
       "name": "generators_c31c_m251_300",
-      "type": "file",
+      "type": "table",
       "path": "census/generators_c31c_m251_300.csv",
       "scheme": "file",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Cycle 31 (Duet channel, batch 3): points used by the covering QC runs of covering_qc_proved_c31c_m251_300.csv (PARI ellrank; ratpoints 3.2.0)."
+      "description": "Cycle 31 (Duet channel, batch 3): points used by the covering QC runs of covering_qc_proved_c31c_m251_300.csv (PARI ellrank; ratpoints 3.2.0).",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "x",
+            "type": "string"
+          },
+          {
+            "name": "y",
+            "type": "string"
+          },
+          {
+            "name": "height",
+            "type": "string"
+          },
+          {
+            "name": "route",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ]
+      }
     },
     {
       "name": "generators_c31h_m101_200",
-      "type": "file",
+      "type": "table",
       "path": "census/generators_c31h_m101_200.csv",
       "scheme": "file",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Cycle 31 (reconciler): rank-one points for (120, 23), (130, 71), (130, 77), (154, 15) and (167, 58) (minimal models) from the free Magma calculator, each checked on the curve, of infinite order and saturated in PARI."
+      "description": "Cycle 31 (reconciler): rank-one points for (120, 23), (130, 71), (130, 77), (154, 15) and (167, 58) (minimal models) from the free Magma calculator, each checked on the curve, of infinite order and saturated in PARI.",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "x",
+            "type": "string"
+          },
+          {
+            "name": "y",
+            "type": "string"
+          },
+          {
+            "name": "height",
+            "type": "string"
+          },
+          {
+            "name": "route",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ]
+      }
     },
     {
       "name": "generators_c31e_m251_300",
-      "type": "file",
+      "type": "table",
       "path": "census/generators_c31e_m251_300.csv",
       "scheme": "file",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Cycle 31 (Duet channel, batch 11; Duet stopped for the day before the reconciler's checks): 45 checked points the cross and covering QC runs of batch 11 could use (Magma FourDescent, ratpoints and 4-descent searches, PARI ellrank)."
+      "description": "Cycle 31 (Duet channel, batch 11; Duet stopped for the day before the reconciler's checks): 45 checked points the cross and covering QC runs of batch 11 could use (Magma FourDescent, ratpoints and 4-descent searches, PARI ellrank).",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "x",
+            "type": "string"
+          },
+          {
+            "name": "y",
+            "type": "string"
+          },
+          {
+            "name": "height",
+            "type": "string"
+          },
+          {
+            "name": "route",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve",
+          "x"
+        ]
+      }
     },
     {
       "name": "generators_c31d_m101_200",
-      "type": "file",
+      "type": "table",
       "path": "census/generators_c31d_m101_200.csv",
       "scheme": "file",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Cycle 31 (Luna, handback 05:39Z): 16 generators used by the X = T^2 rows (checked on the curve, of infinite order, saturated below 500)."
+      "description": "Cycle 31 (Luna, handback 05:39Z): 16 generators used by the X = T^2 rows (checked on the curve, of infinite order, saturated below 500).",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "curve",
+            "type": "string"
+          },
+          {
+            "name": "x",
+            "type": "string"
+          },
+          {
+            "name": "y",
+            "type": "string"
+          },
+          {
+            "name": "height",
+            "type": "string"
+          },
+          {
+            "name": "route",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "curve"
+        ]
+      }
     },
     {
       "name": "cross_qc_c31_e3_m251_290",
@@ -29474,13 +30132,63 @@
     },
     {
       "name": "extra_generators_c31d_m251_300",
-      "type": "file",
+      "type": "table",
       "path": "census/extra_generators_c31d_m251_300.csv",
       "scheme": "file",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Cycle 31 (Duet channel, batches 7, 9 and 10): checked rank-one points (minimal model, point, census curve, route) supplied to src/covering_qc.py through PC_EXTRA_GENERATORS."
+      "description": "Cycle 31 (Duet channel, batches 7, 9 and 10): checked rank-one points (minimal model, point, census curve, route) supplied to src/covering_qc.py through PC_EXTRA_GENERATORS.",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "min_curve",
+            "type": "string"
+          },
+          {
+            "name": "x",
+            "type": "string"
+          },
+          {
+            "name": "y",
+            "type": "string"
+          },
+          {
+            "name": "source_curve",
+            "type": "string"
+          },
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "route",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "min_curve",
+          "x"
+        ]
+      }
     },
     {
       "name": "t2_target_sample_c31d_m251_300",
@@ -29776,13 +30484,63 @@
     },
     {
       "name": "extra_generators_c31d_m151_200",
-      "type": "file",
+      "type": "table",
       "path": "census/extra_generators_c31d_m151_200.csv",
       "scheme": "file",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "description": "Cycle 31 (Duet channel, batch 8): checked rank-one point (from Magma, batch 0825Z) supplied through PC_EXTRA_GENERATORS for (188, 89)."
+      "description": "Cycle 31 (Duet channel, batch 8): checked rank-one point (from Magma, batch 0825Z) supplied through PC_EXTRA_GENERATORS for (188, 89).",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "min_curve",
+            "type": "string"
+          },
+          {
+            "name": "x",
+            "type": "string"
+          },
+          {
+            "name": "y",
+            "type": "string"
+          },
+          {
+            "name": "source_curve",
+            "type": "string"
+          },
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "route",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
     },
     {
       "name": "t2_target_sample_c31d_m151_200",
