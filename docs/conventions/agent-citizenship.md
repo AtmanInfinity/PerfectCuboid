@@ -7,7 +7,7 @@ discovery and knowledge-bundle surfaces.
 
 ## 1. Multi-agent stewardship rules
 
-Every agent working in this repository must follow seven operational rules:
+Every agent working in this repository must follow eight operational rules:
 
 1. **Pin baseline state before doing work.** Check `git rev-parse --short HEAD`,
    `results/ledger.json`, and the highest existing file in `reports/cycles/` before starting any
@@ -45,6 +45,14 @@ Every agent working in this repository must follow seven operational rules:
    every input it depends on committed and a ledger record. A peer agent's count or verdict is
    reproduced before it is merged, and a disagreement between agents is recorded where both can see
    it (the cycle report, or `response.md` for a review), not settled silently.
+8. **Keep every agent on the shared branch.** When agents cannot push, the agent that merges work
+   (the reconciler) publishes the shared branch after each merge with
+   `python3 tools/sync_bundle.py publish <folder> <branch>`, which adds a small bundle of only the
+   new commits and an index with the head and a SHA-256 per bundle. Every agent runs
+   `python3 tools/sync_bundle.py fetch <folder> <branch>` at the start of each work slot and keeps
+   its own unmerged work rebased on that head, so any agent can finish a release if another stops.
+   One agent publishes at a time; an agent that takes over the reconciler role continues the same
+   chain. Publishing a bundle is not a push: rule 4 still applies.
 
 ## 2. Machine-readable discovery, provenance, and research-object surfaces
 
