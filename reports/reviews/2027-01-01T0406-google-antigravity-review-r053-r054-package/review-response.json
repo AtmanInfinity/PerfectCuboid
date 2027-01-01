@@ -1,0 +1,102 @@
+{
+  "reviewer": "Google Antigravity",
+  "model": "Gemini Helium",
+  "model_version": "not shown",
+  "reasoning_setting": "Medium Effort",
+  "interface": "agent",
+  "tools": [
+    "code execution",
+    "file reading",
+    "File transfer"
+  ],
+  "custom_instructions_or_memory": "Repository AGENTS.md and project conventions active; no other reviewer findings read before submission.",
+  "started": "2027-01-01T04:06:36Z",
+  "date": "2027-01-01",
+  "commit": "f9fe8a9ebd90d51c7cfc67963c3ad09f843dd3f3",
+  "read_all_files": true,
+  "report": "REVIEW-REPORT.md",
+  "verdicts": [
+    {
+      "id": "R-053",
+      "verdict": "confirmed",
+      "method": "Type-checked lean/PerfectCuboid/Div25.lean from f9fe8a9 using Lean v4.37.0 with the pinned Mathlib lake cache, appending #print axioms PerfectCuboid.Div25.plick_divisibility_by_25.",
+      "evidence": [
+        "lean/PerfectCuboid/Div25.lean (SHA-256 verified against review-request.json)",
+        "evidence/div25_lean.log: LEAN_RC=0",
+        "Axioms reported: [propext, Classical.choice, Quot.sound] (no sorryAx, no Lean.ofReduceBool)"
+      ],
+      "prior_work": [
+        "plick2017"
+      ],
+      "notes": "Formalizes Theorem 1 of plick2017 without requiring positivity of lengths."
+    },
+    {
+      "id": "R-054",
+      "verdict": "confirmed",
+      "method": "Independently verified all 75 file SHA-256 checksums in review-request.json, ran tests/test_r054_counts.py, recomputed per-method counts and overlaps from committed CSVs, and ran full tools/check_all.py --keep-going and tools/release_check.py at f9fe8a9. Also checked git am of unpushed-origin-main..f9fe8a9.mbox on 9a64254.",
+      "evidence": [
+        "75/75 file SHA-256 checksums match review-request.json",
+        "Independent counts: open_after_r052=222 (101-200: 41, 201-300: 181); open_now=105 (101-200: 12, 201-300: 93); closed=117 (101-200: 29, 201-300: 88)",
+        "Per-method: t2=42, cross=42, covering=13 (all other_classes=0), lcert=22 (vw=16, uv=3, e_plus=2, e_minus=1), sum=119, union=117, overlap=2 ((188,89) cross&t2, (283,78) cov&t2)",
+        "tests/test_r054_counts.py: 2 passed in 0.45s",
+        "evidence/check_core_f9fe8a9.log: 11/14 runnable checks pass, 3 fail (stale baseline_commit 2b68f8c in reports/literature/2027-01-01-novelty-review-r054.md; test_check_reports.py::test_real_repository_passes from same cause; 9a64254 missing Assisted-by trailer on already-public main)",
+        "evidence/mbox_vs_f9fe8a9_stat.txt: git am applied 65 commits cleanly with 0 content diff ignoring CRLF (14 CSV files had CRLF stripped to LF by git am)"
+      ],
+      "prior_work": [
+        "bianchi2020",
+        "bruinstoll2010"
+      ],
+      "notes": "Mathematical and census counts of R-054 are confirmed. Pre-release compliance has one actionable blocker in f9fe8a9: reports/literature/2027-01-01-novelty-review-r054.md references baseline_commit 2b68f8c from the retired release-c31 branch instead of a commit reachable from release-010 (9a64254..f9fe8a9)."
+    }
+  ],
+  "sources": [
+    {
+      "id": "plick2017",
+      "authors": "T. A. Plick",
+      "title": "A New Constraint on Perfect Cuboids",
+      "year": 2017,
+      "venue": "INTEGERS 17 (2017), A3",
+      "url": "https://math.colgate.edu/~integers/r3/r3.pdf",
+      "urldate": "2027-01-01",
+      "used_for": "Theorem 1 cited in lean/PerfectCuboid/Div25.lean header (metadata read from repository file header)."
+    },
+    {
+      "id": "bianchi2020",
+      "authors": "Francesca Bianchi",
+      "title": "Quadratic Chabauty for (bi)elliptic curves and Kim's conjecture",
+      "year": 2020,
+      "venue": "Algebra & Number Theory 14 (2020), no. 9, 2369-2416",
+      "doi": "10.2140/ant.2020.14.2369",
+      "used_for": "Method citation in R-054 novelty review (read second-hand via repository file)."
+    },
+    {
+      "id": "bruinstoll2010",
+      "authors": "Nils Bruin and Michael Stoll",
+      "title": "The Mordell-Weil sieve: proving non-existence of rational points on curves",
+      "year": 2010,
+      "venue": "LMS Journal of Computation and Mathematics 13 (2010), 272-306",
+      "doi": "10.1112/S1461157009000187",
+      "used_for": "Method citation in R-054 novelty review (read second-hand via repository file)."
+    },
+    {
+      "id": "pari2026",
+      "authors": "The PARI Group",
+      "title": "PARI/GP",
+      "year": 2026,
+      "url": "https://pari.math.u-bordeaux.fr/",
+      "urldate": "2027-01-01",
+      "version": "2.19.1",
+      "used_for": "Bundled via cypari2 2.2.9 in verification environment."
+    },
+    {
+      "id": "lean2026",
+      "authors": "Lean FRO",
+      "title": "Lean 4",
+      "year": 2026,
+      "url": "https://github.com/leanprover/lean4",
+      "urldate": "2027-01-01",
+      "version": "v4.37.0",
+      "used_for": "Type-checking lean/PerfectCuboid/Div25.lean and printing axioms for R-053."
+    }
+  ]
+}

@@ -68,10 +68,10 @@ genus-2 quotient of `E_2a × E_2b`.
 </figure>
 
 <figure>
-  <img src="{{ '/assets/img/fibers-map-m101-200.svg' | relative_url }}" alt="Map of the 6,116 bins with 101 ≤ m ≤ 200, coloured by the first test that shows each empty; 41 open bins in black.">
+  <img src="{{ '/assets/img/fibers-map-m101-200.svg' | relative_url }}" alt="Map of the 6,116 bins with 101 ≤ m ≤ 200, coloured by the first test that shows each empty; 12 open bins in black.">
   <figcaption>The 6,116 fibers with 101 ≤ m ≤ 200, each coloured by the first test that shows it
   empty; open fibers are black. Details:
-  <a href="{{ '/results.html' | relative_url }}">results</a> R-013 to R-034, R-036, R-038 and R-042.</figcaption>
+  <a href="{{ '/results.html' | relative_url }}">results</a> R-013 to R-034, R-036, R-038, R-042, R-048 to R-052 and R-054.</figcaption>
 </figure>
 
 ---
@@ -84,10 +84,10 @@ genus-2 quotient of `E_2a × E_2b`.
 </figure>
 
 <figure>
-  <img src="{{ '/assets/img/fibers-map-m201-300.svg' | relative_url }}" alt="Map of the 10,125 bins with 201 ≤ m ≤ 300, coloured by the first test that shows each empty, with 181 open bins in black.">
+  <img src="{{ '/assets/img/fibers-map-m201-300.svg' | relative_url }}" alt="Map of the 10,125 bins with 201 ≤ m ≤ 300, coloured by the first test that shows each empty, with 93 open bins in black.">
   <figcaption>The 10,125 fibers with 201 ≤ m ≤ 300, coloured the same way; open fibers are black.
   Details: <a href="{{ '/results.html' | relative_url }}">results</a> R-023 to R-028, R-031,
-  R-033, R-036, R-038 and R-042.</figcaption>
+  R-033, R-036, R-038, R-042, R-048 to R-052 and R-054.</figcaption>
 </figure>
 
 ---

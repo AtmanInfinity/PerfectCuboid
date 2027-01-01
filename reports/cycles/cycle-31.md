@@ -6,7 +6,7 @@ baseline_commit: "1abc7a6"
 agents:
   - Claude (Anthropic), model Claude Opus 5.5 (claude-opus-5-5), reasoning setting not shown in its interface; Cycle 31 reconciliation and release preparation (gating, proved reruns, census, tooling, this report)
   - ChatGPT (OpenAI), model 6 Luna, reasoning Extra High; generator searches and the certified-sum extension to 8e9 terms
-  - Google Antigravity, model orchestrator-gemini-neon (Gemini); generator searches, the clean-room C4 to C8 descent and proved QC runs
+  - Google Antigravity, model Gemini Helium (Gemini), reasoning Medium Effort; generator searches, the clean-room C4 to C8 descent and proved QC runs
   - Claude Duet (Anthropic), model Claude Opus 5.5 (claude-opus-5-5), effort "default" as the owner reported it; proved cross and t2 QC runs
 status: COMPUTATIONAL
 ledger_ids:
@@ -82,7 +82,9 @@ checked and saturated in PARI before use.
   curves (`ellrank` to effort 40, mwrank, ratpoints on 2-covers, C4 to C8 descent, Heegner points)
   are running. `(140, 27)` has `L(e_minus, 1)` about `−4.5 · 10⁻⁹`, too close to zero for the
   certified sums.
-- An independent replay of the 117 rows of `R-054` is pending.
+- Two independent reviews (ChatGPT and Google Antigravity) confirmed `R-054`'s counts and reran
+  all 13 covering exclusions and a sample of the others; a replay of every t2, cross and L-value
+  row has not been done.
 
 ## 5. Checks
 
