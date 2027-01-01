@@ -3586,7 +3586,7 @@
       "rdfs:label": "reports/literature/2027-01-01-novelty-review-r054.md",
       "pc:kind": "novelty-review",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/literature/2027-01-01-novelty-review-r054.md",
-      "pc:sha256": "2349e6aea0d72ac1420eded4bab839857588950badaeeacf86d4060b0f4fea54"
+      "pc:sha256": "02743fb03660682ce932da937887a62135182a425b26733d106e39d9894264ea"
     },
     {
       "@id": "pc:file/reports/reviews/2026-12-17-chatgpt-abc-and-descent/descent/screen_full_m101_150_certificates.json",

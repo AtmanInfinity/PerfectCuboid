@@ -1454,7 +1454,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "17504ded41bd9bae4c1b54dba47b0e24e1d06e8d910842d79a3f02f38b012f7f"
+      "sha256": "12817c907525c11edaeb7e646a414abeec9787c855be15c0187e0b9ab8a30d80"
     },
     {
       "@id": "site/okf/bundle.json",
@@ -1466,7 +1466,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "0c15709716f881d16b3275e1d6c4a2a04cb3ce7615416313f89f5cfe03cac8b7"
+      "sha256": "9eb66e437b2e93448e3aa747687e455bde32b327847e76aead0cf2c02aed492e"
     },
     {
       "@id": "codemeta.json",
@@ -6725,7 +6725,7 @@
       "license": {
         "@id": "https://spdx.org/licenses/Apache-2.0"
       },
-      "sha256": "12908a54362f366d53d6f60e3d9e1bd9e33f201fbad1dbf272bc77075bfdfdde"
+      "sha256": "70715907fabb4fc171e1d7e23d69547c1b34073b4438250fd9ce51adb6c4ae02"
     },
     {
       "@id": "tools/check_semantics.py",

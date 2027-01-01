@@ -22,17 +22,17 @@
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "0c15709716f881d16b3275e1d6c4a2a04cb3ce7615416313f89f5cfe03cac8b7"
+      "sha256": "9eb66e437b2e93448e3aa747687e455bde32b327847e76aead0cf2c02aed492e"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/provenance/prov.jsonld",
-      "sha256": "17504ded41bd9bae4c1b54dba47b0e24e1d06e8d910842d79a3f02f38b012f7f"
+      "sha256": "12817c907525c11edaeb7e646a414abeec9787c855be15c0187e0b9ab8a30d80"
     },
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "04b2625a5d767575e6547d74508aed2e2ca064afea75058b8cdb9d837859033a"
+      "sha256": "a81be2a6e6930c3f3bc214da62207291466e5c1f3c6ee6960d8d1470aeee7586"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -222,7 +222,7 @@
     {
       "id": "check-reports",
       "path": "tools/check_reports.py",
-      "sha256": "12908a54362f366d53d6f60e3d9e1bd9e33f201fbad1dbf272bc77075bfdfdde",
+      "sha256": "70715907fabb4fc171e1d7e23d69547c1b34073b4438250fd9ce51adb6c4ae02",
       "category": "verification",
       "invocation": "python3 tools/check_reports.py",
       "purpose": "Validates cycle/literature report front matter, baseline commits, bibliography keys, search-log coverage, and local Markdown links."

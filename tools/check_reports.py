@@ -94,6 +94,10 @@ def _git_commit_exists(root: Path, sha: str) -> bool:
         capture_output=True,
         check=False,
     )
+    if r.returncode != 0:
+        return False
+    # A commit left behind by a rewrite still exists locally but not in any clone: require it in HEAD's history.
+    r = subprocess.run(["git", "merge-base", "--is-ancestor", sha, "HEAD"], cwd=root, capture_output=True, check=False)
     return r.returncode == 0
 
 
