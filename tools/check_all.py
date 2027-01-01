@@ -77,7 +77,8 @@ def _git(*args: str) -> str:
 
 
 def _state_path() -> Path:
-    return Path(_git("rev-parse", "--absolute-git-dir").strip()) / "pc-checks" / "state.json"
+    common = Path(_git("rev-parse", "--git-common-dir").strip())
+    return (common if common.is_absolute() else ROOT / common) / "pc-checks" / "state.json"
 
 
 def _fingerprint(name: str, cmd: list[str]) -> str:
@@ -169,7 +170,7 @@ def main(argv: list[str]) -> int:
             print(f"     (not blocking: {name} is regenerated before each push; run python3 tools/build_discovery.py)")
             continue
         if r.returncode != 0 and "--touched" in argv and name != "commit messages":
-            staged = _git("diff", "--cached", "--name-only").split()
+            staged = _git("diff", "--cached", "--name-only", "HEAD").split()
             paths = INPUTS.get(name, ["."])
             if not any(p == "." or f == p or f.startswith(p.rstrip("/") + "/") for f in staged for p in paths):
                 print(f"     (not blocking: no staged file is among the inputs of {name})")

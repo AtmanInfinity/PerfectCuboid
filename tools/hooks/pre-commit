@@ -1,16 +1,14 @@
 #!/bin/sh
-# Runs the repository checks whose inputs changed since they last passed, on what is being committed.
+# Runs the repository checks whose inputs changed since they last passed, on exactly what is being
+# committed: the staged state is copied into a temporary worktree and checked there, so unstaged
+# changes can neither fail nor pass the commit and nothing in the working tree is touched.
 # Enable once per clone:  git config core.hooksPath tools/hooks
-# Changes not staged for this commit are set aside while the checks run and put back afterwards,
-# so they can neither fail nor pass the commit. Skip once with  git commit --no-verify.
-cd "$(git rev-parse --show-toplevel)" || exit 1
-stashed=0
-if [ -n "$(git status --porcelain --untracked-files=all | grep -v '^[MADRC] ')" ]; then
-    git stash push -q --keep-index --include-untracked -m "pre-commit: unstaged changes" && stashed=1
-fi
-python3 tools/check_all.py --changed --no-tests --keep-going --touched
-rc=$?
-if [ "$stashed" = 1 ]; then
-    git stash pop -q || echo "pre-commit: could not restore unstaged changes; they are in 'git stash list'" >&2
-fi
-exit $rc
+# Skip once with  git commit --no-verify  (the patch gate and the pre-push check still apply).
+top="$(git rev-parse --show-toplevel)" || exit 1
+tmp="$(mktemp -d)" || exit 1
+trap 'git -C "$top" worktree remove --force "$tmp/tree" >/dev/null 2>&1; rm -rf "$tmp"' EXIT INT TERM
+git -C "$top" diff --cached --binary > "$tmp/staged.patch" || exit 1
+unset GIT_INDEX_FILE GIT_DIR GIT_WORK_TREE      # set by git for the hook; they point at the main index
+git -C "$top" worktree add --detach -q "$tmp/tree" HEAD || exit 1
+if [ -s "$tmp/staged.patch" ]; then git -C "$tmp/tree" apply --index --whitespace=nowarn "$tmp/staged.patch" || exit 1; fi
+cd "$tmp/tree" && python3 tools/check_all.py --changed --no-tests --keep-going --touched
