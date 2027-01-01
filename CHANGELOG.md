@@ -8,8 +8,25 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 
 ## [Unreleased]
 
+## [0.10.0] - 2027-01-01
+
 ### Added
 
+- Cycle 31 (`reports/cycles/cycle-31.md`): `R-054` (extension), 117 more fibers with
+  `101 ≤ m ≤ 300` excluded by proved `t2_qc` (42), proved cross QC (42), proved covering QC (13) and
+  certified L-values (22), two of them by two methods; 105 fibers remain open (12 in 101–200, 93 in
+  201–300), none conditional. Novelty review `reports/literature/2027-01-01-novelty-review-r054.md`.
+- Certified L-value sums up to 8 · 10⁹ terms in `src/lcert` (64-bit segment remainders, a PARI fallback
+  above 2³², error bound in `docs/math/certified-l-values.md`).
+- The blind C4 to C8 descent solver `src/fisher_c8_v4.py`.
+- `tools/curve_preflight.py` and `docs/math/curve-triage-order.md` (root number, catalog twist,
+  `ellrank` over the isogeny class and its easiest member before long searches, and 13 rules from the
+  cycle's runs); `tools/catalog_twist_check.py` (Cremona and LMFDB lookups through the minimal twist).
+- `tools/gate_patch.py` (checks a handed-back patch in a temporary worktree), `tools/intake_points.py`
+  (moves handed-back points to minimal models and verifies them), `tools/sync_bundle.py` (one shared
+  branch as checksummed incremental bundles), `tools/check_all.py --changed` and
+  `tools/hooks/pre-commit` (checks that rerun only what a change touches, before every commit).
+- Rule 8 of `docs/conventions/agent-citizenship.md`: every agent works on the shared branch.
 - Seeds for randomized point searches: PARI's `ellrank` is seeded through `fiber_curves.seed_rand` with the run's
   `--seed` (default 1, which reproduces every earlier run). `run_resumable` records the seed in each start event of
   its log and reuses the logged seed when a run is resumed or rerun without `--seed`; `src/generator_search.py`
@@ -23,6 +40,11 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
 
 ### Changed
 
+- The census tests of `R-047` to `R-052` bound their counts instead of pinning them, so later
+  closures do not break them; R-052's open lists are kept under `data/census/jobs/`, and the current
+  open lists, census figures, README and site pages give the Cycle 31 counts.
+- `tests/test_parity_triage.py` counts 23 fibers beyond the certified-sum limit at 8 · 10⁹ terms
+  (24 at 4 · 10⁹).
 - The Lean files in `lean/PerfectCuboid/` use the Lean module system (a `module` header, public
   imports and a public section). Proofs and axiom reports are unchanged; the evidence checksums of the
   12 results that cite them were refreshed and the rebuild is recorded in `checked_by`.
