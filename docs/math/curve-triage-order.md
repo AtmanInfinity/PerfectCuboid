@@ -46,6 +46,9 @@ These rules come from the same night's runs, reported by each agent that ran the
     the precision, and its lifetime is bounded.
 12. **Stop processes by number.** `pkill -f` inside a shell command whose own text contains the
     pattern matches itself; record process ids and stop them by id.
-13. **Cap each job's memory and keep jobs apart.** On 2027-01-01 one job's memory growth ended every
-    search that shared its session. Give each long job its own process with a memory cap
-    (`ulimit -v`) sized to the machine, so one overflow cannot end the others.
+13. **Cap each job's memory and keep jobs apart.** Give each long job its own process with a memory
+    cap (`ulimit -v`) sized to the machine, so one overflow cannot end the others.
+14. **List what is running before restarting anything.** On 2027-01-01 a memory-pressure notice
+    ended one shared session, and the searches running in their own processes were taken for lost
+    and started again; they had survived, and the copies ran beside them for two hours on four
+    cores. Check the machine's list of running jobs first, and restart only what is gone.

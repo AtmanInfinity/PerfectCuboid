@@ -50,7 +50,7 @@ checked and saturated in PARI before use.
   (`src/fisher_c4_descent.py`).
 - `tools/curve_preflight.py` and `docs/math/curve-triage-order.md`: root number, catalog twist,
   `ellrank` over the isogeny class and the easiest class member before any long search; rules 7 to
-  13 record the lessons each agent reported.
+  14 record the lessons each agent reported.
 - `tools/catalog_twist_check.py`: every curve of every open fiber checked against Cremona's tables
   and the LMFDB through its minimal twist (none found).
 - `tools/gate_patch.py`, `tools/intake_points.py`, `tools/sync_bundle.py`, `tools/check_all.py

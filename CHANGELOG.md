@@ -20,7 +20,7 @@ Release notes for each version live in [`docs/releases/`](docs/releases/).
   above 2³², error bound in `docs/math/certified-l-values.md`).
 - The blind C4 to C8 descent solver `src/fisher_c8_v4.py`.
 - `tools/curve_preflight.py` and `docs/math/curve-triage-order.md` (root number, catalog twist,
-  `ellrank` over the isogeny class and its easiest member before long searches, and 13 rules from the
+  `ellrank` over the isogeny class and its easiest member before long searches, and 14 rules from the
   cycle's runs); `tools/catalog_twist_check.py` (Cremona and LMFDB lookups through the minimal twist).
 - `tools/gate_patch.py` (checks a handed-back patch in a temporary worktree), `tools/intake_points.py`
   (moves handed-back points to minimal models and verifies them), `tools/sync_bundle.py` (one shared
