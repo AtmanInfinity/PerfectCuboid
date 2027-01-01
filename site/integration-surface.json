@@ -3,7 +3,7 @@
   "project": "PerfectCuboid",
   "repository": "https://github.com/AtmanInfinity/PerfectCuboid",
   "site_url": "https://atmaninfinity.github.io/PerfectCuboid/",
-  "updated": "2026-12-28",
+  "updated": "2027-01-01",
   "licenses": {
     "code_and_proofs": "Apache-2.0",
     "text_and_data": "CC-BY-4.0 (text, results ledger); CC0-1.0 (data tables; LMFDB-derived tables CC-BY-SA-4.0, raw Magma replies CC-BY-4.0; see REUSE.toml)"
@@ -17,32 +17,32 @@
     "okf_bundle_index": {
       "path": "site/okf/index.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/site/okf/index.md",
-      "sha256": "f95d46cf4e7e70c91d3424d639b5b714e3cc708e222d3a25a847566160efdd6a"
+      "sha256": "5fdee9e1beace0cc70e9b8d6ff6ea4f12448737b87b61e67fef061e30e8b91d6"
     },
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "949cb21899760986c4f2e2d4aeb418a0609f4a1a6979445c7e1bff02b5f2484b"
+      "sha256": "8113e9706dab19491878f35b9330fb4a0e35791da16a1633c498575ed119dfff"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/provenance/prov.jsonld",
-      "sha256": "5e0d10cb63e0ba8f75d1b83f5ebceb1fec778d217796fea2aa265eabf2b25311"
+      "sha256": "13637e6ba929d8f8bb2449e132ab09321e2b29e32950169fc56afd6f9cd34dc6"
     },
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "90d17be6df2c4d3592a11577174120533420591e276ac613d658ec3df8290904"
+      "sha256": "ae86d78900da9e8686295f2659dd11515f0eefd4f316003413586761da631f3e"
     },
     "codemeta": {
       "path": "codemeta.json",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/codemeta.json",
-      "sha256": "79189fbe8fba547232f5457b7d12fae2a490b5d1b4774f3124404c19290fa80c"
+      "sha256": "23dcfb0824e8c9522307b72a583fde49877ed4783482c0a9531ea72e8bd417f9"
     },
     "sbom": {
       "path": "site/sbom.cdx.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/sbom.cdx.json",
-      "sha256": "3499d7acf9d2c3ef477d8bc572154a065b68faf05f9b039cb18ebdd28a8eb905"
+      "sha256": "80275a394315f31b397c9a300b5a0897221a75302b99c6122842d784f6ac50fa"
     },
     "transport_note": "Static GitHub Pages serves .well-known/ard.json as application/json; IETF draft-bu-dawn-ard-discovery-00 proposes application/ard+json."
   },
@@ -73,7 +73,7 @@
       "id": "agent-citizenship",
       "path": "docs/conventions/agent-citizenship.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/conventions/agent-citizenship.md",
-      "sha256": "926328e30e81f551463fadc1a25974c7aaf10bf9b4aec8c55ebb73bd13972017",
+      "sha256": "486bba7ff2f087f26c061c79a49dc1be935e67a9bd916ea94be531290480d656",
       "purpose": "Multi-agent stewardship rules, discovery surfaces, OKF/PROV/RO-Crate/FAIR alignment, and A2A deferral policy."
     },
     {
@@ -101,7 +101,7 @@
       "id": "program",
       "path": "docs/program.md",
       "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/program.md",
-      "sha256": "c45f92d2f74e4cd1316a812f310adde5dba3fe835fe88c3a530ff40244953262",
+      "sha256": "63e129155577cb5b8d1895c0ad3c2875a98ea5d38800540fb60fc62f0516a3b6",
       "purpose": "Project aim, scientific status tags, work cycles, and open research directions."
     },
     {
@@ -214,7 +214,7 @@
     {
       "id": "check-all",
       "path": "tools/check_all.py",
-      "sha256": "6228015aeca54e23b38d2e938c9adb6dcdc111cd8662c4b67f7dc444ca886ab3",
+      "sha256": "3e2882dee26e9c201cce5dc0f10a6daf62dfe517f220994d071e141a22fff32f",
       "category": "verification",
       "invocation": "python3 tools/check_all.py",
       "purpose": "Master CI verification suite checking layout, reports, ledger, novelty gate, generated pages/surfaces, semantics, REUSE licensing, data package, lint, commits, and pytest."
@@ -312,8 +312,8 @@
   ],
   "datasets": {
     "datapackage_path": "data/datapackage.json",
-    "datapackage_sha256": "a2e27996735b425aaca6d9f70a045f504e733f4d41f13d2ee5448d1a98c4646e",
-    "count": 357,
+    "datapackage_sha256": "02f082fc20350bd7abb949ed9f61e7e06fd6a982dee53daf0bf0bee1f8a1cbd2",
+    "count": 424,
     "resources": [
       {
         "name": "excluded_fibers_m101_150",
@@ -580,6 +580,41 @@
         "format": "csv",
         "sha256": "f06e6df879822863f3102c2ebb85565a32b194c847d823986369ea9c72ceb7c8",
         "description": "Cycle 30 (interim): the 22 rows of the same rerun whose pair curve has an I_n fibre (n >= 4) at an odd q | U^2 - V^2, rerun with the corrected target sets of src/t2_targets.py; 3 of them, (198,125), (275,258), (285,164), with --ell-max 60000. All 22 excluded."
+      },
+      {
+        "name": "t2_qc_proved_c31_m251_300",
+        "path": "data/census/t2_qc_proved_c31_m251_300.csv",
+        "format": "csv",
+        "sha256": "c630b26748f91546f1d3d137e626797638db717f3e3bffeb606c5a4bd94ceb35",
+        "description": "Cycle 31 (Duet channel, batch 2): src/t2_qc_proved.py (proved root counts) on 15 fibers in 251-300 whose cycle-28 X = T^2 QC timed out and was rerun with a 1-hour limit (t2_qc_c31_m251_300.csv). All 15 excluded, same_as_old True."
+      },
+      {
+        "name": "t2_qc_proved_not_excluded_c31c_m251_300",
+        "path": "data/census/t2_qc_proved_not_excluded_c31c_m251_300.csv",
+        "format": "csv",
+        "sha256": "281dfa1acbbcd98ea7e01affbb74ea6b41e2ce6b24322c767d2f971d5a3eb7a1",
+        "description": "Cycle 31 (Duet channel, batch 3): (279,110) and (280,53): src/t2_qc.py reported exclusions that the proved rerun does not confirm (4 and 8 survivors); both stay open. Evidence that only proved rows count (docs/math/t2-qc-root-counts.md)."
+      },
+      {
+        "name": "t2_qc_proved_c31c_m251_300",
+        "path": "data/census/t2_qc_proved_c31c_m251_300.csv",
+        "format": "csv",
+        "sha256": "8dcf5ef6214a4810955ac245552b7ee47330c7b89451261e8f4ae7a6ff994a29",
+        "description": "Cycle 31 (Duet channel, batch 3): src/t2_qc_proved.py on 7 more 1-hour t2_qc retries of cycle-28 timeouts in 251-300; all excluded."
+      },
+      {
+        "name": "t2_qc_c31d_m101_200",
+        "path": "data/census/t2_qc_c31d_m101_200.csv",
+        "format": "csv",
+        "sha256": "95bca976ee608e62fcf9bfe37639156ee741a0d8bf85194aacf01cbc84363643",
+        "description": "Cycle 31 (Luna, handback 05:39Z): the 8 proposed proved X = T^2 rows as handed back (local replay); the counted rows are t2_qc_proved_c31d_m101_200.csv."
+      },
+      {
+        "name": "t2_qc_proved_c31d_m101_200",
+        "path": "data/census/t2_qc_proved_c31d_m101_200.csv",
+        "format": "csv",
+        "sha256": "8dfb0b5a417220365c706f92c8b61a71dc9a2c6f56d002ce2eaf9e178bf6352f",
+        "description": "Cycle 31 (Luna, handback 05:39Z): src/t2_qc_proved.py rerun by the reconciler on the 8 proposed X = T^2 exclusions in 101-200 with the supplied generators; all excluded, candidate counts equal to the proposal rows (t2_qc_c31d_m101_200.csv)."
       },
       {
         "name": "generators_t2_c30_m2_300",
@@ -2143,6 +2178,48 @@
         "description": "Cycle 30 (interim): certified L(E_VW, 1) != 0 by src/lcert_census.py (rigorous tail and rounding bounds, docs/math/certified-l-values.md) for the 2 fibers with 251 <= m <= 300 whose E_VW isogeny-class 2-descent bound used a curve with one rational 2-torsion point; rank 0 by modularity, Gross-Zagier and Kolyvagin, with no class group or GRH. Run by the main session's gate; worker sessions' certificates agree."
       },
       {
+        "name": "lcert_c31_m251_300",
+        "path": "data/lvalues/lcert_c31_m251_300.csv",
+        "format": "csv",
+        "sha256": "4db814b5c2989fbc27c1386c066f26e17bd5e40f073605d77018d336adaeab04",
+        "description": "Certified L(E, 1) != 0 (src/lcert_census.py, --prescreen) on pair and covering curves of 12 open fibers in 251-300 (cycle 31, Duet channel; independent PARI cross-check of root number, torsion and L(E, 1))."
+      },
+      {
+        "name": "lcert_c31_crosscheck_m251_300",
+        "path": "data/lvalues/lcert_c31_crosscheck_m251_300.csv",
+        "format": "csv",
+        "sha256": "dac171c3f9bee425e45cb0a4f56756d947dc03013d66fdc79085fc0578be5aef",
+        "description": "Cycle 31 (Duet channel, batch 1): PARI cross-check of the certified L-value rows (root number, torsion, lfun at 1 where the conductor is at most 1e15)."
+      },
+      {
+        "name": "lcert_c31b_m251_300",
+        "path": "data/lvalues/lcert_c31b_m251_300.csv",
+        "format": "csv",
+        "sha256": "cd95910224f4ab589ad56fd16db936fbe5be3685ab99f0debc2a6d826bd47174",
+        "description": "Cycle 31 (Duet channel, batch 2): certified L(E,1) != 0 (src/lcert_census.py) closing (252,205), (291,22), (293,270)."
+      },
+      {
+        "name": "lcert_c31b_crosscheck_m251_300",
+        "path": "data/lvalues/lcert_c31b_crosscheck_m251_300.csv",
+        "format": "csv",
+        "sha256": "629296912ec0adbe3c66b42c861167ced439eb8db062a8096ee61c2fadbeaa3b",
+        "description": "Cycle 31 (Duet channel, batch 2): PARI cross-check of the certified L-value rows (root number, torsion, lfun at 1 where the conductor is at most 1e15)."
+      },
+      {
+        "name": "lcert_vw_c31_m151_250",
+        "path": "data/lvalues/lcert_vw_c31_m151_250.csv",
+        "format": "csv",
+        "sha256": "4f59d1a890e63a9921afc0ed4d4c2d66476a0613dc39a21dbd1eb98c5ceb83ce",
+        "description": "Certified L(E_VW, 1) != 0 (src/lcert_census.py) for three open fibers in 201-250 untried by certified L-values (cycle 31)."
+      },
+      {
+        "name": "lcert_c31d_m151_200",
+        "path": "data/lvalues/lcert_c31d_m151_200.csv",
+        "format": "csv",
+        "sha256": "dd45f712615a6d7c7540f42c53dc28eeb776787189999090c2a35dd0aee2a065",
+        "description": "Cycle 31 (Luna, handback 05:39Z): certified L(E_VW,1) != 0 (src/lcert_census.py), rerun by the reconciler with identical output, closing (157,12), (159,128), (164,3), (181,12)."
+      },
+      {
         "name": "h_qc_c30c_m151_200",
         "path": "data/census/h_qc_c30c_m151_200.csv",
         "format": "csv",
@@ -2239,6 +2316,27 @@
         "format": "csv",
         "sha256": "2f01d4dd43645fc003ffe95a02b9e5101725ddb48a584c02656da3d29988400f",
         "description": "Results for 2 <= m <= 300 from src/cross_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n, mode, pair, p, prec, terms, sat_B, effort, targets, raw_roots, init_surv, final_M1, final_M2, final_surv, sieve_primes, seconds, excluded, note."
+      },
+      {
+        "name": "cross_qc_c31_retry_m101_250",
+        "path": "data/census/cross_qc_c31_retry_m101_250.csv",
+        "format": "csv",
+        "sha256": "c0a9f834dac62dd8d8754906dfdb38f32d1cb9c2b1d9cf06fb299a6b43706843",
+        "description": "Cycle 31: src/cross_qc.py rerun with a 1-hour limit on fibers that timed out at 180 s; excluded rows so far (226, 65), (244, 27), (183, 148), (168, 89), (229, 204), (223, 136), (221, 56), (248, 61), (176, 1), (216, 215), (241, 184). Run on device-1."
+      },
+      {
+        "name": "cross_qc_c31d_m151_200",
+        "path": "data/census/cross_qc_c31d_m151_200.csv",
+        "format": "csv",
+        "sha256": "59b76d22b3d014dcf843bd27936283259d30459208ab5686a34ab96ac11722a1",
+        "description": "Cycle 31 (Duet channel, batch 4): src/cross_qc.py (--max-effort 3, 1-hour limit) excludes (174, 59), pair e_minus_uw, p = 83. Batch 8: with a rank-one generator from extra_generators_c31d_m151_200.csv, also excludes (188, 89), pair e_minus_uv, p = 83."
+      },
+      {
+        "name": "cross_qc_c31_e3_m101_200",
+        "path": "data/census/cross_qc_c31_e3_m101_200.csv",
+        "format": "csv",
+        "sha256": "a7a9c3935e1a7dc45d83aa24b580a83ea20107bdf73e45a759ba73d9bd54f917",
+        "description": "Cycle 31: the excluding row of src/cross_qc.py run with --max-effort 3 and a 1-hour limit on 9 open 101-200 fibers; (136, 105) excluded (pair e_minus_vw, p = 67). Run on device-1."
       },
       {
         "name": "cross_qc_c29_166_133_m101_200",
@@ -2542,6 +2640,55 @@
         "description": "Results for 2 <= m <= 300 from src/t2_qc.py (root counts not proved; see reports/literature/2026-12-28-cycle-26-29-governance.md); columns: m, n, pair, p, prec, terms, sat_B, effort, targets, raw_roots, init_surv, final_M1, final_M2, final_surv, sieve_primes, seconds, excluded, note."
       },
       {
+        "name": "t2_qc_c31_m251_300",
+        "path": "data/census/t2_qc_c31_m251_300.csv",
+        "format": "csv",
+        "sha256": "cd7559c999382dbf4b3b3560a4ded8f1f80192dac84f8cc118e6903a1712f548",
+        "description": "Cycle 31 (Duet channel, batch 2): src/t2_qc.py rows, --deadline 3600, for the 15 fibers in t2_qc_proved_c31_m251_300.csv."
+      },
+      {
+        "name": "t2_qc_c31g_m201_250",
+        "path": "data/census/t2_qc_c31g_m201_250.csv",
+        "format": "csv",
+        "sha256": "c985d8bc41fa34193f56fe7f94a9bccdb975c66fd2efcef064752e28bca7a6fb",
+        "description": "Cycle 31 (reconciler): src/t2_qc.py, default effort, no supplied points, excludes (202, 107) (pair uv_e2a, p = 11) and (231, 148) (uv_e2a, p = 19)."
+      },
+      {
+        "name": "t2_qc_c31h_m101_200",
+        "path": "data/census/t2_qc_c31h_m101_200.csv",
+        "format": "csv",
+        "sha256": "d1837c67cbb58385282389939b45a41dc666449a218e4e1a6c895a000b5c0499",
+        "description": "Cycle 31 (reconciler): src/t2_qc.py with a uw point from generators_c31h_m101_200.csv (PC_EXTRA_GENERATORS) excludes (120, 23) (pair uv_uw, p = 43)."
+      },
+      {
+        "name": "t2_qc_c31c_m251_300",
+        "path": "data/census/t2_qc_c31c_m251_300.csv",
+        "format": "csv",
+        "sha256": "1cf2860f3643baa11336bb4a31b6e90cb01dd5a08b73d15169ce57661f030199",
+        "description": "Cycle 31 (Duet channel, batch 3): the src/t2_qc.py stage rows of t2_qc_proved_c31c_m251_300.csv."
+      },
+      {
+        "name": "t2_target_sample_c31_m251_300",
+        "path": "data/census/t2_target_sample_c31_m251_300.jsonl",
+        "format": "jsonl",
+        "sha256": "28cbbaf4d744a288735e27c299c4d4908663a1c06aa371a244d9d4d652787ffb",
+        "description": "Cycle 31 (Duet channel, batch 2): sampled q-adic check of the bad-prime target sets (src/t2_targets.exact_t2_W_q, 120 points per bad prime) for the 15 fibers of t2_qc_proved_c31_m251_300.csv; no value outside any set."
+      },
+      {
+        "name": "cross_target_sample_c31d_m151_200",
+        "path": "data/census/cross_target_sample_c31d_m151_200.jsonl",
+        "format": "jsonl",
+        "sha256": "7327eedc53dc5eed7d9e65f60422a7bba9cbce16d86393c0d849ef175c0c997c",
+        "description": "Cycle 31 (Duet channel, batch 4): sampled target-set check for (174, 59): 120 local points per bad prime, none outside."
+      },
+      {
+        "name": "t2_target_sample_c31c_m251_300",
+        "path": "data/census/t2_target_sample_c31c_m251_300.jsonl",
+        "format": "jsonl",
+        "sha256": "bb0b2e24bf93eb049cce9050f72a5d543acca14871ef83f4be00d94a17d8b576",
+        "description": "Cycle 31 (Duet channel, batch 3): sampled target-set check for the 7 fibers of t2_qc_proved_c31c_m251_300.csv; no value outside."
+      },
+      {
         "name": "t2_qc_c29_nearmiss_m201_300",
         "path": "data/census/t2_qc_c29_nearmiss_m201_300.csv",
         "format": "csv",
@@ -2601,7 +2748,7 @@
         "name": "open_fibers_m101_150",
         "path": "data/census/open_fibers_m101_150.csv",
         "format": "csv",
-        "sha256": "957cfe9bd2f0339a55c0447d12cd174f76f2016877d65bb29abfeeec43cc81a0",
+        "sha256": "c8e3b8c54e7f421a61aeaa4c969576e8d2516e112e23b76ad5ff460ed7611a36",
         "description": "The fibers with 101 <= m <= 150 still open after the latest result (13 after cycle 30; current list)."
       },
       {
@@ -2615,7 +2762,7 @@
         "name": "open_fibers_m151_250",
         "path": "data/census/open_fibers_m151_250.csv",
         "format": "csv",
-        "sha256": "1c47e34e78630d8b2c3dc61631e9970957d3ed9277fe0ea186840272e2e3934d",
+        "sha256": "f6cc2f5520b377246077019d9876a44aa6651aef5e5f575ee0d8996f3d8e8b31",
         "description": "The fibers with 151 <= m <= 250 still open after the latest result (128 after cycle 30; current list)."
       },
       {
@@ -2629,7 +2776,7 @@
         "name": "open_fibers_m251_300",
         "path": "data/census/open_fibers_m251_300.csv",
         "format": "csv",
-        "sha256": "cdb2c53c9c3d3b6c9136e938b46c5e1eec6b4b72681bffb7449925d437888dc7",
+        "sha256": "48d50df01c78d01bf995580120b45618fd23e69e53a09c5b57e8b54e9d4ee0c7",
         "description": "The fibers with 251 <= m <= 300 still open after the latest result (137 after cycle 30; current list)."
       },
       {
@@ -2773,6 +2920,27 @@
         "description": "Results for 201 <= m <= 300 from src/cross_qc_proved.py; columns: m, n, mode, pair, p, prec, terms, sat_B, effort, ell_max, M1, M2, candidates_old, candidates, same_as_old, final_surv, sieve_primes, seconds, excluded, note."
       },
       {
+        "name": "cross_qc_proved_c31_m151_250",
+        "path": "data/census/cross_qc_proved_c31_m151_250.csv",
+        "format": "csv",
+        "sha256": "235e125b8da5f83db71f06f4ad1fc372f85a4c43f21304f8c18d47eaa6cb8012",
+        "description": "Cycle 31: src/cross_qc_proved.py (proved root counts) confirms the exclusions of (226, 65), (244, 27), (183, 148), (168, 89), (229, 204), (223, 136), (221, 56), (248, 61), (176, 1), (216, 215) and (241, 184) from cross_qc_c31_retry_m101_250.csv."
+      },
+      {
+        "name": "cross_qc_proved_c31d_m151_200",
+        "path": "data/census/cross_qc_proved_c31d_m151_200.csv",
+        "format": "csv",
+        "sha256": "045e7a86c823cda717c26aa2c6d40099b3f13f9c4330bdd14e70fc2f1ef8de9e",
+        "description": "Cycle 31 (Duet channel, batch 4): src/cross_qc_proved.py (ell-max 30000) confirms (174, 59); the reconciler's independent rerun gives the same 172736 candidates and 0 survivors. Batch 8: also confirms (188, 89); the reconciler's independent rerun gives no survivors."
+      },
+      {
+        "name": "cross_qc_proved_c31_m101_150",
+        "path": "data/census/cross_qc_proved_c31_m101_150.csv",
+        "format": "csv",
+        "sha256": "a124420c62f952e4698e6f5c2ae7237216fcc9402d63c822ee5179c41667caff",
+        "description": "Cycle 31: src/cross_qc_proved.py (proved root counts) confirms the exclusion of (136, 105) from cross_qc_c31_e3_m101_200.csv."
+      },
+      {
         "name": "generators_c30k_m151_300_csv",
         "path": "data/census/generators_c30k_m151_300.csv",
         "format": "csv",
@@ -2808,27 +2976,328 @@
         "description": "Job list for 151 <= m <= 250 from the census pipeline (fibers left open after a stage); columns: m, n."
       },
       {
+        "name": "jobs_undecided_after_r052_m251_300_csv",
+        "path": "data/census/jobs/undecided_after_r052_m251_300.csv",
+        "format": "csv",
+        "sha256": "cdb2c53c9c3d3b6c9136e938b46c5e1eec6b4b72681bffb7449925d437888dc7",
+        "description": "Open list for 251 <= m <= 300 as R-052 left it (kept under jobs/ once Cycle 31 settled more); columns: m, n."
+      },
+      {
+        "name": "jobs_undecided_after_r052_m151_250_csv",
+        "path": "data/census/jobs/undecided_after_r052_m151_250.csv",
+        "format": "csv",
+        "sha256": "1c47e34e78630d8b2c3dc61631e9970957d3ed9277fe0ea186840272e2e3934d",
+        "description": "Open list for 151 <= m <= 250 as R-052 left it (kept under jobs/ once Cycle 31 settled more); columns: m, n."
+      },
+      {
+        "name": "jobs_undecided_after_r052_m101_150_csv",
+        "path": "data/census/jobs/undecided_after_r052_m101_150.csv",
+        "format": "csv",
+        "sha256": "957cfe9bd2f0339a55c0447d12cd174f76f2016877d65bb29abfeeec43cc81a0",
+        "description": "Open list for 101 <= m <= 150 as R-052 left it (kept under jobs/ once Cycle 31 settled more); columns: m, n."
+      },
+      {
         "name": "jobs_undecided_after_r051_m251_300_csv",
         "path": "data/census/jobs/undecided_after_r051_m251_300.csv",
         "format": "csv",
         "sha256": "18b11feffad8222a502cf0988482850494ab9f6bb21614d19e137504fc905837",
         "description": "Job list for 251 <= m <= 300 from the census pipeline (fibers left open after a stage); columns: m, n."
+      },
+      {
+        "name": "covering_qc_proved_c31a_m201_250",
+        "path": "data/census/covering_qc_proved_c31a_m201_250.csv",
+        "format": "csv",
+        "sha256": "cc898f86eceeae86130feaaf276b76459ed7538fe9074efcf2ed4bd3742d8c74",
+        "description": "Proved covering-QC results (src/covering_qc_proved.py) for (208,113) and (234,193) in 201 <= m <= 250 on base 1abc7a6."
+      },
+      {
+        "name": "covering_qc_proved_c31i_m151_200",
+        "path": "data/census/covering_qc_proved_c31i_m151_200.csv",
+        "format": "csv",
+        "sha256": "6ebfdbe4dca4c1b3f1fab2e32becedbc372bd63a0d23df8449c8ba350226d95a",
+        "description": "Proved covering-QC result (src/covering_qc_proved.py, ell_max 100000) for (197,94) in 151 <= m <= 200 on base 1abc7a6, with the two rank-1 generators found by the Magma calculator (generators_c31h_m101_200.csv)."
+      },
+      {
+        "name": "covering_qc_proved_c31c_m251_300",
+        "path": "data/census/covering_qc_proved_c31c_m251_300.csv",
+        "format": "csv",
+        "sha256": "aae0b8ed7f25c05f0f2bd298f98121ea875d2bd8087f8416d8ecdd355e6c6c3a",
+        "description": "Cycle 31 (Duet channel, batch 3): src/covering_qc_proved.py (ell-max 30000) excluding (265,38) X_muv, (283,78) X_pm, (286,113) X_muv; other_classes 0."
+      },
+      {
+        "name": "covering_qc_proved_c31e_m251_300",
+        "path": "data/census/covering_qc_proved_c31e_m251_300.csv",
+        "format": "csv",
+        "sha256": "7a20d2b2209498ed003eef474e0a6875c8f14346a199ee6f5089fa07b5ec139f",
+        "description": "Cycle 31 (Duet channel, batch 11; Duet stopped for the day before the reconciler's checks): src/covering_qc_proved.py (ell_max 30000) excludes (281, 192) X_muv, (283, 92) X_muv, (284, 1) X_puv, (284, 197) X_pm, (286, 3) X_pm, (287, 218) X_puv, (299, 292) X_pm; other_classes 0; the reconciler's independent reruns."
+      },
+      {
+        "name": "covering_qc_localsets_c31a_m201_250_jsonl",
+        "path": "data/census/covering_qc_localsets_c31a_m201_250.jsonl",
+        "format": "jsonl",
+        "sha256": "7a1d4c838afa16bf66608d8c740941964899c50f5d899cda52fd766574e8e01d",
+        "description": "Bad-prime local-set check (src/covering_qc_localsets.py) for (208,113) X_muv and (234,193) X_pm."
+      },
+      {
+        "name": "covering_qc_localsets_c31c_m251_300_jsonl",
+        "path": "data/census/covering_qc_localsets_c31c_m251_300.jsonl",
+        "format": "jsonl",
+        "sha256": "3303199cfa75de4e5eefc38d592788170caec7be7984a3b616d06460e9d585ce",
+        "description": "Cycle 31 (Duet channel, batch 3): src/covering_qc_localsets.py check of the three covering QC proofs: 82 rows, 0 outside."
+      },
+      {
+        "name": "covering_qc_localsets_c31e_m251_300_jsonl",
+        "path": "data/census/covering_qc_localsets_c31e_m251_300.jsonl",
+        "format": "jsonl",
+        "sha256": "98fbf621db993a8a809be6ebba06707db64a1560bbbd0ab1be7872bcd86b346d",
+        "description": "Cycle 31 (Duet channel, batch 11; Duet stopped for the day before the reconciler's checks): src/covering_qc_localsets.py check of the seven covering QC proofs: 172 rows, 0 outside."
+      },
+      {
+        "name": "covering_qc_q2_c31a_m201_250_jsonl",
+        "path": "data/census/covering_qc_q2_c31a_m201_250.jsonl",
+        "format": "jsonl",
+        "sha256": "d1b44cf4df2cfd39030991d78e260a6c1927dc2d96f1a91457b6af71e78ebded",
+        "description": "q = 2 bad-prime local-set check (src/covering_qc_q2.py) for (208,113) X_muv and (234,193) X_pm."
+      },
+      {
+        "name": "covering_qc_q2_c31c_m251_300_jsonl",
+        "path": "data/census/covering_qc_q2_c31c_m251_300.jsonl",
+        "format": "jsonl",
+        "sha256": "ef3a33c1ec4b7dfed51055eae5358e8a0cd3c6390c6dba55c1763b6e9afa6073",
+        "description": "Cycle 31 (Duet channel, batch 3): src/covering_qc_q2.py check of the three covering QC proofs: 0 outside, 0 unresolved."
+      },
+      {
+        "name": "covering_qc_q2_c31e_m251_300_jsonl",
+        "path": "data/census/covering_qc_q2_c31e_m251_300.jsonl",
+        "format": "jsonl",
+        "sha256": "f5ca26330e16acedb6d7c9fc4de0f000b525ae822d069ad65aef9b4134f563cc",
+        "description": "Cycle 31 (Duet channel, batch 11; Duet stopped for the day before the reconciler's checks): src/covering_qc_q2.py check of the seven covering QC proofs: 0 outside, 0 unresolved."
+      },
+      {
+        "name": "generators_c31a_m201_250",
+        "path": "data/census/generators_c31a_m201_250.csv",
+        "format": "csv",
+        "sha256": "01730f304751fda4b7adaa71f494d0cf2d831d8e26ecd0db85c0d923d937f968",
+        "description": "PARI-verified and 500-saturated quotient generators used in covering_qc_proved_c31a_m201_250.csv."
+      },
+      {
+        "name": "generators_c31c_m251_300",
+        "path": "data/census/generators_c31c_m251_300.csv",
+        "format": "csv",
+        "sha256": "f6f36cdbc99ea9ee72569d70335c3f7fcaf3f212199e38f14d246b9b987d35ae",
+        "description": "Cycle 31 (Duet channel, batch 3): points used by the covering QC runs of covering_qc_proved_c31c_m251_300.csv (PARI ellrank; ratpoints 3.2.0)."
+      },
+      {
+        "name": "generators_c31h_m101_200",
+        "path": "data/census/generators_c31h_m101_200.csv",
+        "format": "csv",
+        "sha256": "488cd2034c0017ac3e80d0560251c53ddfd78e39c7c04652b085ee116506a61e",
+        "description": "Cycle 31 (reconciler): rank-one points for (120, 23), (130, 71), (130, 77), (154, 15) and (167, 58) (minimal models) from the free Magma calculator, each checked on the curve, of infinite order and saturated in PARI."
+      },
+      {
+        "name": "generators_c31e_m251_300",
+        "path": "data/census/generators_c31e_m251_300.csv",
+        "format": "csv",
+        "sha256": "88b70768bea34d75b45437d70184ecc371a1f7a21e2ea84ad39cdebbff855907",
+        "description": "Cycle 31 (Duet channel, batch 11; Duet stopped for the day before the reconciler's checks): 45 checked points the cross and covering QC runs of batch 11 could use (Magma FourDescent, ratpoints and 4-descent searches, PARI ellrank)."
+      },
+      {
+        "name": "generators_c31d_m101_200",
+        "path": "data/census/generators_c31d_m101_200.csv",
+        "format": "csv",
+        "sha256": "588557b7d57b31dd6a0cd29d67ae60c5405a922c5a21afa9952e5b9ed3445a45",
+        "description": "Cycle 31 (Luna, handback 05:39Z): 16 generators used by the X = T^2 rows (checked on the curve, of infinite order, saturated below 500)."
+      },
+      {
+        "name": "cross_qc_c31_e3_m251_290",
+        "path": "data/census/cross_qc_c31_e3_m251_290.csv",
+        "format": "csv",
+        "sha256": "2647ea7898da9e71626472ed0419b785c7dadc0565423f768c94504fd23a452a",
+        "description": "Cycle 31 (reconciler, device-1): src/cross_qc.py (--max-effort 3, 1-hour limit) on the 8 open fibers in 251-290 without an effort-3 run; excludes (253, 76), (260, 119), (263, 52) (p = 67) and (274, 253) (p = 59); (264, 169) timed out."
+      },
+      {
+        "name": "cross_qc_proved_c31_m251_300",
+        "path": "data/census/cross_qc_proved_c31_m251_300.csv",
+        "format": "csv",
+        "sha256": "6c8b5ae320791716747615440fbf4b9f3fc3edbeb65b2d295fd5ca142605ed31",
+        "description": "Cycle 31 (reconciler): src/cross_qc_proved.py confirms the cross QC exclusions of (253, 76), (260, 119), (263, 52) (cloud), (274, 253), (296, 201) and (264, 169) (device-1, code at 1abc7a6) with proved root counts."
+      },
+      {
+        "name": "cross_qc_c31_e3_m291_300",
+        "path": "data/census/cross_qc_c31_e3_m291_300.csv",
+        "format": "csv",
+        "sha256": "402274b0a2566df041068ff431a14494e3bdd60885a10e29902f07e43965d03e",
+        "description": "Cycle 31 (reconciler, device-1): src/cross_qc.py (--max-effort 3, 1-hour limit) on the 20 open fibers with 291 <= m <= 300 other than (291, 182); excludes (296, 201) (pair e_plus_uw, p = 83); (292, 223) stopped with an error at the limit."
+      },
+      {
+        "name": "t2_qc_c31e_m276_300",
+        "path": "data/census/t2_qc_c31e_m276_300.csv",
+        "format": "csv",
+        "sha256": "42c09ad187551cc8499c61d289151c1ee7f72dc9a86e978c51f9d124a35d8a1e",
+        "description": "Cycle 31 (reconciler, device-1): src/t2_qc.py (--effort 3, 2-hour limit) on open fibers in 276-300 that the Duet channel ran only at effort 0 (rows of a resumable run so far); excludes (289, 128), pair uw_vw, and (294, 149), pair uv_uw, both p = 11."
+      },
+      {
+        "name": "t2_qc_proved_c31e_m251_300",
+        "path": "data/census/t2_qc_proved_c31e_m251_300.csv",
+        "format": "csv",
+        "sha256": "c55b50c15709934e06414b835d494ceb8e6c0fae2330baa888406b39e4949895",
+        "description": "Cycle 31 (reconciler, device-1, code at 1abc7a6): src/t2_qc_proved.py confirms the t2 QC exclusions of (289, 128) and (294, 149) with proved root counts."
+      },
+      {
+        "name": "t2_qc_proved_c31g_m201_250",
+        "path": "data/census/t2_qc_proved_c31g_m201_250.csv",
+        "format": "csv",
+        "sha256": "6d033f61327eb8e04b15358c787e90de8b34508bf37e92cf636ec85ee06e28a3",
+        "description": "Cycle 31 (reconciler): src/t2_qc_proved.py confirms the t2 QC exclusions of (202, 107) and (231, 148) with proved root counts; no supplied points."
+      },
+      {
+        "name": "t2_qc_proved_c31h_m101_200",
+        "path": "data/census/t2_qc_proved_c31h_m101_200.csv",
+        "format": "csv",
+        "sha256": "95584beb9f7bd4d080710aeeaf7804c8b02b96e147484082b81b1687a08adee3",
+        "description": "Cycle 31 (reconciler): src/t2_qc_proved.py confirms the t2 QC exclusion of (120, 23) with proved root counts, using only the points in generators_c31h_m101_200.csv."
+      },
+      {
+        "name": "t2_qc_c31d_m251_300",
+        "path": "data/census/t2_qc_c31d_m251_300.csv",
+        "format": "csv",
+        "sha256": "1d1a97f8fed843a78c533dfe23324df6e9b352944b457810f06d0d580105d08f",
+        "description": "Cycle 31 (Duet channel, batches 7, 9 and 10): src/t2_qc.py with rank-one generators from extra_generators_c31d_m251_300.csv (PC_EXTRA_GENERATORS) excludes (278, 173), (291, 182), (289, 96), (274, 57) and (278, 125)."
+      },
+      {
+        "name": "t2_qc_proved_c31d_m251_300",
+        "path": "data/census/t2_qc_proved_c31d_m251_300.csv",
+        "format": "csv",
+        "sha256": "5e265b4948cccea0d5ef2a26894208f76aee4e2b98e37c8d080137978b93579b",
+        "description": "Cycle 31 (Duet channel, batches 7, 9 and 10): src/t2_qc_proved.py with the same generator table confirms all five; the reconciler's independent reruns give no survivors."
+      },
+      {
+        "name": "extra_generators_c31d_m251_300",
+        "path": "data/census/extra_generators_c31d_m251_300.csv",
+        "format": "csv",
+        "sha256": "30c1b1755ba64e2051eed0af4b42512ae554d36dc8d3648ff6cec05bc506b489",
+        "description": "Cycle 31 (Duet channel, batches 7, 9 and 10): checked rank-one points (minimal model, point, census curve, route) supplied to src/covering_qc.py through PC_EXTRA_GENERATORS."
+      },
+      {
+        "name": "t2_target_sample_c31d_m251_300",
+        "path": "data/census/t2_target_sample_c31d_m251_300.jsonl",
+        "format": "jsonl",
+        "sha256": "bfbb92274368b391340b80aa4b521cf75fab31ccd9ad5fee2cfedfe93b9dbc3b",
+        "description": "Cycle 31 (Duet channel, batches 7, 9 and 10): sample gates for the t2 QC targets (0 outside)."
+      },
+      {
+        "name": "t2_qc_c31d_m151_200",
+        "path": "data/census/t2_qc_c31d_m151_200.csv",
+        "format": "csv",
+        "sha256": "8575f377d63f15bc41ddafda7ca33bccdc93fb5e5fa6e0023df0aaca284a7cc8",
+        "description": "Cycle 31 (Duet channel, batch 8): src/t2_qc.py with a rank-one generator from extra_generators_c31d_m151_200.csv (PC_EXTRA_GENERATORS) excludes (188, 89), pair uv_e2a, p = 19."
+      },
+      {
+        "name": "t2_qc_proved_c31d_m151_200",
+        "path": "data/census/t2_qc_proved_c31d_m151_200.csv",
+        "format": "csv",
+        "sha256": "e6df49837df566e9c787b21e6301fc1eb4fa1af209ec770413bd22ea2053872f",
+        "description": "Cycle 31 (Duet channel, batch 8): src/t2_qc_proved.py confirms (188, 89) with proved root counts; the reconciler's independent rerun gives no survivors."
+      },
+      {
+        "name": "extra_generators_c31d_m151_200",
+        "path": "data/census/extra_generators_c31d_m151_200.csv",
+        "format": "csv",
+        "sha256": "857583614b87de51020f859b6a5401db8cc83fbb4c37bf61859b13cf0ecd9e7e",
+        "description": "Cycle 31 (Duet channel, batch 8): checked rank-one point (from Magma, batch 0825Z) supplied through PC_EXTRA_GENERATORS for (188, 89)."
+      },
+      {
+        "name": "t2_target_sample_c31d_m151_200",
+        "path": "data/census/t2_target_sample_c31d_m151_200.jsonl",
+        "format": "jsonl",
+        "sha256": "1b1cce5e71f462ba07c57c77bac5b0f59889cbb1202ea3a216de4dfdb628d213",
+        "description": "Cycle 31 (Duet channel, batch 8): sample gate for the t2 QC targets of (188, 89) (0 outside)."
+      },
+      {
+        "name": "cross_qc_c31_3h_m251_290",
+        "path": "data/census/cross_qc_c31_3h_m251_290.csv",
+        "format": "csv",
+        "sha256": "5102e5dc7372cb37d51cc79507f7a50936427c999efd28cd81a5f57fde07af08",
+        "description": "Cycle 31 (reconciler, device-1): src/cross_qc.py (--max-effort 3, 3-hour limit) retry of (264, 169), which timed out at 1 hour; excludes it, pair e_minus_uw, p = 67."
+      },
+      {
+        "name": "cross_qc_c31d_m251_300",
+        "path": "data/census/cross_qc_c31d_m251_300.csv",
+        "format": "csv",
+        "sha256": "6f06b8c3466ec9c747deab15fbc2570867f6d6c87b7f726e7eff28a9d99e0c6e",
+        "description": "Cycle 31 (Duet channel, batches 9 and 10): src/cross_qc.py with rank-one points from extra_generators_c31d_m251_300.csv (PC_EXTRA_GENERATORS) excludes (254, 209) (pair e_minus_vw, p = 83) and (289, 40) (e_minus_vw, p = 67)."
+      },
+      {
+        "name": "cross_qc_c31h_m101_200",
+        "path": "data/census/cross_qc_c31h_m101_200.csv",
+        "format": "csv",
+        "sha256": "3df8635acc037d3d5f6b5663d498aaeb450f943ee5e0ed92c52009ef16e4af43",
+        "description": "Cycle 31 (reconciler, device-1): src/cross_qc.py with points from generators_c31h_m101_200.csv (PC_EXTRA_GENERATORS) excludes (130, 71) (cross e_minus_uw, p = 43), (130, 77) (dual_t2 uw_e2b, p = 59) and (167, 58) (cross e_minus_uv, p = 43)."
+      },
+      {
+        "name": "cross_qc_c31e_m251_300",
+        "path": "data/census/cross_qc_c31e_m251_300.csv",
+        "format": "csv",
+        "sha256": "f045b9e82f38b611eb19d3ce208698402179f18449190984af93ad105a02d0b2",
+        "description": "Cycle 31 (Duet channel, batch 11; Duet stopped for the day before the reconciler's checks): src/cross_qc.py first-pass rows for the 12 fibers of cross_qc_proved_c31e_m251_300.csv; (279, 110) had no first-pass row, so its row names only the pair, prime and effort."
+      },
+      {
+        "name": "cross_qc_proved_c31d_m251_300",
+        "path": "data/census/cross_qc_proved_c31d_m251_300.csv",
+        "format": "csv",
+        "sha256": "aeff0b6bf39319d8e740718b9b6cfc1622e328096a2176f08d6adc98074c586b",
+        "description": "Cycle 31 (Duet channel, batches 9 and 10): src/cross_qc_proved.py confirms (254, 209) and (289, 40); the reconciler's independent reruns (device-1) give no survivors."
+      },
+      {
+        "name": "cross_qc_proved_c31h_m101_200",
+        "path": "data/census/cross_qc_proved_c31h_m101_200.csv",
+        "format": "csv",
+        "sha256": "3d09434b5b84728a40e2c3352c8160796f9c8f0f39fa3439329d774ac2e834b4",
+        "description": "Cycle 31 (reconciler): src/cross_qc_proved.py (ell_max 30000) confirms (130, 71), (130, 77) and (167, 58) with no survivors, using only the points in generators_c31h_m101_200.csv."
+      },
+      {
+        "name": "cross_qc_proved_c31e_m251_300",
+        "path": "data/census/cross_qc_proved_c31e_m251_300.csv",
+        "format": "csv",
+        "sha256": "6d9750258ccc4f8bf24559562ee7457a47f543864a2fdd8ecfd0605ed38d29b8",
+        "description": "Cycle 31 (Duet channel, batch 11; Duet stopped for the day before the reconciler's checks): src/cross_qc_proved.py (ell_max 30000, points from generators_c31e_m251_300.csv) excludes 12 fibers; these are the reconciler's independent reruns (device-1), all with no survivors."
+      },
+      {
+        "name": "cross_qc_proved_c31f_m101_200",
+        "path": "data/census/cross_qc_proved_c31f_m101_200.csv",
+        "format": "csv",
+        "sha256": "72db905880caa8779b3e871d48aa2cf30c248b1a77abbcf747e75d5539b18717",
+        "description": "Cycle 31 (Luna handbacks 1315Z and 1321Z): src/cross_qc_proved.py excludes (135, 118) (pair e_plus_vw), (160, 89) (e_plus_vw), (161, 120) (e_minus_uw), (189, 178) (e_minus_uw) and (198, 23) (e_plus_uw), all at p = 43 with ell_max 30000 and no supplied points; the reconciler's independent reruns give no survivors."
+      },
+      {
+        "name": "cross_target_sample_c31d_m251_300",
+        "path": "data/census/cross_target_sample_c31d_m251_300.jsonl",
+        "format": "jsonl",
+        "sha256": "1bcf0affa3808d7789a2de068844066c2289ba742003c121d6527152cf502ddc",
+        "description": "Cycle 31 (Duet channel, batches 9 and 10): sample gates for the cross QC targets of (254, 209) and (289, 40) (0 outside)."
+      },
+      {
+        "name": "cross_target_sample_c31e_m251_300",
+        "path": "data/census/cross_target_sample_c31e_m251_300.jsonl",
+        "format": "jsonl",
+        "sha256": "172defd7155638299e4acb9868d28e59221e037814d2720dd038fa2d20558742",
+        "description": "Cycle 31 (Duet channel, batch 11; Duet stopped for the day before the reconciler's checks): sampled target-set check at every bad prime for the 12 fibers of cross_qc_proved_c31e_m251_300.csv: none outside, no errors."
       }
     ]
   },
   "ledger_summary": {
     "path": "results/ledger.json",
-    "sha256": "22905ab568d984a72a46ca9b7e72e25d9e9ca821bbec2e2cdfe4803560c2bdef",
-    "total_results": 53,
-    "latest_id": "R-053",
+    "sha256": "cd15e911ebf3442975e29306e0b1ed371180e7f9f1fe412e2d827594373f9fdb",
+    "total_results": 54,
+    "latest_id": "R-054",
     "by_status": {
-      "COMPUTATIONAL": 38,
+      "COMPUTATIONAL": 39,
       "CONDITIONAL": 1,
       "GAP-FOUND": 3,
       "PROVED-LEAN": 11
     },
     "by_novelty": {
-      "extension": 33,
+      "extension": 34,
       "known": 12,
       "reproduction": 8
     }

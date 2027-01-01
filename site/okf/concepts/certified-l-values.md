@@ -12,13 +12,13 @@ tags:
 - elliptic-curves
 generated:
   by: perfect-cuboid/build_discovery.py
-  at: '2026-12-28'
+  at: '2027-01-01'
 verified:
 - by: process:pytest/tests/test_lcert.py
-  at: '2026-12-28'
+  at: '2027-01-01'
   x-pc-outcome: pass
 - by: process:pytest/tests/test_covering_lcert.py
-  at: '2026-12-28'
+  at: '2027-01-01'
   x-pc-outcome: pass
 runtime: python3.13+pari2.19.1+gcc
 executor:
@@ -28,18 +28,18 @@ executor:
 attester:
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_lcert.py
   command: PYTHONPATH=src python3 -m pytest -q tests/test_lcert.py tests/test_covering_lcert.py
-  x-pc-sha256: 4b0616db838124e4bf43018d8fdf10d4e13f324958105972140281a533862b00
+  x-pc-sha256: b8cea8564dad8543465f879aadf5467567005f28bbb348824be530019c5ba9bb
 sources:
 - id: lcert-c
   title: C certified L-value evaluator
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/src/lcert/lcert.c
   x-pc-path: src/lcert/lcert.c
-  x-pc-sha256: 79dbe96d1474aeda8cab2fce95f500bd2a36bec8a51df809092720a4da8fa46f
+  x-pc-sha256: d200967f656d812de427359f800348d8a9f8d9b24e7f090c8eabb49f89995882
 - id: lcert-math
   title: Certified L-value error bounds
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/docs/math/certified-l-values.md
   x-pc-path: docs/math/certified-l-values.md
-  x-pc-sha256: ada051950d59f873c48960cf8e544dd39a5ae134e1cdf0dd2e41530093c3071b
+  x-pc-sha256: fe773669ca29d489c2408a58440875d284b78fe290a33d7212804deac6f93731
 - id: r018-csv
   title: R-018 covering-curve certified L-values
   resource: https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/lvalues/covering_lcert_m101_150.csv
