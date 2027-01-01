@@ -12,8 +12,8 @@ commit, never in the working checkout, and these checks run there on the files i
   ledger       tools/check_ledger.py (result checksums)
   private      tools/check_private_words.py (skipped where its word list is absent)
   references   no references to coordination channels or storage outside the repository
-  tests        pytest on the test files the patch touches and on tests/test_<module>*.py of each
-               changed module
+  tests        pytest on the test files the patch touches, on tests/test_<module>*.py of each
+               changed module and on every test that imports a changed module
 
 Nothing is committed and the worktree is removed afterwards (--keep leaves it for inspection).
 Exit status 0 only when every check passes; a check that cannot run is reported as such.
@@ -90,9 +90,12 @@ def gate(patch: Path, base: str, keep: bool):
         results["references"] = (not hits, "found: " + ", ".join(hits) if hits else "none")
 
         tests = {f for f in changed if f.startswith("tests/") and Path(f).name.startswith("test_") and f.endswith(".py")}
-        for f in py:
-            if not f.startswith("tests/"):
-                tests.update(str(t.relative_to(tree)) for t in (tree / "tests").glob(f"test_{Path(f).stem}*.py"))
+        mods = {(Path(f).parent.name if Path(f).stem == "__init__" else Path(f).stem) for f in py if not f.startswith("tests/")}
+        for t in (tree / "tests").glob("test_*.py"):       # named after a changed module, or importing one
+            text = t.read_text(encoding="utf-8", errors="replace")
+            if any(t.stem.startswith(f"test_{m}") or re.search(rf"\b(import|from)\s+[\w.]*\b{re.escape(m)}\b|{re.escape(m)}\.py", text)
+                   for m in mods):
+                tests.add(str(t.relative_to(tree)))
         if tests:
             env = dict(os.environ, PYTHONPATH=str(tree / "src") + os.pathsep + os.environ.get("PYTHONPATH", ""))
             code, out = run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", *sorted(tests)], tree, env=env)
