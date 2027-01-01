@@ -26,18 +26,37 @@ and the curve is certified only when |Ŝ| > T + R.
 - **Tail T.** |a_p| ≤ 2√p (Hasse) and multiplicativity give |a_n| ≤ d(n)√n, and d(n) ≤ 2√n,
   so |a_n| ≤ 2n. Hence |2 Σ_{n > B} (a_n / n) qⁿ| ≤ 4 q^{B+1} / (1 − q) ≤ 4 q_h^{B+1} / (1 − q_h)
   with q_h = (Qd + 1)/2⁶³ > q. T is this last number, bounded above exactly (below).
-- **Rounding R.** The program refuses to run unless long double has a 64-bit significand (unit
-  roundoff u = 2⁻⁶⁴), rounding is to nearest, 1/8 ≤ q_d < 1 and B ≤ 4 · 10⁹. Under these conditions
-  (standard model, Higham [higham2002, ch. 3–4]):
-  each computed term is the exact term times (1 + θ), |θ| ≤ γ_{n+2} (n products for q_dⁿ, one
-  division, one product; 2a_n is exact); the recursive sum adds at most γ_{B−1} Σ|terms|; and
-  replacing q by q_d changes the n-th term by at most 16 n u (1 + 17 n u) of its size, since
-  0 ≤ q − q_d < 2u and q ≥ 1/8. Together this is at most 18 (B + 2) u A (1 + 10⁻⁸), since
-  (B + 2) u < 2.2 · 10⁻¹⁰ and 17 B u < 3.7 · 10⁻⁹ for B ≤ 4 · 10⁹. The program uses
-  R = 32 (B + 2) u A, plus allowances for the last printed digit of Ŝ and A. The relative-error
-  argument needs every q_dⁿ and every term to be a normal number, so the program also refuses to
-  print a sum unless q_d^B ≥ 2⁶⁴ · LDBL_MIN; since |2a_n/n| ≥ 2/B, every non-zero term is then
-  normal, and a partial sum that cancels into the subnormal range is computed exactly.
+- **Rounding R.** The program requires a 64-bit long-double significand, round-to-nearest,
+  1/8 ≤ q_d < 1 and B ≤ 8 · 10⁹. Put u = 2⁻⁶⁴ and γ_j = ju/(1 − ju).
+  For the dyadic sum, each term has at most n + 2 rounding operations along its computation path.
+  Recursive addition adds at most B − 1 more, so the error in the sum is at most
+  γ_(2B+1) A_d, where A_d = Σ |2 a_n q_dⁿ/n|. The computed absolute sum Â is at least
+  (1 − (2B+1)u) A_d, by the same operation count and Bernoulli's inequality.
+  Since 0 ≤ q − q_d < 2u and q ≥ 1/8, we have q_d/q > 1 − 16u. Thus
+  (q/q_d)ⁿ − 1 ≤ 16Bu/(1 − 16Bu) for n ≤ B. The total error divided by Â is bounded by
+
+      [16Bu/(1 − 16Bu) + γ_(2B+1)] / [1 − (2B+1)u].
+
+  This is at most 32(B+2)u on the stated range. For example, combining the fractions gives an upper
+  bound of (18B+1)u / [(1 − 16Bu)(1 − (2B+1)u)²]; its denominator exceeds 0.99999999
+  for B ≤ 8 · 10⁹. The program uses 32(B+2)u Â, plus allowances for the last printed digits of
+  Ŝ and Â. The relative-error argument requires normal powers and terms. The program refuses to
+  print a sum unless its final computed power is at least 2⁶⁴ · LDBL_MIN. Powers are
+  non-increasing and |2 a_n/n| ≥ 2/B > 2⁻³² for nonzero terms. A sum that cancels into
+  the subnormal range is computed exactly.
+
+### Integer ranges
+
+The segmented remainder is a uint64_t, since B may exceed 2³². A prime-power table has 64
+entries, more than the 33 needed for 2³² ≤ B < 2³³. Each prime coefficient fits in int32_t
+because 2√(8 · 10⁹) < 179,000. To bound intermediate coefficients, maximize d(n) over
+n ≤ 8 · 10⁹ by enumerating non-increasing exponents of consecutive primes. Sorting the
+exponents this way minimizes n without changing d(n), so this enumeration is exhaustive.
+The maximum is 2304, attained at 6,983,776,800. The Hasse bound gives
+|a_n| ≤ d(n)√n ≤ 2304 · 89443 < 2³¹. The same bound applies to the partial products
+of prime-power factors in the sieve. Multiplication uses int64_t and checks the result
+before narrowing. The wheel holds prime coefficients only.
+
 
 ### Computing a_p
 
@@ -71,7 +90,7 @@ counted directly, with A = −27c₄, B = −54c₆, a model isomorphic to E ove
 
 So every a_p used is proved by the theorem above together with an exhaustive search, not taken
 from a heuristic. `tests/test_apgen.py` compares it with PARI on all primes up to 2 · 10⁵ and on
-ranges near 10⁸, 2 · 10⁹ and 4 · 10⁹ for several curves; before use it was also compared on all
+ranges near 10⁸, 2 · 10⁹ 4 · 10⁹ and selected windows above 2³² for several curves; before use it was also compared on all
 primes up to 2 · 10⁶ for nine curves, again after each speed change. The speed changes (mixed
 affine–Jacobian additions, the square-root-free points above, an exact ⌊2√p⌋, c₄ and c₆ reduced from
 base-10⁹ limbs, a search table reused without clearing, signed-digit scalar multiplication,
@@ -80,6 +99,13 @@ the modulo-8 congruence above, preferring the curve whose order is known modulo 
 changed no output. The driver compiles each C program from a snapshot of its source taken when the
 process starts, under a name that carries the source's hash, so a running census never picks up a
 later, untested edit.
+
+The 32-bit apgen counter is restricted to p < 2³². For higher intervals the driver uses
+smalljac, whose genus-one build supports p < 2⁴⁰. If smalljac is unavailable or fails,
+a separate PARI process computes the interval exactly. Its output is accepted only after
+successful exit and is cached with the same checksum and ordering as other chunks.
+The PARI process avoids sharing cypari2 objects across worker threads. No large-bound
+certificate is inferred from the small-window cross-checks alone.
 
 For the largest sums (from 2.6 · 10⁹ terms, which the census runs one at a time to stay within
 memory), two apgen processes count the primes below and above a split point at the same time; the

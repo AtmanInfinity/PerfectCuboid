@@ -8,6 +8,7 @@ import functools
 import math
 import os
 import subprocess
+import sys
 import tempfile
 from fractions import Fraction
 
@@ -59,7 +60,7 @@ def terms_for(N, tail):
 
 
 U = Fraction(1, 2**64)          # unit roundoff of a 64-bit significand
-MAX_TERMS = 4 * 10**9           # largest B that lcert.c and docs/math/certified-l-values.md cover
+MAX_TERMS = 8 * 10**9           # largest B that lcert.c and docs/math/certified-l-values.md cover
 ALLOWANCE = 32                  # rounding allowance factor; docs/math/certified-l-values.md derives 18
 
 
@@ -216,6 +217,7 @@ def short_model_roots(pari, Em):
 
 
 CHUNK_PRIMES_SPAN = 100_000_000     # integers per apgen chunk: aligned with SMALLJAC_FROM so [100M,200M) uses sjgen
+APGEN_MAX_P = 2**32 - 1             # apgen uses 32-bit prime arithmetic
 SMALLJAC_FROM = 100_000_000         # chunks from here on are counted by sjgen.c (smalljac), when it builds
 VENDOR = os.path.join(os.path.dirname(HERE), "vendor", "smalljac")
 SMALLJAC_SOURCES = ("smalljac.c", "smalljactab.c", "jacorder.c", "jacstructure.c", "jac.c", "hecurve.c",
@@ -351,6 +353,7 @@ def run_sum_apgen(pari, E, N, B, Qd, workers=1):
     import shutil
     import threading
     head, tail = apgen_args(pari, E, 2, B)
+    model_coeffs = [str(int(x)) for x in pari.ellminimalmodel(E)[:5]]
     sjgen = build_sjgen() if B >= SMALLJAC_FROM else None
     k = int(pari.primepi(B))
     cache = private_cache_dir(ap_cache_dir(head + [str(B)] + tail))
@@ -377,12 +380,18 @@ def run_sum_apgen(pari, E, N, B, Qd, workers=1):
                 else:
                     span = [str(chunks[i][0]), str(chunks[i][1])]
                     codes[i] = None
-                    if sjgen and chunks[i][0] >= SMALLJAC_FROM:     # same bytes as apgen, faster here
+                    if sjgen and chunks[i][0] >= SMALLJAC_FROM:
                         with open(path(i) + ".part", "wb") as f:
                             codes[i] = subprocess.call([sjgen] + head[1:] + span + tail, stdout=f, stderr=aerr)
-                    if codes[i] != 0:                               # apgen, or apgen again if sjgen failed
+                    if codes[i] != 0 and chunks[i][1] <= APGEN_MAX_P:
                         with open(path(i) + ".part", "wb") as f:
                             codes[i] = subprocess.call(head + span + tail, stdout=f, stderr=aerr)
+                    if codes[i] != 0 and chunks[i][1] > APGEN_MAX_P:
+                        # Each process owns its PARI instance. Never call cypari2 from a worker thread.
+                        args = [sys.executable, os.path.join(HERE, "pari_chunk.py"),
+                                ",".join(model_coeffs), *span]
+                        with open(path(i) + ".part", "wb") as f:
+                            codes[i] = subprocess.call(args, stdout=f, stderr=aerr)
                     if codes[i] == 0:
                         _fsync_path(path(i) + ".part")          # durable before the name changes
                         with open(path(i) + ".sha256.part", "w") as g:
@@ -472,7 +481,7 @@ def certify(pari, E, tail=1e-3, first_tail=None):
     if N >= 2**64:
         raise ValueError("conductor too large for lcert")
     B = terms_for(N, tail)
-    if B > MAX_TERMS:                                 # fail fast: lcert.c's rounding proof covers B <= 4 * 10^9
+    if B > MAX_TERMS:                                 # fail fast: lcert.c's rounding proof covers B <= 8 * 10^9
         raise ValueError(f"needs {B} terms, more than the {MAX_TERMS} that lcert covers")
     Qd, tail_bound = bounds(pari, N, B)
     stdout, stderr, code = run_sum(pari, E, N, B, Qd)

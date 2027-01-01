@@ -11,8 +11,9 @@
  * long double, with qd^n built by repeated multiplication (no libm calls in the sum). The caller
  * adds the tail bound and a rounding allowance proved under these checked conditions:
  * long double has a 64-bit significand, the rounding mode is round-to-nearest, 1/8 <= qd < 1
- * and B <= 4 * 10^9, and q^B stays well inside the normal range. The program refuses to run otherwise.
- * For n <= 4 * 10^9, n fits in uint32 and |a_n| <= d(n) sqrt(n) < 1.3 * 10^8 (d(n) <= 1920) fits in int32.
+ * and B <= 8 * 10^9, and q^B stays well inside the normal range. The program refuses to run otherwise.
+ * For n <= 8 * 10^9, |a_n| <= d(n) sqrt(n) fits in int32 (see the proof).
+ * Segment remainders require 64 bits. The wheel still stores a_p in int32.
  *
  * Memory: the a_n are built segment by segment. Only a_p for the primes p coprime to 30 are kept,
  * as int32 in a mod-30 wheel (8 slots per 30 integers, about 1.07 bytes per n), plus the small
@@ -24,10 +25,15 @@
 #include <fenv.h>
 #include <float.h>
 #include <inttypes.h>
+#include <limits.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+#if LONG_MAX < 8000000000LL
+#error "lcert requires a 64-bit long"
+#endif
 
 #define SEG 262144L                                   /* integers per segment */
 
@@ -42,13 +48,32 @@ static long isqrt_l(long x) {
     return r;
 }
 
+static int factor_small(long L, long H, long ns, const long *sp, const int64_t (*pv)[64],
+                        int64_t *val, uint64_t *rem) {
+    long len = H - L + 1;
+    for (long i = 0; i < len; i++) { val[i] = 1; rem[i] = (uint64_t)(L + i); }
+    for (long t = 0; t < ns && sp[t] <= H; t++) {
+        long p = sp[t];
+        for (long j = (L + p - 1) / p * p; j <= H; j += p) {
+            uint64_t r = rem[j - L] / (uint64_t)p;
+            int e = 1;
+            while (r % (uint64_t)p == 0) { r /= (uint64_t)p; e++; }
+            rem[j - L] = r;
+            int64_t v = val[j - L] * pv[t][e];
+            if (v > INT32_MAX || v < -INT32_MAX) return fail("a_n out of range");
+            val[j - L] = v;
+        }
+    }
+    return 0;
+}
+
 int main(void) {
     if (LDBL_MANT_DIG != 64) return fail("long double must have a 64-bit significand");
     if (fegetround() != FE_TONEAREST) return fail("rounding mode must be round-to-nearest");
     uint64_t N, Qd;
     long B, k;
     if (scanf("%" SCNu64 " %ld %ld %" SCNu64, &N, &B, &k, &Qd) != 4) return fail("bad header");
-    if (B < 2 || B > 4000000000L || k < 1 || N < 11) return fail("header out of range");
+    if (B < 2 || B > 8000000000L || k < 1 || N < 11) return fail("header out of range");
     long double qd = (long double)Qd / 9223372036854775808.0L;      /* exact: Qd < 2^64, divisor 2^63 */
     if (qd < 0.125L || qd >= 1.0L) return fail("q must lie in [1/8, 1)");
 
@@ -64,11 +89,11 @@ int main(void) {
         sp[ns++] = i;
         for (long j = i * i; j <= R; j += i) sc[j] = 1;
     }
-    int64_t (*pv)[32] = malloc((size_t)ns * sizeof *pv);          /* pv[i][e] = a_{p_i^e}, p_i^e <= B */
+    int64_t (*pv)[64] = malloc((size_t)ns * sizeof *pv);          /* pv[i][e] = a_{p_i^e}, p_i^e <= B */
     int32_t *wheel = calloc((size_t)(B / 30 + 1) * 8, sizeof(int32_t));
     uint8_t *seg = malloc(SEG);
     int64_t *val = malloc(SEG * sizeof(int64_t));
-    uint32_t *rem = malloc(SEG * sizeof(uint32_t));
+    uint64_t *rem = malloc(SEG * sizeof(uint64_t));
     if (!pv || !wheel || !seg || !val || !rem) return fail("out of memory");
 
     /* Pass 1: read a_p for the primes p <= B in increasing order (segmented sieve of Eratosthenes). */
@@ -111,23 +136,11 @@ int main(void) {
     long double power = 1.0L, S = 0.0L, absum = 0.0L;
     for (long L = 1; L <= B; L += SEG) {
         long H = L + SEG - 1 < B ? L + SEG - 1 : B, len = H - L + 1;
-        for (long i = 0; i < len; i++) { val[i] = 1; rem[i] = (uint32_t)(L + i); }
-        for (long t = 0; t < ns && sp[t] <= H; t++) {
-            long p = sp[t];
-            for (long j = (L + p - 1) / p * p; j <= H; j += p) {
-                uint32_t r = rem[j - L] / (uint32_t)p;
-                int e = 1;
-                while (r % (uint32_t)p == 0) { r /= (uint32_t)p; e++; }
-                rem[j - L] = r;
-                int64_t v = val[j - L] * pv[t][e];
-                if (v > INT32_MAX || v < -INT32_MAX) return fail("a_n out of range");
-                val[j - L] = v;
-            }
-        }
+        if (factor_small(L, H, ns, sp, pv, val, rem)) return 2;
         for (long i = 0; i < len; i++) {
-            uint32_t r = rem[i];
+            uint64_t r = rem[i];
             if (r > 1) {                                           /* one prime factor > R remains */
-                if (r <= (uint32_t)R || WHEEL[r % 30] < 0) return fail("factorisation error");
+                if (r <= (uint64_t)R || WHEEL[r % 30] < 0) return fail("factorisation error");
                 int64_t v = val[i] * wheel[(r / 30) * 8 + WHEEL[r % 30]];
                 if (v > INT32_MAX || v < -INT32_MAX) return fail("a_n out of range");
                 val[i] = v;
@@ -141,7 +154,7 @@ int main(void) {
         }
     }
     /* Underflow guard (review of 2026-12-22): power is non-increasing, so if the last one is at least
-     * 2^64 LDBL_MIN, every power and every non-zero term (|2 a_n / n| >= 2 / B > 2^-30) is a normal
+     * 2^64 LDBL_MIN, every power and every non-zero term (|2 a_n / n| >= 2 / B > 2^-32) is a normal
      * number and the relative-error bound holds; a sum that cancels into the subnormal range is
      * computed exactly. Otherwise the bound is not proved, so refuse. */
     if (power < LDBL_MIN * 0x1p64L) return fail("q^B too small: possible underflow");
