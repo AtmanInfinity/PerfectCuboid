@@ -44,7 +44,9 @@ Every agent working in this repository must follow eight operational rules:
    [`reviews.md`](reviews.md#handoffs-between-agents) describes: a closure is passed on only with
    every input it depends on committed and a ledger record. A peer agent's count or verdict is
    reproduced before it is merged, and a disagreement between agents is recorded where both can see
-   it (the cycle report, or `response.md` for a review), not settled silently.
+   it (the cycle report, or `response.md` for a review), not settled silently. A handed-back patch is
+   checked with `python3 tools/gate_patch.py PATCH` before it is merged, and handed-back points go
+   through `python3 tools/intake_points.py`, which moves them to the minimal model and verifies them.
 8. **Keep every agent on the shared branch.** When agents cannot push, the agent that merges work
    (the reconciler) publishes the shared branch after each merge with
    `python3 tools/sync_bundle.py publish <folder> <branch>`, which adds a small bundle of only the
