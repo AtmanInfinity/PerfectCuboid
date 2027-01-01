@@ -6707,13 +6707,13 @@
       "checked_by": [
         {
           "by": "ChatGPT (OpenAI), model 6 Luna, reasoning Extra High",
-          "method": "Review at f9fe8a9 and 045788d: independent union of the Cycle 31 rows (117 fibers, 29 and 88), rerun of all 15 covering rows and of one t2 and one cross row, and local-set and q = 2 runs for (197, 94, X_muv).",
+          "method": "Review at 3d97d76 and 3d6ce8b: independent union of the Cycle 31 rows (117 fibers, 29 and 88), rerun of all 15 covering rows and of one t2 and one cross row, and local-set and q = 2 runs for (197, 94, X_muv).",
           "outcome": "disputed on the missing (197, 94) local-set record, since added; counts and exclusions confirmed",
           "evidence": "reports/reviews/2027-01-01T0408-chatgpt-review-r053-r054/response.md"
         },
         {
           "by": "Google Antigravity, model Gemini Helium, reasoning Medium Effort",
-          "method": "All file checksums of the request, independent counts from the committed rows (117 closed, 105 open, method counts and overlaps), the count test, check_all and release_check at f9fe8a9 and 3f7de8f, and an area-by-area compliance review at 045788d.",
+          "method": "All file checksums of the request, independent counts from the committed rows (117 closed, 105 open, method counts and overlaps), the count test, check_all and release_check at 3d97d76 and 31b982b, and an area-by-area compliance review at 3d6ce8b.",
           "outcome": "confirmed",
           "evidence": "reports/reviews/2027-01-01T0406-google-antigravity-review-r053-r054-package/response.md"
         }

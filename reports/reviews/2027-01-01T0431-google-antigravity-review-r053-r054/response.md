@@ -2,7 +2,7 @@
 
 Reviewer, as declared in `review-response.json`: Google Antigravity, agent interface, model "Gemini
 Helium" (version not shown), reasoning "Medium Effort". Area-by-area compliance review of the
-v0.10.0 release candidate at `045788d`, answering the first question of the request. Filed on
+v0.10.0 release candidate at `3d6ce8b`, answering the first question of the request. Filed on
 2027-01-01; all reviewer checksums match and `review-response.json` validates against
 `schemas/review-response.schema.json`.
 
@@ -39,3 +39,9 @@ Each point was checked against the repository before anything was changed.
 
 `tools/check_census_sync.py` should check every open count in the alt texts of `site/census.md` as
 it does in `README.md`. Assigned to another agent after this release.
+
+## Commit names
+
+After filing, the branch was rewritten to take the service name out of the filed reviews; nothing else
+changed, so each reviewed tree is the same under a new commit name: `f9fe8a9` is now `3d97d76`, `3f7de8f` is now `31b982b`, `045788d` is now `3d6ce8b`. The reviewer's files keep
+the names they reviewed; this response uses the new ones.

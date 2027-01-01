@@ -2,8 +2,8 @@
 
 Reviewer, as declared in `review-response.json`: ChatGPT (OpenAI), ChatGPT Work mode / Codex
 agent, model "6 Luna", reasoning "Extra High", started about 2027-01-01 04:08 (UTC). Reviewed the
-v0.10.0 release candidate at `f9fe8a9` from the review package of 2027-01-01 03:55 (UTC), and the
-later head `045788d`. Filed on 2027-01-01; all reviewer checksums match and
+v0.10.0 release candidate at `3d97d76` from the review package of 2027-01-01 03:55 (UTC), and the
+later head `3d6ce8b`. Filed on 2027-01-01; all reviewer checksums match and
 `review-response.json` validates against `schemas/review-response.schema.json`.
 
 Before filing, the name of one private file-transfer service in the reviewer's tools list (and, where it
@@ -45,3 +45,9 @@ Each point was checked against the repository before anything was changed.
 The reviewer states that it did not rerun every t2, cross and L-value row. The reconciliation's own
 reruns of all 13 covering exclusions and of a sample of 8 t2 and 2 cross rows
 (`data/census/jobs/rerun_c31*`) agree with the committed verdicts.
+
+## Commit names
+
+After filing, the branch was rewritten to take the service name out of the filed reviews; nothing else
+changed, so each reviewed tree is the same under a new commit name: `f9fe8a9` is now `3d97d76`, `3f7de8f` is now `31b982b`, `045788d` is now `3d6ce8b`. The reviewer's files keep
+the names they reviewed; this response uses the new ones.

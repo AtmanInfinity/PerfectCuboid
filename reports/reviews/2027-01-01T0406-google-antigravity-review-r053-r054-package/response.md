@@ -2,8 +2,8 @@
 
 Reviewer, as declared in `review-response.json`: Google Antigravity, agent interface, model "Gemini
 Helium" (version not shown), reasoning "Medium Effort", started 2027-01-01 04:06 (UTC). Reviewed the
-v0.10.0 release candidate at `f9fe8a9` from the review package of 2027-01-01 03:55 (UTC), with an
-addendum for the later head `3f7de8f` posted to the reconciliation. Its area-by-area compliance
+v0.10.0 release candidate at `3d97d76` from the review package of 2027-01-01 03:55 (UTC), with an
+addendum for the later head `31b982b` posted to the reconciliation. Its area-by-area compliance
 addendum is filed separately (`2027-01-01T0431-google-antigravity-review-r053-r054/`). Filed on
 2027-01-01; all reviewer checksums match and `review-response.json` validates against
 `schemas/review-response.schema.json`.
@@ -26,8 +26,8 @@ not shown in its interface, in the Cycle 31 reconciliation chat, 2027-01-01.
 ## Points raised, and what was done
 
 1. **`baseline_commit: "2b68f8c"` of the R-054 novelty review was not in the history.** Confirmed:
-   the rebase onto `9a64254` had replaced that commit. Fixed in `af496ff`; `tools/check_reports.py`
-   now requires a baseline to be an ancestor of `HEAD` (`045788d`), so a commit left behind by a
+   the rebase onto `9a64254` had replaced that commit. Fixed in `b20b207`; `tools/check_reports.py`
+   now requires a baseline to be an ancestor of `HEAD` (`3d6ce8b`), so a commit left behind by a
    rewrite can no longer pass on the machine that still has it.
 2. **The package's `NOTES.md` did not match its `SHA256SUMS.txt`.** Confirmed; see the response to
    the ChatGPT review.
@@ -36,3 +36,9 @@ not shown in its interface, in the Cycle 31 reconciliation chat, 2027-01-01.
    `origin/main`, so a clone with `origin/main` passes. No change.
 4. **`git am` of the patch gives a different tree.** It converts the CRLF line endings of 14 CSV
    files to LF; with `git am --keep-cr` the tree is the same, as the ChatGPT review found.
+
+## Commit names
+
+After filing, the branch was rewritten to take the service name out of the filed reviews; nothing else
+changed, so each reviewed tree is the same under a new commit name: `f9fe8a9` is now `3d97d76`, `3f7de8f` is now `31b982b`, `045788d` is now `3d6ce8b`. The reviewer's files keep
+the names they reviewed; this response uses the new ones.
