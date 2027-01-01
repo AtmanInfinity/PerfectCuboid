@@ -1,0 +1,119 @@
+{
+  "reviewer": "ChatGPT (OpenAI)",
+  "model": "6 Luna",
+  "model_version": "6 (selector; no finer version shown)",
+  "reasoning_setting": "Extra High",
+  "interface": "ChatGPT Work mode, Codex agent",
+  "tools": [
+    "Code execution",
+    "Git and file inspection",
+    "File transfer",
+    "Web search",
+    "PARI/GP via cypari2",
+    "Lean 4 and Mathlib"
+  ],
+  "date": "2027-01-01",
+  "started": "2027-01-01T04:08:00Z",
+  "commit": "f9fe8a9ebd90d51c7cfc67963c3ad09f843dd3f3",
+  "read_all_files": false,
+  "custom_instructions_or_memory": "Custom instructions and conversation memory were active.",
+  "report": "review-report.md",
+  "sources": [
+    {
+      "id": "plick2017",
+      "title": "A New Constraint on Perfect Cuboids",
+      "authors": "Thomas A. Plick",
+      "year": 2017,
+      "url": "https://math.colgate.edu/~integers/r3/r3.pdf",
+      "urldate": "2027-01-01",
+      "venue": "INTEGERS 17, A3",
+      "used_for": "Theorem 1 and its positive-integer hypotheses"
+    },
+    {
+      "id": "kong2026",
+      "title": "An explicit 2-Selmer presentation for Euler-brick face curves, with a determinant criterion",
+      "authors": "Richard Kong",
+      "year": 2026,
+      "url": "https://zenodo.org/records/25798171",
+      "urldate": "2027-01-01",
+      "used_for": "Record and abstract only; version DOI 10.5281/zenodo.25798171"
+    },
+    {
+      "id": "perfectcuboid2027",
+      "title": "PerfectCuboid",
+      "authors": "PerfectCuboid contributors",
+      "year": 2027,
+      "url": "https://github.com/AtmanInfinity/PerfectCuboid",
+      "urldate": "2027-01-01",
+      "version": "f9fe8a9ebd90d51c7cfc67963c3ad09f843dd3f3 and supplied incremental bundles through 045788d29b0bed80af74dc600562622aeec28d48",
+      "used_for": "R-053, R-054, repository conventions and executable checks"
+    },
+    {
+      "id": "pari2027",
+      "title": "PARI/GP",
+      "authors": "PARI/GP development team",
+      "year": 2027,
+      "url": "https://pari.math.u-bordeaux.fr/",
+      "urldate": "2027-01-01",
+      "version": "2.19.1",
+      "used_for": "Local version and point arithmetic via cypari2 2.2.9"
+    },
+    {
+      "id": "lean2027",
+      "title": "Lean 4",
+      "authors": "Lean contributors",
+      "year": 2027,
+      "url": "https://github.com/leanprover/lean4/releases/tag/v4.37.0",
+      "urldate": "2027-01-01",
+      "version": "4.37.0",
+      "used_for": "Compiled Div25 and checked printed axioms"
+    },
+    {
+      "id": "mathlib2027",
+      "title": "Mathlib",
+      "authors": "Mathlib contributors",
+      "year": 2027,
+      "url": "https://github.com/leanprover-community/mathlib4",
+      "urldate": "2027-01-01",
+      "version": "863b4fa6ef1ceaa4cc239a10006b71955bb73dcd",
+      "used_for": "Pinned Lean imports and verified Git tree"
+    },
+    {
+      "id": "python2027",
+      "title": "Python and pinned verification packages",
+      "authors": "Python Software Foundation and package maintainers",
+      "year": 2027,
+      "venue": "Repository tools/requirements.txt and local installed package metadata",
+      "version": "Python 3.13.5; versions enumerated in the report",
+      "used_for": "Local test and schema tool versions"
+    }
+  ],
+  "verdicts": [
+    {
+      "id": "R-053",
+      "verdict": "confirmed",
+      "method": "Read Plick Theorem 1 and compiled the Lean theorem with pinned toolchain and Mathlib.",
+      "evidence": [
+        "lean/PerfectCuboid/Div25.lean:244-254",
+        "review-report.md"
+      ],
+      "prior_work": [
+        "plick2017"
+      ],
+      "notes": "Printed axioms propext, Classical.choice, Quot.sound. The formal statement allows zero."
+    },
+    {
+      "id": "R-054",
+      "verdict": "disputed",
+      "method": "Independently counted unions and overlaps, reran all covering rows and selected t2 and cross rows, and checked local-set records.",
+      "evidence": [
+        "tests/test_r054_counts.py:38-91",
+        "review-report.md",
+        "evidence/counts.json",
+        "evidence/gate-summary.txt"
+      ],
+      "prior_work": [],
+      "notes": "Counts agree. The local-set record for (197,94,X_muv) was missing at the reviewed head. Independent local checks support the exclusion. Full recomputation of all t2, cross and L-value rows was not performed."
+    }
+  ]
+}

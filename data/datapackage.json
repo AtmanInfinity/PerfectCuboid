@@ -31943,6 +31943,26 @@
           "p"
         ]
       }
+    },
+    {
+      "name": "covering_qc_localsets_c31i_m151_200",
+      "type": "file",
+      "path": "census/covering_qc_localsets_c31i_m151_200.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Cycle 31: bad-prime local-set checks on (197, 94, X_muv), the covering-QC exclusion of R-054 with 151 <= m <= 200: 26 rows, 0 outside, 0 errors."
+    },
+    {
+      "name": "covering_qc_q2_c31i_m151_200",
+      "type": "file",
+      "path": "census/covering_qc_q2_c31i_m151_200.jsonl",
+      "scheme": "file",
+      "format": "jsonl",
+      "mediatype": "application/jsonl",
+      "encoding": "utf-8",
+      "description": "Cycle 31: Claim E q = 2 check for (197, 94, X_muv): no unresolved, outside or failed cases."
     }
   ],
   "name": "perfect-cuboid-data",

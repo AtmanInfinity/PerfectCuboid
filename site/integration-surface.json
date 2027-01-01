@@ -22,17 +22,17 @@
     "okf_bundle_json": {
       "path": "site/okf/bundle.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/okf/bundle.json",
-      "sha256": "360b8ca54f2bd844459300ad66d866e5d9fb9eefef05cd686fbfc1cc5fda5b17"
+      "sha256": "f94718b7219e8d25b3d031565576ba21a6feebe86e446a2dccfa961c382d70c1"
     },
     "prov_graph": {
       "path": "site/provenance/prov.jsonld",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/provenance/prov.jsonld",
-      "sha256": "12817c907525c11edaeb7e646a414abeec9787c855be15c0187e0b9ab8a30d80"
+      "sha256": "84dd0555a4c587a39696b9497c81a352324a7ea80eed8d894cab7bbfb7544c8c"
     },
     "ro_crate": {
       "path": "site/ro-crate-metadata.json",
       "url": "https://atmaninfinity.github.io/PerfectCuboid/ro-crate-metadata.json",
-      "sha256": "f7f9b958c02e3708e7c06b40bced6eedf4afe626cb3afda4cc6340c2408a34cd"
+      "sha256": "57eb1a21ef254f4bb7ed19c07cf03d42faa404fbf673cd55b59d2264941c0121"
     },
     "codemeta": {
       "path": "codemeta.json",
@@ -312,8 +312,8 @@
   ],
   "datasets": {
     "datapackage_path": "data/datapackage.json",
-    "datapackage_sha256": "55cc41433de0ba6dfc718bcfa5542de8d4b45329a420501e53e3f62bb72fea37",
-    "count": 429,
+    "datapackage_sha256": "44dac2ca5f15e44f2f712330d03520ec035fbdde51a34d7e9d686ee4ece3d9db",
+    "count": 431,
     "resources": [
       {
         "name": "excluded_fibers_m101_150",
@@ -3317,12 +3317,26 @@
         "format": "csv",
         "sha256": "3fdc7152b9827753951c1fb353bbb7ae9a708f02c3c5c95292316d7622445db7",
         "description": "Cycle 31: rerun of the 2 proved cross QC exclusions of cross_qc_proved_c31d_m151_200.csv from their job rows and generators; same verdicts."
+      },
+      {
+        "name": "covering_qc_localsets_c31i_m151_200",
+        "path": "data/census/covering_qc_localsets_c31i_m151_200.jsonl",
+        "format": "jsonl",
+        "sha256": "516ae4f9376df2b39b432f94d506018d60e09d33921aa79ef23ad38b65423510",
+        "description": "Cycle 31: bad-prime local-set checks on (197, 94, X_muv), the covering-QC exclusion of R-054 with 151 <= m <= 200: 26 rows, 0 outside, 0 errors."
+      },
+      {
+        "name": "covering_qc_q2_c31i_m151_200",
+        "path": "data/census/covering_qc_q2_c31i_m151_200.jsonl",
+        "format": "jsonl",
+        "sha256": "94f74f7bc435724e72612668984f60c62af0d8fdaabbf11d1b1d55ecbb3da28e",
+        "description": "Cycle 31: Claim E q = 2 check for (197, 94, X_muv): no unresolved, outside or failed cases."
       }
     ]
   },
   "ledger_summary": {
     "path": "results/ledger.json",
-    "sha256": "77e52b67dca8dc16a8db380fc4059cf74fdc9080d9a136aac6669e0ade94baa6",
+    "sha256": "844942941976bf2cf24ffdb0728cb4d8395d290918de3cd1b625aac9187925ac",
     "total_results": 54,
     "latest_id": "R-054",
     "by_status": {
