@@ -6,10 +6,13 @@ authors:
 repository-code: "https://github.com/AtmanInfinity/PerfectCuboid"
 url: "https://atmaninfinity.github.io/PerfectCuboid/"
 license: Apache-2.0
-version: "v0.9.0"
-date-released: "2026-12-31"
+version: "v0.10.0"
+date-released: "2027-01-01"
 doi: "10.5281/zenodo.25508225"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25859417"
+    description: "Version v0.10.0, archived on Zenodo"
   - type: doi
     value: "10.5281/zenodo.25823410"
     description: "Version v0.9.0, archived on Zenodo"

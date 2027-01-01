@@ -272,14 +272,15 @@ See [lean/README.md](lean/README.md) for details.
 
 See [CITATION.cff](CITATION.cff) and [codemeta.json](codemeta.json). To cite all versions, use
 [doi:10.5281/zenodo.25508225](https://doi.org/10.5281/zenodo.25508225), which always points to the
-newest release. The current release (`v0.9.0`) is archived at
-[doi:10.5281/zenodo.25823410](https://doi.org/10.5281/zenodo.25823410).
+newest release. The current release (`v0.10.0`) is archived at
+[doi:10.5281/zenodo.25859417](https://doi.org/10.5281/zenodo.25859417).
 
 <details>
-<summary>Archive of previous release DOIs (v0.1.0 – v0.8.0)</summary>
+<summary>Archive of previous release DOIs (v0.1.0 – v0.9.0)</summary>
 
 | Release | Zenodo DOI |
 | --- | --- |
+| `v0.9.0` | [doi:10.5281/zenodo.25823410](https://doi.org/10.5281/zenodo.25823410) |
 | `v0.8.0` | [doi:10.5281/zenodo.25692165](https://doi.org/10.5281/zenodo.25692165) |
 | `v0.7.0` | [doi:10.5281/zenodo.25677124](https://doi.org/10.5281/zenodo.25677124) |
 | `v0.6.0` | [doi:10.5281/zenodo.25673014](https://doi.org/10.5281/zenodo.25673014) |
