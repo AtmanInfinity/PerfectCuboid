@@ -160,3 +160,8 @@ and the review or note that uses it. Sources go in `references.bib`.
 - Searched: OpenAlex, works of 2026 newest first, five wordings ("perfect cuboid"; "Euler brick" with elliptic, Chabauty, fiber or fibre; "perfect Euler brick"; "rational cuboid" with elliptic, descent or Chabauty; perfect box or perfect cuboid with census, fiber, fibre or master tuple), 87 works.
 - New since the review of R-049 to R-051 (same day): nothing.
 - Verdict: R-052 extension. Used in `2026-12-30-novelty-review-r052.md`.
+
+## 2027-01-01 — Novelty review of R-054
+- Searched: OpenAlex, works of 2026 newest first, the five wordings of the R-052 review (87 works); arXiv, bioRxiv and alphaXiv through alphaXiv's search, "perfect cuboid" and "Euler brick" from 2026-12-29 (one work).
+- New since the R-052 review: Kong (Zenodo 2026-12-30, doi:10.5281/zenodo.25798170; a 2-Selmer determinant test for Euler-brick face curves, face ratios rather than fibers, no fiber of R-054 excluded); an alphaXiv note of 2026-12-30 on Euler-brick completions of Pythagorean faces (no perfect cuboid fiber).
+- Verdict: R-054 extension. Used in `2027-01-01-novelty-review-r054.md`.

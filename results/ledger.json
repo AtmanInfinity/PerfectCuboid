@@ -1,7 +1,7 @@
 {
   "program": "PerfectCuboid",
   "schema": "schemas/result.schema.json",
-  "updated": "2026-12-28",
+  "updated": "2027-01-01",
   "results": [
     {
       "id": "R-001",
@@ -6282,6 +6282,391 @@
           "outcome": "confirmed"
         }
       ]
+    },
+    {
+      "id": "R-054",
+      "title": "117 fibers with 101 <= m <= 300 excluded in Cycle 31 by proved QC and certified L-values",
+      "statement": "Of the 222 fibers (m, n) with 101 <= m <= 300 that were open after R-052 (data/census/jobs/undecided_after_r052_m*.csv), 117 are excluded by committed Cycle 31 rows: 29 with 101 <= m <= 200 and 88 with 201 <= m <= 300. Proved t2 QC (src/t2_qc_proved.py, data/census/t2_qc_proved_c31*.csv) excludes 42, proved cross QC (src/cross_qc_proved.py, data/census/cross_qc_proved_c31*.csv) excludes 42, proved covering-curve QC (src/covering_qc_proved.py, data/census/covering_qc_proved_c31*.csv) excludes 13, and certified L-values (src/lcert, data/lvalues/lcert*_c31*.csv) settle 22: 16 by L(E_VW, 1) != 0, 3 by L(E_UV, 1) != 0 and 3 on covering curves; two fibers are settled by two of these. Every excluding QC row has a proved root count and no Mordell-Weil sieve survivor (final_surv = 0), each covering exclusion has other_classes = 0 in the covering census, and the bad-prime local sets and the q = 2 check of each covering family are recorded (covering_qc_localsets_c31*.jsonl, covering_qc_q2_c31*.jsonl). Generators used (data/census/generators_c31*.csv, extra_generators_c31d_*.csv) were found by PARI's ellrank, the project's clean-room C4 descent, ratpoints on 2-covers or 2-isogeny quartics, or 4-descent through the Magma calculator; each is checked on its curve, shown to have infinite order and saturated in PARI before use, so neither Magma nor GRH enters the result. After R-054, 105 of the 18,281 fibers with 2 <= m <= 300 are open: 12 with 101 <= m <= 200 and 93 with 201 <= m <= 300 (data/census/open_fibers_m*.csv).",
+      "plain": "Four methods already used in the project rule out 117 more bins in Cycle 31, leaving 105 of the 16,241 bins with 101 ≤ m ≤ 300 open.",
+      "status": "COMPUTATIONAL",
+      "novelty": "extension",
+      "sources": [
+        "Bianchi (2020), p-adic sigma functions and heights on bielliptic curves [bianchi2020]",
+        "Bruin, Stoll (2010), the Mordell-Weil sieve [bruinstoll2010]",
+        "Cremona, Fisher, O'Neil, Simon, Stoll (2008, 2015), explicit n-descent [cfoss2008], [cfoss2015]",
+        "Bosma, Cannon, Playoust (1997), Magma (point search only) [bosma1997]"
+      ],
+      "depends_on": [
+        {
+          "ref": "R-049",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "R-048",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "R-051",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "docs/math/covering-qc-root-counts.md",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "docs/math/certified-l-values.md",
+          "status": "COMPUTATIONAL"
+        },
+        {
+          "ref": "docs/math/covering-exclusions.md",
+          "status": "PROVED-PREPRINT"
+        },
+        {
+          "ref": "bianchi2020 (Thm 6.1, Rem. 6.2)",
+          "status": "PROVED-PEER"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_localsets_c31a_m201_250.jsonl",
+          "sha256": "7a1d4c838afa16bf66608d8c740941964899c50f5d899cda52fd766574e8e01d"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_localsets_c31c_m251_300.jsonl",
+          "sha256": "3303199cfa75de4e5eefc38d592788170caec7be7984a3b616d06460e9d585ce"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_localsets_c31e_m251_300.jsonl",
+          "sha256": "98fbf621db993a8a809be6ebba06707db64a1560bbbd0ab1be7872bcd86b346d"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_c31a_m201_250.csv",
+          "sha256": "cc898f86eceeae86130feaaf276b76459ed7538fe9074efcf2ed4bd3742d8c74"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_c31c_m251_300.csv",
+          "sha256": "aae0b8ed7f25c05f0f2bd298f98121ea875d2bd8087f8416d8ecdd355e6c6c3a"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_c31e_m251_300.csv",
+          "sha256": "7a20d2b2209498ed003eef474e0a6875c8f14346a199ee6f5089fa07b5ec139f"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_proved_c31i_m151_200.csv",
+          "sha256": "6ebfdbe4dca4c1b3f1fab2e32becedbc372bd63a0d23df8449c8ba350226d95a"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_q2_c31a_m201_250.jsonl",
+          "sha256": "d1b44cf4df2cfd39030991d78e260a6c1927dc2d96f1a91457b6af71e78ebded"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_q2_c31c_m251_300.jsonl",
+          "sha256": "ef3a33c1ec4b7dfed51055eae5358e8a0cd3c6390c6dba55c1763b6e9afa6073"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/covering_qc_q2_c31e_m251_300.jsonl",
+          "sha256": "f5ca26330e16acedb6d7c9fc4de0f000b525ae822d069ad65aef9b4134f563cc"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/cross_qc_c31_3h_m251_290.csv",
+          "sha256": "5102e5dc7372cb37d51cc79507f7a50936427c999efd28cd81a5f57fde07af08"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/cross_qc_c31_e3_m101_200.csv",
+          "sha256": "a7a9c3935e1a7dc45d83aa24b580a83ea20107bdf73e45a759ba73d9bd54f917"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/cross_qc_c31_e3_m251_290.csv",
+          "sha256": "2647ea7898da9e71626472ed0419b785c7dadc0565423f768c94504fd23a452a"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/cross_qc_c31_e3_m291_300.csv",
+          "sha256": "402274b0a2566df041068ff431a14494e3bdd60885a10e29902f07e43965d03e"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/cross_qc_c31_retry_m101_250.csv",
+          "sha256": "c0a9f834dac62dd8d8754906dfdb38f32d1cb9c2b1d9cf06fb299a6b43706843"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/cross_qc_c31d_m151_200.csv",
+          "sha256": "59b76d22b3d014dcf843bd27936283259d30459208ab5686a34ab96ac11722a1"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/cross_qc_c31d_m251_300.csv",
+          "sha256": "6f06b8c3466ec9c747deab15fbc2570867f6d6c87b7f726e7eff28a9d99e0c6e"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/cross_qc_c31e_m251_300.csv",
+          "sha256": "f045b9e82f38b611eb19d3ce208698402179f18449190984af93ad105a02d0b2"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/cross_qc_c31h_m101_200.csv",
+          "sha256": "3df8635acc037d3d5f6b5663d498aaeb450f943ee5e0ed92c52009ef16e4af43"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/cross_qc_proved_c31_m101_150.csv",
+          "sha256": "a124420c62f952e4698e6f5c2ae7237216fcc9402d63c822ee5179c41667caff"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/cross_qc_proved_c31_m151_250.csv",
+          "sha256": "235e125b8da5f83db71f06f4ad1fc372f85a4c43f21304f8c18d47eaa6cb8012"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/cross_qc_proved_c31_m251_300.csv",
+          "sha256": "6c8b5ae320791716747615440fbf4b9f3fc3edbeb65b2d295fd5ca142605ed31"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/cross_qc_proved_c31d_m151_200.csv",
+          "sha256": "045e7a86c823cda717c26aa2c6d40099b3f13f9c4330bdd14e70fc2f1ef8de9e"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/cross_qc_proved_c31d_m251_300.csv",
+          "sha256": "aeff0b6bf39319d8e740718b9b6cfc1622e328096a2176f08d6adc98074c586b"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/cross_qc_proved_c31e_m251_300.csv",
+          "sha256": "6d9750258ccc4f8bf24559562ee7457a47f543864a2fdd8ecfd0605ed38d29b8"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/cross_qc_proved_c31f_m101_200.csv",
+          "sha256": "72db905880caa8779b3e871d48aa2cf30c248b1a77abbcf747e75d5539b18717"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/cross_qc_proved_c31h_m101_200.csv",
+          "sha256": "3d09434b5b84728a40e2c3352c8160796f9c8f0f39fa3439329d774ac2e834b4"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/cross_target_sample_c31d_m151_200.jsonl",
+          "sha256": "7327eedc53dc5eed7d9e65f60422a7bba9cbce16d86393c0d849ef175c0c997c"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/cross_target_sample_c31d_m251_300.jsonl",
+          "sha256": "1bcf0affa3808d7789a2de068844066c2289ba742003c121d6527152cf502ddc"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/cross_target_sample_c31e_m251_300.jsonl",
+          "sha256": "172defd7155638299e4acb9868d28e59221e037814d2720dd038fa2d20558742"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/extra_generators_c31d_m151_200.csv",
+          "sha256": "857583614b87de51020f859b6a5401db8cc83fbb4c37bf61859b13cf0ecd9e7e"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/extra_generators_c31d_m251_300.csv",
+          "sha256": "30c1b1755ba64e2051eed0af4b42512ae554d36dc8d3648ff6cec05bc506b489"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/generators_c31a_m201_250.csv",
+          "sha256": "01730f304751fda4b7adaa71f494d0cf2d831d8e26ecd0db85c0d923d937f968"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/generators_c31c_m251_300.csv",
+          "sha256": "f6f36cdbc99ea9ee72569d70335c3f7fcaf3f212199e38f14d246b9b987d35ae"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/generators_c31d_m101_200.csv",
+          "sha256": "588557b7d57b31dd6a0cd29d67ae60c5405a922c5a21afa9952e5b9ed3445a45"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/generators_c31e_m251_300.csv",
+          "sha256": "88b70768bea34d75b45437d70184ecc371a1f7a21e2ea84ad39cdebbff855907"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/generators_c31h_m101_200.csv",
+          "sha256": "488cd2034c0017ac3e80d0560251c53ddfd78e39c7c04652b085ee116506a61e"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/t2_qc_c31_m251_300.csv",
+          "sha256": "cd7559c999382dbf4b3b3560a4ded8f1f80192dac84f8cc118e6903a1712f548"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/t2_qc_c31c_m251_300.csv",
+          "sha256": "1cf2860f3643baa11336bb4a31b6e90cb01dd5a08b73d15169ce57661f030199"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/t2_qc_c31d_m101_200.csv",
+          "sha256": "95bca976ee608e62fcf9bfe37639156ee741a0d8bf85194aacf01cbc84363643"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/t2_qc_c31d_m151_200.csv",
+          "sha256": "8575f377d63f15bc41ddafda7ca33bccdc93fb5e5fa6e0023df0aaca284a7cc8"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/t2_qc_c31d_m251_300.csv",
+          "sha256": "1d1a97f8fed843a78c533dfe23324df6e9b352944b457810f06d0d580105d08f"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/t2_qc_c31e_m276_300.csv",
+          "sha256": "42c09ad187551cc8499c61d289151c1ee7f72dc9a86e978c51f9d124a35d8a1e"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/t2_qc_c31g_m201_250.csv",
+          "sha256": "c985d8bc41fa34193f56fe7f94a9bccdb975c66fd2efcef064752e28bca7a6fb"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/t2_qc_c31h_m101_200.csv",
+          "sha256": "d1837c67cbb58385282389939b45a41dc666449a218e4e1a6c895a000b5c0499"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/t2_qc_proved_c31_m251_300.csv",
+          "sha256": "c630b26748f91546f1d3d137e626797638db717f3e3bffeb606c5a4bd94ceb35"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/t2_qc_proved_c31c_m251_300.csv",
+          "sha256": "8dcf5ef6214a4810955ac245552b7ee47330c7b89451261e8f4ae7a6ff994a29"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/t2_qc_proved_c31d_m101_200.csv",
+          "sha256": "8dfb0b5a417220365c706f92c8b61a71dc9a2c6f56d002ce2eaf9e178bf6352f"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/t2_qc_proved_c31d_m151_200.csv",
+          "sha256": "e6df49837df566e9c787b21e6301fc1eb4fa1af209ec770413bd22ea2053872f"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/t2_qc_proved_c31d_m251_300.csv",
+          "sha256": "5e265b4948cccea0d5ef2a26894208f76aee4e2b98e37c8d080137978b93579b"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/t2_qc_proved_c31e_m251_300.csv",
+          "sha256": "c55b50c15709934e06414b835d494ceb8e6c0fae2330baa888406b39e4949895"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/t2_qc_proved_c31g_m201_250.csv",
+          "sha256": "6d033f61327eb8e04b15358c787e90de8b34508bf37e92cf636ec85ee06e28a3"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/t2_qc_proved_c31h_m101_200.csv",
+          "sha256": "95584beb9f7bd4d080710aeeaf7804c8b02b96e147484082b81b1687a08adee3"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/t2_qc_proved_not_excluded_c31c_m251_300.csv",
+          "sha256": "281dfa1acbbcd98ea7e01affbb74ea6b41e2ce6b24322c767d2f971d5a3eb7a1"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/t2_target_sample_c31_m251_300.jsonl",
+          "sha256": "28cbbaf4d744a288735e27c299c4d4908663a1c06aa371a244d9d4d652787ffb"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/t2_target_sample_c31c_m251_300.jsonl",
+          "sha256": "bb0b2e24bf93eb049cce9050f72a5d543acca14871ef83f4be00d94a17d8b576"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/t2_target_sample_c31d_m151_200.jsonl",
+          "sha256": "1b1cce5e71f462ba07c57c77bac5b0f59889cbb1202ea3a216de4dfdb628d213"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/t2_target_sample_c31d_m251_300.jsonl",
+          "sha256": "bfbb92274368b391340b80aa4b521cf75fab31ccd9ad5fee2cfedfe93b9dbc3b"
+        },
+        {
+          "kind": "data",
+          "path": "data/lvalues/lcert_c31_crosscheck_m251_300.csv",
+          "sha256": "dac171c3f9bee425e45cb0a4f56756d947dc03013d66fdc79085fc0578be5aef"
+        },
+        {
+          "kind": "data",
+          "path": "data/lvalues/lcert_c31_m251_300.csv",
+          "sha256": "4db814b5c2989fbc27c1386c066f26e17bd5e40f073605d77018d336adaeab04"
+        },
+        {
+          "kind": "data",
+          "path": "data/lvalues/lcert_c31b_crosscheck_m251_300.csv",
+          "sha256": "629296912ec0adbe3c66b42c861167ced439eb8db062a8096ee61c2fadbeaa3b"
+        },
+        {
+          "kind": "data",
+          "path": "data/lvalues/lcert_c31b_m251_300.csv",
+          "sha256": "cd95910224f4ab589ad56fd16db936fbe5be3685ab99f0debc2a6d826bd47174"
+        },
+        {
+          "kind": "data",
+          "path": "data/lvalues/lcert_c31d_m151_200.csv",
+          "sha256": "dd45f712615a6d7c7540f42c53dc28eeb776787189999090c2a35dd0aee2a065"
+        },
+        {
+          "kind": "data",
+          "path": "data/lvalues/lcert_vw_c31_m151_250.csv",
+          "sha256": "4f59d1a890e63a9921afc0ed4d4c2d66476a0613dc39a21dbd1eb98c5ceb83ce"
+        },
+        {
+          "kind": "script",
+          "path": "tests/test_r054_counts.py",
+          "sha256": "a0b06bda3157dca06eec1e735c7b0295020f162e515796523c14b903aab7c45b"
+        }
+      ],
+      "produced_by": [
+        "Claude (Anthropic), model Claude Opus 5.5 (claude-opus-5-5), Cycle 31 reconciliation of 2026-12-31 to 2027-01-01: gating, proved reruns, the certified L-value extension to 8e9 terms and the record",
+        "ChatGPT (OpenAI), model 6 Luna, reasoning Extra High: generator searches and the certified-sum extension",
+        "Google Antigravity, model orchestrator-gemini-neon (Gemini): generator searches, clean-room C4 to C8 descent and proved QC runs",
+        "Claude Duet (Anthropic), model Claude Opus 5.5 (claude-opus-5-5): proved cross and t2 QC runs"
+      ],
+      "first_cycle": 31,
+      "updated": "2027-01-01",
+      "novelty_review": {
+        "path": "reports/literature/2027-01-01-novelty-review-r054.md",
+        "date": "2027-01-01",
+        "verdict": "extension"
+      },
+      "scope_note": "Per-fiber exclusions with m > 100 were not found in the literature searched (reports/literature/2027-01-01-novelty-review-r054.md); no priority is claimed. Methods are known [bianchi2020], [bruinstoll2010]; Magma is cited for the point search only [bosma1997]. An independent replay of the 117 rows is pending."
     }
   ]
 }
