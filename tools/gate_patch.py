@@ -34,7 +34,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 # Terms of outside coordination channels, kept in pieces so this file does not trip the same check.
-_TERMS = ["message" + "-board", "read" + "mark", "board" + "-posts", r"drive" + r"\.google", "DIG" + "EST-"]
+_TERMS = ["message" + "-board", "read" + "mark", "board" + "-posts", r"drive" + r"\.google", "google" + r"\s+drive", "DIG" + "EST-"]
 OUTSIDE = re.compile("|".join(_TERMS), re.IGNORECASE)
 
 
