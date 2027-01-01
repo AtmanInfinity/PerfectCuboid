@@ -24,3 +24,28 @@ Each rule below comes from effort that a cheaper check would have saved.
 6. **Memory before Heegner points.** `ellheegner` keeps its coefficient table in memory; it overflowed a
    3 GB stack at conductor about 5 · 10¹⁴ (and `ellheegnertwist` 8 GB). Its memory grows roughly with
    √N, so it is out of reach for conductors near 10¹⁸ on one machine.
+
+## Running the search
+
+These rules come from the same night's runs, reported by each agent that ran them.
+
+7. **Raise limits only after triage.** Twelve eclib searches at second-descent limit 14 timed out
+   on curves that the checks above would have set aside; triage the whole class before raising any
+   limit.
+8. **Keep every raw log, and read it even when the run times out.** `mwrank` prints each point of
+   infinite order it finds (`Curve E Point [...]`, on its own model `[0, c, 0, d, 0]`) long before its
+   final `Generator` lines; on four curves a run timed out after printing such points. Parse those
+   lines and move them to the minimal model ([`tools/intake_points.py`](../../tools/intake_points.py)).
+9. **Check independence before saturation.** Two points with height ratio 1.000000 (a height-matrix
+   determinant near 10⁻³⁶) overflowed PARI in `ellsaturation`; check `matdet(ellheightmatrix)` first.
+10. **Resume by content, not by position.** Callers listed the same candidates in different orders,
+    so resuming by index skipped or repeated work. Key each finished item by a fingerprint of its input
+    (the quartic's coefficients), and check known anchors when resuming.
+11. **Cache with complete keys.** Cached generators and proved residue disks matched exactly on fixed
+    controls and were much faster warm, but a cache is safe only when its key holds every input and
+    the precision, and its lifetime is bounded.
+12. **Stop processes by number.** `pkill -f` inside a shell command whose own text contains the
+    pattern matches itself; record process ids and stop them by id.
+13. **Cap each job's memory and keep jobs apart.** On 2027-01-01 one job's memory growth ended every
+    search that shared its session. Give each long job its own process with a memory cap
+    (`ulimit -v`) sized to the machine, so one overflow cannot end the others.
