@@ -2045,6 +2045,30 @@
       "pc:sha256": "268a7d17024281b8d7b2628148bd184be5eab51d18dd4c0fda567867cefa5455"
     },
     {
+      "@id": "pc:file/data/census/jobs/rerun_c31_covering_jobs_m151_300.csv",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/census/jobs/rerun_c31_covering_jobs_m151_300.csv",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/rerun_c31_covering_jobs_m151_300.csv",
+      "pc:sha256": "52d65f616e747555156f9d6e543dde1b726ef224c38f2745ce6142c55641bba3"
+    },
+    {
+      "@id": "pc:file/data/census/jobs/rerun_c31_covering_m151_300.csv",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/census/jobs/rerun_c31_covering_m151_300.csv",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/rerun_c31_covering_m151_300.csv",
+      "pc:sha256": "d72917b2f4479c621476e9c93a6d37e2b043e2c121836c37e0af95f6f495c25f"
+    },
+    {
+      "@id": "pc:file/data/census/jobs/rerun_c31_extra_generators_m101_200.csv",
+      "@type": "prov:Entity",
+      "rdfs:label": "data/census/jobs/rerun_c31_extra_generators_m101_200.csv",
+      "pc:kind": "data",
+      "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/rerun_c31_extra_generators_m101_200.csv",
+      "pc:sha256": "413f834897678a8f1faf743495c5571aafac5de580181287c0ce9d29dce8b316"
+    },
+    {
       "@id": "pc:file/data/census/jobs/undecided_after_e3_m2_100.csv",
       "@type": "prov:Entity",
       "rdfs:label": "data/census/jobs/undecided_after_e3_m2_100.csv",
@@ -3562,7 +3586,7 @@
       "rdfs:label": "reports/literature/2027-01-01-novelty-review-r054.md",
       "pc:kind": "novelty-review",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/reports/literature/2027-01-01-novelty-review-r054.md",
-      "pc:sha256": "b411862e25273e8519691e6e19383d09d96ef6bc1866c194861ff54621c5ff3b"
+      "pc:sha256": "2349e6aea0d72ac1420eded4bab839857588950badaeeacf86d4060b0f4fea54"
     },
     {
       "@id": "pc:file/reports/reviews/2026-12-17-chatgpt-abc-and-descent/descent/screen_full_m101_150_certificates.json",
@@ -4402,7 +4426,7 @@
       "rdfs:label": "tests/test_r054_counts.py",
       "pc:kind": "script",
       "schema:url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/tests/test_r054_counts.py",
-      "pc:sha256": "a0b06bda3157dca06eec1e735c7b0295020f162e515796523c14b903aab7c45b"
+      "pc:sha256": "82aa610bfb4028687fd7e6da502cf424f03de5c7d368a41813e994d274ce7fb6"
     },
     {
       "@id": "pc:file/tests/test_t2_qc_series.py",
@@ -6053,6 +6077,9 @@
         "pc:file/data/lvalues/lcert_c31d_m151_200.csv",
         "pc:file/data/lvalues/lcert_vw_c31_m151_250.csv",
         "pc:file/tests/test_r054_counts.py",
+        "pc:file/data/census/jobs/rerun_c31_covering_jobs_m151_300.csv",
+        "pc:file/data/census/jobs/rerun_c31_covering_m151_300.csv",
+        "pc:file/data/census/jobs/rerun_c31_extra_generators_m101_200.csv",
         "pc:result/R-049",
         "pc:result/R-048",
         "pc:result/R-051"
@@ -9069,7 +9096,10 @@
         "pc:file/data/lvalues/lcert_c31b_m251_300.csv",
         "pc:file/data/lvalues/lcert_c31d_m151_200.csv",
         "pc:file/data/lvalues/lcert_vw_c31_m151_250.csv",
-        "pc:file/tests/test_r054_counts.py"
+        "pc:file/tests/test_r054_counts.py",
+        "pc:file/data/census/jobs/rerun_c31_covering_jobs_m151_300.csv",
+        "pc:file/data/census/jobs/rerun_c31_covering_m151_300.csv",
+        "pc:file/data/census/jobs/rerun_c31_extra_generators_m101_200.csv"
       ]
     }
   ]

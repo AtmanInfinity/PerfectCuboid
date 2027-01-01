@@ -80,3 +80,12 @@ def test_r054_covering_rows_need_no_other_class():
             if "other_classes" in r:
                 census[(int(r["m"]), int(r["n"]))] = r["other_classes"]
     assert all(census.get(k) == "0" for k in cov), sorted(k for k in cov if census.get(k) != "0")
+
+
+def test_r054_covering_rerun_from_committed_rows():
+    rerun = _rows(CENSUS / "jobs/rerun_c31_covering_m151_300.csv")
+    assert all(r["excluded"] == "True" and r["final_surv"] == "0" for r in rerun)
+    cov = set()
+    for path in CENSUS.glob("covering_qc_proved_c31*.csv"):
+        cov |= {(int(r["m"]), int(r["n"])) for r in _rows(path) if r["excluded"] == "True"}
+    assert _keys(rerun) == cov and len(cov) == 13

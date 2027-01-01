@@ -6286,7 +6286,7 @@
     {
       "id": "R-054",
       "title": "117 fibers with 101 <= m <= 300 excluded in Cycle 31 by proved QC and certified L-values",
-      "statement": "Of the 222 fibers (m, n) with 101 <= m <= 300 that were open after R-052 (data/census/jobs/undecided_after_r052_m*.csv), 117 are excluded by committed Cycle 31 rows: 29 with 101 <= m <= 200 and 88 with 201 <= m <= 300. Proved t2 QC (src/t2_qc_proved.py, data/census/t2_qc_proved_c31*.csv) excludes 42, proved cross QC (src/cross_qc_proved.py, data/census/cross_qc_proved_c31*.csv) excludes 42, proved covering-curve QC (src/covering_qc_proved.py, data/census/covering_qc_proved_c31*.csv) excludes 13, and certified L-values (src/lcert, data/lvalues/lcert*_c31*.csv) settle 22: 16 by L(E_VW, 1) != 0, 3 by L(E_UV, 1) != 0 and 3 on covering curves; two fibers are settled by two of these. Every excluding QC row has a proved root count and no Mordell-Weil sieve survivor (final_surv = 0), each covering exclusion has other_classes = 0 in the covering census, and the bad-prime local sets and the q = 2 check of each covering family are recorded (covering_qc_localsets_c31*.jsonl, covering_qc_q2_c31*.jsonl). Generators used (data/census/generators_c31*.csv, extra_generators_c31d_*.csv) were found by PARI's ellrank, the project's clean-room C4 descent, ratpoints on 2-covers or 2-isogeny quartics, or 4-descent through the Magma calculator; each is checked on its curve, shown to have infinite order and saturated in PARI before use, so neither Magma nor GRH enters the result. After R-054, 105 of the 18,281 fibers with 2 <= m <= 300 are open: 12 with 101 <= m <= 200 and 93 with 201 <= m <= 300 (data/census/open_fibers_m*.csv).",
+      "statement": "Of the 222 fibers (m, n) with 101 <= m <= 300 that were open after R-052 (data/census/jobs/undecided_after_r052_m*.csv), 117 are excluded by committed Cycle 31 rows: 29 with 101 <= m <= 200 and 88 with 201 <= m <= 300. Proved t2 QC (src/t2_qc_proved.py, data/census/t2_qc_proved_c31*.csv) excludes 42, proved cross QC (src/cross_qc_proved.py, data/census/cross_qc_proved_c31*.csv) excludes 42, proved covering-curve QC (src/covering_qc_proved.py, data/census/covering_qc_proved_c31*.csv) excludes 13, and certified L-values (src/lcert, data/lvalues/lcert*_c31*.csv) settle 22: 16 by L(E_VW, 1) != 0, 3 by L(E_UV, 1) != 0 and 3 on covering curves; two fibers are settled by two of these. Every excluding QC row has a proved root count and no Mordell-Weil sieve survivor (final_surv = 0), each covering exclusion has other_classes = 0 in the covering census, and the bad-prime local sets and the q = 2 check of each covering family are recorded (covering_qc_localsets_c31*.jsonl, covering_qc_q2_c31*.jsonl); all 13 covering exclusions were rerun from committed job rows and generators alone with the same verdicts (data/census/jobs/rerun_c31_covering_m151_300.csv). Generators used (data/census/generators_c31*.csv, extra_generators_c31d_*.csv) were found by PARI's ellrank, the project's clean-room C4 descent, ratpoints on 2-covers or 2-isogeny quartics, or 4-descent through the Magma calculator; each is checked on its curve, shown to have infinite order and saturated in PARI before use, so neither Magma nor GRH enters the result. After R-054, 105 of the 18,281 fibers with 2 <= m <= 300 are open: 12 with 101 <= m <= 200 and 93 with 201 <= m <= 300 (data/census/open_fibers_m*.csv).",
       "plain": "Four methods already used in the project rule out 117 more bins in Cycle 31, leaving 105 of the 16,241 bins with 101 ≤ m ≤ 300 open.",
       "status": "COMPUTATIONAL",
       "novelty": "extension",
@@ -6650,7 +6650,22 @@
         {
           "kind": "script",
           "path": "tests/test_r054_counts.py",
-          "sha256": "a0b06bda3157dca06eec1e735c7b0295020f162e515796523c14b903aab7c45b"
+          "sha256": "82aa610bfb4028687fd7e6da502cf424f03de5c7d368a41813e994d274ce7fb6"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/jobs/rerun_c31_covering_jobs_m151_300.csv",
+          "sha256": "52d65f616e747555156f9d6e543dde1b726ef224c38f2745ce6142c55641bba3"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/jobs/rerun_c31_covering_m151_300.csv",
+          "sha256": "d72917b2f4479c621476e9c93a6d37e2b043e2c121836c37e0af95f6f495c25f"
+        },
+        {
+          "kind": "data",
+          "path": "data/census/jobs/rerun_c31_extra_generators_m101_200.csv",
+          "sha256": "413f834897678a8f1faf743495c5571aafac5de580181287c0ce9d29dce8b316"
         }
       ],
       "produced_by": [

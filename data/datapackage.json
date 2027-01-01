@@ -31496,6 +31496,228 @@
           "title": "CC0 1.0 Universal (from v0.2.0; earlier releases: CC BY 4.0)"
         }
       ]
+    },
+    {
+      "name": "jobs_rerun_c31_covering_jobs_m151_300_csv",
+      "type": "table",
+      "path": "census/jobs/rerun_c31_covering_jobs_m151_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Cycle 31: the job rows (settings of each excluding row, sieve primes left to the default) from which the 13 covering-QC exclusions of R-054 were rerun.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "family",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "string"
+          },
+          {
+            "name": "prec",
+            "type": "string"
+          },
+          {
+            "name": "terms",
+            "type": "string"
+          },
+          {
+            "name": "sat_B",
+            "type": "string"
+          },
+          {
+            "name": "effort",
+            "type": "string"
+          },
+          {
+            "name": "ell_max",
+            "type": "string"
+          },
+          {
+            "name": "sieve_primes",
+            "type": "string"
+          },
+          {
+            "name": "excluded",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "family",
+          "p"
+        ]
+      }
+    },
+    {
+      "name": "jobs_rerun_c31_covering_m151_300_csv",
+      "type": "table",
+      "path": "census/jobs/rerun_c31_covering_m151_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Cycle 31: the rerun of the 13 covering-QC exclusions of R-054 from the job rows and committed generators alone; every row excluded with final_surv 0.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "family",
+            "type": "string"
+          },
+          {
+            "name": "p",
+            "type": "string"
+          },
+          {
+            "name": "prec",
+            "type": "string"
+          },
+          {
+            "name": "terms",
+            "type": "string"
+          },
+          {
+            "name": "sat_B",
+            "type": "string"
+          },
+          {
+            "name": "effort",
+            "type": "string"
+          },
+          {
+            "name": "ell_max",
+            "type": "string"
+          },
+          {
+            "name": "M1",
+            "type": "string"
+          },
+          {
+            "name": "M2",
+            "type": "string"
+          },
+          {
+            "name": "candidates_old",
+            "type": "string"
+          },
+          {
+            "name": "candidates",
+            "type": "string"
+          },
+          {
+            "name": "same_as_old",
+            "type": "string"
+          },
+          {
+            "name": "final_surv",
+            "type": "string"
+          },
+          {
+            "name": "seconds",
+            "type": "string"
+          },
+          {
+            "name": "excluded",
+            "type": "string"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n",
+          "family",
+          "p"
+        ]
+      }
+    },
+    {
+      "name": "jobs_rerun_c31_extra_generators_m101_200_csv",
+      "type": "table",
+      "path": "census/jobs/rerun_c31_extra_generators_m101_200.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Cycle 31: generators_c31h_m101_200.csv in the min_curve, x, y form that PC_EXTRA_GENERATORS reads, used to rerun (197, 94).",
+      "schema": {
+        "fields": [
+          {
+            "name": "min_curve",
+            "type": "string"
+          },
+          {
+            "name": "x",
+            "type": "string"
+          },
+          {
+            "name": "y",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "min_curve",
+          "x"
+        ]
+      }
     }
   ],
   "name": "perfect-cuboid-data",

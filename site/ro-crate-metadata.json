@@ -1358,6 +1358,15 @@
           "@id": "data/census/cross_target_sample_c31e_m251_300.jsonl"
         },
         {
+          "@id": "data/census/jobs/rerun_c31_covering_jobs_m151_300.csv"
+        },
+        {
+          "@id": "data/census/jobs/rerun_c31_covering_m151_300.csv"
+        },
+        {
+          "@id": "data/census/jobs/rerun_c31_extra_generators_m101_200.csv"
+        },
+        {
           "@id": "src/fiber_status.py"
         },
         {
@@ -1415,13 +1424,13 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "cd15e911ebf3442975e29306e0b1ed371180e7f9f1fe412e2d827594373f9fdb"
+      "sha256": "77e52b67dca8dc16a8db380fc4059cf74fdc9080d9a136aac6669e0ade94baa6"
     },
     {
       "@id": "data/datapackage.json",
       "@type": "File",
       "name": "Frictionless Data Package Descriptor",
-      "description": "Column schemas, keys, and constraints for 424 tabular datasets.",
+      "description": "Column schemas, keys, and constraints for 427 tabular datasets.",
       "encodingFormat": "application/json",
       "conformsTo": {
         "@id": "https://datapackage.org/"
@@ -1430,7 +1439,7 @@
       "license": {
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "sha256": "ca241a24fd7c0ae7d9dd59c790bc443e8d9192c0b2e2eae27fc2164b89d20ecd"
+      "sha256": "62f9d32a3243d3b5640037b2bcacb5a99e59d4c50a9aed959a83dda227d27a38"
     },
     {
       "@id": "site/provenance/prov.jsonld",
@@ -1445,7 +1454,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "13637e6ba929d8f8bb2449e132ab09321e2b29e32950169fc56afd6f9cd34dc6"
+      "sha256": "17504ded41bd9bae4c1b54dba47b0e24e1d06e8d910842d79a3f02f38b012f7f"
     },
     {
       "@id": "site/okf/bundle.json",
@@ -1457,7 +1466,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "sha256": "1efac4473cd6e82ce81afad3c8febf894275b56e8150e03407fa422b89a77ebe"
+      "sha256": "0c15709716f881d16b3275e1d6c4a2a04cb3ce7615416313f89f5cfe03cac8b7"
     },
     {
       "@id": "codemeta.json",
@@ -6585,6 +6594,42 @@
         "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "sha256": "172defd7155638299e4acb9868d28e59221e037814d2720dd038fa2d20558742"
+    },
+    {
+      "@id": "data/census/jobs/rerun_c31_covering_jobs_m151_300.csv",
+      "@type": "File",
+      "name": "jobs_rerun_c31_covering_jobs_m151_300_csv",
+      "description": "Cycle 31: the job rows (settings of each excluding row, sieve primes left to the default) from which the 13 covering-QC exclusions of R-054 were rerun.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/rerun_c31_covering_jobs_m151_300.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "52d65f616e747555156f9d6e543dde1b726ef224c38f2745ce6142c55641bba3"
+    },
+    {
+      "@id": "data/census/jobs/rerun_c31_covering_m151_300.csv",
+      "@type": "File",
+      "name": "jobs_rerun_c31_covering_m151_300_csv",
+      "description": "Cycle 31: the rerun of the 13 covering-QC exclusions of R-054 from the job rows and committed generators alone; every row excluded with final_surv 0.",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/rerun_c31_covering_m151_300.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "d72917b2f4479c621476e9c93a6d37e2b043e2c121836c37e0af95f6f495c25f"
+    },
+    {
+      "@id": "data/census/jobs/rerun_c31_extra_generators_m101_200.csv",
+      "@type": "File",
+      "name": "jobs_rerun_c31_extra_generators_m101_200_csv",
+      "description": "Cycle 31: generators_c31h_m101_200.csv in the min_curve, x, y form that PC_EXTRA_GENERATORS reads, used to rerun (197, 94).",
+      "encodingFormat": "text/csv",
+      "url": "https://raw.githubusercontent.com/AtmanInfinity/PerfectCuboid/main/data/census/jobs/rerun_c31_extra_generators_m101_200.csv",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "sha256": "413f834897678a8f1faf743495c5571aafac5de580181287c0ce9d29dce8b316"
     },
     {
       "@id": "src/fiber_status.py",

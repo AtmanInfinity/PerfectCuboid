@@ -342,10 +342,14 @@ Each batch reruns from the job rows committed beside it, with the same settings:
     python3 src/cross_qc_proved.py data/census/cross_qc_c31d_m151_200.csv \
         --generators data/census/extra_generators_c31d_m151_200.csv \
         --out data/census/cross_qc_proved_c31d_m151_200.csv --processes 2
-    python3 src/covering_qc_proved.py <job rows> --candidates --covering data/census/covering_m151_250.csv \
-        --generators data/census/generators_c31a_m201_250.csv \
-        --out data/census/covering_qc_proved_c31a_m201_250.csv --ell-max 30000
+    PC_EXTRA_GENERATORS=data/census/jobs/rerun_c31_extra_generators_m101_200.csv \
+    python3 src/covering_qc_proved.py data/census/jobs/rerun_c31_covering_jobs_m151_300.csv --candidates \
+        --covering <covering_m151_250.csv and covering_m251_300.csv joined> \
+        --open <data/census/jobs/undecided_after_r052_m*.csv joined> \
+        --generators <data/census/generators_c31*.csv joined> --out OUT.csv --ell-max E
 
+with `E` the `ell_max` of each job row (30000, 100000 or 200000); the result is
+`data/census/jobs/rerun_c31_covering_m151_300.csv` (all 13 fibers excluded, `final_surv = 0`),
 and likewise for the other `*_qc_proved_c31*.csv` batches (the `t2_qc_c31*`, `cross_qc_c31*` and
 `generators_c31*` files are their inputs). The certified L-values are in
 `data/lvalues/lcert*_c31*.csv`, with PARI cross-checks in `lcert_c31*_crosscheck_*.csv`.
