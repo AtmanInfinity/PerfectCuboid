@@ -88,4 +88,4 @@ def test_c30_counts(tmp_path):
                 sb = r["settled_by"].strip()
                 closed[band] += bool(sb) and not sb.startswith(("earlier", "conditional", "magma"))
     assert total == {"101-200": 6116, "201-300": 10125}
-    assert closed == {"101-200": 6075, "201-300": 9944}
+    assert closed["101-200"] >= 6075 and closed["201-300"] >= 9944       # after Cycle 30; later cycles close more

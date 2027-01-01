@@ -41,7 +41,7 @@ def test_counts():
     feasible = {k for k, rs in fib.items()
                 if any(r["rank0_route"] == "True" and int(r["terms_needed"]) <= MAX_TERMS for r in rs)}
     assert set(fib) - route == NO_ROUTE
-    assert len(route - feasible) == 24 and len(feasible) == 87
+    assert len(route - feasible) == 23 and len(feasible) == 88     # with MAX_TERMS = 8e9 (was 24 and 87 at 4e9)
     # the eight fibers without a route have root number -1 on every curve (parity, not torsion)
     assert all(r["root_number"] == "-1" for k in NO_ROUTE for r in fib[k])
 

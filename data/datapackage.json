@@ -27928,6 +27928,135 @@
       }
     },
     {
+      "name": "jobs_undecided_after_r052_m251_300_csv",
+      "type": "table",
+      "path": "census/jobs/undecided_after_r052_m251_300.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Open list for 251 <= m <= 300 as R-052 left it (kept under jobs/ once Cycle 31 settled more); columns: m, n.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 251,
+              "maximum": 300
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "jobs_undecided_after_r052_m151_250_csv",
+      "type": "table",
+      "path": "census/jobs/undecided_after_r052_m151_250.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Open list for 151 <= m <= 250 as R-052 left it (kept under jobs/ once Cycle 31 settled more); columns: m, n.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 151,
+              "maximum": 250
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "jobs_undecided_after_r052_m101_150_csv",
+      "type": "table",
+      "path": "census/jobs/undecided_after_r052_m101_150.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "header": true,
+        "csv": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "doubleQuote": true
+        }
+      },
+      "description": "Open list for 101 <= m <= 150 as R-052 left it (kept under jobs/ once Cycle 31 settled more); columns: m, n.",
+      "schema": {
+        "fields": [
+          {
+            "name": "m",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 101,
+              "maximum": 150
+            }
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "m",
+          "n"
+        ]
+      }
+    },
+    {
       "name": "jobs_undecided_after_r051_m251_300_csv",
       "type": "table",
       "path": "census/jobs/undecided_after_r051_m251_300.csv",

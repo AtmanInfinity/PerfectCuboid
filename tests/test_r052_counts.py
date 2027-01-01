@@ -57,7 +57,7 @@ def test_r052_generators_are_recorded():
 def test_census_after_r052():
     st = _status()
     open_now = {k for k, v in st.items() if not v}
-    assert len(st) == 18281 and len(open_now) == 222
+    assert len(st) == 18281 and len(open_now) <= 222          # 222 after R-052; later results close more
     lists = set()
     for name in ("open_fibers_m101_150.csv", "open_fibers_m151_250.csv", "open_fibers_m251_300.csv",
                  "not_reproved_m2_100.csv"):

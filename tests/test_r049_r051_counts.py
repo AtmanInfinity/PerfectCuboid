@@ -38,7 +38,7 @@ def _fibers(pattern, key, base=CENSUS):
 def _open_lists():
     """The open lists as R-051 left them (kept under jobs/ once R-052 settled more)."""
     out = set()
-    for name in ("open_fibers_m101_150.csv", "jobs/undecided_after_r051_m151_250.csv",
+    for name in ("jobs/undecided_after_r052_m101_150.csv", "jobs/undecided_after_r051_m151_250.csv",
                  "jobs/undecided_after_r051_m251_300.csv", "not_reproved_m2_100.csv"):
         with open(CENSUS / name, newline="") as f:
             out |= {(int(r["m"]), int(r["n"])) for r in csv.DictReader(f)}
@@ -85,5 +85,5 @@ def test_census_and_open_lists_after_r051():
     open_now = {k for k, v in st.items() if not v}
     r051 = _open_lists()
     assert len(st) == 18281 and len(r051) == 278
-    assert open_now <= r051 and len(r051 - open_now) == 56     # R-052 settled 56 of them
+    assert open_now <= r051 and len(r051 - open_now) >= 56     # R-052 settled 56 of them; later results more
     assert not [k for k in r051 if k[0] <= 100]
