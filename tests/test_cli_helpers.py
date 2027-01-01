@@ -9,6 +9,8 @@ import sys
 import time
 from pathlib import Path
 
+import pytest
+
 from fiber_curves import (
     add_curve_filter_args,
     add_run_control_args,
@@ -32,6 +34,21 @@ def _hang_echo(job):
     time.sleep(2.0)
     return {"m": job[0], "n": job[1], "status": "ok"}
 
+
+@pytest.fixture(autouse=True, scope="module")
+def _restore_search_seed():
+    """run_resumable sets PC_SEARCH_SEED for its workers and, with one process, seeds PARI in this one;
+    put both back so later test modules see PARI's start state (seed 1), as they do when run alone."""
+    import cypari2
+
+    from fiber_curves import DEFAULT_SEED, SEED_ENV
+    before = os.environ.get(SEED_ENV)
+    yield
+    if before is None:
+        os.environ.pop(SEED_ENV, None)
+    else:
+        os.environ[SEED_ENV] = before
+    cypari2.Pari().setrand(DEFAULT_SEED)
 
 def test_default_processes_explicit_and_auto():
     assert default_processes(3) == 3
